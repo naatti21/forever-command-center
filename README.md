@@ -1,9 +1,9 @@
 # Forever Command Center
 An independent World of Warcraft: Forever addon and local alt dashboard learning project.
 
-**Status: v0.1.0 development candidate — not yet game-tested.**
+**Status: v0.1.1 development candidate.** See the [client smoke test](docs/SMOKE-TEST.md) for verification.
 
-The addon stores read-only character snapshots locally in FCCDB. No network access, gameplay automation, or external dependencies.
+The addon stores read-only character snapshots locally in FCCDB. Forever characters are identified by their complete two-part name. No network access, gameplay automation, or external dependencies.
 
 ## Try the development addon
 - Download this development branch as a ZIP and extract it.

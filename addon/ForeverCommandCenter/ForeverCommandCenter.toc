@@ -2,6 +2,6 @@
 ## AllowLoadGameType: camelot
 ## Title: Forever Command Center
 ## Notes: Local account-wide alt snapshots
-## Version: 0.1.0
+## Version: 0.1.1
 ## SavedVariables: FCCDB
 ForeverCommandCenter.lua

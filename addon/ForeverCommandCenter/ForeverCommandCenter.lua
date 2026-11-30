@@ -1,12 +1,15 @@
--- FCC v0.1.0: read-only character snapshots, no network or gameplay actions.
+-- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON = ...
-local VERSION, SCHEMA = "0.1.0", 1
+local VERSION, SCHEMA = "0.1.1", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local function say(s) print("|cffd9bc79FCC|r: " .. s) end
+local function isSecret(v)
+    return type(issecretvalue) == "function" and issecretvalue(v)
+end
 -- Every returned value is checked before comparing or storing it.
 local function plain(v)
-    if type(issecretvalue) == "function" and issecretvalue(v) then return nil end
+    if isSecret(v) then return nil end
     local t = type(v)
     if t == "string" or t == "number" or t == "boolean" then return v end
 end
@@ -23,6 +26,45 @@ local function value(fn,...)
 end
 local function numeric(v)
     if type(v) == "number" and v >= 0 and v < math.huge then return v end
+end
+local function namePart(v)
+    return type(v) == "string" and v:find("%S") ~= nil
+end
+local function readName(fn)
+    if type(fn) ~= "function" then return nil, "missing" end
+    local ok, first, surname = pcall(fn, "player")
+    if not ok then return nil, "error" end
+    if isSecret(first) or isSecret(surname) then return nil, "restricted" end
+    if not namePart(first) then return nil, "incomplete" end
+
+    -- Forever can return a joined name in the first result.
+    local nameConstants = Constants and Constants.CharacterNameSeparatorConsts
+    local separator = nameConstants and nameConstants.CHARACTERNAME_SURNAME_SEPARATOR
+    if type(separator) ~= "string" or separator == "" then separator = " " end
+    local start, finish = first:find(separator, 1, true)
+    if start then
+        local joinedSurname = first:sub(finish + 1)
+        if surname ~= nil and surname ~= "" and surname ~= joinedSurname then
+            return nil, "incomplete"
+        end
+        first, surname = first:sub(1, start - 1), joinedSurname
+    end
+    if not namePart(first) or not namePart(surname) or surname:find(separator, 1, true) then
+        return nil, "incomplete"
+    end
+
+    -- Both exact components identify a character on a regional account.
+    local key = "name:" .. #first .. ":" .. first .. surname
+    return {key=key, firstName=first, surname=surname}, "ok"
+end
+local function characterIdentity()
+    local identity, unmodifiedStatus = readName(UnitNameUnmodified)
+    if identity or unmodifiedStatus == "restricted" then
+        return identity, unmodifiedStatus, "not needed"
+    end
+    local nameStatus
+    identity, nameStatus = readName(UnitName)
+    return identity, unmodifiedStatus, nameStatus
 end
 -- Ignore secondary slots, including restricted values in those slots.
 local function primarySlots()
@@ -46,14 +88,9 @@ local function professions()
     end
     return result,"ok"
 end
-local function snapshot()
+local function snapshot(identity)
     if not ready or not loggedIn then return false,"not ready" end
-    local guid=value(UnitGUID,"player")
-    local name=value(UnitName,"player")
-    local realm=value(GetRealmName)
-    if type(guid)~="string" or guid=="" or type(name)~="string" or name=="" or type(realm)~="string" or realm=="" then
-        return false,"identity unavailable"
-    end
+    if not identity then return false,"identity unavailable" end
     local level=numeric(value(UnitLevel,"player"))
     if not level or level<1 then return false,"level unavailable" end
     local _,className,classFile=read(UnitClass,"player")
@@ -62,7 +99,9 @@ local function snapshot()
     -- nil is kept as unknown rather than guessing a rested amount.
     local profs,profStatus=professions()
     local row={
-        name=name,realm=realm,level=level,className=className,classFile=classFile,
+        name=identity.firstName .. " " .. identity.surname,
+        firstName=identity.firstName,surname=identity.surname,
+        level=level,className=className,classFile=classFile,
         raceName=raceName,raceFile=raceFile,faction=value(UnitFactionGroup,"player"),
         xp=numeric(value(UnitXP,"player")),xpMax=numeric(value(UnitXPMax,"player")),
         restedXP=numeric(rested),isResting=value(IsResting),
@@ -70,16 +109,22 @@ local function snapshot()
         professions=profs,professionStatus=profStatus,
     }
     -- Keep the last known professions separately if the API is not ready.
-    local previous=FCCDB.characters[guid]
+    local previous=FCCDB.characters[identity.key]
     if profs==nil and type(previous)=="table" then
         row.lastKnownProfessions=previous.professions or previous.lastKnownProfessions
         row.lastKnownProfessionsAt=previous.professions and previous.capturedAt or previous.lastKnownProfessionsAt
     end
-    FCCDB.characters[guid]=row
+    FCCDB.characters[identity.key]=row
     return true,row
 end
 local function init()
     if FCCDB==nil then FCCDB={schemaVersion=SCHEMA,characters={}} end
+    if type(FCCDB)=="table" and FCCDB.schemaVersion==1 and type(FCCDB.characters)=="table" and FCCDB.legacyCharacters==nil then
+        -- Old rows have no surname, so their owners cannot safely be inferred.
+        if next(FCCDB.characters) then FCCDB.legacyCharacters=FCCDB.characters end
+        FCCDB.characters={}
+        FCCDB.schemaVersion=SCHEMA
+    end
     if type(FCCDB)~="table" or FCCDB.schemaVersion~=SCHEMA or type(FCCDB.characters)~="table" then
         say("Unsupported saved data; no changes made.")
         return
@@ -88,6 +133,7 @@ local function init()
 end
 frame:RegisterEvent("ADDON_LOADED")
 frame:RegisterEvent("PLAYER_LOGIN")
+frame:RegisterEvent("PLAYER_ENTERING_WORLD")
 frame:RegisterEvent("PLAYER_LOGOUT")
 -- Optional events may differ across clients.
 for _,event in ipairs({"PLAYER_LEVEL_UP","PLAYER_XP_UPDATE","UPDATE_EXHAUSTION","PLAYER_MONEY","PLAYER_UPDATE_RESTING","SKILL_LINES_CHANGED","TRADE_SKILL_LIST_UPDATE"}) do
@@ -98,25 +144,31 @@ frame:SetScript("OnEvent",function(_,event,arg)
         if arg==ADDON then init() end
     elseif event=="PLAYER_LOGIN" then
         loggedIn=true
-        snapshot()
+        if ready then snapshot(characterIdentity()) end
     elseif event=="PLAYER_LOGOUT" then
-        snapshot()
+        if ready and loggedIn then snapshot(characterIdentity()) end
         loggedIn=false
-    elseif ready and (event~="PLAYER_XP_UPDATE" or plain(arg)=="player") then
-        snapshot()
+    elseif ready and loggedIn and (event~="PLAYER_XP_UPDATE" or plain(arg)=="player") then
+        snapshot(characterIdentity())
     end
 end)
 SLASH_FCC1="/fcc"
 SlashCmdList.FCC=function(msg)
-    local ok,row=snapshot()
-    if not ok then say(row); return end
-    if msg=="debug" then
+    local identity, unmodifiedStatus, nameStatus = characterIdentity()
+    local ok,row=snapshot(identity)
+    if type(msg)=="string" and msg:match("^%s*debug%s*$") then
         local _,version,build,_,interface=read(GetBuildInfo)
         say("client "..tostring(version).." build "..tostring(build).." / interface "..tostring(interface))
-        say("professions: "..row.professionStatus.."; rested XP: "..tostring(row.restedXP))
-        if row.professions then
-            for _,p in ipairs(row.professions) do say(p.name.." "..p.rank.."/"..p.maxRank) end
+        say("identity: UnitNameUnmodified="..unmodifiedStatus.."; UnitName="..nameStatus)
+        say("snapshot: "..(ok and "updated in memory" or row))
+        if ok then
+            say("professions: "..row.professionStatus.."; rested XP: "..tostring(row.restedXP))
+            if row.professions then
+                for _,p in ipairs(row.professions) do say(p.name.." "..p.rank.."/"..p.maxRank) end
+            end
         end
+    elseif not ok then
+        say(row)
     else
         local count=0
         for _ in pairs(FCCDB.characters) do count=count+1 end
