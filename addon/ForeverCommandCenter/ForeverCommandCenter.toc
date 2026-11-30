@@ -1,0 +1,7 @@
+## Interface: 16001
+## AllowLoadGameType: forever
+## Title: Forever Command Center
+## Notes: Local account-wide alt snapshots
+## Version: 0.1.0
+## SavedVariables: FCCDB
+ForeverCommandCenter.lua
