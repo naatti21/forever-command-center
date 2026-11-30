@@ -1,0 +1,15 @@
+name: Quality gate
+on:
+  push:
+    branches: ["main", "dev/**"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  lua:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - run: luac5.1 -p addon/ForeverCommandCenter/ForeverCommandCenter.lua
+      - run: lua5.1 tests/addon_spec.lua

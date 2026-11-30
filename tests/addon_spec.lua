@@ -1,0 +1,301 @@
+-- Run from repository root: lua tests/addon_spec.lua
+local ADDON = "ForeverCommandCenter"
+local ADDON_PATH = "addon/ForeverCommandCenter/ForeverCommandCenter"
+local handler
+local registered = {}
+
+function CreateFrame()
+    return {
+        RegisterEvent = function(_, event)
+            if event == "TRADE_SKILL_LIST_UPDATE" then error("optional event unavailable") end
+            registered[event] = true
+        end,
+        SetScript = function(_, _, callback) handler = callback end,
+    }
+end
+
+local function loadAddon()
+    assert(loadfile(ADDON_PATH .. ".lua"))(ADDON)
+end
+
+local function event(name, arg)
+    handler(nil, name, arg)
+end
+
+local function startAddon()
+    loadAddon()
+    event("ADDON_LOADED", ADDON)
+    event("PLAYER_LOGIN")
+end
+
+local function slash(command)
+    local originalPrint, lines = print, {}
+    print = function(line) lines[#lines + 1] = line end
+    local ok, err = pcall(SlashCmdList.FCC, command)
+    print = originalPrint
+    assert(ok, err)
+    return table.concat(lines, "\n")
+end
+
+local function contains(output, expected)
+    assert(output:find(expected, 1, true), "Expected " .. expected .. " in:\n" .. output)
+end
+
+local function countCharacters()
+    local count = 0
+    for _ in pairs(FCCDB.characters) do count = count + 1 end
+    return count
+end
+
+local function characterKey(firstName, surname)
+    for key, row in pairs(FCCDB.characters) do
+        if row.firstName == firstName and row.surname == surname then return key end
+    end
+    error("Missing synthetic character " .. firstName .. " " .. surname)
+end
+
+-- Simulate WoW restoring scalar and table SavedVariables in a fresh Lua session.
+local function restored(value)
+    if type(value) ~= "table" then return value end
+    local copy = {}
+    for key, item in pairs(value) do copy[key] = restored(item) end
+    return copy
+end
+
+SlashCmdList = {}
+Constants = { CharacterNameSeparatorConsts = { CHARACTERNAME_SURNAME_SEPARATOR = "::" } }
+local firstName, surname = "Synthetic", "Original"
+local level = 18
+local hasProf = true
+local obsoleteCalls, canonicalCalls, fallbackCalls = 0, 0, 0
+local secret = setmetatable({}, {
+    __concat = function() error("secret concatenated") end,
+    __tostring = function() error("secret converted") end,
+})
+function issecretvalue(value) return rawequal(value, secret) or value == "RESTRICTED" end
+function UnitNameUnmodified(unit)
+    assert(unit == "player")
+    canonicalCalls = canonicalCalls + 1
+    return firstName, surname
+end
+function UnitName(unit)
+    assert(unit == "player")
+    fallbackCalls = fallbackCalls + 1
+    return firstName, surname
+end
+function UnitLevel() return level end
+function UnitClass() return "Druid", "DRUID" end
+function UnitRace() return "Night Elf", "NightElf" end
+function UnitFactionGroup() return "Alliance" end
+function UnitXP() return 100 end
+function UnitXPMax() return 2000 end
+function GetXPExhaustion() return 350 end
+function IsResting() return true end
+function GetMoney() return 10000 end
+function time() return 123456 end
+function GetBuildInfo() return "1.60.1", "71139", "date", 16001 end
+function GetProfessions() if hasProf then return 1, 2 end error("not ready") end
+function GetProfessionInfo(slot)
+    if slot == 1 then return "Skinning", 1, 90, 150, 0, 0, 393 end
+    return "Leatherworking", 1, 75, 150, 0, 0, 165
+end
+
+loadAddon()
+event("ADDON_LOADED", "Other")
+assert(FCCDB == nil)
+event("ADDON_LOADED", ADDON)
+assert(registered.PLAYER_LOGIN and registered.PLAYER_LOGOUT and registered.UPDATE_EXHAUSTION)
+assert(registered.PLAYER_ENTERING_WORLD)
+event("PLAYER_MONEY")
+assert(countCharacters() == 0)
+local beforeLogin = slash("debug")
+contains(beforeLogin, "build 71139 / interface 16001")
+contains(beforeLogin, "identity: UnitNameUnmodified=ok; UnitName=not needed")
+contains(beforeLogin, "snapshot: not ready")
+assert(countCharacters() == 0)
+fallbackCalls = 0
+event("PLAYER_LOGIN")
+assert(FCCDB.schemaVersion == 2)
+assert(fallbackCalls == 0, "Prefer public canonical fields to the display API")
+local originalKey = characterKey("Synthetic", "Original")
+local row = FCCDB.characters[originalKey]
+assert(row.name == "Synthetic Original")
+assert(row.level == 18 and row.restedXP == 350 and row.isResting == true)
+assert(#row.professions == 2 and row.professions[2].skillLineID == 165)
+contains(slash(""), "Synthetic Original L18")
+canonicalCalls = 0
+local debugOutput = slash("debug")
+assert(canonicalCalls == 1)
+contains(debugOutput, "identity: UnitNameUnmodified=ok; UnitName=not needed")
+contains(debugOutput, "snapshot: updated in memory")
+
+function UnitGUID()
+    obsoleteCalls = obsoleteCalls + 1
+    error("no GUID available")
+end
+function GetRealmName()
+    obsoleteCalls = obsoleteCalls + 1
+    return ""
+end
+
+level = 19
+event("PLAYER_LOGOUT")
+assert(FCCDB.characters[originalKey].level == 19)
+local loggedOut = FCCDB.characters[originalKey]
+event("PLAYER_MONEY")
+assert(FCCDB.characters[originalKey] == loggedOut)
+FCCDB = restored(FCCDB)
+startAddon()
+assert(countCharacters() == 1 and characterKey("Synthetic", "Original") == originalKey)
+assert(FCCDB.characters[originalKey].level == 19)
+
+local realGetProfessions = GetProfessions
+function GetProfessions() return "RESTRICTED", 2 end
+event("SKILL_LINES_CHANGED")
+assert(FCCDB.characters[originalKey].professions == nil)
+assert(#FCCDB.characters[originalKey].lastKnownProfessions == 2)
+function GetProfessions() return nil, 2, "RESTRICTED" end
+event("SKILL_LINES_CHANGED")
+assert(#FCCDB.characters[originalKey].professions == 1)
+assert(FCCDB.characters[originalKey].professions[1].skillLineID == 165)
+function GetProfessions() return nil, nil, 3 end
+event("SKILL_LINES_CHANGED")
+assert(#FCCDB.characters[originalKey].professions == 0)
+GetProfessions = realGetProfessions
+event("SKILL_LINES_CHANGED")
+local before = FCCDB.characters[originalKey]
+event("PLAYER_XP_UPDATE", "pet")
+assert(FCCDB.characters[originalKey] == before)
+function GetXPExhaustion() return 0 end
+function IsResting() return false end
+event("UPDATE_EXHAUSTION")
+assert(FCCDB.characters[originalKey].restedXP == 0 and FCCDB.characters[originalKey].isResting == false)
+for _, fn in ipairs({ function() end, function() error("unavailable") end, function() return "RESTRICTED" end }) do
+    GetXPExhaustion = fn
+    event("UPDATE_EXHAUSTION")
+    assert(FCCDB.characters[originalKey].restedXP == nil)
+end
+hasProf = false
+event("SKILL_LINES_CHANGED")
+assert(FCCDB.characters[originalKey].professions == nil)
+assert(#FCCDB.characters[originalKey].lastKnownProfessions == 2)
+
+-- Same first name, still with neither a usable GUID nor realm.
+event("PLAYER_LOGOUT")
+FCCDB = restored(FCCDB)
+surname, level = "Other", 7
+startAddon()
+local altKey = characterKey("Synthetic", "Other")
+assert(altKey ~= originalKey and countCharacters() == 2)
+assert(FCCDB.characters[altKey].professionStatus == "unavailable")
+assert(FCCDB.characters[altKey].lastKnownProfessions == nil)
+assert(FCCDB.characters[originalKey].level == 19)
+assert(FCCDB.characters[altKey].level == 7)
+contains(slash(""), "2 characters")
+level = 8
+event("PLAYER_LOGOUT")
+FCCDB = restored(FCCDB)
+startAddon()
+assert(characterKey("Synthetic", "Other") == altKey and countCharacters() == 2)
+assert(FCCDB.characters[originalKey].level == 19 and FCCDB.characters[altKey].level == 8)
+
+level = 0
+local unavailableLevel = slash("debug")
+contains(unavailableLevel, "build 71139 / interface 16001")
+contains(unavailableLevel, "identity: UnitNameUnmodified=ok")
+contains(unavailableLevel, "snapshot: level unavailable")
+assert(FCCDB.characters[altKey].level == 8)
+level = 8
+
+local realUnitNameUnmodified, realUnitName = UnitNameUnmodified, UnitName
+FCCDB = nil
+UnitNameUnmodified = nil
+function UnitName() return "Fallback::Surname", "Surname" end
+startAddon()
+local fallbackKey = characterKey("Fallback", "Surname")
+assert(FCCDB.characters[fallbackKey].name == "Fallback Surname")
+contains(slash("debug"), "identity: UnitNameUnmodified=missing; UnitName=ok")
+
+function UnitNameUnmodified() error("PRIVATE_API_ERROR") end
+function UnitName() return "Fallback", "Surname", secret end
+local recovered = slash("debug")
+contains(recovered, "identity: UnitNameUnmodified=error; UnitName=ok")
+assert(not recovered:find("PRIVATE_API_ERROR", 1, true))
+assert(characterKey("Fallback", "Surname") == fallbackKey and countCharacters() == 1)
+
+local nameConstants = Constants
+Constants = nil
+function UnitName() return "Fallback Surname" end
+contains(slash("debug"), "identity: UnitNameUnmodified=error; UnitName=ok")
+assert(characterKey("Fallback", "Surname") == fallbackKey and countCharacters() == 1)
+Constants = nameConstants
+
+function UnitNameUnmodified() return "Fallback", "" end
+function UnitName() return "Fallback::Surname", "Conflict" end
+local invalid = slash("debug")
+contains(invalid, "identity: UnitNameUnmodified=incomplete; UnitName=incomplete")
+contains(invalid, "snapshot: identity unavailable")
+assert(countCharacters() == 1)
+contains(slash(""), "identity unavailable")
+
+UnitName = realUnitName
+for _, restrictedApi in ipairs({
+    function() return secret, "Surname" end,
+    function() return "Fallback", "RESTRICTED" end,
+}) do
+    UnitNameUnmodified = restrictedApi
+    fallbackCalls = 0
+    local restricted = slash("debug")
+    contains(restricted, "build 71139 / interface 16001")
+    contains(restricted, "identity: UnitNameUnmodified=restricted; UnitName=not needed")
+    contains(restricted, "snapshot: identity unavailable")
+    assert(fallbackCalls == 0 and countCharacters() == 1)
+end
+
+UnitNameUnmodified = nil
+function UnitName() return "Fallback", secret end
+contains(slash("debug"), "identity: UnitNameUnmodified=missing; UnitName=restricted")
+assert(countCharacters() == 1)
+
+-- LOGIN can precede identity data. ENTERING_WORLD retries the same snapshot.
+FCCDB = nil
+firstName, surname = "Ready", ""
+UnitNameUnmodified, UnitName = realUnitNameUnmodified, realUnitName
+startAddon()
+assert(countCharacters() == 0)
+surname = "Later"
+event("PLAYER_ENTERING_WORLD")
+assert(countCharacters() == 1 and characterKey("Ready", "Later"))
+assert(obsoleteCalls == 0, "Identity must not query GUID or realm")
+
+local oldRow = { name = "Ready Later", level = 55 }
+local oldCharacters = { ["Player-legacy-synthetic"] = oldRow }
+FCCDB = { schemaVersion = 1, characters = oldCharacters, setting = "retained" }
+startAddon()
+assert(FCCDB.schemaVersion == 2 and FCCDB.setting == "retained")
+assert(FCCDB.legacyCharacters["Player-legacy-synthetic"] == oldRow)
+assert(countCharacters() == 1 and FCCDB.characters[characterKey("Ready", "Later")].level == 8)
+event("PLAYER_LOGOUT")
+FCCDB = restored(FCCDB)
+startAddon()
+assert(countCharacters() == 1 and FCCDB.legacyCharacters["Player-legacy-synthetic"].level == 55)
+
+for _, unsupported in ipairs({
+    { schemaVersion = 99, characters = { sentinel = true } },
+    { schemaVersion = 1, characters = "damaged" },
+    { schemaVersion = 2, characters = "damaged" },
+}) do
+    local unchanged = unsupported.characters
+    FCCDB = unsupported
+    startAddon()
+    local unsupportedDebug = slash("debug")
+    contains(unsupportedDebug, "build 71139 / interface 16001")
+    contains(unsupportedDebug, "snapshot: not ready")
+    assert(FCCDB == unsupported and FCCDB.characters == unchanged)
+end
+
+local toc = assert(io.open(ADDON_PATH .. ".toc"))
+local metadata = toc:read("*a")
+toc:close()
+assert(metadata:match("## AllowLoadGameType: camelot%s") and metadata:match("## SavedVariables: FCCDB%s"))
+print("FCC mock smoke: PASS")
