@@ -2,7 +2,7 @@
 local ADDON = ...
 local VERSION, SCHEMA = "0.1.0", 1
 local frame = CreateFrame("Frame")
-local ready = false
+local ready, loggedIn = false, false
 local function say(s) print("|cffd9bc79FCC|r: " .. s) end
 -- Every returned value is checked before comparing or storing it.
 local function plain(v)
@@ -24,12 +24,17 @@ end
 local function numeric(v)
     if type(v) == "number" and v >= 0 and v < math.huge then return v end
 end
+-- Ignore secondary slots, including restricted values in those slots.
+local function primarySlots()
+    local first, second = GetProfessions()
+    return first, second
+end
 local function professions()
-    local ok,p1,p2 = read(GetProfessions)
+    local ok,p1,p2 = read(primarySlots)
     if not ok or type(GetProfessionInfo) ~= "function" then return nil,"unavailable" end
     local result = {}
     for i=1,2 do
-        local p = i==1 and p1 or nil
+        local p = p1
         if i==2 then p=p2 end
         if p ~= nil then
             local success,name,_,rank,maxRank,_,_,skillID = read(GetProfessionInfo,p)
@@ -42,11 +47,11 @@ local function professions()
     return result,"ok"
 end
 local function snapshot()
-    if not ready then return false,"not ready" end
+    if not ready or not loggedIn then return false,"not ready" end
     local guid=value(UnitGUID,"player")
     local name=value(UnitName,"player")
     local realm=value(GetRealmName)
-    if type(guid)~="string" or guid=="" or type(name)~="string" or type(realm)~="string" then
+    if type(guid)~="string" or guid=="" or type(name)~="string" or name=="" or type(realm)~="string" or realm=="" then
         return false,"identity unavailable"
     end
     local level=numeric(value(UnitLevel,"player"))
@@ -71,7 +76,7 @@ local function snapshot()
         row.lastKnownProfessionsAt=previous.professions and previous.capturedAt or previous.lastKnownProfessionsAt
     end
     FCCDB.characters[guid]=row
-    return true
+    return true,row
 end
 local function init()
     if FCCDB==nil then FCCDB={schemaVersion=SCHEMA,characters={}} end
@@ -91,21 +96,23 @@ end
 frame:SetScript("OnEvent",function(_,event,arg)
     if event=="ADDON_LOADED" then
         if arg==ADDON then init() end
-    elseif event=="PLAYER_LOGIN" or event=="PLAYER_LOGOUT" then
+    elseif event=="PLAYER_LOGIN" then
+        loggedIn=true
         snapshot()
-    elseif ready then
+    elseif event=="PLAYER_LOGOUT" then
+        snapshot()
+        loggedIn=false
+    elseif ready and (event~="PLAYER_XP_UPDATE" or plain(arg)=="player") then
         snapshot()
     end
 end)
 SLASH_FCC1="/fcc"
 SlashCmdList.FCC=function(msg)
-    local ok,reason=snapshot()
-    if not ok then say(reason); return end
-    local guid=value(UnitGUID,"player")
-    local row=FCCDB.characters[guid]
+    local ok,row=snapshot()
+    if not ok then say(row); return end
     if msg=="debug" then
-        local _,build,_,_,interface=read(GetBuildInfo)
-        say("client "..tostring(build).." / interface "..tostring(interface))
+        local _,version,build,_,interface=read(GetBuildInfo)
+        say("client "..tostring(version).." build "..tostring(build).." / interface "..tostring(interface))
         say("professions: "..row.professionStatus.."; rested XP: "..tostring(row.restedXP))
         if row.professions then
             for _,p in ipairs(row.professions) do say(p.name.." "..p.rank.."/"..p.maxRank) end
