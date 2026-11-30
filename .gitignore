@@ -1,0 +1,12 @@
+# Never commit actual WoW account files
+WTF/
+SavedVariables/
+FCCDB.lua
+**/SavedVariables/**
+**/WTF/**
+**/SavedVariables.lua
+**/ForeverCommandCenter.lua.bak
+/data/
+/exports/
+*.local.json
+__pycache__/
