@@ -36,6 +36,13 @@ assert(#row.professions==2 and row.professions[2].skillLineID==165)
 lvl=19
 handler(nil,"PLAYER_LOGOUT")
 assert(FCCDB.characters[id].level==19)
+local realGetProfessions=GetProfessions
+function issecretvalue(v) return v=="RESTRICTED" end
+function GetProfessions() return "RESTRICTED",2 end
+handler(nil,"SKILL_LINES_CHANGED")
+assert(FCCDB.characters[id].professions==nil)
+assert(#FCCDB.characters[id].lastKnownProfessions==2)
+GetProfessions=realGetProfessions
 hasProf=false
 handler(nil,"SKILL_LINES_CHANGED")
 assert(FCCDB.characters[id].professions==nil)
