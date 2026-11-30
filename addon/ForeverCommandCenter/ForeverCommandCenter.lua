@@ -14,6 +14,7 @@ local function read(fn, ...)
     if type(fn) ~= "function" then return false end
     local ok, a,b,c,d,e,f,g = pcall(fn,...)
     if not ok then return false end
+    if type(issecretvalue) == "function" and (issecretvalue(a) or issecretvalue(b) or issecretvalue(c) or issecretvalue(d) or issecretvalue(e) or issecretvalue(f) or issecretvalue(g)) then return false end
     return true,plain(a),plain(b),plain(c),plain(d),plain(e),plain(f),plain(g)
 end
 local function value(fn,...)
