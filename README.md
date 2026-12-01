@@ -1,9 +1,15 @@
 # Forever Command Center
 An independent World of Warcraft: Forever addon and local alt dashboard learning project.
 
-**Status: v0.1.1 development candidate.** See the [client smoke test](docs/SMOKE-TEST.md) for verification.
+**Status: v0.2 local bridge development candidate, with addon v0.1.1.** See the [addon smoke test](docs/SMOKE-TEST.md) for client verification.
 
-The addon stores read-only character snapshots locally in FCCDB. Forever characters are identified by their complete two-part name. No network access, gameplay automation, or external dependencies.
+The addon stores read-only character snapshots in FCCDB. Forever characters are identified by their complete two-part name. The optional Python bridge reads that file and serves JSON over loopback.
+
+## Run the local bridge on Windows
+
+Double-click `start-bridge.cmd` from the extracted or cloned repository. Check the URL printed in the console at `/health`. The current snapshot is available at `/api/snapshot`. WoW writes the source file on logout or `/reload`.
+
+The bridge uses Python 3.10+ and the standard library. See [local bridge setup, options and API](docs/LOCAL-BRIDGE.md).
 
 ## Try the development addon
 - Download this development branch as a ZIP and extract it.
@@ -13,5 +19,5 @@ The addon stores read-only character snapshots locally in FCCDB. Forever charact
 - Never commit actual SavedVariables to this public repository.
 
 ## Development
-Run `lua5.1 tests/addon_spec.lua` from the repository root. Synthetic tests are not proof of live client compatibility.
+Run `lua5.1 tests/addon_spec.lua` and `python -m unittest discover -s tests -p "test_*.py"` from the repository root.
 See [APP-SPEC](APP-SPEC.md) and [changelog](CHANGELOG.md).
