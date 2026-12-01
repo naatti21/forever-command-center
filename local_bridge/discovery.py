@@ -106,7 +106,8 @@ def _local_path(path: Path) -> Path:
             break
         if attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
             raise OSError("The path traverses a Windows reparse point.")
-    return path
+    # Treat a short 8.3 path and its long spelling as the same source.
+    return path.resolve()
 
 
 def _windows_drive_type(root: str) -> int:
