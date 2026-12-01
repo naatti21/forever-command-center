@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-dev — 2026-12-01
+
+- Discover the Windows Forever SavedVariables file and parse schema 2 as Lua literals without executing the file.
+- Serve character snapshots as JSON on loopback. Keep the last valid snapshot during incomplete or invalid writes.
+- Add a Windows launcher, endpoint documentation and synthetic Python tests.
+
 ## 0.1.1-dev — 2026-11-30
 
 - Identify Forever characters by first name and surname. A missing or restricted component leaves the last snapshot intact.

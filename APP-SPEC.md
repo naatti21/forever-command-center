@@ -1,5 +1,5 @@
 # Forever Command Center — APP-SPEC
-Version 0.1.1-dev | 2026-11-30
+Version 0.2.0-dev | 2026-12-01
 
 ## Goal
 An independently developed Alliance alt planner and learning project. PC browser next to WoW; read-only addon -> SavedVariables -> local bridge -> dashboard.
@@ -9,6 +9,10 @@ Collect each logged-in character's full name, race, class, faction, level, XP, r
 
 ## Data boundary
 SavedVariables never enter the public repository. Use only synthetic fixtures in tests. Local bridge must parse data, never execute arbitrary Lua. Dashboard must distinguish live snapshot, stale observation, planned values and unknowns. File flush only on normal logout/reload/exit, not real time.
+
+## Local bridge
+
+Discover the account-wide Forever FCCDB file and read schema 2 into JSON on this PC. Poll for file changes and retain the last valid snapshot in memory when the file is missing, unreadable, changing or invalid. Expose read-only JSON on IPv4 loopback for the dashboard. The health endpoint omits character data. The bridge needs no Python packages.
 
 ## Gates
 Development branch and draft PR; mock tests first, actual Forever smoke test next; no merge until approved. Shared App Engineering Playbook v1.9.2 principles apply proportionately; desktop addon is not a PWA and needs a client test instead of mobile smoke.

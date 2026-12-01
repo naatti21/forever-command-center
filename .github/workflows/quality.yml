@@ -13,3 +13,14 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y lua5.1
       - run: luac5.1 -p addon/ForeverCommandCenter/ForeverCommandCenter.lua
       - run: lua5.1 tests/addon_spec.lua
+  bridge:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: python -m unittest discover -s tests -p "test_*.py"

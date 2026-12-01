@@ -1,0 +1,183 @@
+"""Validate schema 2 and publish a coherent, last-known-good snapshot."""
+
+import math
+import os
+import stat
+from copy import deepcopy
+from dataclasses import dataclass, replace
+from datetime import datetime, timezone
+from pathlib import Path
+from threading import Lock
+
+from .saved_variables import MAX_FILE_BYTES, parse_saved_variables
+
+
+class SnapshotError(ValueError):
+    """A parsed file does not conform to the supported FCC snapshot schema."""
+
+
+def _text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _nonnegative(value):
+    return (type(value) is int or (type(value) is float and math.isfinite(value))) and value >= 0
+
+
+def _optional(row, field, valid):
+    value = row.get(field)
+    if value is not None and not valid(value):
+        raise SnapshotError(f"Invalid {field} field.")
+    return value
+
+
+def _profession_rows(value):
+    if value is None:
+        return None
+    if value == {}:
+        return []
+    if not isinstance(value, list):
+        raise SnapshotError("Expected a professions array.")
+    result = []
+    for row in value:
+        if not isinstance(row, dict):
+            raise SnapshotError("Expected a profession record.")
+        name, rank, max_rank = row.get("name"), row.get("rank"), row.get("maxRank")
+        if not _text(name) or not _nonnegative(rank) or not _nonnegative(max_rank):
+            raise SnapshotError("Invalid profession record.")
+        result.append({
+            "name": name,
+            "rank": rank,
+            "maxRank": max_rank,
+            "skillLineID": _optional(row, "skillLineID", _nonnegative),
+        })
+    return result
+
+
+def _character(key, row):
+    if not isinstance(row, dict):
+        raise SnapshotError("Expected a character record.")
+    first, surname, name = row.get("firstName"), row.get("surname"), row.get("name")
+    if not _text(first) or not _text(surname) or name != f"{first} {surname}":
+        raise SnapshotError("Invalid character name.")
+    if key != f"name:{len(first.encode('utf-8'))}:{first}{surname}":
+        raise SnapshotError("Character key does not match the recorded name.")
+    level = row.get("level")
+    if not _nonnegative(level) or level < 1 or level != int(level):
+        raise SnapshotError("Invalid character level.")
+
+    record = {"id": key, "name": name, "firstName": first, "surname": surname,
+              "level": int(level)}
+    for field in ("className", "classFile", "raceName", "raceFile", "faction", "professionStatus"):
+        record[field] = _optional(row, field, lambda value: isinstance(value, str))
+    for field in ("xp", "xpMax", "restedXP", "goldCopper", "capturedAt", "lastKnownProfessionsAt"):
+        record[field] = _optional(row, field, _nonnegative)
+    record["isResting"] = _optional(row, "isResting", lambda value: type(value) is bool)
+    for field in ("professions", "lastKnownProfessions"):
+        record[field] = _profession_rows(row.get(field))
+    return record
+
+
+def normalize_snapshot(parsed: object) -> dict:
+    """Map the current account-wide schema to the bridge's JSON record shape."""
+    if not isinstance(parsed, dict) or parsed.get("schemaVersion") != 2:
+        raise SnapshotError("Unsupported FCC schema version.")
+    characters = parsed.get("characters")
+    if not isinstance(characters, dict) or any(not isinstance(key, str) for key in characters):
+        raise SnapshotError("Expected characters keyed by full name.")
+    return {
+        "schemaVersion": 2,
+        "characters": [_character(key, characters[key]) for key in sorted(characters)],
+    }
+
+
+def _signature(info):
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+@dataclass(frozen=True)
+class _State:
+    snapshot: dict | None = None
+    issue: str | None = None
+    loaded_at: str | None = None
+    source_modified_at: str | None = None
+
+
+class SnapshotStore:
+    """Replace the in-memory snapshot only after a stable, valid read."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        self._refresh_lock = Lock()
+        self._state_lock = Lock()
+        self._state = _State()
+        self._loaded_signature = None
+
+    def _set_issue(self, issue):
+        with self._state_lock:
+            self._state = replace(self._state, issue=issue)
+
+    def refresh(self) -> None:
+        with self._refresh_lock:
+            try:
+                info = self.path.lstat()
+                signature = _signature(info)
+                if signature == self._loaded_signature and self._state.issue is None:
+                    return
+                if not stat.S_ISREG(info.st_mode):
+                    self._set_issue("unreadable")
+                    return
+                if info.st_size > MAX_FILE_BYTES:
+                    self._set_issue("invalid")
+                    return
+                with self.path.open("rb") as source:
+                    opened_signature = _signature(os.fstat(source.fileno()))
+                    raw = source.read(MAX_FILE_BYTES + 1)
+                    read_signature = _signature(os.fstat(source.fileno()))
+                # Windows can report different ctime values for the path and its open handle.
+                if (
+                    signature != _signature(self.path.lstat())
+                    or opened_signature != read_signature
+                    or signature[:4] != opened_signature[:4]
+                ):
+                    self._set_issue("changed")
+                    return
+            except FileNotFoundError:
+                self._set_issue("missing")
+                return
+            except OSError:
+                self._set_issue("unreadable")
+                return
+
+            try:
+                if len(raw) > MAX_FILE_BYTES:
+                    raise SnapshotError("SavedVariables file exceeds the bridge limit.")
+                payload = normalize_snapshot(parse_saved_variables(raw.decode("utf-8")))
+                modified_at = datetime.fromtimestamp(info.st_mtime, timezone.utc).isoformat()
+            except (OverflowError, OSError, ValueError):
+                self._set_issue("invalid")
+                return
+
+            with self._state_lock:
+                self._state = _State(
+                    snapshot=payload,
+                    loaded_at=datetime.now(timezone.utc).isoformat(),
+                    source_modified_at=modified_at,
+                )
+            self._loaded_signature = signature
+
+    def payload(self, *, include_snapshot: bool = True) -> dict:
+        with self._state_lock:
+            state = self._state
+        status = "unavailable"
+        if state.snapshot is not None:
+            status = "stale" if state.issue else "ready"
+        response = {
+            "status": status,
+            "issue": state.issue,
+            "loadedAt": state.loaded_at,
+            "sourceModifiedAt": state.source_modified_at,
+        }
+        if include_snapshot:
+            response["snapshot"] = deepcopy(state.snapshot)
+        return response
