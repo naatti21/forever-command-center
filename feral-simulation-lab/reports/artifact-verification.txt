@@ -1,0 +1,24 @@
+PASS
+Ajot 334
+Iteraatiot 1626000
+Ajot iteraatiomäärän mukaan [(1000, 266), (20000, 68)]
+baseline 24
+baseline-confirm 9
+crit 30
+crit-confirm 12
+crossover 8
+crossover-screen 4
+gate1-replay-check 3
+gate1-validation 3
+gear 86
+gear-confirm 16
+gear-fixed-front 4
+gear-procs 4
+gear-undead 4
+mechanics 5
+mechanics-confirm 2
+rotation 24
+rotation-boundary 4
+rotation-confirm 9
+stats 79
+tank-30s 4

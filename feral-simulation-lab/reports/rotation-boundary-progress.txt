@@ -1,0 +1,4 @@
+front.300.rip-at-4 820.976 ± 0.419
+front.300.adaptive 820.836 ± 0.418
+front.375.rip-at-4 849.766 ± 0.424
+front.375.adaptive 849.555 ± 0.423

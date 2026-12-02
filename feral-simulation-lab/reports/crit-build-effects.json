@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "crit",
+    "added_crit_rating": 0,
+    "shred_minus_claw_rear": 26.212910948747126,
+    "rear_ci95_halfwidth": 1.1134162594690178,
+    "shred_minus_claw_front": -4.156389458428788,
+    "front_ci95_halfwidth": 1.0476617148798761,
+    "break_even_rear_fraction": 0.1368615477703491
+  },
+  {
+    "stage": "crit",
+    "added_crit_rating": 100,
+    "shred_minus_claw_rear": 26.904918998248462,
+    "rear_ci95_halfwidth": 1.240309264474421,
+    "shred_minus_claw_front": -3.245190994871866,
+    "front_ci95_halfwidth": 1.063963339368729,
+    "break_even_rear_fraction": 0.1076344661963872
+  },
+  {
+    "stage": "crit",
+    "added_crit_rating": 200,
+    "shred_minus_claw_rear": 27.859167280401216,
+    "rear_ci95_halfwidth": 1.2931079606836215,
+    "shred_minus_claw_front": -3.692513390429941,
+    "front_ci95_halfwidth": 1.1521403341538083,
+    "break_even_rear_fraction": 0.11703064026771764
+  },
+  {
+    "stage": "crit",
+    "added_crit_rating": 300,
+    "shred_minus_claw_rear": 29.50316425696374,
+    "rear_ci95_halfwidth": 1.3057291705933733,
+    "shred_minus_claw_front": -2.694202634513282,
+    "front_ci95_halfwidth": 1.1995573778652133,
+    "break_even_rear_fraction": 0.08367773189634539
+  },
+  {
+    "stage": "crit",
+    "added_crit_rating": 450,
+    "shred_minus_claw_rear": 30.24305311283399,
+    "rear_ci95_halfwidth": 1.3692310542375234,
+    "shred_minus_claw_front": -3.7868929648922403,
+    "front_ci95_halfwidth": 1.3342209254943085,
+    "break_even_rear_fraction": 0.1112811920489904
+  },
+  {
+    "stage": "crit-confirm",
+    "added_crit_rating": 0,
+    "shred_minus_claw_rear": 26.448295091822633,
+    "rear_ci95_halfwidth": 0.25140067376146624,
+    "shred_minus_claw_front": -3.7895576839037797,
+    "front_ci95_halfwidth": 0.2296517063147399,
+    "break_even_rear_fraction": 0.12532495981149383
+  },
+  {
+    "stage": "crit-confirm",
+    "added_crit_rating": 200,
+    "shred_minus_claw_rear": 28.159158790166565,
+    "rear_ci95_halfwidth": 0.28521868822715174,
+    "shred_minus_claw_front": -3.8379833565065526,
+    "front_ci95_halfwidth": 0.2624989740920556,
+    "break_even_rear_fraction": 0.1199476921693022
+  },
+  {
+    "stage": "crit-confirm",
+    "added_crit_rating": 450,
+    "shred_minus_claw_rear": 30.46805240780792,
+    "rear_ci95_halfwidth": 0.2949424968257481,
+    "shred_minus_claw_front": -4.103438558667079,
+    "front_ci95_halfwidth": 0.28562866226923217,
+    "break_even_rear_fraction": 0.11869428954181657
+  }
+]

@@ -1,0 +1,14 @@
+test_engine_error_rejected (test_lab.GateTests.test_engine_error_rejected) ... ok
+test_incomplete_execution_rejected (test_lab.GateTests.test_incomplete_execution_rejected) ... ok
+test_missing_stdev_rejected (test_lab.GateTests.test_missing_stdev_rejected) ... ok
+test_published_and_compiled_match (test_lab.GateTests.test_published_and_compiled_match) ... ok
+test_reordered_iterations_rejected (test_lab.GateTests.test_reordered_iterations_rejected) ... ok
+test_run_artifact_checksums (test_lab.GateTests.test_run_artifact_checksums) ... ok
+test_cat_builds_have_legal_tiers_and_prerequisites (test_lab.ProfileTests.test_cat_builds_have_legal_tiers_and_prerequisites) ... ok
+test_gear_slots_and_items_match_pinned_database (test_lab.ProfileTests.test_gear_slots_and_items_match_pinned_database) ... ok
+test_reference_matches_upstream_siml_exports (test_lab.ProfileTests.test_reference_matches_upstream_siml_exports) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.514s
+
+OK

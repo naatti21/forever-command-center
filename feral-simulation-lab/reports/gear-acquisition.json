@@ -1,0 +1,2985 @@
+[
+  {
+    "gear": "upstream",
+    "slot": "head",
+    "item_id": 226792,
+    "name": "Feralheart Cap",
+    "enchant": 1508,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "neck",
+    "item_id": 19491,
+    "name": "Amulet of the Darkmoon",
+    "enchant": 904,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 7981,
+          "name": "1200 Tickets - Amulet of the Darkmoon",
+          "zoneId": -364
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "shoulder",
+    "item_id": 226790,
+    "name": "Feralheart Epaulets",
+    "enchant": 2488,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "back",
+    "item_id": 13340,
+    "name": "Cape of the Black Baron",
+    "enchant": 7667,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 10440,
+          "zoneId": 2017
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "chest",
+    "item_id": 252484,
+    "name": "Timbermaw Tunic",
+    "enchant": 1891,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 1255014
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "wrist",
+    "item_id": 226788,
+    "name": "Feralheart Bands",
+    "enchant": 7656,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "hands",
+    "item_id": 19049,
+    "name": "Timbermaw Brawlers",
+    "enchant": 8206,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 23704
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "waist",
+    "item_id": 272396,
+    "name": "Shifter's Belt",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "Tarnished Undermine Reals",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 227853,
+          "npcName": "Pix Xizzix",
+          "zoneId": 33
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "legs",
+    "item_id": 15065,
+    "name": "Warbear Woolies",
+    "enchant": 1508,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 19080
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "feet",
+    "item_id": 226794,
+    "name": "Feralheart Walkers",
+    "enchant": 1887,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "finger1",
+    "item_id": 19325,
+    "name": "Don Julio's Band",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "AV Exalted",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 13216,
+          "npcName": "Gaelden Hammersmith",
+          "zoneId": 2597,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13217,
+          "npcName": "Thanthaldis Snowgleam",
+          "zoneId": 36,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13218,
+          "npcName": "Grunnda Wolfheart",
+          "zoneId": 2597,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13219,
+          "npcName": "Jekyll Flandring",
+          "zoneId": 36,
+          "faction": 2
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "finger2",
+    "item_id": 272408,
+    "name": "Cutthroat's Signet",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "soldBy",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 227853,
+          "npcName": "Pix Xizzix",
+          "zoneId": 33
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "trinket1",
+    "item_id": 13965,
+    "name": "Blackhand's Breadth",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 4974,
+          "name": "For The Horde!",
+          "faction": 2,
+          "zoneId": 1583
+        }
+      },
+      {
+        "quest": {
+          "id": 5102,
+          "name": "General Drakkisath's Demise",
+          "faction": 1,
+          "zoneId": 1583
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "trinket2",
+    "item_id": 280065,
+    "name": "Behemoth Bones",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 247207,
+          "zoneId": 16554
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "main_hand",
+    "item_id": 19323,
+    "name": "The Unstoppable Force",
+    "enchant": 1896,
+    "set_name": null,
+    "source_class": "AV Exalted",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 13216,
+          "npcName": "Gaelden Hammersmith",
+          "zoneId": 2597,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13217,
+          "npcName": "Thanthaldis Snowgleam",
+          "zoneId": 36,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13218,
+          "npcName": "Grunnda Wolfheart",
+          "zoneId": 2597,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13219,
+          "npcName": "Jekyll Flandring",
+          "zoneId": 36,
+          "faction": 2
+        }
+      }
+    ]
+  },
+  {
+    "gear": "upstream",
+    "slot": "ranged",
+    "item_id": 220606,
+    "name": "Idol of the Dream",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 3,
+          "spellId": 1249128
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "head",
+    "item_id": 226792,
+    "name": "Feralheart Cap",
+    "enchant": 1508,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "neck",
+    "item_id": 19491,
+    "name": "Amulet of the Darkmoon",
+    "enchant": 904,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 7981,
+          "name": "1200 Tickets - Amulet of the Darkmoon",
+          "zoneId": -364
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "shoulder",
+    "item_id": 226790,
+    "name": "Feralheart Epaulets",
+    "enchant": 2488,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "back",
+    "item_id": 13340,
+    "name": "Cape of the Black Baron",
+    "enchant": 7667,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 10440,
+          "zoneId": 2017
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "chest",
+    "item_id": 252484,
+    "name": "Timbermaw Tunic",
+    "enchant": 1891,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 1255014
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "wrist",
+    "item_id": 226788,
+    "name": "Feralheart Bands",
+    "enchant": 7656,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "hands",
+    "item_id": 19049,
+    "name": "Timbermaw Brawlers",
+    "enchant": 8206,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 23704
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "waist",
+    "item_id": 272396,
+    "name": "Shifter's Belt",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "Tarnished Undermine Reals",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 227853,
+          "npcName": "Pix Xizzix",
+          "zoneId": 33
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "legs",
+    "item_id": 15065,
+    "name": "Warbear Woolies",
+    "enchant": 1508,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 19080
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "feet",
+    "item_id": 226794,
+    "name": "Feralheart Walkers",
+    "enchant": 1887,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "finger1",
+    "item_id": 19325,
+    "name": "Don Julio's Band",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "AV Exalted",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 13216,
+          "npcName": "Gaelden Hammersmith",
+          "zoneId": 2597,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13217,
+          "npcName": "Thanthaldis Snowgleam",
+          "zoneId": 36,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13218,
+          "npcName": "Grunnda Wolfheart",
+          "zoneId": 2597,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13219,
+          "npcName": "Jekyll Flandring",
+          "zoneId": 36,
+          "faction": 2
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "finger2",
+    "item_id": 272408,
+    "name": "Cutthroat's Signet",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "soldBy",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 227853,
+          "npcName": "Pix Xizzix",
+          "zoneId": 33
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "trinket1",
+    "item_id": 13965,
+    "name": "Blackhand's Breadth",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 4974,
+          "name": "For The Horde!",
+          "faction": 2,
+          "zoneId": 1583
+        }
+      },
+      {
+        "quest": {
+          "id": 5102,
+          "name": "General Drakkisath's Demise",
+          "faction": 1,
+          "zoneId": 1583
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "trinket2",
+    "item_id": 280065,
+    "name": "Behemoth Bones",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 247207,
+          "zoneId": 16554
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "main_hand",
+    "item_id": 19323,
+    "name": "The Unstoppable Force",
+    "enchant": 1896,
+    "set_name": null,
+    "source_class": "AV Exalted",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 13216,
+          "npcName": "Gaelden Hammersmith",
+          "zoneId": 2597,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13217,
+          "npcName": "Thanthaldis Snowgleam",
+          "zoneId": 36,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13218,
+          "npcName": "Grunnda Wolfheart",
+          "zoneId": 2597,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13219,
+          "npcName": "Jekyll Flandring",
+          "zoneId": 36,
+          "faction": 2
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined",
+    "slot": "ranged",
+    "item_id": 220606,
+    "name": "Idol of the Dream",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 3,
+          "spellId": 1249128
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "head",
+    "item_id": 226792,
+    "name": "Feralheart Cap",
+    "enchant": 1508,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "neck",
+    "item_id": 19491,
+    "name": "Amulet of the Darkmoon",
+    "enchant": 904,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 7981,
+          "name": "1200 Tickets - Amulet of the Darkmoon",
+          "zoneId": -364
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "shoulder",
+    "item_id": 226790,
+    "name": "Feralheart Epaulets",
+    "enchant": 2488,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "back",
+    "item_id": 13340,
+    "name": "Cape of the Black Baron",
+    "enchant": 7667,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 10440,
+          "zoneId": 2017
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "chest",
+    "item_id": 252484,
+    "name": "Timbermaw Tunic",
+    "enchant": 1891,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 1255014
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "wrist",
+    "item_id": 226788,
+    "name": "Feralheart Bands",
+    "enchant": 7656,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "hands",
+    "item_id": 19049,
+    "name": "Timbermaw Brawlers",
+    "enchant": 8206,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 23704
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "waist",
+    "item_id": 272396,
+    "name": "Shifter's Belt",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "Tarnished Undermine Reals",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 227853,
+          "npcName": "Pix Xizzix",
+          "zoneId": 33
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "legs",
+    "item_id": 15065,
+    "name": "Warbear Woolies",
+    "enchant": 1508,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 19080
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "feet",
+    "item_id": 226794,
+    "name": "Feralheart Walkers",
+    "enchant": 1887,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "finger1",
+    "item_id": 19325,
+    "name": "Don Julio's Band",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "AV Exalted",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 13216,
+          "npcName": "Gaelden Hammersmith",
+          "zoneId": 2597,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13217,
+          "npcName": "Thanthaldis Snowgleam",
+          "zoneId": 36,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13218,
+          "npcName": "Grunnda Wolfheart",
+          "zoneId": 2597,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13219,
+          "npcName": "Jekyll Flandring",
+          "zoneId": 36,
+          "faction": 2
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "finger2",
+    "item_id": 19514,
+    "name": "Protector's Band",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "WSG Honored",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 14753,
+          "npcName": "Illiyana Moonblaze",
+          "zoneId": 331,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "trinket1",
+    "item_id": 13965,
+    "name": "Blackhand's Breadth",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 4974,
+          "name": "For The Horde!",
+          "faction": 2,
+          "zoneId": 1583
+        }
+      },
+      {
+        "quest": {
+          "id": 5102,
+          "name": "General Drakkisath's Demise",
+          "faction": 1,
+          "zoneId": 1583
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "trinket2",
+    "item_id": 280065,
+    "name": "Behemoth Bones",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 247207,
+          "zoneId": 16554
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "main_hand",
+    "item_id": 19323,
+    "name": "The Unstoppable Force",
+    "enchant": 1896,
+    "set_name": null,
+    "source_class": "AV Exalted",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 13216,
+          "npcName": "Gaelden Hammersmith",
+          "zoneId": 2597,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13217,
+          "npcName": "Thanthaldis Snowgleam",
+          "zoneId": 36,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13218,
+          "npcName": "Grunnda Wolfheart",
+          "zoneId": 2597,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13219,
+          "npcName": "Jekyll Flandring",
+          "zoneId": 36,
+          "faction": 2
+        }
+      }
+    ]
+  },
+  {
+    "gear": "finger2-19514",
+    "slot": "ranged",
+    "item_id": 220606,
+    "name": "Idol of the Dream",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 3,
+          "spellId": 1249128
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "head",
+    "item_id": 226792,
+    "name": "Feralheart Cap",
+    "enchant": 1508,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "neck",
+    "item_id": 15411,
+    "name": "Mark of Fordring",
+    "enchant": 904,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 5944,
+          "name": "In Dreams",
+          "zoneId": 28
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "shoulder",
+    "item_id": 226790,
+    "name": "Feralheart Epaulets",
+    "enchant": 2488,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "back",
+    "item_id": 13340,
+    "name": "Cape of the Black Baron",
+    "enchant": 7667,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 10440,
+          "zoneId": 2017
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "chest",
+    "item_id": 15056,
+    "name": "Stormshroud Armor",
+    "enchant": 1891,
+    "set_name": "Stormshroud Armor",
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 19079
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "wrist",
+    "item_id": 226788,
+    "name": "Feralheart Bands",
+    "enchant": 7656,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "hands",
+    "item_id": 21278,
+    "name": "Stormshroud Gloves",
+    "enchant": 8206,
+    "set_name": "Stormshroud Armor",
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 26279
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "waist",
+    "item_id": 272396,
+    "name": "Shifter's Belt",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "Tarnished Undermine Reals",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 227853,
+          "npcName": "Pix Xizzix",
+          "zoneId": 33
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "legs",
+    "item_id": 15057,
+    "name": "Stormshroud Pants",
+    "enchant": 1508,
+    "set_name": "Stormshroud Armor",
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 19067
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "feet",
+    "item_id": 226794,
+    "name": "Feralheart Walkers",
+    "enchant": 1887,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "finger1",
+    "item_id": 19325,
+    "name": "Don Julio's Band",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "AV Exalted",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 13216,
+          "npcName": "Gaelden Hammersmith",
+          "zoneId": 2597,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13217,
+          "npcName": "Thanthaldis Snowgleam",
+          "zoneId": 36,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13218,
+          "npcName": "Grunnda Wolfheart",
+          "zoneId": 2597,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13219,
+          "npcName": "Jekyll Flandring",
+          "zoneId": 36,
+          "faction": 2
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "finger2",
+    "item_id": 19514,
+    "name": "Protector's Band",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "WSG Honored",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 14753,
+          "npcName": "Illiyana Moonblaze",
+          "zoneId": 331,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "trinket1",
+    "item_id": 13965,
+    "name": "Blackhand's Breadth",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 4974,
+          "name": "For The Horde!",
+          "faction": 2,
+          "zoneId": 1583
+        }
+      },
+      {
+        "quest": {
+          "id": 5102,
+          "name": "General Drakkisath's Demise",
+          "faction": 1,
+          "zoneId": 1583
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "trinket2",
+    "item_id": 22321,
+    "name": "Heart of Wyrmthalak",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 9568,
+          "zoneId": 1583
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "main_hand",
+    "item_id": 19323,
+    "name": "The Unstoppable Force",
+    "enchant": 1896,
+    "set_name": null,
+    "source_class": "AV Exalted",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 13216,
+          "npcName": "Gaelden Hammersmith",
+          "zoneId": 2597,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13217,
+          "npcName": "Thanthaldis Snowgleam",
+          "zoneId": 36,
+          "faction": 1
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13218,
+          "npcName": "Grunnda Wolfheart",
+          "zoneId": 2597,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 13219,
+          "npcName": "Jekyll Flandring",
+          "zoneId": 36,
+          "faction": 2
+        }
+      }
+    ]
+  },
+  {
+    "gear": "method",
+    "slot": "ranged",
+    "item_id": 220606,
+    "name": "Idol of the Dream",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 3,
+          "spellId": 1249128
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "head",
+    "item_id": 226792,
+    "name": "Feralheart Cap",
+    "enchant": 1508,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "neck",
+    "item_id": 19491,
+    "name": "Amulet of the Darkmoon",
+    "enchant": 904,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 7981,
+          "name": "1200 Tickets - Amulet of the Darkmoon",
+          "zoneId": -364
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "shoulder",
+    "item_id": 226790,
+    "name": "Feralheart Epaulets",
+    "enchant": 2488,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "back",
+    "item_id": 13340,
+    "name": "Cape of the Black Baron",
+    "enchant": 7667,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 10440,
+          "zoneId": 2017
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "chest",
+    "item_id": 252484,
+    "name": "Timbermaw Tunic",
+    "enchant": 1891,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 1255014
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "wrist",
+    "item_id": 226788,
+    "name": "Feralheart Bands",
+    "enchant": 7656,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "hands",
+    "item_id": 19049,
+    "name": "Timbermaw Brawlers",
+    "enchant": 8206,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 23704
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "waist",
+    "item_id": 272396,
+    "name": "Shifter's Belt",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "Tarnished Undermine Reals",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 227853,
+          "npcName": "Pix Xizzix",
+          "zoneId": 33
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "legs",
+    "item_id": 15065,
+    "name": "Warbear Woolies",
+    "enchant": 1508,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 19080
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "feet",
+    "item_id": 226794,
+    "name": "Feralheart Walkers",
+    "enchant": 1887,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "finger1",
+    "item_id": 18500,
+    "name": "Tarnished Elven Ring",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 14324,
+          "zoneId": 2557
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "finger2",
+    "item_id": 272408,
+    "name": "Cutthroat's Signet",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "soldBy",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 227853,
+          "npcName": "Pix Xizzix",
+          "zoneId": 33
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "trinket1",
+    "item_id": 13965,
+    "name": "Blackhand's Breadth",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 4974,
+          "name": "For The Horde!",
+          "faction": 2,
+          "zoneId": 1583
+        }
+      },
+      {
+        "quest": {
+          "id": 5102,
+          "name": "General Drakkisath's Demise",
+          "faction": 1,
+          "zoneId": 1583
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "trinket2",
+    "item_id": 280065,
+    "name": "Behemoth Bones",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 247207,
+          "zoneId": 16554
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "main_hand",
+    "item_id": 18420,
+    "name": "Bonecrusher",
+    "enchant": 1896,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 7462,
+          "name": "The Treasure of the Shen'dralar",
+          "faction": 1,
+          "zoneId": 2557
+        }
+      },
+      {
+        "quest": {
+          "id": 7877,
+          "name": "The Treasure of the Shen'dralar",
+          "zoneId": 2557
+        }
+      }
+    ]
+  },
+  {
+    "gear": "no-pvp",
+    "slot": "ranged",
+    "item_id": 220606,
+    "name": "Idol of the Dream",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 3,
+          "spellId": 1249128
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "head",
+    "item_id": 226792,
+    "name": "Feralheart Cap",
+    "enchant": 1508,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "neck",
+    "item_id": 19491,
+    "name": "Amulet of the Darkmoon",
+    "enchant": 904,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 7981,
+          "name": "1200 Tickets - Amulet of the Darkmoon",
+          "zoneId": -364
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "shoulder",
+    "item_id": 226790,
+    "name": "Feralheart Epaulets",
+    "enchant": 2488,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "back",
+    "item_id": 13340,
+    "name": "Cape of the Black Baron",
+    "enchant": 7667,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 10440,
+          "zoneId": 2017
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "chest",
+    "item_id": 252484,
+    "name": "Timbermaw Tunic",
+    "enchant": 1891,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 1255014
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "wrist",
+    "item_id": 226788,
+    "name": "Feralheart Bands",
+    "enchant": 7656,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "hands",
+    "item_id": 19049,
+    "name": "Timbermaw Brawlers",
+    "enchant": 8206,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 23704
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "waist",
+    "item_id": 272396,
+    "name": "Shifter's Belt",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "Tarnished Undermine Reals",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 227853,
+          "npcName": "Pix Xizzix",
+          "zoneId": 33
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "legs",
+    "item_id": 15065,
+    "name": "Warbear Woolies",
+    "enchant": 1508,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 19080
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "feet",
+    "item_id": 226794,
+    "name": "Feralheart Walkers",
+    "enchant": 1887,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "finger1",
+    "item_id": 18500,
+    "name": "Tarnished Elven Ring",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 14324,
+          "zoneId": 2557
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "finger2",
+    "item_id": 272408,
+    "name": "Cutthroat's Signet",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "soldBy",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 227853,
+          "npcName": "Pix Xizzix",
+          "zoneId": 33
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "trinket1",
+    "item_id": 13965,
+    "name": "Blackhand's Breadth",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 4974,
+          "name": "For The Horde!",
+          "faction": 2,
+          "zoneId": 1583
+        }
+      },
+      {
+        "quest": {
+          "id": 5102,
+          "name": "General Drakkisath's Demise",
+          "faction": 1,
+          "zoneId": 1583
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "trinket2",
+    "item_id": 280065,
+    "name": "Behemoth Bones",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 247207,
+          "zoneId": 16554
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "main_hand",
+    "item_id": 18420,
+    "name": "Bonecrusher",
+    "enchant": 1896,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 7462,
+          "name": "The Treasure of the Shen'dralar",
+          "faction": 1,
+          "zoneId": 2557
+        }
+      },
+      {
+        "quest": {
+          "id": 7877,
+          "name": "The Treasure of the Shen'dralar",
+          "zoneId": 2557
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-no-pvp",
+    "slot": "ranged",
+    "item_id": 220606,
+    "name": "Idol of the Dream",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 3,
+          "spellId": 1249128
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "head",
+    "item_id": 226792,
+    "name": "Feralheart Cap",
+    "enchant": 1508,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "neck",
+    "item_id": 19491,
+    "name": "Amulet of the Darkmoon",
+    "enchant": 904,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 7981,
+          "name": "1200 Tickets - Amulet of the Darkmoon",
+          "zoneId": -364
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "shoulder",
+    "item_id": 226790,
+    "name": "Feralheart Epaulets",
+    "enchant": 2488,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "back",
+    "item_id": 13340,
+    "name": "Cape of the Black Baron",
+    "enchant": 7667,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 10440,
+          "zoneId": 2017
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "chest",
+    "item_id": 252484,
+    "name": "Timbermaw Tunic",
+    "enchant": 1891,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 1255014
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "wrist",
+    "item_id": 226788,
+    "name": "Feralheart Bands",
+    "enchant": 7656,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "hands",
+    "item_id": 19049,
+    "name": "Timbermaw Brawlers",
+    "enchant": 8206,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 23704
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "waist",
+    "item_id": 272396,
+    "name": "Shifter's Belt",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "Tarnished Undermine Reals",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 227853,
+          "npcName": "Pix Xizzix",
+          "zoneId": 33
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "legs",
+    "item_id": 15065,
+    "name": "Warbear Woolies",
+    "enchant": 1508,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 19080
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "feet",
+    "item_id": 226794,
+    "name": "Feralheart Walkers",
+    "enchant": 1887,
+    "set_name": "Feralheart Raiment",
+    "source_class": "T0.5 quest chain",
+    "effort_ordinal": 5,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 230317,
+          "npcName": "Mokvar",
+          "zoneId": 1637,
+          "faction": 2
+        }
+      },
+      {
+        "soldBy": {
+          "npcId": 230319,
+          "npcName": "Deliana",
+          "zoneId": 1537,
+          "faction": 1
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "finger1",
+    "item_id": 17713,
+    "name": "Blackstone Ring",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 12201,
+          "zoneId": 2100
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "finger2",
+    "item_id": 272408,
+    "name": "Cutthroat's Signet",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "soldBy",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 227853,
+          "npcName": "Pix Xizzix",
+          "zoneId": 33
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "trinket1",
+    "item_id": 13965,
+    "name": "Blackhand's Breadth",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 4974,
+          "name": "For The Horde!",
+          "faction": 2,
+          "zoneId": 1583
+        }
+      },
+      {
+        "quest": {
+          "id": 5102,
+          "name": "General Drakkisath's Demise",
+          "faction": 1,
+          "zoneId": 1583
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "trinket2",
+    "item_id": 280065,
+    "name": "Behemoth Bones",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 247207,
+          "zoneId": 16554
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "main_hand",
+    "item_id": 19106,
+    "name": "Ice Barbed Spear",
+    "enchant": 1896,
+    "set_name": null,
+    "source_class": "AV quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 7181,
+          "name": "The Legend of Korrak",
+          "faction": 2,
+          "zoneId": 2597
+        }
+      },
+      {
+        "quest": {
+          "id": 7202,
+          "name": "Korrak the Bloodrager",
+          "faction": 1,
+          "zoneId": 2597
+        }
+      },
+      {
+        "quest": {
+          "id": 8271,
+          "name": "Hero of the Stormpike",
+          "faction": 1,
+          "zoneId": 2597
+        }
+      },
+      {
+        "quest": {
+          "id": 8272,
+          "name": "Hero of the Frostwolf",
+          "faction": 2,
+          "zoneId": 2597
+        }
+      }
+    ]
+  },
+  {
+    "gear": "combined-av",
+    "slot": "ranged",
+    "item_id": 220606,
+    "name": "Idol of the Dream",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 3,
+          "spellId": 1249128
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "head",
+    "item_id": 12587,
+    "name": "Eye of Rend",
+    "enchant": 1508,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 10429,
+          "zoneId": 1583
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "neck",
+    "item_id": 15411,
+    "name": "Mark of Fordring",
+    "enchant": 904,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 5944,
+          "name": "In Dreams",
+          "zoneId": 28
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "shoulder",
+    "item_id": 252556,
+    "name": "Wicked Leather Shoulders",
+    "enchant": 2488,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 1255023
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "back",
+    "item_id": 13340,
+    "name": "Cape of the Black Baron",
+    "enchant": 7667,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 10440,
+          "zoneId": 2017
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "chest",
+    "item_id": 252484,
+    "name": "Timbermaw Tunic",
+    "enchant": 1891,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 1255014
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "wrist",
+    "item_id": 270124,
+    "name": "Warpwood Bracers",
+    "enchant": 7656,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 7488,
+          "name": "Lethtendris's Web",
+          "faction": 1,
+          "zoneId": 2557
+        }
+      },
+      {
+        "quest": {
+          "id": 7489,
+          "name": "Lethtendris's Web",
+          "faction": 2,
+          "zoneId": 2557
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "hands",
+    "item_id": 19049,
+    "name": "Timbermaw Brawlers",
+    "enchant": 8206,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 23704
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "waist",
+    "item_id": 272396,
+    "name": "Shifter's Belt",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "Tarnished Undermine Reals",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 227853,
+          "npcName": "Pix Xizzix",
+          "zoneId": 33
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "legs",
+    "item_id": 15065,
+    "name": "Warbear Woolies",
+    "enchant": 1508,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 8,
+          "spellId": 19080
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "feet",
+    "item_id": 12553,
+    "name": "Swiftwalker Boots",
+    "enchant": 1887,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 8929,
+          "zoneId": 1584
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "finger1",
+    "item_id": 18500,
+    "name": "Tarnished Elven Ring",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 14324,
+          "zoneId": 2557
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "finger2",
+    "item_id": 272408,
+    "name": "Cutthroat's Signet",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "soldBy",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "soldBy": {
+          "npcId": 227853,
+          "npcName": "Pix Xizzix",
+          "zoneId": 33
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "trinket1",
+    "item_id": 13965,
+    "name": "Blackhand's Breadth",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 4974,
+          "name": "For The Horde!",
+          "faction": 2,
+          "zoneId": 1583
+        }
+      },
+      {
+        "quest": {
+          "id": 5102,
+          "name": "General Drakkisath's Demise",
+          "faction": 1,
+          "zoneId": 1583
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "trinket2",
+    "item_id": 22321,
+    "name": "Heart of Wyrmthalak",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "drop",
+    "effort_ordinal": 3,
+    "db_sources": [
+      {
+        "drop": {
+          "difficulty": 1,
+          "npcId": 9568,
+          "zoneId": 1583
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "main_hand",
+    "item_id": 18420,
+    "name": "Bonecrusher",
+    "enchant": 1896,
+    "set_name": null,
+    "source_class": "quest",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "quest": {
+          "id": 7462,
+          "name": "The Treasure of the Shen'dralar",
+          "faction": 1,
+          "zoneId": 2557
+        }
+      },
+      {
+        "quest": {
+          "id": 7877,
+          "name": "The Treasure of the Shen'dralar",
+          "zoneId": 2557
+        }
+      }
+    ]
+  },
+  {
+    "gear": "easy",
+    "slot": "ranged",
+    "item_id": 220606,
+    "name": "Idol of the Dream",
+    "enchant": null,
+    "set_name": null,
+    "source_class": "crafted",
+    "effort_ordinal": 2,
+    "db_sources": [
+      {
+        "crafted": {
+          "profession": 3,
+          "spellId": 1249128
+        }
+      }
+    ]
+  }
+]

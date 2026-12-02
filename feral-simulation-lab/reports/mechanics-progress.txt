@@ -1,0 +1,5 @@
+control 816.588 ± 1.731
+no-shifting-power 688.863 ± 1.632
+no-elunes-light 810.698 ± 1.754
+manual-cat-reentry 794.466 ± 1.739
+prepull-clearcasting 821.507 ± 1.658

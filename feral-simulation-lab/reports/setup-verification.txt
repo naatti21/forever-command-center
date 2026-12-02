@@ -1,0 +1,41 @@
+go1.27.3.tar.gz: OK
+protoc.zip: OK
+release.zip: OK
+make: 'sim/core/proto/api.pb.go' is up to date.
+/workspace/feral-simulation-lab/.engine/bin/wowsimcli: go1.27.3
+	path	github.com/wowsims/forever/cmd/wowsimcli
+	mod	github.com/wowsims/forever	v1.0.22	
+	dep	code.gitea.io/sdk/gitea	v0.25.1	h1:yywxWwoV+SdjHtbC6unBiXojWdZOtoHuGhEazEXeWuE=
+	dep	github.com/42wim/httpsig	v1.2.4	h1:mI5bH0nm4xn7K18fo1K3okNDRq8CCJ0KbBYWyA6r8lU=
+	dep	github.com/Masterminds/semver/v3	v3.5.0	h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=
+	dep	github.com/ProtonMail/go-crypto	v1.5.2	h1:cucYnvqcY7UOXVD//mSyjeaPY0SSN3v5cDkYPxumINk=
+	dep	github.com/cloudflare/circl	v1.6.3	h1:9GPOhQGF9MCYUeXyMYlqTR6a5gTrgR/fBLXvUgtVcg8=
+	dep	github.com/creativeprojects/go-selfupdate	v1.7.1	h1:VSXRAlZR+qQ21+aRySqcqkzuepmwMWA8JLipoEbeQ2g=
+	dep	github.com/go-fed/httpsig	v1.1.0	h1:9M+hb0jkEICD8/cAiNqEB66R87tTINszBRTjwjQzWcI=
+	dep	github.com/google/go-github/v93	v93.0.0	h1:qElXPLv+XbSz1qrLdWyb0t3gSYGsWBTzr9T4/PZTCfk=
+	dep	github.com/google/go-querystring	v1.2.0	h1:yhqkPbu2/OH+V9BfpCVPZkNmUXhb2gBxJArfhIxNtP0=
+	dep	github.com/hashicorp/go-cleanhttp	v0.5.2	h1:035FKYIWjmULyFRBKPs8TBQoi0x6d9G4xc9neXJWAZQ=
+	dep	github.com/hashicorp/go-retryablehttp	v0.7.8	h1:ylXZWnqa7Lhqpk0L1P1LzDtGcCR0rPVUrx/c8Unxc48=
+	dep	github.com/hashicorp/go-version	v1.9.0	h1:CeOIz6k+LoN3qX9Z0tyQrPtiB1DFYRPfCIBtaXPSCnA=
+	dep	github.com/spf13/cobra	v1.10.2	h1:DMTTonx5m65Ic0GOoRY2c16WCbHxOOw6xxezuLaBpcU=
+	dep	github.com/spf13/pflag	v1.1.0	h1:6W6MbVUrnMb8PEhjkqwsVLY7ryuzRfFHF4mQd7L94ag=
+	dep	github.com/ulikunitz/xz	v0.5.17	h1:flR0y/x1hgM8EGV1AW3Xll6T413G0glV8UfBwR617V4=
+	dep	gitlab.com/gitlab-org/api/client-go	v1.46.0	h1:YxBWFZIFYKcGESCb9fpkwzouo+apyB9pr/XTWzNoL24=
+	dep	go.yaml.in/yaml/v3	v3.0.5	h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
+	dep	golang.org/x/crypto	v0.53.0	h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=
+	dep	golang.org/x/oauth2	v0.36.0	h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
+	dep	golang.org/x/sys	v0.50.0	h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
+	dep	golang.org/x/time	v0.15.0	h1:bbrp8t3bGUeFOx08pvsMYRTCVSMk89u4tKbNOZbp88U=
+	dep	google.golang.org/protobuf	v1.36.12	h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-ldflags="-s -w -X main.Version=v1.0.22"
+	build	-tags=with_db
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v2
+	build	vcs=git
+	build	vcs.revision=d7a4d6760dc44264abc7cc1b43b9f0466c25f14d
+	build	vcs.time=2026-12-02T01:57:42Z
+	build	vcs.modified=false

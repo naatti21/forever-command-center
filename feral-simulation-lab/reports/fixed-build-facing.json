@@ -1,0 +1,30 @@
+[
+  {
+    "gear": "upstream",
+    "dps_80_20": 795.210399249466,
+    "dps_ci95_halfwidth": 0.36764857142921725,
+    "delta_dps": 0.0,
+    "delta_ci95_halfwidth": 0.0
+  },
+  {
+    "gear": "no-pvp",
+    "dps_80_20": 785.0728553964541,
+    "dps_ci95_halfwidth": 0.3590212344726666,
+    "delta_dps": -10.13754385301188,
+    "delta_ci95_halfwidth": 0.1372931088427318
+  },
+  {
+    "gear": "method",
+    "dps_80_20": 764.5821237618251,
+    "dps_ci95_halfwidth": 0.3734528062135635,
+    "delta_dps": -30.628275487640895,
+    "delta_ci95_halfwidth": 0.23559573395749225
+  },
+  {
+    "gear": "easy",
+    "dps_80_20": 759.504778708189,
+    "dps_ci95_halfwidth": 0.3406303221192235,
+    "delta_dps": -35.70562054127704,
+    "delta_ci95_halfwidth": 0.2180191574823434
+  }
+]

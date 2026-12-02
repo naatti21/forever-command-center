@@ -1,0 +1,4 @@
+cat.bear.bear-tank 297.061 ± 3.189
+cat.cat.bear-tank 350.945 ± 4.122
+bear.cat.bear-tank 498.607 ± 4.896
+bear.bear.bear-tank 405.857 ± 3.706

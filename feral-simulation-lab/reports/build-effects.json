@@ -1,0 +1,191 @@
+[
+  {
+    "stage": "baseline",
+    "gear": "fresh",
+    "facing": "rear",
+    "build": "shred-furor5",
+    "baseline": "shred",
+    "delta_dps": 1.707731116783116,
+    "delta_ci95_halfwidth": 0.4868889664707786
+  },
+  {
+    "stage": "baseline",
+    "gear": "fresh",
+    "facing": "rear",
+    "build": "shred-furor5",
+    "baseline": "claw-furor5",
+    "delta_dps": 11.298478086908757,
+    "delta_ci95_halfwidth": 0.6892227457830218
+  },
+  {
+    "stage": "baseline",
+    "gear": "fresh",
+    "facing": "rear",
+    "build": "shred-furor5",
+    "baseline": "shred-no-frenzy",
+    "delta_dps": 15.973468297479501,
+    "delta_ci95_halfwidth": 0.654373060238289
+  },
+  {
+    "stage": "baseline",
+    "gear": "dungeon",
+    "facing": "rear",
+    "build": "shred-furor5",
+    "baseline": "shred",
+    "delta_dps": 2.093553309648777,
+    "delta_ci95_halfwidth": 0.6226294461287798
+  },
+  {
+    "stage": "baseline",
+    "gear": "dungeon",
+    "facing": "rear",
+    "build": "shred-furor5",
+    "baseline": "claw-furor5",
+    "delta_dps": 11.458559330077009,
+    "delta_ci95_halfwidth": 0.882770945136037
+  },
+  {
+    "stage": "baseline",
+    "gear": "dungeon",
+    "facing": "rear",
+    "build": "shred-furor5",
+    "baseline": "shred-no-frenzy",
+    "delta_dps": 18.39906196622794,
+    "delta_ci95_halfwidth": 0.8429545543267183
+  },
+  {
+    "stage": "baseline",
+    "gear": "prebis",
+    "facing": "rear",
+    "build": "shred-furor5",
+    "baseline": "shred",
+    "delta_dps": 1.4351550438654213,
+    "delta_ci95_halfwidth": 0.533026229039836
+  },
+  {
+    "stage": "baseline",
+    "gear": "prebis",
+    "facing": "rear",
+    "build": "shred-furor5",
+    "baseline": "claw-furor5",
+    "delta_dps": 26.212910948747126,
+    "delta_ci95_halfwidth": 1.1134162594690178
+  },
+  {
+    "stage": "baseline",
+    "gear": "prebis",
+    "facing": "rear",
+    "build": "shred-furor5",
+    "baseline": "shred-no-frenzy",
+    "delta_dps": 12.872436353112768,
+    "delta_ci95_halfwidth": 1.0276914075558352
+  },
+  {
+    "stage": "baseline",
+    "gear": "fresh",
+    "facing": "front",
+    "build": "claw-furor5",
+    "baseline": "shred",
+    "delta_dps": 6.335927840211204,
+    "delta_ci95_halfwidth": 0.6389026362440378
+  },
+  {
+    "stage": "baseline",
+    "gear": "fresh",
+    "facing": "front",
+    "build": "claw-furor5",
+    "baseline": "shred-furor5",
+    "delta_dps": 5.304247194510283,
+    "delta_ci95_halfwidth": 0.6262831073071478
+  },
+  {
+    "stage": "baseline",
+    "gear": "fresh",
+    "facing": "front",
+    "build": "claw-furor5",
+    "baseline": "shred-no-frenzy",
+    "delta_dps": 16.417702306996382,
+    "delta_ci95_halfwidth": 0.6173977948774078
+  },
+  {
+    "stage": "baseline",
+    "gear": "dungeon",
+    "facing": "front",
+    "build": "claw-furor5",
+    "baseline": "shred",
+    "delta_dps": 7.524630176382569,
+    "delta_ci95_halfwidth": 0.8258338470092035
+  },
+  {
+    "stage": "baseline",
+    "gear": "dungeon",
+    "facing": "front",
+    "build": "claw-furor5",
+    "baseline": "shred-furor5",
+    "delta_dps": 6.4945388782338895,
+    "delta_ci95_halfwidth": 0.8094900093794141
+  },
+  {
+    "stage": "baseline",
+    "gear": "dungeon",
+    "facing": "front",
+    "build": "claw-furor5",
+    "baseline": "shred-no-frenzy",
+    "delta_dps": 19.43100259105987,
+    "delta_ci95_halfwidth": 0.7579521507565662
+  },
+  {
+    "stage": "baseline",
+    "gear": "prebis",
+    "facing": "front",
+    "build": "claw-furor5",
+    "baseline": "shred",
+    "delta_dps": 5.738739289762958,
+    "delta_ci95_halfwidth": 1.0334617280508902
+  },
+  {
+    "stage": "baseline",
+    "gear": "prebis",
+    "facing": "front",
+    "build": "claw-furor5",
+    "baseline": "shred-furor5",
+    "delta_dps": 4.156389458428788,
+    "delta_ci95_halfwidth": 1.0476617148798761
+  },
+  {
+    "stage": "baseline",
+    "gear": "prebis",
+    "facing": "front",
+    "build": "claw-furor5",
+    "baseline": "shred-no-frenzy",
+    "delta_dps": 17.68639860479066,
+    "delta_ci95_halfwidth": 0.9402995023796098
+  },
+  {
+    "stage": "baseline-confirm",
+    "gear": "fresh",
+    "facing": "rear",
+    "build": "shred-furor5",
+    "baseline": "shred",
+    "delta_dps": 1.4699207033915642,
+    "delta_ci95_halfwidth": 0.11509799651044343
+  },
+  {
+    "stage": "baseline-confirm",
+    "gear": "dungeon",
+    "facing": "rear",
+    "build": "shred-furor5",
+    "baseline": "shred",
+    "delta_dps": 1.8532345179642866,
+    "delta_ci95_halfwidth": 0.14071789493944448
+  },
+  {
+    "stage": "baseline-confirm",
+    "gear": "prebis",
+    "facing": "rear",
+    "build": "shred-furor5",
+    "baseline": "shred",
+    "delta_dps": 1.598893654295768,
+    "delta_ci95_halfwidth": 0.11472535993584389
+  }
+]

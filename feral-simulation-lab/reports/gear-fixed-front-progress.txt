@@ -1,0 +1,4 @@
+no-pvp.front 698.840 ± 0.361
+upstream.front 705.261 ± 0.368
+easy.front 677.633 ± 0.353
+method.front 676.170 ± 0.369
