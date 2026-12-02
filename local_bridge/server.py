@@ -1,9 +1,18 @@
-"""Loopback-only JSON endpoints for the local bridge."""
+"""Loopback-only dashboard and JSON endpoints for the local bridge."""
 
 import json
 import os
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+
+_DASHBOARD = Path(__file__).with_name("dashboard")
+_ASSETS = {
+    "/": ("index.html", "text/html; charset=utf-8"),
+    "/dashboard.css": ("dashboard.css", "text/css; charset=utf-8"),
+    "/dashboard.js": ("dashboard.js", "text/javascript; charset=utf-8"),
+}
 
 
 class _BridgeServer(ThreadingHTTPServer):
@@ -34,8 +43,11 @@ class _RequestHandler(BaseHTTPRequestHandler):
 
     def _reply(self, status, payload):
         body = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        self._reply_bytes(status, body, "application/json; charset=utf-8")
+
+    def _reply_bytes(self, status, body, content_type):
         self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         if self.command != "HEAD":
@@ -44,6 +56,15 @@ class _RequestHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self._local_request():
             self._reply(HTTPStatus.FORBIDDEN, {"error": "forbidden"})
+            return
+        if self.path in _ASSETS:
+            filename, content_type = _ASSETS[self.path]
+            try:
+                body = (_DASHBOARD / filename).read_bytes()
+            except OSError:
+                self._reply(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "dashboard unavailable"})
+            else:
+                self._reply_bytes(HTTPStatus.OK, body, content_type)
             return
         if self.path not in ("/health", "/api/snapshot"):
             self._reply(HTTPStatus.NOT_FOUND, {"error": "not found"})
@@ -58,6 +79,13 @@ class _RequestHandler(BaseHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Security-Policy", (
+            "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
+            "frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+        ))
         super().end_headers()
 
     def log_message(self, format, *args):

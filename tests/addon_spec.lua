@@ -160,7 +160,9 @@ assert(#FCCDB.characters[originalKey].professions == 1)
 assert(FCCDB.characters[originalKey].professions[1].skillLineID == 165)
 function GetProfessions() return nil, nil, 3 end
 event("SKILL_LINES_CHANGED")
-assert(#FCCDB.characters[originalKey].professions == 0)
+assert(FCCDB.characters[originalKey].professions == nil)
+assert(FCCDB.characters[originalKey].professionStatus == "pending")
+assert(FCCDB.characters[originalKey].lastKnownProfessions[1].skillLineID == 165)
 GetProfessions = realGetProfessions
 event("SKILL_LINES_CHANGED")
 local before = FCCDB.characters[originalKey]
@@ -267,6 +269,86 @@ surname = "Later"
 event("PLAYER_ENTERING_WORLD")
 assert(countCharacters() == 1 and characterKey("Ready", "Later"))
 assert(obsoleteCalls == 0, "Identity must not query GUID or realm")
+
+-- A trained character can temporarily report no slots or rested data on login.
+-- A successful timed capture must not require a profession event or manual scan.
+local previousRested = GetXPExhaustion
+local retries, afterCalls = {}, 0
+C_Timer = { After = function(delay, callback)
+    assert(delay > 0)
+    afterCalls = afterCalls + 1
+    retries[#retries + 1] = callback
+end }
+local function fireNextRetry()
+    local callback = assert(table.remove(retries, 1))
+    callback()
+end
+FCCDB, firstName, surname = nil, "Timer", "Original"
+hasProf = true
+GetProfessions = realGetProfessions
+GetXPExhaustion = function() return 125 end
+startAddon()
+local timerKey = characterKey("Timer", "Original")
+assert(#retries == 0 and FCCDB.characters[timerKey].restedXP == 125)
+local knownAt = FCCDB.characters[timerKey].capturedAt
+event("PLAYER_LOGOUT")
+local originalTime = time
+time = function() return knownAt + 10 end
+GetProfessions = function() return nil, nil end
+GetXPExhaustion = function() end
+startAddon()
+event("PLAYER_ENTERING_WORLD")
+assert(#retries == 1 and afterCalls == 1, "Login and world must not start overlapping retries")
+assert(FCCDB.characters[timerKey].professionStatus == "pending")
+assert(FCCDB.characters[timerKey].lastKnownProfessionsAt == knownAt)
+assert(#FCCDB.characters[timerKey].lastKnownProfessions == 2)
+assert(FCCDB.characters[timerKey].restedXP == nil)
+fireNextRetry()
+assert(#retries == 1 and afterCalls == 2)
+assert(FCCDB.characters[timerKey].lastKnownProfessionsAt == knownAt, "Pending retry must not re-date old data")
+GetProfessions = realGetProfessions
+GetXPExhaustion = function() return 0 end
+fireNextRetry()
+assert(#retries == 0, "Zero rested XP is a successful observation")
+assert(FCCDB.characters[timerKey].professionStatus == "ok" and #FCCDB.characters[timerKey].professions == 2)
+assert(FCCDB.characters[timerKey].restedXP == 0 and FCCDB.characters[timerKey].lastKnownProfessions == nil)
+event("PLAYER_LOGOUT")
+
+-- Persistent unavailability produces a bounded chain and never invents or cross-copies data.
+surname = "Other"
+GetProfessions = function() return nil, nil end
+GetXPExhaustion = function() end
+local countBefore = afterCalls
+event("PLAYER_LOGIN")
+local timerAltKey = characterKey("Timer", "Other")
+assert(timerAltKey ~= timerKey and FCCDB.characters[timerAltKey].lastKnownProfessions == nil)
+fireNextRetry()
+fireNextRetry()
+fireNextRetry()
+assert(#retries == 0 and afterCalls-countBefore == 3)
+event("PLAYER_ENTERING_WORLD")
+assert(#retries == 0, "Later world events cannot restart the chain")
+event("PLAYER_LOGOUT")
+
+-- A queued callback from an earlier login cannot write after logout or into another login.
+event("PLAYER_LOGIN")
+event("PLAYER_LOGOUT")
+local altLoggedOut = FCCDB.characters[timerAltKey]
+surname = "New"
+GetProfessions = realGetProfessions
+GetXPExhaustion = function() return 0 end
+event("PLAYER_LOGIN")
+local newTimerKey = characterKey("Timer", "New")
+local newRow = FCCDB.characters[newTimerKey]
+fireNextRetry()
+assert(FCCDB.characters[timerAltKey] == altLoggedOut and FCCDB.characters[newTimerKey] == newRow)
+assert(#retries == 0)
+event("PLAYER_LOGOUT")
+C_Timer = nil
+GetXPExhaustion = previousRested
+time = originalTime
+hasProf = false
+firstName, surname = "Ready", "Later"
 
 local oldRow = { name = "Ready Later", level = 55 }
 local oldCharacters = { ["Player-legacy-synthetic"] = oldRow }

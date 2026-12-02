@@ -3,6 +3,8 @@ local ADDON = ...
 local VERSION, SCHEMA = "0.1.1", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
+local loginGeneration, startupRetryStarted = 0, false
+local startupRetryDelays = {0.25, 1, 3}
 local function say(s) print("|cffd9bc79FCC|r: " .. s) end
 local function isSecret(v)
     return type(issecretvalue) == "function" and issecretvalue(v)
@@ -74,6 +76,9 @@ end
 local function professions()
     local ok,p1,p2 = read(primarySlots)
     if not ok or type(GetProfessionInfo) ~= "function" then return nil,"unavailable" end
+    -- On Forever these slots can both be nil before character data arrives.
+    -- There is no verified signal that distinguishes that from an untrained character.
+    if p1 == nil and p2 == nil then return nil,"pending" end
     local result = {}
     for i=1,2 do
         local p = p1
@@ -111,11 +116,37 @@ local function snapshot(identity)
     -- Keep the last known professions separately if the API is not ready.
     local previous=FCCDB.characters[identity.key]
     if profs==nil and type(previous)=="table" then
-        row.lastKnownProfessions=previous.professions or previous.lastKnownProfessions
-        row.lastKnownProfessionsAt=previous.professions and previous.capturedAt or previous.lastKnownProfessionsAt
+        if type(previous.professions)=="table" and #previous.professions>0 then
+            row.lastKnownProfessions=previous.professions
+            row.lastKnownProfessionsAt=previous.capturedAt
+        elseif type(previous.lastKnownProfessions)=="table" and #previous.lastKnownProfessions>0 then
+            row.lastKnownProfessions=previous.lastKnownProfessions
+            row.lastKnownProfessionsAt=previous.lastKnownProfessionsAt
+        end
     end
     FCCDB.characters[identity.key]=row
     return true,row
+end
+local function captureStartup()
+    local ok,row = snapshot(characterIdentity())
+    return ok and row.professionStatus=="ok" and row.restedXP~=nil
+end
+local function retryStartup(generation, attempt)
+    if generation~=loginGeneration or not ready or not loggedIn then return end
+    local delay = startupRetryDelays[attempt]
+    local after = type(C_Timer)=="table" and C_Timer.After
+    if not delay or type(after)~="function" then return end
+    -- Some client builds may not expose a working optional timer.
+    pcall(after,delay,function()
+        if generation~=loginGeneration or not ready or not loggedIn then return end
+        if not captureStartup() then retryStartup(generation,attempt+1) end
+    end)
+end
+local function onStartupEvent()
+    if not captureStartup() and not startupRetryStarted then
+        startupRetryStarted=true
+        retryStartup(loginGeneration,1)
+    end
 end
 local function init()
     if FCCDB==nil then FCCDB={schemaVersion=SCHEMA,characters={}} end
@@ -143,11 +174,16 @@ frame:SetScript("OnEvent",function(_,event,arg)
     if event=="ADDON_LOADED" then
         if arg==ADDON then init() end
     elseif event=="PLAYER_LOGIN" then
+        loginGeneration=loginGeneration+1
+        startupRetryStarted=false
         loggedIn=true
-        if ready then snapshot(characterIdentity()) end
+        if ready then onStartupEvent() end
     elseif event=="PLAYER_LOGOUT" then
+        loginGeneration=loginGeneration+1
         if ready and loggedIn then snapshot(characterIdentity()) end
         loggedIn=false
+    elseif event=="PLAYER_ENTERING_WORLD" then
+        if ready and loggedIn then onStartupEvent() end
     elseif ready and loggedIn and (event~="PLAYER_XP_UPDATE" or plain(arg)=="player") then
         snapshot(characterIdentity())
     end
