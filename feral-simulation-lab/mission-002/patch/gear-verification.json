@@ -1,0 +1,541 @@
+{
+  "fresh": [
+    {
+      "id": 8176,
+      "name": "Nightscape Headband",
+      "phase": 1,
+      "reqLvl": 36,
+      "type": 1
+    },
+    {
+      "id": 260171,
+      "name": "Timbermaw Prayer Beads",
+      "phase": 1,
+      "type": 2
+    },
+    {
+      "id": 252556,
+      "name": "Wicked Leather Shoulders",
+      "phase": 1,
+      "reqLvl": 54,
+      "type": 3
+    },
+    {
+      "id": 13109,
+      "name": "Blackflame Cape",
+      "phase": 1,
+      "reqLvl": 44,
+      "type": 4
+    },
+    {
+      "id": 15085,
+      "name": "Wicked Leather Armor",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 5
+    },
+    {
+      "id": 15084,
+      "name": "Wicked Leather Bracers",
+      "phase": 1,
+      "reqLvl": 48,
+      "type": 6
+    },
+    {
+      "id": 15083,
+      "name": "Wicked Leather Gauntlets",
+      "phase": 1,
+      "reqLvl": 47,
+      "type": 7
+    },
+    {
+      "id": 15088,
+      "name": "Wicked Leather Belt",
+      "phase": 1,
+      "reqLvl": 55,
+      "type": 8
+    },
+    {
+      "id": 15087,
+      "name": "Wicked Leather Pants",
+      "phase": 1,
+      "reqLvl": 53,
+      "type": 9
+    },
+    {
+      "id": 252479,
+      "name": "Wicked Leather Boots",
+      "phase": 1,
+      "reqLvl": 52,
+      "type": 10
+    },
+    {
+      "id": 13096,
+      "name": "Band of the Hierophant",
+      "phase": 1,
+      "reqLvl": 55,
+      "type": 11
+    },
+    {
+      "id": 6693,
+      "name": "Agamaggan's Clutch",
+      "phase": 1,
+      "reqLvl": 30,
+      "type": 11
+    },
+    {
+      "id": 17774,
+      "name": "Mark of the Chosen",
+      "phase": 1,
+      "type": 12
+    },
+    {
+      "id": 9651,
+      "name": "Gryphon Rider's Stormhammer",
+      "phase": 1,
+      "type": 13,
+      "weaponType": 4
+    }
+  ],
+  "dungeon": [
+    {
+      "id": 12587,
+      "name": "Eye of Rend",
+      "phase": 1,
+      "reqLvl": 58,
+      "type": 1
+    },
+    {
+      "id": 15411,
+      "name": "Mark of Fordring",
+      "phase": 1,
+      "type": 2
+    },
+    {
+      "id": 252556,
+      "name": "Wicked Leather Shoulders",
+      "phase": 1,
+      "reqLvl": 54,
+      "type": 3
+    },
+    {
+      "id": 13340,
+      "name": "Cape of the Black Baron",
+      "phase": 1,
+      "reqLvl": 58,
+      "type": 4
+    },
+    {
+      "id": 252484,
+      "name": "Timbermaw Tunic",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 5
+    },
+    {
+      "id": 270124,
+      "name": "Warpwood Bracers",
+      "phase": 1,
+      "type": 6
+    },
+    {
+      "id": 15063,
+      "name": "Devilsaur Gauntlets",
+      "phase": 1,
+      "reqLvl": 53,
+      "type": 7
+    },
+    {
+      "id": 13252,
+      "name": "Cloudrunner Girdle",
+      "phase": 1,
+      "reqLvl": 55,
+      "type": 8
+    },
+    {
+      "id": 15062,
+      "name": "Devilsaur Leggings",
+      "phase": 1,
+      "reqLvl": 55,
+      "type": 9
+    },
+    {
+      "id": 12553,
+      "name": "Swiftwalker Boots",
+      "phase": 1,
+      "reqLvl": 54,
+      "type": 10
+    },
+    {
+      "id": 18500,
+      "name": "Tarnished Elven Ring",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 11
+    },
+    {
+      "id": 17713,
+      "name": "Blackstone Ring",
+      "phase": 1,
+      "reqLvl": 49,
+      "type": 11
+    },
+    {
+      "id": 13965,
+      "name": "Blackhand's Breadth",
+      "phase": 1,
+      "type": 12
+    },
+    {
+      "id": 22321,
+      "name": "Heart of Wyrmthalak",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 12
+    },
+    {
+      "id": 18420,
+      "name": "Bonecrusher",
+      "phase": 1,
+      "type": 13,
+      "weaponType": 4
+    },
+    {
+      "id": 22397,
+      "name": "Idol of Ferocity",
+      "phase": 1,
+      "reqLvl": 52,
+      "type": 14
+    }
+  ],
+  "easy": [
+    {
+      "id": 12587,
+      "name": "Eye of Rend",
+      "phase": 1,
+      "reqLvl": 58,
+      "type": 1
+    },
+    {
+      "id": 15411,
+      "name": "Mark of Fordring",
+      "phase": 1,
+      "type": 2
+    },
+    {
+      "id": 252556,
+      "name": "Wicked Leather Shoulders",
+      "phase": 1,
+      "reqLvl": 54,
+      "type": 3
+    },
+    {
+      "id": 13340,
+      "name": "Cape of the Black Baron",
+      "phase": 1,
+      "reqLvl": 58,
+      "type": 4
+    },
+    {
+      "id": 252484,
+      "name": "Timbermaw Tunic",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 5
+    },
+    {
+      "id": 270124,
+      "name": "Warpwood Bracers",
+      "phase": 1,
+      "type": 6
+    },
+    {
+      "id": 19049,
+      "name": "Timbermaw Brawlers",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 7
+    },
+    {
+      "id": 272396,
+      "name": "Shifter's Belt",
+      "phase": 1,
+      "reqLvl": 60,
+      "type": 8
+    },
+    {
+      "id": 15065,
+      "name": "Warbear Woolies",
+      "phase": 1,
+      "reqLvl": 52,
+      "type": 9
+    },
+    {
+      "id": 12553,
+      "name": "Swiftwalker Boots",
+      "phase": 1,
+      "reqLvl": 54,
+      "type": 10
+    },
+    {
+      "id": 18500,
+      "name": "Tarnished Elven Ring",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 11
+    },
+    {
+      "id": 272408,
+      "name": "Cutthroat's Signet",
+      "phase": 1,
+      "reqLvl": 60,
+      "type": 11
+    },
+    {
+      "id": 13965,
+      "name": "Blackhand's Breadth",
+      "phase": 1,
+      "type": 12
+    },
+    {
+      "id": 22321,
+      "name": "Heart of Wyrmthalak",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 12
+    },
+    {
+      "id": 18420,
+      "name": "Bonecrusher",
+      "phase": 1,
+      "type": 13,
+      "weaponType": 4
+    },
+    {
+      "id": 220606,
+      "name": "Idol of the Dream",
+      "phase": 1,
+      "reqLvl": 55,
+      "type": 14
+    }
+  ],
+  "no-pvp": [
+    {
+      "id": 226792,
+      "name": "Feralheart Cap",
+      "phase": 1,
+      "type": 1
+    },
+    {
+      "id": 19491,
+      "name": "Amulet of the Darkmoon",
+      "phase": 1,
+      "reqLvl": 60,
+      "type": 2
+    },
+    {
+      "id": 226790,
+      "name": "Feralheart Epaulets",
+      "phase": 1,
+      "type": 3
+    },
+    {
+      "id": 13340,
+      "name": "Cape of the Black Baron",
+      "phase": 1,
+      "reqLvl": 58,
+      "type": 4
+    },
+    {
+      "id": 252484,
+      "name": "Timbermaw Tunic",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 5
+    },
+    {
+      "id": 226788,
+      "name": "Feralheart Bands",
+      "phase": 1,
+      "type": 6
+    },
+    {
+      "id": 19049,
+      "name": "Timbermaw Brawlers",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 7
+    },
+    {
+      "id": 272396,
+      "name": "Shifter's Belt",
+      "phase": 1,
+      "reqLvl": 60,
+      "type": 8
+    },
+    {
+      "id": 15065,
+      "name": "Warbear Woolies",
+      "phase": 1,
+      "reqLvl": 52,
+      "type": 9
+    },
+    {
+      "id": 226794,
+      "name": "Feralheart Walkers",
+      "phase": 1,
+      "type": 10
+    },
+    {
+      "id": 18500,
+      "name": "Tarnished Elven Ring",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 11
+    },
+    {
+      "id": 272408,
+      "name": "Cutthroat's Signet",
+      "phase": 1,
+      "reqLvl": 60,
+      "type": 11
+    },
+    {
+      "id": 13965,
+      "name": "Blackhand's Breadth",
+      "phase": 1,
+      "type": 12
+    },
+    {
+      "id": 280065,
+      "name": "Behemoth Bones",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 12
+    },
+    {
+      "id": 18420,
+      "name": "Bonecrusher",
+      "phase": 1,
+      "type": 13,
+      "weaponType": 4
+    },
+    {
+      "id": 220606,
+      "name": "Idol of the Dream",
+      "phase": 1,
+      "reqLvl": 55,
+      "type": 14
+    }
+  ],
+  "prebis": [
+    {
+      "id": 226792,
+      "name": "Feralheart Cap",
+      "phase": 1,
+      "type": 1
+    },
+    {
+      "id": 19491,
+      "name": "Amulet of the Darkmoon",
+      "phase": 1,
+      "reqLvl": 60,
+      "type": 2
+    },
+    {
+      "id": 226790,
+      "name": "Feralheart Epaulets",
+      "phase": 1,
+      "type": 3
+    },
+    {
+      "id": 13340,
+      "name": "Cape of the Black Baron",
+      "phase": 1,
+      "reqLvl": 58,
+      "type": 4
+    },
+    {
+      "id": 252484,
+      "name": "Timbermaw Tunic",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 5
+    },
+    {
+      "id": 226788,
+      "name": "Feralheart Bands",
+      "phase": 1,
+      "type": 6
+    },
+    {
+      "id": 19049,
+      "name": "Timbermaw Brawlers",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 7
+    },
+    {
+      "id": 272396,
+      "name": "Shifter's Belt",
+      "phase": 1,
+      "reqLvl": 60,
+      "type": 8
+    },
+    {
+      "id": 15065,
+      "name": "Warbear Woolies",
+      "phase": 1,
+      "reqLvl": 52,
+      "type": 9
+    },
+    {
+      "id": 226794,
+      "name": "Feralheart Walkers",
+      "phase": 1,
+      "type": 10
+    },
+    {
+      "id": 19325,
+      "name": "Don Julio's Band",
+      "phase": 1,
+      "reqLvl": 55,
+      "type": 11
+    },
+    {
+      "id": 272408,
+      "name": "Cutthroat's Signet",
+      "phase": 1,
+      "reqLvl": 60,
+      "type": 11
+    },
+    {
+      "id": 13965,
+      "name": "Blackhand's Breadth",
+      "phase": 1,
+      "type": 12
+    },
+    {
+      "id": 280065,
+      "name": "Behemoth Bones",
+      "phase": 1,
+      "reqLvl": 56,
+      "type": 12
+    },
+    {
+      "id": 19323,
+      "name": "The Unstoppable Force",
+      "phase": 1,
+      "reqLvl": 55,
+      "type": 13,
+      "weaponType": 4
+    },
+    {
+      "id": 220606,
+      "name": "Idol of the Dream",
+      "phase": 1,
+      "reqLvl": 55,
+      "type": 14
+    }
+  ]
+}

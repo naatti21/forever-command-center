@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "stage": "artifact-integrity",
+  "runs": 1947,
+  "iterations": 2650000,
+  "count_by_iterations": {
+    "1000": 1910,
+    "20000": 37
+  },
+  "table_row_counts": {
+    "talent-rank-values.csv": 485,
+    "talent-swap-values.csv": 485,
+    "talent-synergies.csv": 18,
+    "talent-synergies-confirmed.csv": 2,
+    "talent-gear-scaling.csv": 100,
+    "builder-ranking.csv": 144,
+    "builder-confirmation.csv": 8,
+    "encounter-sensitivity.csv": 84,
+    "encounter-talent-sensitivity.csv": 72,
+    "utility-confirmation.csv": 2
+  },
+  "timing_log_runs": 37,
+  "warnings": []
+}

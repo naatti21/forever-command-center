@@ -1,0 +1,26 @@
+{
+  "druid": {
+    "old_build": "1.60.1.71091",
+    "new_build": "1.60.1.71091",
+    "old_marker": 114408,
+    "new_marker": 114408
+  },
+  "racials": {
+    "old_build": "1.60.1.71091",
+    "new_build": "1.60.1.71091",
+    "old_marker": 114405,
+    "new_marker": 114405
+  },
+  "items": {
+    "old_build": "1.60.1.71139",
+    "new_build": "1.60.1.71139",
+    "old_marker": 114497,
+    "new_marker": 114510
+  },
+  "shared": {
+    "old_build": "1.60.1.71091",
+    "new_build": "1.60.1.71091",
+    "old_marker": 114405,
+    "new_marker": 114405
+  }
+}

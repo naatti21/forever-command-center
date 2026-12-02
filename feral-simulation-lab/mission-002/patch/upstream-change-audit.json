@@ -1,0 +1,24 @@
+{
+  "status": "ahead",
+  "ahead_by": 3,
+  "commits": [
+    {
+      "sha": "b4c4d4b4df6d5fbde111c8ab71c8b2b85fc543e3",
+      "summary": "[Shaman] Register every rank of Fire Nova"
+    },
+    {
+      "sha": "49f3f8025365c2025979072401e701271dc8c899",
+      "summary": "[Shaman] Review: Fire Nova joins the every-rank comment, the test tells the ranks' hits apart"
+    },
+    {
+      "sha": "2e0866ad8849a654df00ad19689745305d4e33c0",
+      "summary": "Merge pull request #1350 from wowsims/shaman/fire-nova-ranks"
+    }
+  ],
+  "files": [
+    "sim/shaman/fire_totems.go",
+    "sim/shaman/shaman.go",
+    "sim/shaman/shaman_test.go",
+    "sim/siml/names.json"
+  ]
+}

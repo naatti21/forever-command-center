@@ -1,0 +1,146 @@
+[
+  {
+    "gear": "fresh",
+    "facing": "rear",
+    "shred_rank": 0,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "fresh",
+    "facing": "rear",
+    "shred_rank": 1,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "fresh",
+    "facing": "rear",
+    "shred_rank": 2,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "fresh",
+    "facing": "rear",
+    "shred_rank": 3,
+    "apl": "shred"
+  },
+  {
+    "gear": "dungeon",
+    "facing": "rear",
+    "shred_rank": 0,
+    "apl": "bleed"
+  },
+  {
+    "gear": "dungeon",
+    "facing": "rear",
+    "shred_rank": 1,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "dungeon",
+    "facing": "rear",
+    "shred_rank": 2,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "dungeon",
+    "facing": "rear",
+    "shred_rank": 3,
+    "apl": "shred"
+  },
+  {
+    "gear": "easy",
+    "facing": "rear",
+    "shred_rank": 0,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "easy",
+    "facing": "rear",
+    "shred_rank": 1,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "easy",
+    "facing": "rear",
+    "shred_rank": 2,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "easy",
+    "facing": "rear",
+    "shred_rank": 3,
+    "apl": "bleed"
+  },
+  {
+    "gear": "no-pvp",
+    "facing": "rear",
+    "shred_rank": 0,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "no-pvp",
+    "facing": "rear",
+    "shred_rank": 1,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "no-pvp",
+    "facing": "rear",
+    "shred_rank": 2,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "no-pvp",
+    "facing": "rear",
+    "shred_rank": 3,
+    "apl": "bleed"
+  },
+  {
+    "gear": "prebis",
+    "facing": "rear",
+    "shred_rank": 0,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "prebis",
+    "facing": "rear",
+    "shred_rank": 1,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "prebis",
+    "facing": "rear",
+    "shred_rank": 2,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "prebis",
+    "facing": "rear",
+    "shred_rank": 3,
+    "apl": "bleed"
+  },
+  {
+    "gear": "prebis",
+    "facing": "front",
+    "shred_rank": 0,
+    "apl": "adaptive"
+  },
+  {
+    "gear": "prebis",
+    "facing": "front",
+    "shred_rank": 1,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "prebis",
+    "facing": "front",
+    "shred_rank": 2,
+    "apl": "clearcast-shred"
+  },
+  {
+    "gear": "prebis",
+    "facing": "front",
+    "shred_rank": 3,
+    "apl": "clearcast-shred"
+  }
+]

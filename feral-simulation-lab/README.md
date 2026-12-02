@@ -47,3 +47,7 @@ Yksittäisen koneellisesti luettavan pyynnön voi ajaa komennolla `python3 scrip
 `summary.json` kantaa `schema_version: 1` -version, engine- ja gear-datan jäljitettävyyden, request- ja result-tarkistussummat, DPS:n sekä sen epävarmuuden. Se sisältää koko ajopyynnön ja resource-aggregaatit per iteraatio. Vastaava CSV sisältää gear-, APL-, buffs/debuffs-, encounter- ja resource-JSON-kentät. Pidä `run_id` yhdessä vaihehakemiston kanssa tai tunnista ajo `request_sha256` ja `binary_sha256` -kentillä. Vertailutaulukoiden epävarmuus on 95 %:n normaalilikiarvo vertailukelpoisten seedien paritetuista DPS-eroista. Yksittäisen ajon 95 %:n väli on `mean ± 1.96 × SD / sqrt(n)`.
 
 Jaettu ZIP sisältää lähdeskriptit, profiilit ja ajotulokset. Setup rakentaa CLI:n paikallisesti ja lataa upstreamin työkalut. Upstreamin datan ja APL:n lisenssi on MIT. Käännöksen mukana käytetty upstream-lisenssi on [UPSTREAM_LICENSE](UPSTREAM_LICENSE).
+
+## Mission 002
+
+[Dynamic Talent Value Engine](mission-002/TALENT_RESEARCH.md) sisältää oman engine-lukon, pistekohtaiset talent- ja swap-arvot, synergiat, APL- ja encounter-vertailut sekä 51 pisteen build-haun.

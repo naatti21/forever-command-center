@@ -1,0 +1,1071 @@
+[
+  {
+    "key": "starlightWrath",
+    "name": "Starlight Wrath",
+    "tree": "Balance",
+    "tier": 1,
+    "max_rank": 5,
+    "prerequisite": null,
+    "spell_id": 16814,
+    "definition_id": 134384,
+    "researched": true,
+    "game_tooltip": "Reduces the cast time of your Wrath and Starfire spells by $/1000;S1 sec and the Mana cost of your Wrath spell by $s2%.",
+    "rank_effects": {
+      "0": {
+        "1": -100,
+        "2": -200,
+        "3": -300,
+        "4": -400,
+        "5": -500
+      },
+      "1": {
+        "1": -10,
+        "2": -20,
+        "3": -30,
+        "4": -40,
+        "5": -50
+      }
+    }
+  },
+  {
+    "key": "genesis",
+    "name": "Genesis",
+    "tree": "Balance",
+    "tier": 1,
+    "max_rank": 5,
+    "prerequisite": null,
+    "spell_id": 1223081,
+    "definition_id": 134385,
+    "researched": true,
+    "game_tooltip": "Increases the periodic damage and healing done by your spells and abilities by $s1%.",
+    "rank_effects": {
+      "0": {
+        "1": 2,
+        "2": 4,
+        "3": 6,
+        "4": 8,
+        "5": 10
+      },
+      "1": {
+        "1": 2,
+        "2": 4,
+        "3": 6,
+        "4": 8,
+        "5": 10
+      }
+    }
+  },
+  {
+    "key": "moonglow",
+    "name": "Moonglow",
+    "tree": "Balance",
+    "tier": 2,
+    "max_rank": 3,
+    "prerequisite": null,
+    "spell_id": 16845,
+    "definition_id": 134386,
+    "researched": true,
+    "game_tooltip": "Reduces the Mana cost of your damaging spells by $s1%.",
+    "rank_effects": {
+      "0": {
+        "1": -8,
+        "2": -17,
+        "3": -25
+      }
+    }
+  },
+  {
+    "key": "moonAndStars",
+    "name": "Moon and Stars",
+    "tree": "Balance",
+    "tier": 2,
+    "max_rank": 2,
+    "prerequisite": null,
+    "spell_id": 16821,
+    "definition_id": 134392,
+    "researched": true,
+    "game_tooltip": "Increases the damage and critical strike chance of your Moonfire spell by $s1% and gives your Starfire spell a $s4% chance not to lose casting time from taking damage.",
+    "rank_effects": {
+      "0": {
+        "1": 5,
+        "2": 10
+      },
+      "1": {
+        "1": 5,
+        "2": 10
+      },
+      "2": {
+        "1": 5,
+        "2": 10
+      },
+      "3": {
+        "1": 50,
+        "2": 100
+      }
+    }
+  },
+  {
+    "key": "naturesMajesty",
+    "name": "Nature's Majesty",
+    "tree": "Balance",
+    "tier": 2,
+    "max_rank": 2,
+    "prerequisite": null,
+    "spell_id": 1223082,
+    "definition_id": 134388,
+    "researched": true,
+    "game_tooltip": "Increases your critical strike chance with spells and melee attacks by $s1%.",
+    "rank_effects": {
+      "0": {
+        "1": 2,
+        "2": 4
+      }
+    }
+  },
+  {
+    "key": "naturesReach",
+    "name": "Nature's Reach",
+    "tree": "Balance",
+    "tier": 2,
+    "max_rank": 2,
+    "prerequisite": null,
+    "spell_id": 16819,
+    "definition_id": 134390,
+    "researched": true,
+    "game_tooltip": "Increases the range of your offensive Balance spells by $m1% and improves your chance to hit by $m2%.",
+    "rank_effects": {
+      "0": {
+        "1": 10,
+        "2": 20
+      },
+      "1": {
+        "1": 2,
+        "2": 4
+      },
+      "2": {
+        "1": 2,
+        "2": 4
+      }
+    }
+  },
+  {
+    "key": "improvedEntanglingRoots",
+    "name": "Improved Entangling Roots",
+    "tree": "Balance",
+    "tier": 3,
+    "max_rank": 3,
+    "prerequisite": null,
+    "spell_id": 16918,
+    "definition_id": 134387,
+    "researched": false,
+    "game_tooltip": "Increases the damage done by your Entangling Roots spell by $m1%, and its victims can take up to $m1% more damage without interrupting the effect.",
+    "rank_effects": {
+      "0": {
+        "1": 25,
+        "2": 50,
+        "3": 75
+      }
+    }
+  },
+  {
+    "key": "naturesSplendor",
+    "name": "Nature's Splendor",
+    "tree": "Balance",
+    "tier": 3,
+    "max_rank": 1,
+    "prerequisite": "naturesMajesty",
+    "spell_id": 1223083,
+    "definition_id": 134389,
+    "researched": true,
+    "game_tooltip": "Increases the duration of your Moonfire and Rejuvenation spells by ${$m1/1000} sec, your Regrowth spell by ${$m2/1000} sec, and your Insect Swarm spell by ${$m3/1000} sec.",
+    "rank_effects": {}
+  },
+  {
+    "key": "insectSwarm",
+    "name": "Insect Swarm",
+    "tree": "Balance",
+    "tier": 4,
+    "max_rank": 1,
+    "prerequisite": null,
+    "spell_id": 5570,
+    "definition_id": 134391,
+    "researched": false,
+    "game_tooltip": "The enemy target is swarmed by insects, decreasing their chance to hit with attacks by $s2% and causing $o1 Nature damage over $d.",
+    "rank_effects": {}
+  },
+  {
+    "key": "vengeance",
+    "name": "Vengeance",
+    "tree": "Balance",
+    "tier": 4,
+    "max_rank": 5,
+    "prerequisite": "moonAndStars",
+    "spell_id": 16909,
+    "definition_id": 134393,
+    "researched": false,
+    "game_tooltip": "Increases the critical strike damage bonus of your Arcane and Nature spells by $m1%.",
+    "rank_effects": {
+      "0": {
+        "1": 20,
+        "2": 40,
+        "3": 60,
+        "4": 80,
+        "5": 100
+      }
+    }
+  },
+  {
+    "key": "improvedStarfire",
+    "name": "Improved Starfire",
+    "tree": "Balance",
+    "tier": 4,
+    "max_rank": 2,
+    "prerequisite": null,
+    "spell_id": 16850,
+    "definition_id": 134394,
+    "researched": false,
+    "game_tooltip": "Your Starfire spell has a $s2% chance to stun its target for $16922d.\r\n",
+    "rank_effects": {
+      "0": {
+        "1": -100,
+        "2": -200,
+        "3": -300,
+        "4": -400,
+        "5": -500
+      },
+      "1": {
+        "1": 8,
+        "2": 15
+      }
+    }
+  },
+  {
+    "key": "overgrowth",
+    "name": "Overgrowth",
+    "tree": "Balance",
+    "tier": 5,
+    "max_rank": 2,
+    "prerequisite": null,
+    "spell_id": 17245,
+    "definition_id": 142590,
+    "researched": false,
+    "game_tooltip": "Increases the maximum number of targets you may have affected by Entangling Roots by $s1.",
+    "rank_effects": {
+      "0": {
+        "1": 1,
+        "2": 2
+      }
+    }
+  },
+  {
+    "key": "naturesGrace",
+    "name": "Nature's Grace",
+    "tree": "Balance",
+    "tier": 5,
+    "max_rank": 1,
+    "prerequisite": null,
+    "spell_id": 16880,
+    "definition_id": 134395,
+    "researched": false,
+    "game_tooltip": "All non-periodic spell criticals grace you with a blessing of nature, increasing your spellcasting speed and reducing your global cooldown by $m1% for $16886d.",
+    "rank_effects": {}
+  },
+  {
+    "key": "eclipse",
+    "name": "Eclipse",
+    "tree": "Balance",
+    "tier": 5,
+    "max_rank": 3,
+    "prerequisite": null,
+    "spell_id": 408248,
+    "definition_id": 134396,
+    "researched": false,
+    "game_tooltip": "Increases the critical strike chance of your Wrath spell by $s5%, and your Wrath spell reduces the cast time of your next $s3 Starfire spells by ${$m2/-1000}.2 sec. Stores up to $408255u charges. Lasts $408255d.",
+    "rank_effects": {
+      "0": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "1": {
+        "1": -170,
+        "2": -330,
+        "3": -500
+      },
+      "2": {
+        "1": 2,
+        "2": 2,
+        "3": 2
+      },
+      "3": {
+        "1": 7,
+        "2": 13,
+        "3": 20
+      },
+      "4": {
+        "1": 7,
+        "2": 13,
+        "3": 20
+      }
+    }
+  },
+  {
+    "key": "dreamstate",
+    "name": "Dreamstate",
+    "tree": "Balance",
+    "tier": 6,
+    "max_rank": 5,
+    "prerequisite": null,
+    "spell_id": 408258,
+    "definition_id": 134397,
+    "researched": false,
+    "game_tooltip": "When you cast Innervate on a target other than yourself, you gain $s1% of the effect as well.",
+    "rank_effects": {
+      "0": {
+        "1": 20,
+        "2": 40,
+        "3": 60,
+        "4": 80,
+        "5": 100
+      }
+    }
+  },
+  {
+    "key": "moonkinForm",
+    "name": "Moonkin Form",
+    "tree": "Balance",
+    "tier": 7,
+    "max_rank": 1,
+    "prerequisite": null,
+    "spell_id": 24858,
+    "definition_id": 134398,
+    "researched": false,
+    "game_tooltip": "Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by $24905s4%, Omen of Clarity's chance to trigger by $s5%, Armor contribution from items by $24905s1%, and all party or raid members within $24907a1 yards have their Critical Strike chance increased by $24907s1%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\r\n\r\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects.",
+    "rank_effects": {}
+  },
+  {
+    "key": "ferocity",
+    "name": "Ferocity",
+    "tree": "Feral Combat",
+    "tier": 1,
+    "max_rank": 5,
+    "prerequisite": null,
+    "spell_id": 16934,
+    "definition_id": 134399,
+    "researched": true,
+    "game_tooltip": "Reduces the cost of your Maul, Primal Bite, Swipe, Claw, and Rake abilities by $/10;s1 Rage or Energy.",
+    "rank_effects": {
+      "0": {
+        "1": -10,
+        "2": -20,
+        "3": -30,
+        "4": -40,
+        "5": -50
+      },
+      "1": {
+        "1": -1,
+        "2": -2,
+        "3": -3,
+        "4": -4,
+        "5": -5
+      }
+    }
+  },
+  {
+    "key": "furor",
+    "name": "Furor",
+    "tree": "Feral Combat",
+    "tier": 1,
+    "max_rank": 5,
+    "prerequisite": null,
+    "spell_id": 17056,
+    "definition_id": 134400,
+    "researched": true,
+    "game_tooltip": "Gives you a $m1% chance to gain $/10;17057s1 Rage when shapeshifting into Bear Form or Dire Bear Form. Shapeshifting into Cat Form restores ${100*($m2/100)}% of the Energy you had when last in Cat Form, plus ${10*($m2/100)} Energy per second spent outside Bear Form or Dire Bear Form, up to ${100*($m2/100)} Energy.",
+    "rank_effects": {
+      "0": {
+        "1": 20,
+        "2": 40,
+        "3": 60,
+        "4": 80,
+        "5": 100
+      },
+      "1": {
+        "1": 20,
+        "2": 40,
+        "3": 60,
+        "4": 80,
+        "5": 100
+      }
+    }
+  },
+  {
+    "key": "feralSwiftness",
+    "name": "Feral Swiftness",
+    "tree": "Feral Combat",
+    "tier": 2,
+    "max_rank": 2,
+    "prerequisite": null,
+    "spell_id": 17002,
+    "definition_id": 134404,
+    "researched": true,
+    "game_tooltip": "Increases your movement speed while in Cat Form by $m2%, and increases your chance to Dodge by $m1%.",
+    "rank_effects": {
+      "0": {
+        "1": 2,
+        "2": 4
+      },
+      "1": {
+        "1": 15,
+        "2": 30
+      }
+    }
+  },
+  {
+    "key": "feralInstinct",
+    "name": "Feral Instinct",
+    "tree": "Feral Combat",
+    "tier": 2,
+    "max_rank": 3,
+    "prerequisite": null,
+    "spell_id": 16947,
+    "definition_id": 134401,
+    "researched": true,
+    "game_tooltip": "Increases damage done by your Swipe ability by $s2% and reduces the chance enemies have to detect you while Prowling as if you were ${$m1/5} $llevel:levels; higher.",
+    "rank_effects": {
+      "0": {
+        "1": 5,
+        "2": 10,
+        "3": 15
+      },
+      "1": {
+        "1": 10,
+        "2": 20,
+        "3": 30
+      }
+    }
+  },
+  {
+    "key": "brutalImpact",
+    "name": "Brutal Impact",
+    "tree": "Feral Combat",
+    "tier": 2,
+    "max_rank": 2,
+    "prerequisite": null,
+    "spell_id": 16940,
+    "definition_id": 134402,
+    "researched": true,
+    "game_tooltip": "Increases the stun duration of your Bash and Pounce abilities by $/1000;S1 sec and reduces the cooldown of Bash by ${$m2/-1000} sec.",
+    "rank_effects": {
+      "0": {
+        "1": 500,
+        "2": 1000
+      },
+      "1": {
+        "1": -15000,
+        "2": -30000
+      }
+    }
+  },
+  {
+    "key": "thickHide",
+    "name": "Thick Hide",
+    "tree": "Feral Combat",
+    "tier": 2,
+    "max_rank": 3,
+    "prerequisite": null,
+    "spell_id": 16929,
+    "definition_id": 134403,
+    "researched": true,
+    "game_tooltip": "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain $s2 additional base Armor per level and another ${$m1/100}.2 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.",
+    "rank_effects": {
+      "0": {
+        "1": 67,
+        "2": 133,
+        "3": 200
+      },
+      "1": {
+        "1": 1,
+        "2": 2,
+        "3": 3
+      }
+    }
+  },
+  {
+    "key": "shreddingAttacks",
+    "name": "Shredding Attacks",
+    "tree": "Feral Combat",
+    "tier": 3,
+    "max_rank": 3,
+    "prerequisite": null,
+    "spell_id": 16966,
+    "definition_id": 134406,
+    "researched": true,
+    "game_tooltip": "Reduces the Energy cost of your Shred ability by $m1 and reduces the Rage cost of your Lacerate ability by ${$m2/-10}.",
+    "rank_effects": {
+      "0": {
+        "1": -6,
+        "2": -12,
+        "3": -18
+      },
+      "1": {
+        "1": -10,
+        "2": -20,
+        "3": -30
+      }
+    }
+  },
+  {
+    "key": "savageFury",
+    "name": "Savage Fury",
+    "tree": "Feral Combat",
+    "tier": 3,
+    "max_rank": 2,
+    "prerequisite": null,
+    "spell_id": 16998,
+    "definition_id": 134409,
+    "researched": true,
+    "game_tooltip": "Increases the damage caused by your Claw, Rake, Shred, Maul, and Swipe abilities by $s1%.",
+    "rank_effects": {
+      "0": {
+        "1": 5,
+        "2": 10
+      },
+      "1": {
+        "1": 5,
+        "2": 10
+      }
+    }
+  },
+  {
+    "key": "feralCharge",
+    "name": "Feral Charge",
+    "tree": "Feral Combat",
+    "tier": 3,
+    "max_rank": 1,
+    "prerequisite": null,
+    "spell_id": 1238122,
+    "definition_id": 134405,
+    "researched": true,
+    "game_tooltip": "$?a5487|a9634[|CFFFFFFFFRequires Bear Form, Dire Bear Form|R][|CFFFF2020Requires Bear Form, Dire Bear Form|R]\r\nCharge an enemy, immobilizing them and interrupting any spell they are casting for $19675d.\r\n\r\n$@spelltooltip414924",
+    "rank_effects": {}
+  },
+  {
+    "key": "sharpenedClaws",
+    "name": "Sharpened Claws",
+    "tree": "Feral Combat",
+    "tier": 3,
+    "max_rank": 2,
+    "prerequisite": null,
+    "spell_id": 16942,
+    "definition_id": 134407,
+    "researched": true,
+    "game_tooltip": "Increases your critical strike chance while in Bear Form, Dire Bear Form, or Cat Form by $s1%.",
+    "rank_effects": {
+      "0": {
+        "1": 3,
+        "2": 6
+      }
+    }
+  },
+  {
+    "key": "predatoryStrikes",
+    "name": "Predatory Strikes",
+    "tree": "Feral Combat",
+    "tier": 4,
+    "max_rank": 3,
+    "prerequisite": null,
+    "spell_id": 16972,
+    "definition_id": 134413,
+    "researched": true,
+    "game_tooltip": "Increases your melee Attack Power in Cat Form, Bear Form, and Dire Bear Form by $s1% of your level.",
+    "rank_effects": {
+      "0": {
+        "1": 50,
+        "2": 100,
+        "3": 150
+      }
+    }
+  },
+  {
+    "key": "lacerate",
+    "name": "Lacerate",
+    "tree": "Feral Combat",
+    "tier": 4,
+    "max_rank": 1,
+    "prerequisite": "savageFury",
+    "spell_id": 1328617,
+    "definition_id": 134410,
+    "researched": true,
+    "game_tooltip": "Lacerates the enemy target, making them bleed for $o1 damage over $d plus $s2% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to $u times on the same target.",
+    "rank_effects": {}
+  },
+  {
+    "key": "predatoryDiscipline",
+    "name": "Predatory Discipline",
+    "tree": "Feral Combat",
+    "tier": 4,
+    "max_rank": 1,
+    "prerequisite": null,
+    "spell_id": 1328613,
+    "definition_id": 134412,
+    "researched": true,
+    "game_tooltip": "Your Ferocious Bite ability no longer converts extra Energy into damage, but still deals extra damage based on your excess Energy.",
+    "rank_effects": {}
+  },
+  {
+    "key": "bloodFrenzy",
+    "name": "Blood Frenzy",
+    "tree": "Feral Combat",
+    "tier": 4,
+    "max_rank": 2,
+    "prerequisite": "sharpenedClaws",
+    "spell_id": 16958,
+    "definition_id": 134408,
+    "researched": true,
+    "game_tooltip": "Gives you a $m1% chance to gain an additional $/10;16959s1 Rage any time you get a critical strike while in Bear Form or Dire Bear Form. In addition, your non-periodic critical strikes from Cat Form abilities that generate Combo Points have a $m2% chance to add an additional Combo Point.",
+    "rank_effects": {
+      "0": {
+        "1": 50,
+        "2": 100
+      },
+      "1": {
+        "1": 50,
+        "2": 100
+      }
+    }
+  },
+  {
+    "key": "leaderOfThePack",
+    "name": "Leader of the Pack",
+    "tree": "Feral Combat",
+    "tier": 5,
+    "max_rank": 1,
+    "prerequisite": null,
+    "spell_id": 17007,
+    "definition_id": 134416,
+    "researched": true,
+    "game_tooltip": "While in Cat Form, Bear Form, or Dire Bear Form, the Leader of the Pack increases the Critical Strike chance of all party or raid members within $24932a1 yards by $24932s1%.",
+    "rank_effects": {}
+  },
+  {
+    "key": "naturalInstinct",
+    "name": "Natural Instinct",
+    "tree": "Feral Combat",
+    "tier": 5,
+    "max_rank": 2,
+    "prerequisite": null,
+    "spell_id": 1223242,
+    "definition_id": 134411,
+    "researched": true,
+    "game_tooltip": "Increases the critical strike damage bonus of your melee abilities by $m1% and increases your spell healing by $s2% of your Intellect.",
+    "rank_effects": {
+      "0": {
+        "1": 10,
+        "2": 20
+      },
+      "1": {
+        "1": 12,
+        "2": 25
+      }
+    }
+  },
+  {
+    "key": "rendAndTear",
+    "name": "Rend and Tear",
+    "tree": "Feral Combat",
+    "tier": 6,
+    "max_rank": 5,
+    "prerequisite": "predatoryStrikes",
+    "spell_id": 1223246,
+    "definition_id": 134414,
+    "researched": true,
+    "game_tooltip": "Increases damage done by your melee abilities on Bleeding targets by $m1%.",
+    "rank_effects": {
+      "0": {
+        "1": 3,
+        "2": 6,
+        "3": 9,
+        "4": 12,
+        "5": 15
+      }
+    }
+  },
+  {
+    "key": "naturalReaction",
+    "name": "Natural Reaction",
+    "tree": "Feral Combat",
+    "tier": 6,
+    "max_rank": 5,
+    "prerequisite": null,
+    "spell_id": 417051,
+    "definition_id": 134415,
+    "researched": true,
+    "game_tooltip": "Increases your dodge chance by $m1%, and gives you a $m2% chance to gain ${$417053m1/10} Rage each time you dodge.",
+    "rank_effects": {
+      "0": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      },
+      "1": {
+        "1": 20,
+        "2": 40,
+        "3": 60,
+        "4": 80,
+        "5": 100
+      }
+    }
+  },
+  {
+    "key": "primalBite",
+    "name": "Primal Bite",
+    "tree": "Feral Combat",
+    "tier": 7,
+    "max_rank": 1,
+    "prerequisite": "leaderOfThePack",
+    "spell_id": 407995,
+    "definition_id": 134417,
+    "researched": true,
+    "game_tooltip": "Bite the target, dealing $s2% normal damage plus $s1 and generating a high amount of threat.",
+    "rank_effects": {}
+  },
+  {
+    "key": "shiftingPower",
+    "name": "Shifting Power",
+    "tree": "Feral Combat",
+    "tier": 7,
+    "max_rank": 1,
+    "prerequisite": "predatoryDiscipline",
+    "spell_id": 1322605,
+    "definition_id": 145859,
+    "researched": true,
+    "game_tooltip": "Instantly convert $c Mana into $s2 Energy. Shifting Power's cost is reduced by effects that reduce the cost of Shapeshifting.",
+    "rank_effects": {}
+  },
+  {
+    "key": "naturesFocus",
+    "name": "Nature's Focus",
+    "tree": "Restoration",
+    "tier": 1,
+    "max_rank": 5,
+    "prerequisite": null,
+    "spell_id": 17063,
+    "definition_id": 134418,
+    "researched": true,
+    "game_tooltip": "Gives your Arcane and Nature spells a $m1% chance to not lose casting time when you take damage.",
+    "rank_effects": {
+      "0": {
+        "1": 14,
+        "2": 28,
+        "3": 42,
+        "4": 56,
+        "5": 70
+      }
+    }
+  },
+  {
+    "key": "heartOfTheWild",
+    "name": "Heart of the Wild",
+    "tree": "Restoration",
+    "tier": 1,
+    "max_rank": 5,
+    "prerequisite": null,
+    "spell_id": 17003,
+    "definition_id": 134419,
+    "researched": true,
+    "game_tooltip": "Increases your Intellect by $s1%.  In addition, while in Bear Form or Dire Bear Form your Stamina is increased by $s2% and while in Cat Form your Strength is increased by $s3%.",
+    "rank_effects": {
+      "0": {
+        "1": 2,
+        "2": 4,
+        "3": 6,
+        "4": 8,
+        "5": 10
+      },
+      "1": {
+        "1": 4,
+        "2": 8,
+        "3": 12,
+        "4": 16,
+        "5": 20
+      },
+      "2": {
+        "1": 2,
+        "2": 4,
+        "3": 6,
+        "4": 8,
+        "5": 10
+      }
+    }
+  },
+  {
+    "key": "naturalist",
+    "name": "Naturalist",
+    "tree": "Restoration",
+    "tier": 2,
+    "max_rank": 5,
+    "prerequisite": null,
+    "spell_id": 17069,
+    "definition_id": 134383,
+    "researched": true,
+    "game_tooltip": "Reduces the cast time of your Healing Touch and Wild Growth spells by $/1000;S1 sec and increases all damage you deal by $m2%.",
+    "rank_effects": {
+      "0": {
+        "1": -100,
+        "2": -200,
+        "3": -300,
+        "4": -400,
+        "5": -500
+      },
+      "1": {
+        "1": 2,
+        "2": 4,
+        "3": 6,
+        "4": 8,
+        "5": 10
+      }
+    }
+  },
+  {
+    "key": "reflection",
+    "name": "Reflection",
+    "tree": "Restoration",
+    "tier": 2,
+    "max_rank": 3,
+    "prerequisite": null,
+    "spell_id": 17106,
+    "definition_id": 134381,
+    "researched": true,
+    "game_tooltip": "Allows $s1% of your Mana regeneration to continue while casting.",
+    "rank_effects": {
+      "0": {
+        "1": 17,
+        "2": 33,
+        "3": 50
+      }
+    }
+  },
+  {
+    "key": "naturalShapeshifter",
+    "name": "Natural Shapeshifter",
+    "tree": "Restoration",
+    "tier": 2,
+    "max_rank": 3,
+    "prerequisite": null,
+    "spell_id": 16833,
+    "definition_id": 134380,
+    "researched": true,
+    "game_tooltip": "Reduces the mana cost of all shapeshifting by $s1%.",
+    "rank_effects": {
+      "0": {
+        "1": -10,
+        "2": -20,
+        "3": -30
+      }
+    }
+  },
+  {
+    "key": "subtlety",
+    "name": "Subtlety",
+    "tree": "Restoration",
+    "tier": 3,
+    "max_rank": 3,
+    "prerequisite": null,
+    "spell_id": 17118,
+    "definition_id": 134378,
+    "researched": true,
+    "game_tooltip": "Reduces the threat generated by your Nature and Arcane spells by $s1%.",
+    "rank_effects": {
+      "0": {
+        "1": -10,
+        "2": -20,
+        "3": -30
+      }
+    }
+  },
+  {
+    "key": "giftOfNature",
+    "name": "Gift of Nature",
+    "tree": "Restoration",
+    "tier": 3,
+    "max_rank": 5,
+    "prerequisite": null,
+    "spell_id": 17104,
+    "definition_id": 134377,
+    "researched": false,
+    "game_tooltip": "Increases the effect of all your healing spells by $s1%.",
+    "rank_effects": {
+      "0": {
+        "1": 2,
+        "2": 4,
+        "3": 6,
+        "4": 8,
+        "5": 10
+      },
+      "1": {
+        "1": 2,
+        "2": 4,
+        "3": 6,
+        "4": 8,
+        "5": 10
+      }
+    }
+  },
+  {
+    "key": "bloom",
+    "name": "Bloom",
+    "tree": "Restoration",
+    "tier": 3,
+    "max_rank": 1,
+    "prerequisite": null,
+    "spell_id": 1328621,
+    "definition_id": 134379,
+    "researched": false,
+    "game_tooltip": "When your Rejuvenation or Regrowth spell expires due to its duration, the target is instantly healed for an amount equal to $s1% of your Spirit. If either spell expires due to being dispelled, the target is healed for $s2% of your Spirit instead.",
+    "rank_effects": {}
+  },
+  {
+    "key": "tranquilSpirit",
+    "name": "Tranquil Spirit",
+    "tree": "Restoration",
+    "tier": 4,
+    "max_rank": 5,
+    "prerequisite": null,
+    "spell_id": 24968,
+    "definition_id": 134376,
+    "researched": false,
+    "game_tooltip": "Reduces the mana cost of your Healing Touch and Tranquility spells by $s1%.",
+    "rank_effects": {
+      "0": {
+        "1": -2,
+        "2": -4,
+        "3": -6,
+        "4": -8,
+        "5": -10
+      }
+    }
+  },
+  {
+    "key": "improvedRejuvenation",
+    "name": "Improved Rejuvenation",
+    "tree": "Restoration",
+    "tier": 4,
+    "max_rank": 3,
+    "prerequisite": null,
+    "spell_id": 17111,
+    "definition_id": 134375,
+    "researched": false,
+    "game_tooltip": "Increases the effect of your Rejuvenation spell by $s1%.",
+    "rank_effects": {
+      "0": {
+        "1": 5,
+        "2": 10,
+        "3": 15
+      }
+    }
+  },
+  {
+    "key": "swiftmend",
+    "name": "Swiftmend",
+    "tree": "Restoration",
+    "tier": 4,
+    "max_rank": 1,
+    "prerequisite": null,
+    "spell_id": 18562,
+    "definition_id": 134373,
+    "researched": false,
+    "game_tooltip": "Instantly heals a target with your active Rejuvenation or Regrowth effect for an amount equal to the full duration of the periodic effect.",
+    "rank_effects": {}
+  },
+  {
+    "key": "naturesSwiftness",
+    "name": "Nature's Swiftness",
+    "tree": "Restoration",
+    "tier": 5,
+    "max_rank": 1,
+    "prerequisite": "naturalist",
+    "spell_id": 17116,
+    "definition_id": 134382,
+    "researched": false,
+    "game_tooltip": "When activated, your next Nature spell becomes an instant cast spell.",
+    "rank_effects": {}
+  },
+  {
+    "key": "livingSpirit",
+    "name": "Living Spirit",
+    "tree": "Restoration",
+    "tier": 5,
+    "max_rank": 3,
+    "prerequisite": null,
+    "spell_id": 1309631,
+    "definition_id": 134372,
+    "researched": true,
+    "game_tooltip": "Increases your Spirit by $m1%.",
+    "rank_effects": {
+      "0": {
+        "1": 5,
+        "2": 10,
+        "3": 15
+      }
+    }
+  },
+  {
+    "key": "improvedTranquility",
+    "name": "Improved Tranquility",
+    "tree": "Restoration",
+    "tier": 5,
+    "max_rank": 2,
+    "prerequisite": null,
+    "spell_id": 17123,
+    "definition_id": 134370,
+    "researched": false,
+    "game_tooltip": "Reduces threat caused by Tranquility by $s1% and its cooldown by $m2%.",
+    "rank_effects": {
+      "0": {
+        "1": -50,
+        "2": -100
+      },
+      "1": {
+        "1": -30,
+        "2": -60
+      }
+    }
+  },
+  {
+    "key": "improvedRegrowth",
+    "name": "Improved Regrowth",
+    "tree": "Restoration",
+    "tier": 6,
+    "max_rank": 5,
+    "prerequisite": "improvedRejuvenation",
+    "spell_id": 17074,
+    "definition_id": 134374,
+    "researched": false,
+    "game_tooltip": "Increases the critical effect chance of your Regrowth spell by $s1%.",
+    "rank_effects": {
+      "0": {
+        "1": 10,
+        "2": 20,
+        "3": 30,
+        "4": 40,
+        "5": 50
+      }
+    }
+  },
+  {
+    "key": "wildGrowth",
+    "name": "Wild Growth",
+    "tree": "Restoration",
+    "tier": 7,
+    "max_rank": 1,
+    "prerequisite": "livingSpirit",
+    "spell_id": 408120,
+    "definition_id": 134371,
+    "researched": false,
+    "game_tooltip": "Heals the target and their party for $o1 over $d. Party members must be within $a1 yards of target. The amount healed is applied quickly at first, and slows down as Wild Growth reaches its full duration.",
+    "rank_effects": {}
+  }
+]

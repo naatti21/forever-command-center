@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "previous_engine": "d7a4d6760dc44264abc7cc1b43b9f0466c25f14d",
+  "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca",
+  "repeat_max_sample_delta": 0.0,
+  "old_dps": 903.9284458235766,
+  "new_dps": 903.9284458235766,
+  "delta_dps": 0.0,
+  "ci95_halfwidth": 0.0,
+  "iterations": 1000,
+  "seed": "101",
+  "binary_sha256": "92412970bbf3ee92ae8af60dc0d0a0e939b2e4528a957f631d870e840f785713"
+}

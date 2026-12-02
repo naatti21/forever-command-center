@@ -1,0 +1,13 @@
+test_cat_stamina_comes_from_both_engines (test_mission.GateTests.test_cat_stamina_comes_from_both_engines) ... ok
+test_engine_and_gate (test_mission.GateTests.test_engine_and_gate) ... ok
+test_all_rank_and_swap_ladders (test_mission.TalentTests.test_all_rank_and_swap_ladders) ... ok
+test_apl_families_and_schedules (test_mission.TalentTests.test_apl_families_and_schedules) ... ok
+test_factorial_cells_have_constant_background (test_mission.TalentTests.test_factorial_cells_have_constant_background) ... ok
+test_pairing_rejects_seed_or_sample_mismatch (test_mission.TalentTests.test_pairing_rejects_seed_or_sample_mismatch) ... ok
+test_roundtrip_anchor_and_reject_bad_tier (test_mission.TalentTests.test_roundtrip_anchor_and_reject_bad_tier) ... ok
+test_search_moves_legal_and_reproducible (test_mission.TalentTests.test_search_moves_legal_and_reproducible) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.239s
+
+OK

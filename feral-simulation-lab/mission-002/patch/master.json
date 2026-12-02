@@ -1,0 +1,136 @@
+{
+  "sha": "eaf385d96a62657790529a5002896c7fba9604ca",
+  "node_id": "C_kwDOUhxrYNoAKGVhZjM4NWQ5NmE2MjY1Nzc5MDUyOWE1MDAyODk2YzdmYmE5NjA0Y2E",
+  "commit": {
+    "author": {
+      "name": "Johan Hillerström",
+      "email": "progr@mmer.nu",
+      "date": "2026-12-02T19:37:43Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-02T19:37:43Z"
+    },
+    "message": "[Paladin] Leave the ranged attacks out of Conviction's crit (#1349)\n\n* [Paladin] Leave the ranged attacks out of Conviction's crit\n\nIn game Conviction adds no crit to Hammer of Wrath, Judgement of Righteousness or Judgement of Fury, the\npaladin's ranged-defense attacks (forever-bugs#643, EV-0249). Until that is fixed, a mod takes the talent's\ncrit back off those three spells while the melee weapon that grants it is equipped.\n\n* EV-0249: name its pull request",
+    "tree": {
+      "sha": "95124ee5fdde2a89b08c8fb1ac2fe59db19cac7f",
+      "url": "https://api.github.com/repos/wowsims/forever/git/trees/95124ee5fdde2a89b08c8fb1ac2fe59db19cac7f"
+    },
+    "url": "https://api.github.com/repos/wowsims/forever/git/commits/eaf385d96a62657790529a5002896c7fba9604ca",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrEHOHCRC1aQ7uu5UhlAAAlc8QAHN4o4epd83ytwFnOcUIHH2V\nTtbw94RQHoClloySQ9kaUCSy1AfIkrkCp5RCsVOrTJkJ5l8C9HGJq7AQzZmZutMq\n7PYWZXf/16RwSv7ac2dSSehdn3ue9j2+Gr5GKSZlW3KOJgZq9tEvQpCZbaX0ljD2\nc51fqt/r8UOB+7NwTr2a10CFINl2cKgzZ5fpxVP0vVCpLVQzZwRKEllDCJJVbJNZ\nQ7D+866NHGdIDp/pESKYccspjWhW9Ea+lDwkKZMTSr8b6UBkGjA14YyMsF+zjNkY\nbaMpc4i/AUBg+uJ8metIQ+kExWVyWrdBtWJK/N1/G56UBg1YoF0kIRIjBVmfz9TF\nSwmyokrGT2erk+CvPPxSXMossQ0RmFBFqrVZ2VsivSH2ELoAtdt3qUND6Ooy0+KY\nIiZtdONRZiNz0u2wtBeYnpMXHoMqmeX0VVXi/1dM5EETJDs77AzHV+CgYU5ClcUt\n7268aYm56f7PHftelE1tV6OXnjDeYpeYaR5aw9mwCfc6Mt3wp8AH1b6LjESdynw1\n49s1rsrsjTsiMotj84MjGeb/YFq3/o+EKLP8G9C5kFKg5JeEDRSwXnlZRzWd1V7d\nIZ+x8sGtRlQsbakgu11anDnodqpqAQ3i3/COczWZpUzD3wGYxnlJOT2kavSKwUwg\n+LzHhgnzTT5TSa2LdFPy\n=KDER\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 95124ee5fdde2a89b08c8fb1ac2fe59db19cac7f\nparent 403367c88847b972dfa4363b963f72fcf77c04e7\nauthor Johan Hillerström <progr@mmer.nu> 1796240263 +0100\ncommitter GitHub <noreply@github.com> 1796240263 +0100\n\n[Paladin] Leave the ranged attacks out of Conviction's crit (#1349)\n\n* [Paladin] Leave the ranged attacks out of Conviction's crit\n\nIn game Conviction adds no crit to Hammer of Wrath, Judgement of Righteousness or Judgement of Fury, the\npaladin's ranged-defense attacks (forever-bugs#643, EV-0249). Until that is fixed, a mod takes the talent's\ncrit back off those three spells while the melee weapon that grants it is equipped.\n\n* EV-0249: name its pull request",
+      "verified_at": "2026-12-02T19:37:44Z"
+    }
+  },
+  "url": "https://api.github.com/repos/wowsims/forever/commits/eaf385d96a62657790529a5002896c7fba9604ca",
+  "html_url": "https://github.com/wowsims/forever/commit/eaf385d96a62657790529a5002896c7fba9604ca",
+  "comments_url": "https://api.github.com/repos/wowsims/forever/commits/eaf385d96a62657790529a5002896c7fba9604ca/comments",
+  "author": {
+    "login": "hillerstorm",
+    "id": 779488,
+    "node_id": "MDQ6VXNlcjc3OTQ4OA==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/779488?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/hillerstorm",
+    "html_url": "https://github.com/hillerstorm",
+    "followers_url": "https://api.github.com/users/hillerstorm/followers",
+    "following_url": "https://api.github.com/users/hillerstorm/following{/other_user}",
+    "gists_url": "https://api.github.com/users/hillerstorm/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/hillerstorm/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/hillerstorm/subscriptions",
+    "organizations_url": "https://api.github.com/users/hillerstorm/orgs",
+    "repos_url": "https://api.github.com/users/hillerstorm/repos",
+    "events_url": "https://api.github.com/users/hillerstorm/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/hillerstorm/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "web-flow",
+    "id": 19864447,
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/web-flow",
+    "html_url": "https://github.com/web-flow",
+    "followers_url": "https://api.github.com/users/web-flow/followers",
+    "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+    "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+    "organizations_url": "https://api.github.com/users/web-flow/orgs",
+    "repos_url": "https://api.github.com/users/web-flow/repos",
+    "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/web-flow/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "403367c88847b972dfa4363b963f72fcf77c04e7",
+      "url": "https://api.github.com/repos/wowsims/forever/commits/403367c88847b972dfa4363b963f72fcf77c04e7",
+      "html_url": "https://github.com/wowsims/forever/commit/403367c88847b972dfa4363b963f72fcf77c04e7"
+    }
+  ],
+  "stats": {
+    "total": 1409,
+    "additions": 746,
+    "deletions": 663
+  },
+  "files": [
+    {
+      "sha": "a676f83731f29d49bd750b30adec01826fed137f",
+      "filename": "docs/evidence/EV-0249-conviction-crit-misses-the-paladin-ranged-attacks.md",
+      "status": "added",
+      "additions": 41,
+      "deletions": 0,
+      "changes": 41,
+      "blob_url": "https://github.com/wowsims/forever/blob/eaf385d96a62657790529a5002896c7fba9604ca/docs%2Fevidence%2FEV-0249-conviction-crit-misses-the-paladin-ranged-attacks.md",
+      "raw_url": "https://github.com/wowsims/forever/raw/eaf385d96a62657790529a5002896c7fba9604ca/docs%2Fevidence%2FEV-0249-conviction-crit-misses-the-paladin-ranged-attacks.md",
+      "contents_url": "https://api.github.com/repos/wowsims/forever/contents/docs%2Fevidence%2FEV-0249-conviction-crit-misses-the-paladin-ranged-attacks.md?ref=eaf385d96a62657790529a5002896c7fba9604ca",
+      "patch": "@@ -0,0 +1,41 @@\n+# EV-0249: Conviction's crit misses Hammer of Wrath, Judgement of Righteousness and Judgement of Fury\n+\n+- Claim: Conviction (20117) adds no crit to Hammer of Wrath, Judgement of Righteousness or Judgement of Fury, the\n+  paladin's ranged-defense attacks, at any rank. Holy Strike, Seal of Command and Judgement of Command do get it.\n+  Reported as https://github.com/ClassicWoWCommunity/forever-bugs/issues/643.\n+- Sources: Warcraft Logs (forever.warcraftlogs.com, zone 3000), the 14,219 reports from 2026-11-25 to 2026-12-02 where a\n+  paladin deals damage with one of the three spells (US 7,019, EU 6,529, KR 567, CN 87, TW 17); all fights\n+- Game build: 1.60.1.71091 and 1.60.1.71139 by event time against the time each region's CDN first listed each build;\n+  the hotfix each player ran is not recorded\n+- Date: 2026-11-25 00:00 to 2026-12-02 16:29 UTC\n+- Pull request: #1349\n+\n+## Method\n+\n+Every damage event of Hammer of Wrath (24239, 24274, 24275), Judgement of Righteousness (20187, 20280 to 20286),\n+Judgement of Fury (20183, 20411 to 20414, 1311650, 1311655) and Judgement of Command (20425, 20467, 20961 to 20968) was\n+counted, along with the same player's Holy Strike and Seal of Command (20424) hits in the same report. A landed hit is\n+a normal hit or a crit. Each spell's crit rate is set against the reference crit rate of the player's own Holy Strike\n+and Seal of Command hits in that report, weighted by the player's hits with the spell. A player-report counts when it\n+has at least 30 landed reference hits. The Conviction rank comes from the talents in the report's gear snapshots, and\n+a player-report showing two ranks is left out. A stretch of play logged in two reports counts once.\n+\n+The gap is the reference crit rate minus the spell's crit rate, in points.\n+\n+| Conviction | Spell                               | Characters | Landed hits |   Crit | Reference crit |   Gap |\n+| ---------- | ----------------------------------- | ---------: | ----------: | -----: | -------------: | ----: |\n+| 0/3        | Hammer of Wrath                     |      1,056 |      11,119 |  7.46% |          7.27% | -0.19 |\n+| 0/3        | Judgement of Righteousness and Fury |      2,770 |     593,234 |  7.17% |          6.90% | -0.27 |\n+| 0/3        | Judgement of Command                |         64 |       5,160 |  7.34% |          6.94% | -0.41 |\n+| 1/3        | Hammer of Wrath                     |        121 |       1,221 |  6.55% |          9.15% |  2.60 |\n+| 1/3        | Judgement of Righteousness and Fury |        228 |      45,805 |  7.51% |          8.80% |  1.29 |\n+| 1/3        | Judgement of Command                |         27 |       2,362 |  8.00% |          7.26% | -0.74 |\n+| 2/3        | Hammer of Wrath                     |        133 |       1,599 |  7.50% |         12.01% |  4.51 |\n+| 2/3        | Judgement of Righteousness and Fury |        318 |      66,774 |  7.34% |         11.03% |  3.69 |\n+| 2/3        | Judgement of Command                |         49 |       6,156 | 10.82% |         10.74% | -0.08 |\n+| 3/3        | Hammer of Wrath                     |      7,720 |     451,660 | 10.96% |         16.47% |  5.50 |\n+| 3/3        | Judgement of Righteousness and Fury |      9,857 |   1,833,452 |  8.44% |         13.94% |  5.50 |\n+| 3/3        | Judgement of Command                |      5,751 |     954,461 | 16.46% |         16.24% | -0.22 |\n+\n+At 3/3 the gap holds on every day of the count: 5.2 to 5.8 for Hammer of Wrath and 5.3 to 5.6 for the two Judgements,\n+against -0.4 to 0 for Judgement of Command."
+    },
+    {
+      "sha": "5a62bd94e358c0354ce417f5eb750915d1466710",
+      "filename": "sim/paladin/retribution/TestRetribution.results",
+      "status": "modified",
+      "additions": 631,
+      "deletions": 631,
+      "changes": 1262,
+      "blob_url": "https://github.com/wowsims/forever/blob/eaf385d96a62657790529a5002896c7fba9604ca/sim%2Fpaladin%2Fretribution%2FTestRetribution.results",
+      "raw_url": "https://github.com/wowsims/forever/raw/eaf385d96a62657790529a5002896c7fba9604ca/sim%2Fpaladin%2Fretribution%2FTestRetribution.results",
+      "contents_url": "https://api.github.com/repos/wowsims/forever/contents/sim%2Fpaladin%2Fretribution%2FTestRetribution.results?ref=eaf385d96a62657790529a5002896c7fba9604ca"
+    },
+    {
+      "sha": "7034d2ef62606c7408f7950d2eda8444fac458fa",
+      "filename": "sim/paladin/retribution/conviction_test.go",
+      "status": "modified",
+      "additions": 53,
+      "deletions": 31,
+      "changes": 84,
+      "blob_url": "https://github.com/wowsims/forever/blob/eaf385d96a62657790529a5002896c7fba9604ca/sim%2Fpaladin%2Fretribution%2Fconviction_test.go",
+      "raw_url": "https://github.com/wowsims/forever/raw/eaf385d96a62657790529a5002896c7fba9604ca/sim%2Fpaladin%2Fretribution%2Fconviction_test.go",
+      "contents_url": "https://api.github.com/repos/wowsims/forever/contents/sim%2Fpaladin%2Fretribution%2Fconviction_test.go?ref=eaf385d96a62657790529a5002896c7fba9604ca",
+      "patch": "@@ -42,33 +42,67 @@ func paladinWearing(t *testing.T, talents string, equipment *proto.EquipmentSpec\n \treturn sim.Raid.Parties[0].Players[0].(paladin.PaladinAgent).GetPaladin()\n }\n \n-// Conviction 3/3 gives 6% crit to every spell and attack while the two-handed axe is equipped.\n-func TestConvictionGivesEverySpellAndAttackCrit(t *testing.T) {\n+// Conviction 3/3 gives 6% crit with the two-handed axe, except to the ranged attacks (EV-0249), and\n+// none without a melee weapon.\n+func TestConvictionCritSkipsTheRangedAttacks(t *testing.T) {\n \tpal, base := convictionPaladin(t, UnsealedWrathTalents), convictionPaladin(t, noConvictionTalents)\n \tif pal.Talents.Conviction != 3 || base.Talents.Conviction != 0 {\n \t\tt.Fatalf(\"the talents take Conviction %d/3 and %d/3, want 3/3 and none\", pal.Talents.Conviction, base.Talents.Conviction)\n \t}\n+\tunarmed := goproto.Clone(core.GetGearSet(\"../../../ui/specs/paladin/retribution/gear_sets\", \"default\").GearSet).(*proto.EquipmentSpec)\n+\tunarmed.Items[proto.ItemSlot_ItemSlotMainHand] = &proto.ItemSpec{}\n+\tunarmedPal, unarmedBase := paladinWearing(t, UnsealedWrathTalents, unarmed), paladinWearing(t, noConvictionTalents, unarmed)\n \n-\tfor _, spell := range []struct {\n-\t\tname string\n-\t\tid   core.ActionID\n+\tcrit := func(p *paladin.Paladin, spell *core.Spell) float64 {\n+\t\treturn spell.PhysicalCritChance(p.AttackTables[p.CurrentTarget.UnitIndex])\n+\t}\n+\tfor _, wearing := range []struct {\n+\t\thand       string\n+\t\twith, base *paladin.Paladin\n+\t\tarmed      bool\n \t}{\n-\t\t{\"the main-hand auto attack\", pal.AutoAttacks.MHAuto().ActionID},\n-\t\t{\"Holy Strike\", core.ActionID{SpellID: paladin.HolyStrikeRankMap.Highest().ID}},\n-\t\t{\"Hammer of Wrath\", core.ActionID{SpellID: paladin.HammerOfWrathRankMap.Highest().ID}},\n+\t\t{\"the axe\", pal, base, true},\n+\t\t{\"no main hand\", unarmedPal, unarmedBase, false},\n \t} {\n-\t\twith, without := pal.GetSpell(spell.id), base.GetSpell(spell.id)\n-\t\tif with == nil || without == nil {\n-\t\t\tt.Fatalf(\"%s is not registered\", spell.name)\n+\t\tfor _, tc := range []struct {\n+\t\t\tname string\n+\t\t\tmask int64\n+\t\t\twant float64\n+\t\t}{\n+\t\t\t{\"Holy Strike\", paladin.SpellMaskHolyStrike, 0.06},\n+\t\t\t{\"Judgement of Command\", paladin.SpellMaskJudgementOfCommand, 0.06},\n+\t\t\t{\"Hammer of Wrath\", paladin.SpellMaskHammerOfWrath, 0},\n+\t\t\t{\"Judgement of Righteousness\", paladin.SpellMaskJudgementOfRighteousness, 0},\n+\t\t\t{\"Judgement of Fury\", paladin.SpellMaskJudgementOfFury, 0},\n+\t\t} {\n+\t\t\twant := core.Ternary(wearing.armed, tc.want, 0)\n+\t\t\teachSpellPair(t, tc.name+\" with \"+wearing.hand, tc.mask, core.ActionID{}, wearing.with, wearing.base, func(with, without *core.Spell) {\n+\t\t\t\tif got := crit(wearing.with, with) - crit(wearing.base, without); math.Abs(got-want) > 1e-9 {\n+\t\t\t\t\tt.Errorf(\"Conviction gives %s %v with %s %.4f crit, want %v\", tc.name, with.ActionID, wearing.hand, got, want)\n+\t\t\t\t}\n+\t\t\t})\n \t\t}\n-\t\tgot := with.PhysicalCritChance(pal.AttackTables[pal.CurrentTarget.UnitIndex]) -\n-\t\t\twithout.PhysicalCritChance(base.AttackTables[base.CurrentTarget.UnitIndex])\n-\t\tif with.DefenseType == core.DefenseTypeMagic {\n-\t\t\tgot = with.SpellCritChance(pal.CurrentTarget) - without.SpellCritChance(base.CurrentTarget)\n+\t}\n+}\n+\n+// Calls check with each spell under the mask, or with the id when the mask is 0, and its copy on the\n+// paladin without the talent.\n+func eachSpellPair(t *testing.T, name string, mask int64, id core.ActionID, with, base *paladin.Paladin, check func(with, without *core.Spell)) {\n+\tt.Helper()\n+\tchecked := 0\n+\tfor _, spell := range with.Spellbook {\n+\t\tif !(spell.Matches(mask) || mask == 0 && spell.ActionID.SameAction(id)) {\n+\t\t\tcontinue\n \t\t}\n-\t\tif math.Abs(got-0.06) > 1e-9 {\n-\t\t\tt.Errorf(\"Conviction gives %s %.4f crit, want 0.06\", spell.name, got)\n+\t\twithout := base.GetSpell(spell.ActionID)\n+\t\tif without == nil {\n+\t\t\tt.Fatalf(\"%s: %v is not registered without the talent\", name, spell.ActionID)\n \t\t}\n+\t\tchecked++\n+\t\tcheck(spell, without)\n+\t}\n+\tif checked == 0 {\n+\t\tt.Errorf(\"%s: no spell is registered\", name)\n \t}\n }\n \n@@ -127,23 +161,11 @@ func TestTwoHandedWeaponSpecializationHolyReach(t *testing.T) {\n \t\t\t{\"a two-hander\", pal, base, want},\n \t\t\t{\"a one-hander\", oneHanded, oneHandedBase, 1},\n \t\t} {\n-\t\t\tchecked := 0\n-\t\t\tfor _, spell := range wearing.with.Spellbook {\n-\t\t\t\tif !(spell.Matches(tc.mask) || tc.mask == 0 && spell.ActionID.SameAction(tc.id)) {\n-\t\t\t\t\tcontinue\n-\t\t\t\t}\n-\t\t\t\twithout := wearing.base.GetSpell(spell.ActionID)\n-\t\t\t\tif without == nil {\n-\t\t\t\t\tt.Fatalf(\"%s: %v is not registered without the talent\", tc.name, spell.ActionID)\n-\t\t\t\t}\n-\t\t\t\tchecked++\n+\t\t\teachSpellPair(t, tc.name+\" with \"+wearing.hand, tc.mask, tc.id, wearing.with, wearing.base, func(spell, without *core.Spell) {\n \t\t\t\tif got := multiplier(wearing.with, spell) / multiplier(wearing.base, without); math.Abs(got-wearing.want) > 1e-9 {\n \t\t\t\t\tt.Errorf(\"%s %v with %s: the talent multiplies it by %v, want %v\", tc.name, spell.ActionID, wearing.hand, got, wearing.want)\n \t\t\t\t}\n-\t\t\t}\n-\t\t\tif checked == 0 {\n-\t\t\t\tt.Errorf(\"%s with %s: no spell is registered\", tc.name, wearing.hand)\n-\t\t\t}\n+\t\t\t})\n \t\t}\n \t}\n }"
+    },
+    {
+      "sha": "0d2ef5d11645d7e7b21452aab6212cd875478606",
+      "filename": "sim/paladin/talents_retribution.go",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 1,
+      "changes": 22,
+      "blob_url": "https://github.com/wowsims/forever/blob/eaf385d96a62657790529a5002896c7fba9604ca/sim%2Fpaladin%2Ftalents_retribution.go",
+      "raw_url": "https://github.com/wowsims/forever/raw/eaf385d96a62657790529a5002896c7fba9604ca/sim%2Fpaladin%2Ftalents_retribution.go",
+      "contents_url": "https://api.github.com/repos/wowsims/forever/contents/sim%2Fpaladin%2Ftalents_retribution.go?ref=eaf385d96a62657790529a5002896c7fba9604ca",
+      "patch": "@@ -77,7 +77,27 @@ func (paladin *Paladin) applyConviction() {\n \t\treturn\n \t}\n \n-\tspelldata.ParseStatic(&paladin.Character, spellData.Conviction.Rank(paladin.Talents.Conviction))\n+\trank := spellData.Conviction.Rank(paladin.Talents.Conviction)\n+\tspelldata.ParseStatic(&paladin.Character, rank)\n+\n+\t// In game the crit misses the paladin's ranged attacks (EV-0249).\n+\t// https://github.com/ClassicWoWCommunity/forever-bugs/issues/643\n+\t// TODO: Remove once that bug is fixed in game.\n+\teffect := rank.EffectN(1)\n+\t_, scope := spelldata.WeaponScope(rank, effect)\n+\tnoRangedCrit := paladin.AddDynamicMod(core.SpellModConfig{\n+\t\tKind:       core.SpellMod_BonusCrit_Percent,\n+\t\tClassMask:  SpellMaskHammerOfWrath | SpellMaskJudgementOfRighteousness | SpellMaskJudgementOfFury,\n+\t\tFloatValue: -effect.BaseValue(),\n+\t})\n+\t// The crit holds only while a melee weapon is equipped, so the mod follows the same weapon.\n+\tpaladin.NewEquipGate(scope.Equip(), func(_ *core.Simulation, level float64) {\n+\t\tif level > 0 {\n+\t\t\tnoRangedCrit.Activate()\n+\t\t} else {\n+\t\t\tnoRangedCrit.Deactivate()\n+\t\t}\n+\t}).SetLevel(nil, 1)\n }\n \n // Vindication - Gives your damaging melee attacks a chance to reduce the target's Attack Power by"
+    }
+  ]
+}
