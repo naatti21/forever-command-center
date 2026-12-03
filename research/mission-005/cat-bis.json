@@ -1,0 +1,4433 @@
+{
+  "schema_version": 1,
+  "spec": "Cat",
+  "character": "Night Elf Druid 60",
+  "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+  "patch": "1.60.1",
+  "contexts": {
+    "raid-rear-180": {
+      "locked_leader": "a4c3ac758117a9e1a6",
+      "candidates": [
+        {
+          "id": "a4c3ac758117a9e1a6",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "bleed-pool",
+          "holdout": {
+            "run": "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5",
+            "mean": 817.1385671324169,
+            "ci95_halfwidth": 0.36753441250323643,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "3e509e92e00221ecdc50a028330037f393a9677d68144bdf056f300248c8784f",
+            "mean": 816.9438643825415,
+            "ci95_halfwidth": 0.3684998487251092,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": 0.0,
+            "ci95_halfwidth": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": [
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 69.4392,
+              "spent": 68.38155,
+              "wasted": 13.6984
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2940.21877000014,
+              "spent": 3011.9282000000003,
+              "wasted": 11.423269999986735
+            },
+            "ResourceTypeMana": {
+              "gained": 12859.035211081897,
+              "spent": 15290.8009,
+              "wasted": 256.85431004080453
+            }
+          },
+          "oom_seconds": 5e-05
+        },
+        {
+          "id": "76e650fd760fea223e",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1900
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "bleed-pool",
+          "holdout": {
+            "run": "39cc16176b419398fabef471a93493abc06a4a63d3915430b52e46b4e2bd21e4",
+            "mean": 816.5206674969529,
+            "ci95_halfwidth": 0.3840364105078812,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "d65a9f278b0d83d10b866cede0fd246d9146d12eed2e8608580f9801e012e863",
+            "mean": 816.263932155816,
+            "ci95_halfwidth": 0.3849550845892048,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -0.6178996354634329,
+            "ci95_halfwidth": 0.10564706014913497,
+            "ci95": [
+              -0.7235466956125678,
+              -0.5122525753142979
+            ],
+            "runs": [
+              "39cc16176b419398fabef471a93493abc06a4a63d3915430b52e46b4e2bd21e4",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 69.4392,
+              "spent": 68.38155,
+              "wasted": 13.6984
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2940.21877000014,
+              "spent": 3011.9282000000003,
+              "wasted": 11.423269999986735
+            },
+            "ResourceTypeHealth": {
+              "gained": 0.0,
+              "spent": 0,
+              "wasted": 475.2720241046779
+            },
+            "ResourceTypeMana": {
+              "gained": 12859.035211081897,
+              "spent": 15290.8009,
+              "wasted": 256.85431004080453
+            }
+          },
+          "oom_seconds": 5e-05
+        },
+        {
+          "id": "c7fa42db77124428bf",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "mean": 816.12111718227,
+            "ci95_halfwidth": 0.3848516877159601,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "3bf684571a98cb5ccb692005112e74fa6828fc232bf852db1a317363c04950d8",
+            "mean": 815.8887860593912,
+            "ci95_halfwidth": 0.38339093763569615,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -1.0174499501465435,
+            "ci95_halfwidth": 0.2400753810977263,
+            "ci95": [
+              -1.2575253312442698,
+              -0.7773745690488172
+            ],
+            "runs": [
+              "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.2414,
+              "spent": 72.0228,
+              "wasted": 8.9867
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2956.9458100003694,
+              "spent": 3023.0474999999997,
+              "wasted": 14.15543000000011
+            },
+            "ResourceTypeMana": {
+              "gained": 13572.008738314586,
+              "spent": 15803.7335,
+              "wasted": 235.98830000927893
+            }
+          },
+          "oom_seconds": 0.00018749999999999998
+        },
+        {
+          "id": "3131ea0b51b2b42dd4",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "mean": 816.12111718227,
+            "ci95_halfwidth": 0.3848516877159601,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "3bf684571a98cb5ccb692005112e74fa6828fc232bf852db1a317363c04950d8",
+            "mean": 815.8887860593912,
+            "ci95_halfwidth": 0.38339093763569615,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -1.0174499501465435,
+            "ci95_halfwidth": 0.2400753810977263,
+            "ci95": [
+              -1.2575253312442698,
+              -0.7773745690488172
+            ],
+            "runs": [
+              "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.2414,
+              "spent": 72.0228,
+              "wasted": 8.9867
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2956.9458100003694,
+              "spent": 3023.0474999999997,
+              "wasted": 14.15543000000011
+            },
+            "ResourceTypeMana": {
+              "gained": 13572.008738314586,
+              "spent": 15803.7335,
+              "wasted": 235.98830000927893
+            }
+          },
+          "oom_seconds": 0.00018749999999999998
+        },
+        {
+          "id": "f1383b635dbdb42af9",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-53200032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "7670b19830c2f0e1871601ca9268c32991d2377a0e437f340428077dad29d3c7",
+            "mean": 814.6646336833614,
+            "ci95_halfwidth": 0.38661424811012224,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "b6c0245c98f117ace84826dcad662d84eef6d31fec4b5dec550229e9bf3a791a",
+            "mean": 814.3972396570377,
+            "ci95_halfwidth": 0.3856576222108184,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -2.4739334490569083,
+            "ci95_halfwidth": 0.24122153603703678,
+            "ci95": [
+              -2.715154985093945,
+              -2.2327119130198714
+            ],
+            "runs": [
+              "7670b19830c2f0e1871601ca9268c32991d2377a0e437f340428077dad29d3c7",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.0411,
+              "spent": 71.8347,
+              "wasted": 8.9161
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2957.473432000048,
+              "spent": 3023.0543999997963,
+              "wasted": 14.031967999980644
+            },
+            "ResourceTypeMana": {
+              "gained": 13564.407733245762,
+              "spent": 15814.1987,
+              "wasted": 235.98830000988926
+            }
+          },
+          "oom_seconds": 0.000125
+        },
+        {
+          "id": "adb86b19f98ed118e7",
+          "family": "nodmf",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 15411,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "bleed-pool",
+          "holdout": {
+            "run": "a3678751301fa5e68494a13b8e833ace82ff711891360d555fcbdd73f7eaa57a",
+            "mean": 811.5708792718729,
+            "ci95_halfwidth": 0.3651815425746286,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "bbbc420372ec27360ebca3371cd51d266874b25127a9e1f56c077855660f8692",
+            "mean": 811.3623670597294,
+            "ci95_halfwidth": 0.36601715295531406,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -5.567687860544678,
+            "ci95_halfwidth": 0.02094327621419961,
+            "ci95": [
+              -5.5886311367588775,
+              -5.546744584330478
+            ],
+            "runs": [
+              "a3678751301fa5e68494a13b8e833ace82ff711891360d555fcbdd73f7eaa57a",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 69.4264,
+              "spent": 68.36905,
+              "wasted": 13.68465
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2940.180510000139,
+              "spent": 3011.9046500000004,
+              "wasted": 11.42300999998674
+            },
+            "ResourceTypeMana": {
+              "gained": 12858.94914345737,
+              "spent": 15290.7636,
+              "wasted": 256.8274700408004
+            }
+          },
+          "oom_seconds": 5e-05
+        },
+        {
+          "id": "35cb4dde5c53c7cb1b",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 22314,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+            "mean": 808.0684269905671,
+            "ci95_halfwidth": 0.383727451462424,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "a2a4445e9bb8319fba56d818a8d8d6d23c19c1e97a7b3673a9732d4231264491",
+            "mean": 807.8720388115922,
+            "ci95_halfwidth": 0.38241292004410476,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -9.070140141849953,
+            "ci95_halfwidth": 0.24519351909046022,
+            "ci95": [
+              -9.315333660940412,
+              -8.824946622759493
+            ],
+            "runs": [
+              "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.38925,
+              "spent": 72.04965,
+              "wasted": 9.19815
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2954.9938700003772,
+              "spent": 3021.6901000000003,
+              "wasted": 14.17665000000511
+            },
+            "ResourceTypeMana": {
+              "gained": 13570.920282447652,
+              "spent": 15767.0153,
+              "wasted": 236.00178000920724
+            }
+          },
+          "oom_seconds": 0.00018749999999999998
+        },
+        {
+          "id": "6656e820d5c34cc26f",
+          "family": "devilsaur",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 15411,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 15063,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15062,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "bleed-pool",
+          "holdout": {
+            "run": "d65471e2de2709c9ad4e0aec57dc89f02bf44d40fc4970b7322d08d7c44775ba",
+            "mean": 802.9586222411781,
+            "ci95_halfwidth": 0.3548408904854418,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "1dcd1c6212e445df45505d385503e4f15e41c15d25d6b15717efaf1c4d30d1e6",
+            "mean": 802.8466105755253,
+            "ci95_halfwidth": 0.3575707871721296,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -14.17994489123988,
+            "ci95_halfwidth": 0.22612184992614545,
+            "ci95": [
+              -14.406066741166024,
+              -13.953823041313735
+            ],
+            "runs": [
+              "d65471e2de2709c9ad4e0aec57dc89f02bf44d40fc4970b7322d08d7c44775ba",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 69.96039999999999,
+              "spent": 68.9024,
+              "wasted": 13.9266
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2892.050420000061,
+              "spent": 2964.6416,
+              "wasted": 11.357619999980589
+            },
+            "ResourceTypeMana": {
+              "gained": 12796.131787020748,
+              "spent": 15250.9602,
+              "wasted": 256.77760254028317
+            }
+          },
+          "oom_seconds": 2.4999999999999994e-05
+        },
+        {
+          "id": "0c4d449fe27d4f3c75",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "05002-55000032023012125001-05502",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "3b8f85505235dd7aea8c42afbc25a2eff35d1cdb03386763285d83fe05efe851",
+            "mean": 798.8921768112639,
+            "ci95_halfwidth": 0.3809358000197696,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "1af56c1638f7eb9e53a962687090bbdb436f3ec72a9b98c29b47b08a8e06a8c1",
+            "mean": 798.8959901201554,
+            "ci95_halfwidth": 0.3811206897330297,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -18.246390321153996,
+            "ci95_halfwidth": 0.26497821626878826,
+            "ci95": [
+              -18.511368537422783,
+              -17.98141210488521
+            ],
+            "runs": [
+              "3b8f85505235dd7aea8c42afbc25a2eff35d1cdb03386763285d83fe05efe851",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 72.20525,
+              "spent": 70.96705,
+              "wasted": 8.8677
+            },
+            "ResourceTypeEnergy": {
+              "gained": 3061.056710000268,
+              "spent": 3127.4192,
+              "wasted": 14.467369999940484
+            },
+            "ResourceTypeMana": {
+              "gained": 11080.01759246248,
+              "spent": 12212.820000034264,
+              "wasted": 369.35112004940777
+            }
+          },
+          "oom_seconds": 0
+        },
+        {
+          "id": "1dd996e009877a2414",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "05002-55000232023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "93d09d414caa3de48c6b2bb715d32a8782e6b06d719a9569f3c84c426b161648",
+            "mean": 797.0434803551884,
+            "ci95_halfwidth": 0.38259046525750195,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "5b719e923cd9c28b3dabf0304db473c120280b0ce33df7fc05e5649fd423225e",
+            "mean": 797.0540194380849,
+            "ci95_halfwidth": 0.38301955567151863,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -20.095086777227817,
+            "ci95_halfwidth": 0.2657183695474315,
+            "ci95": [
+              -20.36080514677525,
+              -19.829368407680384
+            ],
+            "runs": [
+              "93d09d414caa3de48c6b2bb715d32a8782e6b06d719a9569f3c84c426b161648",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 72.17330000000001,
+              "spent": 70.93785,
+              "wasted": 8.85135
+            },
+            "ResourceTypeEnergy": {
+              "gained": 3058.37676000055,
+              "spent": 3126.32395,
+              "wasted": 14.593320000060274
+            },
+            "ResourceTypeMana": {
+              "gained": 13671.410802861112,
+              "spent": 15873.0543,
+              "wasted": 237.09887000195783
+            }
+          },
+          "oom_seconds": 0.00118750000005
+        },
+        {
+          "id": "ce26c5103f98123031",
+          "family": "easy",
+          "gear": {
+            "items": [
+              {
+                "id": 12587,
+                "enchant": 1508
+              },
+              {
+                "id": 15411,
+                "enchant": 904
+              },
+              {
+                "id": 252556,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 270124,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 12553,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 22321
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "bleed-pool",
+          "holdout": {
+            "run": "b79efd0f516aff0f64fa90209f12789bdd9b431bde75b9c074b98e2d5145f3ca",
+            "mean": 790.2584682680586,
+            "ci95_halfwidth": 0.3472869307758152,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "23a4fc1b88f6b6b03bb02a2cd67e71f631dbc87f6bc5424c7b930bfa7dfc0b5a",
+            "mean": 790.1058641320899,
+            "ci95_halfwidth": 0.3462496335144731,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -26.88009886435917,
+            "ci95_halfwidth": 0.22679781600862156,
+            "ci95": [
+              -27.10689668036779,
+              -26.65330104835055
+            ],
+            "runs": [
+              "b79efd0f516aff0f64fa90209f12789bdd9b431bde75b9c074b98e2d5145f3ca",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 68.43270000000001,
+              "spent": 67.38315,
+              "wasted": 13.036999999999999
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2860.904020000007,
+              "spent": 2933.7556749998635,
+              "wasted": 10.786019999993965
+            },
+            "ResourceTypeMana": {
+              "gained": 13780.380724349514,
+              "spent": 15714.519900000001,
+              "wasted": 242.5680565564328
+            }
+          },
+          "oom_seconds": 0.00738750000005
+        },
+        {
+          "id": "7c18c13c3a9d5adda9",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "claw",
+          "holdout": {
+            "run": "80d08ffb7aa6cdffd16bace06ccc97c5b79887e1e8be4752c8d4101d58f6fe81",
+            "mean": 785.569572667274,
+            "ci95_halfwidth": 0.3668964694541126,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "32feca92b48cfeb3260bb9954d6f65b053f75cb894578f8d3c9356f05dc90a8b",
+            "mean": 785.4469648681104,
+            "ci95_halfwidth": 0.36580136656488915,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -31.568994465143962,
+            "ci95_halfwidth": 0.2399503941600539,
+            "ci95": [
+              -31.808944859304017,
+              -31.329044070983908
+            ],
+            "runs": [
+              "80d08ffb7aa6cdffd16bace06ccc97c5b79887e1e8be4752c8d4101d58f6fe81",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 75.69235,
+              "spent": 74.4459,
+              "wasted": 8.035350000000001
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2948.6675000002647,
+              "spent": 3021.83375,
+              "wasted": 15.458900000077264
+            },
+            "ResourceTypeMana": {
+              "gained": 13357.702405650625,
+              "spent": 15610.647799999999,
+              "wasted": 245.4651000193702
+            }
+          },
+          "oom_seconds": 0.00039999999999999996
+        },
+        {
+          "id": "44d3743aaff04d91fd",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000302023012125001-055",
+          "apl": "claw",
+          "holdout": {
+            "run": "3314210e9eb36c2d380039444c8ecd74b94d9f292d6243fe039b2a5c62158983",
+            "mean": 785.2573011504803,
+            "ci95_halfwidth": 0.36784026988412716,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "0ec2a0fedade8f0f73a48a425f81afdba759c784d46a51884bdeae58845861a7",
+            "mean": 784.9939591667508,
+            "ci95_halfwidth": 0.36738453949163347,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -31.881265981938892,
+            "ci95_halfwidth": 0.24015660373868725,
+            "ci95": [
+              -32.12142258567758,
+              -31.641109378200206
+            ],
+            "runs": [
+              "3314210e9eb36c2d380039444c8ecd74b94d9f292d6243fe039b2a5c62158983",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 76.15834999999998,
+              "spent": 74.905,
+              "wasted": 7.42985
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2950.256500000258,
+              "spent": 3022.16825,
+              "wasted": 15.237700000065589
+            },
+            "ResourceTypeMana": {
+              "gained": 13401.891296008573,
+              "spent": 15648.3833,
+              "wasted": 244.7689400171943
+            }
+          },
+          "oom_seconds": 0.00025
+        },
+        {
+          "id": "2d6b9d2320e8db04c0",
+          "family": "dungeon",
+          "gear": {
+            "items": [
+              {
+                "id": 12587,
+                "enchant": 1508
+              },
+              {
+                "id": 15411,
+                "enchant": 904
+              },
+              {
+                "id": 14503,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 13944,
+                "enchant": 1891
+              },
+              {
+                "id": 270124,
+                "enchant": 7656
+              },
+              {
+                "id": 13957,
+                "enchant": 8206
+              },
+              {
+                "id": 13252
+              },
+              {
+                "id": 12963,
+                "enchant": 1508
+              },
+              {
+                "id": 12553,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 17713
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 22321
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 22397
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "bleed-pool",
+          "holdout": {
+            "run": "f111b331953b40e6c5ed24c936840e66f083d2a57580bbb6b8e3c09badb409c1",
+            "mean": 739.9532863953654,
+            "ci95_halfwidth": 0.32678256024741253,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "9b2df894d8214f6d318aa9587093184ff3e8d7aa00ea59a501068d3fbd69fee8",
+            "mean": 740.0150722267344,
+            "ci95_halfwidth": 0.32924554697688624,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -77.18528073705323,
+            "ci95_halfwidth": 0.25406593919345105,
+            "ci95": [
+              -77.43934667624669,
+              -76.93121479785978
+            ],
+            "runs": [
+              "f111b331953b40e6c5ed24c936840e66f083d2a57580bbb6b8e3c09badb409c1",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 71.59545,
+              "spent": 70.5169,
+              "wasted": 10.22225
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2827.2833499999615,
+              "spent": 2901.6796499997395,
+              "wasted": 10.543810000012815
+            },
+            "ResourceTypeMana": {
+              "gained": 13861.174131238276,
+              "spent": 15748.9457,
+              "wasted": 240.67548304512724
+            }
+          },
+          "oom_seconds": 0.0024375000001
+        },
+        {
+          "id": "2625d862229fecd13c",
+          "family": "dungeon",
+          "gear": {
+            "items": [
+              {
+                "id": 12587,
+                "enchant": 1508
+              },
+              {
+                "id": 15411,
+                "enchant": 904
+              },
+              {
+                "id": 14503,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 13944,
+                "enchant": 1891
+              },
+              {
+                "id": 270124,
+                "enchant": 7656
+              },
+              {
+                "id": 13957,
+                "enchant": 8206
+              },
+              {
+                "id": 13252
+              },
+              {
+                "id": 12963,
+                "enchant": 1508
+              },
+              {
+                "id": 12553,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 17713
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 22321
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 22397
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "cde55198535ee59ecd52e627fe7e501eae0f5000ac968caf323451b33497f6cf",
+            "mean": 739.4053090043765,
+            "ci95_halfwidth": 0.32708865405523646,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "070733a32333d5f68a86add2f3c90db65c2feed6335e7be79612d44c41ef9760",
+            "mean": 739.6591910140487,
+            "ci95_halfwidth": 0.33125450364729186,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -77.73325812804262,
+            "ci95_halfwidth": 0.2548706760520237,
+            "ci95": [
+              -77.98812880409464,
+              -77.4783874519906
+            ],
+            "runs": [
+              "cde55198535ee59ecd52e627fe7e501eae0f5000ac968caf323451b33497f6cf",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 72.8901,
+              "spent": 71.6888,
+              "wasted": 9.0885
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2845.98539000012,
+              "spent": 2907.85515,
+              "wasted": 11.512650000027568
+            },
+            "ResourceTypeMana": {
+              "gained": 13952.22920851689,
+              "spent": 16110.4826,
+              "wasted": 224.21791344544553
+            }
+          },
+          "oom_seconds": 0.0047374999999999995
+        },
+        {
+          "id": "762609c46531d95cef",
+          "family": "hit",
+          "gear": {
+            "items": [
+              {
+                "id": 13404,
+                "enchant": 1508
+              },
+              {
+                "id": 22340,
+                "enchant": 904
+              },
+              {
+                "id": 12927,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 13944,
+                "enchant": 1891
+              },
+              {
+                "id": 12966,
+                "enchant": 7656
+              },
+              {
+                "id": 13957,
+                "enchant": 8206
+              },
+              {
+                "id": 13252
+              },
+              {
+                "id": 12963,
+                "enchant": 1508
+              },
+              {
+                "id": 22231,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 17713
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 22321
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 22397
+              }
+            ]
+          },
+          "build": "05002-55000032023012125001-05502",
+          "apl": "bleed-pool",
+          "holdout": {
+            "run": "ffd34562a61afdc2c7a936fef5441b20abc2c3f7bc3d652c1692c976badffe46",
+            "mean": 690.7639040706816,
+            "ci95_halfwidth": 0.3060532703165195,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "1bb2effce4fda4468ee6bfbf26a5f571281b060ff4eb5e90019efff7134e8e52",
+            "mean": 690.7575305908744,
+            "ci95_halfwidth": 0.3098337317962147,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -126.37466306173499,
+            "ci95_halfwidth": 0.2654469641892653,
+            "ci95": [
+              -126.64011002592426,
+              -126.10921609754573
+            ],
+            "runs": [
+              "ffd34562a61afdc2c7a936fef5441b20abc2c3f7bc3d652c1692c976badffe46",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 70.95185,
+              "spent": 69.86019999999999,
+              "wasted": 9.02135
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2829.1525599999804,
+              "spent": 2903.5356,
+              "wasted": 10.49643999999389
+            },
+            "ResourceTypeMana": {
+              "gained": 11128.385501097804,
+              "spent": 12053.9497800334,
+              "wasted": 458.9029537695617
+            }
+          },
+          "oom_seconds": 0
+        },
+        {
+          "id": "2f9cc298a416a6e814",
+          "family": "hit",
+          "gear": {
+            "items": [
+              {
+                "id": 13404,
+                "enchant": 1508
+              },
+              {
+                "id": 22340,
+                "enchant": 904
+              },
+              {
+                "id": 12927,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 13944,
+                "enchant": 1891
+              },
+              {
+                "id": 12966,
+                "enchant": 7656
+              },
+              {
+                "id": 13957,
+                "enchant": 8206
+              },
+              {
+                "id": 13252
+              },
+              {
+                "id": 12963,
+                "enchant": 1508
+              },
+              {
+                "id": 22231,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 17713
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 22321
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 22397
+              }
+            ]
+          },
+          "build": "05002-55000032023012125001-05502",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "e3c7445d8b9bb26d7046bee3696081371436588fe1238bd23f35e58b4303e37d",
+            "mean": 690.4562819468069,
+            "ci95_halfwidth": 0.309593122796387,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "e874336a026cb1c189314159b4c3ee1742cdf058533a26aa3e3052c5c7b05bf6",
+            "mean": 690.5689608698592,
+            "ci95_halfwidth": 0.3118602251081318,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -126.68228518561023,
+            "ci95_halfwidth": 0.26785155582453457,
+            "ci95": [
+              -126.95013674143476,
+              -126.41443362978569
+            ],
+            "runs": [
+              "e3c7445d8b9bb26d7046bee3696081371436588fe1238bd23f35e58b4303e37d",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 72.04875,
+              "spent": 70.86435,
+              "wasted": 8.13
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2848.851039999987,
+              "spent": 2908.57395,
+              "wasted": 11.356639999989047
+            },
+            "ResourceTypeMana": {
+              "gained": 11189.096023285278,
+              "spent": 12330.742140034905,
+              "wasted": 367.42376532793253
+            }
+          },
+          "oom_seconds": 0
+        },
+        {
+          "id": "63c80f6857dc181ab6",
+          "family": "hit",
+          "gear": {
+            "items": [
+              {
+                "id": 13404,
+                "enchant": 1508
+              },
+              {
+                "id": 22340,
+                "enchant": 904
+              },
+              {
+                "id": 12927,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 13944,
+                "enchant": 1891
+              },
+              {
+                "id": 12966,
+                "enchant": 7656
+              },
+              {
+                "id": 13957,
+                "enchant": 8206
+              },
+              {
+                "id": 13252
+              },
+              {
+                "id": 12963,
+                "enchant": 1508
+              },
+              {
+                "id": 22231,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 17713
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 22321
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 22397
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "0d0aca7fbcc85af8f3221f19c7fa5b470dbca1e609caf933d4689867cf5a21bd",
+            "mean": 689.1945207259622,
+            "ci95_halfwidth": 0.30976794512340383,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "739327cb1320f39c85e7dcf9f8013caa63e4db26ce1854924b12d6e1e8ce3408",
+            "mean": 689.1854211310606,
+            "ci95_halfwidth": 0.3107762974526079,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -127.94404640645726,
+            "ci95_halfwidth": 0.2668766255005733,
+            "ci95": [
+              -128.21092303195783,
+              -127.67716978095669
+            ],
+            "runs": [
+              "0d0aca7fbcc85af8f3221f19c7fa5b470dbca1e609caf933d4689867cf5a21bd",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 71.98864999999999,
+              "spent": 70.7988,
+              "wasted": 8.171899999999999
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2847.2879800001133,
+              "spent": 2908.2569,
+              "wasted": 11.438620000017806
+            },
+            "ResourceTypeMana": {
+              "gained": 13919.37875538572,
+              "spent": 16115.8417,
+              "wasted": 224.19970938292454
+            }
+          },
+          "oom_seconds": 0.0021625000000000004
+        },
+        {
+          "id": "329bb2128d390a46f6",
+          "family": "hit",
+          "gear": {
+            "items": [
+              {
+                "id": 13404,
+                "enchant": 1508
+              },
+              {
+                "id": 22340,
+                "enchant": 904
+              },
+              {
+                "id": 12927,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 13944,
+                "enchant": 1891
+              },
+              {
+                "id": 12966,
+                "enchant": 7656
+              },
+              {
+                "id": 13957,
+                "enchant": 8206
+              },
+              {
+                "id": 13252
+              },
+              {
+                "id": 12963,
+                "enchant": 1508
+              },
+              {
+                "id": 22231,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 17713
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 22321
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 22397
+              }
+            ]
+          },
+          "build": "05002-55000232023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "58056a4f5998b37435c74ab6e48f8adc29c785985dcb9f7afa464db9fd091bdb",
+            "mean": 688.8391628235645,
+            "ci95_halfwidth": 0.30951629554882637,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "9ef7b49ce160a7ffa16489e4294637a1a7a148486ee89ee61b7bda353046f84b",
+            "mean": 688.8402098869221,
+            "ci95_halfwidth": 0.3105515655067054,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -128.2994043088551,
+            "ci95_halfwidth": 0.26682213948648875,
+            "ci95": [
+              -128.56622644834158,
+              -128.0325821693686
+            ],
+            "runs": [
+              "58056a4f5998b37435c74ab6e48f8adc29c785985dcb9f7afa464db9fd091bdb",
+              "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 71.98864999999999,
+              "spent": 70.7988,
+              "wasted": 8.171899999999999
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2847.2879800001133,
+              "spent": 2908.2569,
+              "wasted": 11.438620000017806
+            },
+            "ResourceTypeMana": {
+              "gained": 13919.37875538572,
+              "spent": 16115.8417,
+              "wasted": 224.19970938292454
+            }
+          },
+          "oom_seconds": 0.0021625000000000004
+        }
+      ]
+    },
+    "raid-front-180": {
+      "locked_leader": "62795683f73746148b",
+      "candidates": [
+        {
+          "id": "62795683f73746148b",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000302023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "7f3c9086fe7d94296cbaf0bb750c873c60c2d16760cd059ef7cb478739440544",
+            "mean": 712.7948052555855,
+            "ci95_halfwidth": 0.3590795740368148,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "a995c9af39925e95e0529e224ba8fafd89b81c62f471802d3b0dd77708e4651c",
+            "mean": 712.524910542552,
+            "ci95_halfwidth": 0.36085194678981114,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": 0.0,
+            "ci95_halfwidth": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": [
+              "7f3c9086fe7d94296cbaf0bb750c873c60c2d16760cd059ef7cb478739440544",
+              "7f3c9086fe7d94296cbaf0bb750c873c60c2d16760cd059ef7cb478739440544"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 71.5977,
+              "spent": 70.32655,
+              "wasted": 7.6525
+            },
+            "ResourceTypeEnergy": {
+              "gained": 3340.800349999878,
+              "spent": 3414.7963249996715,
+              "wasted": 16.63605000012221
+            },
+            "ResourceTypeMana": {
+              "gained": 13209.519630727627,
+              "spent": 15780.1955,
+              "wasted": 345.0344200057667
+            }
+          },
+          "oom_seconds": 0.00716249999975
+        },
+        {
+          "id": "7c18c13c3a9d5adda9",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "claw",
+          "holdout": {
+            "run": "a2935949d74b4ae74ae015d28a52595cbeb07b6e96aaa97db7709cb786b2c65f",
+            "mean": 712.2521388764694,
+            "ci95_halfwidth": 0.36202670480685695,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "320b7401a8d797fa4e28da2d5c1cedcc777affe7f088435041693f65a0168528",
+            "mean": 712.246404044582,
+            "ci95_halfwidth": 0.36102174886193467,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -0.5426663791170964,
+            "ci95_halfwidth": 0.2152297472727807,
+            "ci95": [
+              -0.7578961263898771,
+              -0.32743663184431565
+            ],
+            "runs": [
+              "a2935949d74b4ae74ae015d28a52595cbeb07b6e96aaa97db7709cb786b2c65f",
+              "7f3c9086fe7d94296cbaf0bb750c873c60c2d16760cd059ef7cb478739440544"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 71.53744999999999,
+              "spent": 70.29429999999999,
+              "wasted": 6.956050000000001
+            },
+            "ResourceTypeEnergy": {
+              "gained": 3339.2215999998634,
+              "spent": 3411.9908499996686,
+              "wasted": 17.93080000013688
+            },
+            "ResourceTypeMana": {
+              "gained": 13196.649549658981,
+              "spent": 15760.7181,
+              "wasted": 345.4285100101123
+            }
+          },
+          "oom_seconds": 0.0095625000001
+        },
+        {
+          "id": "44d3743aaff04d91fd",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000302023012125001-055",
+          "apl": "claw",
+          "holdout": {
+            "run": "822c31db5b446de8f72b5fdd5af68f683de525b7c121f0256c430ddd7b66bde8",
+            "mean": 712.396741852662,
+            "ci95_halfwidth": 0.3615947560053337,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "ee8a6b89f35e398636dd3fc900a1c74cdf621e1ea2e6ffdd888d6497aee6f034",
+            "mean": 712.1831377316934,
+            "ci95_halfwidth": 0.3613674253939994,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -0.3980634029239805,
+            "ci95_halfwidth": 0.14130770704835177,
+            "ci95": [
+              -0.5393711099723323,
+              -0.25675569587562874
+            ],
+            "runs": [
+              "822c31db5b446de8f72b5fdd5af68f683de525b7c121f0256c430ddd7b66bde8",
+              "7f3c9086fe7d94296cbaf0bb750c873c60c2d16760cd059ef7cb478739440544"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 71.8175,
+              "spent": 70.56045,
+              "wasted": 7.1368
+            },
+            "ResourceTypeEnergy": {
+              "gained": 3338.4173249998503,
+              "spent": 3411.338774999626,
+              "wasted": 18.065675000149547
+            },
+            "ResourceTypeMana": {
+              "gained": 13201.509602819378,
+              "spent": 15769.0158,
+              "wasted": 343.90477000904923
+            }
+          },
+          "oom_seconds": 0.0095625
+        },
+        {
+          "id": "a4c3ac758117a9e1a6",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "bleed-pool",
+          "holdout": {
+            "run": "faff90f6c7c63c5e9a6193ec391660d081518f7424d39f66ccddcbdd00d12458",
+            "mean": 706.8641821905992,
+            "ci95_halfwidth": 0.34127586215987593,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "904f79f9bcef405b06aed8ffc15352ead8802a9fd04de128cf856feab840907d",
+            "mean": 706.8636920289738,
+            "ci95_halfwidth": 0.34312554572221055,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -5.930623064985842,
+            "ci95_halfwidth": 0.222067812003725,
+            "ci95": [
+              -6.152690876989567,
+              -5.7085552529821175
+            ],
+            "runs": [
+              "faff90f6c7c63c5e9a6193ec391660d081518f7424d39f66ccddcbdd00d12458",
+              "7f3c9086fe7d94296cbaf0bb750c873c60c2d16760cd059ef7cb478739440544"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 65.49825,
+              "spent": 64.18245,
+              "wasted": 15.446599999999998
+            },
+            "ResourceTypeEnergy": {
+              "gained": 3339.7800500000153,
+              "spent": 3409.03125,
+              "wasted": 12.546550000003354
+            },
+            "ResourceTypeMana": {
+              "gained": 13174.466321041404,
+              "spent": 15682.3084,
+              "wasted": 367.5184700251526
+            }
+          },
+          "oom_seconds": 0.0013499999999999999
+        }
+      ]
+    },
+    "raid-movement-180": {
+      "locked_leader": "a019d88c088331db6b",
+      "candidates": [
+        {
+          "id": "a019d88c088331db6b",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-53200032023012125001-055",
+          "apl": "bleed-pool",
+          "holdout": {
+            "run": "cc07238d8ce08b7a59f39f283d3b42b6cd95953a8663c8411ec62a6d9f85351f",
+            "mean": 730.4971226569689,
+            "ci95_halfwidth": 0.3548061376170027,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "05fcf56f046b23e306bae332ff877406bcdfdd256206870c1ce826ba0e816995",
+            "mean": 730.6401925332639,
+            "ci95_halfwidth": 0.3595640455591649,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": 0.0,
+            "ci95_halfwidth": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": [
+              "cc07238d8ce08b7a59f39f283d3b42b6cd95953a8663c8411ec62a6d9f85351f",
+              "cc07238d8ce08b7a59f39f283d3b42b6cd95953a8663c8411ec62a6d9f85351f"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 64.15955,
+              "spent": 63.3465,
+              "wasted": 11.97005
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2721.1541900001052,
+              "spent": 2776.171945999735,
+              "wasted": 85.08128999989695
+            },
+            "ResourceTypeMana": {
+              "gained": 10898.242255361598,
+              "spent": 13047.939499999999,
+              "wasted": 260.5957327637286
+            }
+          },
+          "oom_seconds": 0.0001375
+        },
+        {
+          "id": "f1383b635dbdb42af9",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-53200032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "1ef3841cd466f9cd97ca55a19d28782ad13a5e74745f3778952720f3245090c2",
+            "mean": 728.0822962092302,
+            "ci95_halfwidth": 0.369500109534318,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "127cf2bd9c5290df48785523796f223aa68721753bcb655c074b75665c41f630",
+            "mean": 728.3081482228849,
+            "ci95_halfwidth": 0.3720641828251865,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -2.4148264477401877,
+            "ci95_halfwidth": 0.2554020461052813,
+            "ci95": [
+              -2.6702284938454692,
+              -2.1594244016349062
+            ],
+            "runs": [
+              "1ef3841cd466f9cd97ca55a19d28782ad13a5e74745f3778952720f3245090c2",
+              "cc07238d8ce08b7a59f39f283d3b42b6cd95953a8663c8411ec62a6d9f85351f"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 66.5315,
+              "spent": 65.66895,
+              "wasted": 9.757450000000002
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2741.2679979994296,
+              "spent": 2802.408061998926,
+              "wasted": 97.88044200057543
+            },
+            "ResourceTypeMana": {
+              "gained": 11521.373500363123,
+              "spent": 13773.4469,
+              "wasted": 238.69987883911784
+            }
+          },
+          "oom_seconds": 0.0010250000001
+        },
+        {
+          "id": "a4c3ac758117a9e1a6",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "bleed-pool",
+          "holdout": {
+            "run": "31475ee8a9425fb9fcd99ac450dccb222e0aa92759790747694e5e007af98d01",
+            "mean": 714.6593980038481,
+            "ci95_halfwidth": 0.3605346078006604,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "607e67309d62bda5b2d81dcc4f6486035764b84e5cb80ed8db6e7dea9eedd843",
+            "mean": 714.6239787656709,
+            "ci95_halfwidth": 0.36122815349895687,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -15.83772465312305,
+            "ci95_halfwidth": 0.23579828752096343,
+            "ci95": [
+              -16.073522940644015,
+              -15.601926365602086
+            ],
+            "runs": [
+              "31475ee8a9425fb9fcd99ac450dccb222e0aa92759790747694e5e007af98d01",
+              "cc07238d8ce08b7a59f39f283d3b42b6cd95953a8663c8411ec62a6d9f85351f"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 62.6628,
+              "spent": 62.14485,
+              "wasted": 10.8829
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2634.169930000354,
+              "spent": 2686.3543,
+              "wasted": 133.65098999977312
+            },
+            "ResourceTypeMana": {
+              "gained": 10617.775362017019,
+              "spent": 12461.2638,
+              "wasted": 263.8021262049938
+            }
+          },
+          "oom_seconds": 0
+        },
+        {
+          "id": "c7fa42db77124428bf",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "6dc67163cc5fc02f658b6edf4e2706bf3b2a21f6ca9f0824c52a22c1f6836da6",
+            "mean": 712.2169949842862,
+            "ci95_halfwidth": 0.37088729107812207,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "0def20c5d9af74aac997391389aa608a8e0f600afe4eeb7ff28ed3f8a06169b0",
+            "mean": 712.4165660011913,
+            "ci95_halfwidth": 0.37146786973658685,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -18.280127672686255,
+            "ci95_halfwidth": 0.2611507456305187,
+            "ci95": [
+              -18.541278418316775,
+              -18.018976927055736
+            ],
+            "runs": [
+              "6dc67163cc5fc02f658b6edf4e2706bf3b2a21f6ca9f0824c52a22c1f6836da6",
+              "cc07238d8ce08b7a59f39f283d3b42b6cd95953a8663c8411ec62a6d9f85351f"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 64.9386,
+              "spent": 64.1835,
+              "wasted": 9.082149999999999
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2663.364054499734,
+              "spent": 2715.271824499299,
+              "wasted": 126.57590550026087
+            },
+            "ResourceTypeMana": {
+              "gained": 10909.450578568698,
+              "spent": 12891.5719,
+              "wasted": 240.7964710801144
+            }
+          },
+          "oom_seconds": 0.00039999999999999996
+        }
+      ]
+    },
+    "raid-burst-15": {
+      "locked_leader": "c7fa42db77124428bf",
+      "candidates": [
+        {
+          "id": "c7fa42db77124428bf",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "a1c0dea380a909f6becfdefcbcd4264a89f795a5ba2026b976a8cbbfd5529b2e",
+            "mean": 1018.9405404542769,
+            "ci95_halfwidth": 1.7659917250808717,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "146442967c98dd7493723fe33feb8a2905381367e074d3322bd6b64665153842",
+            "mean": 1018.6570595707444,
+            "ci95_halfwidth": 1.7673745355806236,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": 0.0,
+            "ci95_halfwidth": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": [
+              "a1c0dea380a909f6becfdefcbcd4264a89f795a5ba2026b976a8cbbfd5529b2e",
+              "a1c0dea380a909f6becfdefcbcd4264a89f795a5ba2026b976a8cbbfd5529b2e"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 9.15105,
+              "spent": 8.248750000000001,
+              "wasted": 0.17515
+            },
+            "ResourceTypeEnergy": {
+              "gained": 254.3382400000009,
+              "spent": 335.57264999999995,
+              "wasted": 10.150639999999852
+            },
+            "ResourceTypeMana": {
+              "gained": 797.6017799994661,
+              "spent": 1367.9316,
+              "wasted": 233.7485199999521
+            }
+          },
+          "oom_seconds": 0
+        },
+        {
+          "id": "a4c3ac758117a9e1a6",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "bleed-pool",
+          "holdout": {
+            "run": "4a83e333eee49746852f9db5ae07943570ab2d9e2af4500af9afc9dee3da7e2f",
+            "mean": 1016.1595439688496,
+            "ci95_halfwidth": 1.8263570471645882,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "5a318b30326b0de7f87d7a696c24904460b609873621b9e6de91f13c452c61bb",
+            "mean": 1016.0097393901434,
+            "ci95_halfwidth": 1.8190883317753903,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -2.7809964854260025,
+            "ci95_halfwidth": 0.710209114073772,
+            "ci95": [
+              -3.4912055994997746,
+              -2.0707873713522305
+            ],
+            "runs": [
+              "4a83e333eee49746852f9db5ae07943570ab2d9e2af4500af9afc9dee3da7e2f",
+              "a1c0dea380a909f6becfdefcbcd4264a89f795a5ba2026b976a8cbbfd5529b2e"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 8.98875,
+              "spent": 8.28855,
+              "wasted": 0.16535
+            },
+            "ResourceTypeEnergy": {
+              "gained": 254.38671000000082,
+              "spent": 335.086,
+              "wasted": 10.082929999999935
+            },
+            "ResourceTypeMana": {
+              "gained": 787.0775574994972,
+              "spent": 1367.487,
+              "wasted": 249.79267999996705
+            }
+          },
+          "oom_seconds": 0
+        }
+      ]
+    },
+    "dungeon-single-60": {
+      "locked_leader": "c7fa42db77124428bf",
+      "candidates": [
+        {
+          "id": "c7fa42db77124428bf",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "58ed6f0e9e25f8267450133f1e5b2b3fc1a0ea8270e9b1daa9215c6a43120bab",
+            "mean": 760.7367758471835,
+            "ci95_halfwidth": 0.6385395822220641,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "8e15409ce68e3516c65753b3de42da3136fee97405acccdf561a7adb33fc896c",
+            "mean": 760.3910722386566,
+            "ci95_halfwidth": 0.6424878750523475,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": 0.0,
+            "ci95_halfwidth": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": [
+              "58ed6f0e9e25f8267450133f1e5b2b3fc1a0ea8270e9b1daa9215c6a43120bab",
+              "58ed6f0e9e25f8267450133f1e5b2b3fc1a0ea8270e9b1daa9215c6a43120bab"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 26.79395,
+              "spent": 25.5429,
+              "wasted": 2.53395
+            },
+            "ResourceTypeEnergy": {
+              "gained": 941.758240000044,
+              "spent": 1009.57235,
+              "wasted": 25.088600000022602
+            },
+            "ResourceTypeMana": {
+              "gained": 2892.926962020537,
+              "spent": 5737.5975,
+              "wasted": 92.11765750474939
+            }
+          },
+          "oom_seconds": 0.18041249999870002
+        },
+        {
+          "id": "a4c3ac758117a9e1a6",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "bleed-pool",
+          "holdout": {
+            "run": "e47c299c95eb56763122a0131483fa1ac849ffca31107f2fa8951f9237c9da6f",
+            "mean": 759.7269404421619,
+            "ci95_halfwidth": 0.6306344190630155,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "9f344fc05b0412bc2649c27e6f5ef40001b997083a12d7528c7491357a390153",
+            "mean": 759.3018951503009,
+            "ci95_halfwidth": 0.6372439723104852,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -1.0098354050197178,
+            "ci95_halfwidth": 0.4596870628955135,
+            "ci95": [
+              -1.4695224679152312,
+              -0.5501483421242044
+            ],
+            "runs": [
+              "e47c299c95eb56763122a0131483fa1ac849ffca31107f2fa8951f9237c9da6f",
+              "58ed6f0e9e25f8267450133f1e5b2b3fc1a0ea8270e9b1daa9215c6a43120bab"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 25.715700000000002,
+              "spent": 24.5834,
+              "wasted": 3.734
+            },
+            "ResourceTypeEnergy": {
+              "gained": 932.1276100000465,
+              "spent": 1009.0812500000001,
+              "wasted": 21.216550000008123
+            },
+            "ResourceTypeMana": {
+              "gained": 2822.705094603347,
+              "spent": 5496.8428,
+              "wasted": 117.28894000622373
+            }
+          },
+          "oom_seconds": 0.37994999999955004
+        }
+      ]
+    },
+    "dungeon-three-30": {
+      "locked_leader": "c7fa42db77124428bf",
+      "candidates": [
+        {
+          "id": "c7fa42db77124428bf",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "f06911152cff8bb379e084b9a3de496847968a3612823ca1e9a145fdab953a3b",
+            "mean": 815.2371988865483,
+            "ci95_halfwidth": 1.0059080932477897,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "6fa174e37a07bbde75bc5270d0076a979b0825144a0b5135c4744f07ed21d917",
+            "mean": 814.8464764726796,
+            "ci95_halfwidth": 1.00776078592533,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": 0.0,
+            "ci95_halfwidth": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": [
+              "f06911152cff8bb379e084b9a3de496847968a3612823ca1e9a145fdab953a3b",
+              "f06911152cff8bb379e084b9a3de496847968a3612823ca1e9a145fdab953a3b"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 14.97075,
+              "spent": 14.29325,
+              "wasted": 1.1982
+            },
+            "ResourceTypeEnergy": {
+              "gained": 476.47987999999884,
+              "spent": 538.3648,
+              "wasted": 24.309400000002395
+            },
+            "ResourceTypeMana": {
+              "gained": 270.83232812384875,
+              "spent": 2720.4048,
+              "wasted": 91.69431249855408
+            }
+          },
+          "oom_seconds": 0
+        },
+        {
+          "id": "a4c3ac758117a9e1a6",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "bleed-pool",
+          "holdout": {
+            "run": "bba1b87f2303656310dad59f7beadd2c4fe3941e4f032bd2e67c4e3b1081d5a9",
+            "mean": 808.6254737931641,
+            "ci95_halfwidth": 1.0251391233235592,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "04c0696b0df3bbbcdd5c2325e4154145e6d962d5d18f95ce006712e2895042f3",
+            "mean": 808.5361788141263,
+            "ci95_halfwidth": 1.022406074938668,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -6.611725093385872,
+            "ci95_halfwidth": 0.7380219468540715,
+            "ci95": [
+              -7.349747040239944,
+              -5.873703146531801
+            ],
+            "runs": [
+              "bba1b87f2303656310dad59f7beadd2c4fe3941e4f032bd2e67c4e3b1081d5a9",
+              "f06911152cff8bb379e084b9a3de496847968a3612823ca1e9a145fdab953a3b"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 14.5868,
+              "spent": 13.65085,
+              "wasted": 1.2873999999999999
+            },
+            "ResourceTypeEnergy": {
+              "gained": 475.5248800000011,
+              "spent": 530.7722,
+              "wasted": 20.72108000000027
+            },
+            "ResourceTypeMana": {
+              "gained": 269.49712312346355,
+              "spent": 2646.4302,
+              "wasted": 116.95051750004941
+            }
+          },
+          "oom_seconds": 0
+        }
+      ]
+    },
+    "raid-beast-180": {
+      "locked_leader": "35cb4dde5c53c7cb1b",
+      "candidates": [
+        {
+          "id": "35cb4dde5c53c7cb1b",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 22314,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "f7354bf5294922fff68be930f875a350ce9c591ecfc0818fc291f1cc2b5b1137",
+            "mean": 817.0180732917788,
+            "ci95_halfwidth": 0.38733949393809347,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "35384900e9b0bfda249d3d107594b030e541c95d8d6ce5af9bc4302e8be7c1a6",
+            "mean": 816.8206554153346,
+            "ci95_halfwidth": 0.3859918933067183,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": 0.0,
+            "ci95_halfwidth": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": [
+              "f7354bf5294922fff68be930f875a350ce9c591ecfc0818fc291f1cc2b5b1137",
+              "f7354bf5294922fff68be930f875a350ce9c591ecfc0818fc291f1cc2b5b1137"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.38925,
+              "spent": 72.04965,
+              "wasted": 9.19815
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2954.9938700003772,
+              "spent": 3021.6901000000003,
+              "wasted": 14.17665000000511
+            },
+            "ResourceTypeMana": {
+              "gained": 13570.920282447652,
+              "spent": 15767.0153,
+              "wasted": 236.00178000920724
+            }
+          },
+          "oom_seconds": 0.00018749999999999998
+        },
+        {
+          "id": "3131ea0b51b2b42dd4",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "41b0ecc8664b2e5be30a7e6221bc1fc57203fa902cc4c4d51c57d193889962d8",
+            "mean": 816.12111718227,
+            "ci95_halfwidth": 0.3848516877159601,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "f429b093e1bbf2455d8b555fc4a45e72e17c06c1b0edda67ce3b7c01b32f9f19",
+            "mean": 815.8887860593912,
+            "ci95_halfwidth": 0.38339093763569615,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -0.8969561095078961,
+            "ci95_halfwidth": 0.1284785740046746,
+            "ci95": [
+              -1.0254346835125707,
+              -0.7684775355032214
+            ],
+            "runs": [
+              "41b0ecc8664b2e5be30a7e6221bc1fc57203fa902cc4c4d51c57d193889962d8",
+              "f7354bf5294922fff68be930f875a350ce9c591ecfc0818fc291f1cc2b5b1137"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.2414,
+              "spent": 72.0228,
+              "wasted": 8.9867
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2956.9458100003694,
+              "spent": 3023.0474999999997,
+              "wasted": 14.15543000000011
+            },
+            "ResourceTypeMana": {
+              "gained": 13572.008738314586,
+              "spent": 15803.7335,
+              "wasted": 235.98830000927893
+            }
+          },
+          "oom_seconds": 0.00018749999999999998
+        }
+      ]
+    },
+    "raid-undead-180": {
+      "locked_leader": "3131ea0b51b2b42dd4",
+      "candidates": [
+        {
+          "id": "3131ea0b51b2b42dd4",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 18420,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "e9bd437854d02752abcea5cc7aacd9ba09cebc4ed5c3c7d229d6e5f56337a556",
+            "mean": 823.5428348306438,
+            "ci95_halfwidth": 0.3878416606709753,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "879e87c495ff9e3014ae855d28519ae53208a9341e1f13ba1ed3f72e2210683f",
+            "mean": 823.3094565543481,
+            "ci95_halfwidth": 0.3863530645904449,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": 0.0,
+            "ci95_halfwidth": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": [
+              "e9bd437854d02752abcea5cc7aacd9ba09cebc4ed5c3c7d229d6e5f56337a556",
+              "e9bd437854d02752abcea5cc7aacd9ba09cebc4ed5c3c7d229d6e5f56337a556"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.2414,
+              "spent": 72.0228,
+              "wasted": 8.9867
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2956.9458100003694,
+              "spent": 3023.0474999999997,
+              "wasted": 14.15543000000011
+            },
+            "ResourceTypeMana": {
+              "gained": 13572.008738314586,
+              "spent": 15803.7335,
+              "wasted": 235.98830000927893
+            }
+          },
+          "oom_seconds": 0.00018749999999999998
+        },
+        {
+          "id": "35cb4dde5c53c7cb1b",
+          "family": "optional",
+          "gear": {
+            "items": [
+              {
+                "id": 226792,
+                "enchant": 1508
+              },
+              {
+                "id": 19491,
+                "enchant": 904
+              },
+              {
+                "id": 226790,
+                "enchant": 2488
+              },
+              {
+                "id": 13340,
+                "enchant": 7667
+              },
+              {
+                "id": 252484,
+                "enchant": 1891
+              },
+              {
+                "id": 226788,
+                "enchant": 7656
+              },
+              {
+                "id": 19049,
+                "enchant": 8206
+              },
+              {
+                "id": 272396
+              },
+              {
+                "id": 15065,
+                "enchant": 1508
+              },
+              {
+                "id": 226794,
+                "enchant": 1887
+              },
+              {
+                "id": 18500
+              },
+              {
+                "id": 272408
+              },
+              {
+                "id": 13965
+              },
+              {
+                "id": 280065
+              },
+              {
+                "id": 22314,
+                "enchant": 1896
+              },
+              {},
+              {
+                "id": 220606
+              }
+            ]
+          },
+          "build": "050022-55000032023012125001-055",
+          "apl": "adaptive",
+          "holdout": {
+            "run": "085e173fdf7700f77d5a71afa1b76de63f7366795266cd23ea1dcd536368612e",
+            "mean": 808.0684269905671,
+            "ci95_halfwidth": 0.383727451462424,
+            "seed": 710005,
+            "iterations": 20000
+          },
+          "confirmation": {
+            "run": "0aee603b1a7da060dabd3b42ffce4f6a0e3eb794cdad5a641ffdf49055cce857",
+            "mean": 807.8720388115922,
+            "ci95_halfwidth": 0.38241292004410476,
+            "seed": 610005,
+            "iterations": 20000
+          },
+          "versus_locked_leader": {
+            "delta_dps": -15.474407840075564,
+            "ci95_halfwidth": 0.1284735802150033,
+            "ci95": [
+              -15.602881420290567,
+              -15.345934259860561
+            ],
+            "runs": [
+              "085e173fdf7700f77d5a71afa1b76de63f7366795266cd23ea1dcd536368612e",
+              "e9bd437854d02752abcea5cc7aacd9ba09cebc4ed5c3c7d229d6e5f56337a556"
+            ],
+            "coefficients": [
+              1,
+              -1
+            ],
+            "seed": 710005
+          },
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.38925,
+              "spent": 72.04965,
+              "wasted": 9.19815
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2954.9938700003772,
+              "spent": 3021.6901000000003,
+              "wasted": 14.17665000000511
+            },
+            "ResourceTypeMana": {
+              "gained": 13570.920282447652,
+              "spent": 15767.0153,
+              "wasted": 236.00178000920724
+            }
+          },
+          "oom_seconds": 0.00018749999999999998
+        }
+      ]
+    }
+  },
+  "screen_only_contexts": [
+    "raid-burst-30",
+    "raid-dragonkin-180",
+    "raid-elemental-180",
+    "raid-giant-180",
+    "raid-humanoid-180",
+    "raid-mechanical-180",
+    "raid-sustain-120",
+    "raid-sustain-300"
+  ],
+  "run_store": "cat-runs/{run}.json.gz",
+  "confidence": "95 % normaalivälit iteraatioparien DPS-eroista. Monen vertailun perhekorjausta ei käytetä.",
+  "scope": "Ehdokasjoukon paras varmistusajossa. Lukittu järjestys, erillinen holdout. Demon oletuskohteena."
+}

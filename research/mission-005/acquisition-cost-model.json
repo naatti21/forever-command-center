@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "patch": "1.60.1",
+  "evidence_reviewed": "2026-12-03",
+  "inputs": {},
+  "currency": "copper",
+  "drop_rate_evidence": "Wowhead Foreverin loottitaulukon osallistujanäyte. Valikoituminen ja patchien sekoittuminen voivat vaikuttaa osuuteen.",
+  "runs_model": "Yksi kelvollinen boss kill / käynti, vakioitu drop chance ja tasapuolinen roll osallistujien kesken. Geometrinen jakauma ensimmäiseen voittoon. Summon-, quest-, lockout- ja matka-ajat tulevat tämän lisäksi. Eri bossien käyntiodotuksia ei lasketa yhteen.",
+  "observed_loot_samples": [
+    {
+      "item_id": 17713,
+      "boss": "Princess Theradras",
+      "reported_with_item": 1778,
+      "reported_sample_size": 4108,
+      "observed_fraction": 0.43281402142161635,
+      "wilson_ci95": [
+        0.41773256475207177,
+        0.44802101414240314
+      ],
+      "source": "https://www.wowhead.com/forever/item=17713",
+      "scenarios": [
+        {
+          "equal_rollers": 1,
+          "mean_kills_sampling_ci95": [
+            2.2320381598934347,
+            2.393876092934027
+          ],
+          "p_personal_per_eligible_kill": 0.43281402142161635,
+          "mean_eligible_kills": 2.310461192350956,
+          "median_kills": 2,
+          "p90_kills": 5,
+          "p95_kills": 6
+        },
+        {
+          "equal_rollers": 2,
+          "mean_kills_sampling_ci95": [
+            4.464076319786869,
+            4.787752185868054
+          ],
+          "p_personal_per_eligible_kill": 0.21640701071080817,
+          "mean_eligible_kills": 4.620922384701912,
+          "median_kills": 3,
+          "p90_kills": 10,
+          "p95_kills": 13
+        },
+        {
+          "equal_rollers": 3,
+          "mean_kills_sampling_ci95": [
+            6.696114479680304,
+            7.181628278802081
+          ],
+          "p_personal_per_eligible_kill": 0.1442713404738721,
+          "mean_eligible_kills": 6.931383577052869,
+          "median_kills": 5,
+          "p90_kills": 15,
+          "p95_kills": 20
+        }
+      ]
+    },
+    {
+      "item_id": 22340,
+      "boss": "Lord Valthalak",
+      "reported_with_item": 123,
+      "reported_sample_size": 453,
+      "observed_fraction": 0.271523178807947,
+      "wilson_ci95": [
+        0.23261638849078858,
+        0.3142723712676696
+      ],
+      "source": "https://www.wowhead.com/forever/item=22340",
+      "scenarios": [
+        {
+          "equal_rollers": 1,
+          "mean_kills_sampling_ci95": [
+            3.181953271827029,
+            4.298923246500317
+          ],
+          "p_personal_per_eligible_kill": 0.271523178807947,
+          "mean_eligible_kills": 3.682926829268293,
+          "median_kills": 3,
+          "p90_kills": 8,
+          "p95_kills": 10
+        },
+        {
+          "equal_rollers": 2,
+          "mean_kills_sampling_ci95": [
+            6.363906543654058,
+            8.597846493000635
+          ],
+          "p_personal_per_eligible_kill": 0.1357615894039735,
+          "mean_eligible_kills": 7.365853658536586,
+          "median_kills": 5,
+          "p90_kills": 16,
+          "p95_kills": 21
+        },
+        {
+          "equal_rollers": 3,
+          "mean_kills_sampling_ci95": [
+            9.545859815481085,
+            12.896769739500954
+          ],
+          "p_personal_per_eligible_kill": 0.09050772626931566,
+          "mean_eligible_kills": 11.04878048780488,
+          "median_kills": 8,
+          "p90_kills": 25,
+          "p95_kills": 32
+        }
+      ]
+    },
+    {
+      "item_id": 22321,
+      "boss": "Overlord Wyrmthalak",
+      "reported_with_item": 503,
+      "reported_sample_size": 3296,
+      "observed_fraction": 0.15260922330097088,
+      "wilson_ci95": [
+        0.14073727373469563,
+        0.16528999194539368
+      ],
+      "source": "https://www.wowhead.com/forever/item=22321",
+      "scenarios": [
+        {
+          "equal_rollers": 1,
+          "mean_kills_sampling_ci95": [
+            6.049973069938601,
+            7.105438193190411
+          ],
+          "p_personal_per_eligible_kill": 0.15260922330097088,
+          "mean_eligible_kills": 6.5526838966202785,
+          "median_kills": 5,
+          "p90_kills": 14,
+          "p95_kills": 19
+        },
+        {
+          "equal_rollers": 2,
+          "mean_kills_sampling_ci95": [
+            12.099946139877202,
+            14.210876386380821
+          ],
+          "p_personal_per_eligible_kill": 0.07630461165048544,
+          "mean_eligible_kills": 13.105367793240557,
+          "median_kills": 9,
+          "p90_kills": 30,
+          "p95_kills": 38
+        },
+        {
+          "equal_rollers": 3,
+          "mean_kills_sampling_ci95": [
+            18.149919209815803,
+            21.316314579571234
+          ],
+          "p_personal_per_eligible_kill": 0.05086974110032362,
+          "mean_eligible_kills": 19.658051689860837,
+          "median_kills": 14,
+          "p90_kills": 45,
+          "p95_kills": 58
+        }
+      ]
+    },
+    {
+      "item_id": 18717,
+      "boss": "Grand Crusader Dathrohan",
+      "reported_with_item": 303,
+      "reported_sample_size": 1609,
+      "observed_fraction": 0.18831572405220634,
+      "wilson_ci95": [
+        0.16996318418265277,
+        0.20815300044631185
+      ],
+      "source": "https://www.wowhead.com/forever/item=18717",
+      "scenarios": [
+        {
+          "equal_rollers": 1,
+          "mean_kills_sampling_ci95": [
+            4.804158469279074,
+            5.883627120831881
+          ],
+          "p_personal_per_eligible_kill": 0.18831572405220634,
+          "mean_eligible_kills": 5.31023102310231,
+          "median_kills": 4,
+          "p90_kills": 12,
+          "p95_kills": 15
+        },
+        {
+          "equal_rollers": 2,
+          "mean_kills_sampling_ci95": [
+            9.608316938558149,
+            11.767254241663762
+          ],
+          "p_personal_per_eligible_kill": 0.09415786202610317,
+          "mean_eligible_kills": 10.62046204620462,
+          "median_kills": 8,
+          "p90_kills": 24,
+          "p95_kills": 31
+        },
+        {
+          "equal_rollers": 3,
+          "mean_kills_sampling_ci95": [
+            14.412475407837222,
+            17.650881362495642
+          ],
+          "p_personal_per_eligible_kill": 0.06277190801740211,
+          "mean_eligible_kills": 15.930693069306932,
+          "median_kills": 11,
+          "p90_kills": 36,
+          "p95_kills": 47
+        }
+      ]
+    }
+  ],
+  "crafting_by_item": {
+    "252484": {
+      "spell_id": 1255014,
+      "materials": {
+        "Enchanted Leather": 6,
+        "Powerful Mojo": 20,
+        "Living Essence": 20,
+        "Pristine Scale": 10,
+        "Cured Rugged Hide": 4,
+        "Rune Thread": 10,
+        "Fel Leather": 20
+      },
+      "source": "https://www.wowhead.com/forever/spell=1255014",
+      "raw_material_value_copper": null
+    },
+    "220606": {
+      "spell_id": 1249128,
+      "materials": {
+        "Large Brilliant Shard": 2,
+        "Greater Eternal Essence": 4,
+        "Illusion Dust": 6,
+        "Viridian Dye": 8,
+        "Magenta Dye": 4,
+        "Cerulean Dye": 2,
+        "Star Wood": 4
+      },
+      "source": "https://www.wowhead.com/forever/spell=1249128",
+      "raw_material_value_copper": null
+    },
+    "15063": {
+      "spell_id": 19084,
+      "materials": {
+        "Rugged Leather": 30,
+        "Devilsaur Leather": 8,
+        "Rune Thread": 1
+      },
+      "source": "https://www.wowhead.com/forever/spell=19084",
+      "raw_material_value_copper": null
+    },
+    "15062": {
+      "spell_id": 19097,
+      "materials": {
+        "Rugged Leather": 30,
+        "Devilsaur Leather": 14,
+        "Cured Rugged Hide": 1,
+        "Rune Thread": 1
+      },
+      "source": "https://www.wowhead.com/forever/spell=19097",
+      "raw_material_value_copper": null
+    },
+    "15065": {
+      "spell_id": 19080,
+      "materials": {
+        "Rugged Leather": 24,
+        "Warbear Leather": 14,
+        "Rune Thread": 1
+      },
+      "source": "https://www.wowhead.com/forever/spell=19080",
+      "raw_material_value_copper": null
+    },
+    "19049": {
+      "spell_id": 23704,
+      "materials": {
+        "Enchanted Leather": 8,
+        "Powerful Mojo": 6,
+        "Living Essence": 6,
+        "Cured Rugged Hide": 2,
+        "Ironweb Spider Silk": 2
+      },
+      "source": "https://www.wowhead.com/forever/spell=23704",
+      "raw_material_value_copper": null
+    }
+  },
+  "darkmoon": {
+    "id": 19491,
+    "reward": "Amulet of the Darkmoon",
+    "ticket_price": 1200,
+    "vendor": "Gelvas Grimegate",
+    "eligibility": "Tier 5, level 40+, 20 ticketin toistettava palautus avoinna. Tarkista questketju, reputation-vaihe ja NPC. Malli alkaa nykyisellä ticket-saldolla. Materiaalit voi ostaa, teettää tai kerätä.",
+    "event": "Joulukuun 7. päivän Mulgore-jakso on oppaassa ilmoitettu päivämäärä. Tarkista oman realmin kalenteri.",
+    "event_source": "https://www.icy-veins.com/wow-forever/news/damage-buff-and-14-slot-bag-the-forever-darkmoon-faire-is-in-town/",
+    "observed_vendor_source": "https://heimdallstudios.com/games/wow-forever/darkmoon-faire-grinding/",
+    "mix": "Kokonaiset 20 ticketin erät eri reiteistä voi yhdistää. Ostohinta ja raaka-ainehinta lasketaan erikseen ja crafting fee lisätään erikseen.",
+    "routes": [
+      {
+        "item": "Dense Grinding Stone",
+        "units_per_turnin": 8,
+        "tickets_per_turnin": 20,
+        "batches": 60,
+        "units_total": 480,
+        "raw_materials": {
+          "Dense Stone": 1920
+        },
+        "finished_cost_copper": null,
+        "materials_cost_copper_before_craft_fee": null,
+        "sources": [
+          "https://www.wowhead.com/forever/guide/darkmoon-faire-event-overview-guide",
+          "https://www.wowhead.com/forever/spell=16639"
+        ]
+      },
+      {
+        "item": "Thorium Widget",
+        "units_per_turnin": 6,
+        "tickets_per_turnin": 20,
+        "batches": 60,
+        "units_total": 360,
+        "raw_materials": {
+          "Thorium Bar": 1080,
+          "Runecloth": 360
+        },
+        "finished_cost_copper": null,
+        "materials_cost_copper_before_craft_fee": null,
+        "sources": [
+          "https://www.wowhead.com/forever/guide/darkmoon-faire-event-overview-guide",
+          "https://www.wowhead.com/forever/spell=19791"
+        ]
+      },
+      {
+        "item": "Rugged Armor Kit",
+        "units_per_turnin": 8,
+        "tickets_per_turnin": 20,
+        "batches": 60,
+        "units_total": 480,
+        "raw_materials": {
+          "Rugged Leather": 2400
+        },
+        "finished_cost_copper": null,
+        "materials_cost_copper_before_craft_fee": null,
+        "sources": [
+          "https://www.wowhead.com/forever/guide/darkmoon-faire-event-overview-guide",
+          "https://www.wowhead.com/forever/spell=19058"
+        ]
+      },
+      {
+        "item": "Evil Bat Eye",
+        "units_per_turnin": 10,
+        "tickets_per_turnin": 20,
+        "batches": 60,
+        "units_total": 600,
+        "raw_materials": {},
+        "finished_cost_copper": null,
+        "materials_cost_copper_before_craft_fee": null,
+        "sources": [
+          "https://www.wowhead.com/forever/guide/darkmoon-faire-event-overview-guide"
+        ]
+      },
+      {
+        "item": "Glowing Scorpid Blood",
+        "units_per_turnin": 10,
+        "tickets_per_turnin": 20,
+        "batches": 60,
+        "units_total": 600,
+        "raw_materials": {},
+        "finished_cost_copper": null,
+        "materials_cost_copper_before_craft_fee": null,
+        "sources": [
+          "https://www.wowhead.com/forever/guide/darkmoon-faire-event-overview-guide"
+        ]
+      }
+    ]
+  },
+  "dungeon_currency": {
+    "name": "Tarnished Undermine Real",
+    "vendor": "Pix Xizzix",
+    "per_item_verified": {
+      "272396": 100,
+      "272408": 75
+    },
+    "sources": [
+      "https://www.wowhead.com/forever/guide/currency/tarnished-undermine-real-overview",
+      "https://www.wowhead.com/forever/item=272396",
+      "https://www.wowhead.com/forever/item=272408"
+    ],
+    "earning": "Kelvollisesta level 52+ dungeon bossista kerran päivässä. Tavallinen boss 1, kelvollinen loppuboss 3. Talletettu currency ja bossikohtaiset lukitukset vaikuttavat hankintaan."
+  },
+  "tier_half": {
+    "source": "https://www.wowhead.com/forever/guide/tier-05-dungeon-set-2-quest-locations-rewards",
+    "starting_level": 58,
+    "faction": "Alliance",
+    "npc": "Deliana",
+    "milestones": [
+      {
+        "stage": 1,
+        "slots": [
+          "wrist"
+        ],
+        "materials": {
+          "Winterspring Blood Sample": 15
+        }
+      },
+      {
+        "stage": 2,
+        "slots": [
+          "waist",
+          "hands"
+        ],
+        "materials": {
+          "Delicate Arcanite Converter": 1,
+          "Greater Eternal Essence": 4,
+          "Stonescale Oil": 10
+        },
+        "vendor_items": [
+          "Fel Elemental Rod"
+        ]
+      },
+      {
+        "stage": 3,
+        "slots": [
+          "feet",
+          "legs",
+          "shoulder"
+        ],
+        "materials": {
+          "Dark Iron Bar": 3,
+          "Mooncloth": 3,
+          "Enchanted Leather": 20,
+          "Cured Rugged Hide": 4,
+          "Large Brilliant Shard": 8,
+          "Dark Rune": 4
+        }
+      },
+      {
+        "stage": 4,
+        "slots": [
+          "head",
+          "chest"
+        ],
+        "materials": {
+          "Flask of Supreme Power": 1
+        },
+        "vendor_items": [
+          "Hallowed Brazier"
+        ],
+        "reputation": "Argent Dawn – Honored, Hallowed Brazier"
+      }
+    ],
+    "calculation": "Etappiin lisätään aiemmat vaiheet ja vastaavat Wildheart-osat. Osalista valmisteltavista materiaaleista. Pakolliset instanssikäynnit, tilanteiset quest itemit ja kiinteät maksut ovat lisäksi. Ketju voi avata useita slotteja yhdellä etenemisellä."
+  },
+  "missing": "Realm-hinnat, omat stockit, farmitunnit, enchant fee ja useimpien loottien mitatut pudotustiheydet puuttuvat. Tyhjä hinta jää null-arvoksi."
+}

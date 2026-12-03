@@ -1,0 +1,618 @@
+{
+  "schema_version": 1,
+  "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+  "patch": "1.60.1",
+  "cat_reference_id": "a4c3ac758117a9e1a6",
+  "bear_reference_id": "mixed/050022-5023020212310212501-055/1900/lacerate",
+  "slots": [
+    {
+      "slot": "head",
+      "cat": {
+        "id": 226792,
+        "enchant": 1508
+      },
+      "bear": {
+        "enchant": 1507,
+        "id": 226801
+      },
+      "same_item_spec": false,
+      "same_item_id": false,
+      "action": "keep_role_specific",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "neck",
+      "cat": {
+        "id": 19491,
+        "enchant": 904
+      },
+      "bear": {
+        "enchant": 856,
+        "id": 275736
+      },
+      "same_item_spec": false,
+      "same_item_id": false,
+      "action": "keep_role_specific",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "shoulder",
+      "cat": {
+        "id": 226790,
+        "enchant": 2488
+      },
+      "bear": {
+        "enchant": 2488,
+        "id": 226798
+      },
+      "same_item_spec": false,
+      "same_item_id": false,
+      "action": "keep_role_specific",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "back",
+      "cat": {
+        "id": 13340,
+        "enchant": 7667
+      },
+      "bear": {
+        "id": 13340,
+        "enchant": 1889
+      },
+      "same_item_spec": false,
+      "same_item_id": true,
+      "action": "keep_role_specific",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "chest",
+      "cat": {
+        "id": 252484,
+        "enchant": 1891
+      },
+      "bear": {
+        "enchant": 8490,
+        "id": 226804
+      },
+      "same_item_spec": false,
+      "same_item_id": false,
+      "action": "keep_role_specific",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "wrist",
+      "cat": {
+        "id": 226788,
+        "enchant": 7656
+      },
+      "bear": {
+        "enchant": 1886,
+        "id": 226796
+      },
+      "same_item_spec": false,
+      "same_item_id": false,
+      "action": "keep_role_specific",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "hands",
+      "cat": {
+        "id": 19049,
+        "enchant": 8206
+      },
+      "bear": {
+        "enchant": 8490,
+        "id": 13258,
+        "randomSuffix": 13015
+      },
+      "same_item_spec": false,
+      "same_item_id": false,
+      "action": "keep_role_specific",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "waist",
+      "cat": {
+        "id": 272396
+      },
+      "bear": {
+        "id": 13252
+      },
+      "same_item_spec": false,
+      "same_item_id": false,
+      "action": "keep_role_specific",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "legs",
+      "cat": {
+        "id": 15065,
+        "enchant": 1508
+      },
+      "bear": {
+        "enchant": 8490,
+        "id": 226799
+      },
+      "same_item_spec": false,
+      "same_item_id": false,
+      "action": "keep_role_specific",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "feet",
+      "cat": {
+        "id": 226794,
+        "enchant": 1887
+      },
+      "bear": {
+        "enchant": 911,
+        "id": 226803
+      },
+      "same_item_spec": false,
+      "same_item_id": false,
+      "action": "keep_role_specific",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "ring1",
+      "cat": {
+        "id": 18500
+      },
+      "bear": {
+        "id": 15855
+      },
+      "same_item_spec": false,
+      "same_item_id": false,
+      "action": "keep_role_specific",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "ring2",
+      "cat": {
+        "id": 272408
+      },
+      "bear": {
+        "id": 17713
+      },
+      "same_item_spec": false,
+      "same_item_id": false,
+      "action": "keep_role_specific",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "trinket1",
+      "cat": {
+        "id": 13965
+      },
+      "bear": {
+        "id": 13965
+      },
+      "same_item_spec": true,
+      "same_item_id": true,
+      "action": "share_one",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "trinket2",
+      "cat": {
+        "id": 280065
+      },
+      "bear": {
+        "id": 280065
+      },
+      "same_item_spec": true,
+      "same_item_id": true,
+      "action": "share_one",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "weapon",
+      "cat": {
+        "id": 18420,
+        "enchant": 1896
+      },
+      "bear": {
+        "id": 18420,
+        "enchant": 1900
+      },
+      "same_item_spec": false,
+      "same_item_id": true,
+      "action": "keep_role_specific",
+      "duplicates_allowed": null
+    },
+    {
+      "slot": "relic",
+      "cat": {
+        "id": 220606
+      },
+      "bear": {
+        "id": 23198
+      },
+      "same_item_spec": false,
+      "same_item_id": false,
+      "action": "keep_role_specific",
+      "duplicates_allowed": null
+    }
+  ],
+  "practical_path": [
+    {
+      "action": "In Dreams → Mark of Fordring",
+      "item": 15411,
+      "when": "Jos haluat välttää Faire-odotuksen ja 1 200 ticketiä, vertaa Markia ja Pendantia mitatulla gearillasi.",
+      "trial": "mark-common",
+      "quest_id": 5944
+    },
+    {
+      "action": "Dire Maul → Bonecrusher",
+      "item": 18420,
+      "when": "Säilytä quest reward Catille ja uhkapainotteiselle Bearille. Impact ja Agility on testattu samassa aseessa ja koko gearissa. Valitse yksi enchant ensimmäiseen kappaleeseen.",
+      "trials": [
+        "bonecrusher-impact",
+        "bonecrusher-agility"
+      ]
+    },
+    {
+      "action": "Dire Maul Tribute → Unyielding Maul",
+      "item": 18531,
+      "when": "Säilytä suojaisaan tankkaukseen Unyielding Maul + Recovery. Lue Bonecrusherin TPS-hyöty sekä DTPS- ja TMI-haitta Bearin kontrollia vasten.",
+      "trial": "bonecrusher-impact"
+    },
+    {
+      "action": "Darkmoon Faire → Amulet of the Darkmoon",
+      "item": 19491,
+      "when": "Cat-hyöty hinnoitellaan vasta realm- ja varastotiedolla. Bearille mittaa sama kaulakoru Horn of Ve’hanin tilalla.",
+      "trial": "darkmoon-common",
+      "cost_model": "acquisition-cost-model.json"
+    }
+  ],
+  "measured_shared_items": [
+    {
+      "option": "bonecrusher-agility",
+      "shared_equipment": [
+        14,
+        18420,
+        2646
+      ],
+      "cat": {
+        "role": "cat",
+        "context": "raid-rear-180",
+        "option": "bonecrusher-agility",
+        "trial": "holdout",
+        "iterations": 20000,
+        "seed": 912001,
+        "run": "36b2531fde8d13b4a65ba7e20d1b72ab9f8769bc780194f2465be70e2f4fa436",
+        "control_run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+        "item_spec": [
+          14,
+          18420,
+          2646
+        ],
+        "metrics": {
+          "dps": {
+            "mean": 813.0610757703962,
+            "delta": -2.5826578595953267,
+            "paired_ci95_halfwidth": 0.12474081426300401
+          }
+        },
+        "death_probability": null
+      },
+      "bear": {
+        "role": "bear",
+        "context": "raid-mt",
+        "option": "bonecrusher-agility",
+        "trial": "holdout",
+        "iterations": 20000,
+        "seed": 912001,
+        "run": "f5d5d35213b651d414fa12015b8fa02a14620cb701b58e8c86ff2de16035d1fb",
+        "control_run": "107f2eb2aa7c6f3dbd4be012d6c228f7650e9c365229988599ab9032741c2769",
+        "item_spec": [
+          14,
+          18420,
+          2646
+        ],
+        "metrics": {
+          "dps": {
+            "mean": 445.6695804996953,
+            "delta": 20.602169122578534,
+            "paired_ci95_halfwidth": 0.190179257284716
+          },
+          "threat": {
+            "mean": 2162.3668785106825,
+            "delta": 73.23934409505286,
+            "paired_ci95_halfwidth": 0.8579443217911912
+          },
+          "dtps": {
+            "mean": 554.4600790717444,
+            "delta": 32.03667628297193,
+            "paired_ci95_halfwidth": 0.26076842459882826
+          },
+          "tmi": {
+            "mean": 7.276817966944858,
+            "delta": 2.1535234746857297,
+            "paired_ci95_halfwidth": 0.02415512851184831
+          }
+        },
+        "death_probability": 0
+      }
+    },
+    {
+      "option": "bonecrusher-impact",
+      "shared_equipment": [
+        14,
+        18420,
+        1896
+      ],
+      "cat": {
+        "role": "cat",
+        "context": "raid-rear-180",
+        "option": "bonecrusher-impact",
+        "trial": "holdout",
+        "iterations": 20000,
+        "seed": 912001,
+        "run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+        "control_run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+        "item_spec": [
+          14,
+          18420,
+          1896
+        ],
+        "metrics": {
+          "dps": {
+            "mean": 815.6437336299915,
+            "delta": 0.0,
+            "paired_ci95_halfwidth": 0.0
+          }
+        },
+        "death_probability": null
+      },
+      "bear": {
+        "role": "bear",
+        "context": "raid-mt",
+        "option": "bonecrusher-impact",
+        "trial": "holdout",
+        "iterations": 20000,
+        "seed": 912001,
+        "run": "f68a3f8fedbf85cb2dd43e0d1f46a83f1f5615dfff7738e798808f0fe81f0545",
+        "control_run": "107f2eb2aa7c6f3dbd4be012d6c228f7650e9c365229988599ab9032741c2769",
+        "item_spec": [
+          14,
+          18420,
+          1896
+        ],
+        "metrics": {
+          "dps": {
+            "mean": 449.0605735384257,
+            "delta": 23.993162161308913,
+            "paired_ci95_halfwidth": 0.1658162719951907
+          },
+          "threat": {
+            "mean": 2177.425505827488,
+            "delta": 88.29797141185861,
+            "paired_ci95_halfwidth": 0.7489939102769344
+          },
+          "dtps": {
+            "mean": 564.3387180584103,
+            "delta": 41.915315269637794,
+            "paired_ci95_halfwidth": 0.3060581802289743
+          },
+          "tmi": {
+            "mean": 7.333481921834578,
+            "delta": 2.2101874295754502,
+            "paired_ci95_halfwidth": 0.024906615929402957
+          }
+        },
+        "death_probability": 0
+      }
+    },
+    {
+      "option": "darkmoon-common",
+      "shared_equipment": [
+        1,
+        19491,
+        904
+      ],
+      "cat": {
+        "role": "cat",
+        "context": "raid-rear-180",
+        "option": "darkmoon-common",
+        "trial": "holdout",
+        "iterations": 20000,
+        "seed": 912001,
+        "run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+        "control_run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+        "item_spec": [
+          1,
+          19491,
+          904
+        ],
+        "metrics": {
+          "dps": {
+            "mean": 815.6437336299915,
+            "delta": 0.0,
+            "paired_ci95_halfwidth": 0.0
+          }
+        },
+        "death_probability": null
+      },
+      "bear": {
+        "role": "bear",
+        "context": "raid-mt",
+        "option": "darkmoon-common",
+        "trial": "holdout",
+        "iterations": 20000,
+        "seed": 912001,
+        "run": "19c6524dcc9ce1013a1edfa0ed44101ddadaa6a7a13be0d9f4971e14b96e5359",
+        "control_run": "107f2eb2aa7c6f3dbd4be012d6c228f7650e9c365229988599ab9032741c2769",
+        "item_spec": [
+          1,
+          19491,
+          904
+        ],
+        "metrics": {
+          "dps": {
+            "mean": 423.7024966329704,
+            "delta": -1.3649147441464071,
+            "paired_ci95_halfwidth": 0.28468505602226263
+          },
+          "threat": {
+            "mean": 2085.3407398467707,
+            "delta": -3.7867945688587286,
+            "paired_ci95_halfwidth": 1.2208480445969296
+          },
+          "dtps": {
+            "mean": 517.9487496684104,
+            "delta": -4.474653120362126,
+            "paired_ci95_halfwidth": 0.3458511488055297
+          },
+          "tmi": {
+            "mean": 5.192087006565674,
+            "delta": 0.06879251430654516,
+            "paired_ci95_halfwidth": 0.023635004400528938
+          }
+        },
+        "death_probability": 0
+      }
+    },
+    {
+      "option": "mark-common",
+      "shared_equipment": [
+        1,
+        15411,
+        904
+      ],
+      "cat": {
+        "role": "cat",
+        "context": "raid-rear-180",
+        "option": "mark-common",
+        "trial": "holdout",
+        "iterations": 20000,
+        "seed": 912001,
+        "run": "2dcea47ccfb070bc7e37a9cdbef86c7967153d871fb5ea1ca134c993a933267d",
+        "control_run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+        "item_spec": [
+          1,
+          15411,
+          904
+        ],
+        "metrics": {
+          "dps": {
+            "mean": 810.0961926885722,
+            "delta": -5.547540941419372,
+            "paired_ci95_halfwidth": 0.025175023963786968
+          }
+        },
+        "death_probability": null
+      },
+      "bear": {
+        "role": "bear",
+        "context": "raid-mt",
+        "option": "mark-common",
+        "trial": "holdout",
+        "iterations": 20000,
+        "seed": 912001,
+        "run": "a6f267901a257f0477d0340ec2938ea6413e65d1332b644ebf3b0bee293ceea9",
+        "control_run": "107f2eb2aa7c6f3dbd4be012d6c228f7650e9c365229988599ab9032741c2769",
+        "item_spec": [
+          1,
+          15411,
+          904
+        ],
+        "metrics": {
+          "dps": {
+            "mean": 424.5075834830556,
+            "delta": -0.5598278940612127,
+            "paired_ci95_halfwidth": 0.2768617025407819
+          },
+          "threat": {
+            "mean": 2089.5808371788535,
+            "delta": 0.4533027632241734,
+            "paired_ci95_halfwidth": 1.1840240731527039
+          },
+          "dtps": {
+            "mean": 525.4373161716263,
+            "delta": 3.0139133828537563,
+            "paired_ci95_halfwidth": 0.22021927458636184
+          },
+          "tmi": {
+            "mean": 5.404541845447525,
+            "delta": 0.28124735318839716,
+            "paired_ci95_halfwidth": 0.019661641378174406
+          }
+        },
+        "death_probability": 0
+      }
+    },
+    {
+      "option": "pendant-common",
+      "shared_equipment": [
+        1,
+        22340,
+        904
+      ],
+      "cat": {
+        "role": "cat",
+        "context": "raid-rear-180",
+        "option": "pendant-common",
+        "trial": "holdout",
+        "iterations": 20000,
+        "seed": 912001,
+        "run": "38c509d91fdb3d6031b3e0892286979ac61556e64b9fb18b82214f51f8f561cd",
+        "control_run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+        "item_spec": [
+          1,
+          22340,
+          904
+        ],
+        "metrics": {
+          "dps": {
+            "mean": 807.7435615921506,
+            "delta": -7.900172037840957,
+            "paired_ci95_halfwidth": 0.22044906187428784
+          }
+        },
+        "death_probability": null
+      },
+      "bear": {
+        "role": "bear",
+        "context": "raid-mt",
+        "option": "pendant-common",
+        "trial": "holdout",
+        "iterations": 20000,
+        "seed": 912001,
+        "run": "082bdf666a6a4ddb0d1b989a4ec86cb366438983fe7a42030755a12a00b4a99c",
+        "control_run": "107f2eb2aa7c6f3dbd4be012d6c228f7650e9c365229988599ab9032741c2769",
+        "item_spec": [
+          1,
+          22340,
+          904
+        ],
+        "metrics": {
+          "dps": {
+            "mean": 424.1982422320891,
+            "delta": -0.8691691450277094,
+            "paired_ci95_halfwidth": 0.1711098207612057
+          },
+          "threat": {
+            "mean": 2085.6376910415543,
+            "delta": -3.4898433740753245,
+            "paired_ci95_halfwidth": 0.7303897532097994
+          },
+          "dtps": {
+            "mean": 521.3416542420965,
+            "delta": -1.0817485466760268,
+            "paired_ci95_halfwidth": 0.22751745268481022
+          },
+          "tmi": {
+            "mean": 5.39998724480338,
+            "delta": 0.2766927525442518,
+            "paired_ci95_halfwidth": 0.0154587125536013
+          }
+        },
+        "death_probability": 0
+      }
+    }
+  ],
+  "design": "Parivertailu samasta itemistä ja enchantista molempien roolien lukituilla hankintakontrolleilla. Koko gear ja APL löytyvät acquisition-runs-tiedostojen request-osiosta. Katso shared-item-trials.json myös toiselle 20k seedille. Eri rollin tai enchantin itemit pidetään erillisinä. Quest-esineen toista kappaletta ei oleteta saatavaksi.",
+  "use": "Valitse ensin roolin tavoite smart-bis.json-tiedostosta. Pidä yhteinen item osana kumpaakin loadoutia, jos holdoutin roolikohtaiset muutokset mahtuvat omiin rajoihin. Eri enchantin vaihtoehto samaan Bonecrusheriin vaatii uudelleenenchanttauksen tai eri aseen."
+}

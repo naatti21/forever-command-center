@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "researchVersion": "Mission 005",
+  "commit": "f1af32044a6884403d1a0fa8a5a14469b67e84d9",
+  "engineCommit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+  "files": {
+    "mission-003/leveling-paths.json": "00777e92b3f0fda0c98db2090530fc74d636256de2521ec6499d022d82a01fd3",
+    "mission-003/gear-progression.json": "a544574a311dbfd6a58ed192be4b66be9978b1107faa8940dab337652a1d3c7b",
+    "mission-004/legacy-leveling-schedules.json": "f13cdf0a9e7a2fdc768800bc64e59a2a9f5f6d6c72ae9a9c88762b205471fd04",
+    "mission-004/export-samples.json": "3ad57e3219b1163560ec28b8474db2f591f2f50f0ada14d7c27834bd2f68403b",
+    "mission-004/export-capabilities.csv": "dde8b9eaa15a1705c7f79da081331fe25274029edde32ca61dfc6a496519cfde",
+    "mission-004/patch-rerun-plan.json": "eb8a1773e1e2e6c86a3b9eb6150b670144e10ea4277cb8d63e48cd80228cf254",
+    "mission-005/ENGINE_LOCK.json": "7c787b819d8154f612e88a45aaaa36c596299560e632d2e0e58aa0c09ca367b2",
+    "mission-005/ENGINE_VALIDATION.json": "391f353fac4b85db37ded250c56b4df0ee2168b7a10c1c28d791cf2c3d7ada9b",
+    "mission-005/gear-universe.json": "e9fab62c3a81f5d56d1347edff48c378c859ccc348f2a4e2a4f0ebe2c3900fc1",
+    "mission-005/cat-bis.json": "3b2d28b16156379aa866ebcf42b50d062beab3d6cf53e8bb36910a8a69adcb18",
+    "mission-005/bear-bis.json": "59dba8f677ff177ce5ef4a1f058ef975034e2fe2cbf46630fbb13f2c64b06d4a",
+    "mission-005/cat-slot-ranking.csv": "684b0fd260e8cb4798843a3cfcd3809e69615354b83b9bd2030bfcd96cb6d397",
+    "mission-005/bear-slot-ranking.csv": "4f64814e47f18616e765f3e9f7760b741c078de6c2b4f248d6538c266ea511fc",
+    "mission-005/ring-combinations.csv": "bd537dfc28029b620f28c20f98ad58adf6820e6ed7b5ae44f18f909b56e38c57",
+    "mission-005/trinket-combinations.csv": "dfda8f33d7cce66cfd1d14d20204ba5cb808789f5aa7aaded5bde42c304b8fcc",
+    "mission-005/weapon-enchant-matrix.csv": "2fb95fac2b35a4fc13a3d3bb6d84ef76a78a05c2899238cba7a3b46bbe556cfe",
+    "mission-005/talent-gear-synergies.json": "6f2020217cc9d3c99a79fcee4e1a6a814b712d6f30a63333ce40f98d49302f3b",
+    "mission-005/respec-triggers.json": "1ee67e30b1369a4c590b46b70a6602d41510dfa95e3d7c756637ed1eef4c7850",
+    "mission-005/encounter-profiles.json": "b2628f5111e75735cf9c13581b92c43c5575089c09143bbd1809cb9a41550f5f",
+    "mission-005/smart-bis.json": "890340afc3b3bd8e5997b86a7e904c3f0974ccc1b6737e911ff386c941102f85",
+    "mission-005/dual-spec-progression.json": "b21d2521fc6d9cd9bf28f11d3f5b735a46ba65ad58aa4fb411528c4172333ba1",
+    "mission-005/dungeon-roadmap.json": "c347c20613eadcd5247f4004f3a8f6cbe847da40038b52fe8cc705706e970ed8",
+    "mission-005/acquisition-cost-model.json": "a85f41e50ac0a6cf445f0face5ebd9b2b49bd6726a5d58cda1e1723a5177eb94"
+  }
+}

@@ -1,0 +1,565 @@
+{
+  "status": "pass",
+  "lock": "ENGINE_LOCK.json",
+  "binary_sha256": "25145241af83414eccef22fb71ba1453eed5331e69bcf6a98edc2e930e39ca7e",
+  "upstream": {
+    "observed_utc": "2026-12-03T09:02:40.387649+00:00",
+    "release": {
+      "tag_name": "v1.0.23",
+      "published_at": "2026-12-03T07:58:40Z",
+      "html_url": "https://github.com/wowsims/forever/releases/tag/v1.0.23"
+    },
+    "study_master": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "live_master_at_check": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "compare_url": "https://github.com/wowsims/forever/compare/eaf385d96a62657790529a5002896c7fba9604ca...6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "ahead_by": 35,
+    "commits": [
+      {
+        "sha": "e94215c533fd458d0ca19b5a11d59745dbca0689",
+        "title": "[Warlock] Update Wrack rotation preset."
+      },
+      {
+        "sha": "b4c4d4b4df6d5fbde111c8ab71c8b2b85fc543e3",
+        "title": "[Shaman] Register every rank of Fire Nova"
+      },
+      {
+        "sha": "49f3f8025365c2025979072401e701271dc8c899",
+        "title": "[Shaman] Review: Fire Nova joins the every-rank comment, the test tells the ranks' hits apart"
+      },
+      {
+        "sha": "2e0866ad8849a654df00ad19689745305d4e33c0",
+        "title": "Merge pull request #1350 from wowsims/shaman/fire-nova-ranks"
+      },
+      {
+        "sha": "25beeb899f6a37b0d9048855c5bb154bc6e2a36d",
+        "title": "[Warlock] Update Shadow Demo sims"
+      },
+      {
+        "sha": "2727f6871d425283afd2e8f6e4789bb13f9ddd94",
+        "title": "Merge pull request #1351 from wowsims/warlock/APL-updates-2"
+      },
+      {
+        "sha": "c48e2ccf961da3e814878d65866f4b8353fee684",
+        "title": "[Shaman] Register every rank of Magma Totem"
+      },
+      {
+        "sha": "c11070b03cedbd9789f3d62efcc7393a3979fc6b",
+        "title": "[Shaman] Review: name the passive's periodic effect, keep rank 4's row first in the list"
+      },
+      {
+        "sha": "57873e20903e82926b10efd74d0979617dccc918",
+        "title": "update consumes, added phalanx and swapped to wizardoil"
+      },
+      {
+        "sha": "590c4a1456c8e90ff5e12eff7deca3172b6eb8c2",
+        "title": "[Rogue] Stormshroud pants MIA Still"
+      },
+      {
+        "sha": "3ec0852b3abebb21bf1cee63f89e85d99fd947df",
+        "title": "[UI] Group Fire Nova's cast with its hits on the timeline, and name a grouped row by its rank"
+      },
+      {
+        "sha": "a219b1aa915eada970f6d4f18f7882248181cd03",
+        "title": "[DB] Spell icon rows for every spell the sim registers"
+      },
+      {
+        "sha": "566926bb71db0e66b41e0c2a6005d2fa8f526565",
+        "title": "[Rogue] Update test files"
+      },
+      {
+        "sha": "791c8911764c265d12c3e6e85db7e47a4405ed4b",
+        "title": "Merge pull request #1353 from wowsims/rogue"
+      },
+      {
+        "sha": "98d34f986d8cf0dd5cbcca431853b2d6794ed09b",
+        "title": "[UI] Review: a Fire Nova cast and its hit count as one cast on the timeline, and the row sorts as a spell"
+      },
+      {
+        "sha": "6a9e99d08a09fd1738e67e50706aa418c7969228",
+        "title": "[DB] Review: name the spec and the race a rotation build skips"
+      },
+      {
+        "sha": "240bf7a0a5e3b2fa173ad6bf41c67a05c3f7d0f5",
+        "title": "Merge pull request #1354 from wowsims/db/spell-icons-registered-ranks"
+      },
+      {
+        "sha": "cba325090a9bc091ed992e24f5c6c42d259ba6ea",
+        "title": "update mage consumes per spec"
+      },
+      {
+        "sha": "811423a4fc9abf81d45f85bc9bdfb6982c4bf8ee",
+        "title": "Merge pull request #1355 from wowsims/mage/updateConsumes"
+      },
+      {
+        "sha": "f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+        "title": "Merge pull request #1352 from wowsims/shaman/magma-totem-ranks"
+      },
+      {
+        "sha": "5c80cdfca921f27c89c0ab55c9b90ff113b5f2ca",
+        "title": "[SpellData] Read SpellProcsPerMinute; the scepter and the brooch price spell casts on cast time"
+      },
+      {
+        "sha": "ba147e06436c1b815193562c2a1fa96d0fd1a52c",
+        "title": "[Items] Lord Sakrasis' Scepter: say which of its spell's harmful spells the sim turns away"
+      },
+      {
+        "sha": "16321bec1fcee0c32772042336039dce59e4103c",
+        "title": "[Items] Icy Chill procs at 1 proc per minute (EV-0250)"
+      },
+      {
+        "sha": "b5cbc78d6e8abec4d96067ccc124b6f4511b8ab2",
+        "title": "[Docs] EV-0250 names its pull request"
+      },
+      {
+        "sha": "09d5b46da67145b66ff8827359d20913d0be588c",
+        "title": "[Docs] EV-0250 counts no killing blow as a roll"
+      },
+      {
+        "sha": "26243effe7cfa207c32fa7f4159503bd6c4ed2bd",
+        "title": "[UI] The missing enchant notice test lists its own enchant"
+      },
+      {
+        "sha": "ad37d9ea27aa844bc36e905ac027f25ea643ca71",
+        "title": "[DB] Extract ContentTuning and ContentTuningXExpected"
+      },
+      {
+        "sha": "63e28eea0e9fb9745e81c272104312afaa5a588e",
+        "title": "Merge pull request #1360 from wowsims/db/content-tuning-tables"
+      },
+      {
+        "sha": "c9c49901db445a3a72c9704239d3c9e72b3d8999",
+        "title": "Merge remote-tracking branch 'origin/master' into pr-1358"
+      },
+      {
+        "sha": "8084193cf7d11a1bad4f6048092415e9320f6e50",
+        "title": "[Items] Count the brooch's and the scepter's spell landings; the brooch rolls 1.6 PPM"
+      },
+      {
+        "sha": "8b2fa389ac1da948621590cb581c8060e98010c5",
+        "title": "[Docs] EV-0250 counts Icy Chill on 24 wearers from Warcraft Logs"
+      },
+      {
+        "sha": "381bc7509fea1d6160eb2669cf6f16669c3a62e6",
+        "title": "[Docs] EV-0250 states why the rate stays observed"
+      },
+      {
+        "sha": "9519e3b4efda62b398d92b4d489a519eaf6ff9b3",
+        "title": "Merge pull request #1358 from wowsims/spelldata/procs-per-minute"
+      },
+      {
+        "sha": "0f13c25c1f6cf67fc082a2e04cd615021d4f1240",
+        "title": "Merge remote-tracking branch 'origin/master' into items/icy-chill-rate"
+      },
+      {
+        "sha": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+        "title": "Merge pull request #1359 from wowsims/items/icy-chill-rate"
+      }
+    ],
+    "changed_files": [
+      ".github/skills/wowsims-db-pipeline/references/game-files-tables.md",
+      "assets/database/db.bin",
+      "assets/database/db.json",
+      "assets/db_inputs/spell_store_inputs.json",
+      "docs/evidence/EV-0136-proc-rates-from-the-warcraft-logs-sweep.md",
+      "docs/evidence/EV-0250-icy-chill-rate.md",
+      "docs/spell_data/pitfalls.md",
+      "docs/spell_data/procs.md",
+      "sim/common/forever/enchants.go",
+      "sim/common/forever/enchants_auto_gen.go",
+      "sim/common/forever/enchants_test.go",
+      "sim/common/forever/items_trinkets.go",
+      "sim/common/forever/items_trinkets_test.go",
+      "sim/common/forever/items_weapons.go",
+      "sim/common/forever/items_weapons_test.go",
+      "sim/common/forever/stat_bonus_procs_auto_gen.go",
+      "sim/core/procs.go",
+      "sim/core/spelldata/spelldata.go",
+      "sim/core/spelldata/spells_auto_gen.go",
+      "sim/druid/balance/TestBalance.results",
+      "sim/druid/feralbear/TestFeralBear.results",
+      "sim/druid/feralcat/TestFeralCat.results",
+      "sim/hunter/TestHunter.results",
+      "sim/hunter/TestHunterPets.results",
+      "sim/mage/TestArcane.results",
+      "sim/mage/TestFFB.results",
+      "sim/mage/TestFire.results",
+      "sim/mage/TestFrost.results",
+      "sim/paladin/protection/TestProtection.results",
+      "sim/paladin/retribution/TestRetribution.results",
+      "sim/priest/TestShadowPriest.results",
+      "sim/rogue/TestRogue.results",
+      "sim/shaman/elemental/TestElemental.results",
+      "sim/shaman/enhancement/TestEnhancement.results",
+      "sim/shaman/fire_totems.go",
+      "sim/shaman/shaman.go",
+      "sim/shaman/shaman_test.go",
+      "sim/siml/names.json",
+      "sim/warlock/TestAffliction.results",
+      "sim/warlock/TestAfflictionWrack.results",
+      "sim/warlock/TestDemonologyFireBrand.results",
+      "sim/warlock/TestDemonologyShadowBrand.results",
+      "sim/warlock/TestDestruction.results",
+      "sim/warrior/dps/TestDpsWarrior.results",
+      "sim/warrior/protection/TestProtectionWarrior.results",
+      "skills-lock.json",
+      "tools/database/gen_db/main.go",
+      "tools/database/generator-settings.json",
+      "tools/database/overrides/enchant_procs.go",
+      "tools/database/overrides/spell_overrides.go",
+      "tools/database/overrides/weapon_procs.go",
+      "tools/database/ptr-generator-settings.json",
+      "tools/database/spelldata_hints.go",
+      "tools/database/spelldata_hints_test.go",
+      "tools/database/spelldata_store.go",
+      "ui/features/gear/components/GearPicker/ItemNoticeIcon.test.tsx",
+      "ui/features/results/model/timeline/rotation/buckets.ts",
+      "ui/features/results/model/timeline/rotation/build.test.ts",
+      "ui/features/results/model/timeline/rotation/build.ts",
+      "ui/features/results/model/timeline/rotation/categories.ts",
+      "ui/sim/constants/missing_effects_auto_gen.ts",
+      "ui/specs/mage/dps/presets.ts",
+      "ui/specs/rogue/dps/gear_sets/muti.gear.json",
+      "ui/specs/warlock/dps/builds/aff_wrack.build.json",
+      "ui/specs/warlock/dps/builds/demo_shadow_brand.build.json"
+    ],
+    "hotfixes": {
+      "most_recent_official_date": "2026-12-01",
+      "checked_utc_date": "2026-12-03",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
+      "news_index": "https://worldofwarcraft.blizzard.com/en-us/news/",
+      "raid_open": "2026-12-09",
+      "roadmap_source": "https://worldofwarcraft.blizzard.com/en-us/news/24303862"
+    }
+  },
+  "semantic_db_changes": [
+    {
+      "id": "db:enchants",
+      "state": "engine_ready",
+      "tags": [
+        "item-data"
+      ],
+      "subjects": [
+        "enchants"
+      ],
+      "old_rows": 248,
+      "new_rows": 248
+    },
+    {
+      "id": "db:items",
+      "state": "engine_ready",
+      "tags": [
+        "item-data"
+      ],
+      "subjects": [
+        5028,
+        269741
+      ],
+      "old_rows": 7424,
+      "new_rows": 7424
+    },
+    {
+      "id": "db:spellIcons",
+      "state": "indexed_metadata",
+      "tags": [
+        "icon"
+      ],
+      "subjects": [
+        172,
+        348,
+        403,
+        421,
+        529,
+        548,
+        689,
+        699,
+        705,
+        707,
+        709,
+        915,
+        930,
+        943,
+        980,
+        1014,
+        1088,
+        1094,
+        1106,
+        1120,
+        1949,
+        2651,
+        2652,
+        2941,
+        2943,
+        5676,
+        5740,
+        5857,
+        6041,
+        6217,
+        6219,
+        6222,
+        6223,
+        7641,
+        7648,
+        7651,
+        8042,
+        8044,
+        8045,
+        8046,
+        8050,
+        8052,
+        8053,
+        8056,
+        8058,
+        8190,
+        8288,
+        8289,
+        9035,
+        10391,
+        10412,
+        10447,
+        10585,
+        10586,
+        10797,
+        11659,
+        11660,
+        11665,
+        11667,
+        11671,
+        11677,
+        11681,
+        11683,
+        11699,
+        11711,
+        11712,
+        13908,
+        17919,
+        17920,
+        17921,
+        17922,
+        17962,
+        18137,
+        18867,
+        18868,
+        18869,
+        18870,
+        18879,
+        18880,
+        18930,
+        18931,
+        19236,
+        19238,
+        19240,
+        19241,
+        19242,
+        19243,
+        19249,
+        19251,
+        19252,
+        19253,
+        19254,
+        19261,
+        19262,
+        19264,
+        19265,
+        19266,
+        19281,
+        19282,
+        19283,
+        19284,
+        19285,
+        19296,
+        19299,
+        19302,
+        19303,
+        19304,
+        19305,
+        19308,
+        19309,
+        19310,
+        19311,
+        19312,
+        20580,
+        28377,
+        28378,
+        28379,
+        28380,
+        28381,
+        28382,
+        408341,
+        408342,
+        408343,
+        408344,
+        431624,
+        1277324,
+        1277325,
+        1277326,
+        1277327,
+        1277328,
+        1277331,
+        1277332,
+        1277333,
+        1277334,
+        1277335,
+        1282380,
+        1282383,
+        1282384,
+        1293812,
+        1293818
+      ],
+      "old_rows": 2256,
+      "new_rows": 2396
+    }
+  ],
+  "patch_plan": "gate/patch-plan.json",
+  "golden": {
+    "status": "pass",
+    "records": [
+      {
+        "role": "cat",
+        "run": "previous",
+        "file": "gate/cat-previous.json.gz",
+        "sha256": "fd30aaa53343da0f3bcf3fc81fc9dc7ad08223ec4cca7c857b2feeb7ddd88d55",
+        "iterations": 1000,
+        "seed": "101",
+        "dps": 903.9284458235766,
+        "tps": 667.9136952907555,
+        "dtps": 0,
+        "death": 0
+      },
+      {
+        "role": "cat",
+        "run": "current-1",
+        "file": "gate/cat-current-1.json.gz",
+        "sha256": "befdb4141eec1a25b7b59cb1a04d117272871a708d8691bdf2e16ca27a11fe87",
+        "iterations": 1000,
+        "seed": "101",
+        "dps": 903.9284458235766,
+        "tps": 667.9136952907555,
+        "dtps": 0,
+        "death": 0
+      },
+      {
+        "role": "cat",
+        "run": "current-2",
+        "file": "gate/cat-current-2.json.gz",
+        "sha256": "e3c0efbc53973b92519d0e3e434c6bd3382e09483666382a416911fbd5936632",
+        "iterations": 1000,
+        "seed": "101",
+        "dps": 903.9284458235766,
+        "tps": 667.9136952907555,
+        "dtps": 0,
+        "death": 0
+      },
+      {
+        "role": "bear",
+        "run": "previous",
+        "file": "gate/bear-previous.json.gz",
+        "sha256": "5e785f3df47c6f3c306123a556a4b41995f4e185240712631d9c5fe1e61c087e",
+        "iterations": 1000,
+        "seed": "101",
+        "dps": 417.29475733270397,
+        "tps": 2041.8790105897428,
+        "dtps": 497.2886870911613,
+        "death": 0
+      },
+      {
+        "role": "bear",
+        "run": "current-1",
+        "file": "gate/bear-current-1.json.gz",
+        "sha256": "b36110d9a9a6b70219920f1bbe00c21d9960c910a977c4ad18bbcbf96c3fe004",
+        "iterations": 1000,
+        "seed": "101",
+        "dps": 417.29475733270397,
+        "tps": 2041.8790105897428,
+        "dtps": 497.2886870911613,
+        "death": 0
+      },
+      {
+        "role": "bear",
+        "run": "current-2",
+        "file": "gate/bear-current-2.json.gz",
+        "sha256": "ae0ea96bec17004b4d6678e44a06a736b54b5b07b879edd2e75e29d8d14f856b",
+        "iterations": 1000,
+        "seed": "101",
+        "dps": 417.29475733270397,
+        "tps": 2041.8790105897428,
+        "dtps": 497.2886870911613,
+        "death": 0
+      }
+    ]
+  },
+  "locked_tree_talents_checked": 52,
+  "spell_ranks": {
+    "9830": [
+      "Shred",
+      "Rank 5"
+    ],
+    "9850": [
+      "Claw",
+      "Rank 5"
+    ],
+    "9896": [
+      "Rip",
+      "Rank 6"
+    ],
+    "9904": [
+      "Rake",
+      "Rank 4"
+    ],
+    "22829": [
+      "Ferocious Bite",
+      "Rank 5"
+    ],
+    "1322605": [
+      "Shifting Power",
+      null
+    ],
+    "1259799": [
+      "Elune's Light",
+      null
+    ],
+    "9881": [
+      "Maul",
+      "Rank 7"
+    ],
+    "9908": [
+      "Swipe",
+      "Rank 5"
+    ]
+  },
+  "rating_units": {
+    "ExpertiseRatingPerExpertisePercent": "10.000000",
+    "DefenseRatingPerDefenseLevel": "1.000000",
+    "DodgeRatingPerDodgePercent": "12.000000",
+    "ParryRatingPerParryPercent": "15.000000",
+    "BlockRatingPerBlockPercent": "5.000000",
+    "HitRatingPerHitPercent": "10.000000",
+    "CritRatingPerCritPercent": "14.000000",
+    "HasteRatingPerHastePercent": "10.000000"
+  },
+  "hotfix_markers": {
+    "druid": 114408,
+    "hunter": 114405,
+    "items": 114510,
+    "mage": 114405,
+    "paladin": 114405,
+    "priest": 114405,
+    "racials": 114405,
+    "rogue": 114405,
+    "shaman": 114405,
+    "shared": 114405,
+    "warlock": 114405,
+    "warrior": 114405
+  },
+  "targeted_tests": [
+    "ok  \tgithub.com/wowsims/forever/sim/core\t0.183s",
+    "ok  \tgithub.com/wowsims/forever/sim/common/forever\t0.308s",
+    "ok  \tgithub.com/wowsims/forever/sim/druid\t0.355s",
+    "ok  \tgithub.com/wowsims/forever/sim/druid/feralcat\t79.214s",
+    "ok  \tgithub.com/wowsims/forever/sim/druid/feralbear\t100.495s"
+  ],
+  "live_validation": false,
+  "limitations": [
+    "Icy Chill 1 PPM on upstreamin lokipohjainen estimaatti. Feral-muotojen live-proc rate avoin.",
+    "Bossin slow-immuniteetti sekä dynaaminen hyökkäyskulma edellyttävät encounter-kohtaista näyttöä."
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+  "patch": "1.60.1",
+  "cat": {
+    "raid-rear-180": {
+      "level": 63,
+      "armor": 3731,
+      "duration": 180,
+      "targets": 1,
+      "mob": "Demon",
+      "facing": "rear",
+      "buffs": "raid",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "raid-front-180": {
+      "level": 63,
+      "armor": 3731,
+      "duration": 180,
+      "targets": 1,
+      "mob": "Demon",
+      "facing": "front",
+      "buffs": "raid",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "raid-movement-180": {
+      "level": 63,
+      "armor": 3731,
+      "duration": 180,
+      "targets": 1,
+      "mob": "Demon",
+      "facing": "rear",
+      "buffs": "raid",
+      "move_start_seconds": [
+        20,
+        50,
+        80,
+        110,
+        140,
+        170
+      ],
+      "move_away_and_back_yards": [
+        25,
+        5
+      ],
+      "move_back_delay_seconds": 5,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "raid-burst-15": {
+      "level": 63,
+      "armor": 3731,
+      "duration": 15,
+      "targets": 1,
+      "mob": "Demon",
+      "facing": "rear",
+      "buffs": "raid",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "raid-burst-30": {
+      "level": 63,
+      "armor": 3731,
+      "duration": 30,
+      "targets": 1,
+      "mob": "Demon",
+      "facing": "rear",
+      "buffs": "raid",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "raid-sustain-120": {
+      "level": 63,
+      "armor": 3731,
+      "duration": 120,
+      "targets": 1,
+      "mob": "Demon",
+      "facing": "rear",
+      "buffs": "raid",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "raid-sustain-300": {
+      "level": 63,
+      "armor": 3731,
+      "duration": 300,
+      "targets": 1,
+      "mob": "Demon",
+      "facing": "rear",
+      "buffs": "raid",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "dungeon-single-60": {
+      "level": 62,
+      "armor": 3000,
+      "duration": 60,
+      "targets": 1,
+      "mob": "Humanoid",
+      "facing": "rear",
+      "buffs": "dungeon",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "dungeon-three-30": {
+      "level": 61,
+      "armor": 3000,
+      "duration": 30,
+      "targets": 3,
+      "mob": "Humanoid",
+      "facing": "rear",
+      "buffs": "dungeon",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "raid-undead-180": {
+      "level": 63,
+      "armor": 3731,
+      "duration": 180,
+      "targets": 1,
+      "mob": "Undead",
+      "facing": "rear",
+      "buffs": "raid",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "raid-beast-180": {
+      "level": 63,
+      "armor": 3731,
+      "duration": 180,
+      "targets": 1,
+      "mob": "Beast",
+      "facing": "rear",
+      "buffs": "raid",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "raid-elemental-180": {
+      "level": 63,
+      "armor": 3731,
+      "duration": 180,
+      "targets": 1,
+      "mob": "Elemental",
+      "facing": "rear",
+      "buffs": "raid",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "raid-humanoid-180": {
+      "level": 63,
+      "armor": 3731,
+      "duration": 180,
+      "targets": 1,
+      "mob": "Humanoid",
+      "facing": "rear",
+      "buffs": "raid",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "raid-dragonkin-180": {
+      "level": 63,
+      "armor": 3731,
+      "duration": 180,
+      "targets": 1,
+      "mob": "Dragonkin",
+      "facing": "rear",
+      "buffs": "raid",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "raid-mechanical-180": {
+      "level": 63,
+      "armor": 3731,
+      "duration": 180,
+      "targets": 1,
+      "mob": "Mechanical",
+      "facing": "rear",
+      "buffs": "raid",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    },
+    "raid-giant-180": {
+      "level": 63,
+      "armor": 3731,
+      "duration": 180,
+      "targets": 1,
+      "mob": "Giant",
+      "facing": "rear",
+      "buffs": "raid",
+      "move_start_seconds": [],
+      "move_away_and_back_yards": [],
+      "move_back_delay_seconds": 0,
+      "template": "Mission 001 reference-cat.json → Mission 002 engine.request"
+    }
+  },
+  "bear": {
+    "raid-mt": {
+      "seconds": 60,
+      "level": 63,
+      "mobs": 1,
+      "damage": 2601,
+      "speed": 2,
+      "hps": 650,
+      "cadence": 2,
+      "mob": "Demon"
+    },
+    "heavy-mt": {
+      "seconds": 30,
+      "level": 63,
+      "mobs": 1,
+      "damage": 4100,
+      "speed": 2.4,
+      "hps": 650,
+      "cadence": 3,
+      "mob": "Demon"
+    },
+    "healer-gap": {
+      "seconds": 60,
+      "level": 63,
+      "mobs": 1,
+      "damage": 2601,
+      "speed": 2,
+      "hps": 500,
+      "cadence": 3.5,
+      "mob": "Demon"
+    },
+    "ot-idle": {
+      "seconds": 60,
+      "level": 63,
+      "mobs": 1,
+      "damage": 0,
+      "speed": 2,
+      "hps": 0,
+      "cadence": 0,
+      "mob": "Demon"
+    },
+    "ot-active": {
+      "seconds": 15,
+      "level": 63,
+      "mobs": 1,
+      "damage": 2601,
+      "speed": 2,
+      "hps": 650,
+      "cadence": 2,
+      "mob": "Demon"
+    },
+    "dungeon-st": {
+      "seconds": 30,
+      "level": 62,
+      "mobs": 1,
+      "damage": 1700,
+      "speed": 2,
+      "hps": 450,
+      "cadence": 2,
+      "mob": "Humanoid"
+    },
+    "dungeon-pack": {
+      "seconds": 30,
+      "level": 61,
+      "mobs": 3,
+      "damage": 1100,
+      "speed": 2,
+      "hps": 650,
+      "cadence": 2.5,
+      "mob": "Humanoid"
+    }
+  },
+  "pair": {
+    "cat-raid": [
+      "cat",
+      180,
+      "Demon",
+      null
+    ],
+    "bear-mt": [
+      "bear",
+      60,
+      "Demon",
+      null
+    ],
+    "cat-burst": [
+      "cat",
+      15,
+      "Demon",
+      null
+    ],
+    "cat-furbolg": [
+      "cat",
+      60,
+      "Humanoid",
+      "Furbolg"
+    ],
+    "cat-dwarf": [
+      "cat",
+      60,
+      "Humanoid",
+      "Dwarf"
+    ],
+    "cat-orc": [
+      "cat",
+      60,
+      "Humanoid",
+      "Orc"
+    ],
+    "cat-undead": [
+      "cat",
+      60,
+      "Undead",
+      null
+    ],
+    "cat-dinosaur": [
+      "cat",
+      60,
+      "Beast",
+      "Dinosaur"
+    ],
+    "cat-60": [
+      "cat",
+      60,
+      "Demon",
+      null
+    ]
+  },
+  "reference": "Kunkin ajon request sisältää täsmälliset raid-, party- ja player-buffit, targetit sekä rotationin."
+}

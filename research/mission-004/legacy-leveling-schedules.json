@@ -1,0 +1,1565 @@
+{
+  "schema_version": 1,
+  "game_patch": "1.60.1",
+  "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca",
+  "path_source": "../mission-003/leveling-paths.json",
+  "path_ids": [
+    "solo-cat",
+    "dungeon-bear",
+    "mixed",
+    "cat-endgame",
+    "bear-endgame"
+  ],
+  "schedule_by_talented_rank": {
+    "0": [
+      {
+        "order": 1,
+        "character_level": 10,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 2,
+        "character_level": 11,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 3,
+        "character_level": 12,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 4,
+        "character_level": 13,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 5,
+        "character_level": 14,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 6,
+        "character_level": 15,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 7,
+        "character_level": 16,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 8,
+        "character_level": 17,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 9,
+        "character_level": 18,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 10,
+        "character_level": 19,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 11,
+        "character_level": 20,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 12,
+        "character_level": 21,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 13,
+        "character_level": 22,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 14,
+        "character_level": 23,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 15,
+        "character_level": 24,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 16,
+        "character_level": 25,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 17,
+        "character_level": 26,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 18,
+        "character_level": 27,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 19,
+        "character_level": 28,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 20,
+        "character_level": 29,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 21,
+        "character_level": 30,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 22,
+        "character_level": 31,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 23,
+        "character_level": 32,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 24,
+        "character_level": 33,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 25,
+        "character_level": 34,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 26,
+        "character_level": 35,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 27,
+        "character_level": 36,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 28,
+        "character_level": 37,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 29,
+        "character_level": 38,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 30,
+        "character_level": 39,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 31,
+        "character_level": 40,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 32,
+        "character_level": 41,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 33,
+        "character_level": 42,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 34,
+        "character_level": 43,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 35,
+        "character_level": 44,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 36,
+        "character_level": 45,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 37,
+        "character_level": 46,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 38,
+        "character_level": 47,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 39,
+        "character_level": 48,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 40,
+        "character_level": 49,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 41,
+        "character_level": 50,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 42,
+        "character_level": 51,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 43,
+        "character_level": 52,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 44,
+        "character_level": 53,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 45,
+        "character_level": 54,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 46,
+        "character_level": 55,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 47,
+        "character_level": 56,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 48,
+        "character_level": 57,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 49,
+        "character_level": 58,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 50,
+        "character_level": 59,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 51,
+        "character_level": 60,
+        "gear_profile": "level-60"
+      }
+    ],
+    "1": [
+      {
+        "order": 1,
+        "character_level": 9,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 2,
+        "character_level": 10,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 3,
+        "character_level": 11,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 4,
+        "character_level": 12,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 5,
+        "character_level": 13,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 6,
+        "character_level": 14,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 7,
+        "character_level": 15,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 8,
+        "character_level": 16,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 9,
+        "character_level": 17,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 10,
+        "character_level": 18,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 11,
+        "character_level": 19,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 12,
+        "character_level": 20,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 13,
+        "character_level": 21,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 14,
+        "character_level": 22,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 15,
+        "character_level": 23,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 16,
+        "character_level": 24,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 17,
+        "character_level": 25,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 18,
+        "character_level": 26,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 19,
+        "character_level": 27,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 20,
+        "character_level": 28,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 21,
+        "character_level": 29,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 22,
+        "character_level": 30,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 23,
+        "character_level": 31,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 24,
+        "character_level": 32,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 25,
+        "character_level": 33,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 26,
+        "character_level": 34,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 27,
+        "character_level": 35,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 28,
+        "character_level": 36,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 29,
+        "character_level": 37,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 30,
+        "character_level": 38,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 31,
+        "character_level": 39,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 32,
+        "character_level": 40,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 33,
+        "character_level": 41,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 34,
+        "character_level": 42,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 35,
+        "character_level": 43,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 36,
+        "character_level": 44,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 37,
+        "character_level": 45,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 38,
+        "character_level": 46,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 39,
+        "character_level": 47,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 40,
+        "character_level": 48,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 41,
+        "character_level": 49,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 42,
+        "character_level": 50,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 43,
+        "character_level": 51,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 44,
+        "character_level": 52,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 45,
+        "character_level": 53,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 46,
+        "character_level": 54,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 47,
+        "character_level": 55,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 48,
+        "character_level": 56,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 49,
+        "character_level": 57,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 50,
+        "character_level": 58,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 51,
+        "character_level": 59,
+        "gear_profile": "level-55"
+      }
+    ],
+    "2": [
+      {
+        "order": 1,
+        "character_level": 8,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 2,
+        "character_level": 9,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 3,
+        "character_level": 10,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 4,
+        "character_level": 11,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 5,
+        "character_level": 12,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 6,
+        "character_level": 13,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 7,
+        "character_level": 14,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 8,
+        "character_level": 15,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 9,
+        "character_level": 16,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 10,
+        "character_level": 17,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 11,
+        "character_level": 18,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 12,
+        "character_level": 19,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 13,
+        "character_level": 20,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 14,
+        "character_level": 21,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 15,
+        "character_level": 22,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 16,
+        "character_level": 23,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 17,
+        "character_level": 24,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 18,
+        "character_level": 25,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 19,
+        "character_level": 26,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 20,
+        "character_level": 27,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 21,
+        "character_level": 28,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 22,
+        "character_level": 29,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 23,
+        "character_level": 30,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 24,
+        "character_level": 31,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 25,
+        "character_level": 32,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 26,
+        "character_level": 33,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 27,
+        "character_level": 34,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 28,
+        "character_level": 35,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 29,
+        "character_level": 36,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 30,
+        "character_level": 37,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 31,
+        "character_level": 38,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 32,
+        "character_level": 39,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 33,
+        "character_level": 40,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 34,
+        "character_level": 41,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 35,
+        "character_level": 42,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 36,
+        "character_level": 43,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 37,
+        "character_level": 44,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 38,
+        "character_level": 45,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 39,
+        "character_level": 46,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 40,
+        "character_level": 47,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 41,
+        "character_level": 48,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 42,
+        "character_level": 49,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 43,
+        "character_level": 50,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 44,
+        "character_level": 51,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 45,
+        "character_level": 52,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 46,
+        "character_level": 53,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 47,
+        "character_level": 54,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 48,
+        "character_level": 55,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 49,
+        "character_level": 56,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 50,
+        "character_level": 57,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 51,
+        "character_level": 58,
+        "gear_profile": "level-55"
+      }
+    ],
+    "3": [
+      {
+        "order": 1,
+        "character_level": 7,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 2,
+        "character_level": 8,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 3,
+        "character_level": 9,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 4,
+        "character_level": 10,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 5,
+        "character_level": 11,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 6,
+        "character_level": 12,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 7,
+        "character_level": 13,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 8,
+        "character_level": 14,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 9,
+        "character_level": 15,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 10,
+        "character_level": 16,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 11,
+        "character_level": 17,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 12,
+        "character_level": 18,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 13,
+        "character_level": 19,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 14,
+        "character_level": 20,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 15,
+        "character_level": 21,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 16,
+        "character_level": 22,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 17,
+        "character_level": 23,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 18,
+        "character_level": 24,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 19,
+        "character_level": 25,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 20,
+        "character_level": 26,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 21,
+        "character_level": 27,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 22,
+        "character_level": 28,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 23,
+        "character_level": 29,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 24,
+        "character_level": 30,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 25,
+        "character_level": 31,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 26,
+        "character_level": 32,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 27,
+        "character_level": 33,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 28,
+        "character_level": 34,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 29,
+        "character_level": 35,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 30,
+        "character_level": 36,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 31,
+        "character_level": 37,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 32,
+        "character_level": 38,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 33,
+        "character_level": 39,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 34,
+        "character_level": 40,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 35,
+        "character_level": 41,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 36,
+        "character_level": 42,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 37,
+        "character_level": 43,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 38,
+        "character_level": 44,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 39,
+        "character_level": 45,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 40,
+        "character_level": 46,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 41,
+        "character_level": 47,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 42,
+        "character_level": 48,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 43,
+        "character_level": 49,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 44,
+        "character_level": 50,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 45,
+        "character_level": 51,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 46,
+        "character_level": 52,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 47,
+        "character_level": 53,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 48,
+        "character_level": 54,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 49,
+        "character_level": 55,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 50,
+        "character_level": 56,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 51,
+        "character_level": 57,
+        "gear_profile": "level-55"
+      }
+    ],
+    "4": [
+      {
+        "order": 1,
+        "character_level": 6,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 2,
+        "character_level": 7,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 3,
+        "character_level": 8,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 4,
+        "character_level": 9,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 5,
+        "character_level": 10,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 6,
+        "character_level": 11,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 7,
+        "character_level": 12,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 8,
+        "character_level": 13,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 9,
+        "character_level": 14,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 10,
+        "character_level": 15,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 11,
+        "character_level": 16,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 12,
+        "character_level": 17,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 13,
+        "character_level": 18,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 14,
+        "character_level": 19,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 15,
+        "character_level": 20,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 16,
+        "character_level": 21,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 17,
+        "character_level": 22,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 18,
+        "character_level": 23,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 19,
+        "character_level": 24,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 20,
+        "character_level": 25,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 21,
+        "character_level": 26,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 22,
+        "character_level": 27,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 23,
+        "character_level": 28,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 24,
+        "character_level": 29,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 25,
+        "character_level": 30,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 26,
+        "character_level": 31,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 27,
+        "character_level": 32,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 28,
+        "character_level": 33,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 29,
+        "character_level": 34,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 30,
+        "character_level": 35,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 31,
+        "character_level": 36,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 32,
+        "character_level": 37,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 33,
+        "character_level": 38,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 34,
+        "character_level": 39,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 35,
+        "character_level": 40,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 36,
+        "character_level": 41,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 37,
+        "character_level": 42,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 38,
+        "character_level": 43,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 39,
+        "character_level": 44,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 40,
+        "character_level": 45,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 41,
+        "character_level": 46,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 42,
+        "character_level": 47,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 43,
+        "character_level": 48,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 44,
+        "character_level": 49,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 45,
+        "character_level": 50,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 46,
+        "character_level": 51,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 47,
+        "character_level": 52,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 48,
+        "character_level": 53,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 49,
+        "character_level": 54,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 50,
+        "character_level": 55,
+        "gear_profile": "level-55"
+      },
+      {
+        "order": 51,
+        "character_level": 56,
+        "gear_profile": "level-55"
+      }
+    ],
+    "5": [
+      {
+        "order": 1,
+        "character_level": 5,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 2,
+        "character_level": 6,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 3,
+        "character_level": 7,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 4,
+        "character_level": 8,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 5,
+        "character_level": 9,
+        "gear_profile": "level-5"
+      },
+      {
+        "order": 6,
+        "character_level": 10,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 7,
+        "character_level": 11,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 8,
+        "character_level": 12,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 9,
+        "character_level": 13,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 10,
+        "character_level": 14,
+        "gear_profile": "level-10"
+      },
+      {
+        "order": 11,
+        "character_level": 15,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 12,
+        "character_level": 16,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 13,
+        "character_level": 17,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 14,
+        "character_level": 18,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 15,
+        "character_level": 19,
+        "gear_profile": "level-15"
+      },
+      {
+        "order": 16,
+        "character_level": 20,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 17,
+        "character_level": 21,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 18,
+        "character_level": 22,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 19,
+        "character_level": 23,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 20,
+        "character_level": 24,
+        "gear_profile": "level-20"
+      },
+      {
+        "order": 21,
+        "character_level": 25,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 22,
+        "character_level": 26,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 23,
+        "character_level": 27,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 24,
+        "character_level": 28,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 25,
+        "character_level": 29,
+        "gear_profile": "level-25"
+      },
+      {
+        "order": 26,
+        "character_level": 30,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 27,
+        "character_level": 31,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 28,
+        "character_level": 32,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 29,
+        "character_level": 33,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 30,
+        "character_level": 34,
+        "gear_profile": "level-30"
+      },
+      {
+        "order": 31,
+        "character_level": 35,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 32,
+        "character_level": 36,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 33,
+        "character_level": 37,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 34,
+        "character_level": 38,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 35,
+        "character_level": 39,
+        "gear_profile": "level-35"
+      },
+      {
+        "order": 36,
+        "character_level": 40,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 37,
+        "character_level": 41,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 38,
+        "character_level": 42,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 39,
+        "character_level": 43,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 40,
+        "character_level": 44,
+        "gear_profile": "level-40"
+      },
+      {
+        "order": 41,
+        "character_level": 45,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 42,
+        "character_level": 46,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 43,
+        "character_level": 47,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 44,
+        "character_level": 48,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 45,
+        "character_level": 49,
+        "gear_profile": "level-45"
+      },
+      {
+        "order": 46,
+        "character_level": 50,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 47,
+        "character_level": 51,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 48,
+        "character_level": 52,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 49,
+        "character_level": 53,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 50,
+        "character_level": 54,
+        "gear_profile": "level-50"
+      },
+      {
+        "order": 51,
+        "character_level": 55,
+        "gear_profile": "level-55"
+      }
+    ]
+  },
+  "join_key": "order",
+  "evidence": "talented_tooltip_schedule; leveling talent orders from Mission 003",
+  "conditions": "Talented rank active before first point; class spell/form unlocks unchanged",
+  "sources": [
+    "https://www.wowhead.com/forever/spell=1225474/talented",
+    "https://news.blizzard.com/en-gb/article/24307383/get-to-know-the-world-of-warcraft-forever-legacy-system",
+    "../mission-003/leveling-paths.json"
+  ]
+}
