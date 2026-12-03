@@ -60,8 +60,12 @@ local function fresh()
     return active and active.timestamp>=now()-86400 and active.gameBuild==currentBuild()
 end
 
-local function show(identity, mode)
+function Advisor.setCharacter(identity)
     active=identity and FCCDB and FCCDB.advisor and FCCDB.advisor[identity.key]
+end
+
+local function show(identity, mode)
+    Advisor.setCharacter(identity)
     if not fresh() then message("Suositus puuttuu tai on vanhentunut."); return end
     for _,r in ipairs(active.rows) do
         if mode=="advisor" or (mode=="talents" and r.kind=="talent") or (mode=="dungeons" and r.itemID>0) then

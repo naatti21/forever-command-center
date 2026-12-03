@@ -1,6 +1,6 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON = ...
-local VERSION, SCHEMA = "0.1.1", 2
+local VERSION, SCHEMA = "0.1.2", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local loginGeneration, startupRetryStarted = 0, false
@@ -152,6 +152,7 @@ local function snapshot(identity)
         end
     end
     FCCDB.characters[identity.key]=row
+    if FCCAdvisor then FCCAdvisor.setCharacter(identity) end
     return true,row
 end
 local function captureStartup()

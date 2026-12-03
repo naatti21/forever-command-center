@@ -9,7 +9,13 @@ const base = "/research/mission-005/";
 let research, catalogue, items, roadmap, paths, lock, manifest, status, snapshots = [], tab = 0;
 const cache = new Map();
 const stateKey = "fcc.connected.v1";
-let state = JSON.parse(localStorage.getItem(stateKey) || '{"schemaVersion":1,"profiles":{}}');
+let state = {schemaVersion:1,profiles:{}};
+try {
+    const saved=localStorage.getItem(stateKey);
+    if(saved) state=validateBackup(parseImport(saved));
+} catch {
+    document.addEventListener("DOMContentLoaded",()=>element(document.querySelector("main"),"p","Tallennettua suunnitelmaa ei voitu lukea."));
+}
 
 function element(parent, tag, text = "") {
     const node = document.createElement(tag);
@@ -222,7 +228,7 @@ function hybrid() {
 }
 function recommendations() {
     const row=current(), prefs=profile();
-    if (!row || row.classFile!=="DRUID" || obsolete(row)) return [];
+    if (!row || row.classFile!=="DRUID" || obsolete(row) || status?.status==="stale" || !row.capturedAt || Date.now()/1000-row.capturedAt>86400) return [];
     if (row.level<60) {
         const step=hybrid().find(r=>r.character_level>row.level);
         return step ? [{id:"level-"+step.order,type:"talent",label:step.name+" "+step.rank+" · level "+step.character_level,reason:"Feral-hybridipolku",confidence:"Estimate"}] : [];
