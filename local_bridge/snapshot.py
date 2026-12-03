@@ -60,7 +60,10 @@ def _character(key, row):
     first, surname, name = row.get("firstName"), row.get("surname"), row.get("name")
     if not _text(first) or not _text(surname) or name != f"{first} {surname}":
         raise SnapshotError("Invalid character name.")
-    if key != f"name:{len(first.encode('utf-8'))}:{first}{surname}":
+    legacy_key = f"name:{len(first.encode('utf-8'))}:{first}{surname}"
+    realm = _optional(row, "realm", lambda v: _text(v) and len(v) <= 128)
+    expected = f"realm:{len(realm.encode('utf-8'))}:{realm}{legacy_key}" if realm else legacy_key
+    if key != expected:
         raise SnapshotError("Character key does not match the recorded name.")
     level = row.get("level")
     if not _nonnegative(level) or level < 1 or level != int(level):
@@ -75,6 +78,28 @@ def _character(key, row):
     record["isResting"] = _optional(row, "isResting", lambda value: type(value) is bool)
     for field in ("professions", "lastKnownProfessions"):
         record[field] = _profession_rows(row.get(field))
+    for field in ("realm", "gameBuild"):
+        if field in row:
+            record[field] = _optional(row, field, lambda v: _text(v) and len(v) <= 128)
+    if "equipment" in row:
+        entries = row["equipment"]
+        if not isinstance(entries, list) or len(entries) > 19:
+            raise SnapshotError("Invalid equipment")
+        slots = set()
+        for item in entries:
+            if not isinstance(item, dict):
+                raise SnapshotError("Invalid equipment item")
+            slot, iid = item.get("slot"), item.get("itemID")
+            if type(slot) is not int or not 1 <= slot <= 19 or slot in slots or type(iid) is not int or not 1 <= iid <= 2**31-1:
+                raise SnapshotError("Invalid item ID or slot")
+            slots.add(slot)
+            _optional(item, "link", lambda v: isinstance(v, str) and len(v) <= 1024)
+        record["equipment"] = [{k: entry[k] for k in ("slot", "itemID", "link") if k in entry} for entry in entries]
+    if "stats" in row:
+        stats = row["stats"]
+        if not isinstance(stats, dict) or any(k not in {"health", "crit", "dodge"} or not _nonnegative(v) for k,v in stats.items()):
+            raise SnapshotError("Invalid stats")
+        record["stats"] = stats
     return record
 
 
@@ -159,6 +184,13 @@ class SnapshotStore:
                 return
 
             with self._state_lock:
+                previous = (self._state.snapshot or {}).get("characters", [])
+                known = {row["id"]: row for row in previous}
+                for row in payload["characters"]:
+                    old = known.get(row["id"])
+                    if old is None or old["capturedAt"] is None or (row["capturedAt"] is not None and row["capturedAt"] >= old["capturedAt"]):
+                        known[row["id"]] = row
+                payload["characters"] = sorted(known.values(), key=lambda row: row["id"])
                 self._state = _State(
                     snapshot=payload,
                     loaded_at=datetime.now(timezone.utc).isoformat(),

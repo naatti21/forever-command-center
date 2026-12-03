@@ -59,13 +59,23 @@ local function readName(fn)
     local key = "name:" .. #first .. ":" .. first .. surname
     return {key=key, firstName=first, surname=surname}, "ok"
 end
+local function FCCConnectedIdentity(identity)
+    local realm = value(GetRealmName)
+    if namePart(realm) then
+        identity.realm = realm
+        identity.legacyKey = identity.key
+        identity.key = "realm:" .. #realm .. ":" .. realm .. identity.key
+    end
+end
 local function characterIdentity()
     local identity, unmodifiedStatus = readName(UnitNameUnmodified)
     if identity or unmodifiedStatus == "restricted" then
+        if identity then FCCConnectedIdentity(identity) end
         return identity, unmodifiedStatus, "not needed"
     end
     local nameStatus
     identity, nameStatus = readName(UnitName)
+    if identity then FCCConnectedIdentity(identity) end
     return identity, unmodifiedStatus, nameStatus
 end
 -- Ignore secondary slots, including restricted values in those slots.
@@ -113,6 +123,23 @@ local function snapshot(identity)
         goldCopper=numeric(value(GetMoney)),capturedAt=numeric(value(time)),
         professions=profs,professionStatus=profStatus,
     }
+    row.realm = identity.realm
+    local _, version, build = read(GetBuildInfo)
+    if type(version) == "string" and type(build) == "string" and build:match("^%d+$") then
+        row.gameBuild = version .. "." .. build
+    end
+    if type(GetInventoryItemID) == "function" then
+        local equipped = {}
+        for slot=1,19 do
+            local itemID = numeric(value(GetInventoryItemID, "player", slot))
+            if itemID and itemID > 0 then
+                equipped[#equipped+1] = {slot=slot,itemID=itemID,link=value(GetInventoryItemLink,"player",slot)}
+            end
+        end
+        if #equipped > 0 then row.equipment = equipped end
+    end
+    local stats = {health=numeric(value(UnitHealthMax,"player")), crit=numeric(value(GetCritChance)), dodge=numeric(value(GetDodgeChance))}
+    if next(stats) then row.stats = stats end
     -- Keep the last known professions separately if the API is not ready.
     local previous=FCCDB.characters[identity.key]
     if profs==nil and type(previous)=="table" then
@@ -167,7 +194,7 @@ frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("PLAYER_ENTERING_WORLD")
 frame:RegisterEvent("PLAYER_LOGOUT")
 -- Optional events may differ across clients.
-for _,event in ipairs({"PLAYER_LEVEL_UP","PLAYER_XP_UPDATE","UPDATE_EXHAUSTION","PLAYER_MONEY","PLAYER_UPDATE_RESTING","SKILL_LINES_CHANGED","TRADE_SKILL_LIST_UPDATE"}) do
+for _,event in ipairs({"PLAYER_LEVEL_UP","PLAYER_XP_UPDATE","UPDATE_EXHAUSTION","PLAYER_MONEY","PLAYER_UPDATE_RESTING","SKILL_LINES_CHANGED","TRADE_SKILL_LIST_UPDATE","PLAYER_EQUIPMENT_CHANGED","PLAYER_TALENT_UPDATE"}) do
     pcall(frame.RegisterEvent,frame,event)
 end
 frame:SetScript("OnEvent",function(_,event,arg)
@@ -191,6 +218,7 @@ end)
 SLASH_FCC1="/fcc"
 SlashCmdList.FCC=function(msg)
     local identity, unmodifiedStatus, nameStatus = characterIdentity()
+    if FCCAdvisor and FCCAdvisor.command(msg, identity) then return end
     local ok,row=snapshot(identity)
     if type(msg)=="string" and msg:match("^%s*debug%s*$") then
         local _,version,build,_,interface=read(GetBuildInfo)

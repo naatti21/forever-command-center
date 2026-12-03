@@ -327,3 +327,15 @@ async function init() {
     setInterval(refresh,5000);
 }
 init().catch(error=>{document.querySelector("#metadata").textContent=error.message;});
+
+function advisorPacket(row, rows, timestamp = Math.floor(Date.now()/1000)) {
+    if (!row?.gameBuild || obsolete(row) || !row.realm) throw new Error("Advisor tarvitsee snapshotin realmin ja yhteensopivan game buildin.");
+    if (!row.capturedAt || timestamp-row.capturedAt>86400) throw new Error("Päivitä yli vuorokauden vanha snapshot pelissä.");
+    const hex = text => Array.from(new TextEncoder().encode(text),n=>n.toString(16).padStart(2,"0")).join("");
+    const body = [hex(row.id),row.gameBuild,"M005",timestamp,...rows.slice(0,3).map(r=>
+        [r.item??0,r.type,hex(r.label),hex(r.reason||"Mission 005")].join(","))].join(";");
+    if (body.length>3900) throw new Error("Advisor-paketti on liian pitkä.");
+    let sum=1;
+    for(const c of body) sum=(sum*33+c.charCodeAt(0))%65521;
+    return "FCC1:"+sum+":"+body;
+}
