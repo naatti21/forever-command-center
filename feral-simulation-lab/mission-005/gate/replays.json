@@ -1,0 +1,77 @@
+{
+  "status": "pass",
+  "records": [
+    {
+      "role": "cat",
+      "run": "previous",
+      "file": "gate/cat-previous.json.gz",
+      "sha256": "fd30aaa53343da0f3bcf3fc81fc9dc7ad08223ec4cca7c857b2feeb7ddd88d55",
+      "iterations": 1000,
+      "seed": "101",
+      "dps": 903.9284458235766,
+      "tps": 667.9136952907555,
+      "dtps": 0,
+      "death": 0
+    },
+    {
+      "role": "cat",
+      "run": "current-1",
+      "file": "gate/cat-current-1.json.gz",
+      "sha256": "befdb4141eec1a25b7b59cb1a04d117272871a708d8691bdf2e16ca27a11fe87",
+      "iterations": 1000,
+      "seed": "101",
+      "dps": 903.9284458235766,
+      "tps": 667.9136952907555,
+      "dtps": 0,
+      "death": 0
+    },
+    {
+      "role": "cat",
+      "run": "current-2",
+      "file": "gate/cat-current-2.json.gz",
+      "sha256": "e3c0efbc53973b92519d0e3e434c6bd3382e09483666382a416911fbd5936632",
+      "iterations": 1000,
+      "seed": "101",
+      "dps": 903.9284458235766,
+      "tps": 667.9136952907555,
+      "dtps": 0,
+      "death": 0
+    },
+    {
+      "role": "bear",
+      "run": "previous",
+      "file": "gate/bear-previous.json.gz",
+      "sha256": "5e785f3df47c6f3c306123a556a4b41995f4e185240712631d9c5fe1e61c087e",
+      "iterations": 1000,
+      "seed": "101",
+      "dps": 417.29475733270397,
+      "tps": 2041.8790105897428,
+      "dtps": 497.2886870911613,
+      "death": 0
+    },
+    {
+      "role": "bear",
+      "run": "current-1",
+      "file": "gate/bear-current-1.json.gz",
+      "sha256": "b36110d9a9a6b70219920f1bbe00c21d9960c910a977c4ad18bbcbf96c3fe004",
+      "iterations": 1000,
+      "seed": "101",
+      "dps": 417.29475733270397,
+      "tps": 2041.8790105897428,
+      "dtps": 497.2886870911613,
+      "death": 0
+    },
+    {
+      "role": "bear",
+      "run": "current-2",
+      "file": "gate/bear-current-2.json.gz",
+      "sha256": "ae0ea96bec17004b4d6678e44a06a736b54b5b07b879edd2e75e29d8d14f856b",
+      "iterations": 1000,
+      "seed": "101",
+      "dps": 417.29475733270397,
+      "tps": 2041.8790105897428,
+      "dtps": 497.2886870911613,
+      "death": 0
+    }
+  ]
+}

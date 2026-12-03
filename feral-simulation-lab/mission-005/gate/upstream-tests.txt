@@ -1,0 +1,5 @@
+ok  	github.com/wowsims/forever/sim/core	0.183s
+ok  	github.com/wowsims/forever/sim/common/forever	0.308s
+ok  	github.com/wowsims/forever/sim/druid	0.355s
+ok  	github.com/wowsims/forever/sim/druid/feralcat	79.214s
+ok  	github.com/wowsims/forever/sim/druid/feralbear	100.495s
