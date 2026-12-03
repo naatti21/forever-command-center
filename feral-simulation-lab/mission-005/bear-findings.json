@@ -1,0 +1,494 @@
+[
+  {
+    "test": "Thick Hide × base Armor",
+    "stage": "screen",
+    "kind": "factorial_interaction",
+    "gear": "feralheart",
+    "context": "raid-mt",
+    "old_build": "050022-5323000212310112501-055",
+    "new_build": "050022-5023030212310112501-055",
+    "bonus_stat_index": 27,
+    "bonus_delta": 600,
+    "order": [
+      "low_base",
+      "high_base",
+      "low_added",
+      "high_added"
+    ],
+    "runs": [
+      "f0ecfe9a9d6e7b6109a5aaa8c995f2e5dca84c74eee85bd6107ea4291f6e9c0e",
+      "bff1f65abed87f04be571eb62c0473caf81b5eca0e57755b4cc0641c1e6b2261",
+      "2413edffe606381fdfafc25928980e9e61b40dd0f25e3f8ecfc30e5ab66e44da",
+      "d85ca4b9a582dcd8f5a5cb671f291a91bb3a67ee9ab5f30cf14a7b4153616fcd"
+    ],
+    "paired_effect": {
+      "threat": {
+        "mean": 0.11047730113213038,
+        "ci95_half": 1.258945535808524
+      },
+      "dtps": {
+        "mean": 9.347028192223377,
+        "ci95_half": 0.31948572420987176
+      },
+      "dps": {
+        "mean": -0.22686309042106767,
+        "ci95_half": 0.26126170447470315
+      },
+      "tmi": {
+        "mean": 0.602571811838538,
+        "ci95_half": 0.02975098312779048
+      }
+    },
+    "baseline_talent_delta": {
+      "threat": {
+        "mean": -1.9779559904021555,
+        "ci95_half": 1.2421990523644988
+      },
+      "dtps": {
+        "mean": -39.27573328817364,
+        "ci95_half": 0.38406152074302385
+      }
+    },
+    "added_talent_delta": {
+      "threat": {
+        "mean": -1.8674786892700246,
+        "ci95_half": 0.17189505482463546
+      },
+      "dtps": {
+        "mean": -29.928705095950264,
+        "ci95_half": 0.2056724026099692
+      }
+    },
+    "rage_gained_per_fight": [
+      813.5725590186393,
+      814.3960366200721,
+      814.7921247985482,
+      814.8081016420227
+    ],
+    "rage_wasted_per_fight": [
+      103.02011653838376,
+      103.61742919775298,
+      103.72777241124197,
+      103.72777241124214
+    ],
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "landed_physical_ehp_by_corner": [
+      30031.953292788872,
+      32328.015916594268,
+      34987.48413553431,
+      37283.54675933971
+    ],
+    "respec_trigger": null
+  },
+  {
+    "test": "Thick Hide × base Armor",
+    "stage": "holdout",
+    "kind": "factorial_interaction",
+    "gear": "feralheart",
+    "context": "raid-mt",
+    "old_build": "050022-5323000212310112501-055",
+    "new_build": "050022-5023030212310112501-055",
+    "bonus_stat_index": 27,
+    "bonus_delta": 600,
+    "order": [
+      "low_base",
+      "high_base",
+      "low_added",
+      "high_added"
+    ],
+    "runs": [
+      "949ae8e7bf136880c6d23c147b9d59b69595e686b4edff67dd606ed6a3640154",
+      "38506866b4b49264850fe76218ec35c79e185bc11ca2d0c3c8c7d118e12cdf00",
+      "5b7f3c7c0a46f5ce1a7508dd734d4cc4f06784b8e1f0c74674b05f93907ca56d",
+      "78ac35e6bb40a3970060b8663ece19d9b2687f69b5e977d5d6a313846716b04b"
+    ],
+    "paired_effect": {
+      "threat": {
+        "mean": 0.22072250290858256,
+        "ci95_half": 0.2664968847771963
+      },
+      "dtps": {
+        "mean": 9.025850513373872,
+        "ci95_half": 0.08417743815168825
+      },
+      "dps": {
+        "mean": -0.17995031423434296,
+        "ci95_half": 0.0623801041854528
+      },
+      "tmi": {
+        "mean": 0.5926269755984119,
+        "ci95_half": 0.006841778984130438
+      }
+    },
+    "baseline_talent_delta": {
+      "threat": {
+        "mean": -2.0216991949464886,
+        "ci95_half": 0.25670161230028093
+      },
+      "dtps": {
+        "mean": -38.73165592406518,
+        "ci95_half": 0.09171790139974069
+      }
+    },
+    "added_talent_delta": {
+      "threat": {
+        "mean": -1.8009766920379058,
+        "ci95_half": 0.06135205624021003
+      },
+      "dtps": {
+        "mean": -29.705805410691312,
+        "ci95_half": 0.04735033627004081
+      }
+    },
+    "rage_gained_per_fight": [
+      812.3502958712071,
+      813.1505149599191,
+      813.3717113278342,
+      813.3983868749784
+    ],
+    "rage_wasted_per_fight": [
+      100.46188537124581,
+      101.12509573551625,
+      101.33013090134517,
+      101.34715059985527
+    ],
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "landed_physical_ehp_by_corner": [
+      30031.953292788872,
+      32328.015916594268,
+      34987.48413553431,
+      37283.54675933971
+    ],
+    "respec_trigger": null
+  },
+  {
+    "test": "Heart of the Wild × Stamina",
+    "stage": "screen",
+    "kind": "factorial_interaction",
+    "gear": "feralheart",
+    "context": "raid-mt",
+    "old_build": "050022-5023030212310112501-145",
+    "new_build": "050022-5023030212310112501-055",
+    "bonus_stat_index": 2,
+    "bonus_delta": 40,
+    "order": [
+      "low_base",
+      "high_base",
+      "low_added",
+      "high_added"
+    ],
+    "runs": [
+      "6364d27682d70f3fda525f2d2b74c55298efc114a49e74234ac0c2b1eb514cbe",
+      "bff1f65abed87f04be571eb62c0473caf81b5eca0e57755b4cc0641c1e6b2261",
+      "b41907915a340be2bb1be58f206d161f7b35bbff10981402bf9cec54032f041b",
+      "400bae6ffd951e5cfc96eda614969652618dd0c51c44ca7aedd8389831d28899"
+    ],
+    "paired_effect": {
+      "threat": {
+        "mean": 0.05916376595212659,
+        "ci95_half": 0.4288983900165975
+      },
+      "dtps": {
+        "mean": 0.024001185310303583,
+        "ci95_half": 0.13540886587368223
+      },
+      "dps": {
+        "mean": -0.03775627636231854,
+        "ci95_half": 0.10504170313372732
+      },
+      "tmi": {
+        "mean": 0.0259974231878849,
+        "ci95_half": 0.005809394778267508
+      }
+    },
+    "baseline_talent_delta": {
+      "threat": {
+        "mean": 0.5076666026440355,
+        "ci95_half": 0.09726184024880545
+      },
+      "dtps": {
+        "mean": 0.07849899889245347,
+        "ci95_half": 0.08979305424346912
+      }
+    },
+    "added_talent_delta": {
+      "threat": {
+        "mean": 0.5668303685961621,
+        "ci95_half": 0.41965628996466026
+      },
+      "dtps": {
+        "mean": 0.10250018420275706,
+        "ci95_half": 0.1010489298012435
+      }
+    },
+    "rage_gained_per_fight": [
+      814.337837539535,
+      814.3960366200721,
+      814.5974674041207,
+      814.6819829564157
+    ],
+    "rage_wasted_per_fight": [
+      103.5099550015835,
+      103.61742919775298,
+      103.70152302149818,
+      103.66866796629122
+    ],
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "landed_physical_ehp_by_corner": [
+      31530.218175499565,
+      32328.015916594268,
+      33923.611398783665,
+      34815.26769765421
+    ],
+    "respec_trigger": null
+  },
+  {
+    "test": "Heart of the Wild × Stamina",
+    "stage": "holdout",
+    "kind": "factorial_interaction",
+    "gear": "feralheart",
+    "context": "raid-mt",
+    "old_build": "050022-5023030212310112501-145",
+    "new_build": "050022-5023030212310112501-055",
+    "bonus_stat_index": 2,
+    "bonus_delta": 40,
+    "order": [
+      "low_base",
+      "high_base",
+      "low_added",
+      "high_added"
+    ],
+    "runs": [
+      "c8c362ac29ba1baed924d71cbe43300b5eaf62f7e8efc6810ef54a7238fe46d0",
+      "38506866b4b49264850fe76218ec35c79e185bc11ca2d0c3c8c7d118e12cdf00",
+      "01a8d2c237c09fac37ea4936975f945d3753efdcfaa4009b5447ead61f5fb22e",
+      "7b267c5a453b49fb0f55aca1e4766a53180dfdf37a0a30be37ffb2962a4fb119"
+    ],
+    "paired_effect": {
+      "threat": {
+        "mean": 0.14532533386283347,
+        "ci95_half": 0.07942831943086356
+      },
+      "dtps": {
+        "mean": -0.014540181283584615,
+        "ci95_half": 0.02690563767683725
+      },
+      "dps": {
+        "mean": 0.02407692557745064,
+        "ci95_half": 0.01996585655864597
+      },
+      "tmi": {
+        "mean": 0.023913234279718646,
+        "ci95_half": 0.0008715656245734309
+      }
+    },
+    "baseline_talent_delta": {
+      "threat": {
+        "mean": 0.5938860103990413,
+        "ci95_half": 0.054944595607123746
+      },
+      "dtps": {
+        "mean": 0.0681725065668957,
+        "ci95_half": 0.019864694819955397
+      }
+    },
+    "added_talent_delta": {
+      "threat": {
+        "mean": 0.7392113442618748,
+        "ci95_half": 0.05916777327199602
+      },
+      "dtps": {
+        "mean": 0.0536323252833111,
+        "ci95_half": 0.018266447790163343
+      }
+    },
+    "rage_gained_per_fight": [
+      813.1010431962133,
+      813.1505149599191,
+      813.2323849056758,
+      813.2703226607239
+    ],
+    "rage_wasted_per_fight": [
+      101.07796075232247,
+      101.12509573551625,
+      101.20857968581377,
+      101.24285728543205
+    ],
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "landed_physical_ehp_by_corner": [
+      31530.218175499565,
+      32328.015916594268,
+      33923.611398783665,
+      34815.26769765421
+    ],
+    "respec_trigger": null
+  },
+  {
+    "test": "Feral Swiftness × Expertise",
+    "stage": "screen",
+    "kind": "factorial_interaction",
+    "gear": "feralheart",
+    "context": "raid-mt",
+    "old_build": "050022-5203030212310112501-055",
+    "new_build": "050022-5023030212310112501-055",
+    "bonus_stat_index": 21,
+    "bonus_delta": 30,
+    "order": [
+      "low_base",
+      "high_base",
+      "low_added",
+      "high_added"
+    ],
+    "runs": [
+      "beb72a20c98df3d180ecf94ec850baf7bbd902442216489aa02f4ac9700b9894",
+      "bff1f65abed87f04be571eb62c0473caf81b5eca0e57755b4cc0641c1e6b2261",
+      "f90147dfde08ab8f3f1e6f37b5c25ea439dadb337595dc21a71c7fbb9cc3f878",
+      "335975b8f1c9585d6b640410c078aca9c393ea0284855a9e3d12c23f8656ecc7"
+    ],
+    "paired_effect": {
+      "threat": {
+        "mean": -1.3427951594656582,
+        "ci95_half": 4.1051648212072
+      },
+      "dtps": {
+        "mean": 0.12140516928636373,
+        "ci95_half": 0.6784885762407993
+      },
+      "dps": {
+        "mean": -0.11430883609167979,
+        "ci95_half": 1.0330378879763684
+      },
+      "tmi": {
+        "mean": -0.0023060832667531794,
+        "ci95_half": 0.10369819348357787
+      }
+    },
+    "baseline_talent_delta": {
+      "threat": {
+        "mean": -6.090092561508542,
+        "ci95_half": 2.8310753251627174
+      },
+      "dtps": {
+        "mean": -23.47873465324474,
+        "ci95_half": 2.625759791942687
+      }
+    },
+    "added_talent_delta": {
+      "threat": {
+        "mean": -7.432887720974201,
+        "ci95_half": 3.406055761674219
+      },
+      "dtps": {
+        "mean": -23.357329483958377,
+        "ci95_half": 2.637540440322731
+      }
+    },
+    "rage_gained_per_fight": [
+      821.1642404151577,
+      814.3960366200721,
+      815.7618546463412,
+      808.2043554773426
+    ],
+    "rage_wasted_per_fight": [
+      123.75214264838354,
+      103.61742919775298,
+      105.36435160518278,
+      86.67274789025532
+    ],
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "landed_physical_ehp_by_corner": [
+      32328.015916594268,
+      32328.015916594268,
+      32328.015916594268,
+      32328.015916594268
+    ],
+    "respec_trigger": null
+  },
+  {
+    "test": "Feral Swiftness × Expertise",
+    "stage": "holdout",
+    "kind": "factorial_interaction",
+    "gear": "feralheart",
+    "context": "raid-mt",
+    "old_build": "050022-5203030212310112501-055",
+    "new_build": "050022-5023030212310112501-055",
+    "bonus_stat_index": 21,
+    "bonus_delta": 30,
+    "order": [
+      "low_base",
+      "high_base",
+      "low_added",
+      "high_added"
+    ],
+    "runs": [
+      "03f4b541b587ae2afa39cf63df48bdbb5deafeb407b88fe2a1b2183548006065",
+      "38506866b4b49264850fe76218ec35c79e185bc11ca2d0c3c8c7d118e12cdf00",
+      "1f3490546fad267329191c3409050e3006154ef518aae893eb273707135ea34d",
+      "9051cfdd650a427a5cff8ddb875d8ee731018b46ff1419ae4b8729645ea720bd"
+    ],
+    "paired_effect": {
+      "threat": {
+        "mean": -1.7285027183798223,
+        "ci95_half": 0.8428600706922237
+      },
+      "dtps": {
+        "mean": 0.3133281908332213,
+        "ci95_half": 0.16396280254100315
+      },
+      "dps": {
+        "mean": -0.36449308243717726,
+        "ci95_half": 0.2040722165417827
+      },
+      "tmi": {
+        "mean": 0.023399739103423776,
+        "ci95_half": 0.023322296717792807
+      }
+    },
+    "baseline_talent_delta": {
+      "threat": {
+        "mean": -7.09880977643378,
+        "ci95_half": 0.6788018863196548
+      },
+      "dtps": {
+        "mean": -23.465217858802532,
+        "ci95_half": 0.5983742442536779
+      }
+    },
+    "added_talent_delta": {
+      "threat": {
+        "mean": -8.827312494813603,
+        "ci95_half": 0.7132470376612163
+      },
+      "dtps": {
+        "mean": -23.15188966796931,
+        "ci95_half": 0.5959721605016236
+      }
+    },
+    "rage_gained_per_fight": [
+      820.219165133398,
+      813.1505149599191,
+      814.4176586672156,
+      805.8237708239034
+    ],
+    "rage_wasted_per_fight": [
+      121.09903546200306,
+      101.12509573551625,
+      101.47229504819155,
+      83.69819981983505
+    ],
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "landed_physical_ehp_by_corner": [
+      32328.015916594268,
+      32328.015916594268,
+      32328.015916594268,
+      32328.015916594268
+    ],
+    "respec_trigger": null
+  }
+]

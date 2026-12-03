@@ -1,0 +1,1082 @@
+{
+  "schema_version": 1,
+  "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+  "game_patch": "1.60.1",
+  "records": [
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "control",
+      "trial": "screen",
+      "iterations": 1000,
+      "seed": 815001,
+      "run": "16cc61e0b474d9e8f623416f14564f19679f337f8923d5a792d43ad77ca62378",
+      "control_run": "16cc61e0b474d9e8f623416f14564f19679f337f8923d5a792d43ad77ca62378",
+      "item_spec": null,
+      "metrics": {
+        "dps": {
+          "mean": 815.7081313042141,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "mark-common",
+      "trial": "screen",
+      "iterations": 1000,
+      "seed": 815001,
+      "run": "9b71bb6000da78d535eb629dfbb104df33f3265ab4cb004ab6edab1a6ff312c8",
+      "control_run": "16cc61e0b474d9e8f623416f14564f19679f337f8923d5a792d43ad77ca62378",
+      "item_spec": [
+        1,
+        15411,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 810.1146664961088,
+          "delta": -5.593464808105167,
+          "paired_ci95_halfwidth": 0.15793281150857616
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "pendant-common",
+      "trial": "screen",
+      "iterations": 1000,
+      "seed": 815001,
+      "run": "72932d82347b61dbda3e89755976a4cbb717e9cfbbe7c29cb17363b18631181e",
+      "control_run": "16cc61e0b474d9e8f623416f14564f19679f337f8923d5a792d43ad77ca62378",
+      "item_spec": [
+        1,
+        22340,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 807.0201860756981,
+          "delta": -8.687945228516007,
+          "paired_ci95_halfwidth": 1.0018994594561144
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "darkmoon-common",
+      "trial": "screen",
+      "iterations": 1000,
+      "seed": 815001,
+      "run": "16cc61e0b474d9e8f623416f14564f19679f337f8923d5a792d43ad77ca62378",
+      "control_run": "16cc61e0b474d9e8f623416f14564f19679f337f8923d5a792d43ad77ca62378",
+      "item_spec": [
+        1,
+        19491,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 815.7081313042141,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "bonecrusher-impact",
+      "trial": "screen",
+      "iterations": 1000,
+      "seed": 815001,
+      "run": "16cc61e0b474d9e8f623416f14564f19679f337f8923d5a792d43ad77ca62378",
+      "control_run": "16cc61e0b474d9e8f623416f14564f19679f337f8923d5a792d43ad77ca62378",
+      "item_spec": [
+        14,
+        18420,
+        1896
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 815.7081313042141,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "bonecrusher-agility",
+      "trial": "screen",
+      "iterations": 1000,
+      "seed": 815001,
+      "run": "7089d2b7cc175829f71c82a81365118ef3737ce6a55299b94d64b225bf6e0592",
+      "control_run": "16cc61e0b474d9e8f623416f14564f19679f337f8923d5a792d43ad77ca62378",
+      "item_spec": [
+        14,
+        18420,
+        2646
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 812.8474465325173,
+          "delta": -2.8606847716967496,
+          "paired_ci95_halfwidth": 0.5719991364589277
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "control",
+      "trial": "screen",
+      "iterations": 1000,
+      "seed": 815001,
+      "run": "2627c1dc77e8a989ad7a6ea69da9b27a4019a93ac4b91e466e4814e31375a022",
+      "control_run": "2627c1dc77e8a989ad7a6ea69da9b27a4019a93ac4b91e466e4814e31375a022",
+      "item_spec": null,
+      "metrics": {
+        "dps": {
+          "mean": 424.653244829126,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        },
+        "threat": {
+          "mean": 2085.210424612079,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        },
+        "dtps": {
+          "mean": 518.8908182658063,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        },
+        "tmi": {
+          "mean": 5.153561167693374,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "mark-common",
+      "trial": "screen",
+      "iterations": 1000,
+      "seed": 815001,
+      "run": "b2bd82d3bb20dcdc6e79763d3dc609a09dadeca296a6f6a3a9f18ea1b2297f5f",
+      "control_run": "2627c1dc77e8a989ad7a6ea69da9b27a4019a93ac4b91e466e4814e31375a022",
+      "item_spec": [
+        1,
+        15411,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 424.5323500593775,
+          "delta": -0.12089476974847065,
+          "paired_ci95_halfwidth": 1.2217999930767771
+        },
+        "threat": {
+          "mean": 2086.950817845501,
+          "delta": 1.7403932334219936,
+          "paired_ci95_halfwidth": 5.46987454010157
+        },
+        "dtps": {
+          "mean": 522.0996130480995,
+          "delta": 3.2087947822932144,
+          "paired_ci95_halfwidth": 0.9421617351405316
+        },
+        "tmi": {
+          "mean": 5.395534501965085,
+          "delta": 0.2419733342717112,
+          "paired_ci95_halfwidth": 0.08773170468314137
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "pendant-common",
+      "trial": "screen",
+      "iterations": 1000,
+      "seed": 815001,
+      "run": "4da4ed7d4187522834dc4677c7db5a64a5c761e3279d14f03fb40592fe9524fc",
+      "control_run": "2627c1dc77e8a989ad7a6ea69da9b27a4019a93ac4b91e466e4814e31375a022",
+      "item_spec": [
+        1,
+        22340,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 424.2588199284067,
+          "delta": -0.39442490071927394,
+          "paired_ci95_halfwidth": 0.7670370832235675
+        },
+        "threat": {
+          "mean": 2082.7181621546556,
+          "delta": -2.4922624574232075,
+          "paired_ci95_halfwidth": 3.289312573401122
+        },
+        "dtps": {
+          "mean": 517.382193095296,
+          "delta": -1.5086251705104068,
+          "paired_ci95_halfwidth": 1.024501652654737
+        },
+        "tmi": {
+          "mean": 5.394799191731441,
+          "delta": 0.24123802403806716,
+          "paired_ci95_halfwidth": 0.07055993835286341
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "darkmoon-common",
+      "trial": "screen",
+      "iterations": 1000,
+      "seed": 815001,
+      "run": "a35b51027309b554a0ecc109a8336672beae30a63d2320a42c6187ca22fbcb0b",
+      "control_run": "2627c1dc77e8a989ad7a6ea69da9b27a4019a93ac4b91e466e4814e31375a022",
+      "item_spec": [
+        1,
+        19491,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 423.5163692140402,
+          "delta": -1.136875615085801,
+          "paired_ci95_halfwidth": 1.270956491079024
+        },
+        "threat": {
+          "mean": 2082.122945339998,
+          "delta": -3.0874792720810373,
+          "paired_ci95_halfwidth": 5.612893582253442
+        },
+        "dtps": {
+          "mean": 513.8641671519692,
+          "delta": -5.026651113837076,
+          "paired_ci95_halfwidth": 1.5800496963627058
+        },
+        "tmi": {
+          "mean": 5.163525495507017,
+          "delta": 0.009964327813643151,
+          "paired_ci95_halfwidth": 0.11031371759607737
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "bonecrusher-impact",
+      "trial": "screen",
+      "iterations": 1000,
+      "seed": 815001,
+      "run": "fad452a8a44c98c3552a2b22dd398c4ebef9d73d92db88a9f0956066ed18f0d4",
+      "control_run": "2627c1dc77e8a989ad7a6ea69da9b27a4019a93ac4b91e466e4814e31375a022",
+      "item_spec": [
+        14,
+        18420,
+        1896
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 448.5708909084792,
+          "delta": 23.91764607935325,
+          "paired_ci95_halfwidth": 0.714556304053486
+        },
+        "threat": {
+          "mean": 2173.1699729672155,
+          "delta": 87.95954835513626,
+          "paired_ci95_halfwidth": 3.1954489397829557
+        },
+        "dtps": {
+          "mean": 561.1830656031651,
+          "delta": 42.2922473373588,
+          "paired_ci95_halfwidth": 1.407525118502315
+        },
+        "tmi": {
+          "mean": 7.349609478305361,
+          "delta": 2.1960483106119866,
+          "paired_ci95_halfwidth": 0.1076218898205462
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "bonecrusher-agility",
+      "trial": "screen",
+      "iterations": 1000,
+      "seed": 815001,
+      "run": "5bf1bdef79e2592601a9bf148539b5fa64b9fcd066590cf3771fac70346e89d3",
+      "control_run": "2627c1dc77e8a989ad7a6ea69da9b27a4019a93ac4b91e466e4814e31375a022",
+      "item_spec": [
+        14,
+        18420,
+        2646
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 445.5287714445344,
+          "delta": 20.87552661540845,
+          "paired_ci95_halfwidth": 0.8390022235797056
+        },
+        "threat": {
+          "mean": 2159.674264947303,
+          "delta": 74.46384033522405,
+          "paired_ci95_halfwidth": 3.659990096017823
+        },
+        "dtps": {
+          "mean": 550.357264383586,
+          "delta": 31.466446117779704,
+          "paired_ci95_halfwidth": 1.175054637790816
+        },
+        "tmi": {
+          "mean": 7.269833102003377,
+          "delta": 2.116271934310003,
+          "paired_ci95_halfwidth": 0.11026886922964159
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "control",
+      "trial": "confirm",
+      "iterations": 20000,
+      "seed": 852001,
+      "run": "15e08bb450b7005cc9818153063237a94bdb3c804e997e223d3f684b80dad1f0",
+      "control_run": "15e08bb450b7005cc9818153063237a94bdb3c804e997e223d3f684b80dad1f0",
+      "item_spec": null,
+      "metrics": {
+        "dps": {
+          "mean": 815.8632597856351,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "mark-common",
+      "trial": "confirm",
+      "iterations": 20000,
+      "seed": 852001,
+      "run": "a1dd0d25facf9eeb346e250e4334a00d3f17445cba2cb03298212f4c079b8873",
+      "control_run": "15e08bb450b7005cc9818153063237a94bdb3c804e997e223d3f684b80dad1f0",
+      "item_spec": [
+        1,
+        15411,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 810.3453592330928,
+          "delta": -5.517900552542234,
+          "paired_ci95_halfwidth": 0.022246114401300456
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "pendant-common",
+      "trial": "confirm",
+      "iterations": 20000,
+      "seed": 852001,
+      "run": "8105e716ea8b5fbae82cd4c8977da584d4d7aef48139e1fd6418a3ac6fed36a8",
+      "control_run": "15e08bb450b7005cc9818153063237a94bdb3c804e997e223d3f684b80dad1f0",
+      "item_spec": [
+        1,
+        22340,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 807.9206924741984,
+          "delta": -7.942567311436669,
+          "paired_ci95_halfwidth": 0.21820177099689414
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "darkmoon-common",
+      "trial": "confirm",
+      "iterations": 20000,
+      "seed": 852001,
+      "run": "15e08bb450b7005cc9818153063237a94bdb3c804e997e223d3f684b80dad1f0",
+      "control_run": "15e08bb450b7005cc9818153063237a94bdb3c804e997e223d3f684b80dad1f0",
+      "item_spec": [
+        1,
+        19491,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 815.8632597856351,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "bonecrusher-impact",
+      "trial": "confirm",
+      "iterations": 20000,
+      "seed": 852001,
+      "run": "15e08bb450b7005cc9818153063237a94bdb3c804e997e223d3f684b80dad1f0",
+      "control_run": "15e08bb450b7005cc9818153063237a94bdb3c804e997e223d3f684b80dad1f0",
+      "item_spec": [
+        14,
+        18420,
+        1896
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 815.8632597856351,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "bonecrusher-agility",
+      "trial": "confirm",
+      "iterations": 20000,
+      "seed": 852001,
+      "run": "664f625f92a3b44bb79c176d66b841d75541f356201065410f1540d81ac97720",
+      "control_run": "15e08bb450b7005cc9818153063237a94bdb3c804e997e223d3f684b80dad1f0",
+      "item_spec": [
+        14,
+        18420,
+        2646
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 813.2415077751299,
+          "delta": -2.621752010505152,
+          "paired_ci95_halfwidth": 0.1236860002522863
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "control",
+      "trial": "confirm",
+      "iterations": 20000,
+      "seed": 852001,
+      "run": "cd4966dc4a013cfac6506c615c0801cfabdb78a38eb6944c8b06b9ec9e044da7",
+      "control_run": "cd4966dc4a013cfac6506c615c0801cfabdb78a38eb6944c8b06b9ec9e044da7",
+      "item_spec": null,
+      "metrics": {
+        "dps": {
+          "mean": 425.0092942114512,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        },
+        "threat": {
+          "mean": 2088.61696186062,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        },
+        "dtps": {
+          "mean": 522.0949701451909,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        },
+        "tmi": {
+          "mean": 5.101356443953741,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "mark-common",
+      "trial": "confirm",
+      "iterations": 20000,
+      "seed": 852001,
+      "run": "6be1e8a21bb4040a3312e7467ca4c2a7582ebe4ed7fcd7e231fc2f6c3accc101",
+      "control_run": "cd4966dc4a013cfac6506c615c0801cfabdb78a38eb6944c8b06b9ec9e044da7",
+      "item_spec": [
+        1,
+        15411,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 424.57550386069687,
+          "delta": -0.4337903507544101,
+          "paired_ci95_halfwidth": 0.273667654490637
+        },
+        "threat": {
+          "mean": 2089.375402656708,
+          "delta": 0.7584407960878852,
+          "paired_ci95_halfwidth": 1.1602010959239484
+        },
+        "dtps": {
+          "mean": 525.0468696726743,
+          "delta": 2.951899527483289,
+          "paired_ci95_halfwidth": 0.21756031038593945
+        },
+        "tmi": {
+          "mean": 5.380200990235089,
+          "delta": 0.2788445462813473,
+          "paired_ci95_halfwidth": 0.019400822366455118
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "pendant-common",
+      "trial": "confirm",
+      "iterations": 20000,
+      "seed": 852001,
+      "run": "2ac27801bcf2d83edc94670839a63462e044c54c645473fd11e405e4af7c1725",
+      "control_run": "cd4966dc4a013cfac6506c615c0801cfabdb78a38eb6944c8b06b9ec9e044da7",
+      "item_spec": [
+        1,
+        22340,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 424.2106944675469,
+          "delta": -0.7985997439043996,
+          "paired_ci95_halfwidth": 0.16935506739349532
+        },
+        "threat": {
+          "mean": 2085.5040123780313,
+          "delta": -3.1129494825884376,
+          "paired_ci95_halfwidth": 0.7280850103212848
+        },
+        "dtps": {
+          "mean": 521.2417598776301,
+          "delta": -0.8532102675609043,
+          "paired_ci95_halfwidth": 0.2286784000858472
+        },
+        "tmi": {
+          "mean": 5.375113134152205,
+          "delta": 0.27375669019846366,
+          "paired_ci95_halfwidth": 0.015270838553006955
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "darkmoon-common",
+      "trial": "confirm",
+      "iterations": 20000,
+      "seed": 852001,
+      "run": "53544403e5f3a1f167096d7af5d492c186da7de8b2212808a19f76ea08b4039a",
+      "control_run": "cd4966dc4a013cfac6506c615c0801cfabdb78a38eb6944c8b06b9ec9e044da7",
+      "item_spec": [
+        1,
+        19491,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 423.71355883934183,
+          "delta": -1.2957353721094242,
+          "paired_ci95_halfwidth": 0.2808580813866396
+        },
+        "threat": {
+          "mean": 2084.962769452912,
+          "delta": -3.6541924077079826,
+          "paired_ci95_halfwidth": 1.197662040748357
+        },
+        "dtps": {
+          "mean": 517.7027220438181,
+          "delta": -4.392248101372954,
+          "paired_ci95_halfwidth": 0.34678272148033573
+        },
+        "tmi": {
+          "mean": 5.171735247643268,
+          "delta": 0.07037880368952587,
+          "paired_ci95_halfwidth": 0.023556778021349232
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "bonecrusher-impact",
+      "trial": "confirm",
+      "iterations": 20000,
+      "seed": 852001,
+      "run": "1ade422e6e19965dc4e915a20ebf720147006a9b073f273f21399e6e7059ac85",
+      "control_run": "cd4966dc4a013cfac6506c615c0801cfabdb78a38eb6944c8b06b9ec9e044da7",
+      "item_spec": [
+        14,
+        18420,
+        1896
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 449.0951172070851,
+          "delta": 24.085822995633794,
+          "paired_ci95_halfwidth": 0.16499996369879738
+        },
+        "threat": {
+          "mean": 2177.4867628270404,
+          "delta": 88.86980096642039,
+          "paired_ci95_halfwidth": 0.7428254106640314
+        },
+        "dtps": {
+          "mean": 563.9098472617701,
+          "delta": 41.81487711657905,
+          "paired_ci95_halfwidth": 0.30570060844691305
+        },
+        "tmi": {
+          "mean": 7.304167942961873,
+          "delta": 2.2028114990081313,
+          "paired_ci95_halfwidth": 0.024863883908386078
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "bonecrusher-agility",
+      "trial": "confirm",
+      "iterations": 20000,
+      "seed": 852001,
+      "run": "e06ca28730481e4afe9a07c8bfe8649ccf11d0cbfd64aac0d400bfdedf4c5655",
+      "control_run": "cd4966dc4a013cfac6506c615c0801cfabdb78a38eb6944c8b06b9ec9e044da7",
+      "item_spec": [
+        14,
+        18420,
+        2646
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 445.5494381863145,
+          "delta": 20.54014397486326,
+          "paired_ci95_halfwidth": 0.18857738298643478
+        },
+        "threat": {
+          "mean": 2161.488882057287,
+          "delta": 72.87192019666675,
+          "paired_ci95_halfwidth": 0.8629753897159472
+        },
+        "dtps": {
+          "mean": 554.0897798206734,
+          "delta": 31.994809675482312,
+          "paired_ci95_halfwidth": 0.26308287534231467
+        },
+        "tmi": {
+          "mean": 7.251570154650894,
+          "delta": 2.1502137106971517,
+          "paired_ci95_halfwidth": 0.02419654808607428
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "control",
+      "trial": "holdout",
+      "iterations": 20000,
+      "seed": 912001,
+      "run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+      "control_run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+      "item_spec": null,
+      "metrics": {
+        "dps": {
+          "mean": 815.6437336299915,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "mark-common",
+      "trial": "holdout",
+      "iterations": 20000,
+      "seed": 912001,
+      "run": "2dcea47ccfb070bc7e37a9cdbef86c7967153d871fb5ea1ca134c993a933267d",
+      "control_run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+      "item_spec": [
+        1,
+        15411,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 810.0961926885722,
+          "delta": -5.547540941419372,
+          "paired_ci95_halfwidth": 0.025175023963786968
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "pendant-common",
+      "trial": "holdout",
+      "iterations": 20000,
+      "seed": 912001,
+      "run": "38c509d91fdb3d6031b3e0892286979ac61556e64b9fb18b82214f51f8f561cd",
+      "control_run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+      "item_spec": [
+        1,
+        22340,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 807.7435615921506,
+          "delta": -7.900172037840957,
+          "paired_ci95_halfwidth": 0.22044906187428784
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "darkmoon-common",
+      "trial": "holdout",
+      "iterations": 20000,
+      "seed": 912001,
+      "run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+      "control_run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+      "item_spec": [
+        1,
+        19491,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 815.6437336299915,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "bonecrusher-impact",
+      "trial": "holdout",
+      "iterations": 20000,
+      "seed": 912001,
+      "run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+      "control_run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+      "item_spec": [
+        14,
+        18420,
+        1896
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 815.6437336299915,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "option": "bonecrusher-agility",
+      "trial": "holdout",
+      "iterations": 20000,
+      "seed": 912001,
+      "run": "36b2531fde8d13b4a65ba7e20d1b72ab9f8769bc780194f2465be70e2f4fa436",
+      "control_run": "e205de1daaa4803b4b3bfc0eab21ac1594fb991069ab757de8b778ce161b71a4",
+      "item_spec": [
+        14,
+        18420,
+        2646
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 813.0610757703962,
+          "delta": -2.5826578595953267,
+          "paired_ci95_halfwidth": 0.12474081426300401
+        }
+      },
+      "death_probability": null
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "control",
+      "trial": "holdout",
+      "iterations": 20000,
+      "seed": 912001,
+      "run": "107f2eb2aa7c6f3dbd4be012d6c228f7650e9c365229988599ab9032741c2769",
+      "control_run": "107f2eb2aa7c6f3dbd4be012d6c228f7650e9c365229988599ab9032741c2769",
+      "item_spec": null,
+      "metrics": {
+        "dps": {
+          "mean": 425.06741137711674,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        },
+        "threat": {
+          "mean": 2089.1275344156297,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        },
+        "dtps": {
+          "mean": 522.4234027887725,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        },
+        "tmi": {
+          "mean": 5.123294492259128,
+          "delta": 0.0,
+          "paired_ci95_halfwidth": 0.0
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "mark-common",
+      "trial": "holdout",
+      "iterations": 20000,
+      "seed": 912001,
+      "run": "a6f267901a257f0477d0340ec2938ea6413e65d1332b644ebf3b0bee293ceea9",
+      "control_run": "107f2eb2aa7c6f3dbd4be012d6c228f7650e9c365229988599ab9032741c2769",
+      "item_spec": [
+        1,
+        15411,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 424.5075834830556,
+          "delta": -0.5598278940612127,
+          "paired_ci95_halfwidth": 0.2768617025407819
+        },
+        "threat": {
+          "mean": 2089.5808371788535,
+          "delta": 0.4533027632241734,
+          "paired_ci95_halfwidth": 1.1840240731527039
+        },
+        "dtps": {
+          "mean": 525.4373161716263,
+          "delta": 3.0139133828537563,
+          "paired_ci95_halfwidth": 0.22021927458636184
+        },
+        "tmi": {
+          "mean": 5.404541845447525,
+          "delta": 0.28124735318839716,
+          "paired_ci95_halfwidth": 0.019661641378174406
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "pendant-common",
+      "trial": "holdout",
+      "iterations": 20000,
+      "seed": 912001,
+      "run": "082bdf666a6a4ddb0d1b989a4ec86cb366438983fe7a42030755a12a00b4a99c",
+      "control_run": "107f2eb2aa7c6f3dbd4be012d6c228f7650e9c365229988599ab9032741c2769",
+      "item_spec": [
+        1,
+        22340,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 424.1982422320891,
+          "delta": -0.8691691450277094,
+          "paired_ci95_halfwidth": 0.1711098207612057
+        },
+        "threat": {
+          "mean": 2085.6376910415543,
+          "delta": -3.4898433740753245,
+          "paired_ci95_halfwidth": 0.7303897532097994
+        },
+        "dtps": {
+          "mean": 521.3416542420965,
+          "delta": -1.0817485466760268,
+          "paired_ci95_halfwidth": 0.22751745268481022
+        },
+        "tmi": {
+          "mean": 5.39998724480338,
+          "delta": 0.2766927525442518,
+          "paired_ci95_halfwidth": 0.0154587125536013
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "darkmoon-common",
+      "trial": "holdout",
+      "iterations": 20000,
+      "seed": 912001,
+      "run": "19c6524dcc9ce1013a1edfa0ed44101ddadaa6a7a13be0d9f4971e14b96e5359",
+      "control_run": "107f2eb2aa7c6f3dbd4be012d6c228f7650e9c365229988599ab9032741c2769",
+      "item_spec": [
+        1,
+        19491,
+        904
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 423.7024966329704,
+          "delta": -1.3649147441464071,
+          "paired_ci95_halfwidth": 0.28468505602226263
+        },
+        "threat": {
+          "mean": 2085.3407398467707,
+          "delta": -3.7867945688587286,
+          "paired_ci95_halfwidth": 1.2208480445969296
+        },
+        "dtps": {
+          "mean": 517.9487496684104,
+          "delta": -4.474653120362126,
+          "paired_ci95_halfwidth": 0.3458511488055297
+        },
+        "tmi": {
+          "mean": 5.192087006565674,
+          "delta": 0.06879251430654516,
+          "paired_ci95_halfwidth": 0.023635004400528938
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "bonecrusher-impact",
+      "trial": "holdout",
+      "iterations": 20000,
+      "seed": 912001,
+      "run": "f68a3f8fedbf85cb2dd43e0d1f46a83f1f5615dfff7738e798808f0fe81f0545",
+      "control_run": "107f2eb2aa7c6f3dbd4be012d6c228f7650e9c365229988599ab9032741c2769",
+      "item_spec": [
+        14,
+        18420,
+        1896
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 449.0605735384257,
+          "delta": 23.993162161308913,
+          "paired_ci95_halfwidth": 0.1658162719951907
+        },
+        "threat": {
+          "mean": 2177.425505827488,
+          "delta": 88.29797141185861,
+          "paired_ci95_halfwidth": 0.7489939102769344
+        },
+        "dtps": {
+          "mean": 564.3387180584103,
+          "delta": 41.915315269637794,
+          "paired_ci95_halfwidth": 0.3060581802289743
+        },
+        "tmi": {
+          "mean": 7.333481921834578,
+          "delta": 2.2101874295754502,
+          "paired_ci95_halfwidth": 0.024906615929402957
+        }
+      },
+      "death_probability": 0
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "option": "bonecrusher-agility",
+      "trial": "holdout",
+      "iterations": 20000,
+      "seed": 912001,
+      "run": "f5d5d35213b651d414fa12015b8fa02a14620cb701b58e8c86ff2de16035d1fb",
+      "control_run": "107f2eb2aa7c6f3dbd4be012d6c228f7650e9c365229988599ab9032741c2769",
+      "item_spec": [
+        14,
+        18420,
+        2646
+      ],
+      "metrics": {
+        "dps": {
+          "mean": 445.6695804996953,
+          "delta": 20.602169122578534,
+          "paired_ci95_halfwidth": 0.190179257284716
+        },
+        "threat": {
+          "mean": 2162.3668785106825,
+          "delta": 73.23934409505286,
+          "paired_ci95_halfwidth": 0.8579443217911912
+        },
+        "dtps": {
+          "mean": 554.4600790717444,
+          "delta": 32.03667628297193,
+          "paired_ci95_halfwidth": 0.26076842459882826
+        },
+        "tmi": {
+          "mean": 7.276817966944858,
+          "delta": 2.1535234746857297,
+          "paired_ci95_halfwidth": 0.02415512851184831
+        }
+      },
+      "death_probability": 0
+    }
+  ],
+  "design": "Ennalta määrätyt yhden slotin vaihdot. Eri roolien täydet kontrollivarusteet ja APL on tallennettu pyyntöihin."
+}
