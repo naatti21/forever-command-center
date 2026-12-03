@@ -1,0 +1,172 @@
+{
+  "8345": {
+    "binding": "BoE",
+    "reagents": {
+      "Cured Thick Hide": 2,
+      "Heavy Silken Thread": 4,
+      "Thick Leather": 18,
+      "Thick Wolfhide": 2,
+      "Wicked Claw": 8
+    },
+    "url": "https://www.wowhead.com/forever/spell=10621"
+  },
+  "10418": {
+    "personal_acquisition_profession": "Blacksmithing",
+    "url": "https://www.wowhead.com/forever/quest=3321"
+  },
+  "14557": {
+    "binding": "BoE",
+    "binding_url": "https://db.icy-veins.com/wow-forever/items/14557",
+    "origin_verified": true,
+    "unique_type": "unique-equipped",
+    "url": "https://foreverdb.net/item/14557-the-lion-horn-of-stormwind"
+  },
+  "15056": {
+    "binding": "BoE",
+    "reagents": {
+      "Cured Rugged Hide": 1,
+      "Essence of Air": 3,
+      "Essence of Water": 3,
+      "Rugged Leather": 16,
+      "Rune Thread": 1
+    },
+    "url": "https://www.wowhead.com/forever/spell=19079"
+  },
+  "15057": {
+    "binding": "BoE",
+    "reagents": {
+      "Essence of Air": 2,
+      "Essence of Water": 2,
+      "Rugged Leather": 16,
+      "Rune Thread": 1
+    },
+    "url": "https://www.wowhead.com/forever/spell=19067"
+  },
+  "15058": {
+    "binding": "BoE",
+    "reagents": {
+      "Enchanted Leather": 2,
+      "Essence of Air": 3,
+      "Essence of Water": 3,
+      "Rugged Leather": 12,
+      "Rune Thread": 1
+    },
+    "url": "https://www.wowhead.com/forever/spell=19090"
+  },
+  "15062": {
+    "binding": "BoE",
+    "reagents": {
+      "Cured Rugged Hide": 1,
+      "Devilsaur Leather": 14,
+      "Rugged Leather": 30,
+      "Rune Thread": 1
+    },
+    "url": "https://www.wowhead.com/forever/spell=19097"
+  },
+  "15063": {
+    "binding": "BoE",
+    "reagents": {
+      "Devilsaur Leather": 8,
+      "Rugged Leather": 30,
+      "Rune Thread": 1
+    },
+    "url": "https://www.wowhead.com/forever/spell=19084"
+  },
+  "15065": {
+    "binding": "BoE",
+    "reagents": {
+      "Rugged Leather": 24,
+      "Rune Thread": 1,
+      "Warbear Leather": 14
+    },
+    "url": "https://www.wowhead.com/forever/spell=19080"
+  },
+  "19049": {
+    "binding": "BoE",
+    "reagents": {
+      "Cured Rugged Hide": 2,
+      "Enchanted Leather": 8,
+      "Ironweb Spider Silk": 2,
+      "Living Essence": 6,
+      "Powerful Mojo": 6
+    },
+    "url": "https://www.wowhead.com/forever/spell=23704"
+  },
+  "21278": {
+    "binding": "BoE",
+    "reagents": {
+      "Cured Rugged Hide": 2,
+      "Enchanted Leather": 6,
+      "Essence of Air": 4,
+      "Essence of Water": 4,
+      "Ironweb Spider Silk": 2
+    },
+    "url": "https://www.wowhead.com/forever/spell=26279"
+  },
+  "220606": {
+    "binding": "BoP",
+    "binding_url": "https://www.wowhead.com/forever/item=220606",
+    "personal_acquisition_profession": "Enchanting",
+    "reagents": {
+      "Cerulean Dye": 2,
+      "Greater Eternal Essence": 4,
+      "Illusion Dust": 6,
+      "Large Brilliant Shard": 2,
+      "Magenta Dye": 4,
+      "Star Wood": 4,
+      "Viridian Dye": 8
+    },
+    "url": "https://www.wowhead.com/forever/spell=1249128"
+  },
+  "249469": {
+    "binding": "BoP",
+    "personal_acquisition_profession": "Enchanting",
+    "reagents": {
+      "Blood of the Mountain": 1,
+      "Essence of Undeath": 1,
+      "Small Brilliant Shard": 3
+    },
+    "url": "https://www.wowhead.com/forever/spell=1249107"
+  },
+  "250619": {
+    "binding": "BoP",
+    "personal_acquisition_profession": "Blacksmithing",
+    "reagents": {
+      "Azerothium Bar": 10,
+      "Death Lotus": 1,
+      "Heavy Thorium Bar": 8,
+      "Legionite Bar": 15,
+      "Torbernite": 4
+    },
+    "url": "https://www.wowhead.com/forever/spell=1252368"
+  },
+  "252484": {
+    "binding": "BoE",
+    "reagents": {
+      "Cured Rugged Hide": 4,
+      "Enchanted Leather": 6,
+      "Fel Leather": 20,
+      "Living Essence": 20,
+      "Powerful Mojo": 20,
+      "Pristine Scale": 10,
+      "Rune Thread": 10
+    },
+    "recipe_source": "Blackmaw Druid (Blackmaw Hold)",
+    "recipe_source_url": "https://www.wowhead.com/forever/items/recipes/leatherworking",
+    "url": "https://www.wowhead.com/forever/spell=1255014"
+  },
+  "287040": {
+    "binding": "BoE",
+    "observed_drop_zone": "The Shaper's Terrace",
+    "observed_drops": [
+      "Tyranosaur",
+      "Diemetradon",
+      "Eastgrotto Gorilla",
+      "Ironhide Ravasaur",
+      "Ravasaur Juvenile",
+      "Seeping Slime"
+    ],
+    "origin_verified": true,
+    "url": "https://www.wowhead.com/forever/item=287040"
+  }
+}

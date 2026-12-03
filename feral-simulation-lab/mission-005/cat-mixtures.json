@@ -1,0 +1,501 @@
+{
+  "schema_version": 1,
+  "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+  "patch": "1.60.1",
+  "holdout_seed": 710005,
+  "estimates": [
+    {
+      "first_context": "raid-rear-180",
+      "second_context": "raid-beast-180",
+      "candidate_a": "35cb4dde5c53c7cb1b",
+      "candidate_b": "3131ea0b51b2b42dd4",
+      "unit": "DPS A − B",
+      "fixed_duration_expected_value": [
+        {
+          "secondary_share": 0,
+          "delta_dps": -8.052690191703409,
+          "ci95_halfwidth": 0.12800399253809933,
+          "ci95": [
+            -8.180694184241508,
+            -7.9246861991653095
+          ],
+          "runs": [
+            "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "f7354bf5294922fff68be930f875a350ce9c591ecfc0818fc291f1cc2b5b1137",
+            "41b0ecc8664b2e5be30a7e6221bc1fc57203fa902cc4c4d51c57d193889962d8"
+          ],
+          "coefficients": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 0.25,
+          "delta_dps": -5.815278616400582,
+          "ci95_halfwidth": 0.12811213219489562,
+          "ci95": [
+            -5.943390748595478,
+            -5.687166484205687
+          ],
+          "runs": [
+            "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "f7354bf5294922fff68be930f875a350ce9c591ecfc0818fc291f1cc2b5b1137",
+            "41b0ecc8664b2e5be30a7e6221bc1fc57203fa902cc4c4d51c57d193889962d8"
+          ],
+          "coefficients": [
+            0.75,
+            -0.75,
+            0.25,
+            -0.25
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 0.5,
+          "delta_dps": -3.577867041097756,
+          "ci95_halfwidth": 0.12822728842786196,
+          "ci95": [
+            -3.706094329525618,
+            -3.4496397526698943
+          ],
+          "runs": [
+            "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "f7354bf5294922fff68be930f875a350ce9c591ecfc0818fc291f1cc2b5b1137",
+            "41b0ecc8664b2e5be30a7e6221bc1fc57203fa902cc4c4d51c57d193889962d8"
+          ],
+          "coefficients": [
+            0.5,
+            -0.5,
+            0.5,
+            -0.5
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 0.75,
+          "delta_dps": -1.3404554657949301,
+          "ci95_halfwidth": 0.12834944235100068,
+          "ci95": [
+            -1.468804908145931,
+            -1.2121060234439294
+          ],
+          "runs": [
+            "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "f7354bf5294922fff68be930f875a350ce9c591ecfc0818fc291f1cc2b5b1137",
+            "41b0ecc8664b2e5be30a7e6221bc1fc57203fa902cc4c4d51c57d193889962d8"
+          ],
+          "coefficients": [
+            0.25,
+            -0.25,
+            0.75,
+            -0.75
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 1,
+          "delta_dps": 0.8969561095078961,
+          "ci95_halfwidth": 0.1284785740046746,
+          "ci95": [
+            0.7684775355032214,
+            1.0254346835125707
+          ],
+          "runs": [
+            "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "f7354bf5294922fff68be930f875a350ce9c591ecfc0818fc291f1cc2b5b1137",
+            "41b0ecc8664b2e5be30a7e6221bc1fc57203fa902cc4c4d51c57d193889962d8"
+          ],
+          "coefficients": [
+            0,
+            0,
+            1,
+            -1
+          ],
+          "seed": 710005
+        }
+      ],
+      "estimated_crossing": {
+        "weight_of_second_context": 0.8997774795427954,
+        "ci95_halfwidth": 0.014349837463849529
+      },
+      "interpretation": "Riippumattomien, samanpituisten kokonaistaistelujen seos. Yhden taistelun sisäistä vaihdosta ja resurssien siirtymistä ei mallinneta."
+    },
+    {
+      "first_context": "raid-rear-180",
+      "second_context": "raid-undead-180",
+      "candidate_a": "35cb4dde5c53c7cb1b",
+      "candidate_b": "3131ea0b51b2b42dd4",
+      "unit": "DPS A − B",
+      "fixed_duration_expected_value": [
+        {
+          "secondary_share": 0,
+          "delta_dps": -8.052690191703409,
+          "ci95_halfwidth": 0.12800399253809933,
+          "ci95": [
+            -8.180694184241508,
+            -7.9246861991653095
+          ],
+          "runs": [
+            "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "085e173fdf7700f77d5a71afa1b76de63f7366795266cd23ea1dcd536368612e",
+            "e9bd437854d02752abcea5cc7aacd9ba09cebc4ed5c3c7d229d6e5f56337a556"
+          ],
+          "coefficients": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 0.25,
+          "delta_dps": -9.908119603796447,
+          "ci95_halfwidth": 0.12811427111698662,
+          "ci95": [
+            -10.036233874913433,
+            -9.78000533267946
+          ],
+          "runs": [
+            "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "085e173fdf7700f77d5a71afa1b76de63f7366795266cd23ea1dcd536368612e",
+            "e9bd437854d02752abcea5cc7aacd9ba09cebc4ed5c3c7d229d6e5f56337a556"
+          ],
+          "coefficients": [
+            0.75,
+            -0.75,
+            0.25,
+            -0.25
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 0.5,
+          "delta_dps": -11.763549015889486,
+          "ci95_halfwidth": 0.1282293038576294,
+          "ci95": [
+            -11.891778319747116,
+            -11.635319712031857
+          ],
+          "runs": [
+            "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "085e173fdf7700f77d5a71afa1b76de63f7366795266cd23ea1dcd536368612e",
+            "e9bd437854d02752abcea5cc7aacd9ba09cebc4ed5c3c7d229d6e5f56337a556"
+          ],
+          "coefficients": [
+            0.5,
+            -0.5,
+            0.5,
+            -0.5
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 0.75,
+          "delta_dps": -13.618978427982524,
+          "ci95_halfwidth": 0.12834907797728934,
+          "ci95": [
+            -13.747327505959813,
+            -13.490629350005236
+          ],
+          "runs": [
+            "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "085e173fdf7700f77d5a71afa1b76de63f7366795266cd23ea1dcd536368612e",
+            "e9bd437854d02752abcea5cc7aacd9ba09cebc4ed5c3c7d229d6e5f56337a556"
+          ],
+          "coefficients": [
+            0.25,
+            -0.25,
+            0.75,
+            -0.75
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 1,
+          "delta_dps": -15.474407840075564,
+          "ci95_halfwidth": 0.1284735802150033,
+          "ci95": [
+            -15.602881420290567,
+            -15.345934259860561
+          ],
+          "runs": [
+            "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "085e173fdf7700f77d5a71afa1b76de63f7366795266cd23ea1dcd536368612e",
+            "e9bd437854d02752abcea5cc7aacd9ba09cebc4ed5c3c7d229d6e5f56337a556"
+          ],
+          "coefficients": [
+            0,
+            0,
+            1,
+            -1
+          ],
+          "seed": 710005
+        }
+      ],
+      "estimated_crossing": null,
+      "interpretation": "Riippumattomien, samanpituisten kokonaistaistelujen seos. Yhden taistelun sisäistä vaihdosta ja resurssien siirtymistä ei mallinneta."
+    },
+    {
+      "first_context": "raid-rear-180",
+      "second_context": "raid-front-180",
+      "candidate_a": "44d3743aaff04d91fd",
+      "candidate_b": "7c18c13c3a9d5adda9",
+      "unit": "DPS A − B",
+      "fixed_duration_expected_value": [
+        {
+          "secondary_share": 0,
+          "delta_dps": -0.3122715167949296,
+          "ci95_halfwidth": 0.16011181005230013,
+          "ci95": [
+            -0.4723833268472297,
+            -0.15215970674262946
+          ],
+          "runs": [
+            "3314210e9eb36c2d380039444c8ecd74b94d9f292d6243fe039b2a5c62158983",
+            "80d08ffb7aa6cdffd16bace06ccc97c5b79887e1e8be4752c8d4101d58f6fe81",
+            "822c31db5b446de8f72b5fdd5af68f683de525b7c121f0256c430ddd7b66bde8",
+            "a2935949d74b4ae74ae015d28a52595cbeb07b6e96aaa97db7709cb786b2c65f"
+          ],
+          "coefficients": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 0.25,
+          "delta_dps": -0.19805289354791838,
+          "ci95_halfwidth": 0.1304553001536121,
+          "ci95": [
+            -0.3285081937015305,
+            -0.0675975933943063
+          ],
+          "runs": [
+            "3314210e9eb36c2d380039444c8ecd74b94d9f292d6243fe039b2a5c62158983",
+            "80d08ffb7aa6cdffd16bace06ccc97c5b79887e1e8be4752c8d4101d58f6fe81",
+            "822c31db5b446de8f72b5fdd5af68f683de525b7c121f0256c430ddd7b66bde8",
+            "a2935949d74b4ae74ae015d28a52595cbeb07b6e96aaa97db7709cb786b2c65f"
+          ],
+          "coefficients": [
+            0.75,
+            -0.75,
+            0.25,
+            -0.25
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 0.5,
+          "delta_dps": -0.08383427030090687,
+          "ci95_halfwidth": 0.1316826413452891,
+          "ci95": [
+            -0.21551691164619596,
+            0.04784837104438222
+          ],
+          "runs": [
+            "3314210e9eb36c2d380039444c8ecd74b94d9f292d6243fe039b2a5c62158983",
+            "80d08ffb7aa6cdffd16bace06ccc97c5b79887e1e8be4752c8d4101d58f6fe81",
+            "822c31db5b446de8f72b5fdd5af68f683de525b7c121f0256c430ddd7b66bde8",
+            "a2935949d74b4ae74ae015d28a52595cbeb07b6e96aaa97db7709cb786b2c65f"
+          ],
+          "coefficients": [
+            0.5,
+            -0.5,
+            0.5,
+            -0.5
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 0.75,
+          "delta_dps": 0.03038435294610416,
+          "ci95_halfwidth": 0.16309809869747982,
+          "ci95": [
+            -0.13271374575137565,
+            0.193482451643584
+          ],
+          "runs": [
+            "3314210e9eb36c2d380039444c8ecd74b94d9f292d6243fe039b2a5c62158983",
+            "80d08ffb7aa6cdffd16bace06ccc97c5b79887e1e8be4752c8d4101d58f6fe81",
+            "822c31db5b446de8f72b5fdd5af68f683de525b7c121f0256c430ddd7b66bde8",
+            "a2935949d74b4ae74ae015d28a52595cbeb07b6e96aaa97db7709cb786b2c65f"
+          ],
+          "coefficients": [
+            0.25,
+            -0.25,
+            0.75,
+            -0.75
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 1,
+          "delta_dps": 0.14460297619311585,
+          "ci95_halfwidth": 0.21166152375751135,
+          "ci95": [
+            -0.0670585475643955,
+            0.3562644999506272
+          ],
+          "runs": [
+            "3314210e9eb36c2d380039444c8ecd74b94d9f292d6243fe039b2a5c62158983",
+            "80d08ffb7aa6cdffd16bace06ccc97c5b79887e1e8be4752c8d4101d58f6fe81",
+            "822c31db5b446de8f72b5fdd5af68f683de525b7c121f0256c430ddd7b66bde8",
+            "a2935949d74b4ae74ae015d28a52595cbeb07b6e96aaa97db7709cb786b2c65f"
+          ],
+          "coefficients": [
+            0,
+            0,
+            1,
+            -1
+          ],
+          "seed": 710005
+        }
+      ],
+      "estimated_crossing": {
+        "weight_of_second_context": 0.6834951865065062,
+        "ci95_halfwidth": 0.3338510193575145
+      },
+      "interpretation": "Riippumattomien, samanpituisten kokonaistaistelujen seos. Yhden taistelun sisäistä vaihdosta ja resurssien siirtymistä ei mallinneta."
+    },
+    {
+      "first_context": "raid-rear-180",
+      "second_context": "raid-movement-180",
+      "candidate_a": "f1383b635dbdb42af9",
+      "candidate_b": "c7fa42db77124428bf",
+      "unit": "DPS A − B",
+      "fixed_duration_expected_value": [
+        {
+          "secondary_share": 0,
+          "delta_dps": -1.456483498910365,
+          "ci95_halfwidth": 0.10404395357436123,
+          "ci95": [
+            -1.5605274524847261,
+            -1.3524395453360039
+          ],
+          "runs": [
+            "7670b19830c2f0e1871601ca9268c32991d2377a0e437f340428077dad29d3c7",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "1ef3841cd466f9cd97ca55a19d28782ad13a5e74745f3778952720f3245090c2",
+            "6dc67163cc5fc02f658b6edf4e2706bf3b2a21f6ca9f0824c52a22c1f6836da6"
+          ],
+          "coefficients": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 0.25,
+          "delta_dps": 2.873962682053743,
+          "ci95_halfwidth": 0.09990326588698034,
+          "ci95": [
+            2.7740594161667627,
+            2.9738659479407232
+          ],
+          "runs": [
+            "7670b19830c2f0e1871601ca9268c32991d2377a0e437f340428077dad29d3c7",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "1ef3841cd466f9cd97ca55a19d28782ad13a5e74745f3778952720f3245090c2",
+            "6dc67163cc5fc02f658b6edf4e2706bf3b2a21f6ca9f0824c52a22c1f6836da6"
+          ],
+          "coefficients": [
+            0.75,
+            -0.75,
+            0.25,
+            -0.25
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 0.5,
+          "delta_dps": 7.204408863017851,
+          "ci95_halfwidth": 0.13432446799639428,
+          "ci95": [
+            7.070084395021457,
+            7.338733331014245
+          ],
+          "runs": [
+            "7670b19830c2f0e1871601ca9268c32991d2377a0e437f340428077dad29d3c7",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "1ef3841cd466f9cd97ca55a19d28782ad13a5e74745f3778952720f3245090c2",
+            "6dc67163cc5fc02f658b6edf4e2706bf3b2a21f6ca9f0824c52a22c1f6836da6"
+          ],
+          "coefficients": [
+            0.5,
+            -0.5,
+            0.5,
+            -0.5
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 0.75,
+          "delta_dps": 11.53485504398196,
+          "ci95_halfwidth": 0.1871158592377269,
+          "ci95": [
+            11.347739184744233,
+            11.721970903219686
+          ],
+          "runs": [
+            "7670b19830c2f0e1871601ca9268c32991d2377a0e437f340428077dad29d3c7",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "1ef3841cd466f9cd97ca55a19d28782ad13a5e74745f3778952720f3245090c2",
+            "6dc67163cc5fc02f658b6edf4e2706bf3b2a21f6ca9f0824c52a22c1f6836da6"
+          ],
+          "coefficients": [
+            0.25,
+            -0.25,
+            0.75,
+            -0.75
+          ],
+          "seed": 710005
+        },
+        {
+          "secondary_share": 1,
+          "delta_dps": 15.865301224946068,
+          "ci95_halfwidth": 0.24675597006386715,
+          "ci95": [
+            15.6185452548822,
+            16.112057195009935
+          ],
+          "runs": [
+            "7670b19830c2f0e1871601ca9268c32991d2377a0e437f340428077dad29d3c7",
+            "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+            "1ef3841cd466f9cd97ca55a19d28782ad13a5e74745f3778952720f3245090c2",
+            "6dc67163cc5fc02f658b6edf4e2706bf3b2a21f6ca9f0824c52a22c1f6836da6"
+          ],
+          "coefficients": [
+            0,
+            0,
+            1,
+            -1
+          ],
+          "seed": 710005
+        }
+      ],
+      "estimated_crossing": {
+        "weight_of_second_context": 0.08408391641678947,
+        "ci95_halfwidth": 0.005640814782536531
+      },
+      "interpretation": "Riippumattomien, samanpituisten kokonaistaistelujen seos. Yhden taistelun sisäistä vaihdosta ja resurssien siirtymistä ei mallinneta."
+    }
+  ]
+}

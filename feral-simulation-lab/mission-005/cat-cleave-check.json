@@ -1,0 +1,24 @@
+{
+  "context": "dungeon-three-30",
+  "rows": [
+    {
+      "candidate": "c7fa42db77124428bf",
+      "apl": "adaptive",
+      "run": "f06911152cff8bb379e084b9a3de496847968a3612823ca1e9a145fdab953a3b",
+      "mean_damage_per_target": {
+        "0": 24457.11596659648
+      },
+      "secondary_damage": 0
+    },
+    {
+      "candidate": "a4c3ac758117a9e1a6",
+      "apl": "bleed-pool",
+      "run": "bba1b87f2303656310dad59f7beadd2c4fe3941e4f032bd2e67c4e3b1081d5a9",
+      "mean_damage_per_target": {
+        "0": 24258.764213794864
+      },
+      "secondary_damage": 0
+    }
+  ],
+  "interpretation": "Total DPS on kaikkien kohteiden summa. Tarkista myös toissijaisten kohteiden vahinko ja APL ennen cleave-tulkintaa."
+}

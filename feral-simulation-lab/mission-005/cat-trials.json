@@ -1,0 +1,4511 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "context": "dungeon-single-60",
+      "candidate": "f52405102f27c0d62d",
+      "run": "24f1b493cf0be93050a1ec57cead80f940e9dfecef0ef706851ebb9a516a7679",
+      "mean": 679.6756224925242,
+      "ci95_halfwidth": 2.47587001885472,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-single-60",
+      "candidate": "1d7c28710c67428cd8",
+      "run": "227f6d0b0912226120c3dfdc10b69ee81aebd935b3fcb5e9363eee468ec06cb1",
+      "mean": 679.1621745403129,
+      "ci95_halfwidth": 2.448302564488542,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-single-60",
+      "candidate": "69e20e935a31f83d9c",
+      "run": "f219bd1f434a0db1da1ec832e182ec94bec8bc87c6c8acd2d89fee4fa1603979",
+      "mean": 684.0795043699643,
+      "ci95_halfwidth": 2.469616319512855,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-single-60",
+      "candidate": "aee81b4fd1a6d6864a",
+      "run": "d08a3b5cdd4ec7f90a6465c020e990ff704f1577a615aee3f2d1081374ac87c0",
+      "mean": 681.4931241467973,
+      "ci95_halfwidth": 2.412738930165756,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-single-60",
+      "candidate": "2625d862229fecd13c",
+      "run": "c1fa2bc1fd86854680e1f74d2ae41fc8398695c5c15522beaf08be40a7b05984",
+      "mean": 687.5603703040765,
+      "ci95_halfwidth": 2.4771757225351747,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-single-60",
+      "candidate": "2d6b9d2320e8db04c0",
+      "run": "3a2a2b8d39b245dcbe5e0b5db26fdcc72a90b4826f8c820d6e76d98cc51ff966",
+      "mean": 684.1812391804194,
+      "ci95_halfwidth": 2.4056566384228333,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-single-60",
+      "candidate": "c7fa42db77124428bf",
+      "run": "8f5645a6971313193c3db46a6b1eb7deccfb987fa584b77aa60c6603acdaeefe",
+      "mean": 759.0436416975936,
+      "ci95_halfwidth": 2.7981433308401624,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-single-60",
+      "candidate": "c7fa42db77124428bf",
+      "run": "8e15409ce68e3516c65753b3de42da3136fee97405acccdf561a7adb33fc896c",
+      "mean": 760.3910722386566,
+      "ci95_halfwidth": 0.6424878750523475,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "dungeon-single-60",
+      "candidate": "c7fa42db77124428bf",
+      "run": "58ed6f0e9e25f8267450133f1e5b2b3fc1a0ea8270e9b1daa9215c6a43120bab",
+      "mean": 760.7367758471835,
+      "ci95_halfwidth": 0.6385395822220641,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "dungeon-single-60",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "7f79eaff24f38c8f89f8112def919dc228be150a08b83ebb7050a96e7daa153b",
+      "mean": 758.5106069440569,
+      "ci95_halfwidth": 2.7591226587848414,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-single-60",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "9f344fc05b0412bc2649c27e6f5ef40001b997083a12d7528c7491357a390153",
+      "mean": 759.3018951503009,
+      "ci95_halfwidth": 0.6372439723104852,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "dungeon-single-60",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "e47c299c95eb56763122a0131483fa1ac849ffca31107f2fa8951f9237c9da6f",
+      "mean": 759.7269404421619,
+      "ci95_halfwidth": 0.6306344190630155,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "f52405102f27c0d62d",
+      "run": "390c32d529e4fd697796974a0170f0978bb18b4b68333439ec1382b96f020bfd",
+      "mean": 738.6651738978751,
+      "ci95_halfwidth": 3.8857723319876576,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "1d7c28710c67428cd8",
+      "run": "d302d30b6a6ed44b31995ee8dd1053a3e8bd0e9c0a4245b0cc32e0bbd06400a7",
+      "mean": 739.8480044714696,
+      "ci95_halfwidth": 3.8114525483803687,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "62867a4f46bb7a6c28",
+      "run": "49fc01c99ccfd54a80d8e8a8e12fa3ff9a0ec87ee4eee6b06f24f8d69214e07b",
+      "mean": 674.4842450604293,
+      "ci95_halfwidth": 3.580975136848048,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "69e20e935a31f83d9c",
+      "run": "5161f4ed2c320b62f95bd43e1406dad2896efab5a3b182116d41902bbe505751",
+      "mean": 744.809752648324,
+      "ci95_halfwidth": 3.8580421993749527,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "aee81b4fd1a6d6864a",
+      "run": "59b7237bfc0f84c8b292356d52e1afa818c5d2aeb2356a262a8992034f38717a",
+      "mean": 745.569178453012,
+      "ci95_halfwidth": 3.8585892836295335,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "60d606ab76ea4dcd69",
+      "run": "ce696ccafd874b9dea23b2f726f6c2b2be0f1c47bc3ee266be9103088a0177a7",
+      "mean": 681.2069792171203,
+      "ci95_halfwidth": 3.6153011407439326,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "2625d862229fecd13c",
+      "run": "a6fa06b72178929ea682e5118946c1ebed5346a3f6dda5df7b6c1b328231fa9f",
+      "mean": 744.809752648324,
+      "ci95_halfwidth": 3.8580421993749527,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "2d6b9d2320e8db04c0",
+      "run": "09b4eb8fcfeb021efee82f0a64ddf86ed39047da005a76a49dc1ea509d7e735d",
+      "mean": 745.569178453012,
+      "ci95_halfwidth": 3.8585892836295335,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "f61fd6733679b02602",
+      "run": "64a085749ccb6628dbc908d23428cc3853dbb3d569cc5db274f58449712bb6dc",
+      "mean": 681.2069792171203,
+      "ci95_halfwidth": 3.6153011407439326,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "c7fa42db77124428bf",
+      "run": "d96d9bc514304bd22e47b813ebb1c05b6be14dc1cf0b4e3a42e5f494aefe0869",
+      "mean": 814.9460456032645,
+      "ci95_halfwidth": 4.351984130905459,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "c7fa42db77124428bf",
+      "run": "6fa174e37a07bbde75bc5270d0076a979b0825144a0b5135c4744f07ed21d917",
+      "mean": 814.8464764726796,
+      "ci95_halfwidth": 1.00776078592533,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "c7fa42db77124428bf",
+      "run": "f06911152cff8bb379e084b9a3de496847968a3612823ca1e9a145fdab953a3b",
+      "mean": 815.2371988865483,
+      "ci95_halfwidth": 1.0059080932477897,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "380e7c038571404bef6beedc3e0c92d96c4274d2cca1d2d848557aad45b7a4e0",
+      "mean": 808.80711688276,
+      "ci95_halfwidth": 4.564336204819109,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "04c0696b0df3bbbcdd5c2325e4154145e6d962d5d18f95ce006712e2895042f3",
+      "mean": 808.5361788141263,
+      "ci95_halfwidth": 1.022406074938668,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "dungeon-three-30",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "bba1b87f2303656310dad59f7beadd2c4fe3941e4f032bd2e67c4e3b1081d5a9",
+      "mean": 808.6254737931641,
+      "ci95_halfwidth": 1.0251391233235592,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-beast-180",
+      "candidate": "c7fa42db77124428bf",
+      "run": "49c6c36ef10b01b154aaea3c2894c72310625c62496156554aa15ff07bc89839",
+      "mean": 815.9453841920763,
+      "ci95_halfwidth": 1.7364222622069259,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-beast-180",
+      "candidate": "3131ea0b51b2b42dd4",
+      "run": "f429b093e1bbf2455d8b555fc4a45e72e17c06c1b0edda67ce3b7c01b32f9f19",
+      "mean": 815.8887860593912,
+      "ci95_halfwidth": 0.38339093763569615,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-beast-180",
+      "candidate": "3131ea0b51b2b42dd4",
+      "run": "41b0ecc8664b2e5be30a7e6221bc1fc57203fa902cc4c4d51c57d193889962d8",
+      "mean": 816.12111718227,
+      "ci95_halfwidth": 0.3848516877159601,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-beast-180",
+      "candidate": "35cb4dde5c53c7cb1b",
+      "run": "35384900e9b0bfda249d3d107594b030e541c95d8d6ce5af9bc4302e8be7c1a6",
+      "mean": 816.8206554153346,
+      "ci95_halfwidth": 0.3859918933067183,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-beast-180",
+      "candidate": "35cb4dde5c53c7cb1b",
+      "run": "f7354bf5294922fff68be930f875a350ce9c591ecfc0818fc291f1cc2b5b1137",
+      "mean": 817.0180732917788,
+      "ci95_halfwidth": 0.38733949393809347,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-beast-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "5e4cefae6f092f7ad4fa52192f75c107abd6c85276767f55176abf0efce189fa",
+      "mean": 817.5482792072987,
+      "ci95_halfwidth": 1.6598728845952258,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-beast-180",
+      "candidate": "150486d65f9f0eabe4",
+      "run": "5e4cefae6f092f7ad4fa52192f75c107abd6c85276767f55176abf0efce189fa",
+      "mean": 817.5482792072987,
+      "ci95_halfwidth": 1.6598728845952258,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-beast-180",
+      "candidate": "fe74688507d66f4193",
+      "run": "09e5e6320eff66a0a4edeed8a84f6c1674bb34e07b9331bec5b07893df197bf3",
+      "mean": 797.77869902369,
+      "ci95_halfwidth": 1.6121982931046095,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-beast-180",
+      "candidate": "7a6720015909a42b4e",
+      "run": "df3d0e642663516dab44facda0633d93689535d7ec2d8e4bb57adf9235609805",
+      "mean": 818.6700106435148,
+      "ci95_halfwidth": 1.6657600158218642,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-burst-15",
+      "candidate": "c7fa42db77124428bf",
+      "run": "bfaf9d48cb5676fad987d5a44b5d599afcba4333cd7848ee2aaea99ce9e74991",
+      "mean": 1017.4661204734649,
+      "ci95_halfwidth": 7.951531263597467,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-burst-15",
+      "candidate": "c7fa42db77124428bf",
+      "run": "146442967c98dd7493723fe33feb8a2905381367e074d3322bd6b64665153842",
+      "mean": 1018.6570595707444,
+      "ci95_halfwidth": 1.7673745355806236,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-burst-15",
+      "candidate": "c7fa42db77124428bf",
+      "run": "a1c0dea380a909f6becfdefcbcd4264a89f795a5ba2026b976a8cbbfd5529b2e",
+      "mean": 1018.9405404542769,
+      "ci95_halfwidth": 1.7659917250808717,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-burst-15",
+      "candidate": "0cb35815526027cc28",
+      "run": "2ccc8ec19b9d4140294c603ace9dd4f8dd6e9cf674cd6b1ca3b0148adbb12412",
+      "mean": 1006.6965175194391,
+      "ci95_halfwidth": 8.056079673304374,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-burst-15",
+      "candidate": "882a96f9f0809ccad0",
+      "run": "0962fb083e4a34d908d9af9060d00b51fb0ce204a678314712e631c1d26cc53f",
+      "mean": 990.7243657040333,
+      "ci95_halfwidth": 8.073135698667272,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-burst-15",
+      "candidate": "efc5dd1697caff5dda",
+      "run": "ef9a1e8bb1e6133eb0b61c02f9bdabde214e73ad8c2b43a7db230cb654362779",
+      "mean": 979.7808504048365,
+      "ci95_halfwidth": 8.159220005763954,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-burst-15",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "31c4672fc0b4692fa906c4e77e0373fcc30ebf89a1bcf0a5d81b4a0600288e0d",
+      "mean": 1016.2165422065,
+      "ci95_halfwidth": 8.355126845153082,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-burst-15",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "5a318b30326b0de7f87d7a696c24904460b609873621b9e6de91f13c452c61bb",
+      "mean": 1016.0097393901434,
+      "ci95_halfwidth": 1.8190883317753903,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-burst-15",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "4a83e333eee49746852f9db5ae07943570ab2d9e2af4500af9afc9dee3da7e2f",
+      "mean": 1016.1595439688496,
+      "ci95_halfwidth": 1.8263570471645882,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-burst-15",
+      "candidate": "76e650fd760fea223e",
+      "run": "cb1e38e5829c2c809894480047f8dbb75bffc9b65a5ace13ff56d80ad394005c",
+      "mean": 1005.9934005495036,
+      "ci95_halfwidth": 8.464309532348345,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-burst-30",
+      "candidate": "c7fa42db77124428bf",
+      "run": "aec85eb191292d578daad135a09513a382149dd257d64ae082c1518a5ee1cd4c",
+      "mean": 914.3786854629568,
+      "ci95_halfwidth": 4.971422752088634,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-burst-30",
+      "candidate": "0cb35815526027cc28",
+      "run": "c6fcd103b87df35f16b14fd8dcd659684b848ba4e5bbbe9c00b3c56c39f17221",
+      "mean": 908.9820176938056,
+      "ci95_halfwidth": 5.120658091901201,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-burst-30",
+      "candidate": "882a96f9f0809ccad0",
+      "run": "8d8d9e58d0ff7519549bea85c29c24b611ca87d0003d096d7e0ef9c8a4b28eac",
+      "mean": 895.4555150185122,
+      "ci95_halfwidth": 4.76335317223224,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-burst-30",
+      "candidate": "efc5dd1697caff5dda",
+      "run": "ee567b865a1c253e44122aca2f8c661b73f50f011d89589a3d0ec31dfed4ee81",
+      "mean": 889.915858162628,
+      "ci95_halfwidth": 4.858457011877237,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-burst-30",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "edf2166448d5d14a93426efae980ffd312cfebbc1d076c22bbaccc99bc1fd60a",
+      "mean": 913.5113875349202,
+      "ci95_halfwidth": 4.970200353785027,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-burst-30",
+      "candidate": "76e650fd760fea223e",
+      "run": "8f9db2454b292bf82ba79f6d693c9e2aee9b56cc25174fae26cfd92c51cf1796",
+      "mean": 908.2963622929386,
+      "ci95_halfwidth": 5.094134005918516,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-dragonkin-180",
+      "candidate": "c7fa42db77124428bf",
+      "run": "abfd11cbca07b1c3a5953df078bad4d90c4d9f95d9eda529dc9f13324f7f5be6",
+      "mean": 815.9453841920763,
+      "ci95_halfwidth": 1.7364222622069259,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-dragonkin-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "179f8ced8cfc80c55c5aaa1f28910706518e01d5d8e7e71e6905c4ce8f6749db",
+      "mean": 817.5482792072987,
+      "ci95_halfwidth": 1.6598728845952258,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-dragonkin-180",
+      "candidate": "150486d65f9f0eabe4",
+      "run": "179f8ced8cfc80c55c5aaa1f28910706518e01d5d8e7e71e6905c4ce8f6749db",
+      "mean": 817.5482792072987,
+      "ci95_halfwidth": 1.6598728845952258,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-dragonkin-180",
+      "candidate": "fe74688507d66f4193",
+      "run": "eb192a982fec48cb77abecacaa4b7b22358dd02ce5cd37b8386c25db38f942aa",
+      "mean": 797.77869902369,
+      "ci95_halfwidth": 1.6121982931046095,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-dragonkin-180",
+      "candidate": "7a6720015909a42b4e",
+      "run": "a5507038e2c65590fc2d0175480ac8a29f2aaf166074504567946e4be9d0f564",
+      "mean": 809.6369654488103,
+      "ci95_halfwidth": 1.649628105111125,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-elemental-180",
+      "candidate": "c7fa42db77124428bf",
+      "run": "f79df5948c479f2cdb0afbcf99e8e610f9c4199c371024e5605beb0a13174926",
+      "mean": 815.9453841920763,
+      "ci95_halfwidth": 1.7364222622069259,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-elemental-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "7de0121bf1864f4ebc9b44eecf807202f72fc3dcf94c30ff5d46f94ff42e02d2",
+      "mean": 817.5482792072987,
+      "ci95_halfwidth": 1.6598728845952258,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-elemental-180",
+      "candidate": "150486d65f9f0eabe4",
+      "run": "7de0121bf1864f4ebc9b44eecf807202f72fc3dcf94c30ff5d46f94ff42e02d2",
+      "mean": 817.5482792072987,
+      "ci95_halfwidth": 1.6598728845952258,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-elemental-180",
+      "candidate": "fe74688507d66f4193",
+      "run": "90fba7c29c0217f342a1eaa1db99b07d26ab40138f42b3005ef7705d7c5de7a2",
+      "mean": 797.77869902369,
+      "ci95_halfwidth": 1.6121982931046095,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-elemental-180",
+      "candidate": "7a6720015909a42b4e",
+      "run": "dbac126ffe64cdf0f9af3478f5fba586aaea649089b421e79033b644c1df2fc7",
+      "mean": 809.6369654488103,
+      "ci95_halfwidth": 1.649628105111125,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "0c4d449fe27d4f3c75",
+      "run": "e98c2306f5a5592a8f21df2432aa8f198967784f33a53403bd01b5f52aba0b70",
+      "mean": 689.1683786903851,
+      "ci95_halfwidth": 1.528275187506969,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "1b925cbb01703da1e5",
+      "run": "d59e1ef0789f47f9c217c0476199085883a34d4e748626cec0d9765934c505b8",
+      "mean": 678.8145272567428,
+      "ci95_halfwidth": 1.6386848570503736,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "eb829ed57e7be783b2",
+      "run": "bd8ec9a99fa8848a545262c6df60f5b55a7e4878ace565c01c073dca02de4b8c",
+      "mean": 692.0012272670328,
+      "ci95_halfwidth": 1.5433918147293681,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "c7fa42db77124428bf",
+      "run": "59d1ec074c3b60dac27fe51842c9542f91fba28498bc061f9897226bf5359812",
+      "mean": 710.2269963399201,
+      "ci95_halfwidth": 1.525343801022294,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "882a96f9f0809ccad0",
+      "run": "460d173e0ccb939f13d368c2480f3f0c92cfab80b1454b1df44a67e28a0967c0",
+      "mean": 700.1888768833771,
+      "ci95_halfwidth": 1.654741820781056,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "f75d14851e2092b3c9df4b8be94f02afd1b2a7f9b9bcd5783d056fe2bc88063d",
+      "mean": 707.4244116810194,
+      "ci95_halfwidth": 1.4898120428297965,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "904f79f9bcef405b06aed8ffc15352ead8802a9fd04de128cf856feab840907d",
+      "mean": 706.8636920289738,
+      "ci95_halfwidth": 0.34312554572221055,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "faff90f6c7c63c5e9a6193ec391660d081518f7424d39f66ccddcbdd00d12458",
+      "mean": 706.8641821905992,
+      "ci95_halfwidth": 0.34127586215987593,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "7c18c13c3a9d5adda9",
+      "run": "4d74cbb83109a898c80a92eda0dea1a5827822f82fc2f03cb010afaf2894c874",
+      "mean": 713.3643012767474,
+      "ci95_halfwidth": 1.5532344451020663,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "7c18c13c3a9d5adda9",
+      "run": "320b7401a8d797fa4e28da2d5c1cedcc777affe7f088435041693f65a0168528",
+      "mean": 712.246404044582,
+      "ci95_halfwidth": 0.36102174886193467,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "7c18c13c3a9d5adda9",
+      "run": "a2935949d74b4ae74ae015d28a52595cbeb07b6e96aaa97db7709cb786b2c65f",
+      "mean": 712.2521388764694,
+      "ci95_halfwidth": 0.36202670480685695,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "62795683f73746148b",
+      "run": "70e84529ae92a1ff55d2a98bcff21c9043116a4c95acd7ae7a309d9d6096f902",
+      "mean": 713.6218120575362,
+      "ci95_halfwidth": 1.515149497254501,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "62795683f73746148b",
+      "run": "a995c9af39925e95e0529e224ba8fafd89b81c62f471802d3b0dd77708e4651c",
+      "mean": 712.524910542552,
+      "ci95_halfwidth": 0.36085194678981114,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "62795683f73746148b",
+      "run": "7f3c9086fe7d94296cbaf0bb750c873c60c2d16760cd059ef7cb478739440544",
+      "mean": 712.7948052555855,
+      "ci95_halfwidth": 0.3590795740368148,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "944cabf8c165c556f9",
+      "run": "c3ed0d167acd89c4de8df9c9cfc8bfb297f14258cfa40f67a2980b0a013e5115",
+      "mean": 701.3024997579437,
+      "ci95_halfwidth": 1.6496549320737892,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "44d3743aaff04d91fd",
+      "run": "068cfafb9f3010edd3132e2734ff03d2f183e8bf824c1348601e4781711a2165",
+      "mean": 713.1394296394881,
+      "ci95_halfwidth": 1.5009236158648813,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "44d3743aaff04d91fd",
+      "run": "ee8a6b89f35e398636dd3fc900a1c74cdf621e1ea2e6ffdd888d6497aee6f034",
+      "mean": 712.1831377316934,
+      "ci95_halfwidth": 0.3613674253939994,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-front-180",
+      "candidate": "44d3743aaff04d91fd",
+      "run": "822c31db5b446de8f72b5fdd5af68f683de525b7c121f0256c430ddd7b66bde8",
+      "mean": 712.396741852662,
+      "ci95_halfwidth": 0.3615947560053337,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-giant-180",
+      "candidate": "c7fa42db77124428bf",
+      "run": "e6919dbad8af8955c55f16b6cf0f5f958a2c9df3cebfe989c8adbc01579f14d4",
+      "mean": 815.9453841920763,
+      "ci95_halfwidth": 1.7364222622069259,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-giant-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "803311885390de7065cb215f6f2a28c45ef922ff9cc93e30bdf581c85917c438",
+      "mean": 817.5482792072987,
+      "ci95_halfwidth": 1.6598728845952258,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-giant-180",
+      "candidate": "150486d65f9f0eabe4",
+      "run": "803311885390de7065cb215f6f2a28c45ef922ff9cc93e30bdf581c85917c438",
+      "mean": 817.5482792072987,
+      "ci95_halfwidth": 1.6598728845952258,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-giant-180",
+      "candidate": "fe74688507d66f4193",
+      "run": "00130d24a277224642061759ade7b3d6dc38f44878b440244a5e3276ec99d420",
+      "mean": 797.77869902369,
+      "ci95_halfwidth": 1.6121982931046095,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-giant-180",
+      "candidate": "7a6720015909a42b4e",
+      "run": "b2e625275a65c7c74561cd1a89564332cd7be7e9da84582eddd2a54134e5af26",
+      "mean": 809.6369654488103,
+      "ci95_halfwidth": 1.649628105111125,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-humanoid-180",
+      "candidate": "c7fa42db77124428bf",
+      "run": "b2272d9a4fbe25c42e39e1b5c213ed4f866282f2f9781e228c43c9d091166b29",
+      "mean": 815.9453841920763,
+      "ci95_halfwidth": 1.7364222622069259,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-humanoid-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "dce90cdbd0ffea81a960c9ab024ef6711a4c89dc2ec8ed158d763df91d1cf03c",
+      "mean": 817.5482792072987,
+      "ci95_halfwidth": 1.6598728845952258,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-humanoid-180",
+      "candidate": "150486d65f9f0eabe4",
+      "run": "dce90cdbd0ffea81a960c9ab024ef6711a4c89dc2ec8ed158d763df91d1cf03c",
+      "mean": 817.5482792072987,
+      "ci95_halfwidth": 1.6598728845952258,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-humanoid-180",
+      "candidate": "fe74688507d66f4193",
+      "run": "60bfacd018a103ce908d308b6ed348b07437c1e5e842f983bb797f34fefcf7dd",
+      "mean": 806.6832565793967,
+      "ci95_halfwidth": 1.6281111838117548,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-humanoid-180",
+      "candidate": "7a6720015909a42b4e",
+      "run": "b792a0d52753cca0b68757012e195a18476e406cb7775ed32d89c203c44af8d9",
+      "mean": 809.6369654488103,
+      "ci95_halfwidth": 1.649628105111125,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-mechanical-180",
+      "candidate": "c7fa42db77124428bf",
+      "run": "040e1db853ff75786cf7f80057748edaf0459f8b4b5290d86a1b6a9b8f9058ea",
+      "mean": 815.9453841920763,
+      "ci95_halfwidth": 1.7364222622069259,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-mechanical-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "3455e80a3294848cba48874afb33b4bf006e53997519622eae8667b00dbfdd2f",
+      "mean": 817.5482792072987,
+      "ci95_halfwidth": 1.6598728845952258,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-mechanical-180",
+      "candidate": "150486d65f9f0eabe4",
+      "run": "3455e80a3294848cba48874afb33b4bf006e53997519622eae8667b00dbfdd2f",
+      "mean": 817.5482792072987,
+      "ci95_halfwidth": 1.6598728845952258,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-mechanical-180",
+      "candidate": "fe74688507d66f4193",
+      "run": "1825a5f48f711855f485229b4f06c21016ab79b1547418ba1308740eb94329f5",
+      "mean": 797.77869902369,
+      "ci95_halfwidth": 1.6121982931046095,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-mechanical-180",
+      "candidate": "7a6720015909a42b4e",
+      "run": "8abd062bab00e3b17cd6e0920fd8c229264d4154259d27421d8c9f737cbb4136",
+      "mean": 809.6369654488103,
+      "ci95_halfwidth": 1.649628105111125,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-movement-180",
+      "candidate": "f1383b635dbdb42af9",
+      "run": "94071018e3b4f2a48355d7e0fc7dadc877a0c5a41ebc94a1643520e2d6a1e492",
+      "mean": 728.4259598398781,
+      "ci95_halfwidth": 1.6653222745821343,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-movement-180",
+      "candidate": "f1383b635dbdb42af9",
+      "run": "127cf2bd9c5290df48785523796f223aa68721753bcb655c074b75665c41f630",
+      "mean": 728.3081482228849,
+      "ci95_halfwidth": 0.3720641828251865,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-movement-180",
+      "candidate": "f1383b635dbdb42af9",
+      "run": "1ef3841cd466f9cd97ca55a19d28782ad13a5e74745f3778952720f3245090c2",
+      "mean": 728.0822962092302,
+      "ci95_halfwidth": 0.369500109534318,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-movement-180",
+      "candidate": "54b15c0a2e0b5160d5",
+      "run": "c57dca24ee308f7d7756b70158c3184242e51f38fd6281da5ae9d07a4b9ceae1",
+      "mean": 712.8660865854654,
+      "ci95_halfwidth": 1.7799552953640563,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-movement-180",
+      "candidate": "a019d88c088331db6b",
+      "run": "4c4bc179e654a0e06da38f4ff3d78a42ddfd7ef5f5290d9fd72a3f1d7f7373b5",
+      "mean": 731.3975077684609,
+      "ci95_halfwidth": 1.5866814723446405,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-movement-180",
+      "candidate": "a019d88c088331db6b",
+      "run": "05fcf56f046b23e306bae332ff877406bcdfdd256206870c1ce826ba0e816995",
+      "mean": 730.6401925332639,
+      "ci95_halfwidth": 0.3595640455591649,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-movement-180",
+      "candidate": "a019d88c088331db6b",
+      "run": "cc07238d8ce08b7a59f39f283d3b42b6cd95953a8663c8411ec62a6d9f85351f",
+      "mean": 730.4971226569689,
+      "ci95_halfwidth": 0.3548061376170027,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-movement-180",
+      "candidate": "c7fa42db77124428bf",
+      "run": "bad6ad6f730abd5076afe24fbe84df4db6c9465326a06f647fc94df6bea119f9",
+      "mean": 712.2594184893937,
+      "ci95_halfwidth": 1.6575022520405238,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-movement-180",
+      "candidate": "c7fa42db77124428bf",
+      "run": "0def20c5d9af74aac997391389aa608a8e0f600afe4eeb7ff28ed3f8a06169b0",
+      "mean": 712.4165660011913,
+      "ci95_halfwidth": 0.37146786973658685,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-movement-180",
+      "candidate": "c7fa42db77124428bf",
+      "run": "6dc67163cc5fc02f658b6edf4e2706bf3b2a21f6ca9f0824c52a22c1f6836da6",
+      "mean": 712.2169949842862,
+      "ci95_halfwidth": 0.37088729107812207,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-movement-180",
+      "candidate": "882a96f9f0809ccad0",
+      "run": "510612335cc9af88549e0ac2e13e892015d1032dbd09577d4184cde68fae31ac",
+      "mean": 697.894026452426,
+      "ci95_halfwidth": 1.709996276267104,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-movement-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "e1c907917083f216e4e45a2520f78075e8ed148e40aec6405813398f469fe7da",
+      "mean": 714.9574959969361,
+      "ci95_halfwidth": 1.5941695795888375,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-movement-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "607e67309d62bda5b2d81dcc4f6486035764b84e5cb80ed8db6e7dea9eedd843",
+      "mean": 714.6239787656709,
+      "ci95_halfwidth": 0.36122815349895687,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-movement-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "31475ee8a9425fb9fcd99ac450dccb222e0aa92759790747694e5e007af98d01",
+      "mean": 714.6593980038481,
+      "ci95_halfwidth": 0.3605346078006604,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "03d9184fa55e21a54d",
+      "run": "f04f4b48d59471bd0fafcfb5292dd5e7e83218f709f9f98212ccb16f58e3d84f",
+      "mean": 785.7934796330619,
+      "ci95_halfwidth": 1.663380556846598,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "02f181ec6cd14ee492",
+      "run": "884f1df02775e26c84f75a4825450662e20962bf6ba342d6c1973b5cba3fbd93",
+      "mean": 785.7294069504244,
+      "ci95_halfwidth": 1.5908968020096803,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "7049e992c6918c8e84",
+      "run": "23affccc047c83c208b182c0057d2a0c69aadd04fd416ba290d6b30abae92629",
+      "mean": 784.3928623213898,
+      "ci95_halfwidth": 1.6262126004900128,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "46c2efe57e82061e7b",
+      "run": "60744c943c17fd31da335e837e5142cdcd2db96bb337d80f232f359f09341d22",
+      "mean": 779.716558466298,
+      "ci95_halfwidth": 1.5814362977466407,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "9a9b0741bd40768e4a",
+      "run": "d1873a5cb9d8d193baeec7a2cf57031dad90cb2ed9cf230a8aa6c1322e3265aa",
+      "mean": 800.9045965817177,
+      "ci95_halfwidth": 1.6706458451350272,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "3803e6a6954f214ceb",
+      "run": "44393f253449d8ffdf55fd2ff595380d062203fba1afbcce1deccad01ce7452d",
+      "mean": 802.2681170429769,
+      "ci95_halfwidth": 1.5707498436200327,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "462558fb9aeca24c6e",
+      "run": "82c9e3d02b3e3a7528285ac4214f729f9a30040cdaf07145c21b629fce85277a",
+      "mean": 801.9126425727666,
+      "ci95_halfwidth": 1.6713762580912692,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "16d5a1d9ab858e12ca",
+      "run": "126deaf48524e3bcd6721a7396c39e84e13421fc54613ab95819d60accd9860c",
+      "mean": 789.623338992239,
+      "ci95_halfwidth": 1.7826537083931917,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "6656e820d5c34cc26f",
+      "run": "2cfd2b03e9526101a3bf5f0da83ecc5356d106e8d54e13cd28a92c2be37d31a6",
+      "mean": 803.0729433601987,
+      "ci95_halfwidth": 1.5571336428540745,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "6656e820d5c34cc26f",
+      "run": "1dcd1c6212e445df45505d385503e4f15e41c15d25d6b15717efaf1c4d30d1e6",
+      "mean": 802.8466105755253,
+      "ci95_halfwidth": 0.3575707871721296,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "6656e820d5c34cc26f",
+      "run": "d65471e2de2709c9ad4e0aec57dc89f02bf44d40fc4970b7322d08d7c44775ba",
+      "mean": 802.9586222411781,
+      "ci95_halfwidth": 0.3548408904854418,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "a8312ed2b98ec2117f",
+      "run": "cf591433d98ae74b897005058d420001453e29e56f139d9481c9c68a0f3c5578",
+      "mean": 802.9329031173033,
+      "ci95_halfwidth": 1.643336909245922,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "300640bf3808d8954f",
+      "run": "7cc76e0961947234bb3d49d054f3b12a46263cca6c7ddea58674a76b1604ef40",
+      "mean": 800.1406168169917,
+      "ci95_halfwidth": 1.5688434353403586,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "35a3cb58410d89baa4",
+      "run": "f3986fa812d7e66dc1a614fc19c32cadbb01dd2fbb1db6cfccc61a7ffa20f3be",
+      "mean": 798.4276521754623,
+      "ci95_halfwidth": 1.544634229658317,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "f46e9985a49b9b1ea4",
+      "run": "91f629c9c7a9558069adb3f9ebae44c798f469262b7d26ddbc6000927a1c8258",
+      "mean": 783.2404158370136,
+      "ci95_halfwidth": 1.518946061483717,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "c4819dd2d772694fa7",
+      "run": "039bc163ff58700cde235c949977d60f536d689c567a36e85dce5f045bb96dc4",
+      "mean": 766.7056919532126,
+      "ci95_halfwidth": 1.511791644696138,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "9e6ad642108ef07115",
+      "run": "282056d12856f2702d74bf60e1d08177cef68e35b2096ea9e8dc22fe223d8008",
+      "mean": 793.0802025804232,
+      "ci95_halfwidth": 1.5491532207747096,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "4a3b9a1a258c0a44e6",
+      "run": "79802b4fd292463faf238293ab0284776204cf3128db4aa901b7edeb6524c09d",
+      "mean": 795.1471231292188,
+      "ci95_halfwidth": 1.55239408297096,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "0ab310e76a21630ff9",
+      "run": "7e28ef3770e4c86766e44c02c0c9e99bfb529a8c59a95194a877c822a2a81978",
+      "mean": 778.1447885207673,
+      "ci95_halfwidth": 1.606377912153927,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "c83dbc2c1bccfa4463",
+      "run": "2e6d879c20a33cf59846f4799872935206f7023beee8d71f8d3f25bf231ff63a",
+      "mean": 790.4736104897446,
+      "ci95_halfwidth": 1.5280601552313977,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "4e897360cc13ad91b8",
+      "run": "cab47ad32d7daecfc1b148c159a579e9442c6d0727fcf008021758e58e6a0d56",
+      "mean": 795.043272633869,
+      "ci95_halfwidth": 1.4983814565317515,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "1391f307567c14e258",
+      "run": "12356490ed7df8a191a0fd44a1b18c8cced8dc7bfc4a5e55a011b59335e15a54",
+      "mean": 773.1079677574978,
+      "ci95_halfwidth": 1.5307186756064677,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "df793786f1b3e28453",
+      "run": "9847c95c8cbe0e11399ecbfed201c0a8ee164636e93e0e4dd12b00662abdba7b",
+      "mean": 751.3134301835189,
+      "ci95_halfwidth": 1.5191637380749856,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "f52405102f27c0d62d",
+      "run": "bf11bce960bd1c01e3795321a9a09d081d8572dfae998d88c030fd62f9996d8c",
+      "mean": 724.6185066443079,
+      "ci95_halfwidth": 1.5004458738159094,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "1d7c28710c67428cd8",
+      "run": "143f7d9d8a2b71997d17e16457de920908fe4931bf7fdda979dd2a897bc8fa3f",
+      "mean": 724.47796168099,
+      "ci95_halfwidth": 1.4344183609070442,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "dae8ffb90754080985",
+      "run": "9bcb22650a3b6ab11819824620f7373a17322137e628e2ed00ad45e623aa40a5",
+      "mean": 723.2590118429943,
+      "ci95_halfwidth": 1.4584580693535576,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "69e20e935a31f83d9c",
+      "run": "f7030bebad90f9307be722fede07212b6fbe99adfaecb94d2fe6a691080d9ca3",
+      "mean": 737.1352991537785,
+      "ci95_halfwidth": 1.4806145110594913,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "aee81b4fd1a6d6864a",
+      "run": "1442d1c76140a01c499d3798a096f0715947c35ac703d9a686bf7ac9ce755fcf",
+      "mean": 738.4726156220781,
+      "ci95_halfwidth": 1.484637498281406,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "2625d862229fecd13c",
+      "run": "4a7eab49aac6fad878eadd6c14e839682f5cb399a497b5df89ae2f87c936075d",
+      "mean": 738.5405240411122,
+      "ci95_halfwidth": 1.458489641317923,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "2625d862229fecd13c",
+      "run": "070733a32333d5f68a86add2f3c90db65c2feed6335e7be79612d44c41ef9760",
+      "mean": 739.6591910140487,
+      "ci95_halfwidth": 0.33125450364729186,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "2625d862229fecd13c",
+      "run": "cde55198535ee59ecd52e627fe7e501eae0f5000ac968caf323451b33497f6cf",
+      "mean": 739.4053090043765,
+      "ci95_halfwidth": 0.32708865405523646,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "e82e3913f69953af38",
+      "run": "0428841c31256ba0b45d0fa22ea2b2af78d77fbe3d19d27d285df381c04b006c",
+      "mean": 724.9128282034891,
+      "ci95_halfwidth": 1.541303641778333,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "2d6b9d2320e8db04c0",
+      "run": "b96f37805c34a865f81019a8e908e68b88058bea254a29da9c83dfe2963cc1a5",
+      "mean": 740.1432958970804,
+      "ci95_halfwidth": 1.4483195281340955,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "2d6b9d2320e8db04c0",
+      "run": "9b2df894d8214f6d318aa9587093184ff3e8d7aa00ea59a501068d3fbd69fee8",
+      "mean": 740.0150722267344,
+      "ci95_halfwidth": 0.32924554697688624,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "2d6b9d2320e8db04c0",
+      "run": "f111b331953b40e6c5ed24c936840e66f083d2a57580bbb6b8e3c09badb409c1",
+      "mean": 739.9532863953654,
+      "ci95_halfwidth": 0.32678256024741253,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "918fd5141016699c68",
+      "run": "0f4ad13e90f9f6a64c4980ba1ced0a515c49466c923b3341046bf0090e64bdbe",
+      "mean": 739.8144247650334,
+      "ci95_halfwidth": 1.5233767930722102,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "e1a9e82414374499a6",
+      "run": "962777ca5be5b9afac2d70fa867150ccdadbd5cdb88d4f0b16c40702c94811a3",
+      "mean": 736.8851024061058,
+      "ci95_halfwidth": 1.4478763766698162,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "5ce35bfd173b86aab6",
+      "run": "cf5035abd20678c63855f5519b2c74a18ad616e06c5ce54d0bbe7f7307c39994",
+      "mean": 735.545502989615,
+      "ci95_halfwidth": 1.436573788096309,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "d0a289da1041b36e64",
+      "run": "0ede5f78c33394d1e970a709c01a1781554fe5db62da54f0c55f869031f8a919",
+      "mean": 720.7636192245573,
+      "ci95_halfwidth": 1.4115129939459286,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "91320e597b39634d8b",
+      "run": "dcebecae18f4502c89ca0980a33aebf68ddefac665a89f49b2512756ab34f4a4",
+      "mean": 704.2718742628907,
+      "ci95_halfwidth": 1.3992993772618902,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "e7f907ddead7060c85",
+      "run": "49c88d5f9446a49a94440d99bf5c44d7642321b4c4983e9058728754689e327e",
+      "mean": 729.0287127017277,
+      "ci95_halfwidth": 1.44803284878836,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "ef58417e4bdff91e9f",
+      "run": "88d0e1201117996b513d8658e7f6c741074b609c3bdbf8510b88f3b4b1f3bb38",
+      "mean": 730.8267119381067,
+      "ci95_halfwidth": 1.4745444910536936,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "a6f01b5972662688a9",
+      "run": "b593034bb8e04c896d696f34ab9c63d7a90e0710ce4e4c174ab9c73fdafded3c",
+      "mean": 727.0075617678539,
+      "ci95_halfwidth": 1.4341651487088882,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "059c5fc0ecefa44cf9",
+      "run": "10515e412dc64e7a1a4a6b7179c9d3cc540151d27643efc6095903b83ba42623",
+      "mean": 722.927226504806,
+      "ci95_halfwidth": 1.4542139983210545,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "aec6ca407ffa507f3d",
+      "run": "a47f9effbd81d1c901e86742cb12b006370e05a83305e0036bb186e3ebc9c4e8",
+      "mean": 722.6557705804856,
+      "ci95_halfwidth": 1.379814100868573,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "d9422debf0a894ca08",
+      "run": "7e7b9f45f45e0e8c7d5736f75a50f6699fe7f8fb4c8cae2507b2dcdd7fd07d51",
+      "mean": 722.1622715407613,
+      "ci95_halfwidth": 1.4278126573269887,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "bc959b0bcdcbbbdf92",
+      "run": "5c601ad1c53baf412c37a171f23197b2c8349baccffe6b669c20d06411aa7dab",
+      "mean": 607.8742719673909,
+      "ci95_halfwidth": 1.4807542009054129,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "93b5d0b2c94192f4d2",
+      "run": "bde5f8561834ed4ee1c7d8b30495b565187e273548ae26ff1cc7810f18db4ec8",
+      "mean": 588.86223123641,
+      "ci95_halfwidth": 1.4501609150765389,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "4cb38244cdc03272d1",
+      "run": "f3d9d501f184996ef3d15687fa34223bfa8a913fd402c3407e3e000844417819",
+      "mean": 773.2448437558849,
+      "ci95_halfwidth": 1.6052389769362023,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "97947eb04435eca9fe",
+      "run": "cb40156f8a0c3b54e5ea800b8ba95f06141484096445c94149a5ce8706409b8d",
+      "mean": 774.5930159453867,
+      "ci95_halfwidth": 1.5449782531273046,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "2be0095e7ac15504c4",
+      "run": "f9bd9527a86f2bc29d9b0955536d15e09f3544445e9cea757da666939c2b344e",
+      "mean": 772.5773882189501,
+      "ci95_halfwidth": 1.5381902473416345,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "805460f0acac370ae1",
+      "run": "78ccff638c7fd0c4908197a717f70d0bfc8690d3f2e8373feb05bb10f41e2442",
+      "mean": 786.6840671975987,
+      "ci95_halfwidth": 1.6344313682711082,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "f3e600d033f48bee53",
+      "run": "04e96f50c747b5b2e0758a04555a59349fbcd70664573a9a183290f41a090902",
+      "mean": 788.2490618655165,
+      "ci95_halfwidth": 1.5262229383265036,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "6d3caf44adf9afc76f",
+      "run": "78a8af9bbfc28f020c7e2d668444559787279773a6955db0b77e0c9c7c1cdd32",
+      "mean": 788.7332271252866,
+      "ci95_halfwidth": 1.6152346474745536,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "be527ec3b365395aa4",
+      "run": "4bd8c6ecebb750d6fc3c7b7b3d46ab8ef8787061e969d1953eec69c90050c170",
+      "mean": 775.2609382616358,
+      "ci95_halfwidth": 1.696192586548776,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "ce26c5103f98123031",
+      "run": "e1d6d6b325eacd70dc58f0a158219084982c7e172cd857b0b07297b1ea939d45",
+      "mean": 790.076885419719,
+      "ci95_halfwidth": 1.5184830764027801,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "ce26c5103f98123031",
+      "run": "23a4fc1b88f6b6b03bb02a2cd67e71f631dbc87f6bc5424c7b930bfa7dfc0b5a",
+      "mean": 790.1058641320899,
+      "ci95_halfwidth": 0.3462496335144731,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "ce26c5103f98123031",
+      "run": "b79efd0f516aff0f64fa90209f12789bdd9b431bde75b9c074b98e2d5145f3ca",
+      "mean": 790.2584682680586,
+      "ci95_halfwidth": 0.3472869307758152,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "6cc1076bc3fa288cd7",
+      "run": "c202218b75912192e49f5ef9dbfefe7c31230f934f905380dfe8d2d5160a600a",
+      "mean": 789.6636151033161,
+      "ci95_halfwidth": 1.5862734838737171,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "232f7c3771148dee31",
+      "run": "44b5769f2746b26df0e85f3f061a7f7fae2648d06dd9b2c504a92553594c0722",
+      "mean": 787.265570264469,
+      "ci95_halfwidth": 1.5095744619391516,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "3e01714e1eb8e2a4e7",
+      "run": "62571c68900d4fdcd13f8edd6b159e28eae7335714a9bcf7082e16c45f443854",
+      "mean": 786.1925018813092,
+      "ci95_halfwidth": 1.5077078754531468,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "34f0538e3e66698fa9",
+      "run": "b667113b501c64ae35b9a203b3addfa1bdd8628144fba4bc95c6c87b87a76b36",
+      "mean": 770.8578403403003,
+      "ci95_halfwidth": 1.4815656402301276,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "cf856c7352da99a8f6",
+      "run": "4c729036e0221c152f382261a7f153abdb40ff3ddb50d45ba35af50953cbd837",
+      "mean": 761.6704736059415,
+      "ci95_halfwidth": 1.4375338196888763,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "7bdb85f4954c8fae2c",
+      "run": "716f062414228246e8afdb0bcf4408adde3fbd71a68f2cf9a7f5e211e6e9987c",
+      "mean": 780.1888374695873,
+      "ci95_halfwidth": 1.519431496727211,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "ccb6880f005eb4244f",
+      "run": "7cd0c9d921304bee45e30af6fa1788dfeed355bc51a6a7809220c8866392dd6b",
+      "mean": 781.9488744864492,
+      "ci95_halfwidth": 1.502321244158781,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "c26a130e19f65c8951",
+      "run": "a82164d8394c823e0c9e98dbf955ded11f3cef0ca66755677891f80690647848",
+      "mean": 765.3349210254754,
+      "ci95_halfwidth": 1.5576631197196917,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "292e2bbf471874fbce",
+      "run": "9cf1c9aba611d69bc4534a7f08572aece3ea59444d7088da12a6a58e870734ad",
+      "mean": 778.6664908065786,
+      "ci95_halfwidth": 1.4647131260220665,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "b1ec972c5276548253",
+      "run": "0a410a8fa560da4dee58ec56f5bd7febda01b22d083d99d54df866d144358496",
+      "mean": 781.4414368025448,
+      "ci95_halfwidth": 1.4986286651318568,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "d4d5495761efd4f5da",
+      "run": "05a2e9edc6cbf3acbe543e7bd438140027c610c64495b0fed9f3211db44210c1",
+      "mean": 760.2600485620729,
+      "ci95_halfwidth": 1.5067945355473802,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "06ad6a463a8acd711a",
+      "run": "d1c0a9962c851e3a982cda357e56112f474abdd17bb58e53fffae3f9077e6aa5",
+      "mean": 729.7337690916572,
+      "ci95_halfwidth": 1.4963263891441583,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "bbe29148c0927363d7",
+      "run": "75880fcc566111b5b72e08e20dd727f19d0d74c28affd6cb76e0712140cbbc0e",
+      "mean": 652.2082896355126,
+      "ci95_halfwidth": 1.5866929935463947,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "64f5b1d9927cfee9b5",
+      "run": "3d019ad07bc24d59f25c0af904ade097f6ca2d3749ac43849dffd16a988510b4",
+      "mean": 668.6423200401097,
+      "ci95_halfwidth": 1.317920382860022,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "2f9cc298a416a6e814",
+      "run": "30cbd80e28f2649a3c1587a4f36aba4746dfbaada7ae9909d8a174b678198210",
+      "mean": 690.2009884975544,
+      "ci95_halfwidth": 1.3559274359391484,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "2f9cc298a416a6e814",
+      "run": "e874336a026cb1c189314159b4c3ee1742cdf058533a26aa3e3052c5c7b05bf6",
+      "mean": 690.5689608698592,
+      "ci95_halfwidth": 0.3118602251081318,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "2f9cc298a416a6e814",
+      "run": "e3c7445d8b9bb26d7046bee3696081371436588fe1238bd23f35e58b4303e37d",
+      "mean": 690.4562819468069,
+      "ci95_halfwidth": 0.309593122796387,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "e6782f76acf8e35713",
+      "run": "ce7d6dd64ed2a45c6628e9a31edbfd3507ab1fa9f4a8cb07c68fa1ccc8383a07",
+      "mean": 676.6839139105406,
+      "ci95_halfwidth": 1.4298904403820492,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "762609c46531d95cef",
+      "run": "ff5380eb5049d384f210aba36866f449f96e69c6836b20df5468eb4c90681b08",
+      "mean": 690.9556897949888,
+      "ci95_halfwidth": 1.4152890185951459,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "762609c46531d95cef",
+      "run": "1bb2effce4fda4468ee6bfbf26a5f571281b060ff4eb5e90019efff7134e8e52",
+      "mean": 690.7575305908744,
+      "ci95_halfwidth": 0.3098337317962147,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "762609c46531d95cef",
+      "run": "ffd34562a61afdc2c7a936fef5441b20abc2c3f7bc3d652c1692c976badffe46",
+      "mean": 690.7639040706816,
+      "ci95_halfwidth": 0.3060532703165195,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "66cb1b5b78a930bdb9",
+      "run": "94dcc537eeccf850da65b73852bdcb3a727db01839020a8cd75d5d718dfe190c",
+      "mean": 690.6543156283565,
+      "ci95_halfwidth": 1.4787113964675507,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "1aa4087a73962de83e",
+      "run": "e13213ed71f2147fe6d32f3a053217f8dd9c238bef5a1a77368c4970685000e5",
+      "mean": 687.4763868778217,
+      "ci95_halfwidth": 1.3974725095833378,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "809514004e88763e28",
+      "run": "74c26516ffe46f2d0e76f60bffa53300469b9185bdb4c90ccc6c9817c6f2baa5",
+      "mean": 686.8415925107073,
+      "ci95_halfwidth": 1.4042687464349195,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "d44de5f8787bca0bc0",
+      "run": "51af4ef1e17dbb8901869258024c50d1530d60c16b7871410657a9ff93db96ce",
+      "mean": 671.9814404652321,
+      "ci95_halfwidth": 1.3785242908583188,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "5a0178e1d14bea4859",
+      "run": "5352e97315353f0dccbd1ea657806e5a01d9008a8b62208c59da18bd3673a562",
+      "mean": 657.2452051777899,
+      "ci95_halfwidth": 1.372173416462733,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "f1bb24ad716f69132e",
+      "run": "e2f6b552a2ebd37d15c9ff3b15a37c51db31cc17be99bfbbdadfdf5b26980ebf",
+      "mean": 682.1397643914958,
+      "ci95_halfwidth": 1.3983720577918912,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "e68380313c2fff1e00",
+      "run": "e2d96b0c6228ecee56c485b1c8b01c6860b2f38dc5f03c1e399ff7e236b8e86b",
+      "mean": 684.0187076271097,
+      "ci95_halfwidth": 1.4002066687801722,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "eae7cd2051604a08af",
+      "run": "e192e6e4c3d9d1a31d5063706725e6d7a230b73762c87fcd12012670e9bf30e9",
+      "mean": 679.2209617561928,
+      "ci95_halfwidth": 1.3137626319834295,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "329bb2128d390a46f6",
+      "run": "9ef7b49ce160a7ffa16489e4294637a1a7a148486ee89ee61b7bda353046f84b",
+      "mean": 688.8402098869221,
+      "ci95_halfwidth": 0.3105515655067054,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "329bb2128d390a46f6",
+      "run": "58056a4f5998b37435c74ab6e48f8adc29c785985dcb9f7afa464db9fd091bdb",
+      "mean": 688.8391628235645,
+      "ci95_halfwidth": 0.30951629554882637,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "95eaf88a2005b41d22",
+      "run": "d2832f0716f34e2046f8829a3a7ea1aa180d930f13e5636e6457b718d819cd0a",
+      "mean": 689.5982897522576,
+      "ci95_halfwidth": 1.3816886649556699,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "54c0eb25dbeaf38f87",
+      "run": "e5aa1c9004249ef1327247b89a1093502472b8ff661a645207cccb7d665d20b5",
+      "mean": 687.2531683626695,
+      "ci95_halfwidth": 1.3646286416170939,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "14867eb345cb1bf7a3",
+      "run": "8e7213cf3f5a414ac9fdbc56b52402868367a027cbe096e92d34b901c12763af",
+      "mean": 688.3110374802403,
+      "ci95_halfwidth": 1.3688629961990524,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "63c80f6857dc181ab6",
+      "run": "2967d964bf832ac4d90c3a0359164b59c3737cbef4546d47e01763c3da8e24c7",
+      "mean": 688.8259754926128,
+      "ci95_halfwidth": 1.3695912584759853,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "63c80f6857dc181ab6",
+      "run": "739327cb1320f39c85e7dcf9f8013caa63e4db26ce1854924b12d6e1e8ce3408",
+      "mean": 689.1854211310606,
+      "ci95_halfwidth": 0.3107762974526079,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "63c80f6857dc181ab6",
+      "run": "0d0aca7fbcc85af8f3221f19c7fa5b470dbca1e609caf933d4689867cf5a21bd",
+      "mean": 689.1945207259622,
+      "ci95_halfwidth": 0.30976794512340383,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "af13c0f57cf1585cf5",
+      "run": "4e175ec55fb8c60ae91808a6c3ff264182f83cf65f5aa18587f493f767e365de",
+      "mean": 689.9543067015918,
+      "ci95_halfwidth": 1.3826307937367415,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "af8c7468329bc57a4b",
+      "run": "2d6ff95cca0c01ffe24a3fbba4ad9412cbfa44ab15d36b26e6c38c8ff0a03630",
+      "mean": 674.523300314205,
+      "ci95_halfwidth": 1.3369950552042726,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "a85ec51a0bb815f599",
+      "run": "d9a30f9f9047a71f0721c5a1db049cc35facac258ae367806bb497d9b80ad155",
+      "mean": 673.8216012087856,
+      "ci95_halfwidth": 1.2880778882577661,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "2d51284b11723a0467",
+      "run": "1e137d857d1c25511b08e9a4dc4135684b3fa2e4040f94f451a13f57fd4bcd64",
+      "mean": 673.741876858079,
+      "ci95_halfwidth": 1.3076818880874495,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "a24c1ff20f33e449f4",
+      "run": "dcb90423f1b5be7f81662e90fec188911c9e852b0cad10afb0977b7b0923831b",
+      "mean": 656.8919843781224,
+      "ci95_halfwidth": 1.2959028342145489,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "40b7c560089b0bb860",
+      "run": "515f959328b5c4e02f627d4bf7b5ce421a7e6c23098d12fe090c07a16ca91ee5",
+      "mean": 794.4770791126197,
+      "ci95_halfwidth": 1.6802375993642698,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "d72c39cd1c0880182c",
+      "run": "2524a6b6d36d65c3d311204b63269dd09455c3646a5fda519c9927a024ce0a09",
+      "mean": 793.9129507682574,
+      "ci95_halfwidth": 1.6017595387623875,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "cca12dbe44b6984af6",
+      "run": "ce6b936fec399fdeb12a7e443d983b379b3faeb92847e9df4bf92ae1c6cc7689",
+      "mean": 792.4598465967908,
+      "ci95_halfwidth": 1.5851318248749753,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "c7115c3f431fbfd003",
+      "run": "a30f5e3d8218171c62ed91af1a44c44c3cfb0a0d2dbd8c15ee08ebc7c18b7c28",
+      "mean": 787.8014858873394,
+      "ci95_halfwidth": 1.6319751273976084,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "49d6b49081574f690d",
+      "run": "023e4be3417b28605dd2cd0ca143fb2e4d558b0da752dcb253d61a062f304236",
+      "mean": 772.4188455450262,
+      "ci95_halfwidth": 1.5945763447541283,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "e12c77caff7d8f5b9d",
+      "run": "d1d1d2135b9a4b78a3a9e22ff2736704d77ab6582607cef242516f1e7ef0ca46",
+      "mean": 808.7925725435439,
+      "ci95_halfwidth": 1.7590982609307613,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "97e49104ddf725584f",
+      "run": "b88158d7fced5febfea515bde6e5e86ba60f93cf48ad4cdeb25d77d022589955",
+      "mean": 811.0039923952089,
+      "ci95_halfwidth": 1.6469011049266835,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "9ca551df64caafed92",
+      "run": "fa91d469e09e1c120caa09674bd507c5382df8a7cdc4969151ea27498ea6bfcf",
+      "mean": 810.2718217745974,
+      "ci95_halfwidth": 1.7351536657796578,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "68d04d5fb00b0e5721",
+      "run": "6fbfbadebf9ca930790a928ce48a0dbb00c305ec63c38fe5d1c8c76a59329958",
+      "mean": 797.0273464870164,
+      "ci95_halfwidth": 1.8047304938225945,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "adb86b19f98ed118e7",
+      "run": "647e937f92ae99947cde10780d9923f8a57660c64683214819f1726ed6b3567e",
+      "mean": 811.929844671092,
+      "ci95_halfwidth": 1.655069912709984,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "adb86b19f98ed118e7",
+      "run": "bbbc420372ec27360ebca3371cd51d266874b25127a9e1f56c077855660f8692",
+      "mean": 811.3623670597294,
+      "ci95_halfwidth": 0.36601715295531406,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "adb86b19f98ed118e7",
+      "run": "a3678751301fa5e68494a13b8e833ace82ff711891360d555fcbdd73f7eaa57a",
+      "mean": 811.5708792718729,
+      "ci95_halfwidth": 0.3651815425746286,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "fe670ce51acec55771",
+      "run": "07ffd6719a3aa52fdf61314f3f62bf54cdc472c0170d368444c3ee01aa0ea323",
+      "mean": 811.52743945222,
+      "ci95_halfwidth": 1.7267220073844556,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "98ea9f81b1d9547845",
+      "run": "df4ca36f18a192caadd4b4c0802d156559fd24bd93b8b45045f6032e0937d37c",
+      "mean": 810.1384397095808,
+      "ci95_halfwidth": 1.6299539712717626,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "61effe49c0b70ef215",
+      "run": "8b128c07cd5f3a0cbae4cf25b6f0712339df29cda730504abfce79d16946bd50",
+      "mean": 807.9385531229477,
+      "ci95_halfwidth": 1.6426858026227227,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "cdfedebdf1f51ea440",
+      "run": "0190271722cb155a0cb544e7db01620a11e395e1cb5e92839a94367b963287e3",
+      "mean": 792.4759565818455,
+      "ci95_halfwidth": 1.6150451068686091,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "2cbba7dea83fe287c3",
+      "run": "a60b48e1b204753cf5f804b736818b876e219a58d22591597bb749e6c93e035c",
+      "mean": 784.8761888338697,
+      "ci95_halfwidth": 1.54785675221344,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "9bfe9b579427513d1d",
+      "run": "aebf5e9af073c2474cfe5da03c9920e7b8a6a5b0e340f333428c5194496b4b70",
+      "mean": 802.2031171707686,
+      "ci95_halfwidth": 1.6507464401292755,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "a792d3976e13e42542",
+      "run": "9874633e166d341f90b3eb635eab9025a10c9aa16c1134eaf8d4c55cf9cd9ad6",
+      "mean": 804.511243597329,
+      "ci95_halfwidth": 1.643921545559979,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "45b8cb5301506010da",
+      "run": "24d5031ad2be5eb08a895842119d0a4d35b566fa208bc8803900359399fc91de",
+      "mean": 785.4668739734116,
+      "ci95_halfwidth": 1.651604424613,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "5e199b0736944ce8b8",
+      "run": "2bbac498bc515f80854ad17cca99b662fd7ec77d7c27e33468f9812f61b769dc",
+      "mean": 800.0387917633054,
+      "ci95_halfwidth": 1.504859564137036,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "ec45ccee0d614ba343",
+      "run": "1ee5924f368d93c68f257a63b8f9babdbaf54aabc69fd8307b685338d48b0841",
+      "mean": 802.9937044072626,
+      "ci95_halfwidth": 1.5196132810106395,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "c9342566d664e1bf8a",
+      "run": "9b19d190ccc4148765eac566306720e6869bc021152b03f3f61966a496c8bf55",
+      "mean": 780.973727587004,
+      "ci95_halfwidth": 1.63448418408862,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "23067663459c2bf232",
+      "run": "6835a64b476be282fd00feec715a6bd5df5e8235800e25b59a87302ff34fda1b",
+      "mean": 792.9906749089405,
+      "ci95_halfwidth": 1.5962690193772366,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "8f416dc0afaa43a15a",
+      "run": "2ceb4094b61c2bbedc596e66bf97a8d681914948551f8e72f3db7819d978ead9",
+      "mean": 658.7224358644673,
+      "ci95_halfwidth": 1.6367741424919984,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "0c4d449fe27d4f3c75",
+      "run": "8720daa243f88e96617c86dda3897a1c8495d37d411e45d69d209f36fb8cd196",
+      "mean": 799.8823520385222,
+      "ci95_halfwidth": 1.6858427190795613,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "0c4d449fe27d4f3c75",
+      "run": "1af56c1638f7eb9e53a962687090bbdb436f3ec72a9b98c29b47b08a8e06a8c1",
+      "mean": 798.8959901201554,
+      "ci95_halfwidth": 0.3811206897330297,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "0c4d449fe27d4f3c75",
+      "run": "3b8f85505235dd7aea8c42afbc25a2eff35d1cdb03386763285d83fe05efe851",
+      "mean": 798.8921768112639,
+      "ci95_halfwidth": 0.3809358000197696,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "c2cd22d8e912d4bc00",
+      "run": "38357abc0fe0d594bab3d2600ca0afb59fe8b92f04b7a44b67431d4341826419",
+      "mean": 799.3320222329846,
+      "ci95_halfwidth": 1.601922998840173,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "1dd996e009877a2414",
+      "run": "5b719e923cd9c28b3dabf0304db473c120280b0ce33df7fc05e5649fd423225e",
+      "mean": 797.0540194380849,
+      "ci95_halfwidth": 0.38301955567151863,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "1dd996e009877a2414",
+      "run": "93d09d414caa3de48c6b2bb715d32a8782e6b06d719a9569f3c84c426b161648",
+      "mean": 797.0434803551884,
+      "ci95_halfwidth": 0.38259046525750195,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "7da0d20152570fb8a4",
+      "run": "605874e8f4c747d0a18d08e6b492d5484cf66f16c8c0b4345addf17a49943696",
+      "mean": 797.8169695789604,
+      "ci95_halfwidth": 1.5867189870303822,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "f1383b635dbdb42af9",
+      "run": "2214611bc4f67f7cc8825d7a57d2682d1226e4023c72af5bbca1c9dd079266e2",
+      "mean": 814.4385969467301,
+      "ci95_halfwidth": 1.7615454260354915,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "f1383b635dbdb42af9",
+      "run": "b6c0245c98f117ace84826dcad662d84eef6d31fec4b5dec550229e9bf3a791a",
+      "mean": 814.3972396570377,
+      "ci95_halfwidth": 0.3856576222108184,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "f1383b635dbdb42af9",
+      "run": "7670b19830c2f0e1871601ca9268c32991d2377a0e437f340428077dad29d3c7",
+      "mean": 814.6646336833614,
+      "ci95_halfwidth": 0.38661424811012224,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "a019d88c088331db6b",
+      "run": "1b16e40e9b2b11564a8036cfab2c9b99a7b05eb59fb5f2e973a0c4158be5e15b",
+      "mean": 816.5902135585876,
+      "ci95_halfwidth": 1.6521472188710973,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "c7fa42db77124428bf",
+      "run": "b3a43b2c2fbb5589b17657417cd58959b3bafda8f8d7e2fb58ac3919af7fa6a5",
+      "mean": 815.9453841920763,
+      "ci95_halfwidth": 1.7364222622069259,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "c7fa42db77124428bf",
+      "run": "3bf684571a98cb5ccb692005112e74fa6828fc232bf852db1a317363c04950d8",
+      "mean": 815.8887860593912,
+      "ci95_halfwidth": 0.38339093763569615,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "c7fa42db77124428bf",
+      "run": "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+      "mean": 816.12111718227,
+      "ci95_halfwidth": 0.3848516877159601,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "3131ea0b51b2b42dd4",
+      "run": "3bf684571a98cb5ccb692005112e74fa6828fc232bf852db1a317363c04950d8",
+      "mean": 815.8887860593912,
+      "ci95_halfwidth": 0.38339093763569615,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "3131ea0b51b2b42dd4",
+      "run": "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+      "mean": 816.12111718227,
+      "ci95_halfwidth": 0.3848516877159601,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "35cb4dde5c53c7cb1b",
+      "run": "a2a4445e9bb8319fba56d818a8d8d6d23c19c1e97a7b3673a9732d4231264491",
+      "mean": 807.8720388115922,
+      "ci95_halfwidth": 0.38241292004410476,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "35cb4dde5c53c7cb1b",
+      "run": "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+      "mean": 808.0684269905671,
+      "ci95_halfwidth": 0.383727451462424,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "882a96f9f0809ccad0",
+      "run": "2d23069a7e31f85cf76c0b9e224108239b2732702fe2fb59fe76e9e50daa66ad",
+      "mean": 802.4260822298586,
+      "ci95_halfwidth": 1.8147675702703814,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "a4be54af125c71b7ba7f25078f88149a885f5d0b094ae48f2b3d05cd0c5139eb",
+      "mean": 817.5482792072987,
+      "ci95_halfwidth": 1.6598728845952258,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "3e509e92e00221ecdc50a028330037f393a9677d68144bdf056f300248c8784f",
+      "mean": 816.9438643825415,
+      "ci95_halfwidth": 0.3684998487251092,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5",
+      "mean": 817.1385671324169,
+      "ci95_halfwidth": 0.36753441250323643,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "76e650fd760fea223e",
+      "run": "c952af5ae10f00dfc62900f2f71d2d6d16e722a63d3864a225b357c9aa779eb9",
+      "mean": 817.1484916338085,
+      "ci95_halfwidth": 1.7316586941220464,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "76e650fd760fea223e",
+      "run": "d65a9f278b0d83d10b866cede0fd246d9146d12eed2e8608580f9801e012e863",
+      "mean": 816.263932155816,
+      "ci95_halfwidth": 0.3849550845892048,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "76e650fd760fea223e",
+      "run": "39cc16176b419398fabef471a93493abc06a4a63d3915430b52e46b4e2bd21e4",
+      "mean": 816.5206674969529,
+      "ci95_halfwidth": 0.3840364105078812,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "67817e0bfc31e87334",
+      "run": "95d0eada0e8ea2c4901c56b6924344ea28c536efcea6314d7088294b0dafac06",
+      "mean": 815.1695369651177,
+      "ci95_halfwidth": 1.6391092006122607,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "3fd1fa6fd099c709da",
+      "run": "e36845e253a2e9ff62b9faa048df344571b2c64633777254824b9648c4bd8793",
+      "mean": 813.0575293051885,
+      "ci95_halfwidth": 1.646772833549122,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "48d3bd15e54ce55dcf",
+      "run": "7e587de03b9f8cad98ef857af10a70050675eb4bd405e90b0e9947d971c82a93",
+      "mean": 798.0856496412978,
+      "ci95_halfwidth": 1.620084741084291,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "d48764448526d18ae8",
+      "run": "43d375bd5debdb11c7189fdbeb513cef07e75d096073bea763507202add1582d",
+      "mean": 789.9346121790715,
+      "ci95_halfwidth": 1.5525365525323351,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "19fb73d2b83a67e094",
+      "run": "0930dfec9f6574f7e3294c17be048fac362b10b04d531b4160e21aa0e1536c1a",
+      "mean": 807.3010799955248,
+      "ci95_halfwidth": 1.654650336553737,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "7a6720015909a42b4e",
+      "run": "0ae7d6d35f5fdc2661fa9d61ffb419d93e71f6e305171baa895abdebc9f09cc4",
+      "mean": 809.6369654488103,
+      "ci95_halfwidth": 1.649628105111125,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "7c18c13c3a9d5adda9",
+      "run": "32feca92b48cfeb3260bb9954d6f65b053f75cb894578f8d3c9356f05dc90a8b",
+      "mean": 785.4469648681104,
+      "ci95_halfwidth": 0.36580136656488915,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "7c18c13c3a9d5adda9",
+      "run": "80d08ffb7aa6cdffd16bace06ccc97c5b79887e1e8be4752c8d4101d58f6fe81",
+      "mean": 785.569572667274,
+      "ci95_halfwidth": 0.3668964694541126,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "ebe82a014f2e81e426",
+      "run": "96239a6b197c0628e005c99658eed48b3053c30d0153541b4f4fa75a7bf92fb0",
+      "mean": 790.7334309924149,
+      "ci95_halfwidth": 1.6571712385831017,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "cc77c6c046db6c06b4",
+      "run": "50fdf0a724c780444fc5806911f1c770d0fc32d78d684c01e087d92f69407ea4",
+      "mean": 805.5580545240487,
+      "ci95_halfwidth": 1.5107728223102357,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "487aff22e26102a6fb",
+      "run": "37126322b9058b0772ca0a4ad42be99b19502ab80c285745aa3ce28ea49f49c9",
+      "mean": 808.5458540649735,
+      "ci95_halfwidth": 1.5254688014388962,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "44d3743aaff04d91fd",
+      "run": "bd956083617d188919a64fac85927cc04231c54f4dfb44483e69ad59f06c85d9",
+      "mean": 786.1749105579131,
+      "ci95_halfwidth": 1.6361681249515454,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "44d3743aaff04d91fd",
+      "run": "0ec2a0fedade8f0f73a48a425f81afdba759c784d46a51884bdeae58845861a7",
+      "mean": 784.9939591667508,
+      "ci95_halfwidth": 0.36738453949163347,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "44d3743aaff04d91fd",
+      "run": "3314210e9eb36c2d380039444c8ecd74b94d9f292d6243fe039b2a5c62158983",
+      "mean": 785.2573011504803,
+      "ci95_halfwidth": 0.36784026988412716,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "e491db56bdab97edb3",
+      "run": "bd88ba67cacc9335df2ca2c2bd36654796de0e18db4c863183b6cca0fc3ea065",
+      "mean": 753.9769396832787,
+      "ci95_halfwidth": 1.6338132934637233,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "f81898c56fd0b0cdd6",
+      "run": "66bd85c09c8753d9acedac21b4ceedfd0b52fd429466004ac42b31f0cec65635",
+      "mean": 751.4014696769252,
+      "ci95_halfwidth": 1.5609424949843407,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "84f7e3ce311264e42a",
+      "run": "811e32319b197cc5d86d69bc88668db7502846ba03b22a2a78f32cc75005499e",
+      "mean": 752.7865666515185,
+      "ci95_halfwidth": 1.6462748021555944,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "0de37debd536e886b3",
+      "run": "b1a413fe8f8b0660a94eedc348166424031064dea3b295a5cd433b8ee4412bd5",
+      "mean": 760.6672184743011,
+      "ci95_halfwidth": 1.5828591759947779,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "414da3a20eadeb7208",
+      "run": "f671d69618e88abdd37076e6c08b147b72be6f442753f923cc6b0309becf97b7",
+      "mean": 768.6595014977433,
+      "ci95_halfwidth": 1.6336832361423452,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "193985d34512405c87",
+      "run": "71e7f8a24fe96da4057e18b40b331e265a21ea01199a1a9c0772cf93c5c30cf2",
+      "mean": 767.4064934948574,
+      "ci95_halfwidth": 1.5339765347054897,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "83c0db455b16f2c80f",
+      "run": "bbca5b2b88f58f091cd0633498ddb969eff2c5c3bbd90fdc842fac57fa3a0c00",
+      "mean": 770.1955376677785,
+      "ci95_halfwidth": 1.62797536996637,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "6072a2de7bfda84ff8",
+      "run": "bf384d3649e0c62250bd2ebbf5888c91189bea947128445cedc4de939fa51ae7",
+      "mean": 769.889094669217,
+      "ci95_halfwidth": 1.699053651875691,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "ce7055532207d2eca6",
+      "run": "65437c61b3133de7a9ac1a4e4910198da3917f60f08e9a5427fa1db99f4fa9e2",
+      "mean": 767.4310953257614,
+      "ci95_halfwidth": 1.6458415961269706,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "182b474ccf44ef7cb9",
+      "run": "95881ac7fd0d58f18aa0e9c9d6e096b80fc3f445246f4377c7cb68e0dbdffd1f",
+      "mean": 765.4359328936158,
+      "ci95_halfwidth": 1.6171726191857971,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "df5b44b830cab9b57b",
+      "run": "85b9ff8705d7d8b191ccb44c33582213ac18c571d99277cda62946d55dd41033",
+      "mean": 750.1939696453414,
+      "ci95_halfwidth": 1.5905297582902347,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "7aed5524c8063e2087",
+      "run": "bc3b60b759ec90a00d9fe9261b76a05b98f74fc41fc62f4d6fae2ba52c1ceffa",
+      "mean": 737.6342435521476,
+      "ci95_halfwidth": 1.6069516190190392,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "491acf181ecbf4bec7",
+      "run": "0fe0100befb45e28db7082af15aea76b4db283e386a0ea941283633c5d2f7b00",
+      "mean": 759.8809426055927,
+      "ci95_halfwidth": 1.622809609125686,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "7d21ce988f4c94fb1a",
+      "run": "c66b59146d9e949430319aa807de86a7ee7e4b3e4de5dde47fe1b2179da0c5f0",
+      "mean": 762.3001092658949,
+      "ci95_halfwidth": 1.623545181021247,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "043155f8b9e1c2f4f9",
+      "run": "dd397c299b1d685811b036036d53863315be1517885e53d23c41ce1c47fdc2ec",
+      "mean": 758.6595576817966,
+      "ci95_halfwidth": 1.7327944711289387,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "0ae8b7a7233cea2309",
+      "run": "57aea1621d211a89ef4799ef578ff779a2a3781cfb4274561ce88b9c459b9e52",
+      "mean": 768.0237181308579,
+      "ci95_halfwidth": 1.5278576288237264,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "d948578a3252f4737b",
+      "run": "6dd76cbec377cba0e1245cc6b7e2f94c2f345cf950dd4990fe9f1d3297d4b1de",
+      "mean": 746.9679600642266,
+      "ci95_halfwidth": 1.594249579811684,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "cde5005b37e34c97cb",
+      "run": "0e4744efedf746e3a5afb2be2dc5f11d2ff22f013a2dba5d3318521c03e377c6",
+      "mean": 757.3287615696509,
+      "ci95_halfwidth": 1.4518341584894772,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "b3eaf535a4c7f58087",
+      "run": "a3db5560aad3237e5c37b3309412de9d71a9ae98ba7281f5e8d39ac3d981ec86",
+      "mean": 760.5843209981973,
+      "ci95_halfwidth": 1.4975994959342875,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "695f4313fa3d302003",
+      "run": "b040360ddc2d725bbd462725e34c4080e0ff21639143625defd9e950ccdba470",
+      "mean": 743.2345730612424,
+      "ci95_halfwidth": 1.5729392676966825,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "ad7f92a2d6c27a1857",
+      "run": "e45552098aeef2b54a1c93bef47b5cdc1ff12f1710e63bc7c0c924a211b8bd0b",
+      "mean": 732.309986355272,
+      "ci95_halfwidth": 1.5313885228431792,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "63b4e19fcf5991a15e",
+      "run": "e809d2bbf7a260c692c38803cd258f90dd4455bb7f470d0213bf088216732ee4",
+      "mean": 772.5266448095715,
+      "ci95_halfwidth": 1.54520986397698,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "a80df13a92bce84d78",
+      "run": "8f5e4ab8361ae52b64acb4e8273bd3eaeeaaa3f6dcd91a6f057670b0930fb7a4",
+      "mean": 772.8039110975278,
+      "ci95_halfwidth": 1.5212913252112652,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "f1dd0adfa620b1cac0",
+      "run": "d7addf5bc096693ac239dee1ff6e4b93ec7a18160c4ee42ebe7f72990c3c8aaa",
+      "mean": 771.1164470697611,
+      "ci95_halfwidth": 1.5377520696468057,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "ee9387069294c96936",
+      "run": "26a41759af32766935b76eceab0353df2d8f5cd85219e9ae4f6770b61446960c",
+      "mean": 786.009341087583,
+      "ci95_halfwidth": 1.610774138625208,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "407c959a2be19ab932",
+      "run": "0eae61082570f861e2bfb0b250c116dcf702c23b7c0f1283dce90f91fc6b3026",
+      "mean": 788.5975918876998,
+      "ci95_halfwidth": 1.5639355344177501,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "3c3b7bedd3e847f091",
+      "run": "ad85827a34ad3997fc3f6e30c9a4398ac9e403fd3783503a3629c59c1a4695dd",
+      "mean": 731.63003736315,
+      "ci95_halfwidth": 1.4648886730056652,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "086e09a2f6ed56ea2e",
+      "run": "c6dcd08536c9b3bd86d522fe8a09f087f8372d4fe9f6d1203efaccb84d8cf0ce",
+      "mean": 787.4236649569891,
+      "ci95_halfwidth": 1.570950652272407,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "8f5eacfe3acd4b11f2",
+      "run": "6f24c4ac792e8349fc50cdae8c93c598659c90e3018faa3b60e0bf02f8df69ce",
+      "mean": 774.5288093489414,
+      "ci95_halfwidth": 1.6873278176746624,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "441bfa1bf3fdaa5f01",
+      "run": "546dd31e3098407f28c8acc9ae6820fa3ced56fdc041d51b60f62ee8d90646fb",
+      "mean": 789.3600387179401,
+      "ci95_halfwidth": 1.5668577657548772,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "47fbbb7d7f948e2899",
+      "run": "f2cfa6cd66f6f6c09b7188f2b760955142a8d877dea4f60891db066f32abea9c",
+      "mean": 788.9310314935597,
+      "ci95_halfwidth": 1.6291596746077792,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "5de815e7c4f62035e1",
+      "run": "c6b6a5c7780e4242390c810f9e251803dffb74544d278b4e71d373de1b19ff0a",
+      "mean": 787.2708100171394,
+      "ci95_halfwidth": 1.5464393741693427,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "e7173c394509711e98",
+      "run": "930548bf7e14b765d9bc3b38f1f094ded86430145ecd7100c12858ad7949f401",
+      "mean": 784.8764618328958,
+      "ci95_halfwidth": 1.5546029032185171,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "88cb218f69e3a1df7c",
+      "run": "9a6c48bafdc89adbc29823e88fd10512b466a7ec3dbe893df4075c1fada54088",
+      "mean": 770.0722441590749,
+      "ci95_halfwidth": 1.528936341365509,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "1c2efe86450612a0db",
+      "run": "4b47a30ca87d7b71d3dce90968e85a697c5c5b83dffd4b730e1cbf201ced7f59",
+      "mean": 761.5184669747916,
+      "ci95_halfwidth": 1.4813918343803918,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "012d2f22df6a17f2dc",
+      "run": "415aa102709570d9601ad8c415cc889676c4f66daa089bc610b45deee59d248a",
+      "mean": 778.9446738196032,
+      "ci95_halfwidth": 1.5515795318064984,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "1f6797e23cfc0cab9a",
+      "run": "9aaf36de87691929cb586e8eb5a2a19280baf42317081b5e4cf9a2e3811c5b44",
+      "mean": 781.4476984499736,
+      "ci95_halfwidth": 1.5536548852861314,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "73ffd998992a7fbe6d",
+      "run": "c1988604a9d5b69035a6273ce54fc63dd5e4d285e2ee577b9ab277783a293ac6",
+      "mean": 762.6032512037011,
+      "ci95_halfwidth": 1.574910582343422,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "b4bf66575cc6da56dd",
+      "run": "0aab1e6418fc8014eec94120664437db6e09b6ff2b69f1f240f3876b90dcb693",
+      "mean": 779.3755276671341,
+      "ci95_halfwidth": 1.469632240983727,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "8ae41b94c6e9628c0d",
+      "run": "972659c7293218b5f99445cebbbd948cb8a9e5314f7f9e3f276d31542b526549",
+      "mean": 782.696036865304,
+      "ci95_halfwidth": 1.4736143887333641,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "8755b33b9e9588f707",
+      "run": "baabb7fac6aaca2ad2c20e00527a741cc2fdf84d062aa97a73693e11e125b9ba",
+      "mean": 757.2444286823774,
+      "ci95_halfwidth": 1.5533488878386918,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-rear-180",
+      "candidate": "3c60f98427be2dc928",
+      "run": "c749df69e4ae117196ba85363db8ccfe880920ee3301b2f207b26d02a86a1051",
+      "mean": 753.168181965622,
+      "ci95_halfwidth": 1.4696847131146598,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-sustain-120",
+      "candidate": "c7fa42db77124428bf",
+      "run": "8e9d9d1bd8d3502ef7e12b8d91dab107a5b7487de1398e840f03715aac555f99",
+      "mean": 829.9720171523875,
+      "ci95_halfwidth": 2.1254531996595083,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-sustain-120",
+      "candidate": "0cb35815526027cc28",
+      "run": "3b959bc51b86eb41919005453d2b9606079dbb770c646deb17b1a52238a6743f",
+      "mean": 828.906535923607,
+      "ci95_halfwidth": 2.2090490274291,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-sustain-120",
+      "candidate": "882a96f9f0809ccad0",
+      "run": "4e0da88bca4c78c9bc200c142704c16b40afd0fa50d8f85b41651fbc4b587816",
+      "mean": 815.0343458313096,
+      "ci95_halfwidth": 2.247887462406947,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-sustain-120",
+      "candidate": "efc5dd1697caff5dda",
+      "run": "3c299bdd3c70a0fd9bd5e2bdb18bae29e1ce8afd074a47577066def60c3e1496",
+      "mean": 814.0157656840704,
+      "ci95_halfwidth": 2.31359486154673,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-sustain-120",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "c25d57a5755d0d6864e564a941b5580e72d4f66781a32ab6c690f1a09e192b7f",
+      "mean": 828.0483890274062,
+      "ci95_halfwidth": 2.0160385918307933,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-sustain-120",
+      "candidate": "76e650fd760fea223e",
+      "run": "560bb3fd3d468a87ce03238d1e27b4dafffa3324f05835d7a2feda8078ebb8d6",
+      "mean": 827.1431319424436,
+      "ci95_halfwidth": 2.1009615892909363,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-sustain-300",
+      "candidate": "c7fa42db77124428bf",
+      "run": "84889a062361b5e731995b17003980136cd422e50da477ec1272083b532cdeee",
+      "mean": 812.5377939333187,
+      "ci95_halfwidth": 1.3462779487177658,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-sustain-300",
+      "candidate": "0cb35815526027cc28",
+      "run": "76f21f07606c5242f6053794055358b1e202e753ce1e1dd6fb2b1cb530e58535",
+      "mean": 812.4694590345741,
+      "ci95_halfwidth": 1.404615732870875,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-sustain-300",
+      "candidate": "882a96f9f0809ccad0",
+      "run": "3c8bdba22c3633a12c2f8577c2162d14e68c117ea246e3d42b6576ee1964360c",
+      "mean": 797.7415472477771,
+      "ci95_halfwidth": 1.4009454008151259,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-sustain-300",
+      "candidate": "efc5dd1697caff5dda",
+      "run": "fd3c64e32f877d3bc2521802a4b11934c19321a7bfeeaaf6db61487bdb0f1326",
+      "mean": 797.7152495835843,
+      "ci95_halfwidth": 1.4522638889952764,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-sustain-300",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "b9ed6332aad4abf567e805585b1a19ac0f0bd46812dbf06c7181b8663818f233",
+      "mean": 812.8336464468276,
+      "ci95_halfwidth": 1.2770292585323062,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-sustain-300",
+      "candidate": "76e650fd760fea223e",
+      "run": "b9421dd49acb15a699db30dbaf78c9c85d282c8f420fa3906da3df54064ef254",
+      "mean": 812.8280408783934,
+      "ci95_halfwidth": 1.3377178347704397,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-undead-180",
+      "candidate": "c7fa42db77124428bf",
+      "run": "39ffe0c0872e7c0f94e1c948e40214e86e127adf7ecd15f22115e51d1e20f34f",
+      "mean": 823.3644455309625,
+      "ci95_halfwidth": 1.7497452699257674,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-undead-180",
+      "candidate": "3131ea0b51b2b42dd4",
+      "run": "879e87c495ff9e3014ae855d28519ae53208a9341e1f13ba1ed3f72e2210683f",
+      "mean": 823.3094565543481,
+      "ci95_halfwidth": 0.3863530645904449,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-undead-180",
+      "candidate": "3131ea0b51b2b42dd4",
+      "run": "e9bd437854d02752abcea5cc7aacd9ba09cebc4ed5c3c7d229d6e5f56337a556",
+      "mean": 823.5428348306438,
+      "ci95_halfwidth": 0.3878416606709753,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-undead-180",
+      "candidate": "35cb4dde5c53c7cb1b",
+      "run": "0aee603b1a7da060dabd3b42ffce4f6a0e3eb794cdad5a641ffdf49055cce857",
+      "mean": 807.8720388115922,
+      "ci95_halfwidth": 0.38241292004410476,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-undead-180",
+      "candidate": "35cb4dde5c53c7cb1b",
+      "run": "085e173fdf7700f77d5a71afa1b76de63f7366795266cd23ea1dcd536368612e",
+      "mean": 808.0684269905671,
+      "ci95_halfwidth": 0.383727451462424,
+      "seed": 710005,
+      "iterations": 20000
+    },
+    {
+      "context": "raid-undead-180",
+      "candidate": "a4c3ac758117a9e1a6",
+      "run": "2e171129d0e55cab849fdd6c74df505874c79bac8a43e809394751512175f5da",
+      "mean": 825.0360682112798,
+      "ci95_halfwidth": 1.673237091025938,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-undead-180",
+      "candidate": "150486d65f9f0eabe4",
+      "run": "2e171129d0e55cab849fdd6c74df505874c79bac8a43e809394751512175f5da",
+      "mean": 825.0360682112798,
+      "ci95_halfwidth": 1.673237091025938,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-undead-180",
+      "candidate": "fe74688507d66f4193",
+      "run": "a5d114dcadaa89354ce30af2db97cae67ac906cbb64052a9e0752ffaf6bcec7c",
+      "mean": 797.77869902369,
+      "ci95_halfwidth": 1.6121982931046095,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "context": "raid-undead-180",
+      "candidate": "7a6720015909a42b4e",
+      "run": "a961e84ee9bb189e49c1aa58add4ecde001f6b420ad730d1649cfe30ba823b50",
+      "mean": 809.6369654488103,
+      "ci95_halfwidth": 1.649628105111125,
+      "seed": 510005,
+      "iterations": 1000
+    }
+  ],
+  "candidates": {
+    "03d9184fa55e21a54d": {
+      "family": "devilsaur",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "02f181ec6cd14ee492": {
+      "family": "devilsaur",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "9a9b0741bd40768e4a": {
+      "family": "devilsaur",
+      "build": "050022-53200032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "3803e6a6954f214ceb": {
+      "family": "devilsaur",
+      "build": "050022-53200032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "462558fb9aeca24c6e": {
+      "family": "devilsaur",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "6656e820d5c34cc26f": {
+      "family": "devilsaur",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "c83dbc2c1bccfa4463": {
+      "family": "devilsaur",
+      "build": "050022-55000232023010125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "4e897360cc13ad91b8": {
+      "family": "devilsaur",
+      "build": "050022-55000232023010125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "f52405102f27c0d62d": {
+      "family": "dungeon",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "1d7c28710c67428cd8": {
+      "family": "dungeon",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "69e20e935a31f83d9c": {
+      "family": "dungeon",
+      "build": "050022-53200032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "aee81b4fd1a6d6864a": {
+      "family": "dungeon",
+      "build": "050022-53200032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "2625d862229fecd13c": {
+      "family": "dungeon",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "2d6b9d2320e8db04c0": {
+      "family": "dungeon",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "059c5fc0ecefa44cf9": {
+      "family": "dungeon",
+      "build": "050022-55000232023010125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "aec6ca407ffa507f3d": {
+      "family": "dungeon",
+      "build": "050022-55000232023010125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "4cb38244cdc03272d1": {
+      "family": "easy",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "97947eb04435eca9fe": {
+      "family": "easy",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "805460f0acac370ae1": {
+      "family": "easy",
+      "build": "050022-53200032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "f3e600d033f48bee53": {
+      "family": "easy",
+      "build": "050022-53200032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "6d3caf44adf9afc76f": {
+      "family": "easy",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "ce26c5103f98123031": {
+      "family": "easy",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "292e2bbf471874fbce": {
+      "family": "easy",
+      "build": "050022-55000232023010125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "b1ec972c5276548253": {
+      "family": "easy",
+      "build": "050022-55000232023010125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "2f9cc298a416a6e814": {
+      "family": "hit",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "762609c46531d95cef": {
+      "family": "hit",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "54c0eb25dbeaf38f87": {
+      "family": "hit",
+      "build": "050022-53200032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "14867eb345cb1bf7a3": {
+      "family": "hit",
+      "build": "050022-53200032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "63c80f6857dc181ab6": {
+      "family": "hit",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "af13c0f57cf1585cf5": {
+      "family": "hit",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "af8c7468329bc57a4b": {
+      "family": "hit",
+      "build": "050022-55000232023010125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "a85ec51a0bb815f599": {
+      "family": "hit",
+      "build": "050022-55000232023010125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "40b7c560089b0bb860": {
+      "family": "nodmf",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "d72c39cd1c0880182c": {
+      "family": "nodmf",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "e12c77caff7d8f5b9d": {
+      "family": "nodmf",
+      "build": "050022-53200032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "97e49104ddf725584f": {
+      "family": "nodmf",
+      "build": "050022-53200032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "9ca551df64caafed92": {
+      "family": "nodmf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "adb86b19f98ed118e7": {
+      "family": "nodmf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "5e199b0736944ce8b8": {
+      "family": "nodmf",
+      "build": "050022-55000232023010125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "ec45ccee0d614ba343": {
+      "family": "nodmf",
+      "build": "050022-55000232023010125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "0c4d449fe27d4f3c75": {
+      "family": "optional",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "c2cd22d8e912d4bc00": {
+      "family": "optional",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "f1383b635dbdb42af9": {
+      "family": "optional",
+      "build": "050022-53200032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "a019d88c088331db6b": {
+      "family": "optional",
+      "build": "050022-53200032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "c7fa42db77124428bf": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "a4c3ac758117a9e1a6": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "cc77c6c046db6c06b4": {
+      "family": "optional",
+      "build": "050022-55000232023010125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "487aff22e26102a6fb": {
+      "family": "optional",
+      "build": "050022-55000232023010125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "e491db56bdab97edb3": {
+      "family": "storm",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "f81898c56fd0b0cdd6": {
+      "family": "storm",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "414da3a20eadeb7208": {
+      "family": "storm",
+      "build": "050022-53200032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "193985d34512405c87": {
+      "family": "storm",
+      "build": "050022-53200032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "83c0db455b16f2c80f": {
+      "family": "storm",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "0ae8b7a7233cea2309": {
+      "family": "storm",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "cde5005b37e34c97cb": {
+      "family": "storm",
+      "build": "050022-55000232023010125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "b3eaf535a4c7f58087": {
+      "family": "storm",
+      "build": "050022-55000232023010125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "63b4e19fcf5991a15e": {
+      "family": "wolf",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "a80df13a92bce84d78": {
+      "family": "wolf",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "ee9387069294c96936": {
+      "family": "wolf",
+      "build": "050022-53200032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "407c959a2be19ab932": {
+      "family": "wolf",
+      "build": "050022-53200032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "086e09a2f6ed56ea2e": {
+      "family": "wolf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "441bfa1bf3fdaa5f01": {
+      "family": "wolf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "b4bf66575cc6da56dd": {
+      "family": "wolf",
+      "build": "050022-55000232023010125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "8ae41b94c6e9628c0d": {
+      "family": "wolf",
+      "build": "050022-55000232023010125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "7049e992c6918c8e84": {
+      "family": "devilsaur",
+      "build": "05002-55000232023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "46c2efe57e82061e7b": {
+      "family": "devilsaur",
+      "build": "050021-55100131023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "16d5a1d9ab858e12ca": {
+      "family": "devilsaur",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bite-cycle",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "a8312ed2b98ec2117f": {
+      "family": "devilsaur",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1900,
+      "swaps": []
+    },
+    "300640bf3808d8954f": {
+      "family": "devilsaur",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 2646,
+      "swaps": []
+    },
+    "35a3cb58410d89baa4": {
+      "family": "devilsaur",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 8215,
+      "swaps": []
+    },
+    "f46e9985a49b9b1ea4": {
+      "family": "devilsaur",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 8721,
+      "swaps": []
+    },
+    "c4819dd2d772694fa7": {
+      "family": "devilsaur",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 12776,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "9e6ad642108ef07115": {
+      "family": "devilsaur",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 18725,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "4a3b9a1a258c0a44e6": {
+      "family": "devilsaur",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 22314,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "0ab310e76a21630ff9": {
+      "family": "devilsaur",
+      "build": "050022-55000032023012125001-055",
+      "apl": "clearcast",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "1391f307567c14e258": {
+      "family": "devilsaur",
+      "build": "050022-55000302023012125001-055",
+      "apl": "claw",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "df793786f1b3e28453": {
+      "family": "devilsaur",
+      "build": "050122-55001022023012025001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "dae8ffb90754080985": {
+      "family": "dungeon",
+      "build": "05002-55000232023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "e82e3913f69953af38": {
+      "family": "dungeon",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bite-cycle",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "918fd5141016699c68": {
+      "family": "dungeon",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1900,
+      "swaps": []
+    },
+    "e1a9e82414374499a6": {
+      "family": "dungeon",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 2646,
+      "swaps": []
+    },
+    "5ce35bfd173b86aab6": {
+      "family": "dungeon",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 8215,
+      "swaps": []
+    },
+    "d0a289da1041b36e64": {
+      "family": "dungeon",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 8721,
+      "swaps": []
+    },
+    "91320e597b39634d8b": {
+      "family": "dungeon",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 12776,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "e7f907ddead7060c85": {
+      "family": "dungeon",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 18725,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "ef58417e4bdff91e9f": {
+      "family": "dungeon",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 22314,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "a6f01b5972662688a9": {
+      "family": "dungeon",
+      "build": "050022-55000032023012125001-055",
+      "apl": "clearcast",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "d9422debf0a894ca08": {
+      "family": "dungeon",
+      "build": "050022-55000302023012125001-055",
+      "apl": "claw",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "bc959b0bcdcbbbdf92": {
+      "family": "dungeon",
+      "build": "050022-55010032023012125-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "93b5d0b2c94192f4d2": {
+      "family": "dungeon",
+      "build": "051011-5510003202301212501-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "2be0095e7ac15504c4": {
+      "family": "easy",
+      "build": "05002-55000232023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "be527ec3b365395aa4": {
+      "family": "easy",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bite-cycle",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "6cc1076bc3fa288cd7": {
+      "family": "easy",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1900,
+      "swaps": []
+    },
+    "232f7c3771148dee31": {
+      "family": "easy",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 2646,
+      "swaps": []
+    },
+    "3e01714e1eb8e2a4e7": {
+      "family": "easy",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 8215,
+      "swaps": []
+    },
+    "34f0538e3e66698fa9": {
+      "family": "easy",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 8721,
+      "swaps": []
+    },
+    "cf856c7352da99a8f6": {
+      "family": "easy",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 12776,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "7bdb85f4954c8fae2c": {
+      "family": "easy",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 18725,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "ccb6880f005eb4244f": {
+      "family": "easy",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 22314,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "c26a130e19f65c8951": {
+      "family": "easy",
+      "build": "050022-55000032023012125001-055",
+      "apl": "clearcast",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "d4d5495761efd4f5da": {
+      "family": "easy",
+      "build": "050022-55000302023012125001-055",
+      "apl": "claw",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "06ad6a463a8acd711a": {
+      "family": "easy",
+      "build": "05011-55000222023012125001-155",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "bbe29148c0927363d7": {
+      "family": "easy",
+      "build": "05012201-55000032023012124-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "64f5b1d9927cfee9b5": {
+      "family": "hit",
+      "build": "05001-55000032123012115001-05512",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "e6782f76acf8e35713": {
+      "family": "hit",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bite-cycle",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "66cb1b5b78a930bdb9": {
+      "family": "hit",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1900,
+      "swaps": []
+    },
+    "1aa4087a73962de83e": {
+      "family": "hit",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 2646,
+      "swaps": []
+    },
+    "809514004e88763e28": {
+      "family": "hit",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 8215,
+      "swaps": []
+    },
+    "d44de5f8787bca0bc0": {
+      "family": "hit",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 8721,
+      "swaps": []
+    },
+    "5a0178e1d14bea4859": {
+      "family": "hit",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 12776,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "f1bb24ad716f69132e": {
+      "family": "hit",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 18725,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "e68380313c2fff1e00": {
+      "family": "hit",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 22314,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "eae7cd2051604a08af": {
+      "family": "hit",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "clearcast",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "95eaf88a2005b41d22": {
+      "family": "hit",
+      "build": "05002-55000232023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "2d51284b11723a0467": {
+      "family": "hit",
+      "build": "050022-55000302023012125001-055",
+      "apl": "claw",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "a24c1ff20f33e449f4": {
+      "family": "hit",
+      "build": "051011-55100032023012115001-05402",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "cca12dbe44b6984af6": {
+      "family": "nodmf",
+      "build": "05002-55000232023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "c7115c3f431fbfd003": {
+      "family": "nodmf",
+      "build": "050021-55000032023012125011-154",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "49d6b49081574f690d": {
+      "family": "nodmf",
+      "build": "050021-55001022023012125001-05501",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "68d04d5fb00b0e5721": {
+      "family": "nodmf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bite-cycle",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "fe670ce51acec55771": {
+      "family": "nodmf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1900,
+      "swaps": []
+    },
+    "98ea9f81b1d9547845": {
+      "family": "nodmf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 2646,
+      "swaps": []
+    },
+    "61effe49c0b70ef215": {
+      "family": "nodmf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 8215,
+      "swaps": []
+    },
+    "cdfedebdf1f51ea440": {
+      "family": "nodmf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 8721,
+      "swaps": []
+    },
+    "2cbba7dea83fe287c3": {
+      "family": "nodmf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 12776,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "9bfe9b579427513d1d": {
+      "family": "nodmf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 18725,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "a792d3976e13e42542": {
+      "family": "nodmf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 22314,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "45b8cb5301506010da": {
+      "family": "nodmf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "clearcast",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "c9342566d664e1bf8a": {
+      "family": "nodmf",
+      "build": "050022-55000302023012125001-055",
+      "apl": "claw",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "23067663459c2bf232": {
+      "family": "optional",
+      "build": "050011-55000232023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "8f416dc0afaa43a15a": {
+      "family": "optional",
+      "build": "050012-55110022023012125-0551",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "7da0d20152570fb8a4": {
+      "family": "optional",
+      "build": "05002-55000232023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "882a96f9f0809ccad0": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bite-cycle",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "76e650fd760fea223e": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1900,
+      "swaps": []
+    },
+    "67817e0bfc31e87334": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 2646,
+      "swaps": []
+    },
+    "3fd1fa6fd099c709da": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 8215,
+      "swaps": []
+    },
+    "48d3bd15e54ce55dcf": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 8721,
+      "swaps": []
+    },
+    "d48764448526d18ae8": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 12776,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "19fb73d2b83a67e094": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 18725,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "7a6720015909a42b4e": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 22314,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "ebe82a014f2e81e426": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "clearcast",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "44d3743aaff04d91fd": {
+      "family": "optional",
+      "build": "050022-55000302023012125001-055",
+      "apl": "claw",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "84f7e3ce311264e42a": {
+      "family": "storm",
+      "build": "05002-55000232023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "0de37debd536e886b3": {
+      "family": "storm",
+      "build": "050021-55000032023012125001-05501",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "6072a2de7bfda84ff8": {
+      "family": "storm",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1900,
+      "swaps": []
+    },
+    "ce7055532207d2eca6": {
+      "family": "storm",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 2646,
+      "swaps": []
+    },
+    "182b474ccf44ef7cb9": {
+      "family": "storm",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 8215,
+      "swaps": []
+    },
+    "df5b44b830cab9b57b": {
+      "family": "storm",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 8721,
+      "swaps": []
+    },
+    "7aed5524c8063e2087": {
+      "family": "storm",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 12776,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "491acf181ecbf4bec7": {
+      "family": "storm",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 18725,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "7d21ce988f4c94fb1a": {
+      "family": "storm",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 22314,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "043155f8b9e1c2f4f9": {
+      "family": "storm",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bite-cycle",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "d948578a3252f4737b": {
+      "family": "storm",
+      "build": "050022-55000032023012125001-055",
+      "apl": "clearcast",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "695f4313fa3d302003": {
+      "family": "storm",
+      "build": "050022-55000302023012125001-055",
+      "apl": "claw",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "ad7f92a2d6c27a1857": {
+      "family": "storm",
+      "build": "052021-55000032123012124001-054",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "f1dd0adfa620b1cac0": {
+      "family": "wolf",
+      "build": "05002-55000232023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "3c3b7bedd3e847f091": {
+      "family": "wolf",
+      "build": "050022-55000022023112124101-05401",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "8f5eacfe3acd4b11f2": {
+      "family": "wolf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bite-cycle",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "47fbbb7d7f948e2899": {
+      "family": "wolf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1900,
+      "swaps": []
+    },
+    "5de815e7c4f62035e1": {
+      "family": "wolf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 2646,
+      "swaps": []
+    },
+    "e7173c394509711e98": {
+      "family": "wolf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 8215,
+      "swaps": []
+    },
+    "88cb218f69e3a1df7c": {
+      "family": "wolf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 8721,
+      "swaps": []
+    },
+    "1c2efe86450612a0db": {
+      "family": "wolf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 12776,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "012d2f22df6a17f2dc": {
+      "family": "wolf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 18725,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "1f6797e23cfc0cab9a": {
+      "family": "wolf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 22314,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "73ffd998992a7fbe6d": {
+      "family": "wolf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "clearcast",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "8755b33b9e9588f707": {
+      "family": "wolf",
+      "build": "050022-55000302023012125001-055",
+      "apl": "claw",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "3c60f98427be2dc928": {
+      "family": "wolf",
+      "build": "051012-55001032023012025001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "1b925cbb01703da1e5": {
+      "family": "optional",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bite-cycle",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "eb829ed57e7be783b2": {
+      "family": "optional",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "claw",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "7c18c13c3a9d5adda9": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "claw",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "62795683f73746148b": {
+      "family": "optional",
+      "build": "050022-55000302023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "944cabf8c165c556f9": {
+      "family": "optional",
+      "build": "050022-55000302023012125001-055",
+      "apl": "bite-cycle",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "54b15c0a2e0b5160d5": {
+      "family": "optional",
+      "build": "050022-53200032023012125001-055",
+      "apl": "bite-cycle",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "0cb35815526027cc28": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1900,
+      "swaps": []
+    },
+    "efc5dd1697caff5dda": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bite-cycle",
+      "weapon": 0,
+      "enchant": 1900,
+      "swaps": []
+    },
+    "62867a4f46bb7a6c28": {
+      "family": "dungeon",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "multidot",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "60d606ab76ea4dcd69": {
+      "family": "dungeon",
+      "build": "050022-53200032023012125001-055",
+      "apl": "multidot",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "f61fd6733679b02602": {
+      "family": "dungeon",
+      "build": "050022-55000032023012125001-055",
+      "apl": "multidot",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "150486d65f9f0eabe4": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 18420,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "fe74688507d66f4193": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 18502,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "3131ea0b51b2b42dd4": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 18420,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "35cb4dde5c53c7cb1b": {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 22314,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "329bb2128d390a46f6": {
+      "family": "hit",
+      "build": "05002-55000232023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    "1dd996e009877a2414": {
+      "family": "optional",
+      "build": "05002-55000232023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    }
+  }
+}

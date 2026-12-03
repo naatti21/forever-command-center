@@ -1,0 +1,1534 @@
+{
+  "schema_version": 1,
+  "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+  "patch": "1.60.1",
+  "stage": "holdout",
+  "runs": 37,
+  "rows": [
+    {
+      "group": "frenzy",
+      "x_at_y0": {
+        "delta_dps": 10.73753642171792,
+        "ci95_halfwidth_dps": 0.23068979750110336,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": -4.325609999849803,
+            "wasted": 1.039450000039814,
+            "spent": -2.1125999999999294
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 12.033049999999989,
+            "wasted": 5.335699999999999,
+            "spent": 12.18225000000001
+          },
+          "ResourceTypeMana": {
+            "gained": -71.09378631576692,
+            "wasted": 0.752990002918267,
+            "spent": -72.58580000000075
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "3de654ef8ee7afaaafac038000104d84bd488becafba6cf568bf537caf93558e"
+          },
+          {
+            "coefficient": -1,
+            "id": "afe9ce605e37327e0b03e70e8525d55d5369023bb767bee95fc20573150e75da"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "y_at_x0": {
+        "delta_dps": 27.79380016380525,
+        "ci95_halfwidth_dps": 0.10921395409013121,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeMana": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "6ef27ede38b3fa1b41a2a0eedc2e6b6034e0195af2c75e8821713dacf16b1982"
+          },
+          {
+            "coefficient": -1,
+            "id": "afe9ce605e37327e0b03e70e8525d55d5369023bb767bee95fc20573150e75da"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "x_at_y1": {
+        "delta_dps": 13.315660773174326,
+        "ci95_halfwidth_dps": 0.2407463100841946,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": -4.688759999821741,
+            "wasted": 1.1287600000440623,
+            "spent": -2.18100000000004
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 13.570700000000002,
+            "wasted": 5.9053,
+            "spent": 13.711250000000007
+          },
+          "ResourceTypeMana": {
+            "gained": -72.13821268506945,
+            "wasted": 0.7731900031141947,
+            "spent": -77.74980000000141
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "923c7e6fc4e945ff0159c7fa3b0f3d4d7d8900ded6f6b3494732f4ef2ae3a367"
+          },
+          {
+            "coefficient": -1,
+            "id": "6ef27ede38b3fa1b41a2a0eedc2e6b6034e0195af2c75e8821713dacf16b1982"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "delta_dps": 2.578124351456406,
+      "ci95_halfwidth_dps": 0.1767858628183629,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": -0.3631499999719381,
+          "wasted": 0.08931000000424838,
+          "spent": -0.0684000000001106
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 1.5376500000000135,
+          "wasted": 0.5696000000000012,
+          "spent": 1.5289999999999964
+        },
+        "ResourceTypeMana": {
+          "gained": -1.0444263693025277,
+          "wasted": 0.020200000195927714,
+          "spent": -5.164000000000669
+        }
+      },
+      "runs": [
+        {
+          "coefficient": 1,
+          "id": "afe9ce605e37327e0b03e70e8525d55d5369023bb767bee95fc20573150e75da"
+        },
+        {
+          "coefficient": -1,
+          "id": "3de654ef8ee7afaaafac038000104d84bd488becafba6cf568bf537caf93558e"
+        },
+        {
+          "coefficient": -1,
+          "id": "6ef27ede38b3fa1b41a2a0eedc2e6b6034e0195af2c75e8821713dacf16b1982"
+        },
+        {
+          "coefficient": 1,
+          "id": "923c7e6fc4e945ff0159c7fa3b0f3d4d7d8900ded6f6b3494732f4ef2ae3a367"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    },
+    {
+      "group": "naturalist",
+      "x_at_y0": {
+        "delta_dps": 43.4864361104904,
+        "ci95_halfwidth_dps": 0.02052495492943987,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeMana": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "3de654ef8ee7afaaafac038000104d84bd488becafba6cf568bf537caf93558e"
+          },
+          {
+            "coefficient": -1,
+            "id": "d055348108772506d26a7e925303ad360abed08c9f78bd47dc5579c143431c83"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "y_at_x0": {
+        "delta_dps": 24.512173957396683,
+        "ci95_halfwidth_dps": 0.013744353535785642,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeMana": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "c544fe3c67bc53d3d5be35117262ff8632d572fb68477ebcfa6b7d69a1eb82dc"
+          },
+          {
+            "coefficient": -1,
+            "id": "d055348108772506d26a7e925303ad360abed08c9f78bd47dc5579c143431c83"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "x_at_y1": {
+        "delta_dps": 44.900599992647905,
+        "ci95_halfwidth_dps": 0.021139206427359947,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeMana": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "51d03898523095c5fbcaaa2a956f4286ee1f6f11e12a923c8e927ff47613c4d4"
+          },
+          {
+            "coefficient": -1,
+            "id": "c544fe3c67bc53d3d5be35117262ff8632d572fb68477ebcfa6b7d69a1eb82dc"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "delta_dps": 1.4141638821575029,
+      "ci95_halfwidth_dps": 0.0007929434732184059,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        }
+      },
+      "runs": [
+        {
+          "coefficient": 1,
+          "id": "d055348108772506d26a7e925303ad360abed08c9f78bd47dc5579c143431c83"
+        },
+        {
+          "coefficient": -1,
+          "id": "3de654ef8ee7afaaafac038000104d84bd488becafba6cf568bf537caf93558e"
+        },
+        {
+          "coefficient": -1,
+          "id": "c544fe3c67bc53d3d5be35117262ff8632d572fb68477ebcfa6b7d69a1eb82dc"
+        },
+        {
+          "coefficient": 1,
+          "id": "51d03898523095c5fbcaaa2a956f4286ee1f6f11e12a923c8e927ff47613c4d4"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    },
+    {
+      "group": "heart",
+      "x_at_y0": {
+        "delta_dps": 9.525620445190116,
+        "ci95_halfwidth_dps": 0.10579031728567691,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": -0.006215000042175234,
+            "wasted": -0.02689000001434394,
+            "spent": -0.20499999999992724
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0015999999999820602,
+            "wasted": 0.0029999999999983373,
+            "spent": 0.00945000000001528
+          },
+          "ResourceTypeMana": {
+            "gained": -342.63300476326185,
+            "wasted": -0.0006999935229430321,
+            "spent": -83.15619999999944
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "3de654ef8ee7afaaafac038000104d84bd488becafba6cf568bf537caf93558e"
+          },
+          {
+            "coefficient": -1,
+            "id": "eb23224ac334251d3d81cc50b424307069362170d5113dfe3fb2d502985b6f3a"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "y_at_x0": {
+        "delta_dps": 22.740180928943744,
+        "ci95_halfwidth_dps": 0.009608889355816715,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeMana": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "c45379378e36c5fc4a7ada2b1bdacca613f027ff25559de5fc599bfbbe8643df"
+          },
+          {
+            "coefficient": -1,
+            "id": "eb23224ac334251d3d81cc50b424307069362170d5113dfe3fb2d502985b6f3a"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "x_at_y1": {
+        "delta_dps": 11.003913523227638,
+        "ci95_halfwidth_dps": 0.10783295679927515,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": -0.006215000042175234,
+            "wasted": -0.02689000001434394,
+            "spent": -0.20499999999992724
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0015999999999820602,
+            "wasted": 0.0029999999999983373,
+            "spent": 0.00945000000001528
+          },
+          "ResourceTypeMana": {
+            "gained": -342.63300476326185,
+            "wasted": -0.0006999935229430321,
+            "spent": -83.15619999999944
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "93dc042adfc514edc0c68a50c4c67ae9b031289cdf70e79439447c15223832f2"
+          },
+          {
+            "coefficient": -1,
+            "id": "c45379378e36c5fc4a7ada2b1bdacca613f027ff25559de5fc599bfbbe8643df"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "delta_dps": 1.4782930780375207,
+      "ci95_halfwidth_dps": 0.0025308994232812157,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        }
+      },
+      "runs": [
+        {
+          "coefficient": 1,
+          "id": "eb23224ac334251d3d81cc50b424307069362170d5113dfe3fb2d502985b6f3a"
+        },
+        {
+          "coefficient": -1,
+          "id": "3de654ef8ee7afaaafac038000104d84bd488becafba6cf568bf537caf93558e"
+        },
+        {
+          "coefficient": -1,
+          "id": "c45379378e36c5fc4a7ada2b1bdacca613f027ff25559de5fc599bfbbe8643df"
+        },
+        {
+          "coefficient": 1,
+          "id": "93dc042adfc514edc0c68a50c4c67ae9b031289cdf70e79439447c15223832f2"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    },
+    {
+      "group": "rend",
+      "x_at_y0": {
+        "delta_dps": 0.0,
+        "ci95_halfwidth_dps": 0.0,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeMana": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "0b4ccd68d797bbaea768fc7b7cc05465a52d331bd69dfe9a5d45c8df2f7c3f36"
+          },
+          {
+            "coefficient": -1,
+            "id": "cad8f6536dfc94a30efaf679c0dae5c627f22bb4e3a0db7acb79d4f7f193876b"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "y_at_x0": {
+        "delta_dps": 17.486233084160503,
+        "ci95_halfwidth_dps": 0.013849083035584383,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeMana": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "eb6954c6f0755af80f22f6ef76f19bae33e7b93800717458a555ff57b47926ef"
+          },
+          {
+            "coefficient": -1,
+            "id": "cad8f6536dfc94a30efaf679c0dae5c627f22bb4e3a0db7acb79d4f7f193876b"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "x_at_y1": {
+        "delta_dps": 26.22934962624069,
+        "ci95_halfwidth_dps": 0.02077362455337657,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeMana": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "3211ec083754d8ecab4a3785d1278c974ed22c84a4d00f2d0237e9a25222c975"
+          },
+          {
+            "coefficient": -1,
+            "id": "eb6954c6f0755af80f22f6ef76f19bae33e7b93800717458a555ff57b47926ef"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "delta_dps": 26.22934962624069,
+      "ci95_halfwidth_dps": 0.02077362455337657,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        }
+      },
+      "runs": [
+        {
+          "coefficient": 1,
+          "id": "cad8f6536dfc94a30efaf679c0dae5c627f22bb4e3a0db7acb79d4f7f193876b"
+        },
+        {
+          "coefficient": -1,
+          "id": "0b4ccd68d797bbaea768fc7b7cc05465a52d331bd69dfe9a5d45c8df2f7c3f36"
+        },
+        {
+          "coefficient": -1,
+          "id": "eb6954c6f0755af80f22f6ef76f19bae33e7b93800717458a555ff57b47926ef"
+        },
+        {
+          "coefficient": 1,
+          "id": "3211ec083754d8ecab4a3785d1278c974ed22c84a4d00f2d0237e9a25222c975"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    },
+    {
+      "group": "feralheart",
+      "x_at_y0": {
+        "delta_dps": 4.3198813566580805,
+        "ci95_halfwidth_dps": 0.22093550694826347,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 24.352220000516354,
+            "wasted": 0.019659999988228094,
+            "spent": 24.66657500046449
+          },
+          "ResourceTypeComboPoints": {
+            "gained": -0.058049999999994384,
+            "wasted": 0.04209999999999958,
+            "spent": -0.06310000000000571
+          },
+          "ResourceTypeMana": {
+            "gained": 94.94552539204597,
+            "wasted": 6.544851879979973,
+            "spent": -69.05370000000221
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "1daa2e6b7ddb4f2284f9c5fdae569bc7534b7c5d3ee4bd2cffa874b0ff411de1"
+          },
+          {
+            "coefficient": -1,
+            "id": "1d649cc11db4f8c29707504b055f27d3c160eefa75d48c6ff1a0c2163315e7bd"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "y_at_x0": {
+        "delta_dps": -2.5407551707267935,
+        "ci95_halfwidth_dps": 0.15890647779221334,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.35127000045940804,
+            "wasted": -0.034190000035239976,
+            "spent": 0.15887500046483183
+          },
+          "ResourceTypeComboPoints": {
+            "gained": -0.1863000000000028,
+            "wasted": -0.1166999999999998,
+            "spent": -0.18020000000001346
+          },
+          "ResourceTypeMana": {
+            "gained": 106.45814429774691,
+            "wasted": 9.838447182769073,
+            "spent": -126.27480000000105
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "8594b5ff9cf81879a86bb21c42630170216927ffd62620a2515e60e659a4466c"
+          },
+          {
+            "coefficient": -1,
+            "id": "1d649cc11db4f8c29707504b055f27d3c160eefa75d48c6ff1a0c2163315e7bd"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "x_at_y1": {
+        "delta_dps": 13.533446348094527,
+        "ci95_halfwidth_dps": 0.24968420851594916,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 90.59048999995048,
+            "wasted": 1.1557099999977734,
+            "spent": 92.0977499999999
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 1.3098999999999847,
+            "wasted": 0.2727499999999985,
+            "spent": 1.3142500000000155
+          },
+          "ResourceTypeMana": {
+            "gained": -307.7957209936758,
+            "wasted": 1.6511400059743835,
+            "spent": -103.45319999999992
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "3de654ef8ee7afaaafac038000104d84bd488becafba6cf568bf537caf93558e"
+          },
+          {
+            "coefficient": -1,
+            "id": "8594b5ff9cf81879a86bb21c42630170216927ffd62620a2515e60e659a4466c"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "delta_dps": 9.213564991436447,
+      "ci95_halfwidth_dps": 0.2836126251461231,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": 66.23826999943412,
+          "wasted": 1.1360500000095453,
+          "spent": 67.43117499953541
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 1.3679499999999791,
+          "wasted": 0.2306499999999989,
+          "spent": 1.3773500000000212
+        },
+        "ResourceTypeMana": {
+          "gained": -402.74124638572175,
+          "wasted": -4.893711874005589,
+          "spent": -34.399499999997715
+        }
+      },
+      "runs": [
+        {
+          "coefficient": 1,
+          "id": "1d649cc11db4f8c29707504b055f27d3c160eefa75d48c6ff1a0c2163315e7bd"
+        },
+        {
+          "coefficient": -1,
+          "id": "1daa2e6b7ddb4f2284f9c5fdae569bc7534b7c5d3ee4bd2cffa874b0ff411de1"
+        },
+        {
+          "coefficient": -1,
+          "id": "8594b5ff9cf81879a86bb21c42630170216927ffd62620a2515e60e659a4466c"
+        },
+        {
+          "coefficient": 1,
+          "id": "3de654ef8ee7afaaafac038000104d84bd488becafba6cf568bf537caf93558e"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    },
+    {
+      "group": "devilsaur0",
+      "x_at_y0": {
+        "delta_dps": -7.271939372800383,
+        "ci95_halfwidth_dps": 0.05469561420177236,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": -0.268599999995331,
+            "wasted": 0.004079999999399675,
+            "spent": -0.24854999999979555
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.10600000000000875,
+            "wasted": 0.029450000000000642,
+            "spent": 0.10409999999998831
+          },
+          "ResourceTypeMana": {
+            "gained": -0.5247144218083122,
+            "wasted": 0.003050000031549871,
+            "spent": -0.4166000000004715
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "5750cef426220a0ab0bd13eb12a868f7688d94685194e2661bb0410e34341bb2"
+          },
+          {
+            "coefficient": -1,
+            "id": "3de654ef8ee7afaaafac038000104d84bd488becafba6cf568bf537caf93558e"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "y_at_x0": {
+        "delta_dps": -9.856878441599633,
+        "ci95_halfwidth_dps": 0.004228905906840732,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeMana": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "fc37b9c3b179b4660f6cef76486eb1d074736f5fbcca7e4873cd804c264d9025"
+          },
+          {
+            "coefficient": -1,
+            "id": "3de654ef8ee7afaaafac038000104d84bd488becafba6cf568bf537caf93558e"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "x_at_y1": {
+        "delta_dps": 1.5498577506495017,
+        "ci95_halfwidth_dps": 0.23970734059873638,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": -47.511270000085005,
+            "wasted": -0.15441000002553906,
+            "spent": -48.77970000000005
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.6237500000000153,
+            "wasted": 0.10625000000000107,
+            "spent": 0.6352499999999992
+          },
+          "ResourceTypeMana": {
+            "gained": -113.78565781788166,
+            "wasted": -0.042489994942599196,
+            "spent": -47.64439999999922
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "9bd5f048209dd4af26f0fd02b22de0d6fe882ee98843d1db8da525b99bb28fd6"
+          },
+          {
+            "coefficient": -1,
+            "id": "fc37b9c3b179b4660f6cef76486eb1d074736f5fbcca7e4873cd804c264d9025"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "delta_dps": 8.821797123449885,
+      "ci95_halfwidth_dps": 0.23733072612017736,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": -47.242670000089674,
+          "wasted": -0.15849000002493874,
+          "spent": -48.53115000000025
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 0.5177500000000066,
+          "wasted": 0.07680000000000042,
+          "spent": 0.5311500000000109
+        },
+        "ResourceTypeMana": {
+          "gained": -113.26094339607334,
+          "wasted": -0.04553999497414907,
+          "spent": -47.22779999999875
+        }
+      },
+      "runs": [
+        {
+          "coefficient": 1,
+          "id": "3de654ef8ee7afaaafac038000104d84bd488becafba6cf568bf537caf93558e"
+        },
+        {
+          "coefficient": -1,
+          "id": "5750cef426220a0ab0bd13eb12a868f7688d94685194e2661bb0410e34341bb2"
+        },
+        {
+          "coefficient": -1,
+          "id": "fc37b9c3b179b4660f6cef76486eb1d074736f5fbcca7e4873cd804c264d9025"
+        },
+        {
+          "coefficient": 1,
+          "id": "9bd5f048209dd4af26f0fd02b22de0d6fe882ee98843d1db8da525b99bb28fd6"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    },
+    {
+      "group": "devilsaur90",
+      "x_at_y0": {
+        "delta_dps": -7.337270929563775,
+        "ci95_halfwidth_dps": 0.057494495051266,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": -0.13260999999874912,
+            "wasted": 0.013449999997705575,
+            "spent": -0.16309999999975844
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.10159999999999059,
+            "wasted": 0.04135000000000133,
+            "spent": 0.10045000000000925
+          },
+          "ResourceTypeMana": {
+            "gained": -1.0785981845147035,
+            "wasted": 0.0003900000430689943,
+            "spent": -0.3698999999996886
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "fdb75101294796e314de3637ea0a33ced2988aea96ed83a10d4e38b9559211f6"
+          },
+          {
+            "coefficient": -1,
+            "id": "89bf14c710e79275493ba6398688a0dd0a524fd6ad00b22a0d24b7e674e93007"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "y_at_x0": {
+        "delta_dps": -9.98415131411984,
+        "ci95_halfwidth_dps": 0.004232819557066688,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeMana": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "9b36816ca6195b5e13d2f673c0471479343ad05840f9c828e356bd98735c5a66"
+          },
+          {
+            "coefficient": -1,
+            "id": "89bf14c710e79275493ba6398688a0dd0a524fd6ad00b22a0d24b7e674e93007"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "x_at_y1": {
+        "delta_dps": -7.858526624171474,
+        "ci95_halfwidth_dps": 0.057014817875343834,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": -0.13260999999874912,
+            "wasted": 0.013449999997705575,
+            "spent": -0.16309999999975844
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.10159999999999059,
+            "wasted": 0.04135000000000133,
+            "spent": 0.10045000000000925
+          },
+          "ResourceTypeMana": {
+            "gained": -1.0785981845147035,
+            "wasted": 0.0003900000430689943,
+            "spent": -0.3698999999996886
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "d0690c21995a1edff8ae7fdba429d8b7cb6ac2af5bca174843d5b0d3165a63a2"
+          },
+          {
+            "coefficient": -1,
+            "id": "9b36816ca6195b5e13d2f673c0471479343ad05840f9c828e356bd98735c5a66"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "delta_dps": -0.5212556946076989,
+      "ci95_halfwidth_dps": 0.000609905432135064,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        }
+      },
+      "runs": [
+        {
+          "coefficient": 1,
+          "id": "89bf14c710e79275493ba6398688a0dd0a524fd6ad00b22a0d24b7e674e93007"
+        },
+        {
+          "coefficient": -1,
+          "id": "fdb75101294796e314de3637ea0a33ced2988aea96ed83a10d4e38b9559211f6"
+        },
+        {
+          "coefficient": -1,
+          "id": "9b36816ca6195b5e13d2f673c0471479343ad05840f9c828e356bd98735c5a66"
+        },
+        {
+          "coefficient": 1,
+          "id": "d0690c21995a1edff8ae7fdba429d8b7cb6ac2af5bca174843d5b0d3165a63a2"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    },
+    {
+      "group": "power0",
+      "x_at_y0": {
+        "delta_dps": 0.0,
+        "ci95_halfwidth_dps": 0.0,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeMana": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "53258fe83b0765de1daed570a924c6e1622f8ab446c7e687be02c69ca59ffd60"
+          },
+          {
+            "coefficient": -1,
+            "id": "f9a53b9f55edf9be63ff88638a9092d9e60d85711b5c223e846a2ecf747c5d18"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "y_at_x0": {
+        "delta_dps": 0.0,
+        "ci95_halfwidth_dps": 0.0,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeMana": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "d06a617745bbb679b82eb73c677f7492226276109e752d60e8b32a6688798522"
+          },
+          {
+            "coefficient": -1,
+            "id": "f9a53b9f55edf9be63ff88638a9092d9e60d85711b5c223e846a2ecf747c5d18"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "x_at_y1": {
+        "delta_dps": 0.0,
+        "ci95_halfwidth_dps": 0.0,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeMana": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "e9fff1dceebfb7899caf32573a8707b9b6a2350353cfbb98996152c5f9aa6c9a"
+          },
+          {
+            "coefficient": -1,
+            "id": "d06a617745bbb679b82eb73c677f7492226276109e752d60e8b32a6688798522"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "delta_dps": 0.0,
+      "ci95_halfwidth_dps": 0.0,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0
+        }
+      },
+      "runs": [
+        {
+          "coefficient": 1,
+          "id": "f9a53b9f55edf9be63ff88638a9092d9e60d85711b5c223e846a2ecf747c5d18"
+        },
+        {
+          "coefficient": -1,
+          "id": "53258fe83b0765de1daed570a924c6e1622f8ab446c7e687be02c69ca59ffd60"
+        },
+        {
+          "coefficient": -1,
+          "id": "d06a617745bbb679b82eb73c677f7492226276109e752d60e8b32a6688798522"
+        },
+        {
+          "coefficient": 1,
+          "id": "e9fff1dceebfb7899caf32573a8707b9b6a2350353cfbb98996152c5f9aa6c9a"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    },
+    {
+      "group": "power1",
+      "x_at_y0": {
+        "delta_dps": 1.2663525179065764,
+        "ci95_halfwidth_dps": 0.09478990714693752,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": -0.010949999731110438,
+            "wasted": 0.0968700000179119,
+            "spent": 0.3719340001716773
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.16730000000001155,
+            "wasted": 0.05089999999999861,
+            "spent": 0.18189999999998463
+          },
+          "ResourceTypeMana": {
+            "gained": 7.085229586849891,
+            "wasted": -5.117613000038546e-10,
+            "spent": -5.095799999999144
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "89bf14c710e79275493ba6398688a0dd0a524fd6ad00b22a0d24b7e674e93007"
+          },
+          {
+            "coefficient": -1,
+            "id": "10fd8659728f882f680ad45b3d3deb4e3a16caecf3d75946645006e390f529ad"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "y_at_x0": {
+        "delta_dps": 2.5318461602310776,
+        "ci95_halfwidth_dps": 0.1051349000893161,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 1.5439200000409983,
+            "wasted": 0.04579999995884698,
+            "spent": 1.0596340001716271
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.18304999999999438,
+            "wasted": 0.049300000000000566,
+            "spent": 0.18489999999999895
+          },
+          "ResourceTypeMana": {
+            "gained": -1994.3616266257886,
+            "wasted": 265.96889003372337,
+            "spent": -3502.2102999655035
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "bc5ff06f65074f3ba2eee759cb1d70c4bac2f1e49af573936df68eaefab32c98"
+          },
+          {
+            "coefficient": -1,
+            "id": "10fd8659728f882f680ad45b3d3deb4e3a16caecf3d75946645006e390f529ad"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "x_at_y1": {
+        "delta_dps": 0.0,
+        "ci95_halfwidth_dps": 0.0,
+        "resource_delta_per_fight": {
+          "ResourceTypeEnergy": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeComboPoints": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          },
+          "ResourceTypeMana": {
+            "gained": 0.0,
+            "wasted": 0.0,
+            "spent": 0.0
+          }
+        },
+        "runs": [
+          {
+            "coefficient": 1,
+            "id": "319e17148129684be6283153784b18aa6e4189c39e2ea13a916344a3bfae184d"
+          },
+          {
+            "coefficient": -1,
+            "id": "bc5ff06f65074f3ba2eee759cb1d70c4bac2f1e49af573936df68eaefab32c98"
+          }
+        ],
+        "iterations": 20000,
+        "seed": "535005"
+      },
+      "delta_dps": -1.2663525179065764,
+      "ci95_halfwidth_dps": 0.09478990714693752,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": 0.010949999731110438,
+          "wasted": -0.0968700000179119,
+          "spent": -0.3719340001716773
+        },
+        "ResourceTypeComboPoints": {
+          "gained": -0.16730000000001155,
+          "wasted": -0.05089999999999861,
+          "spent": -0.18189999999998463
+        },
+        "ResourceTypeMana": {
+          "gained": -7.085229586849891,
+          "wasted": 5.117613000038546e-10,
+          "spent": 5.095799999999144
+        }
+      },
+      "runs": [
+        {
+          "coefficient": 1,
+          "id": "10fd8659728f882f680ad45b3d3deb4e3a16caecf3d75946645006e390f529ad"
+        },
+        {
+          "coefficient": -1,
+          "id": "89bf14c710e79275493ba6398688a0dd0a524fd6ad00b22a0d24b7e674e93007"
+        },
+        {
+          "coefficient": -1,
+          "id": "bc5ff06f65074f3ba2eee759cb1d70c4bac2f1e49af573936df68eaefab32c98"
+        },
+        {
+          "coefficient": 1,
+          "id": "319e17148129684be6283153784b18aa6e4189c39e2ea13a916344a3bfae184d"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    },
+    {
+      "group": "reach",
+      "added_hit_rating": 0,
+      "delta_dps": 9.240723065385248,
+      "ci95_halfwidth_dps": 0.2436141141970333,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": -49.826360000100976,
+          "wasted": -0.2198399999975571,
+          "spent": -50.6899999999996
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 0.46159999999999,
+          "wasted": 0.09115000000000073,
+          "spent": 0.49115000000000464
+        },
+        "ResourceTypeMana": {
+          "gained": -70.70118441279737,
+          "wasted": -0.573489995873814,
+          "spent": -41.76169999999911
+        }
+      },
+      "runs": [
+        {
+          "coefficient": 1,
+          "id": "3de654ef8ee7afaaafac038000104d84bd488becafba6cf568bf537caf93558e"
+        },
+        {
+          "coefficient": -1,
+          "id": "1de53987a41c08cf588f06a48a8dde74f66edc5bff72a1fa27fd797eb247e070"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    },
+    {
+      "group": "reach",
+      "added_hit_rating": 40,
+      "delta_dps": 0.0,
+      "ci95_halfwidth_dps": 0.0,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        }
+      },
+      "runs": [
+        {
+          "coefficient": 1,
+          "id": "16fb26135796bca9aa2c6fe9ea15436a367807edf0ae42edc5d78c2fa3763d73"
+        },
+        {
+          "coefficient": -1,
+          "id": "c5f6d961ac389958cb27fee4a0196ed125cccffac35d16040ca0c1cd7db9eaf2"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    },
+    {
+      "group": "reach",
+      "added_hit_rating": 60,
+      "delta_dps": 0.0,
+      "ci95_halfwidth_dps": 0.0,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        }
+      },
+      "runs": [
+        {
+          "coefficient": 1,
+          "id": "9ad2c727aba1a8388727579dff7288ed465cd39534bfe02662a92cbaef74b7be"
+        },
+        {
+          "coefficient": -1,
+          "id": "12de20fd38c0168cf0ac6d127981238cc8e7a69af888538f145f37e01a84bee0"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    },
+    {
+      "group": "reach",
+      "added_hit_rating": 90,
+      "delta_dps": 0.0,
+      "ci95_halfwidth_dps": 0.0,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        },
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "wasted": 0.0,
+          "spent": 0.0
+        }
+      },
+      "runs": [
+        {
+          "coefficient": 1,
+          "id": "89bf14c710e79275493ba6398688a0dd0a524fd6ad00b22a0d24b7e674e93007"
+        },
+        {
+          "coefficient": -1,
+          "id": "cbd0e205bb319ffceb36ecaa856839ae92db0d164df1a1e237d98f2e1d838794"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    },
+    {
+      "group": "devilsaur-by-hit",
+      "delta_dps": -9.343052818057583,
+      "ci95_halfwidth_dps": 0.2374217422428832,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": 47.242670000089674,
+          "wasted": 0.15849000002493874,
+          "spent": 48.53115000000025
+        },
+        "ResourceTypeComboPoints": {
+          "gained": -0.5177500000000066,
+          "wasted": -0.07680000000000042,
+          "spent": -0.5311500000000109
+        },
+        "ResourceTypeMana": {
+          "gained": 113.26094339607334,
+          "wasted": 0.04553999497414907,
+          "spent": 47.22779999999875
+        }
+      },
+      "runs": [
+        {
+          "coefficient": -1,
+          "id": "3de654ef8ee7afaaafac038000104d84bd488becafba6cf568bf537caf93558e"
+        },
+        {
+          "coefficient": 1,
+          "id": "5750cef426220a0ab0bd13eb12a868f7688d94685194e2661bb0410e34341bb2"
+        },
+        {
+          "coefficient": 1,
+          "id": "fc37b9c3b179b4660f6cef76486eb1d074736f5fbcca7e4873cd804c264d9025"
+        },
+        {
+          "coefficient": -1,
+          "id": "9bd5f048209dd4af26f0fd02b22de0d6fe882ee98843d1db8da525b99bb28fd6"
+        },
+        {
+          "coefficient": 1,
+          "id": "89bf14c710e79275493ba6398688a0dd0a524fd6ad00b22a0d24b7e674e93007"
+        },
+        {
+          "coefficient": -1,
+          "id": "fdb75101294796e314de3637ea0a33ced2988aea96ed83a10d4e38b9559211f6"
+        },
+        {
+          "coefficient": -1,
+          "id": "9b36816ca6195b5e13d2f673c0471479343ad05840f9c828e356bd98735c5a66"
+        },
+        {
+          "coefficient": 1,
+          "id": "d0690c21995a1edff8ae7fdba429d8b7cb6ac2af5bca174843d5b0d3165a63a2"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    },
+    {
+      "group": "furor-by-shapeshifter-by-shifting-power",
+      "delta_dps": -1.2663525179065764,
+      "ci95_halfwidth_dps": 0.09478990714693752,
+      "resource_delta_per_fight": {
+        "ResourceTypeEnergy": {
+          "gained": 0.010949999731110438,
+          "wasted": -0.0968700000179119,
+          "spent": -0.3719340001716773
+        },
+        "ResourceTypeComboPoints": {
+          "gained": -0.16730000000001155,
+          "wasted": -0.05089999999999861,
+          "spent": -0.18189999999998463
+        },
+        "ResourceTypeMana": {
+          "gained": -7.085229586849891,
+          "wasted": 5.117613000038546e-10,
+          "spent": 5.095799999999144
+        }
+      },
+      "runs": [
+        {
+          "coefficient": -1,
+          "id": "f9a53b9f55edf9be63ff88638a9092d9e60d85711b5c223e846a2ecf747c5d18"
+        },
+        {
+          "coefficient": 1,
+          "id": "53258fe83b0765de1daed570a924c6e1622f8ab446c7e687be02c69ca59ffd60"
+        },
+        {
+          "coefficient": 1,
+          "id": "d06a617745bbb679b82eb73c677f7492226276109e752d60e8b32a6688798522"
+        },
+        {
+          "coefficient": -1,
+          "id": "e9fff1dceebfb7899caf32573a8707b9b6a2350353cfbb98996152c5f9aa6c9a"
+        },
+        {
+          "coefficient": 1,
+          "id": "10fd8659728f882f680ad45b3d3deb4e3a16caecf3d75946645006e390f529ad"
+        },
+        {
+          "coefficient": -1,
+          "id": "89bf14c710e79275493ba6398688a0dd0a524fd6ad00b22a0d24b7e674e93007"
+        },
+        {
+          "coefficient": -1,
+          "id": "bc5ff06f65074f3ba2eee759cb1d70c4bac2f1e49af573936df68eaefab32c98"
+        },
+        {
+          "coefficient": 1,
+          "id": "319e17148129684be6283153784b18aa6e4189c39e2ea13a916344a3bfae184d"
+        }
+      ],
+      "iterations": 20000,
+      "seed": "535005"
+    }
+  ]
+}

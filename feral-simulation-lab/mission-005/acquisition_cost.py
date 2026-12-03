@@ -16,6 +16,14 @@ ROUTES = [
     ('Evil Bat Eye', 10, {}, None),
     ('Glowing Scorpid Blood', 10, {}, None),
 ]
+CRAFTS = {
+    252484:(1255014,{'Enchanted Leather':6,'Powerful Mojo':20,'Living Essence':20,'Pristine Scale':10,'Cured Rugged Hide':4,'Rune Thread':10,'Fel Leather':20}),
+    220606:(1249128,{'Large Brilliant Shard':2,'Greater Eternal Essence':4,'Illusion Dust':6,'Viridian Dye':8,'Magenta Dye':4,'Cerulean Dye':2,'Star Wood':4}),
+    15063:(19084,{'Rugged Leather':30,'Devilsaur Leather':8,'Rune Thread':1}),
+    15062:(19097,{'Rugged Leather':30,'Devilsaur Leather':14,'Cured Rugged Hide':1,'Rune Thread':1}),
+    15065:(19080,{'Rugged Leather':24,'Warbear Leather':14,'Rune Thread':1}),
+    19049:(23704,{'Enchanted Leather':8,'Powerful Mojo':6,'Living Essence':6,'Cured Rugged Hide':2,'Ironweb Spider Silk':2}),
+}
 DROPS = [
     (17713, 'Princess Theradras', 1778, 4108),
     (22340, 'Lord Valthalak', 123, 453),
@@ -89,6 +97,9 @@ def model(inputs):
         currency='copper', drop_rate_evidence='Wowhead Foreverin loottitaulukon osallistujanäyte. Valikoituminen ja patchien sekoittuminen voivat vaikuttaa osuuteen.',
         runs_model='Yksi kelvollinen boss kill / käynti, vakioitu drop chance ja tasapuolinen roll osallistujien kesken. Geometrinen jakauma ensimmäiseen voittoon. Summon-, quest-, lockout- ja matka-ajat tulevat tämän lisäksi. Eri bossien käyntiodotuksia ei lasketa yhteen.',
         observed_loot_samples=drop_rows,
+        crafting_by_item={i:dict(spell_id=spell,materials=mats,source=WH+'spell='+str(spell),
+                            raw_material_value_copper=sum(n*prices[k] for k,n in mats.items()) if mats.keys()<=prices.keys() else None)
+                          for i,(spell,mats) in CRAFTS.items()},
         darkmoon=dict(id=19491,reward='Amulet of the Darkmoon',ticket_price=1200,vendor='Gelvas Grimegate',
           eligibility='Tier 5, level 40+, 20 ticketin toistettava palautus avoinna. Tarkista questketju, reputation-vaihe ja NPC. Malli alkaa nykyisellä ticket-saldolla. Materiaalit voi ostaa, teettää tai kerätä.',
           event='Joulukuun 7. päivän Mulgore-jakso on oppaassa ilmoitettu päivämäärä. Tarkista oman realmin kalenteri.',

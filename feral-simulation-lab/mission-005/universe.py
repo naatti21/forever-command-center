@@ -11,7 +11,7 @@ ENGINE = HERE.parent / '.engine/mission-005'
 DB = ENGINE / 'assets/database'
 OUT = HERE / 'gear-universe.json'
 RAID_ZONES = {1977, 2159, 2677, 2717, 3428, 3429, 3456, 16076}
-PVP_ZONES = {2597, 3277, 3358}
+PVP_ZONES = {2597, 3277, 3358, 16606}
 PVP_VENDORS = {
     'Sergeant Major Clate', 'Lady Palanseer', 'Samuel Hawke', 'Kelm Hargunth', 'Illiyana Moonblaze',
     'Rutherford Twing', 'Sergeant Ba\'sha', 'Master Sergeant Biggins', 'Officer Areyn', 'Grunnda Wolfheart',
@@ -75,7 +75,7 @@ def classify(item, source, quests, npcs, zones, extra):
     if f == 2:
         status,cat = 'excluded','horde'
     elif (zone in PVP_ZONES or kind=='pvp' or npc in PVP_VENDORS or
-          s.get('repFactionId') in (509,510) or (kind=='quest' and s.get('id') in PVP_QUESTS)):
+          s.get('repFactionId') in (509,510,2798,2799) or (kind=='quest' and s.get('id') in PVP_QUESTS)):
         status,cat = 'excluded','pvp'
     elif (zone in RAID_ZONES or s.get('difficulty') == 2 or s.get('repFactionId') in (270, 910, 2819)
           or kind=='quest' and (s.get('id') in RAID_QUESTS or RAID_TROPHIES.intersection(q.get('items',[])))):

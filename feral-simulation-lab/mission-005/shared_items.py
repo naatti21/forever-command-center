@@ -9,6 +9,7 @@ import statistics
 from runtime import engine
 import bear_optimizer as bear
 import cat_optimizer as cat
+from universe import validate_gear
 
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / 'acquisition-runs'
@@ -50,6 +51,9 @@ def main():
                 if item:
                     slot, item_id, enchant = item
                     engine.only_player(req['raid'])['equipment']['items'][slot] = {'id':item_id,'enchant':enchant}
+                errors = validate_gear(engine.only_player(req['raid'])['equipment']['items'])
+                if errors:
+                    raise ValueError(errors)
                 run, death, metrics = measure(req)
                 if name == 'control':
                     base_run, base = run, metrics

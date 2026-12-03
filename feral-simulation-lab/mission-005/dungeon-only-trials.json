@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+  "patch": "1.60.1",
+  "profiles": [
+    {
+      "id": "cat-strict-drop",
+      "role": "cat",
+      "family": "strict-drop",
+      "gear": {
+        "items": [
+          {
+            "id": 12587,
+            "enchant": 1508
+          },
+          {
+            "id": 22340,
+            "enchant": 904
+          },
+          {
+            "id": 14503,
+            "enchant": 2488
+          },
+          {
+            "id": 13340,
+            "enchant": 7667
+          },
+          {
+            "id": 13944,
+            "enchant": 1891
+          },
+          {
+            "id": 12966,
+            "enchant": 7656
+          },
+          {
+            "id": 13957,
+            "enchant": 8206
+          },
+          {
+            "id": 13252
+          },
+          {
+            "id": 12963,
+            "enchant": 1508
+          },
+          {
+            "id": 12553,
+            "enchant": 1887
+          },
+          {
+            "id": 18500
+          },
+          {
+            "id": 17713
+          },
+          {
+            "id": 11815
+          },
+          {
+            "id": 22321
+          },
+          {
+            "id": 18717,
+            "enchant": 1896
+          },
+          {},
+          {
+            "id": 22397
+          }
+        ]
+      },
+      "talents": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "archive": "acquisition-runs",
+      "screen": {
+        "mean": 666.8956014235052,
+        "iterations": 1000,
+        "seed": 510005,
+        "run": "9df2b7d1dc1c292cd3d393afe771bbdcaad98f8be9219e921d9dd65bfb009451",
+        "ci95_halfwidth": 1.3736752198883717
+      },
+      "confirm": {
+        "mean": 667.065881699071,
+        "iterations": 20000,
+        "seed": 610005,
+        "run": "69bef2b197c585fad7ec924564e3ffe589fde91f5cdb221e2493f9f60f7456ce",
+        "ci95_halfwidth": 0.3031429695813963
+      },
+      "holdout": {
+        "mean": 667.0007484149038,
+        "iterations": 20000,
+        "seed": 710005,
+        "run": "7a570a21b9b846be7e2ab19460cbf5fa270d202ace55ab2690221a95c5377d92",
+        "ci95_halfwidth": 0.3004048546321736
+      }
+    },
+    {
+      "id": "bear-strict-drop",
+      "role": "bear",
+      "family": "strict-drop",
+      "gear": {
+        "items": [
+          {
+            "id": 13404,
+            "enchant": 1507
+          },
+          {
+            "id": 18723,
+            "enchant": 856
+          },
+          {
+            "id": 14503,
+            "enchant": 2488
+          },
+          {
+            "id": 13340,
+            "enchant": 1889
+          },
+          {
+            "id": 14637,
+            "enchant": 8490
+          },
+          {
+            "id": 12966,
+            "enchant": 1886
+          },
+          {
+            "enchant": 8490,
+            "id": 13258,
+            "randomSuffix": 13015
+          },
+          {
+            "id": 13252
+          },
+          {
+            "id": 11821,
+            "enchant": 8490
+          },
+          {
+            "id": 12553,
+            "enchant": 911
+          },
+          {
+            "id": 11669
+          },
+          {
+            "id": 18522
+          },
+          {
+            "id": 18370
+          },
+          {
+            "id": 11810
+          },
+          {
+            "enchant": 2646,
+            "id": 18531
+          },
+          {},
+          {
+            "id": 23198
+          }
+        ]
+      },
+      "talents": "050022-5023030212310112501-055",
+      "apl": "lacerate",
+      "archive": "acquisition-runs",
+      "screen": {
+        "mean": 2083.3409526023393,
+        "iterations": 1000,
+        "seed": 168011,
+        "run": "3d3fb584725b9c9685280aac02ae6eb472e3d50420f3f742f885dabe7b2ecde2",
+        "ci95_halfwidth": 10.791101774502172,
+        "tps": 2083.3409526023393,
+        "tps_ci95_half": 10.791101774502172,
+        "dtps": 589.8522778778286,
+        "dtps_ci95_half": 3.5733409975980526,
+        "tmi": 11.593534389162748,
+        "tmi_ci95_half": 0.2756033545144052,
+        "health": 8848,
+        "stamina": 427,
+        "armor": 9845.4,
+        "dodge_sheet_percent": 18.22,
+        "melee_crit_sheet_percent": 24.4,
+        "attacker_level": 63,
+        "physical_armor_reduction": 0.6310992025845491,
+        "landed_physical_ehp": 23984.767888792354,
+        "death_probability": 0,
+        "death_ci95": [
+          2.168404344971009e-19,
+          0.0038267584855551234
+        ]
+      },
+      "confirm": {
+        "mean": 2075.0292899257142,
+        "iterations": 20000,
+        "seed": 268011,
+        "run": "42a32ed610684ed9f8f2377ae4921f0564528b369768b6e530a20e9b29ac4f96",
+        "ci95_halfwidth": 2.4613637070364436,
+        "tps": 2075.0292899257142,
+        "tps_ci95_half": 2.4613637070364436,
+        "dtps": 586.3332581232049,
+        "dtps_ci95_half": 0.8225369220973894,
+        "tmi": 11.41957215488228,
+        "tmi_ci95_half": 0.0615500266638806,
+        "health": 8848,
+        "stamina": 427,
+        "armor": 9845.4,
+        "dodge_sheet_percent": 18.22,
+        "melee_crit_sheet_percent": 24.4,
+        "attacker_level": 63,
+        "physical_armor_reduction": 0.6310992025845491,
+        "landed_physical_ehp": 23984.767888792354,
+        "death_probability": 0.00035,
+        "death_ci95": [
+          0.00016955317759555281,
+          0.0007223484532697996
+        ]
+      },
+      "holdout": {
+        "mean": 2073.4107334212963,
+        "iterations": 20000,
+        "seed": 368011,
+        "run": "13d09b596a065ca6ced539a75d2af8734af2e81fe45c7fc433b205f795f1f7a2",
+        "ci95_halfwidth": 2.454846862593802,
+        "tps": 2073.4107334212963,
+        "tps_ci95_half": 2.454846862593802,
+        "dtps": 586.5009205018663,
+        "dtps_ci95_half": 0.8138843372233604,
+        "tmi": 11.361731147357057,
+        "tmi_ci95_half": 0.059697498527004525,
+        "health": 8848,
+        "stamina": 427,
+        "armor": 9845.4,
+        "dodge_sheet_percent": 18.22,
+        "melee_crit_sheet_percent": 24.4,
+        "attacker_level": 63,
+        "physical_armor_reduction": 0.6310992025845491,
+        "landed_physical_ehp": 23984.767888792354,
+        "death_probability": 5e-05,
+        "death_ci95": [
+          8.826282272974824e-06,
+          0.0002831905702260402
+        ]
+      }
+    }
+  ]
+}

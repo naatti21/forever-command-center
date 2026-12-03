@@ -1,0 +1,5281 @@
+{
+  "schema_version": 1,
+  "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+  "patch": "1.60.1",
+  "cat": {
+    "context": "raid-rear-180",
+    "role": "cat",
+    "reference_id": "a4c3ac758117a9e1a6",
+    "maximum_within_safety_envelope": null,
+    "max_unrestricted_confirm_id": "a4c3ac758117a9e1a6",
+    "simultaneous_normal_z": 3.143980287069073,
+    "tiers": {
+      "99": {
+        "frontier_ids": [
+          "adb86b19f98ed118e7"
+        ],
+        "qualifying_ids": [
+          "a4c3ac758117a9e1a6",
+          "76e650fd760fea223e",
+          "3131ea0b51b2b42dd4",
+          "c7fa42db77124428bf",
+          "f1383b635dbdb42af9",
+          "adb86b19f98ed118e7"
+        ],
+        "first_by_confirmation_within_frontier": "adb86b19f98ed118e7",
+        "thresholds_by_id": {
+          "a4c3ac758117a9e1a6": {
+            "ratio": 1.0,
+            "threshold": 0.99,
+            "mean_margin": 8.171385671324185,
+            "simultaneous_lower_margin": 8.165490008891348
+          },
+          "76e650fd760fea223e": {
+            "ratio": 0.9992438251475115,
+            "threshold": 0.99,
+            "mean_margin": 7.553486035860752,
+            "simultaneous_lower_margin": 7.383823880994402
+          },
+          "3131ea0b51b2b42dd4": {
+            "ratio": 0.9987548624051397,
+            "threshold": 0.99,
+            "mean_margin": 7.153935721177641,
+            "simultaneous_lower_margin": 6.770285409111636
+          },
+          "c7fa42db77124428bf": {
+            "ratio": 0.9987548624051397,
+            "threshold": 0.99,
+            "mean_margin": 7.153935721177641,
+            "simultaneous_lower_margin": 6.770285409111636
+          },
+          "f1383b635dbdb42af9": {
+            "ratio": 0.9969724431711291,
+            "threshold": 0.99,
+            "mean_margin": 5.697452222267277,
+            "simultaneous_lower_margin": 5.311929520089253
+          },
+          "adb86b19f98ed118e7": {
+            "ratio": 0.9931863602031626,
+            "threshold": 0.99,
+            "mean_margin": 2.6036978107795066,
+            "simultaneous_lower_margin": 2.570415636125419
+          },
+          "35cb4dde5c53c7cb1b": {
+            "ratio": 0.9889001198735734,
+            "threshold": 0.99,
+            "mean_margin": -0.8987544705257676,
+            "simultaneous_lower_margin": -1.2905350550978654
+          },
+          "6656e820d5c34cc26f": {
+            "ratio": 0.9826468294832779,
+            "threshold": 0.99,
+            "mean_margin": -6.0085592199156945,
+            "simultaneous_lower_margin": -6.369177876298954
+          },
+          "0c4d449fe27d4f3c75": {
+            "ratio": 0.9776703841244636,
+            "threshold": 0.99,
+            "mean_margin": -10.075004649829813,
+            "simultaneous_lower_margin": -10.49826421654407
+          },
+          "1dd996e009877a2414": {
+            "ratio": 0.9754079814788963,
+            "threshold": 0.99,
+            "mean_margin": -11.923701105903634,
+            "simultaneous_lower_margin": -12.348179311567526
+          },
+          "ce26c5103f98123031": {
+            "ratio": 0.967104601415781,
+            "threshold": 0.99,
+            "mean_margin": -18.708713193034985,
+            "simultaneous_lower_margin": -19.07022283317071
+          },
+          "7c18c13c3a9d5adda9": {
+            "ratio": 0.961366412338206,
+            "threshold": 0.99,
+            "mean_margin": -23.39760879381978,
+            "simultaneous_lower_margin": -23.780606716566908
+          },
+          "44d3743aaff04d91fd": {
+            "ratio": 0.960984259874286,
+            "threshold": 0.99,
+            "mean_margin": -23.70988031061471,
+            "simultaneous_lower_margin": -24.093230598673074
+          },
+          "2d6b9d2320e8db04c0": {
+            "ratio": 0.9055419927027581,
+            "threshold": 0.99,
+            "mean_margin": -69.01389506572905,
+            "simultaneous_lower_margin": -69.4185364014404
+          },
+          "2625d862229fecd13c": {
+            "ratio": 0.9048713874798131,
+            "threshold": 0.99,
+            "mean_margin": -69.56187245671843,
+            "simultaneous_lower_margin": -69.96780722882151
+          },
+          "762609c46531d95cef": {
+            "ratio": 0.8453448801159616,
+            "threshold": 0.99,
+            "mean_margin": -118.20327739041082,
+            "simultaneous_lower_margin": -118.62572062200968
+          },
+          "2f9cc298a416a6e814": {
+            "ratio": 0.8449684174984227,
+            "threshold": 0.99,
+            "mean_margin": -118.51089951428604,
+            "simultaneous_lower_margin": -118.93725728571724
+          },
+          "63c80f6857dc181ab6": {
+            "ratio": 0.8434242960096124,
+            "threshold": 0.99,
+            "mean_margin": -119.77266073513309,
+            "simultaneous_lower_margin": -120.19746158515431
+          },
+          "329bb2128d390a46f6": {
+            "ratio": 0.8429894151745972,
+            "threshold": 0.99,
+            "mean_margin": -120.1280186375309,
+            "simultaneous_lower_margin": -120.55272757126953
+          },
+          "cat-strict-drop": {
+            "ratio": 0.8162639425472334,
+            "threshold": 0.99,
+            "mean_margin": -141.96643304618976,
+            "simultaneous_lower_margin": -142.39609315052707
+          }
+        }
+      },
+      "98": {
+        "frontier_ids": [
+          "adb86b19f98ed118e7",
+          "6656e820d5c34cc26f"
+        ],
+        "qualifying_ids": [
+          "a4c3ac758117a9e1a6",
+          "76e650fd760fea223e",
+          "3131ea0b51b2b42dd4",
+          "c7fa42db77124428bf",
+          "f1383b635dbdb42af9",
+          "adb86b19f98ed118e7",
+          "35cb4dde5c53c7cb1b",
+          "6656e820d5c34cc26f"
+        ],
+        "first_by_confirmation_within_frontier": "adb86b19f98ed118e7",
+        "thresholds_by_id": {
+          "a4c3ac758117a9e1a6": {
+            "ratio": 1.0,
+            "threshold": 0.98,
+            "mean_margin": 16.34277134264837,
+            "simultaneous_lower_margin": 16.330980017782696
+          },
+          "76e650fd760fea223e": {
+            "ratio": 0.9992438251475115,
+            "threshold": 0.98,
+            "mean_margin": 15.724871707184937,
+            "simultaneous_lower_margin": 15.554808560639884
+          },
+          "3131ea0b51b2b42dd4": {
+            "ratio": 0.9987548624051397,
+            "threshold": 0.98,
+            "mean_margin": 15.325321392501827,
+            "simultaneous_lower_margin": 14.943033413305503
+          },
+          "c7fa42db77124428bf": {
+            "ratio": 0.9987548624051397,
+            "threshold": 0.98,
+            "mean_margin": 15.325321392501827,
+            "simultaneous_lower_margin": 14.943033413305503
+          },
+          "f1383b635dbdb42af9": {
+            "ratio": 0.9969724431711291,
+            "threshold": 0.98,
+            "mean_margin": 13.86883789359146,
+            "simultaneous_lower_margin": 13.484643820384187
+          },
+          "adb86b19f98ed118e7": {
+            "ratio": 0.9931863602031626,
+            "threshold": 0.98,
+            "mean_margin": 10.77508348210369,
+            "simultaneous_lower_margin": 10.74107859134803
+          },
+          "35cb4dde5c53c7cb1b": {
+            "ratio": 0.9889001198735734,
+            "threshold": 0.98,
+            "mean_margin": 7.272631200798416,
+            "simultaneous_lower_margin": 6.882294905270117
+          },
+          "6656e820d5c34cc26f": {
+            "ratio": 0.9826468294832779,
+            "threshold": 0.98,
+            "mean_margin": 2.1628264514084896,
+            "simultaneous_lower_margin": 1.8042200952663083
+          },
+          "0c4d449fe27d4f3c75": {
+            "ratio": 0.9776703841244636,
+            "threshold": 0.98,
+            "mean_margin": -1.9036189785056281,
+            "simultaneous_lower_margin": -2.325168994934157
+          },
+          "1dd996e009877a2414": {
+            "ratio": 0.9754079814788963,
+            "threshold": 0.98,
+            "mean_margin": -3.7523154345794487,
+            "simultaneous_lower_margin": -4.1751155111602625
+          },
+          "ce26c5103f98123031": {
+            "ratio": 0.967104601415781,
+            "threshold": 0.98,
+            "mean_margin": -10.537327521710802,
+            "simultaneous_lower_margin": -10.89662902249974
+          },
+          "7c18c13c3a9d5adda9": {
+            "ratio": 0.961366412338206,
+            "threshold": 0.98,
+            "mean_margin": -15.226223122495597,
+            "simultaneous_lower_margin": -15.607403090085821
+          },
+          "44d3743aaff04d91fd": {
+            "ratio": 0.960984259874286,
+            "threshold": 0.98,
+            "mean_margin": -15.538494639290526,
+            "simultaneous_lower_margin": -15.92004869624548
+          },
+          "2d6b9d2320e8db04c0": {
+            "ratio": 0.9055419927027581,
+            "threshold": 0.98,
+            "mean_margin": -60.842509394404864,
+            "simultaneous_lower_margin": -61.24431771555183
+          },
+          "2625d862229fecd13c": {
+            "ratio": 0.9048713874798131,
+            "threshold": 0.98,
+            "mean_margin": -61.390486785394245,
+            "simultaneous_lower_margin": -61.79359094999148
+          },
+          "762609c46531d95cef": {
+            "ratio": 0.8453448801159616,
+            "threshold": 0.98,
+            "mean_margin": -110.03189171908663,
+            "simultaneous_lower_margin": -110.45103836594053
+          },
+          "2f9cc298a416a6e814": {
+            "ratio": 0.8449684174984227,
+            "threshold": 0.98,
+            "mean_margin": -110.33951384296186,
+            "simultaneous_lower_margin": -110.76263280753896
+          },
+          "63c80f6857dc181ab6": {
+            "ratio": 0.8434242960096124,
+            "threshold": 0.98,
+            "mean_margin": -111.60127506380888,
+            "simultaneous_lower_margin": -112.02284435960793
+          },
+          "329bb2128d390a46f6": {
+            "ratio": 0.8429894151745972,
+            "threshold": 0.98,
+            "mean_margin": -111.95663296620674,
+            "simultaneous_lower_margin": -112.37810577137456
+          },
+          "cat-strict-drop": {
+            "ratio": 0.8162639425472334,
+            "threshold": 0.98,
+            "mean_margin": -133.7950473748656,
+            "simultaneous_lower_margin": -134.22128928282717
+          }
+        }
+      },
+      "95": {
+        "frontier_ids": [
+          "adb86b19f98ed118e7",
+          "6656e820d5c34cc26f",
+          "ce26c5103f98123031"
+        ],
+        "qualifying_ids": [
+          "a4c3ac758117a9e1a6",
+          "76e650fd760fea223e",
+          "3131ea0b51b2b42dd4",
+          "c7fa42db77124428bf",
+          "f1383b635dbdb42af9",
+          "adb86b19f98ed118e7",
+          "35cb4dde5c53c7cb1b",
+          "6656e820d5c34cc26f",
+          "0c4d449fe27d4f3c75",
+          "1dd996e009877a2414",
+          "ce26c5103f98123031",
+          "7c18c13c3a9d5adda9",
+          "44d3743aaff04d91fd"
+        ],
+        "first_by_confirmation_within_frontier": "adb86b19f98ed118e7",
+        "thresholds_by_id": {
+          "a4c3ac758117a9e1a6": {
+            "ratio": 1.0,
+            "threshold": 0.95,
+            "mean_margin": 40.85692835662092,
+            "simultaneous_lower_margin": 40.82745004445673
+          },
+          "76e650fd760fea223e": {
+            "ratio": 0.9992438251475115,
+            "threshold": 0.95,
+            "mean_margin": 40.23902872115749,
+            "simultaneous_lower_margin": 40.066554778500056
+          },
+          "3131ea0b51b2b42dd4": {
+            "ratio": 0.9987548624051397,
+            "threshold": 0.95,
+            "mean_margin": 39.83947840647438,
+            "simultaneous_lower_margin": 39.46075579514351
+          },
+          "c7fa42db77124428bf": {
+            "ratio": 0.9987548624051397,
+            "threshold": 0.95,
+            "mean_margin": 39.83947840647438,
+            "simultaneous_lower_margin": 39.46075579514351
+          },
+          "f1383b635dbdb42af9": {
+            "ratio": 0.9969724431711291,
+            "threshold": 0.95,
+            "mean_margin": 38.38299490756401,
+            "simultaneous_lower_margin": 38.00226641126684
+          },
+          "adb86b19f98ed118e7": {
+            "ratio": 0.9931863602031626,
+            "threshold": 0.95,
+            "mean_margin": 35.28924049607624,
+            "simultaneous_lower_margin": 35.24777572840095
+          },
+          "35cb4dde5c53c7cb1b": {
+            "ratio": 0.9889001198735734,
+            "threshold": 0.95,
+            "mean_margin": 31.786788214770972,
+            "simultaneous_lower_margin": 31.400277256180765
+          },
+          "6656e820d5c34cc26f": {
+            "ratio": 0.9826468294832779,
+            "threshold": 0.95,
+            "mean_margin": 26.676983465381042,
+            "simultaneous_lower_margin": 26.323891785086033
+          },
+          "0c4d449fe27d4f3c75": {
+            "ratio": 0.9776703841244636,
+            "threshold": 0.95,
+            "mean_margin": 22.610538035466924,
+            "simultaneous_lower_margin": 22.19365820987637
+          },
+          "1dd996e009877a2414": {
+            "ratio": 0.9754079814788963,
+            "threshold": 0.95,
+            "mean_margin": 20.761841579393106,
+            "simultaneous_lower_margin": 20.343617376599536
+          },
+          "ce26c5103f98123031": {
+            "ratio": 0.967104601415781,
+            "threshold": 0.95,
+            "mean_margin": 13.97682949226175,
+            "simultaneous_lower_margin": 13.623644384747566
+          },
+          "7c18c13c3a9d5adda9": {
+            "ratio": 0.961366412338206,
+            "threshold": 0.95,
+            "mean_margin": 9.287933891476959,
+            "simultaneous_lower_margin": 8.911705835228142
+          },
+          "44d3743aaff04d91fd": {
+            "ratio": 0.960984259874286,
+            "threshold": 0.95,
+            "mean_margin": 8.97566237468203,
+            "simultaneous_lower_margin": 8.598994391601291
+          },
+          "2d6b9d2320e8db04c0": {
+            "ratio": 0.9055419927027581,
+            "threshold": 0.95,
+            "mean_margin": -36.32835238043231,
+            "simultaneous_lower_margin": -36.722069261070175
+          },
+          "2625d862229fecd13c": {
+            "ratio": 0.9048713874798131,
+            "threshold": 0.95,
+            "mean_margin": -36.876329771421695,
+            "simultaneous_lower_margin": -37.27134857917857
+          },
+          "762609c46531d95cef": {
+            "ratio": 0.8453448801159616,
+            "threshold": 0.95,
+            "mean_margin": -85.51773470511408,
+            "simultaneous_lower_margin": -85.92734171253788
+          },
+          "2f9cc298a416a6e814": {
+            "ratio": 0.8449684174984227,
+            "threshold": 0.95,
+            "mean_margin": -85.8253568289893,
+            "simultaneous_lower_margin": -86.23911145553276
+          },
+          "63c80f6857dc181ab6": {
+            "ratio": 0.8434242960096124,
+            "threshold": 0.95,
+            "mean_margin": -87.08711804983635,
+            "simultaneous_lower_margin": -87.49934675350943
+          },
+          "329bb2128d390a46f6": {
+            "ratio": 0.8429894151745972,
+            "threshold": 0.95,
+            "mean_margin": -87.44247595223418,
+            "simultaneous_lower_margin": -87.85459410618782
+          },
+          "cat-strict-drop": {
+            "ratio": 0.8162639425472334,
+            "threshold": 0.95,
+            "mean_margin": -109.28089036089303,
+            "simultaneous_lower_margin": -109.697210366009
+          }
+        }
+      }
+    },
+    "restricted": {
+      "default_pool": {
+        "winner": "adb86b19f98ed118e7",
+        "eligible_validated": 10,
+        "source_eligible_ids": [
+          "adb86b19f98ed118e7",
+          "6656e820d5c34cc26f",
+          "ce26c5103f98123031",
+          "2d6b9d2320e8db04c0",
+          "2625d862229fecd13c",
+          "762609c46531d95cef",
+          "2f9cc298a416a6e814",
+          "63c80f6857dc181ab6",
+          "329bb2128d390a46f6",
+          "cat-strict-drop"
+        ],
+        "status": "validated"
+      },
+      "no_darkmoon": {
+        "winner": "adb86b19f98ed118e7",
+        "eligible_validated": 10,
+        "source_eligible_ids": [
+          "adb86b19f98ed118e7",
+          "6656e820d5c34cc26f",
+          "ce26c5103f98123031",
+          "2d6b9d2320e8db04c0",
+          "2625d862229fecd13c",
+          "762609c46531d95cef",
+          "2f9cc298a416a6e814",
+          "63c80f6857dc181ab6",
+          "329bb2128d390a46f6",
+          "cat-strict-drop"
+        ],
+        "status": "validated"
+      },
+      "no_t0_5": {
+        "winner": "ce26c5103f98123031",
+        "eligible_validated": 8,
+        "source_eligible_ids": [
+          "ce26c5103f98123031",
+          "2d6b9d2320e8db04c0",
+          "2625d862229fecd13c",
+          "762609c46531d95cef",
+          "2f9cc298a416a6e814",
+          "63c80f6857dc181ab6",
+          "329bb2128d390a46f6",
+          "cat-strict-drop"
+        ],
+        "status": "validated"
+      },
+      "no_expensive_craft": {
+        "winner": "2d6b9d2320e8db04c0",
+        "eligible_validated": 7,
+        "source_eligible_ids": [
+          "2d6b9d2320e8db04c0",
+          "2625d862229fecd13c",
+          "762609c46531d95cef",
+          "2f9cc298a416a6e814",
+          "63c80f6857dc181ab6",
+          "329bb2128d390a46f6",
+          "cat-strict-drop"
+        ],
+        "status": "validated"
+      },
+      "dungeon": {
+        "winner": "cat-strict-drop",
+        "eligible_validated": 1,
+        "source_eligible_ids": [
+          "cat-strict-drop"
+        ],
+        "status": "validated"
+      },
+      "dungeon_quest": {
+        "winner": "2d6b9d2320e8db04c0",
+        "eligible_validated": 7,
+        "source_eligible_ids": [
+          "2d6b9d2320e8db04c0",
+          "2625d862229fecd13c",
+          "762609c46531d95cef",
+          "2f9cc298a416a6e814",
+          "63c80f6857dc181ab6",
+          "329bb2128d390a46f6",
+          "cat-strict-drop"
+        ],
+        "status": "validated"
+      },
+      "quest_priority": {
+        "winner": "2d6b9d2320e8db04c0",
+        "eligible_validated": 7,
+        "source_eligible_ids": [
+          "2d6b9d2320e8db04c0",
+          "2625d862229fecd13c",
+          "762609c46531d95cef",
+          "2f9cc298a416a6e814",
+          "63c80f6857dc181ab6",
+          "329bb2128d390a46f6",
+          "cat-strict-drop"
+        ],
+        "status": "validated"
+      }
+    },
+    "profiles": [
+      {
+        "id": "a4c3ac758117a9e1a6",
+        "family": "optional",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "talents": "050022-55000032023012125001-055",
+        "apl": "bleed-pool",
+        "confirm": {
+          "run": "3e509e92e00221ecdc50a028330037f393a9677d68144bdf056f300248c8784f",
+          "mean": 816.9438643825415,
+          "ci95_halfwidth": 0.3684998487251092,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5",
+          "mean": 817.1385671324169,
+          "ci95_halfwidth": 0.36753441250323643,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "t0_5_pieces": 4,
+          "event_slots": 1,
+          "loot_slots": 3,
+          "crafted_slots": 4,
+          "currency_slots": 2,
+          "chain_stage": 4,
+          "self_craft_professions": 1
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "darkmoon"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "crafted"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "crafted"
+          ],
+          "waist": [
+            "dungeon_currency"
+          ],
+          "legs": [
+            "crafted"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon_currency"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "crafted"
+          ]
+        },
+        "item_names": [
+          "Feralheart Cap",
+          "Amulet of the Darkmoon",
+          "Feralheart Epaulets",
+          "Cape of the Black Baron",
+          "Timbermaw Tunic",
+          "Feralheart Bands",
+          "Timbermaw Brawlers",
+          "Shifter's Belt",
+          "Warbear Woolies",
+          "Feralheart Walkers",
+          "Tarnished Elven Ring",
+          "Cutthroat's Signet",
+          "Blackhand's Breadth",
+          "Behemoth Bones",
+          "Bonecrusher",
+          null,
+          "Idol of the Dream"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "76e650fd760fea223e",
+        "family": "optional",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1900
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "talents": "050022-55000032023012125001-055",
+        "apl": "bleed-pool",
+        "confirm": {
+          "run": "d65a9f278b0d83d10b866cede0fd246d9146d12eed2e8608580f9801e012e863",
+          "mean": 816.263932155816,
+          "ci95_halfwidth": 0.3849550845892048,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "39cc16176b419398fabef471a93493abc06a4a63d3915430b52e46b4e2bd21e4",
+          "mean": 816.5206674969529,
+          "ci95_halfwidth": 0.3840364105078812,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "t0_5_pieces": 4,
+          "event_slots": 1,
+          "loot_slots": 3,
+          "crafted_slots": 4,
+          "currency_slots": 2,
+          "chain_stage": 4,
+          "self_craft_professions": 1
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "darkmoon"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "crafted"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "crafted"
+          ],
+          "waist": [
+            "dungeon_currency"
+          ],
+          "legs": [
+            "crafted"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon_currency"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "crafted"
+          ]
+        },
+        "item_names": [
+          "Feralheart Cap",
+          "Amulet of the Darkmoon",
+          "Feralheart Epaulets",
+          "Cape of the Black Baron",
+          "Timbermaw Tunic",
+          "Feralheart Bands",
+          "Timbermaw Brawlers",
+          "Shifter's Belt",
+          "Warbear Woolies",
+          "Feralheart Walkers",
+          "Tarnished Elven Ring",
+          "Cutthroat's Signet",
+          "Blackhand's Breadth",
+          "Behemoth Bones",
+          "Bonecrusher",
+          null,
+          "Idol of the Dream"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "c7fa42db77124428bf",
+        "family": "optional",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "talents": "050022-55000032023012125001-055",
+        "apl": "adaptive",
+        "confirm": {
+          "run": "3bf684571a98cb5ccb692005112e74fa6828fc232bf852db1a317363c04950d8",
+          "mean": 815.8887860593912,
+          "ci95_halfwidth": 0.38339093763569615,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+          "mean": 816.12111718227,
+          "ci95_halfwidth": 0.3848516877159601,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "t0_5_pieces": 4,
+          "event_slots": 1,
+          "loot_slots": 3,
+          "crafted_slots": 4,
+          "currency_slots": 2,
+          "chain_stage": 4,
+          "self_craft_professions": 1
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "darkmoon"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "crafted"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "crafted"
+          ],
+          "waist": [
+            "dungeon_currency"
+          ],
+          "legs": [
+            "crafted"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon_currency"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "crafted"
+          ]
+        },
+        "item_names": [
+          "Feralheart Cap",
+          "Amulet of the Darkmoon",
+          "Feralheart Epaulets",
+          "Cape of the Black Baron",
+          "Timbermaw Tunic",
+          "Feralheart Bands",
+          "Timbermaw Brawlers",
+          "Shifter's Belt",
+          "Warbear Woolies",
+          "Feralheart Walkers",
+          "Tarnished Elven Ring",
+          "Cutthroat's Signet",
+          "Blackhand's Breadth",
+          "Behemoth Bones",
+          "Bonecrusher",
+          null,
+          "Idol of the Dream"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "3131ea0b51b2b42dd4",
+        "family": "optional",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "talents": "050022-55000032023012125001-055",
+        "apl": "adaptive",
+        "confirm": {
+          "run": "3bf684571a98cb5ccb692005112e74fa6828fc232bf852db1a317363c04950d8",
+          "mean": 815.8887860593912,
+          "ci95_halfwidth": 0.38339093763569615,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134",
+          "mean": 816.12111718227,
+          "ci95_halfwidth": 0.3848516877159601,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "t0_5_pieces": 4,
+          "event_slots": 1,
+          "loot_slots": 3,
+          "crafted_slots": 4,
+          "currency_slots": 2,
+          "chain_stage": 4,
+          "self_craft_professions": 1
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "darkmoon"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "crafted"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "crafted"
+          ],
+          "waist": [
+            "dungeon_currency"
+          ],
+          "legs": [
+            "crafted"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon_currency"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "crafted"
+          ]
+        },
+        "item_names": [
+          "Feralheart Cap",
+          "Amulet of the Darkmoon",
+          "Feralheart Epaulets",
+          "Cape of the Black Baron",
+          "Timbermaw Tunic",
+          "Feralheart Bands",
+          "Timbermaw Brawlers",
+          "Shifter's Belt",
+          "Warbear Woolies",
+          "Feralheart Walkers",
+          "Tarnished Elven Ring",
+          "Cutthroat's Signet",
+          "Blackhand's Breadth",
+          "Behemoth Bones",
+          "Bonecrusher",
+          null,
+          "Idol of the Dream"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "f1383b635dbdb42af9",
+        "family": "optional",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "talents": "050022-53200032023012125001-055",
+        "apl": "adaptive",
+        "confirm": {
+          "run": "b6c0245c98f117ace84826dcad662d84eef6d31fec4b5dec550229e9bf3a791a",
+          "mean": 814.3972396570377,
+          "ci95_halfwidth": 0.3856576222108184,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "7670b19830c2f0e1871601ca9268c32991d2377a0e437f340428077dad29d3c7",
+          "mean": 814.6646336833614,
+          "ci95_halfwidth": 0.38661424811012224,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "t0_5_pieces": 4,
+          "event_slots": 1,
+          "loot_slots": 3,
+          "crafted_slots": 4,
+          "currency_slots": 2,
+          "chain_stage": 4,
+          "self_craft_professions": 1
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "darkmoon"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "crafted"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "crafted"
+          ],
+          "waist": [
+            "dungeon_currency"
+          ],
+          "legs": [
+            "crafted"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon_currency"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "crafted"
+          ]
+        },
+        "item_names": [
+          "Feralheart Cap",
+          "Amulet of the Darkmoon",
+          "Feralheart Epaulets",
+          "Cape of the Black Baron",
+          "Timbermaw Tunic",
+          "Feralheart Bands",
+          "Timbermaw Brawlers",
+          "Shifter's Belt",
+          "Warbear Woolies",
+          "Feralheart Walkers",
+          "Tarnished Elven Ring",
+          "Cutthroat's Signet",
+          "Blackhand's Breadth",
+          "Behemoth Bones",
+          "Bonecrusher",
+          null,
+          "Idol of the Dream"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "adb86b19f98ed118e7",
+        "family": "nodmf",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 15411,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "talents": "050022-55000032023012125001-055",
+        "apl": "bleed-pool",
+        "confirm": {
+          "run": "bbbc420372ec27360ebca3371cd51d266874b25127a9e1f56c077855660f8692",
+          "mean": 811.3623670597294,
+          "ci95_halfwidth": 0.36601715295531406,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "a3678751301fa5e68494a13b8e833ace82ff711891360d555fcbdd73f7eaa57a",
+          "mean": 811.5708792718729,
+          "ci95_halfwidth": 0.3651815425746286,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "t0_5_pieces": 4,
+          "loot_slots": 3,
+          "crafted_slots": 4,
+          "currency_slots": 2,
+          "chain_stage": 4,
+          "self_craft_professions": 1
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "quest"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "crafted"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "crafted"
+          ],
+          "waist": [
+            "dungeon_currency"
+          ],
+          "legs": [
+            "crafted"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon_currency"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "crafted"
+          ]
+        },
+        "item_names": [
+          "Feralheart Cap",
+          "Mark of Fordring",
+          "Feralheart Epaulets",
+          "Cape of the Black Baron",
+          "Timbermaw Tunic",
+          "Feralheart Bands",
+          "Timbermaw Brawlers",
+          "Shifter's Belt",
+          "Warbear Woolies",
+          "Feralheart Walkers",
+          "Tarnished Elven Ring",
+          "Cutthroat's Signet",
+          "Blackhand's Breadth",
+          "Behemoth Bones",
+          "Bonecrusher",
+          null,
+          "Idol of the Dream"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "35cb4dde5c53c7cb1b",
+        "family": "optional",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 22314,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "talents": "050022-55000032023012125001-055",
+        "apl": "adaptive",
+        "confirm": {
+          "run": "a2a4445e9bb8319fba56d818a8d8d6d23c19c1e97a7b3673a9732d4231264491",
+          "mean": 807.8720388115922,
+          "ci95_halfwidth": 0.38241292004410476,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+          "mean": 808.0684269905671,
+          "ci95_halfwidth": 0.383727451462424,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "t0_5_pieces": 4,
+          "event_slots": 1,
+          "loot_slots": 4,
+          "crafted_slots": 4,
+          "currency_slots": 2,
+          "chain_stage": 4,
+          "self_craft_professions": 1
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "darkmoon"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "crafted"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "crafted"
+          ],
+          "waist": [
+            "dungeon_currency"
+          ],
+          "legs": [
+            "crafted"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon_currency"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "dungeon"
+          ],
+          "relic": [
+            "crafted"
+          ]
+        },
+        "item_names": [
+          "Feralheart Cap",
+          "Amulet of the Darkmoon",
+          "Feralheart Epaulets",
+          "Cape of the Black Baron",
+          "Timbermaw Tunic",
+          "Feralheart Bands",
+          "Timbermaw Brawlers",
+          "Shifter's Belt",
+          "Warbear Woolies",
+          "Feralheart Walkers",
+          "Tarnished Elven Ring",
+          "Cutthroat's Signet",
+          "Blackhand's Breadth",
+          "Behemoth Bones",
+          "Huntsman's Harpoon",
+          null,
+          "Idol of the Dream"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "6656e820d5c34cc26f",
+        "family": "devilsaur",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 15411,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 15063,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15062,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "talents": "050022-55000032023012125001-055",
+        "apl": "bleed-pool",
+        "confirm": {
+          "run": "1dcd1c6212e445df45505d385503e4f15e41c15d25d6b15717efaf1c4d30d1e6",
+          "mean": 802.8466105755253,
+          "ci95_halfwidth": 0.3575707871721296,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "d65471e2de2709c9ad4e0aec57dc89f02bf44d40fc4970b7322d08d7c44775ba",
+          "mean": 802.9586222411781,
+          "ci95_halfwidth": 0.3548408904854418,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "t0_5_pieces": 4,
+          "loot_slots": 3,
+          "crafted_slots": 4,
+          "currency_slots": 2,
+          "chain_stage": 4,
+          "self_craft_professions": 1
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "quest"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "crafted"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "crafted"
+          ],
+          "waist": [
+            "dungeon_currency"
+          ],
+          "legs": [
+            "crafted"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon_currency"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "crafted"
+          ]
+        },
+        "item_names": [
+          "Feralheart Cap",
+          "Mark of Fordring",
+          "Feralheart Epaulets",
+          "Cape of the Black Baron",
+          "Timbermaw Tunic",
+          "Feralheart Bands",
+          "Devilsaur Gauntlets",
+          "Shifter's Belt",
+          "Devilsaur Leggings",
+          "Feralheart Walkers",
+          "Tarnished Elven Ring",
+          "Cutthroat's Signet",
+          "Blackhand's Breadth",
+          "Behemoth Bones",
+          "Bonecrusher",
+          null,
+          "Idol of the Dream"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "0c4d449fe27d4f3c75",
+        "family": "optional",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "talents": "05002-55000032023012125001-05502",
+        "apl": "adaptive",
+        "confirm": {
+          "run": "1af56c1638f7eb9e53a962687090bbdb436f3ec72a9b98c29b47b08a8e06a8c1",
+          "mean": 798.8959901201554,
+          "ci95_halfwidth": 0.3811206897330297,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "3b8f85505235dd7aea8c42afbc25a2eff35d1cdb03386763285d83fe05efe851",
+          "mean": 798.8921768112639,
+          "ci95_halfwidth": 0.3809358000197696,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "t0_5_pieces": 4,
+          "event_slots": 1,
+          "loot_slots": 3,
+          "crafted_slots": 4,
+          "currency_slots": 2,
+          "chain_stage": 4,
+          "self_craft_professions": 1
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "darkmoon"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "crafted"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "crafted"
+          ],
+          "waist": [
+            "dungeon_currency"
+          ],
+          "legs": [
+            "crafted"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon_currency"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "crafted"
+          ]
+        },
+        "item_names": [
+          "Feralheart Cap",
+          "Amulet of the Darkmoon",
+          "Feralheart Epaulets",
+          "Cape of the Black Baron",
+          "Timbermaw Tunic",
+          "Feralheart Bands",
+          "Timbermaw Brawlers",
+          "Shifter's Belt",
+          "Warbear Woolies",
+          "Feralheart Walkers",
+          "Tarnished Elven Ring",
+          "Cutthroat's Signet",
+          "Blackhand's Breadth",
+          "Behemoth Bones",
+          "Bonecrusher",
+          null,
+          "Idol of the Dream"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "1dd996e009877a2414",
+        "family": "optional",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "talents": "05002-55000232023012125001-055",
+        "apl": "adaptive",
+        "confirm": {
+          "run": "5b719e923cd9c28b3dabf0304db473c120280b0ce33df7fc05e5649fd423225e",
+          "mean": 797.0540194380849,
+          "ci95_halfwidth": 0.38301955567151863,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "93d09d414caa3de48c6b2bb715d32a8782e6b06d719a9569f3c84c426b161648",
+          "mean": 797.0434803551884,
+          "ci95_halfwidth": 0.38259046525750195,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "t0_5_pieces": 4,
+          "event_slots": 1,
+          "loot_slots": 3,
+          "crafted_slots": 4,
+          "currency_slots": 2,
+          "chain_stage": 4,
+          "self_craft_professions": 1
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "darkmoon"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "crafted"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "crafted"
+          ],
+          "waist": [
+            "dungeon_currency"
+          ],
+          "legs": [
+            "crafted"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon_currency"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "crafted"
+          ]
+        },
+        "item_names": [
+          "Feralheart Cap",
+          "Amulet of the Darkmoon",
+          "Feralheart Epaulets",
+          "Cape of the Black Baron",
+          "Timbermaw Tunic",
+          "Feralheart Bands",
+          "Timbermaw Brawlers",
+          "Shifter's Belt",
+          "Warbear Woolies",
+          "Feralheart Walkers",
+          "Tarnished Elven Ring",
+          "Cutthroat's Signet",
+          "Blackhand's Breadth",
+          "Behemoth Bones",
+          "Bonecrusher",
+          null,
+          "Idol of the Dream"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "ce26c5103f98123031",
+        "family": "easy",
+        "gear": {
+          "items": [
+            {
+              "id": 12587,
+              "enchant": 1508
+            },
+            {
+              "id": 15411,
+              "enchant": 904
+            },
+            {
+              "id": 252556,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 270124,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 12553,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 22321
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "talents": "050022-55000032023012125001-055",
+        "apl": "bleed-pool",
+        "confirm": {
+          "run": "23a4fc1b88f6b6b03bb02a2cd67e71f631dbc87f6bc5424c7b930bfa7dfc0b5a",
+          "mean": 790.1058641320899,
+          "ci95_halfwidth": 0.3462496335144731,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "b79efd0f516aff0f64fa90209f12789bdd9b431bde75b9c074b98e2d5145f3ca",
+          "mean": 790.2584682680586,
+          "ci95_halfwidth": 0.3472869307758152,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "loot_slots": 5,
+          "crafted_slots": 5,
+          "currency_slots": 2,
+          "chain_stage": 0,
+          "self_craft_professions": 1
+        },
+        "item_route_categories": {
+          "head": [
+            "dungeon"
+          ],
+          "neck": [
+            "quest"
+          ],
+          "shoulder": [
+            "crafted"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "crafted"
+          ],
+          "wrist": [
+            "quest"
+          ],
+          "hands": [
+            "crafted"
+          ],
+          "waist": [
+            "dungeon_currency"
+          ],
+          "legs": [
+            "crafted"
+          ],
+          "feet": [
+            "dungeon"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon_currency"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "crafted"
+          ]
+        },
+        "item_names": [
+          "Eye of Rend",
+          "Mark of Fordring",
+          "Wicked Leather Shoulders",
+          "Cape of the Black Baron",
+          "Timbermaw Tunic",
+          "Warpwood Bracers",
+          "Timbermaw Brawlers",
+          "Shifter's Belt",
+          "Warbear Woolies",
+          "Swiftwalker Boots",
+          "Tarnished Elven Ring",
+          "Cutthroat's Signet",
+          "Blackhand's Breadth",
+          "Heart of Wyrmthalak",
+          "Bonecrusher",
+          null,
+          "Idol of the Dream"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "7c18c13c3a9d5adda9",
+        "family": "optional",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "talents": "050022-55000032023012125001-055",
+        "apl": "claw",
+        "confirm": {
+          "run": "32feca92b48cfeb3260bb9954d6f65b053f75cb894578f8d3c9356f05dc90a8b",
+          "mean": 785.4469648681104,
+          "ci95_halfwidth": 0.36580136656488915,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "80d08ffb7aa6cdffd16bace06ccc97c5b79887e1e8be4752c8d4101d58f6fe81",
+          "mean": 785.569572667274,
+          "ci95_halfwidth": 0.3668964694541126,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "t0_5_pieces": 4,
+          "event_slots": 1,
+          "loot_slots": 3,
+          "crafted_slots": 4,
+          "currency_slots": 2,
+          "chain_stage": 4,
+          "self_craft_professions": 1
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "darkmoon"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "crafted"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "crafted"
+          ],
+          "waist": [
+            "dungeon_currency"
+          ],
+          "legs": [
+            "crafted"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon_currency"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "crafted"
+          ]
+        },
+        "item_names": [
+          "Feralheart Cap",
+          "Amulet of the Darkmoon",
+          "Feralheart Epaulets",
+          "Cape of the Black Baron",
+          "Timbermaw Tunic",
+          "Feralheart Bands",
+          "Timbermaw Brawlers",
+          "Shifter's Belt",
+          "Warbear Woolies",
+          "Feralheart Walkers",
+          "Tarnished Elven Ring",
+          "Cutthroat's Signet",
+          "Blackhand's Breadth",
+          "Behemoth Bones",
+          "Bonecrusher",
+          null,
+          "Idol of the Dream"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "44d3743aaff04d91fd",
+        "family": "optional",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "talents": "050022-55000302023012125001-055",
+        "apl": "claw",
+        "confirm": {
+          "run": "0ec2a0fedade8f0f73a48a425f81afdba759c784d46a51884bdeae58845861a7",
+          "mean": 784.9939591667508,
+          "ci95_halfwidth": 0.36738453949163347,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "3314210e9eb36c2d380039444c8ecd74b94d9f292d6243fe039b2a5c62158983",
+          "mean": 785.2573011504803,
+          "ci95_halfwidth": 0.36784026988412716,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "t0_5_pieces": 4,
+          "event_slots": 1,
+          "loot_slots": 3,
+          "crafted_slots": 4,
+          "currency_slots": 2,
+          "chain_stage": 4,
+          "self_craft_professions": 1
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "darkmoon"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "crafted"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "crafted"
+          ],
+          "waist": [
+            "dungeon_currency"
+          ],
+          "legs": [
+            "crafted"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon_currency"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "crafted"
+          ]
+        },
+        "item_names": [
+          "Feralheart Cap",
+          "Amulet of the Darkmoon",
+          "Feralheart Epaulets",
+          "Cape of the Black Baron",
+          "Timbermaw Tunic",
+          "Feralheart Bands",
+          "Timbermaw Brawlers",
+          "Shifter's Belt",
+          "Warbear Woolies",
+          "Feralheart Walkers",
+          "Tarnished Elven Ring",
+          "Cutthroat's Signet",
+          "Blackhand's Breadth",
+          "Behemoth Bones",
+          "Bonecrusher",
+          null,
+          "Idol of the Dream"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "2d6b9d2320e8db04c0",
+        "family": "dungeon",
+        "gear": {
+          "items": [
+            {
+              "id": 12587,
+              "enchant": 1508
+            },
+            {
+              "id": 15411,
+              "enchant": 904
+            },
+            {
+              "id": 14503,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 13944,
+              "enchant": 1891
+            },
+            {
+              "id": 270124,
+              "enchant": 7656
+            },
+            {
+              "id": 13957,
+              "enchant": 8206
+            },
+            {
+              "id": 13252
+            },
+            {
+              "id": 12963,
+              "enchant": 1508
+            },
+            {
+              "id": 12553,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 17713
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 22321
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 22397
+            }
+          ]
+        },
+        "talents": "050022-55000032023012125001-055",
+        "apl": "bleed-pool",
+        "confirm": {
+          "run": "9b2df894d8214f6d318aa9587093184ff3e8d7aa00ea59a501068d3fbd69fee8",
+          "mean": 740.0150722267344,
+          "ci95_halfwidth": 0.32924554697688624,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "f111b331953b40e6c5ed24c936840e66f083d2a57580bbb6b8e3c09badb409c1",
+          "mean": 739.9532863953654,
+          "ci95_halfwidth": 0.32678256024741253,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "loot_slots": 12,
+          "chain_stage": 0,
+          "self_craft_professions": 0
+        },
+        "item_route_categories": {
+          "head": [
+            "dungeon"
+          ],
+          "neck": [
+            "quest"
+          ],
+          "shoulder": [
+            "dungeon"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "dungeon"
+          ],
+          "wrist": [
+            "quest"
+          ],
+          "hands": [
+            "dungeon"
+          ],
+          "waist": [
+            "dungeon"
+          ],
+          "legs": [
+            "dungeon"
+          ],
+          "feet": [
+            "dungeon"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "dungeon"
+          ]
+        },
+        "item_names": [
+          "Eye of Rend",
+          "Mark of Fordring",
+          "Death's Clutch",
+          "Cape of the Black Baron",
+          "Tombstone Breastplate",
+          "Warpwood Bracers",
+          "Gargoyle Slashers",
+          "Cloudrunner Girdle",
+          "Blademaster Leggings",
+          "Swiftwalker Boots",
+          "Tarnished Elven Ring",
+          "Blackstone Ring",
+          "Blackhand's Breadth",
+          "Heart of Wyrmthalak",
+          "Bonecrusher",
+          null,
+          "Idol of Ferocity"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "2625d862229fecd13c",
+        "family": "dungeon",
+        "gear": {
+          "items": [
+            {
+              "id": 12587,
+              "enchant": 1508
+            },
+            {
+              "id": 15411,
+              "enchant": 904
+            },
+            {
+              "id": 14503,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 13944,
+              "enchant": 1891
+            },
+            {
+              "id": 270124,
+              "enchant": 7656
+            },
+            {
+              "id": 13957,
+              "enchant": 8206
+            },
+            {
+              "id": 13252
+            },
+            {
+              "id": 12963,
+              "enchant": 1508
+            },
+            {
+              "id": 12553,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 17713
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 22321
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 22397
+            }
+          ]
+        },
+        "talents": "050022-55000032023012125001-055",
+        "apl": "adaptive",
+        "confirm": {
+          "run": "070733a32333d5f68a86add2f3c90db65c2feed6335e7be79612d44c41ef9760",
+          "mean": 739.6591910140487,
+          "ci95_halfwidth": 0.33125450364729186,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "cde55198535ee59ecd52e627fe7e501eae0f5000ac968caf323451b33497f6cf",
+          "mean": 739.4053090043765,
+          "ci95_halfwidth": 0.32708865405523646,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "loot_slots": 12,
+          "chain_stage": 0,
+          "self_craft_professions": 0
+        },
+        "item_route_categories": {
+          "head": [
+            "dungeon"
+          ],
+          "neck": [
+            "quest"
+          ],
+          "shoulder": [
+            "dungeon"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "dungeon"
+          ],
+          "wrist": [
+            "quest"
+          ],
+          "hands": [
+            "dungeon"
+          ],
+          "waist": [
+            "dungeon"
+          ],
+          "legs": [
+            "dungeon"
+          ],
+          "feet": [
+            "dungeon"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "dungeon"
+          ]
+        },
+        "item_names": [
+          "Eye of Rend",
+          "Mark of Fordring",
+          "Death's Clutch",
+          "Cape of the Black Baron",
+          "Tombstone Breastplate",
+          "Warpwood Bracers",
+          "Gargoyle Slashers",
+          "Cloudrunner Girdle",
+          "Blademaster Leggings",
+          "Swiftwalker Boots",
+          "Tarnished Elven Ring",
+          "Blackstone Ring",
+          "Blackhand's Breadth",
+          "Heart of Wyrmthalak",
+          "Bonecrusher",
+          null,
+          "Idol of Ferocity"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "762609c46531d95cef",
+        "family": "hit",
+        "gear": {
+          "items": [
+            {
+              "id": 13404,
+              "enchant": 1508
+            },
+            {
+              "id": 22340,
+              "enchant": 904
+            },
+            {
+              "id": 12927,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 13944,
+              "enchant": 1891
+            },
+            {
+              "id": 12966,
+              "enchant": 7656
+            },
+            {
+              "id": 13957,
+              "enchant": 8206
+            },
+            {
+              "id": 13252
+            },
+            {
+              "id": 12963,
+              "enchant": 1508
+            },
+            {
+              "id": 22231,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 17713
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 22321
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 22397
+            }
+          ]
+        },
+        "talents": "05002-55000032023012125001-05502",
+        "apl": "bleed-pool",
+        "confirm": {
+          "run": "1bb2effce4fda4468ee6bfbf26a5f571281b060ff4eb5e90019efff7134e8e52",
+          "mean": 690.7575305908744,
+          "ci95_halfwidth": 0.3098337317962147,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "ffd34562a61afdc2c7a936fef5441b20abc2c3f7bc3d652c1692c976badffe46",
+          "mean": 690.7639040706816,
+          "ci95_halfwidth": 0.3060532703165195,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "loot_slots": 14,
+          "chain_stage": 0,
+          "self_craft_professions": 0
+        },
+        "item_route_categories": {
+          "head": [
+            "dungeon"
+          ],
+          "neck": [
+            "dungeon"
+          ],
+          "shoulder": [
+            "dungeon"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "dungeon"
+          ],
+          "wrist": [
+            "dungeon"
+          ],
+          "hands": [
+            "dungeon"
+          ],
+          "waist": [
+            "dungeon"
+          ],
+          "legs": [
+            "dungeon"
+          ],
+          "feet": [
+            "dungeon"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "dungeon"
+          ]
+        },
+        "item_names": [
+          "Mask of the Unforgiven",
+          "Pendant of Celerity",
+          "Truestrike Shoulders",
+          "Cape of the Black Baron",
+          "Tombstone Breastplate",
+          "Blackmist Armguards",
+          "Gargoyle Slashers",
+          "Cloudrunner Girdle",
+          "Blademaster Leggings",
+          "Kayser's Boots of Precision",
+          "Tarnished Elven Ring",
+          "Blackstone Ring",
+          "Blackhand's Breadth",
+          "Heart of Wyrmthalak",
+          "Bonecrusher",
+          null,
+          "Idol of Ferocity"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "2f9cc298a416a6e814",
+        "family": "hit",
+        "gear": {
+          "items": [
+            {
+              "id": 13404,
+              "enchant": 1508
+            },
+            {
+              "id": 22340,
+              "enchant": 904
+            },
+            {
+              "id": 12927,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 13944,
+              "enchant": 1891
+            },
+            {
+              "id": 12966,
+              "enchant": 7656
+            },
+            {
+              "id": 13957,
+              "enchant": 8206
+            },
+            {
+              "id": 13252
+            },
+            {
+              "id": 12963,
+              "enchant": 1508
+            },
+            {
+              "id": 22231,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 17713
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 22321
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 22397
+            }
+          ]
+        },
+        "talents": "05002-55000032023012125001-05502",
+        "apl": "adaptive",
+        "confirm": {
+          "run": "e874336a026cb1c189314159b4c3ee1742cdf058533a26aa3e3052c5c7b05bf6",
+          "mean": 690.5689608698592,
+          "ci95_halfwidth": 0.3118602251081318,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "e3c7445d8b9bb26d7046bee3696081371436588fe1238bd23f35e58b4303e37d",
+          "mean": 690.4562819468069,
+          "ci95_halfwidth": 0.309593122796387,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "loot_slots": 14,
+          "chain_stage": 0,
+          "self_craft_professions": 0
+        },
+        "item_route_categories": {
+          "head": [
+            "dungeon"
+          ],
+          "neck": [
+            "dungeon"
+          ],
+          "shoulder": [
+            "dungeon"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "dungeon"
+          ],
+          "wrist": [
+            "dungeon"
+          ],
+          "hands": [
+            "dungeon"
+          ],
+          "waist": [
+            "dungeon"
+          ],
+          "legs": [
+            "dungeon"
+          ],
+          "feet": [
+            "dungeon"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "dungeon"
+          ]
+        },
+        "item_names": [
+          "Mask of the Unforgiven",
+          "Pendant of Celerity",
+          "Truestrike Shoulders",
+          "Cape of the Black Baron",
+          "Tombstone Breastplate",
+          "Blackmist Armguards",
+          "Gargoyle Slashers",
+          "Cloudrunner Girdle",
+          "Blademaster Leggings",
+          "Kayser's Boots of Precision",
+          "Tarnished Elven Ring",
+          "Blackstone Ring",
+          "Blackhand's Breadth",
+          "Heart of Wyrmthalak",
+          "Bonecrusher",
+          null,
+          "Idol of Ferocity"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "63c80f6857dc181ab6",
+        "family": "hit",
+        "gear": {
+          "items": [
+            {
+              "id": 13404,
+              "enchant": 1508
+            },
+            {
+              "id": 22340,
+              "enchant": 904
+            },
+            {
+              "id": 12927,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 13944,
+              "enchant": 1891
+            },
+            {
+              "id": 12966,
+              "enchant": 7656
+            },
+            {
+              "id": 13957,
+              "enchant": 8206
+            },
+            {
+              "id": 13252
+            },
+            {
+              "id": 12963,
+              "enchant": 1508
+            },
+            {
+              "id": 22231,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 17713
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 22321
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 22397
+            }
+          ]
+        },
+        "talents": "050022-55000032023012125001-055",
+        "apl": "adaptive",
+        "confirm": {
+          "run": "739327cb1320f39c85e7dcf9f8013caa63e4db26ce1854924b12d6e1e8ce3408",
+          "mean": 689.1854211310606,
+          "ci95_halfwidth": 0.3107762974526079,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "0d0aca7fbcc85af8f3221f19c7fa5b470dbca1e609caf933d4689867cf5a21bd",
+          "mean": 689.1945207259622,
+          "ci95_halfwidth": 0.30976794512340383,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "loot_slots": 14,
+          "chain_stage": 0,
+          "self_craft_professions": 0
+        },
+        "item_route_categories": {
+          "head": [
+            "dungeon"
+          ],
+          "neck": [
+            "dungeon"
+          ],
+          "shoulder": [
+            "dungeon"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "dungeon"
+          ],
+          "wrist": [
+            "dungeon"
+          ],
+          "hands": [
+            "dungeon"
+          ],
+          "waist": [
+            "dungeon"
+          ],
+          "legs": [
+            "dungeon"
+          ],
+          "feet": [
+            "dungeon"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "dungeon"
+          ]
+        },
+        "item_names": [
+          "Mask of the Unforgiven",
+          "Pendant of Celerity",
+          "Truestrike Shoulders",
+          "Cape of the Black Baron",
+          "Tombstone Breastplate",
+          "Blackmist Armguards",
+          "Gargoyle Slashers",
+          "Cloudrunner Girdle",
+          "Blademaster Leggings",
+          "Kayser's Boots of Precision",
+          "Tarnished Elven Ring",
+          "Blackstone Ring",
+          "Blackhand's Breadth",
+          "Heart of Wyrmthalak",
+          "Bonecrusher",
+          null,
+          "Idol of Ferocity"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "329bb2128d390a46f6",
+        "family": "hit",
+        "gear": {
+          "items": [
+            {
+              "id": 13404,
+              "enchant": 1508
+            },
+            {
+              "id": 22340,
+              "enchant": 904
+            },
+            {
+              "id": 12927,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 13944,
+              "enchant": 1891
+            },
+            {
+              "id": 12966,
+              "enchant": 7656
+            },
+            {
+              "id": 13957,
+              "enchant": 8206
+            },
+            {
+              "id": 13252
+            },
+            {
+              "id": 12963,
+              "enchant": 1508
+            },
+            {
+              "id": 22231,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 17713
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 22321
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 22397
+            }
+          ]
+        },
+        "talents": "05002-55000232023012125001-055",
+        "apl": "adaptive",
+        "confirm": {
+          "run": "9ef7b49ce160a7ffa16489e4294637a1a7a148486ee89ee61b7bda353046f84b",
+          "mean": 688.8402098869221,
+          "ci95_halfwidth": 0.3105515655067054,
+          "seed": 610005,
+          "iterations": 20000
+        },
+        "holdout": {
+          "run": "58056a4f5998b37435c74ab6e48f8adc29c785985dcb9f7afa464db9fd091bdb",
+          "mean": 688.8391628235645,
+          "ci95_halfwidth": 0.30951629554882637,
+          "seed": 710005,
+          "iterations": 20000
+        },
+        "role": "cat",
+        "effort": {
+          "loot_slots": 14,
+          "chain_stage": 0,
+          "self_craft_professions": 0
+        },
+        "item_route_categories": {
+          "head": [
+            "dungeon"
+          ],
+          "neck": [
+            "dungeon"
+          ],
+          "shoulder": [
+            "dungeon"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "dungeon"
+          ],
+          "wrist": [
+            "dungeon"
+          ],
+          "hands": [
+            "dungeon"
+          ],
+          "waist": [
+            "dungeon"
+          ],
+          "legs": [
+            "dungeon"
+          ],
+          "feet": [
+            "dungeon"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "dungeon"
+          ]
+        },
+        "item_names": [
+          "Mask of the Unforgiven",
+          "Pendant of Celerity",
+          "Truestrike Shoulders",
+          "Cape of the Black Baron",
+          "Tombstone Breastplate",
+          "Blackmist Armguards",
+          "Gargoyle Slashers",
+          "Cloudrunner Girdle",
+          "Blademaster Leggings",
+          "Kayser's Boots of Precision",
+          "Tarnished Elven Ring",
+          "Blackstone Ring",
+          "Blackhand's Breadth",
+          "Heart of Wyrmthalak",
+          "Bonecrusher",
+          null,
+          "Idol of Ferocity"
+        ],
+        "within_survival_envelope": true
+      },
+      {
+        "id": "cat-strict-drop",
+        "role": "cat",
+        "family": "strict-drop",
+        "gear": {
+          "items": [
+            {
+              "id": 12587,
+              "enchant": 1508
+            },
+            {
+              "id": 22340,
+              "enchant": 904
+            },
+            {
+              "id": 14503,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 13944,
+              "enchant": 1891
+            },
+            {
+              "id": 12966,
+              "enchant": 7656
+            },
+            {
+              "id": 13957,
+              "enchant": 8206
+            },
+            {
+              "id": 13252
+            },
+            {
+              "id": 12963,
+              "enchant": 1508
+            },
+            {
+              "id": 12553,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 17713
+            },
+            {
+              "id": 11815
+            },
+            {
+              "id": 22321
+            },
+            {
+              "id": 18717,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 22397
+            }
+          ]
+        },
+        "talents": "050022-55000032023012125001-055",
+        "apl": "adaptive",
+        "archive": "acquisition-runs",
+        "screen": {
+          "mean": 666.8956014235052,
+          "iterations": 1000,
+          "seed": 510005,
+          "run": "9df2b7d1dc1c292cd3d393afe771bbdcaad98f8be9219e921d9dd65bfb009451",
+          "ci95_halfwidth": 1.3736752198883717
+        },
+        "confirm": {
+          "mean": 667.065881699071,
+          "iterations": 20000,
+          "seed": 610005,
+          "run": "69bef2b197c585fad7ec924564e3ffe589fde91f5cdb221e2493f9f60f7456ce",
+          "ci95_halfwidth": 0.3031429695813963
+        },
+        "holdout": {
+          "mean": 667.0007484149038,
+          "iterations": 20000,
+          "seed": 710005,
+          "run": "7a570a21b9b846be7e2ab19460cbf5fa270d202ace55ab2690221a95c5377d92",
+          "ci95_halfwidth": 0.3004048546321736
+        },
+        "effort": {
+          "loot_slots": 16,
+          "chain_stage": 0,
+          "self_craft_professions": 0
+        },
+        "item_route_categories": {
+          "head": [
+            "dungeon"
+          ],
+          "neck": [
+            "dungeon"
+          ],
+          "shoulder": [
+            "dungeon"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "dungeon"
+          ],
+          "wrist": [
+            "dungeon"
+          ],
+          "hands": [
+            "dungeon"
+          ],
+          "waist": [
+            "dungeon"
+          ],
+          "legs": [
+            "dungeon"
+          ],
+          "feet": [
+            "dungeon"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon"
+          ],
+          "trinket1": [
+            "dungeon"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "dungeon"
+          ],
+          "relic": [
+            "dungeon"
+          ]
+        },
+        "item_names": [
+          "Eye of Rend",
+          "Pendant of Celerity",
+          "Death's Clutch",
+          "Cape of the Black Baron",
+          "Tombstone Breastplate",
+          "Blackmist Armguards",
+          "Gargoyle Slashers",
+          "Cloudrunner Girdle",
+          "Blademaster Leggings",
+          "Swiftwalker Boots",
+          "Tarnished Elven Ring",
+          "Blackstone Ring",
+          "Hand of Justice",
+          "Heart of Wyrmthalak",
+          "Hammer of the Grand Crusader",
+          null,
+          "Idol of Ferocity"
+        ],
+        "within_survival_envelope": true
+      }
+    ]
+  },
+  "bear": {
+    "context": "raid-mt",
+    "role": "bear",
+    "reference_id": "mixed/050022-5023020212310212501-055/1900/lacerate",
+    "maximum_within_safety_envelope": "mixed/050022-5023020212310212501-055/1900/lacerate",
+    "max_unrestricted_confirm_id": "offense/050022-5023020212310212501-055/1900/lacerate",
+    "simultaneous_normal_z": 3.1130172634086897,
+    "tiers": {
+      "99": {
+        "frontier_ids": [
+          "mixed/050022-5023020212310212501-055/1900/lacerate"
+        ],
+        "qualifying_ids": [
+          "mixed/050022-5023020212310212501-055/1900/lacerate"
+        ],
+        "first_by_confirmation_within_frontier": "mixed/050022-5023020212310212501-055/1900/lacerate",
+        "thresholds_by_id": {
+          "mixed/050022-5023020212310212501-055/1900/lacerate": {
+            "ratio": 1.0,
+            "threshold": 0.99,
+            "mean_margin": 22.763321956249122,
+            "simultaneous_lower_margin": 22.71808557194701
+          },
+          "dungeon-quest/050022-5023020212310212501-055/1900/lacerate": {
+            "ratio": 0.9341273464574318,
+            "threshold": 0.99,
+            "mean_margin": -127.1847201139423,
+            "simultaneous_lower_margin": -129.59084705376236
+          },
+          "feralheart/050022-5023030212310112501-055/8721/lacerate": {
+            "ratio": 0.9184556404122878,
+            "threshold": 0.99,
+            "mean_margin": -162.8587291448748,
+            "simultaneous_lower_margin": -165.25950652651318
+          },
+          "feralheart/050022-5023030212310112051-055/2646/maul": {
+            "ratio": 0.8198346802807349,
+            "threshold": 0.99,
+            "mean_margin": -387.35279585577035,
+            "simultaneous_lower_margin": -389.9644051169493
+          }
+        }
+      },
+      "98": {
+        "frontier_ids": [
+          "mixed/050022-5023020212310212501-055/1900/lacerate"
+        ],
+        "qualifying_ids": [
+          "mixed/050022-5023020212310212501-055/1900/lacerate"
+        ],
+        "first_by_confirmation_within_frontier": "mixed/050022-5023020212310212501-055/1900/lacerate",
+        "thresholds_by_id": {
+          "mixed/050022-5023020212310212501-055/1900/lacerate": {
+            "ratio": 1.0,
+            "threshold": 0.98,
+            "mean_margin": 45.52664391249825,
+            "simultaneous_lower_margin": 45.43617114389403
+          },
+          "dungeon-quest/050022-5023020212310212501-055/1900/lacerate": {
+            "ratio": 0.9341273464574318,
+            "threshold": 0.98,
+            "mean_margin": -104.42139815769318,
+            "simultaneous_lower_margin": -106.80919337518019
+          },
+          "feralheart/050022-5023030212310112501-055/8721/lacerate": {
+            "ratio": 0.9184556404122878,
+            "threshold": 0.98,
+            "mean_margin": -140.09540718862564,
+            "simultaneous_lower_margin": -142.47494370334996
+          },
+          "feralheart/050022-5023030212310112051-055/2646/maul": {
+            "ratio": 0.8198346802807349,
+            "threshold": 0.98,
+            "mean_margin": -364.58947389952124,
+            "simultaneous_lower_margin": -367.17470893531817
+          }
+        }
+      },
+      "95": {
+        "frontier_ids": [
+          "mixed/050022-5023020212310212501-055/1900/lacerate"
+        ],
+        "qualifying_ids": [
+          "mixed/050022-5023020212310212501-055/1900/lacerate"
+        ],
+        "first_by_confirmation_within_frontier": "mixed/050022-5023020212310212501-055/1900/lacerate",
+        "thresholds_by_id": {
+          "mixed/050022-5023020212310212501-055/1900/lacerate": {
+            "ratio": 1.0,
+            "threshold": 0.95,
+            "mean_margin": 113.8166097812456,
+            "simultaneous_lower_margin": 113.59042785973506
+          },
+          "dungeon-quest/050022-5023020212310212501-055/1900/lacerate": {
+            "ratio": 0.9341273464574318,
+            "threshold": 0.95,
+            "mean_margin": -36.1314322889458,
+            "simultaneous_lower_margin": -38.46862706401455
+          },
+          "feralheart/050022-5023030212310112501-055/8721/lacerate": {
+            "ratio": 0.9184556404122878,
+            "threshold": 0.95,
+            "mean_margin": -71.8054413198783,
+            "simultaneous_lower_margin": -74.12538441328437
+          },
+          "feralheart/050022-5023030212310112051-055/2646/maul": {
+            "ratio": 0.8198346802807349,
+            "threshold": 0.95,
+            "mean_margin": -296.2995080307739,
+            "simultaneous_lower_margin": -298.80885215376645
+          }
+        }
+      }
+    },
+    "restricted": {
+      "default_pool": {
+        "winner": "mixed/050022-5023020212310212501-055/1900/lacerate",
+        "eligible_validated": 4,
+        "source_eligible_ids": [
+          "feralheart/050022-5023030212310112501-055/8721/lacerate",
+          "feralheart/050022-5023030212310112051-055/2646/maul",
+          "offense/050022-5023020212310212501-055/1900/lacerate",
+          "dungeon-quest/050022-5023020212310212501-055/1900/lacerate",
+          "mixed/050022-5023020212310212501-055/1900/lacerate",
+          "bear-strict-drop"
+        ],
+        "status": "validated"
+      },
+      "no_darkmoon": {
+        "winner": "mixed/050022-5023020212310212501-055/1900/lacerate",
+        "eligible_validated": 4,
+        "source_eligible_ids": [
+          "feralheart/050022-5023030212310112501-055/8721/lacerate",
+          "feralheart/050022-5023030212310112051-055/2646/maul",
+          "offense/050022-5023020212310212501-055/1900/lacerate",
+          "dungeon-quest/050022-5023020212310212501-055/1900/lacerate",
+          "mixed/050022-5023020212310212501-055/1900/lacerate",
+          "bear-strict-drop"
+        ],
+        "status": "validated"
+      },
+      "no_t0_5": {
+        "winner": "dungeon-quest/050022-5023020212310212501-055/1900/lacerate",
+        "eligible_validated": 1,
+        "source_eligible_ids": [
+          "dungeon-quest/050022-5023020212310212501-055/1900/lacerate",
+          "bear-strict-drop"
+        ],
+        "status": "validated"
+      },
+      "no_expensive_craft": {
+        "winner": "mixed/050022-5023020212310212501-055/1900/lacerate",
+        "eligible_validated": 4,
+        "source_eligible_ids": [
+          "feralheart/050022-5023030212310112501-055/8721/lacerate",
+          "feralheart/050022-5023030212310112051-055/2646/maul",
+          "dungeon-quest/050022-5023020212310212501-055/1900/lacerate",
+          "mixed/050022-5023020212310212501-055/1900/lacerate",
+          "bear-strict-drop"
+        ],
+        "status": "validated"
+      },
+      "dungeon": {
+        "winner": null,
+        "eligible_validated": 0,
+        "source_eligible_ids": [
+          "bear-strict-drop"
+        ],
+        "status": "no_qualified_finalist"
+      },
+      "dungeon_quest": {
+        "winner": "dungeon-quest/050022-5023020212310212501-055/1900/lacerate",
+        "eligible_validated": 1,
+        "source_eligible_ids": [
+          "dungeon-quest/050022-5023020212310212501-055/1900/lacerate",
+          "bear-strict-drop"
+        ],
+        "status": "validated"
+      },
+      "quest_priority": {
+        "winner": "dungeon-quest/050022-5023020212310212501-055/1900/lacerate",
+        "eligible_validated": 1,
+        "source_eligible_ids": [
+          "dungeon-quest/050022-5023020212310212501-055/1900/lacerate",
+          "bear-strict-drop"
+        ],
+        "status": "validated"
+      }
+    },
+    "profiles": [
+      {
+        "id": "feralheart/050022-5023030212310112501-055/8721/lacerate",
+        "family": "feralheart",
+        "gear": {
+          "items": [
+            {
+              "enchant": 1507,
+              "id": 226801
+            },
+            {
+              "enchant": 856,
+              "id": 275736
+            },
+            {
+              "enchant": 2488,
+              "id": 226798
+            },
+            {
+              "id": 13340,
+              "enchant": 1889
+            },
+            {
+              "enchant": 8490,
+              "id": 226804
+            },
+            {
+              "enchant": 1886,
+              "id": 226796
+            },
+            {
+              "enchant": 8490,
+              "id": 13258,
+              "randomSuffix": 13015
+            },
+            {
+              "id": 13252
+            },
+            {
+              "enchant": 8490,
+              "id": 226799
+            },
+            {
+              "enchant": 911,
+              "id": 226803
+            },
+            {
+              "id": 15855
+            },
+            {
+              "id": 260216
+            },
+            {
+              "id": 18370
+            },
+            {
+              "id": 11810
+            },
+            {
+              "enchant": 8721,
+              "id": 18531
+            },
+            {},
+            {
+              "id": 23198
+            }
+          ]
+        },
+        "talents": "050022-5023030212310112501-055",
+        "apl": "lacerate",
+        "role": "bear",
+        "effort": {
+          "t0_5_pieces": 6,
+          "loot_slots": 7,
+          "chain_stage": 4,
+          "self_craft_professions": 0
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "quest"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "t0_5"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "dungeon"
+          ],
+          "waist": [
+            "dungeon"
+          ],
+          "legs": [
+            "t0_5"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "quest"
+          ],
+          "ring2": [
+            "quest"
+          ],
+          "trinket1": [
+            "dungeon"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "dungeon"
+          ],
+          "relic": [
+            "dungeon"
+          ]
+        },
+        "item_names": [
+          "Feralheart Faceguard",
+          "Horn of Ve'han",
+          "Feralheart Pauldrons",
+          "Cape of the Black Baron",
+          "Feralheart Armor",
+          "Feralheart Wristguards",
+          "Slaghide Gauntlets",
+          "Cloudrunner Girdle",
+          "Feralheart Legguards",
+          "Feralheart Treads",
+          "Ring of Protection",
+          "Ouroboros Ring",
+          "Vigilance Charm",
+          "Force of Will",
+          "Unyielding Maul",
+          null,
+          "Idol of Brutality"
+        ],
+        "confirm": {
+          "death_probability": 0,
+          "death_ci95": [
+            0,
+            0.00019203605610462553
+          ],
+          "tps": 2091.4447441502252,
+          "tps_ci95_half": 2.4964258390504988,
+          "dps": 425.69597959043483,
+          "dps_ci95_half": 0.5856106437774781,
+          "dtps": 522.1721721308023,
+          "dtps_ci95_half": 0.8157219358825999,
+          "tmi": 5.1144404216961075,
+          "tmi_ci95_half": 0.02937559804857245,
+          "tps_sd": 180.1264938287678,
+          "tps_p05": 1796.8969578043827,
+          "tmi_p95": 9.085955527690306,
+          "rage_gained": 812.6750042275157,
+          "rage_wasted": 101.17904050123813,
+          "healer_effective_hps": 492.7364320445167,
+          "healer_attempted_hps": 650.0,
+          "health": 10333,
+          "stamina": 526,
+          "armor": 12250.2,
+          "dodge_sheet_percent": 16.759999999999998,
+          "melee_crit_sheet_percent": 22.8,
+          "attacker_level": 63,
+          "physical_armor_reduction": 0.6803701153000244,
+          "landed_physical_ehp": 32328.015916594268,
+          "mean": 2091.4447441502252,
+          "seed": 268011,
+          "iterations": 20000,
+          "run": "028f68c15fa2a45c5b9ce59dc74e3aec7f5575c9a63c88110be4ec19a875c7e5"
+        },
+        "holdout": {
+          "death_probability": 0,
+          "death_ci95": [
+            0,
+            0.00019203605610462553
+          ],
+          "tps": 2090.7101445237868,
+          "tps_ci95_half": 2.4839210503592923,
+          "dps": 425.41744502927247,
+          "dps_ci95_half": 0.5810642978480769,
+          "dtps": 522.3024318430766,
+          "dtps_ci95_half": 0.8105161673773948,
+          "tmi": 5.092650162881881,
+          "tmi_ci95_half": 0.029230713393838995,
+          "tps_sd": 179.22422639194568,
+          "tps_p05": 1796.0800225422267,
+          "tmi_p95": 9.035350148524369,
+          "rage_gained": 813.1505149599191,
+          "rage_wasted": 101.12509573551625,
+          "healer_effective_hps": 492.80484742295187,
+          "healer_attempted_hps": 650.0,
+          "health": 10333,
+          "stamina": 526,
+          "armor": 12250.2,
+          "dodge_sheet_percent": 16.759999999999998,
+          "melee_crit_sheet_percent": 22.8,
+          "attacker_level": 63,
+          "physical_armor_reduction": 0.6803701153000244,
+          "landed_physical_ehp": 32328.015916594268,
+          "mean": 2090.7101445237868,
+          "seed": 368011,
+          "iterations": 20000,
+          "run": "38506866b4b49264850fe76218ec35c79e185bc11ca2d0c3c8c7d118e12cdf00"
+        },
+        "within_survival_envelope": true
+      },
+      {
+        "id": "feralheart/050022-5023030212310112051-055/2646/maul",
+        "family": "feralheart",
+        "gear": {
+          "items": [
+            {
+              "enchant": 1507,
+              "id": 226801
+            },
+            {
+              "enchant": 856,
+              "id": 275736
+            },
+            {
+              "enchant": 2488,
+              "id": 226798
+            },
+            {
+              "id": 13340,
+              "enchant": 1889
+            },
+            {
+              "enchant": 8490,
+              "id": 226804
+            },
+            {
+              "enchant": 1886,
+              "id": 226796
+            },
+            {
+              "enchant": 8490,
+              "id": 13258,
+              "randomSuffix": 13015
+            },
+            {
+              "id": 13252
+            },
+            {
+              "enchant": 8490,
+              "id": 226799
+            },
+            {
+              "enchant": 911,
+              "id": 226803
+            },
+            {
+              "id": 15855
+            },
+            {
+              "id": 260216
+            },
+            {
+              "id": 18370
+            },
+            {
+              "id": 11810
+            },
+            {
+              "enchant": 2646,
+              "id": 18531
+            },
+            {},
+            {
+              "id": 23198
+            }
+          ]
+        },
+        "talents": "050022-5023030212310112051-055",
+        "apl": "maul",
+        "role": "bear",
+        "effort": {
+          "t0_5_pieces": 6,
+          "loot_slots": 7,
+          "chain_stage": 4,
+          "self_craft_professions": 0
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "quest"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "t0_5"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "dungeon"
+          ],
+          "waist": [
+            "dungeon"
+          ],
+          "legs": [
+            "t0_5"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "quest"
+          ],
+          "ring2": [
+            "quest"
+          ],
+          "trinket1": [
+            "dungeon"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "dungeon"
+          ],
+          "relic": [
+            "dungeon"
+          ]
+        },
+        "item_names": [
+          "Feralheart Faceguard",
+          "Horn of Ve'han",
+          "Feralheart Pauldrons",
+          "Cape of the Black Baron",
+          "Feralheart Armor",
+          "Feralheart Wristguards",
+          "Slaghide Gauntlets",
+          "Cloudrunner Girdle",
+          "Feralheart Legguards",
+          "Feralheart Treads",
+          "Ring of Protection",
+          "Ouroboros Ring",
+          "Vigilance Charm",
+          "Force of Will",
+          "Unyielding Maul",
+          null,
+          "Idol of Brutality"
+        ],
+        "confirm": {
+          "death_probability": 0,
+          "death_ci95": [
+            0,
+            0.00019203605610462553
+          ],
+          "tps": 1868.0686051751236,
+          "tps_ci95_half": 2.2615584967147493,
+          "dps": 386.9378938532885,
+          "dps_ci95_half": 0.5399425269242304,
+          "dtps": 482.8843589125513,
+          "dtps_ci95_half": 0.8508120576805556,
+          "tmi": 5.543563261984447,
+          "tmi_ci95_half": 0.03197687799746626,
+          "tps_sd": 163.1799335792912,
+          "tps_p05": 1600.7533636426924,
+          "tmi_p95": 9.895570758838302,
+          "rage_gained": 816.5143073478985,
+          "rage_wasted": 87.76750208729464,
+          "healer_effective_hps": 476.84480053871215,
+          "healer_attempted_hps": 650.0,
+          "health": 10333,
+          "stamina": 526,
+          "armor": 12304.2,
+          "dodge_sheet_percent": 23.11,
+          "melee_crit_sheet_percent": 24.15,
+          "attacker_level": 63,
+          "physical_armor_reduction": 0.6813258616107026,
+          "landed_physical_ehp": 32424.9719548219,
+          "mean": 1868.0686051751236,
+          "seed": 268011,
+          "iterations": 20000,
+          "run": "ecac3826b23bf20790c192e0aa11b23819063aa855eac8b9e8786028053377af"
+        },
+        "holdout": {
+          "death_probability": 0,
+          "death_ci95": [
+            0,
+            0.00019203605610462553
+          ],
+          "tps": 1866.2160778128923,
+          "tps_ci95_half": 2.2791804468896553,
+          "dps": 386.4260745916273,
+          "dps_ci95_half": 0.5416444488359553,
+          "dtps": 483.29201725264704,
+          "dtps_ci95_half": 0.854670585183593,
+          "tmi": 5.579972183049721,
+          "tmi_ci95_half": 0.03194502875073604,
+          "tps_sd": 164.45142342280215,
+          "tps_p05": 1596.2146553893374,
+          "tmi_p95": 9.965476390221413,
+          "rage_gained": 816.5186797522059,
+          "rage_wasted": 88.06455195894578,
+          "healer_effective_hps": 477.3105295134922,
+          "healer_attempted_hps": 650.0,
+          "health": 10333,
+          "stamina": 526,
+          "armor": 12304.2,
+          "dodge_sheet_percent": 23.11,
+          "melee_crit_sheet_percent": 24.15,
+          "attacker_level": 63,
+          "physical_armor_reduction": 0.6813258616107026,
+          "landed_physical_ehp": 32424.9719548219,
+          "mean": 1866.2160778128923,
+          "seed": 368011,
+          "iterations": 20000,
+          "run": "90fe28cd57636f29882a9cd088638109f08159567e6170b9c8af9fcab1c54071"
+        },
+        "within_survival_envelope": true
+      },
+      {
+        "id": "offense/050022-5023020212310212501-055/1900/lacerate",
+        "family": "offense",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1507
+            },
+            {
+              "enchant": 856,
+              "id": 275736
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 1889
+            },
+            {
+              "enchant": 8490,
+              "id": 226804
+            },
+            {
+              "enchant": 1886,
+              "id": 226796
+            },
+            {
+              "id": 15063,
+              "enchant": 8490
+            },
+            {
+              "id": 13252
+            },
+            {
+              "id": 15062,
+              "enchant": 8490
+            },
+            {
+              "id": 226794,
+              "enchant": 911
+            },
+            {
+              "id": 15855
+            },
+            {
+              "id": 17713
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1900
+            },
+            {},
+            {
+              "id": 23198
+            }
+          ]
+        },
+        "talents": "050022-5023020212310212501-055",
+        "apl": "lacerate",
+        "role": "bear",
+        "effort": {
+          "t0_5_pieces": 5,
+          "loot_slots": 5,
+          "crafted_slots": 2,
+          "chain_stage": 4,
+          "self_craft_professions": 0
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "quest"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "t0_5"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "crafted"
+          ],
+          "waist": [
+            "dungeon"
+          ],
+          "legs": [
+            "crafted"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "quest"
+          ],
+          "ring2": [
+            "dungeon"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "dungeon"
+          ]
+        },
+        "item_names": [
+          "Feralheart Cap",
+          "Horn of Ve'han",
+          "Feralheart Epaulets",
+          "Cape of the Black Baron",
+          "Feralheart Armor",
+          "Feralheart Wristguards",
+          "Devilsaur Gauntlets",
+          "Cloudrunner Girdle",
+          "Devilsaur Leggings",
+          "Feralheart Walkers",
+          "Ring of Protection",
+          "Blackstone Ring",
+          "Blackhand's Breadth",
+          "Behemoth Bones",
+          "Bonecrusher",
+          null,
+          "Idol of Brutality"
+        ],
+        "confirm": {
+          "death_probability": 0.0039499999999999995,
+          "death_ci95": [
+            0.0031708336462077527,
+            0.004919685325053645
+          ],
+          "tps": 2370.0261489712425,
+          "tps_ci95_half": 2.8976501086341324,
+          "dps": 486.7782248924548,
+          "dps_ci95_half": 0.6750295030977029,
+          "dtps": 647.2268148505833,
+          "dtps_ci95_half": 0.8725110626751074,
+          "tmi": 14.089894423205223,
+          "tmi_ci95_half": 0.07241323313774514,
+          "tps_sd": 209.0763307470542,
+          "tps_p05": 2033.027996635385,
+          "tmi_p95": 23.84841720658189,
+          "rage_gained": 817.3264746876438,
+          "rage_wasted": 140.15278157726118,
+          "healer_effective_hps": 598.6514087407087,
+          "healer_attempted_hps": 650.0,
+          "health": 8758,
+          "stamina": 421,
+          "armor": 8957.333999999999,
+          "dodge_sheet_percent": 15.419999999999998,
+          "melee_crit_sheet_percent": 28.4,
+          "attacker_level": 63,
+          "physical_armor_reduction": 0.6088316102665967,
+          "landed_physical_ehp": 22389.334695395308,
+          "mean": 2370.0261489712425,
+          "seed": 268011,
+          "iterations": 20000,
+          "run": "03f1aaf98e8202dacaf1de3ed4c5dadd8c3c40c733e13a3f7ed5d667922d6884"
+        },
+        "holdout": {
+          "death_probability": 0.0030999999999999995,
+          "death_ci95": [
+            0.002419167730975801,
+            0.003971677701580975
+          ],
+          "tps": 2365.9227749476804,
+          "tps_ci95_half": 2.882092283077233,
+          "dps": 485.99574805367115,
+          "dps_ci95_half": 0.6714539322973313,
+          "dtps": 646.6858345569699,
+          "dtps_ci95_half": 0.8575794201793904,
+          "tmi": 14.080053155088947,
+          "tmi_ci95_half": 0.07209217602271978,
+          "tps_sd": 207.95377524176837,
+          "tps_p05": 2027.4859041512489,
+          "tmi_p95": 23.690943228419428,
+          "rage_gained": 817.0537170073117,
+          "rage_wasted": 140.2473625512889,
+          "healer_effective_hps": 599.0291949037103,
+          "healer_attempted_hps": 650.0,
+          "health": 8758,
+          "stamina": 421,
+          "armor": 8957.333999999999,
+          "dodge_sheet_percent": 15.419999999999998,
+          "melee_crit_sheet_percent": 28.4,
+          "attacker_level": 63,
+          "physical_armor_reduction": 0.6088316102665967,
+          "landed_physical_ehp": 22389.334695395308,
+          "mean": 2365.9227749476804,
+          "seed": 368011,
+          "iterations": 20000,
+          "run": "78e63f94f1e1c382340102402de260cb6b654fcc5219f201771cc5015db52d73"
+        },
+        "within_survival_envelope": false
+      },
+      {
+        "id": "dungeon-quest/050022-5023020212310212501-055/1900/lacerate",
+        "family": "dungeon-quest",
+        "gear": {
+          "items": [
+            {
+              "id": 13404,
+              "enchant": 1507
+            },
+            {
+              "enchant": 856,
+              "id": 275736
+            },
+            {
+              "id": 12082,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 1889
+            },
+            {
+              "id": 14637,
+              "enchant": 8490
+            },
+            {
+              "id": 270124,
+              "enchant": 1886
+            },
+            {
+              "enchant": 8490,
+              "id": 13258,
+              "randomSuffix": 13015
+            },
+            {
+              "id": 13252
+            },
+            {
+              "id": 11821,
+              "enchant": 8490
+            },
+            {
+              "id": 12553,
+              "enchant": 911
+            },
+            {
+              "id": 15855
+            },
+            {
+              "id": 260216
+            },
+            {
+              "id": 18370
+            },
+            {
+              "id": 11810
+            },
+            {
+              "enchant": 1900,
+              "id": 18531
+            },
+            {},
+            {
+              "id": 23198
+            }
+          ]
+        },
+        "talents": "050022-5023020212310212501-055",
+        "apl": "lacerate",
+        "role": "bear",
+        "effort": {
+          "loot_slots": 11,
+          "chain_stage": 0,
+          "self_craft_professions": 0
+        },
+        "item_route_categories": {
+          "head": [
+            "dungeon"
+          ],
+          "neck": [
+            "quest"
+          ],
+          "shoulder": [
+            "quest"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "dungeon"
+          ],
+          "wrist": [
+            "quest"
+          ],
+          "hands": [
+            "dungeon"
+          ],
+          "waist": [
+            "dungeon"
+          ],
+          "legs": [
+            "dungeon"
+          ],
+          "feet": [
+            "dungeon"
+          ],
+          "ring1": [
+            "quest"
+          ],
+          "ring2": [
+            "quest"
+          ],
+          "trinket1": [
+            "dungeon"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "dungeon"
+          ],
+          "relic": [
+            "dungeon"
+          ]
+        },
+        "item_names": [
+          "Mask of the Unforgiven",
+          "Horn of Ve'han",
+          "Wyrmhide Spaulders",
+          "Cape of the Black Baron",
+          "Cadaverous Armor",
+          "Warpwood Bracers",
+          "Slaghide Gauntlets",
+          "Cloudrunner Girdle",
+          "Warstrife Leggings",
+          "Swiftwalker Boots",
+          "Ring of Protection",
+          "Ouroboros Ring",
+          "Vigilance Charm",
+          "Force of Will",
+          "Unyielding Maul",
+          null,
+          "Idol of Brutality"
+        ],
+        "confirm": {
+          "death_probability": 5e-05,
+          "death_ci95": [
+            8.826282272974824e-06,
+            0.0002831905702260402
+          ],
+          "tps": 2129.0238400291955,
+          "tps_ci95_half": 2.606099683063312,
+          "dps": 439.63213693888565,
+          "dps_ci95_half": 0.6053411777562511,
+          "dtps": 584.06888786588,
+          "dtps_ci95_half": 0.7965208456093131,
+          "tmi": 11.579839811790588,
+          "tmi_ci95_half": 0.06315306778931552,
+          "tps_sd": 188.03987330022247,
+          "tps_p05": 1824.6579320256287,
+          "tmi_p95": 20.060023920050693,
+          "rage_gained": 809.1100117489106,
+          "rage_wasted": 109.71348394364384,
+          "healer_effective_hps": 562.7435274230286,
+          "healer_attempted_hps": 650.0,
+          "health": 8413,
+          "stamina": 398,
+          "armor": 10175.294,
+          "dodge_sheet_percent": 16.82,
+          "melee_crit_sheet_percent": 23,
+          "attacker_level": 63,
+          "physical_armor_reduction": 0.6387386196387839,
+          "landed_physical_ehp": 23287.847684100787,
+          "mean": 2129.0238400291955,
+          "seed": 268011,
+          "iterations": 20000,
+          "run": "5dbb2262b1632ea0ed76bd970e6cafa23e863e6acc96c72cbff4ec913bfaa8ac"
+        },
+        "holdout": {
+          "death_probability": 5e-05,
+          "death_ci95": [
+            8.826282272974824e-06,
+            0.0002831905702260402
+          ],
+          "tps": 2126.3841535547176,
+          "tps_ci95_half": 2.59152569408988,
+          "dps": 439.06567016398867,
+          "dps_ci95_half": 0.6030288177298144,
+          "dtps": 584.3471653620545,
+          "dtps_ci95_half": 0.7901370814342864,
+          "tmi": 11.52363721631416,
+          "tmi_ci95_half": 0.06206086479693403,
+          "tps_sd": 186.98830529695192,
+          "tps_p05": 1820.557536463072,
+          "tmi_p95": 19.964147888654324,
+          "rage_gained": 809.622845999786,
+          "rage_wasted": 110.16236071343376,
+          "healer_effective_hps": 562.9657051401452,
+          "healer_attempted_hps": 650.0,
+          "health": 8413,
+          "stamina": 398,
+          "armor": 10175.294,
+          "dodge_sheet_percent": 16.82,
+          "melee_crit_sheet_percent": 23,
+          "attacker_level": 63,
+          "physical_armor_reduction": 0.6387386196387839,
+          "landed_physical_ehp": 23287.847684100787,
+          "mean": 2126.3841535547176,
+          "seed": 368011,
+          "iterations": 20000,
+          "run": "1e79fc13bfeb71482fb1a6ca8afa6287b37701b3c90fba65cec8874aea279341"
+        },
+        "within_survival_envelope": true
+      },
+      {
+        "id": "mixed/050022-5023020212310212501-055/1900/lacerate",
+        "family": "mixed",
+        "gear": {
+          "items": [
+            {
+              "enchant": 1507,
+              "id": 226801
+            },
+            {
+              "enchant": 856,
+              "id": 275736
+            },
+            {
+              "enchant": 2488,
+              "id": 226798
+            },
+            {
+              "id": 13340,
+              "enchant": 1889
+            },
+            {
+              "enchant": 8490,
+              "id": 226804
+            },
+            {
+              "enchant": 1886,
+              "id": 226796
+            },
+            {
+              "enchant": 8490,
+              "id": 13258,
+              "randomSuffix": 13015
+            },
+            {
+              "id": 13252
+            },
+            {
+              "enchant": 8490,
+              "id": 226799
+            },
+            {
+              "enchant": 911,
+              "id": 226803
+            },
+            {
+              "id": 15855
+            },
+            {
+              "id": 17713
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1900
+            },
+            {},
+            {
+              "id": 23198
+            }
+          ]
+        },
+        "talents": "050022-5023020212310212501-055",
+        "apl": "lacerate",
+        "role": "bear",
+        "effort": {
+          "t0_5_pieces": 6,
+          "loot_slots": 6,
+          "chain_stage": 4,
+          "self_craft_professions": 0
+        },
+        "item_route_categories": {
+          "head": [
+            "t0_5"
+          ],
+          "neck": [
+            "quest"
+          ],
+          "shoulder": [
+            "t0_5"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "t0_5"
+          ],
+          "wrist": [
+            "t0_5"
+          ],
+          "hands": [
+            "dungeon"
+          ],
+          "waist": [
+            "dungeon"
+          ],
+          "legs": [
+            "t0_5"
+          ],
+          "feet": [
+            "t0_5"
+          ],
+          "ring1": [
+            "quest"
+          ],
+          "ring2": [
+            "dungeon"
+          ],
+          "trinket1": [
+            "quest"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "quest"
+          ],
+          "relic": [
+            "dungeon"
+          ]
+        },
+        "item_names": [
+          "Feralheart Faceguard",
+          "Horn of Ve'han",
+          "Feralheart Pauldrons",
+          "Cape of the Black Baron",
+          "Feralheart Armor",
+          "Feralheart Wristguards",
+          "Slaghide Gauntlets",
+          "Cloudrunner Girdle",
+          "Feralheart Legguards",
+          "Feralheart Treads",
+          "Ring of Protection",
+          "Blackstone Ring",
+          "Blackhand's Breadth",
+          "Behemoth Bones",
+          "Bonecrusher",
+          null,
+          "Idol of Brutality"
+        ],
+        "confirm": {
+          "death_probability": 0,
+          "death_ci95": [
+            0,
+            0.00019203605610462553
+          ],
+          "tps": 2278.376656339268,
+          "tps_ci95_half": 2.867823696569167,
+          "dps": 469.9419821732547,
+          "dps_ci95_half": 0.6614312033936103,
+          "dtps": 595.6472821301505,
+          "dtps_ci95_half": 0.8294262111446035,
+          "tmi": 8.900882027439856,
+          "tmi_ci95_half": 0.04909501992634983,
+          "tps_sd": 206.9242431726051,
+          "tps_p05": 1943.4297051214055,
+          "tmi_p95": 15.419388054207467,
+          "rage_gained": 815.8651090232058,
+          "rage_wasted": 131.9619017494096,
+          "healer_effective_hps": 571.8130357357356,
+          "healer_attempted_hps": 650.0,
+          "health": 9898,
+          "stamina": 497,
+          "armor": 10167.411999999998,
+          "dodge_sheet_percent": 16.16,
+          "melee_crit_sheet_percent": 24.8,
+          "attacker_level": 63,
+          "physical_armor_reduction": 0.6385597860424664,
+          "landed_physical_ehp": 27384.88861442224,
+          "mean": 2278.376656339268,
+          "seed": 268011,
+          "iterations": 20000,
+          "run": "b2685efd63bfe388523b686d9643312c3b1a63a042a08f244cb3ada222f889d2"
+        },
+        "holdout": {
+          "death_probability": 0,
+          "death_ci95": [
+            0,
+            0.00019203605610462553
+          ],
+          "tps": 2276.332195624911,
+          "tps_ci95_half": 2.848075970016171,
+          "dps": 469.3896794816317,
+          "dps_ci95_half": 0.6578319800904524,
+          "dtps": 595.0361471628476,
+          "dtps_ci95_half": 0.8206536684196721,
+          "tmi": 8.826304000132783,
+          "tmi_ci95_half": 0.048284055936257286,
+          "tps_sd": 205.49937058498867,
+          "tps_p05": 1940.14307510263,
+          "tmi_p95": 15.211163944564223,
+          "rage_gained": 816.0654625334885,
+          "rage_wasted": 131.20341297912913,
+          "healer_effective_hps": 571.8265861437548,
+          "healer_attempted_hps": 650.0,
+          "health": 9898,
+          "stamina": 497,
+          "armor": 10167.411999999998,
+          "dodge_sheet_percent": 16.16,
+          "melee_crit_sheet_percent": 24.8,
+          "attacker_level": 63,
+          "physical_armor_reduction": 0.6385597860424664,
+          "landed_physical_ehp": 27384.88861442224,
+          "mean": 2276.332195624911,
+          "seed": 368011,
+          "iterations": 20000,
+          "run": "eb2f6f140ee50336deb00f4327fc1620bd646b2785e833d46292c8c3902ac3ec"
+        },
+        "within_survival_envelope": true
+      },
+      {
+        "id": "bear-strict-drop",
+        "role": "bear",
+        "family": "strict-drop",
+        "gear": {
+          "items": [
+            {
+              "id": 13404,
+              "enchant": 1507
+            },
+            {
+              "id": 18723,
+              "enchant": 856
+            },
+            {
+              "id": 14503,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 1889
+            },
+            {
+              "id": 14637,
+              "enchant": 8490
+            },
+            {
+              "id": 12966,
+              "enchant": 1886
+            },
+            {
+              "enchant": 8490,
+              "id": 13258,
+              "randomSuffix": 13015
+            },
+            {
+              "id": 13252
+            },
+            {
+              "id": 11821,
+              "enchant": 8490
+            },
+            {
+              "id": 12553,
+              "enchant": 911
+            },
+            {
+              "id": 11669
+            },
+            {
+              "id": 18522
+            },
+            {
+              "id": 18370
+            },
+            {
+              "id": 11810
+            },
+            {
+              "enchant": 2646,
+              "id": 18531
+            },
+            {},
+            {
+              "id": 23198
+            }
+          ]
+        },
+        "talents": "050022-5023030212310112501-055",
+        "apl": "lacerate",
+        "archive": "acquisition-runs",
+        "screen": {
+          "mean": 2083.3409526023393,
+          "iterations": 1000,
+          "seed": 168011,
+          "run": "3d3fb584725b9c9685280aac02ae6eb472e3d50420f3f742f885dabe7b2ecde2",
+          "ci95_halfwidth": 10.791101774502172,
+          "tps": 2083.3409526023393,
+          "tps_ci95_half": 10.791101774502172,
+          "dtps": 589.8522778778286,
+          "dtps_ci95_half": 3.5733409975980526,
+          "tmi": 11.593534389162748,
+          "tmi_ci95_half": 0.2756033545144052,
+          "health": 8848,
+          "stamina": 427,
+          "armor": 9845.4,
+          "dodge_sheet_percent": 18.22,
+          "melee_crit_sheet_percent": 24.4,
+          "attacker_level": 63,
+          "physical_armor_reduction": 0.6310992025845491,
+          "landed_physical_ehp": 23984.767888792354,
+          "death_probability": 0,
+          "death_ci95": [
+            2.168404344971009e-19,
+            0.0038267584855551234
+          ]
+        },
+        "confirm": {
+          "mean": 2075.0292899257142,
+          "iterations": 20000,
+          "seed": 268011,
+          "run": "42a32ed610684ed9f8f2377ae4921f0564528b369768b6e530a20e9b29ac4f96",
+          "ci95_halfwidth": 2.4613637070364436,
+          "tps": 2075.0292899257142,
+          "tps_ci95_half": 2.4613637070364436,
+          "dtps": 586.3332581232049,
+          "dtps_ci95_half": 0.8225369220973894,
+          "tmi": 11.41957215488228,
+          "tmi_ci95_half": 0.0615500266638806,
+          "health": 8848,
+          "stamina": 427,
+          "armor": 9845.4,
+          "dodge_sheet_percent": 18.22,
+          "melee_crit_sheet_percent": 24.4,
+          "attacker_level": 63,
+          "physical_armor_reduction": 0.6310992025845491,
+          "landed_physical_ehp": 23984.767888792354,
+          "death_probability": 0.00035,
+          "death_ci95": [
+            0.00016955317759555281,
+            0.0007223484532697996
+          ]
+        },
+        "holdout": {
+          "mean": 2073.4107334212963,
+          "iterations": 20000,
+          "seed": 368011,
+          "run": "13d09b596a065ca6ced539a75d2af8734af2e81fe45c7fc433b205f795f1f7a2",
+          "ci95_halfwidth": 2.454846862593802,
+          "tps": 2073.4107334212963,
+          "tps_ci95_half": 2.454846862593802,
+          "dtps": 586.5009205018663,
+          "dtps_ci95_half": 0.8138843372233604,
+          "tmi": 11.361731147357057,
+          "tmi_ci95_half": 0.059697498527004525,
+          "health": 8848,
+          "stamina": 427,
+          "armor": 9845.4,
+          "dodge_sheet_percent": 18.22,
+          "melee_crit_sheet_percent": 24.4,
+          "attacker_level": 63,
+          "physical_armor_reduction": 0.6310992025845491,
+          "landed_physical_ehp": 23984.767888792354,
+          "death_probability": 5e-05,
+          "death_ci95": [
+            8.826282272974824e-06,
+            0.0002831905702260402
+          ]
+        },
+        "effort": {
+          "loot_slots": 16,
+          "chain_stage": 0,
+          "self_craft_professions": 0
+        },
+        "item_route_categories": {
+          "head": [
+            "dungeon"
+          ],
+          "neck": [
+            "dungeon"
+          ],
+          "shoulder": [
+            "dungeon"
+          ],
+          "back": [
+            "dungeon"
+          ],
+          "chest": [
+            "dungeon"
+          ],
+          "wrist": [
+            "dungeon"
+          ],
+          "hands": [
+            "dungeon"
+          ],
+          "waist": [
+            "dungeon"
+          ],
+          "legs": [
+            "dungeon"
+          ],
+          "feet": [
+            "dungeon"
+          ],
+          "ring1": [
+            "dungeon"
+          ],
+          "ring2": [
+            "dungeon"
+          ],
+          "trinket1": [
+            "dungeon"
+          ],
+          "trinket2": [
+            "dungeon"
+          ],
+          "weapon": [
+            "dungeon"
+          ],
+          "relic": [
+            "dungeon"
+          ]
+        },
+        "item_names": [
+          "Mask of the Unforgiven",
+          "Animated Chain Necklace",
+          "Death's Clutch",
+          "Cape of the Black Baron",
+          "Cadaverous Armor",
+          "Blackmist Armguards",
+          "Slaghide Gauntlets",
+          "Cloudrunner Girdle",
+          "Warstrife Leggings",
+          "Swiftwalker Boots",
+          "Naglering",
+          "Band of the Ogre King",
+          "Vigilance Charm",
+          "Force of Will",
+          "Unyielding Maul",
+          null,
+          "Idol of Brutality"
+        ],
+        "within_survival_envelope": false
+      }
+    ]
+  },
+  "bear_survival_limits": {
+    "min_physical_ehp": 23000,
+    "max_dtps_upper": 600,
+    "max_tmi_upper": 12,
+    "max_death_upper": 0.001
+  },
+  "selection": "Lähderajaus koskee puettavia esineitä. Ulkopuolinen enchant-palvelu on sallittu. Vahvistuksen paras 20k ehdokas on nimittäjä. Holdoutin paritettu marginaali = oma DPS/TPS − tavoite × referenssi. Yksisuuntainen 95 % alaraja käyttää Bonferroni-korjausta roolin vaihtoehdoille ja rajoille. Bear läpäisee EH-, DTPS-, TMI- ja kuolemarajat molemmilla seedeillä. Rajoissa ei ole live-turvallisuusmerkitystä.",
+  "effort_policy": "Kaikki hankintapiirteiltään dominoimattomat läpäisijät. Vaiva-akseleita ovat tapahtuma-, currency-, drop-, craft- ja reputation-slotit sekä pisin T0.5-etappi ja tunnetut BoP-craftien omat professionit. Tulos ei ole aika- tai rahamittaus. Järjestys saman rajan läpäisseillä seuraa erillistä DPS/TPS-vahvistusta.",
+  "restricted_rules": {
+    "no_expensive_craft": "Ei crafted-only- tai pelkän BoE/AH-lähteen esineitä. Konservatiivinen osajoukko, koska realm-kohtaista kalliin hintarajaa ei ole.",
+    "dungeon": "Jokaiselle esineelle dungeon drop -lähde.",
+    "dungeon_quest": "Dungeon drop tai quest reward, myös ulkoalueiden questketjut. T0.5-erikoisketju omana lähteenään.",
+    "quest_priority": "Dungeon- ja quest-ehdokkaista se kokonaisuus, jossa on eniten questina saatavia slotteja. Tasatilanteessa DPS/TPS ratkaisee.",
+    "no_t0_5": "Ei T0.5-vaatekappaleita. Esimerkiksi Lord Valthalak edellyttää ryhmän summon-pääsyä.",
+    "default_pool": "Ei erillistä Darkmoon- tai PvE reputation -hankintalähdettä."
+  }
+}

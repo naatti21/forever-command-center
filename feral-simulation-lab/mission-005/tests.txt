@@ -1,0 +1,16 @@
+test_death_cap_uses_interval (test_acquisition.AcquisitionTests.test_death_cap_uses_interval) ... ok
+test_routes_alternatives_and_partial_order (test_acquisition.AcquisitionTests.test_routes_alternatives_and_partial_order) ... ok
+test_run_distribution (test_acquisition.AcquisitionTests.test_run_distribution) ... ok
+test_ticket_balance_and_unit_quotes (test_acquisition.AcquisitionTests.test_ticket_balance_and_unit_quotes) ... ok
+test_ticket_routes_no_prices (test_acquisition.AcquisitionTests.test_ticket_routes_no_prices) ... ok
+test_builds_and_gear (test_cat_optimizer.CatTests.test_builds_and_gear) ... ok
+test_dungeon_encounter (test_cat_optimizer.CatTests.test_dungeon_encounter) ... ok
+test_interpolation (test_cat_optimizer.CatTests.test_interpolation) ... ok
+test_unique_and_pvp (test_cat_optimizer.CatTests.test_unique_and_pvp) ... ok
+test_reject_path (test_exports.ExportTests.test_reject_path) ... ok
+test_roundtrip (test_exports.ExportTests.test_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.153s
+
+OK

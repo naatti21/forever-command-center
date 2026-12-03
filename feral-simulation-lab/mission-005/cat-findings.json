@@ -1,0 +1,3209 @@
+[
+  {
+    "id": "harpoon-raid-rear-180",
+    "description": "Huntsman's Harpoon − Bonecrusher",
+    "kind": "within_context_difference",
+    "contexts": [
+      "raid-rear-180",
+      "raid-rear-180"
+    ],
+    "candidates": [
+      {
+        "id": "35cb4dde5c53c7cb1b",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 22314,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      },
+      {
+        "id": "3131ea0b51b2b42dd4",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      }
+    ],
+    "holdout": {
+      "delta_dps": -8.052690191703409,
+      "ci95_halfwidth": 0.12800399253809933,
+      "ci95": [
+        -8.180694184241508,
+        -7.9246861991653095
+      ],
+      "runs": [
+        "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+        "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 710005
+    },
+    "confirmation": {
+      "delta_dps": -8.016747247799486,
+      "ci95_halfwidth": 0.1280868509682809,
+      "ci95": [
+        -8.144834098767767,
+        -7.888660396831205
+      ],
+      "runs": [
+        "a2a4445e9bb8319fba56d818a8d8d6d23c19c1e97a7b3673a9732d4231264491",
+        "3bf684571a98cb5ccb692005112e74fa6828fc232bf852db1a317363c04950d8"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 610005
+    },
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "resources": [
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.38925,
+          "spent": 72.04965,
+          "wasted": 9.19815
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2954.9938700003772,
+          "spent": 3021.6901000000003,
+          "wasted": 14.17665000000511
+        },
+        "ResourceTypeMana": {
+          "gained": 13570.920282447652,
+          "spent": 15767.0153,
+          "wasted": 236.00178000920724
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.2414,
+          "spent": 72.0228,
+          "wasted": 8.9867
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2956.9458100003694,
+          "spent": 3023.0474999999997,
+          "wasted": 14.15543000000011
+        },
+        "ResourceTypeMana": {
+          "gained": 13572.008738314586,
+          "spent": 15803.7335,
+          "wasted": 235.98830000927893
+        }
+      }
+    ]
+  },
+  {
+    "id": "harpoon-raid-beast-180",
+    "description": "Huntsman's Harpoon − Bonecrusher",
+    "kind": "within_context_difference",
+    "contexts": [
+      "raid-beast-180",
+      "raid-beast-180"
+    ],
+    "candidates": [
+      {
+        "id": "35cb4dde5c53c7cb1b",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 22314,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      },
+      {
+        "id": "3131ea0b51b2b42dd4",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      }
+    ],
+    "holdout": {
+      "delta_dps": 0.8969561095078961,
+      "ci95_halfwidth": 0.1284785740046746,
+      "ci95": [
+        0.7684775355032214,
+        1.0254346835125707
+      ],
+      "runs": [
+        "f7354bf5294922fff68be930f875a350ce9c591ecfc0818fc291f1cc2b5b1137",
+        "41b0ecc8664b2e5be30a7e6221bc1fc57203fa902cc4c4d51c57d193889962d8"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 710005
+    },
+    "confirmation": {
+      "delta_dps": 0.9318693559435994,
+      "ci95_halfwidth": 0.1285580846180629,
+      "ci95": [
+        0.8033112713255366,
+        1.0604274405616623
+      ],
+      "runs": [
+        "35384900e9b0bfda249d3d107594b030e541c95d8d6ce5af9bc4302e8be7c1a6",
+        "f429b093e1bbf2455d8b555fc4a45e72e17c06c1b0edda67ce3b7c01b32f9f19"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 610005
+    },
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "resources": [
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.38925,
+          "spent": 72.04965,
+          "wasted": 9.19815
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2954.9938700003772,
+          "spent": 3021.6901000000003,
+          "wasted": 14.17665000000511
+        },
+        "ResourceTypeMana": {
+          "gained": 13570.920282447652,
+          "spent": 15767.0153,
+          "wasted": 236.00178000920724
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.2414,
+          "spent": 72.0228,
+          "wasted": 8.9867
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2956.9458100003694,
+          "spent": 3023.0474999999997,
+          "wasted": 14.15543000000011
+        },
+        "ResourceTypeMana": {
+          "gained": 13572.008738314586,
+          "spent": 15803.7335,
+          "wasted": 235.98830000927893
+        }
+      }
+    ]
+  },
+  {
+    "id": "harpoon-raid-undead-180",
+    "description": "Huntsman's Harpoon − Bonecrusher",
+    "kind": "within_context_difference",
+    "contexts": [
+      "raid-undead-180",
+      "raid-undead-180"
+    ],
+    "candidates": [
+      {
+        "id": "35cb4dde5c53c7cb1b",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 22314,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      },
+      {
+        "id": "3131ea0b51b2b42dd4",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      }
+    ],
+    "holdout": {
+      "delta_dps": -15.474407840075564,
+      "ci95_halfwidth": 0.1284735802150033,
+      "ci95": [
+        -15.602881420290567,
+        -15.345934259860561
+      ],
+      "runs": [
+        "085e173fdf7700f77d5a71afa1b76de63f7366795266cd23ea1dcd536368612e",
+        "e9bd437854d02752abcea5cc7aacd9ba09cebc4ed5c3c7d229d6e5f56337a556"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 710005
+    },
+    "confirmation": {
+      "delta_dps": -15.43741774275631,
+      "ci95_halfwidth": 0.1285554862762275,
+      "ci95": [
+        -15.565973229032537,
+        -15.308862256480083
+      ],
+      "runs": [
+        "0aee603b1a7da060dabd3b42ffce4f6a0e3eb794cdad5a641ffdf49055cce857",
+        "879e87c495ff9e3014ae855d28519ae53208a9341e1f13ba1ed3f72e2210683f"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 610005
+    },
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "resources": [
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.38925,
+          "spent": 72.04965,
+          "wasted": 9.19815
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2954.9938700003772,
+          "spent": 3021.6901000000003,
+          "wasted": 14.17665000000511
+        },
+        "ResourceTypeMana": {
+          "gained": 13570.920282447652,
+          "spent": 15767.0153,
+          "wasted": 236.00178000920724
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.2414,
+          "spent": 72.0228,
+          "wasted": 8.9867
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2956.9458100003694,
+          "spent": 3023.0474999999997,
+          "wasted": 14.15543000000011
+        },
+        "ResourceTypeMana": {
+          "gained": 13572.008738314586,
+          "spent": 15803.7335,
+          "wasted": 235.98830000927893
+        }
+      }
+    ]
+  },
+  {
+    "id": "weapon-by-raid-beast-180",
+    "description": "Kohdeluokan vaikutus Huntsman's Harpoonin ja Bonecrusherin eroon",
+    "kind": "interaction",
+    "contexts": [
+      "raid-beast-180",
+      "raid-beast-180",
+      "raid-rear-180",
+      "raid-rear-180"
+    ],
+    "candidates": [
+      {
+        "id": "35cb4dde5c53c7cb1b",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 22314,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      },
+      {
+        "id": "3131ea0b51b2b42dd4",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      },
+      {
+        "id": "35cb4dde5c53c7cb1b",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 22314,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      },
+      {
+        "id": "3131ea0b51b2b42dd4",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      }
+    ],
+    "holdout": {
+      "delta_dps": 8.949646301211304,
+      "ci95_halfwidth": 0.0038186617667010907,
+      "ci95": [
+        8.945827639444603,
+        8.953464962978005
+      ],
+      "runs": [
+        "f7354bf5294922fff68be930f875a350ce9c591ecfc0818fc291f1cc2b5b1137",
+        "41b0ecc8664b2e5be30a7e6221bc1fc57203fa902cc4c4d51c57d193889962d8",
+        "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+        "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134"
+      ],
+      "coefficients": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "seed": 710005
+    },
+    "confirmation": {
+      "delta_dps": 8.948616603743085,
+      "ci95_halfwidth": 0.003788860367358991,
+      "ci95": [
+        8.944827743375726,
+        8.952405464110445
+      ],
+      "runs": [
+        "35384900e9b0bfda249d3d107594b030e541c95d8d6ce5af9bc4302e8be7c1a6",
+        "f429b093e1bbf2455d8b555fc4a45e72e17c06c1b0edda67ce3b7c01b32f9f19",
+        "a2a4445e9bb8319fba56d818a8d8d6d23c19c1e97a7b3673a9732d4231264491",
+        "3bf684571a98cb5ccb692005112e74fa6828fc232bf852db1a317363c04950d8"
+      ],
+      "coefficients": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "seed": 610005
+    },
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "resources": [
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.38925,
+          "spent": 72.04965,
+          "wasted": 9.19815
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2954.9938700003772,
+          "spent": 3021.6901000000003,
+          "wasted": 14.17665000000511
+        },
+        "ResourceTypeMana": {
+          "gained": 13570.920282447652,
+          "spent": 15767.0153,
+          "wasted": 236.00178000920724
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.2414,
+          "spent": 72.0228,
+          "wasted": 8.9867
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2956.9458100003694,
+          "spent": 3023.0474999999997,
+          "wasted": 14.15543000000011
+        },
+        "ResourceTypeMana": {
+          "gained": 13572.008738314586,
+          "spent": 15803.7335,
+          "wasted": 235.98830000927893
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.38925,
+          "spent": 72.04965,
+          "wasted": 9.19815
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2954.9938700003772,
+          "spent": 3021.6901000000003,
+          "wasted": 14.17665000000511
+        },
+        "ResourceTypeMana": {
+          "gained": 13570.920282447652,
+          "spent": 15767.0153,
+          "wasted": 236.00178000920724
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.2414,
+          "spent": 72.0228,
+          "wasted": 8.9867
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2956.9458100003694,
+          "spent": 3023.0474999999997,
+          "wasted": 14.15543000000011
+        },
+        "ResourceTypeMana": {
+          "gained": 13572.008738314586,
+          "spent": 15803.7335,
+          "wasted": 235.98830000927893
+        }
+      }
+    ]
+  },
+  {
+    "id": "weapon-by-raid-undead-180",
+    "description": "Kohdeluokan vaikutus Huntsman's Harpoonin ja Bonecrusherin eroon",
+    "kind": "interaction",
+    "contexts": [
+      "raid-undead-180",
+      "raid-undead-180",
+      "raid-rear-180",
+      "raid-rear-180"
+    ],
+    "candidates": [
+      {
+        "id": "35cb4dde5c53c7cb1b",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 22314,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      },
+      {
+        "id": "3131ea0b51b2b42dd4",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      },
+      {
+        "id": "35cb4dde5c53c7cb1b",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 22314,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      },
+      {
+        "id": "3131ea0b51b2b42dd4",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      }
+    ],
+    "holdout": {
+      "delta_dps": -7.421717648372154,
+      "ci95_halfwidth": 0.003154103146751801,
+      "ci95": [
+        -7.424871751518906,
+        -7.418563545225402
+      ],
+      "runs": [
+        "085e173fdf7700f77d5a71afa1b76de63f7366795266cd23ea1dcd536368612e",
+        "e9bd437854d02752abcea5cc7aacd9ba09cebc4ed5c3c7d229d6e5f56337a556",
+        "6b42f97bfb0cd89693dcb87d670848d6af0e7cfa64765f824762d74276c71836",
+        "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134"
+      ],
+      "coefficients": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "seed": 710005
+    },
+    "confirmation": {
+      "delta_dps": -7.420670494956823,
+      "ci95_halfwidth": 0.0031271463793776854,
+      "ci95": [
+        -7.4237976413362015,
+        -7.417543348577445
+      ],
+      "runs": [
+        "0aee603b1a7da060dabd3b42ffce4f6a0e3eb794cdad5a641ffdf49055cce857",
+        "879e87c495ff9e3014ae855d28519ae53208a9341e1f13ba1ed3f72e2210683f",
+        "a2a4445e9bb8319fba56d818a8d8d6d23c19c1e97a7b3673a9732d4231264491",
+        "3bf684571a98cb5ccb692005112e74fa6828fc232bf852db1a317363c04950d8"
+      ],
+      "coefficients": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "seed": 610005
+    },
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "resources": [
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.38925,
+          "spent": 72.04965,
+          "wasted": 9.19815
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2954.9938700003772,
+          "spent": 3021.6901000000003,
+          "wasted": 14.17665000000511
+        },
+        "ResourceTypeMana": {
+          "gained": 13570.920282447652,
+          "spent": 15767.0153,
+          "wasted": 236.00178000920724
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.2414,
+          "spent": 72.0228,
+          "wasted": 8.9867
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2956.9458100003694,
+          "spent": 3023.0474999999997,
+          "wasted": 14.15543000000011
+        },
+        "ResourceTypeMana": {
+          "gained": 13572.008738314586,
+          "spent": 15803.7335,
+          "wasted": 235.98830000927893
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.38925,
+          "spent": 72.04965,
+          "wasted": 9.19815
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2954.9938700003772,
+          "spent": 3021.6901000000003,
+          "wasted": 14.17665000000511
+        },
+        "ResourceTypeMana": {
+          "gained": 13570.920282447652,
+          "spent": 15767.0153,
+          "wasted": 236.00178000920724
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.2414,
+          "spent": 72.0228,
+          "wasted": 8.9867
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2956.9458100003694,
+          "spent": 3023.0474999999997,
+          "wasted": 14.15543000000011
+        },
+        "ResourceTypeMana": {
+          "gained": 13572.008738314586,
+          "spent": 15803.7335,
+          "wasted": 235.98830000927893
+        }
+      }
+    ]
+  },
+  {
+    "id": "natures-reach-hit-guard",
+    "description": "Nature’s Reach 2/2 → Thick Hide 2/3",
+    "kind": "gear_conditional_swap",
+    "contexts": [
+      "raid-rear-180",
+      "raid-rear-180"
+    ],
+    "candidates": [
+      {
+        "id": "329bb2128d390a46f6",
+        "gear": {
+          "items": [
+            {
+              "id": 13404,
+              "enchant": 1508
+            },
+            {
+              "id": 22340,
+              "enchant": 904
+            },
+            {
+              "id": 12927,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 13944,
+              "enchant": 1891
+            },
+            {
+              "id": 12966,
+              "enchant": 7656
+            },
+            {
+              "id": 13957,
+              "enchant": 8206
+            },
+            {
+              "id": 13252
+            },
+            {
+              "id": 12963,
+              "enchant": 1508
+            },
+            {
+              "id": 22231,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 17713
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 22321
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 22397
+            }
+          ]
+        },
+        "build": "05002-55000232023012125001-055",
+        "apl": "adaptive"
+      },
+      {
+        "id": "63c80f6857dc181ab6",
+        "gear": {
+          "items": [
+            {
+              "id": 13404,
+              "enchant": 1508
+            },
+            {
+              "id": 22340,
+              "enchant": 904
+            },
+            {
+              "id": 12927,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 13944,
+              "enchant": 1891
+            },
+            {
+              "id": 12966,
+              "enchant": 7656
+            },
+            {
+              "id": 13957,
+              "enchant": 8206
+            },
+            {
+              "id": 13252
+            },
+            {
+              "id": 12963,
+              "enchant": 1508
+            },
+            {
+              "id": 22231,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 17713
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 22321
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 22397
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      }
+    ],
+    "holdout": {
+      "delta_dps": -0.35535790239782983,
+      "ci95_halfwidth": 0.008320158765295304,
+      "ci95": [
+        -0.3636780611631251,
+        -0.34703774363253453
+      ],
+      "runs": [
+        "58056a4f5998b37435c74ab6e48f8adc29c785985dcb9f7afa464db9fd091bdb",
+        "0d0aca7fbcc85af8f3221f19c7fa5b470dbca1e609caf933d4689867cf5a21bd"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 710005
+    },
+    "confirmation": {
+      "delta_dps": -0.3452112441382997,
+      "ci95_halfwidth": 0.008199646157330098,
+      "ci95": [
+        -0.3534108902956298,
+        -0.3370115979809696
+      ],
+      "runs": [
+        "9ef7b49ce160a7ffa16489e4294637a1a7a148486ee89ee61b7bda353046f84b",
+        "739327cb1320f39c85e7dcf9f8013caa63e4db26ce1854924b12d6e1e8ce3408"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 610005
+    },
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "resources": [
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 71.98864999999999,
+          "spent": 70.7988,
+          "wasted": 8.171899999999999
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2847.2879800001133,
+          "spent": 2908.2569,
+          "wasted": 11.438620000017806
+        },
+        "ResourceTypeMana": {
+          "gained": 13919.37875538572,
+          "spent": 16115.8417,
+          "wasted": 224.19970938292454
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 71.98864999999999,
+          "spent": 70.7988,
+          "wasted": 8.171899999999999
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2847.2879800001133,
+          "spent": 2908.2569,
+          "wasted": 11.438620000017806
+        },
+        "ResourceTypeMana": {
+          "gained": 13919.37875538572,
+          "spent": 16115.8417,
+          "wasted": 224.19970938292454
+        }
+      }
+    ]
+  },
+  {
+    "id": "natures-reach-hit-capped",
+    "description": "Nature’s Reach 2/2 → Natural Shapeshifter 2/3",
+    "kind": "gear_conditional_swap",
+    "contexts": [
+      "raid-rear-180",
+      "raid-rear-180"
+    ],
+    "candidates": [
+      {
+        "id": "2f9cc298a416a6e814",
+        "gear": {
+          "items": [
+            {
+              "id": 13404,
+              "enchant": 1508
+            },
+            {
+              "id": 22340,
+              "enchant": 904
+            },
+            {
+              "id": 12927,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 13944,
+              "enchant": 1891
+            },
+            {
+              "id": 12966,
+              "enchant": 7656
+            },
+            {
+              "id": 13957,
+              "enchant": 8206
+            },
+            {
+              "id": 13252
+            },
+            {
+              "id": 12963,
+              "enchant": 1508
+            },
+            {
+              "id": 22231,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 17713
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 22321
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 22397
+            }
+          ]
+        },
+        "build": "05002-55000032023012125001-05502",
+        "apl": "adaptive"
+      },
+      {
+        "id": "63c80f6857dc181ab6",
+        "gear": {
+          "items": [
+            {
+              "id": 13404,
+              "enchant": 1508
+            },
+            {
+              "id": 22340,
+              "enchant": 904
+            },
+            {
+              "id": 12927,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 13944,
+              "enchant": 1891
+            },
+            {
+              "id": 12966,
+              "enchant": 7656
+            },
+            {
+              "id": 13957,
+              "enchant": 8206
+            },
+            {
+              "id": 13252
+            },
+            {
+              "id": 12963,
+              "enchant": 1508
+            },
+            {
+              "id": 22231,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 17713
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 22321
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 22397
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      }
+    ],
+    "holdout": {
+      "delta_dps": 1.2617612208470395,
+      "ci95_halfwidth": 0.12724109751117982,
+      "ci95": [
+        1.1345201233358597,
+        1.3890023183582192
+      ],
+      "runs": [
+        "e3c7445d8b9bb26d7046bee3696081371436588fe1238bd23f35e58b4303e37d",
+        "0d0aca7fbcc85af8f3221f19c7fa5b470dbca1e609caf933d4689867cf5a21bd"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 710005
+    },
+    "confirmation": {
+      "delta_dps": 1.3835397387993966,
+      "ci95_halfwidth": 0.12642045191988452,
+      "ci95": [
+        1.257119286879512,
+        1.5099601907192812
+      ],
+      "runs": [
+        "e874336a026cb1c189314159b4c3ee1742cdf058533a26aa3e3052c5c7b05bf6",
+        "739327cb1320f39c85e7dcf9f8013caa63e4db26ce1854924b12d6e1e8ce3408"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 610005
+    },
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "resources": [
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 72.04875,
+          "spent": 70.86435,
+          "wasted": 8.13
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2848.851039999987,
+          "spent": 2908.57395,
+          "wasted": 11.356639999989047
+        },
+        "ResourceTypeMana": {
+          "gained": 11189.096023285278,
+          "spent": 12330.742140034905,
+          "wasted": 367.42376532793253
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 71.98864999999999,
+          "spent": 70.7988,
+          "wasted": 8.171899999999999
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2847.2879800001133,
+          "spent": 2908.2569,
+          "wasted": 11.438620000017806
+        },
+        "ResourceTypeMana": {
+          "gained": 13919.37875538572,
+          "spent": 16115.8417,
+          "wasted": 224.19970938292454
+        }
+      }
+    ]
+  },
+  {
+    "id": "natures-reach-optional-guard",
+    "description": "Nature’s Reach 2/2 → Thick Hide 2/3",
+    "kind": "gear_conditional_swap",
+    "contexts": [
+      "raid-rear-180",
+      "raid-rear-180"
+    ],
+    "candidates": [
+      {
+        "id": "1dd996e009877a2414",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "05002-55000232023012125001-055",
+        "apl": "adaptive"
+      },
+      {
+        "id": "c7fa42db77124428bf",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      }
+    ],
+    "holdout": {
+      "delta_dps": -19.077636827081275,
+      "ci95_halfwidth": 0.26360262175241395,
+      "ci95": [
+        -19.34123944883369,
+        -18.81403420532886
+      ],
+      "runs": [
+        "93d09d414caa3de48c6b2bb715d32a8782e6b06d719a9569f3c84c426b161648",
+        "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 710005
+    },
+    "confirmation": {
+      "delta_dps": -18.834766621307974,
+      "ci95_halfwidth": 0.26218728786882933,
+      "ci95": [
+        -19.096953909176804,
+        -18.572579333439144
+      ],
+      "runs": [
+        "5b719e923cd9c28b3dabf0304db473c120280b0ce33df7fc05e5649fd423225e",
+        "3bf684571a98cb5ccb692005112e74fa6828fc232bf852db1a317363c04950d8"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 610005
+    },
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "resources": [
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 72.17330000000001,
+          "spent": 70.93785,
+          "wasted": 8.85135
+        },
+        "ResourceTypeEnergy": {
+          "gained": 3058.37676000055,
+          "spent": 3126.32395,
+          "wasted": 14.593320000060274
+        },
+        "ResourceTypeMana": {
+          "gained": 13671.410802861112,
+          "spent": 15873.0543,
+          "wasted": 237.09887000195783
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.2414,
+          "spent": 72.0228,
+          "wasted": 8.9867
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2956.9458100003694,
+          "spent": 3023.0474999999997,
+          "wasted": 14.15543000000011
+        },
+        "ResourceTypeMana": {
+          "gained": 13572.008738314586,
+          "spent": 15803.7335,
+          "wasted": 235.98830000927893
+        }
+      }
+    ]
+  },
+  {
+    "id": "natures-reach-optional-capped",
+    "description": "Nature’s Reach 2/2 → Natural Shapeshifter 2/3",
+    "kind": "gear_conditional_swap",
+    "contexts": [
+      "raid-rear-180",
+      "raid-rear-180"
+    ],
+    "candidates": [
+      {
+        "id": "0c4d449fe27d4f3c75",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "05002-55000032023012125001-05502",
+        "apl": "adaptive"
+      },
+      {
+        "id": "c7fa42db77124428bf",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      }
+    ],
+    "holdout": {
+      "delta_dps": -17.228940371007454,
+      "ci95_halfwidth": 0.26184774767647956,
+      "ci95": [
+        -17.490788118683934,
+        -16.967092623330974
+      ],
+      "runs": [
+        "3b8f85505235dd7aea8c42afbc25a2eff35d1cdb03386763285d83fe05efe851",
+        "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 710005
+    },
+    "confirmation": {
+      "delta_dps": -16.99279593923569,
+      "ci95_halfwidth": 0.2604006143363681,
+      "ci95": [
+        -17.25319655357206,
+        -16.732395324899322
+      ],
+      "runs": [
+        "1af56c1638f7eb9e53a962687090bbdb436f3ec72a9b98c29b47b08a8e06a8c1",
+        "3bf684571a98cb5ccb692005112e74fa6828fc232bf852db1a317363c04950d8"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 610005
+    },
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "resources": [
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 72.20525,
+          "spent": 70.96705,
+          "wasted": 8.8677
+        },
+        "ResourceTypeEnergy": {
+          "gained": 3061.056710000268,
+          "spent": 3127.4192,
+          "wasted": 14.467369999940484
+        },
+        "ResourceTypeMana": {
+          "gained": 11080.01759246248,
+          "spent": 12212.820000034264,
+          "wasted": 369.35112004940777
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.2414,
+          "spent": 72.0228,
+          "wasted": 8.9867
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2956.9458100003694,
+          "spent": 3023.0474999999997,
+          "wasted": 14.15543000000011
+        },
+        "ResourceTypeMana": {
+          "gained": 13572.008738314586,
+          "spent": 15803.7335,
+          "wasted": 235.98830000927893
+        }
+      }
+    ]
+  },
+  {
+    "id": "furor-swiftness-raid-rear-180",
+    "description": "Furor 5/5 → 3/5 + Feral Swiftness 2/2",
+    "kind": "encounter_conditional_swap",
+    "contexts": [
+      "raid-rear-180",
+      "raid-rear-180"
+    ],
+    "candidates": [
+      {
+        "id": "f1383b635dbdb42af9",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-53200032023012125001-055",
+        "apl": "adaptive"
+      },
+      {
+        "id": "c7fa42db77124428bf",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      }
+    ],
+    "holdout": {
+      "delta_dps": -1.456483498910365,
+      "ci95_halfwidth": 0.10404395357436123,
+      "ci95": [
+        -1.5605274524847261,
+        -1.3524395453360039
+      ],
+      "runs": [
+        "7670b19830c2f0e1871601ca9268c32991d2377a0e437f340428077dad29d3c7",
+        "077862ad75224d2b1d2dbd744754c5dc0ef7ade5387aa56d656faeaffe8b9134"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 710005
+    },
+    "confirmation": {
+      "delta_dps": -1.491546402352788,
+      "ci95_halfwidth": 0.10413736999671759,
+      "ci95": [
+        -1.5956837723495056,
+        -1.3874090323560704
+      ],
+      "runs": [
+        "b6c0245c98f117ace84826dcad662d84eef6d31fec4b5dec550229e9bf3a791a",
+        "3bf684571a98cb5ccb692005112e74fa6828fc232bf852db1a317363c04950d8"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 610005
+    },
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "resources": [
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.0411,
+          "spent": 71.8347,
+          "wasted": 8.9161
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2957.473432000048,
+          "spent": 3023.0543999997963,
+          "wasted": 14.031967999980644
+        },
+        "ResourceTypeMana": {
+          "gained": 13564.407733245762,
+          "spent": 15814.1987,
+          "wasted": 235.98830000988926
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 73.2414,
+          "spent": 72.0228,
+          "wasted": 8.9867
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2956.9458100003694,
+          "spent": 3023.0474999999997,
+          "wasted": 14.15543000000011
+        },
+        "ResourceTypeMana": {
+          "gained": 13572.008738314586,
+          "spent": 15803.7335,
+          "wasted": 235.98830000927893
+        }
+      }
+    ]
+  },
+  {
+    "id": "furor-swiftness-raid-movement-180",
+    "description": "Furor 5/5 → 3/5 + Feral Swiftness 2/2",
+    "kind": "encounter_conditional_swap",
+    "contexts": [
+      "raid-movement-180",
+      "raid-movement-180"
+    ],
+    "candidates": [
+      {
+        "id": "f1383b635dbdb42af9",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-53200032023012125001-055",
+        "apl": "adaptive"
+      },
+      {
+        "id": "c7fa42db77124428bf",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "adaptive"
+      }
+    ],
+    "holdout": {
+      "delta_dps": 15.865301224946068,
+      "ci95_halfwidth": 0.24675597006386715,
+      "ci95": [
+        15.6185452548822,
+        16.112057195009935
+      ],
+      "runs": [
+        "1ef3841cd466f9cd97ca55a19d28782ad13a5e74745f3778952720f3245090c2",
+        "6dc67163cc5fc02f658b6edf4e2706bf3b2a21f6ca9f0824c52a22c1f6836da6"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 710005
+    },
+    "confirmation": {
+      "delta_dps": 15.891582221694145,
+      "ci95_halfwidth": 0.2476217768687303,
+      "ci95": [
+        15.643960444825415,
+        16.139203998562877
+      ],
+      "runs": [
+        "127cf2bd9c5290df48785523796f223aa68721753bcb655c074b75665c41f630",
+        "0def20c5d9af74aac997391389aa608a8e0f600afe4eeb7ff28ed3f8a06169b0"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 610005
+    },
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "resources": [
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 66.5315,
+          "spent": 65.66895,
+          "wasted": 9.757450000000002
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2741.2679979994296,
+          "spent": 2802.408061998926,
+          "wasted": 97.88044200057543
+        },
+        "ResourceTypeMana": {
+          "gained": 11521.373500363123,
+          "spent": 13773.4469,
+          "wasted": 238.69987883911784
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 64.9386,
+          "spent": 64.1835,
+          "wasted": 9.082149999999999
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2663.364054499734,
+          "spent": 2715.271824499299,
+          "wasted": 126.57590550026087
+        },
+        "ResourceTypeMana": {
+          "gained": 10909.450578568698,
+          "spent": 12891.5719,
+          "wasted": 240.7964710801144
+        }
+      }
+    ]
+  },
+  {
+    "id": "shred-hide-claw-raid-rear-180",
+    "description": "Claw APL: Shredding Attacks 3/3 → Thick Hide 3/3",
+    "kind": "apl_conditional_swap",
+    "contexts": [
+      "raid-rear-180",
+      "raid-rear-180"
+    ],
+    "candidates": [
+      {
+        "id": "44d3743aaff04d91fd",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000302023012125001-055",
+        "apl": "claw"
+      },
+      {
+        "id": "7c18c13c3a9d5adda9",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "claw"
+      }
+    ],
+    "holdout": {
+      "delta_dps": -0.3122715167949296,
+      "ci95_halfwidth": 0.16011181005230013,
+      "ci95": [
+        -0.4723833268472297,
+        -0.15215970674262946
+      ],
+      "runs": [
+        "3314210e9eb36c2d380039444c8ecd74b94d9f292d6243fe039b2a5c62158983",
+        "80d08ffb7aa6cdffd16bace06ccc97c5b79887e1e8be4752c8d4101d58f6fe81"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 710005
+    },
+    "confirmation": {
+      "delta_dps": -0.4530057013599254,
+      "ci95_halfwidth": 0.15846136182540443,
+      "ci95": [
+        -0.6114670631853298,
+        -0.29454433953452097
+      ],
+      "runs": [
+        "0ec2a0fedade8f0f73a48a425f81afdba759c784d46a51884bdeae58845861a7",
+        "32feca92b48cfeb3260bb9954d6f65b053f75cb894578f8d3c9356f05dc90a8b"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 610005
+    },
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "resources": [
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 76.15834999999998,
+          "spent": 74.905,
+          "wasted": 7.42985
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2950.256500000258,
+          "spent": 3022.16825,
+          "wasted": 15.237700000065589
+        },
+        "ResourceTypeMana": {
+          "gained": 13401.891296008573,
+          "spent": 15648.3833,
+          "wasted": 244.7689400171943
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 75.69235,
+          "spent": 74.4459,
+          "wasted": 8.035350000000001
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2948.6675000002647,
+          "spent": 3021.83375,
+          "wasted": 15.458900000077264
+        },
+        "ResourceTypeMana": {
+          "gained": 13357.702405650625,
+          "spent": 15610.647799999999,
+          "wasted": 245.4651000193702
+        }
+      }
+    ]
+  },
+  {
+    "id": "shred-hide-claw-raid-front-180",
+    "description": "Claw APL: Shredding Attacks 3/3 → Thick Hide 3/3",
+    "kind": "apl_conditional_swap",
+    "contexts": [
+      "raid-front-180",
+      "raid-front-180"
+    ],
+    "candidates": [
+      {
+        "id": "44d3743aaff04d91fd",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000302023012125001-055",
+        "apl": "claw"
+      },
+      {
+        "id": "7c18c13c3a9d5adda9",
+        "gear": {
+          "items": [
+            {
+              "id": 226792,
+              "enchant": 1508
+            },
+            {
+              "id": 19491,
+              "enchant": 904
+            },
+            {
+              "id": 226790,
+              "enchant": 2488
+            },
+            {
+              "id": 13340,
+              "enchant": 7667
+            },
+            {
+              "id": 252484,
+              "enchant": 1891
+            },
+            {
+              "id": 226788,
+              "enchant": 7656
+            },
+            {
+              "id": 19049,
+              "enchant": 8206
+            },
+            {
+              "id": 272396
+            },
+            {
+              "id": 15065,
+              "enchant": 1508
+            },
+            {
+              "id": 226794,
+              "enchant": 1887
+            },
+            {
+              "id": 18500
+            },
+            {
+              "id": 272408
+            },
+            {
+              "id": 13965
+            },
+            {
+              "id": 280065
+            },
+            {
+              "id": 18420,
+              "enchant": 1896
+            },
+            {},
+            {
+              "id": 220606
+            }
+          ]
+        },
+        "build": "050022-55000032023012125001-055",
+        "apl": "claw"
+      }
+    ],
+    "holdout": {
+      "delta_dps": 0.14460297619311585,
+      "ci95_halfwidth": 0.21166152375751135,
+      "ci95": [
+        -0.0670585475643955,
+        0.3562644999506272
+      ],
+      "runs": [
+        "822c31db5b446de8f72b5fdd5af68f683de525b7c121f0256c430ddd7b66bde8",
+        "a2935949d74b4ae74ae015d28a52595cbeb07b6e96aaa97db7709cb786b2c65f"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 710005
+    },
+    "confirmation": {
+      "delta_dps": -0.06326631288840691,
+      "ci95_halfwidth": 0.21121986610867421,
+      "ci95": [
+        -0.2744861789970811,
+        0.14795355322026732
+      ],
+      "runs": [
+        "ee8a6b89f35e398636dd3fc900a1c74cdf621e1ea2e6ffdd888d6497aee6f034",
+        "320b7401a8d797fa4e28da2d5c1cedcc777affe7f088435041693f65a0168528"
+      ],
+      "coefficients": [
+        1,
+        -1
+      ],
+      "seed": 610005
+    },
+    "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+    "patch": "1.60.1",
+    "resources": [
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 71.8175,
+          "spent": 70.56045,
+          "wasted": 7.1368
+        },
+        "ResourceTypeEnergy": {
+          "gained": 3338.4173249998503,
+          "spent": 3411.338774999626,
+          "wasted": 18.065675000149547
+        },
+        "ResourceTypeMana": {
+          "gained": 13201.509602819378,
+          "spent": 15769.0158,
+          "wasted": 343.90477000904923
+        }
+      },
+      {
+        "ResourceTypeComboPoints": {
+          "gained": 71.53744999999999,
+          "spent": 70.29429999999999,
+          "wasted": 6.956050000000001
+        },
+        "ResourceTypeEnergy": {
+          "gained": 3339.2215999998634,
+          "spent": 3411.9908499996686,
+          "wasted": 17.93080000013688
+        },
+        "ResourceTypeMana": {
+          "gained": 13196.649549658981,
+          "spent": 15760.7181,
+          "wasted": 345.4285100101123
+        }
+      }
+    ]
+  }
+]

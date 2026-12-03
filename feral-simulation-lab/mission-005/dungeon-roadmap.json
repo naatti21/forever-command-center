@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+  "patch": "1.60.1",
+  "scope": "Lukitun maksimin, Smart-rajojen ja hankintarajausten finalistien dungeon- ja dungeon quest -lähteet. Järjestys mitattuihin varustekokonaisuuksiin kelpaavien uniikkien itemien lukumäärän mukaan. Yhteinen instanssin nimi voi kattaa useita siipiä ja erilaisia lootteja.",
+  "dungeons": [
+    {
+      "dungeon": "Blackrock Spire",
+      "unique_targets": 8,
+      "targets": [
+        {
+          "item_id": 13965,
+          "name": "Blackhand's Breadth",
+          "roles": [
+            "bear",
+            "cat"
+          ],
+          "category": "quest",
+          "boss": null,
+          "quest": "General Drakkisath's Demise"
+        },
+        {
+          "item_id": 12587,
+          "name": "Eye of Rend",
+          "roles": [
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Warchief Rend Blackhand",
+          "quest": null
+        },
+        {
+          "item_id": 22321,
+          "name": "Heart of Wyrmthalak",
+          "roles": [
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Overlord Wyrmthalak",
+          "quest": null
+        },
+        {
+          "item_id": 13252,
+          "name": "Cloudrunner Girdle",
+          "roles": [
+            "bear",
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Quartermaster Zigris",
+          "quest": null
+        },
+        {
+          "item_id": 12963,
+          "name": "Blademaster Leggings",
+          "roles": [
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "The Beast",
+          "quest": null
+        },
+        {
+          "item_id": 22340,
+          "name": "Pendant of Celerity",
+          "roles": [
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Lord Valthalak",
+          "quest": null
+        },
+        {
+          "item_id": 12966,
+          "name": "Blackmist Armguards",
+          "roles": [
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "The Beast",
+          "quest": null
+        },
+        {
+          "item_id": 13258,
+          "name": "Slaghide Gauntlets",
+          "roles": [
+            "bear"
+          ],
+          "category": "dungeon",
+          "boss": "Urok Doomhowl",
+          "quest": null
+        }
+      ]
+    },
+    {
+      "dungeon": "Blackrock Depths",
+      "unique_targets": 6,
+      "targets": [
+        {
+          "item_id": 12553,
+          "name": "Swiftwalker Boots",
+          "roles": [
+            "bear",
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Princess Moira Bronzebeard ",
+          "quest": null
+        },
+        {
+          "item_id": 22397,
+          "name": "Idol of Ferocity",
+          "roles": [
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Lord Roccor",
+          "quest": null
+        },
+        {
+          "item_id": 11815,
+          "name": "Hand of Justice",
+          "roles": [
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Emperor Dagran Thaurissan",
+          "quest": null
+        },
+        {
+          "item_id": 12082,
+          "name": "Wyrmhide Spaulders",
+          "roles": [
+            "bear"
+          ],
+          "category": "quest",
+          "boss": null,
+          "quest": "A Taste of Flame"
+        },
+        {
+          "item_id": 11821,
+          "name": "Warstrife Leggings",
+          "roles": [
+            "bear"
+          ],
+          "category": "dungeon",
+          "boss": "General Angerforge",
+          "quest": null
+        },
+        {
+          "item_id": 11810,
+          "name": "Force of Will",
+          "roles": [
+            "bear"
+          ],
+          "category": "dungeon",
+          "boss": "General Angerforge",
+          "quest": null
+        }
+      ]
+    },
+    {
+      "dungeon": "Dire Maul",
+      "unique_targets": 5,
+      "targets": [
+        {
+          "item_id": 18500,
+          "name": "Tarnished Elven Ring",
+          "roles": [
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Tribute",
+          "quest": null
+        },
+        {
+          "item_id": 18420,
+          "name": "Bonecrusher",
+          "roles": [
+            "bear",
+            "cat"
+          ],
+          "category": "quest",
+          "boss": null,
+          "quest": "The Treasure of the Shen'dralar"
+        },
+        {
+          "item_id": 270124,
+          "name": "Warpwood Bracers",
+          "roles": [
+            "bear",
+            "cat"
+          ],
+          "category": "quest",
+          "boss": null,
+          "quest": "Lethtendris's Web"
+        },
+        {
+          "item_id": 18370,
+          "name": "Vigilance Charm",
+          "roles": [
+            "bear"
+          ],
+          "category": "dungeon",
+          "boss": "Immol'thar",
+          "quest": null
+        },
+        {
+          "item_id": 18531,
+          "name": "Unyielding Maul",
+          "roles": [
+            "bear"
+          ],
+          "category": "dungeon",
+          "boss": "Tribute",
+          "quest": null
+        }
+      ]
+    },
+    {
+      "dungeon": "Scholomance",
+      "unique_targets": 4,
+      "targets": [
+        {
+          "item_id": 14503,
+          "name": "Death's Clutch",
+          "roles": [
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Ras Frostwhisper",
+          "quest": null
+        },
+        {
+          "item_id": 13944,
+          "name": "Tombstone Breastplate",
+          "roles": [
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Darkmaster Gandling",
+          "quest": null
+        },
+        {
+          "item_id": 13957,
+          "name": "Gargoyle Slashers",
+          "roles": [
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Kirtonos the Herald",
+          "quest": null
+        },
+        {
+          "item_id": 14637,
+          "name": "Cadaverous Armor",
+          "roles": [
+            "bear"
+          ],
+          "category": "dungeon",
+          "boss": "Instructor Malicia",
+          "quest": null
+        },
+        {
+          "item_id": 14637,
+          "name": "Cadaverous Armor",
+          "roles": [
+            "bear"
+          ],
+          "category": "dungeon",
+          "boss": "Doctor Theolen Krastinov",
+          "quest": null
+        },
+        {
+          "item_id": 14637,
+          "name": "Cadaverous Armor",
+          "roles": [
+            "bear"
+          ],
+          "category": "dungeon",
+          "boss": "Lorekeeper Polkelt",
+          "quest": null
+        },
+        {
+          "item_id": 14637,
+          "name": "Cadaverous Armor",
+          "roles": [
+            "bear"
+          ],
+          "category": "dungeon",
+          "boss": "The Ravenian",
+          "quest": null
+        },
+        {
+          "item_id": 14637,
+          "name": "Cadaverous Armor",
+          "roles": [
+            "bear"
+          ],
+          "category": "dungeon",
+          "boss": "Lord Alexei Barov",
+          "quest": null
+        },
+        {
+          "item_id": 14637,
+          "name": "Cadaverous Armor",
+          "roles": [
+            "bear"
+          ],
+          "category": "dungeon",
+          "boss": "Lady Illucia Barov",
+          "quest": null
+        }
+      ]
+    },
+    {
+      "dungeon": "Stratholme",
+      "unique_targets": 4,
+      "targets": [
+        {
+          "item_id": 13340,
+          "name": "Cape of the Black Baron",
+          "roles": [
+            "bear",
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Baron Rivendare",
+          "quest": null
+        },
+        {
+          "item_id": 18717,
+          "name": "Hammer of the Grand Crusader",
+          "roles": [
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Balnazzar",
+          "quest": null
+        },
+        {
+          "item_id": 13404,
+          "name": "Mask of the Unforgiven",
+          "roles": [
+            "bear"
+          ],
+          "category": "dungeon",
+          "boss": "The Unforgiven",
+          "quest": null
+        },
+        {
+          "item_id": 23198,
+          "name": "Idol of Brutality",
+          "roles": [
+            "bear"
+          ],
+          "category": "dungeon",
+          "boss": "Magistrate Barthilas",
+          "quest": null
+        }
+      ]
+    },
+    {
+      "dungeon": "Blackmaw Hold",
+      "unique_targets": 2,
+      "targets": [
+        {
+          "item_id": 280065,
+          "name": "Behemoth Bones",
+          "roles": [
+            "bear",
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Blackmaw Behemoth",
+          "quest": null
+        },
+        {
+          "item_id": 260216,
+          "name": "Ouroboros Ring",
+          "roles": [
+            "bear"
+          ],
+          "category": "quest",
+          "boss": null,
+          "quest": "Blackmaw Reclamation"
+        }
+      ]
+    },
+    {
+      "dungeon": "Maraudon",
+      "unique_targets": 1,
+      "targets": [
+        {
+          "item_id": 17713,
+          "name": "Blackstone Ring",
+          "roles": [
+            "bear",
+            "cat"
+          ],
+          "category": "dungeon",
+          "boss": "Princess Theradras",
+          "quest": null
+        }
+      ]
+    }
+  ],
+  "t0_5_prerequisites": [
+    {
+      "dungeon": "Scholomance",
+      "boss": "Darkmaster Gandling",
+      "target": "Wildheart Cowl",
+      "step": 4
+    },
+    {
+      "dungeon": "Lower Blackrock Spire",
+      "boss": "Mother Smolderweb / Gizrul the Slavener",
+      "target": "Wildheart Boots / Wildheart Spaulders",
+      "step": 3
+    },
+    {
+      "dungeon": "Stratholme (Undead)",
+      "boss": "Baron Rivendare",
+      "target": "Wildheart Kilt",
+      "step": 3
+    },
+    {
+      "dungeon": "Stratholme (Live)",
+      "boss": "The Unforgiven",
+      "target": "Wildheart Gloves",
+      "step": 2
+    },
+    {
+      "dungeon": "Upper Blackrock Spire",
+      "boss": "General Drakkisath",
+      "target": "Wildheart Vest",
+      "step": 4
+    }
+  ],
+  "t0_5_source": "https://www.wowhead.com/forever/guide/tier-05-dungeon-set-2-quest-locations-rewards",
+  "companion_costs": "acquisition-cost-model.json",
+  "note": "Blackrock Spire- ja Stratholme-reiteillä siipi, summon ja bossikohtaiset loot-ehdot ratkaisevat. Tarkista quest-prerequisitet ennen käyntiä."
+}

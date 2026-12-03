@@ -1,0 +1,314 @@
+{
+  "raid-rear-180": [
+    {
+      "family": "devilsaur",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "dungeon",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "dungeon",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "easy",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "hit",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "hit",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "hit",
+      "build": "05002-55000232023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "hit",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "nodmf",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "05002-55000032023012125001-05502",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "05002-55000232023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-53200032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 18420,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 22314,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1900,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "claw",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000302023012125001-055",
+      "apl": "claw",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    }
+  ],
+  "raid-front-180": [
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "claw",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000302023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000302023012125001-055",
+      "apl": "claw",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    }
+  ],
+  "raid-movement-180": [
+    {
+      "family": "optional",
+      "build": "050022-53200032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-53200032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    }
+  ],
+  "raid-burst-15": [
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    }
+  ],
+  "dungeon-single-60": [
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    }
+  ],
+  "dungeon-three-30": [
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "bleed-pool",
+      "weapon": 0,
+      "enchant": 1896,
+      "swaps": []
+    }
+  ],
+  "raid-beast-180": [
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 18420,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 22314,
+      "enchant": 1896,
+      "swaps": []
+    }
+  ],
+  "raid-undead-180": [
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 18420,
+      "enchant": 1896,
+      "swaps": []
+    },
+    {
+      "family": "optional",
+      "build": "050022-55000032023012125001-055",
+      "apl": "adaptive",
+      "weapon": 22314,
+      "enchant": 1896,
+      "swaps": []
+    }
+  ]
+}

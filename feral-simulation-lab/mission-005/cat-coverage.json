@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "engine": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+  "final": true,
+  "stage_counts": [
+    {
+      "stage": "multi-start",
+      "requested": 64,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "protected-parents",
+      "requested": 104,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "raid-front-180",
+      "requested": 10,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "raid-movement-180",
+      "requested": 6,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "raid-burst-15",
+      "requested": 6,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "raid-burst-30",
+      "requested": 6,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "raid-sustain-120",
+      "requested": 6,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "raid-sustain-300",
+      "requested": 6,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "dungeon-single-60",
+      "requested": 8,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "dungeon-three-30",
+      "requested": 11,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "raid-undead-180",
+      "requested": 5,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "raid-beast-180",
+      "requested": 5,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "raid-elemental-180",
+      "requested": 5,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "raid-humanoid-180",
+      "requested": 5,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "raid-dragonkin-180",
+      "requested": 5,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "raid-mechanical-180",
+      "requested": 5,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "raid-giant-180",
+      "requested": 5,
+      "seed": 510005,
+      "iterations": 1000
+    },
+    {
+      "stage": "confirmation",
+      "requested": 37,
+      "seed": 610005,
+      "iterations": 20000
+    },
+    {
+      "stage": "locked-holdout",
+      "requested": 37,
+      "seed": 710005,
+      "iterations": 20000
+    }
+  ],
+  "distinct_requests": 327,
+  "total_iterations": 1695000,
+  "builds": 22,
+  "gear_enchant_combinations": 65,
+  "context_counts": {
+    "dungeon-single-60": 12,
+    "dungeon-three-30": 15,
+    "raid-beast-180": 9,
+    "raid-burst-15": 10,
+    "raid-burst-30": 6,
+    "raid-dragonkin-180": 5,
+    "raid-elemental-180": 5,
+    "raid-front-180": 18,
+    "raid-giant-180": 5,
+    "raid-humanoid-180": 5,
+    "raid-mechanical-180": 5,
+    "raid-movement-180": 14,
+    "raid-rear-180": 206,
+    "raid-sustain-120": 6,
+    "raid-sustain-300": 6,
+    "raid-undead-180": 9
+  },
+  "seeds": {
+    "screen": 510005,
+    "confirm": 610005,
+    "holdout": 710005
+  },
+  "coverage": "Rajattu monialoitushaku, suojatut setit ja Hit-varusteperhe. Seulonta ei kata gear-universumin karteesista tuloa."
+}
