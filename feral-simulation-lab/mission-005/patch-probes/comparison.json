@@ -1,0 +1,201 @@
+{
+  "study_engine": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+  "review_engine": "01e22f0426aac6e22129f51adddccb387716f222",
+  "binary_sha256": "99b32e9c2083e4e2276cfc0d50d5dfed4fccf9c3b82c2745c83039d0193764db",
+  "db_diff": [
+    {
+      "id": "db:spellIcons",
+      "state": "indexed_metadata",
+      "tags": [
+        "icon"
+      ],
+      "subjects": [
+        25307,
+        25309,
+        25311
+      ],
+      "old_rows": 2396,
+      "new_rows": 2393
+    }
+  ],
+  "rows": [
+    {
+      "label": "golden-cat",
+      "old": "gate/cat-current-1.json.gz",
+      "new": "patch-probes/golden-cat.json.gz",
+      "changes": {
+        "dps": {
+          "new_mean": 903.9284458235766,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        },
+        "threat": {
+          "new_mean": 667.9136952907555,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        },
+        "dtps": {
+          "new_mean": 0,
+          "delta": 0,
+          "ci95_halfwidth": 0.0
+        }
+      }
+    },
+    {
+      "label": "golden-bear",
+      "old": "gate/bear-current-1.json.gz",
+      "new": "patch-probes/golden-bear.json.gz",
+      "changes": {
+        "dps": {
+          "new_mean": 417.29475733270397,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        },
+        "threat": {
+          "new_mean": 2041.8790105897428,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        },
+        "dtps": {
+          "new_mean": 497.2886870911613,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        }
+      }
+    },
+    {
+      "label": "cat-0",
+      "old": "cat-runs/0fe9a4e522c02d25af23a9436f103152c378ce12d1640f3e476dc6616d1df3e5.json.gz",
+      "new": "patch-probes/cat-0.json.gz",
+      "changes": {
+        "dps": {
+          "new_mean": 817.1385671324169,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        }
+      }
+    },
+    {
+      "label": "cat-1",
+      "old": "cat-runs/39cc16176b419398fabef471a93493abc06a4a63d3915430b52e46b4e2bd21e4.json.gz",
+      "new": "patch-probes/cat-1.json.gz",
+      "changes": {
+        "dps": {
+          "new_mean": 816.5206674969529,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        }
+      }
+    },
+    {
+      "label": "bear-0",
+      "old": "bear-runs/38506866b4b49264850fe76218ec35c79e185bc11ca2d0c3c8c7d118e12cdf00.json.gz",
+      "new": "patch-probes/bear-0.json.gz",
+      "changes": {
+        "dps": {
+          "new_mean": 425.41744502927247,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        },
+        "threat": {
+          "new_mean": 2090.7101445237868,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        },
+        "dtps": {
+          "new_mean": 522.3024318430766,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        }
+      }
+    },
+    {
+      "label": "bear-1",
+      "old": "bear-runs/90fe28cd57636f29882a9cd088638109f08159567e6170b9c8af9fcab1c54071.json.gz",
+      "new": "patch-probes/bear-1.json.gz",
+      "changes": {
+        "dps": {
+          "new_mean": 386.4260745916273,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        },
+        "threat": {
+          "new_mean": 1866.2160778128923,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        },
+        "dtps": {
+          "new_mean": 483.29201725264704,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        }
+      }
+    },
+    {
+      "label": "bear-2",
+      "old": "bear-runs/78e63f94f1e1c382340102402de260cb6b654fcc5219f201771cc5015db52d73.json.gz",
+      "new": "patch-probes/bear-2.json.gz",
+      "changes": {
+        "dps": {
+          "new_mean": 485.99574805367115,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        },
+        "threat": {
+          "new_mean": 2365.9227749476804,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        },
+        "dtps": {
+          "new_mean": 646.6858345569699,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        }
+      }
+    },
+    {
+      "label": "bear-3",
+      "old": "bear-runs/1e79fc13bfeb71482fb1a6ca8afa6287b37701b3c90fba65cec8874aea279341.json.gz",
+      "new": "patch-probes/bear-3.json.gz",
+      "changes": {
+        "dps": {
+          "new_mean": 439.06567016398867,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        },
+        "threat": {
+          "new_mean": 2126.3841535547176,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        },
+        "dtps": {
+          "new_mean": 584.3471653620545,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        }
+      }
+    },
+    {
+      "label": "bear-4",
+      "old": "bear-runs/eb2f6f140ee50336deb00f4327fc1620bd646b2785e833d46292c8c3902ac3ec.json.gz",
+      "new": "patch-probes/bear-4.json.gz",
+      "changes": {
+        "dps": {
+          "new_mean": 469.3896794816317,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        },
+        "threat": {
+          "new_mean": 2276.332195624911,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        },
+        "dtps": {
+          "new_mean": 595.0361471628476,
+          "delta": 0.0,
+          "ci95_halfwidth": 0.0
+        }
+      }
+    }
+  ]
+}

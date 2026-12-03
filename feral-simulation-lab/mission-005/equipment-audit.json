@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "requests_checked": 1365,
+  "distinct_sets": 646,
+  "alerts": {},
+  "interpretation": "Hälytys rajaa hankintasuositusta. Ajot säilyvät moottorin käyttäytymisen tarkistamiseksi."
+}

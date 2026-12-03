@@ -208,6 +208,79 @@
       ]
     }
   ],
+  "crafting_by_item": {
+    "252484": {
+      "spell_id": 1255014,
+      "materials": {
+        "Enchanted Leather": 6,
+        "Powerful Mojo": 20,
+        "Living Essence": 20,
+        "Pristine Scale": 10,
+        "Cured Rugged Hide": 4,
+        "Rune Thread": 10,
+        "Fel Leather": 20
+      },
+      "source": "https://www.wowhead.com/forever/spell=1255014",
+      "raw_material_value_copper": null
+    },
+    "220606": {
+      "spell_id": 1249128,
+      "materials": {
+        "Large Brilliant Shard": 2,
+        "Greater Eternal Essence": 4,
+        "Illusion Dust": 6,
+        "Viridian Dye": 8,
+        "Magenta Dye": 4,
+        "Cerulean Dye": 2,
+        "Star Wood": 4
+      },
+      "source": "https://www.wowhead.com/forever/spell=1249128",
+      "raw_material_value_copper": null
+    },
+    "15063": {
+      "spell_id": 19084,
+      "materials": {
+        "Rugged Leather": 30,
+        "Devilsaur Leather": 8,
+        "Rune Thread": 1
+      },
+      "source": "https://www.wowhead.com/forever/spell=19084",
+      "raw_material_value_copper": null
+    },
+    "15062": {
+      "spell_id": 19097,
+      "materials": {
+        "Rugged Leather": 30,
+        "Devilsaur Leather": 14,
+        "Cured Rugged Hide": 1,
+        "Rune Thread": 1
+      },
+      "source": "https://www.wowhead.com/forever/spell=19097",
+      "raw_material_value_copper": null
+    },
+    "15065": {
+      "spell_id": 19080,
+      "materials": {
+        "Rugged Leather": 24,
+        "Warbear Leather": 14,
+        "Rune Thread": 1
+      },
+      "source": "https://www.wowhead.com/forever/spell=19080",
+      "raw_material_value_copper": null
+    },
+    "19049": {
+      "spell_id": 23704,
+      "materials": {
+        "Enchanted Leather": 8,
+        "Powerful Mojo": 6,
+        "Living Essence": 6,
+        "Cured Rugged Hide": 2,
+        "Ironweb Spider Silk": 2
+      },
+      "source": "https://www.wowhead.com/forever/spell=23704",
+      "raw_material_value_copper": null
+    }
+  },
   "darkmoon": {
     "id": 19491,
     "reward": "Amulet of the Darkmoon",

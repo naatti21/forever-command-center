@@ -32,5 +32,20 @@ def main():
     for k,v in coverage['by_store'].items():doc.append(f"| {k} | {v['requests']} | {v['iterations']} |")
     doc+=['','Vain rajattu osa gear-universumista päätyi kokonaisiin simuloituihin setteihin. Yhden slotin ranking käyttää täydellistä vertailusettiä. Sen ensimmäisiä rivejä ei voi yhdistää suoraan parhaaksi setiksi. Live-saatavuus, tuntematon proc ja puuttuva hankintahinta vaativat kohdekohtaista tarkistusta. Dynaamisen hyökkäyskulman tulokset ovat staattisten encounterien sekoitusarvioita. [Kattavuus](search-coverage.json) · [Gear-universumi](gear-universe.json)',
         '', '## Käyttö','', 'Sormusten ja trinkettien parit, ase- ja enchant-kokeet sekä slot-vaihdot ovat hakemiston CSV-tiedostoissa. [Smart BiS](smart-bis.json), [yhteinen hankintapolku](dual-spec-progression.json) ja [dungeonit](dungeon-roadmap.json) kokoavat käytännön vaihtoehdot. [Toisto ja vienti](OPTIMIZER_ARCHITECTURE.md) · [Testit](tests.txt)']
+    smart=get('smart-bis')['cat']
+    winner=smart['restricted']['default_pool']['winner']
+    default=next(r for r in smart['profiles'] if r['id']==winner)
+    doc+=['','## Käytännön hankinta', '',f"Valinnaisen Darkmoon-reitin sisältävässä kärjessä oli Amulet of the Darkmoon. Oletushaun vahvistettu ehdokas tuotti **{fmt(default['holdout']['mean'])} ±{fmt(default['holdout']['ci95_halfwidth'])} DPS**. Sen kaulakorun item ID on {default['gear']['items'][1]['id']}. Idol of the Dream vaatii hahmon oman Enchantingin. [Profiilit ja hankintavaiva](smart-bis.json) · [Lähteet](gear-source-supplement.json)",
+        '', '## Pari- ja slottikokeet','']
+    for kind,label in [('ring','Sormukset'),('trinket','Trinketit')]:
+        with (HERE/(kind+'-combinations.csv')).open() as f:
+            rows=list(csv.DictReader(f))
+        confirm=[r for r in rows if r['context']=='cat-raid' and r['phase']=='confirm']
+        best=max(confirm,key=lambda r:float(r['dps']))
+        hold=next(r for r in rows if r['phase']=='holdout' and r['context']==best['context'] and
+                  all(r[k]==best[k] for k in ['first_id','second_id','on_use_order']))
+        doc.append(f"- {label}. Varmistusajon kärkeen valittiin {hold['first']} + {hold['second']}. Holdout-ero saman tutkimuksen verrokkipariin oli {fmt(float(hold['delta_dps']))} ±{fmt(float(hold['ci95_half_dps']))} DPS. [Kaikki parit]({kind}-combinations.csv)")
+    doc+=['','Slottitaulukot pitävät muut varusteet ja talentit vakiona. Pari- ja slottikokeiden voittajia ei ole kaikkia ristiin optimoitu yhdessä Cat-kärkisetin kanssa. Hankintavaivan mallin hinnat ja tuntemattomat drop ratet ovat käyttäjän syötteitä.','',
+          '## Iltapäivän patch-tarkistus','','Master eteni haun käynnistymisen jälkeen. Uuden commitin kahdessa golden-ajossa, kahdessa Cat-finalistissa ja viidessä Bear-finalistissa verratut otosparit täsmäsivät. Julkaistut rankingit käyttävät aamun yhteistä lukkoa. [Muutos ja yhdeksän kontrolliajoa](gate/late-master.md)']
     (HERE/'MISSION_005_REPORT.md').write_text('\n'.join(doc)+'\n')
 if __name__=='__main__':main()

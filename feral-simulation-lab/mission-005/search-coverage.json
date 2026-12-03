@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+  "patch": "1.60.1",
+  "by_store": {
+    "acquisition-runs": {
+      "counts_by_iterations": {
+        "1000": 12,
+        "20000": 24
+      },
+      "requests": 36,
+      "iterations": 492000,
+      "seeds": [
+        168011,
+        268011,
+        368011,
+        510005,
+        610005,
+        710005,
+        815001,
+        852001,
+        912001
+      ]
+    },
+    "bear-runs": {
+      "counts_by_iterations": {
+        "1000": 110,
+        "20000": 27
+      },
+      "requests": 137,
+      "iterations": 650000,
+      "seeds": [
+        168011,
+        268011,
+        368011
+      ]
+    },
+    "cat-runs": {
+      "counts_by_iterations": {
+        "20000": 72,
+        "1000": 255
+      },
+      "requests": 327,
+      "iterations": 1695000,
+      "seeds": [
+        510005,
+        610005,
+        710005
+      ]
+    },
+    "factorial-runs": {
+      "counts_by_iterations": {
+        "20000": 74,
+        "1000": 45
+      },
+      "requests": 119,
+      "iterations": 1525000,
+      "seeds": [
+        115005,
+        325005,
+        535005
+      ]
+    },
+    "pair-runs": {
+      "counts_by_iterations": {
+        "1000": 530,
+        "20000": 36
+      },
+      "requests": 566,
+      "iterations": 1250000,
+      "seeds": [
+        115005,
+        215005,
+        315005
+      ]
+    },
+    "slot-runs": {
+      "counts_by_iterations": {
+        "1000": 170,
+        "20000": 10
+      },
+      "requests": 180,
+      "iterations": 370000,
+      "seeds": [
+        100501,
+        700501,
+        900501
+      ]
+    }
+  },
+  "total_simulated_iterations": 5982000,
+  "coverage_sources": [
+    "cat-coverage.json",
+    "bear-coverage.json",
+    "slot-coverage.json",
+    "pair-coverage.json",
+    "gear-universe.json"
+  ],
+  "includes": "Suoritettujen erillisten koeasetelmien iteraatiot arkistoittain. Golden-ajot erikseen.",
+  "gaps": [
+    "Lähtövarusteet ja beam eivät kata kaikkia laillisia kokoonpanoja.",
+    "Kaikille item- ja suffix-varianteille ei ole live-saatavuutta tai proc-testiä.",
+    "Loot-kilpailu, hinnat, aidot bossien damage-jaksot sekä vaihtuva hyökkäyskulma edellyttävät pelaajadataa."
+  ]
+}

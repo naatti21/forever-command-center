@@ -14,6 +14,7 @@ import subprocess
 import tempfile
 
 from runtime import engine
+from universe import load_items
 from rotations import tuned
 from study import SLOTS
 from talents import TREE
@@ -247,6 +248,10 @@ def export(rows):
             data=it['scalingOptions']['0']
             ench=next((x for x in DB['enchants'] if x['effectId']==r['enchant'] and
                        it['type'] in (x['type'],*x.get('extraTypes',[]))),{})
+            catalogue=load_items()[r['item']]
+            routes=[a for a in catalogue['routes'] if a['status'] in {'default','darkmoon','reputation'}]
+            materials=[a['reagents'] for a in routes if a.get('reagents')]
+            gates=[a for a in routes if a['category'] in {'darkmoon','reputation','dungeon_currency'} or 'rep' in a['source']]
             source=sourced(it)
             shared=bool(next((s for s in rows if s['role']!=role and s['slot']==slot and s['item']==r['item'] and s['group']==group),None))
             row=dict(**r,rank_by_dps_or_tps=rank,name=it['name'],enchant_name=ench.get('name'),
@@ -259,7 +264,7 @@ def export(rows):
                      creature_specific=j(data.get('mobTypeStats',[])),stats=j({STATS[int(k)]:v for k,v in data.get('stats',{}).items()}),
                      suffix=raw_items(full['request'])[SLOTS.index(slot)].get('randomSuffix'),sources=j(source),
                      craft_spell_ids=j([s['spellId'] for s in source if s['type']=='crafted']),
-                     materials='',rep_or_currency='',drop_chance='',set_name=it.get('setName'),
+                     materials=j(materials) if materials else '',rep_or_currency=j(gates) if gates else '',drop_chance='',set_name=it.get('setName'),
                      resulting_set_counts=j(sets(full['request'])),baseline_set_counts=j(sets(base(role))),
                      coupled_swap='Timeworn Mace 18376 + Enchant Weapon - Agility 2564 fixed' if slot=='off_hand' else '',
                      talent_policy='fixed; candidate-specific respec not tested',also_simulated_other_role=shared,

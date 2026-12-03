@@ -1,0 +1,259 @@
+{
+  "engine_commit": "6d9f826e21a1a0f5b0a93c79e26f63917aa77cf9",
+  "stages": {
+    "screen": [
+      1000,
+      115005
+    ],
+    "confirm": [
+      20000,
+      215005
+    ],
+    "holdout": [
+      20000,
+      315005
+    ]
+  },
+  "contexts": {
+    "cat-raid": [
+      "cat",
+      180,
+      "Demon",
+      null
+    ],
+    "bear-mt": [
+      "bear",
+      60,
+      "Demon",
+      null
+    ],
+    "cat-burst": [
+      "cat",
+      15,
+      "Demon",
+      null
+    ],
+    "cat-furbolg": [
+      "cat",
+      60,
+      "Humanoid",
+      "Furbolg"
+    ],
+    "cat-dwarf": [
+      "cat",
+      60,
+      "Humanoid",
+      "Dwarf"
+    ],
+    "cat-orc": [
+      "cat",
+      60,
+      "Humanoid",
+      "Orc"
+    ],
+    "cat-undead": [
+      "cat",
+      60,
+      "Undead",
+      null
+    ],
+    "cat-dinosaur": [
+      "cat",
+      60,
+      "Beast",
+      "Dinosaur"
+    ],
+    "cat-60": [
+      "cat",
+      60,
+      "Demon",
+      null
+    ]
+  },
+  "rings": [
+    272408,
+    18500,
+    17713,
+    22255,
+    18701,
+    276734,
+    13098,
+    12548,
+    260219,
+    260216,
+    11669,
+    15855,
+    272409,
+    13373
+  ],
+  "trinkets": [
+    13965,
+    13966,
+    10455,
+    11815,
+    22321,
+    280065,
+    280032,
+    18370,
+    11810,
+    17774,
+    272437,
+    272440,
+    269741,
+    19289,
+    13209
+  ],
+  "default_pairs": {
+    "cat": {
+      "ring": [
+        18500,
+        272408
+      ],
+      "trinket": [
+        13965,
+        280065
+      ]
+    },
+    "bear": {
+      "ring": [
+        15855,
+        260216
+      ],
+      "trinket": [
+        11810,
+        18370
+      ]
+    }
+  },
+  "valid_ring_pairs": 91,
+  "valid_trinket_pairs": 103,
+  "groups": [
+    {
+      "kind": "trinket",
+      "context": "cat-raid",
+      "phase": "screen",
+      "runs": 103
+    },
+    {
+      "kind": "trinket",
+      "context": "bear-mt",
+      "phase": "screen",
+      "runs": 107
+    },
+    {
+      "kind": "trinket",
+      "context": "cat-burst",
+      "phase": "screen",
+      "runs": 104
+    },
+    {
+      "kind": "ring",
+      "context": "cat-raid",
+      "phase": "screen",
+      "runs": 91
+    },
+    {
+      "kind": "ring",
+      "context": "bear-mt",
+      "phase": "screen",
+      "runs": 91
+    },
+    {
+      "kind": "trinket",
+      "context": "cat-raid",
+      "phase": "confirm",
+      "runs": 3
+    },
+    {
+      "kind": "trinket",
+      "context": "cat-raid",
+      "phase": "holdout",
+      "runs": 3
+    },
+    {
+      "kind": "trinket",
+      "context": "bear-mt",
+      "phase": "confirm",
+      "runs": 7
+    },
+    {
+      "kind": "trinket",
+      "context": "bear-mt",
+      "phase": "holdout",
+      "runs": 7
+    },
+    {
+      "kind": "trinket",
+      "context": "cat-burst",
+      "phase": "confirm",
+      "runs": 4
+    },
+    {
+      "kind": "trinket",
+      "context": "cat-burst",
+      "phase": "holdout",
+      "runs": 4
+    },
+    {
+      "kind": "ring",
+      "context": "cat-raid",
+      "phase": "confirm",
+      "runs": 2
+    },
+    {
+      "kind": "ring",
+      "context": "cat-raid",
+      "phase": "holdout",
+      "runs": 2
+    },
+    {
+      "kind": "ring",
+      "context": "bear-mt",
+      "phase": "confirm",
+      "runs": 4
+    },
+    {
+      "kind": "ring",
+      "context": "bear-mt",
+      "phase": "holdout",
+      "runs": 4
+    },
+    {
+      "kind": "trinket",
+      "context": "cat-60",
+      "phase": "screen",
+      "runs": 6
+    },
+    {
+      "kind": "trinket",
+      "context": "cat-orc",
+      "phase": "screen",
+      "runs": 6
+    },
+    {
+      "kind": "trinket",
+      "context": "cat-furbolg",
+      "phase": "screen",
+      "runs": 6
+    },
+    {
+      "kind": "trinket",
+      "context": "cat-dwarf",
+      "phase": "screen",
+      "runs": 6
+    },
+    {
+      "kind": "trinket",
+      "context": "cat-dinosaur",
+      "phase": "screen",
+      "runs": 6
+    },
+    {
+      "kind": "trinket",
+      "context": "cat-undead",
+      "phase": "screen",
+      "runs": 6
+    }
+  ],
+  "unique_requests": 566
+}

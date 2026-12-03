@@ -9,8 +9,10 @@ test_interpolation (test_cat_optimizer.CatTests.test_interpolation) ... ok
 test_unique_and_pvp (test_cat_optimizer.CatTests.test_unique_and_pvp) ... ok
 test_reject_path (test_exports.ExportTests.test_reject_path) ... ok
 test_roundtrip (test_exports.ExportTests.test_roundtrip) ... ok
+test_ctrl_gear (test_isolation.RequestIsolationTests.test_ctrl_gear) ... ok
+test_excluded_rings (test_isolation.RequestIsolationTests.test_excluded_rings) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.153s
+Ran 13 tests in 0.204s
 
 OK

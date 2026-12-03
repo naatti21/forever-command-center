@@ -14,3 +14,11 @@ Kohde on level 60 Night Elf Druid. WoWSimsin lähdekoodi, databasen binääri ja
 Seulonta käyttää tavallisesti 1 000 iteraatiota. Yksittäisten kilpailijoiden 95 prosentin välit lasketaan saman seedin iteraatioparien erotuksista, kun molemmat otokset ovat käytettävissä. Erillinen holdout vähentää parhaan seulontatuloksen valintaan liittyvää harhaa. Useita vertailuja sisältävien taulukoiden välit ovat nimellisiä. Hyvin lähekkäisiä tuloksia kannattaa lukea yhtenä vaihtoehtojen ryhmänä.
 
 DPS mittaa koko taistelun keskiarvoa. Bear-rintamaa tulkittaessa tarkista myös kuolemien epävarmuusväli, healer-malli, TMI ja fyysinen Effective Health. Satunnaismallin kuolematodennäköisyys koskee pyynnössä kuvattua isku- ja parannussarjaa. Vastustajan live-kyvyt ja pelaajan reagointi vaativat erillistä näyttöä.
+
+## Kelpoisuuden tarkistus
+
+`audit_trials.py` tarkistaa arkistoidut setit yhteisellä gear-universumin validaattorilla. Cat-slottitutkimuksen pyyntöjen eristämisen korjaus testataan `test_isolation.py`-tiedostossa. Raid-reputaatioon luokitellut Warden’s Signet -variantit rajattiin sormusvertailusta. [Kelpoisuustulos](equipment-audit.json)
+
+Lopputarkistuksessa verrattiin lisäksi iltapäivän masteria yhdeksällä kohdennetulla pyynnöllä. [Patch-tarkistus](gate/late-master.md)
+
+Uudemman commitin erillisvertailu toistuu komennoilla `bash build-engine.sh --patch-probe` ja `python patch_probe.py`. Pakettien kokoaminen käyttää Mission 002:n asentamaa Go-työkaluketjua. Smart BiS -aineiston voi generoida uudelleen komennoilla `python dungeon_only.py` ja `python acquisition.py`. Lähdeluokituksen tuottaa `python universe.py`.
