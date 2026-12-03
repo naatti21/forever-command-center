@@ -297,7 +297,84 @@ async function patch() {
     details(view,"Patch Gate",await get(base+"ENGINE_VALIDATION.json"));
     details(view,"Kohdennettu uusinta-ajosuunnitelma",await get("/research/mission-004/patch-rerun-plan.json"));
 }
-async function integration() {}
+async function integration() {
+    const row=current(), prefs=profile();
+    const text=element(view,"textarea");
+    text.setAttribute("aria-label","Siirtopaketti");
+    const display = (value) => { text.value=typeof value==="string"?value:JSON.stringify(value,null,2); };
+    const controls=element(view,"div");controls.className="controls";
+    action(controls,"Advisor-paketti",()=>display(advisorPacket(row,recommendations())));
+    action(controls,"Kopioi",()=>navigator.clipboard.writeText(text.value));
+    action(controls,"Lataa teksti",()=>download("fcc-exchange.txt",text.value));
+    if(row) {
+        const role=select(view,"Rooliprioriteetti",[["cat","Cat"],["bear","Bear"]],v=>{prefs.role=v;save();});
+        role.value=prefs.role;
+        const material=element(element(view,"label","Item ID tai materiaalin nimi"),"input");
+        const price=element(element(view,"label","Oma arvio, copper"),"input"); price.type="number";price.min="0";
+        action(view,"Tallenna hinta",()=>{
+            const key=material.value.trim(), value=Number(price.value);
+            if(!key||key.length>100||!price.value||!Number.isSafeInteger(value)||value<0) throw new Error("Anna nimi ja kokonaisluku.");
+            prefs.prices={...prefs.prices,[key]:value};save();display(prefs.prices);
+        });
+    }
+    const question=element(element(view,"label","Kysymys agentille"),"textarea");
+    const packet=()=>({schemaVersion:1,kind:"AgentExchangePackage",characterId:row?.id??null,
+        timestamp:new Date().toISOString(),gameBuild:row?.gameBuild??null,researchVersion:manifest.researchVersion,
+        engineCommit:manifest.engineCommit,source:"FCC Connected",dataFreshness:observation(row),
+        snapshot:row??null,goals:prefs,recommendations:recommendations(),
+        research:{cat:gearing("cat",research.cat.reference_id),bear:gearing("bear",research.bear.reference_id)},
+        patchStatus:obsolete(row)?"build_mismatch":row?.gameBuild?"matching_build":"unknown",
+        researchGaps:["Person-specific simulation pending","Bag and bank observations unavailable"],question:question.value.slice(0,2000)});
+    action(view,"Agent Exchange JSON",()=>display(packet()));
+    action(view,"Lataa Agent Exchange JSON",()=>download("fcc-agent-exchange.json",JSON.stringify(packet(),null,2)));
+    action(view,"Luettava tiivistelmä",()=>display([row?.name??"Hahmo tuntematon",row?"Level "+row.level:"",
+        "Build "+(row?.gameBuild??"tuntematon"),"Tutkimus "+manifest.researchVersion,
+        ...recommendations().map(r=>r.label+" · "+r.reason),question.value].join("\n")));
+    action(view,"SimulationRequest",()=>display({schemaVersion:1,kind:"SimulationRequest",status:"input_review_required",
+        characterId:row?.id??null,gameBuild:row?.gameBuild??null,engineCommit:manifest.engineCommit,
+        source:"player_snapshot",researchVersion:manifest.researchVersion,timestamp:new Date().toISOString(),
+        snapshot:row??null,role:prefs.role,referenceRun:gearing(prefs.role,research[prefs.role].reference_id)?.holdout.run,
+        missingInputs:["verified talents and active spec","variant/enchant normalization","encounter, buffs and APL"]}));
+    action(view,"Tuo agentin analyysi",()=>{
+        const value=parseImport(text.value);
+        if(!row||value.kind!=="AgentAnalysis"||value.characterId!==row.id||typeof value.analysis!=="string"||
+            !value.analysis.trim()||value.analysis.length>5000) throw new Error("AgentAnalysis ei vastaa hahmoa tai skeemaa.");
+        prefs.agentAnalysis={analysis:value.analysis,confidence:"Estimate",receivedAt:new Date().toISOString()};
+        save(); display(prefs.agentAnalysis);
+    });
+    if(prefs.agentAnalysis) details(view,"Tallennettu agenttianalyysi · Estimate",prefs.agentAnalysis);
+    action(view,"Lataa backup",()=>download("fcc-backup.json",JSON.stringify(state,null,2)));
+    action(view,"Palauta backup tekstikentästä",()=>{
+        const restored=validateBackup(parseImport(text.value));
+        if(!window.confirm("Korvataanko tämän selaimen FCC-suunnitelma varmuuskopiolla?")) return;
+        localStorage.setItem(stateKey,JSON.stringify(restored));
+        state=restored;
+        render();
+    });
+    const formats=await get("/research/mission-004/export-samples.json");
+    for(const [key,label] of [["talent_paths","Leveling Codex ja WoWSims"],["stat_weights","Sharpie Pawn · pre-BiS Cat"],["gear","Sharpie Laboratory"]])
+        details(view,label,formats[key]);
+}
+
+function parseImport(text) {
+    if(text.length>200000) throw new Error("Tuonti ylittää kokorajan.");
+    const result=JSON.parse(text);
+    if(!result || result.schemaVersion!==1 || Array.isArray(result)) throw new Error("Skeemaversio ei kelpaa.");
+    return result;
+}
+function validateBackup(value) {
+    function object(input) { return input && typeof input==="object"&&!Array.isArray(input); }
+    function map(input,check) {
+        return object(input)&&Object.entries(input).every(([k,v])=>k.length<=500&&!["__proto__","constructor","prototype"].includes(k)&&check(v));
+    }
+    if(!map(value.profiles,p=>object(p)&&["cat","bear"].includes(p.role)&&
+        map(p.items,v=>["Unknown","Owned","Equipped","Target","In progress","Skip"].includes(v))&&
+        map(p.prices,v=>Number.isSafeInteger(v)&&v>=0)&&
+        map(p.decisions,v=>["accepted","dismissed","later"].includes(v))&&
+        (!p.agentAnalysis||(typeof p.agentAnalysis.analysis==="string"&&p.agentAnalysis.analysis.length<=5000))))
+        throw new Error("Tuntematon backup-rakenne.");
+    return {schemaVersion:1,profiles:value.profiles};
+}
 async function render() {
     view.replaceChildren();
     for(const [i,b] of [...document.querySelector("#tabs").children].entries()) b.setAttribute("aria-current",i===tab?"page":"false");
@@ -334,6 +411,7 @@ function advisorPacket(row, rows, timestamp = Math.floor(Date.now()/1000)) {
     const hex = text => Array.from(new TextEncoder().encode(text),n=>n.toString(16).padStart(2,"0")).join("");
     const body = [hex(row.id),row.gameBuild,"M005",timestamp,...rows.slice(0,3).map(r=>
         [r.item??0,r.type,hex(r.label),hex(r.reason||"Mission 005")].join(","))].join(";");
+    if (!rows.length) throw new Error("Hahmolle ei ole voimassa olevia suosituksia.");
     if (body.length>3900) throw new Error("Advisor-paketti on liian pitkä.");
     let sum=1;
     for(const c of body) sum=(sum*33+c.charCodeAt(0))%65521;

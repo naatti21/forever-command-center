@@ -4,3 +4,4 @@
 - B valmis. Connected-näkymä reitillä /connected. Alt-dashboard säilyy juurireitillä. Cat ja Bear, item-haku, roadmap ja synergiat käyttävät lukittua dataa.
 - C valmis. Bridge hyväksyy vanhan snapshotin ja valinnaiset realm-, build-, equipment- ja stats-havainnot. Prosessin aikana vanhempi havainto ei korvaa uutta. Advisorin siirtokuori muodostetaan Appissa.
 - D valmis. Read-only Advisor avautuu komennoilla /fcc advisor, /fcc talents ja /fcc dungeons. /fcc import avaa liitettävän paketin kentän. Tooltipit ovat valinnaiset. In-game UI:n live-varmennus on käyttäjätestauksen kohta.
+- E valmis. Settings / Integration sisältää Agent Exchange -tiivistelmän, JSON-viennin ja analyysituonnin, SimulationRequestin, varmuuskopion sekä tutkimuksen addon-formaattien esimerkkiviennit.
