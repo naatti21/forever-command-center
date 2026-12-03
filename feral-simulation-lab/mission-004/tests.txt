@@ -1,0 +1,22 @@
+test_benchmark_and_single_change_direction (test_evidence.Evidence.test_benchmark_and_single_change_direction) ... ok
+test_evolution_keeps_exact_requests_and_paired_seeds (test_evidence.Evidence.test_evolution_keeps_exact_requests_and_paired_seeds) ... ok
+test_weight_runs_are_pinned_to_the_complete_request (test_evidence.Evidence.test_weight_runs_are_pinned_to_the_complete_request) ... ok
+test_build_and_indices_round_trip (test_exports.Exports.test_build_and_indices_round_trip) ... ok
+test_codex_loot_with_original_lua_parser (test_exports.Exports.test_codex_loot_with_original_lua_parser) ... ok
+test_codex_paths_with_original_lua_parser (test_exports.Exports.test_codex_paths_with_original_lua_parser) ... ok
+test_gear_slots_are_explicit (test_exports.Exports.test_gear_slots_are_explicit) ... ok
+test_pawn_unit_modes (test_exports.Exports.test_pawn_unit_modes) ... ok
+test_sharpie_custom_gearpoint_and_caps (test_exports.Exports.test_sharpie_custom_gearpoint_and_caps) ... ok
+test_sharpie_gear_with_original_lua_parser (test_exports.Exports.test_sharpie_gear_with_original_lua_parser) ... ok
+test_sharpie_pawn_with_original_lua_parser (test_exports.Exports.test_sharpie_pawn_with_original_lua_parser) ... ok
+test_talent_rank_is_validated (test_exports.Exports.test_talent_rank_is_validated) ... ok
+test_talented_all_ranks_and_cap (test_exports.Exports.test_talented_all_ranks_and_cap) ... ok
+test_combat_table_replays_controls (test_patch_scope.PatchScope.test_combat_table_replays_controls) ... ok
+test_database_diff_is_semantic_and_matches_ids (test_patch_scope.PatchScope.test_database_diff_is_semantic_and_matches_ids) ... ok
+test_hotfix_fixture_queues_no_already_validated_batch (test_patch_scope.PatchScope.test_hotfix_fixture_queues_no_already_validated_batch) ... ok
+test_unknown_change_needs_review (test_patch_scope.PatchScope.test_unknown_change_needs_review) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.831s
+
+OK

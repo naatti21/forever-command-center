@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca",
+  "game_patch": "1.60.1",
+  "context": "Mission 003 prebis raid rear 180s Adaptive",
+  "units": "DPS per stat point, per rating point (Crit/Hit/Expertise/Haste), per equipped weapon DPS, per Feral skill",
+  "iterations": 20000,
+  "seed": "95001",
+  "control_run": "1671df5fde8ffc279c7f156dc4d3d1c242151361304dbc473c13f6857312edb0",
+  "control_dps": 827.2997305423953,
+  "dps_per_unit": {
+    "agility": 0.6912889880794764,
+    "strength": 0.6003578219936707,
+    "attack-power": 0.2502851247343828,
+    "crit": 0.5447139997911578,
+    "hit": 0.47813407695048643,
+    "expertise": 0.47342113950392184,
+    "haste": 0.2028111626580526,
+    "weapon-dps": 2.1855853705830195,
+    "feral-skill": 5.06581775414933
+  },
+  "statistics": {
+    "agility": {
+      "dps_per_unit": 0.6912889880794764,
+      "ci95_halfwidth": 0.00580274282436671,
+      "delta_dps": 13.825779761589528,
+      "step": 20,
+      "run": "18912bc2d72ce80803df4b6cadad101393ce6d52ec76fce0305c8b8d99ea1f8c"
+    },
+    "strength": {
+      "dps_per_unit": 0.6003578219936707,
+      "ci95_halfwidth": 0.0002568228692288471,
+      "delta_dps": 12.007156439873414,
+      "step": 20,
+      "run": "6a23a71845203fc57c1381b83acac54dea46a992e99b3fdc5d6f190e56e09eae"
+    },
+    "attack-power": {
+      "dps_per_unit": 0.2502851247343828,
+      "ci95_halfwidth": 0.00010690109152059857,
+      "delta_dps": 10.011404989375313,
+      "step": 40,
+      "run": "5290e618871a3a3319d4a9cf5afc09e73f8d0a26961b9d373790ff3dc8540199"
+    },
+    "crit": {
+      "dps_per_unit": 0.5447139997911578,
+      "ci95_halfwidth": 0.0054127919963869505,
+      "delta_dps": 15.251991994152418,
+      "step": 28,
+      "run": "017e38c5c1b5579594284d7c1df1b9c39bafd5cd1f0dd5e86a0d6eb0bbcf8f72"
+    },
+    "hit": {
+      "dps_per_unit": 0.47813407695048643,
+      "ci95_halfwidth": 0.01239878589195913,
+      "delta_dps": 9.562681539009729,
+      "step": 20,
+      "run": "ee85ee54e806c56327e1cd8bb4c7d1de267e3b65ccf16afcbe064b5611f0bc26"
+    },
+    "expertise": {
+      "dps_per_unit": 0.47342113950392184,
+      "ci95_halfwidth": 0.012367196241425458,
+      "delta_dps": 9.468422790078437,
+      "step": 20,
+      "run": "a07dab09bbe37147e937380964a7a1a33e73b09ffc9fd5e45d8d8bb4182fafbf"
+    },
+    "haste": {
+      "dps_per_unit": 0.2028111626580526,
+      "ci95_halfwidth": 0.012797991998763511,
+      "delta_dps": 4.056223253161052,
+      "step": 20,
+      "run": "84bbbdd4488ee563edf0b7052f0ff18ee14ca2d25495c1d100f61bbae067fc4a"
+    },
+    "weapon-dps": {
+      "dps_per_unit": 2.1855853705830195,
+      "ci95_halfwidth": 0.0012368892224502333,
+      "delta_dps": 10.927926852915098,
+      "step": 5,
+      "run": "233503faab32728fc2683a0e4299c7c4e1d8e76391608f1c4468b1fdf7393881"
+    },
+    "feral-skill": {
+      "dps_per_unit": 5.06581775414933,
+      "ci95_halfwidth": 0.05122482876410426,
+      "delta_dps": 25.329088770746647,
+      "step": 5,
+      "run": "9838668211edc69bf6b483dfd1d1e23267a3a11150e2832d22b3c32abd7b495c"
+    }
+  }
+}

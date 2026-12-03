@@ -1,0 +1,2664 @@
+{
+  "schema_version": 1,
+  "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca",
+  "game_patch": "1.60.1",
+  "build_strings": {
+    "control": "050022-55000032023012125001-055",
+    "furor-swiftness": "050022-53200032023012125001-055",
+    "reach-swiftness": "05002-55200032023012125001-055",
+    "reach-hide-1": "050021-55000132023012125001-055",
+    "reach-hide-2": "05002-55000232023012125001-055",
+    "reach-shapeshifter": "05002-55000032023012125001-05502",
+    "shred-hide-1": "050022-55000122023012125001-055",
+    "shred-hide-3": "050022-55000302023012125001-055",
+    "savage-hide": "050022-55000230023012125001-055"
+  },
+  "rank_swaps": {
+    "furor-swiftness": [
+      "furor",
+      "feralSwiftness",
+      2
+    ],
+    "reach-swiftness": [
+      "naturesReach",
+      "feralSwiftness",
+      2
+    ],
+    "reach-hide-1": [
+      "naturesReach",
+      "thickHide",
+      1
+    ],
+    "reach-hide-2": [
+      "naturesReach",
+      "thickHide",
+      2
+    ],
+    "reach-shapeshifter": [
+      "naturesReach",
+      "naturalShapeshifter",
+      2
+    ],
+    "shred-hide-1": [
+      "shreddingAttacks",
+      "thickHide",
+      1
+    ],
+    "shred-hide-3": [
+      "shreddingAttacks",
+      "thickHide",
+      3
+    ],
+    "savage-hide": [
+      "savageFury",
+      "thickHide",
+      2
+    ]
+  },
+  "contexts": {
+    "fresh-dungeon": {
+      "settings": {
+        "gear": "fresh",
+        "buffs": "dungeon",
+        "duration": 60
+      },
+      "screen": [
+        {
+          "build": "control",
+          "rotation": "adaptive",
+          "dps": 421.7880251453464,
+          "run": "ebe8ad6f5d42f5b314fc1a1902dbf694d39e68c15bfe040de5a938d1e5ede3c9"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "adaptive",
+          "dps": 417.3985171768353,
+          "run": "10251eb85af67b957e481c60e447f7ca1c004d9a46d8ed1ce56cc18a2f251882"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "adaptive",
+          "dps": 417.30328628785423,
+          "run": "38354779738f65f8613967fbc97c36b1860f62c4122fe8ba677c606953cdd385"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "adaptive",
+          "dps": 412.79963297139557,
+          "run": "da20dd8315aae59ac1e17d12f76b16b262f652a7c9657d6f0249e145a40bf653"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "adaptive",
+          "dps": 412.79963297139557,
+          "run": "6e5de60266d6e3d60e2cba3473e7ef73a70d8428b70e0ebb6f9d102ffd58fd6c"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "clearcast-shred",
+          "dps": 412.5754591281907,
+          "run": "abb6d82c833fab1a16c0ffcf7a1f03d435e2becd2973012cb8138cf69ccbc549"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "adaptive",
+          "dps": 411.7930771182334,
+          "run": "ad38db668b02cc644c55bacc714c4ce063acc8d69e77e30e24999fa67b930a0a"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "clearcast-shred",
+          "dps": 411.7930771182334,
+          "run": "9d97c2a8c37a46f9038d5229fb6987996f80546e695a60026fef0546060a2672"
+        },
+        {
+          "build": "control",
+          "rotation": "bite",
+          "dps": 410.8694558477515,
+          "run": "356cc05490b82ccc7d1e8f182a56a7944c3c0139048e1487e51ae933eddd1e45"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "adaptive",
+          "dps": 410.50082713874275,
+          "run": "e555774040ba3e8450871c14a0ccd1f80385e730f64c2bdbc42fa5aacd57e17d"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "bite",
+          "dps": 408.16541991813915,
+          "run": "68218acb41e1b8d0f9d49919114c65db094479dd530bc64c613cc87a5f6b5745"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "bite",
+          "dps": 406.3914775975891,
+          "run": "992890323f764726671e21dc1eaab3e62f81df9cb018f4d11398a89b6f46d7d5"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "adaptive",
+          "dps": 404.80470628275134,
+          "run": "e579b3422455852251b08fd63d829dc60082326630a19286b3ab7fbdcc8ef7cf"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "bite",
+          "dps": 402.56889031191747,
+          "run": "3b2e9766393e1be2f9357f672ec4873e8c062d936f6e4b15a0c8f34fe1682f5c"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "bite",
+          "dps": 402.56889031191747,
+          "run": "bea7f8c350826988629ce10d8b4dd4b3099669ebcd99d80c172396b75eab5f55"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "bite",
+          "dps": 401.0262065451121,
+          "run": "61df1b8d53fb03ad308604f998432cceef7b73e1daff0c5a7dff4fce3dbffa86"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "adaptive",
+          "dps": 400.0523198736661,
+          "run": "12c82a225113c417a08fec5d0979123f4c54f3e528e760ef2290410aef19bc78"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "bite",
+          "dps": 394.4968824475888,
+          "run": "260fb359c3f59c76badae726a8dc838ec1139e85953d8c227281c1e4362ecebe"
+        }
+      ],
+      "confirmed": [
+        {
+          "swap": "control",
+          "rotation": "adaptive",
+          "control_run": "b4bc39c3a0ed9cf0cd0230c3059611ec5371aa204099f28fbd87a6f8da900c47",
+          "run": "b4bc39c3a0ed9cf0cd0230c3059611ec5371aa204099f28fbd87a6f8da900c47",
+          "dps": 422.6276586143987,
+          "control_dps": 422.6276586143987,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 24.4362,
+              "spent": 23.2181,
+              "wasted": 1.73105
+            },
+            "ResourceTypeEnergy": {
+              "gained": 951.479729999972,
+              "spent": 1030.5984500000002,
+              "wasted": 24.733985000011884
+            },
+            "ResourceTypeMana": {
+              "gained": 2796.612335405481,
+              "spent": 5533.2447999999995,
+              "wasted": 86.77350000318205
+            }
+          },
+          "oom_seconds": 0.24392999977129434
+        },
+        {
+          "swap": "reach-hide-1",
+          "rotation": "adaptive",
+          "control_run": "b4bc39c3a0ed9cf0cd0230c3059611ec5371aa204099f28fbd87a6f8da900c47",
+          "run": "c3bced45a370af7a02b8444f2b69b5104aec1213e59618a9d10c1faf32c65d65",
+          "dps": 417.98552235645354,
+          "control_dps": 422.6276586143987,
+          "delta_dps": -4.642136257945064,
+          "ci95_halfwidth_dps": 0.1863776538504488,
+          "delta_pct": -1.0983985934958658,
+          "ci95_halfwidth_pct": 0.044099729407558234,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 24.2745,
+              "spent": 22.9957,
+              "wasted": 1.68405
+            },
+            "ResourceTypeEnergy": {
+              "gained": 969.9523199999611,
+              "spent": 1047.9241499999998,
+              "wasted": 24.89753500001477
+            },
+            "ResourceTypeMana": {
+              "gained": 2793.5804584368857,
+              "spent": 5532.5092,
+              "wasted": 88.59138750324539
+            }
+          },
+          "oom_seconds": 0.2451674997885948
+        }
+      ]
+    },
+    "dungeon-short-front": {
+      "settings": {
+        "gear": "dungeon",
+        "duration": 30,
+        "buffs": "dungeon",
+        "facing": "front"
+      },
+      "screen": [
+        {
+          "build": "control",
+          "rotation": "claw",
+          "dps": 548.1018063835951,
+          "run": "b34ae2593067b116d162928f093228763ea910355551c2e4d9a01eef8a783631"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "claw",
+          "dps": 548.1018063835951,
+          "run": "81b200be20a0e70ae0bed2f030d7250efd6b4a32ffef61dc96789da3c2b1fc5f"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "claw",
+          "dps": 548.1018063835951,
+          "run": "7293f32def14dc3e3661765e807e8cf551348f73d8243e1ff472395bb4f15321"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "claw",
+          "dps": 544.0991028633294,
+          "run": "86e6ad9785f83ccb90e77a84591bcfe362cca8fa2c162e2c1b362a2c10c0eec0"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "claw",
+          "dps": 541.5656075944255,
+          "run": "4c687a2c841647fd9f7fe00f4ef1e1a589837df7b9d2d26fa6bbea32eac02f6d"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "bite",
+          "dps": 540.7725815646186,
+          "run": "a6cab97c55a3fefaf929fe499dcfe42e6ed9ed405836a82a63f0be9d096afc7a"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "bite",
+          "dps": 540.5791763534295,
+          "run": "89604b350ec4fecce5f1e79b5ea281e2a1d073f2dfe2a8880f93e21ede3d6b52"
+        },
+        {
+          "build": "control",
+          "rotation": "bite",
+          "dps": 540.4171406235273,
+          "run": "90b1c2adc2d3c0cdde759c2da06e74cf2415edc904b65b7ae91f1b254ac035f2"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "bite",
+          "dps": 540.4171406235273,
+          "run": "bac5259fb44669eeb52fa94d938d206fa1d5109ab69c0b7cbbfd69d1a8004ea7"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "bite",
+          "dps": 534.149063300293,
+          "run": "a81e9a61c2dbf1efdd75bed671ca23ac4dc3143cf7b64e97792e9a1f34c7d078"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "claw",
+          "dps": 531.2743496908993,
+          "run": "8c9f1f7d5707b334187351116eb09e933b4978a2aa3171b5a6a19a600f572840"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "claw",
+          "dps": 531.2743496908993,
+          "run": "1f4854cd684d967b00238e1b3f2ed347a2f86c7c95b9ed5f8b9226dc82ea1707"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "claw",
+          "dps": 531.2743496908993,
+          "run": "efb44557b3ec8ad97b243b3d6a3c949bef94b332524896a324c91100391735e3"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "claw",
+          "dps": 526.7768423212178,
+          "run": "de4cb95bd983623c1147246cb479de479a941349a8ddafe459e9ec7c18055bca"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "bite",
+          "dps": 525.5152406835653,
+          "run": "187b6beb754d3792acfac6a8e37a89f80c96de1c70ce1d52c279d77b153490eb"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "bite",
+          "dps": 525.5152406835653,
+          "run": "03b87a6d402ca71442d1f6e84759ca8a868e80885b740efa3edee1bfd8f9cf51"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "bite",
+          "dps": 525.5152406835653,
+          "run": "e9b56be952d5986ca769ddef7cb9bb5176db8b6c884bd17cb46eec16affcfcd3"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "bite",
+          "dps": 519.7833591013743,
+          "run": "18a5d0cd8a5418d7d0b1e011fdf192245b3727c6c6be6ed9cc2fdb9c1638e17f"
+        }
+      ],
+      "confirmed": [
+        {
+          "swap": "control",
+          "rotation": "claw",
+          "control_run": "1db692d1af6d16899a3e37dc6323cc05d939995870b3df31e4a300427b6894e1",
+          "run": "1db692d1af6d16899a3e37dc6323cc05d939995870b3df31e4a300427b6894e1",
+          "dps": 545.6942266843419,
+          "control_dps": 545.6942266843419,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 14.03685,
+              "spent": 12.899049999999999,
+              "wasted": 0.8588
+            },
+            "ResourceTypeEnergy": {
+              "gained": 536.5870300000461,
+              "spent": 590.56745,
+              "wasted": 22.44224999998752
+            },
+            "ResourceTypeMana": {
+              "gained": 204.3106999980482,
+              "spent": 2599.5762,
+              "wasted": 103.25259999784215
+            }
+          },
+          "oom_seconds": 0
+        },
+        {
+          "swap": "furor-swiftness",
+          "rotation": "claw",
+          "control_run": "1db692d1af6d16899a3e37dc6323cc05d939995870b3df31e4a300427b6894e1",
+          "run": "c99e2aaa959ade539fca870b4d1ecb14468e1526ecf2eae75d1d3b76e1122226",
+          "dps": 545.6942266843419,
+          "control_dps": 545.6942266843419,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 14.03685,
+              "spent": 12.899049999999999,
+              "wasted": 0.8588
+            },
+            "ResourceTypeEnergy": {
+              "gained": 536.5870300000461,
+              "spent": 590.56745,
+              "wasted": 22.44224999998752
+            },
+            "ResourceTypeMana": {
+              "gained": 204.3106999980482,
+              "spent": 2599.5762,
+              "wasted": 103.25259999784215
+            }
+          },
+          "oom_seconds": 0
+        }
+      ]
+    },
+    "prebis-rear": {
+      "settings": {},
+      "screen": [
+        {
+          "build": "control",
+          "rotation": "adaptive",
+          "dps": 825.98129601598,
+          "run": "2eb73f8fb65a508874bdc23473b01eb8115d88872f4a01c66caec7fdede48e6c"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "adaptive",
+          "dps": 824.5127042025161,
+          "run": "086dd0da40d395f43a300a78e59e66161e5cd02eff79b9631ef46d5c3fbd1d6a"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "adaptive",
+          "dps": 816.5876597242943,
+          "run": "c274e04cf4cadb7d8ab1814b67d435c77435955fccbcf5e868e71e105cdc8534"
+        },
+        {
+          "build": "control",
+          "rotation": "bite",
+          "dps": 813.1417919506391,
+          "run": "2e91edd4f17931277e6437069fe4deba940bf28913a931c38188c3a61fc95296"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "bite",
+          "dps": 811.3955398117312,
+          "run": "083ce65d70e1b1155d7cd72708c31648192a23ba10a5a3a7b9163cacee8a347b"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "adaptive",
+          "dps": 809.4276196597108,
+          "run": "dd5561dd56b83868119d23c836683ac5a87f92bf0c0e7f20e8f5ba71e1c27b09"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "adaptive",
+          "dps": 806.6737691467001,
+          "run": "2e0270da05cb033a05a7a81d994f5faf53a613e0bd6061b6001db1a9cd085381"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "adaptive",
+          "dps": 806.6737691467001,
+          "run": "9005036755e5df93cd297b02f25d55255ac6708d6defd902b6c12821ab1e46fe"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "bite",
+          "dps": 803.3769456865958,
+          "run": "f7606f452d1d3a3060364cb81d7c1cfe3f1bbd37febc1d55cf01e1777921bff5"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "clearcast-shred",
+          "dps": 799.8655451450271,
+          "run": "9df6a99537441300967d9c2e5db42f8888712c75e90488d03bfdb7189aa0caaf"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "adaptive",
+          "dps": 798.977710399922,
+          "run": "784c908128ab664d85a6b1f7ad89dada8219de52a85604084780146765eba1bb"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "clearcast-shred",
+          "dps": 798.977710399922,
+          "run": "ab7924b912b14b075fc9ce9e3cdad43681740b92bdc221cb9c0e35c9d127cb23"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "adaptive",
+          "dps": 796.6207038494438,
+          "run": "042b93f121b4f61858e30cfd7eb3fbd8e28def62afa5bd9ba058f35332992a28"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "bite",
+          "dps": 795.6301353621411,
+          "run": "f3b626c98332459036906626e8e2497625184dd1eaddaf136395217b74858877"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "adaptive",
+          "dps": 794.911002331058,
+          "run": "4518577703e5ec2bd9ae8e9272d0aa1a3e52fa8786f575c5cbe890f2eeb70187"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "bite",
+          "dps": 793.0557854328435,
+          "run": "a5e077bae77ddba23e3dd1609cd9215de5799bb7e5efafc4ba08a3a19dd517aa"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "bite",
+          "dps": 793.0557854328435,
+          "run": "edb3222e0ef2f606af60563227f6c07258452392f353d790d005fa8dd00c6024"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "bite",
+          "dps": 785.0907710013748,
+          "run": "25b54dbb5aaef0d6d463a62742603e589ffb4ebb2fcf9914bd3278be9e0ae025"
+        }
+      ],
+      "confirmed": [
+        {
+          "swap": "control",
+          "rotation": "adaptive",
+          "control_run": "1671df5fde8ffc279c7f156dc4d3d1c242151361304dbc473c13f6857312edb0",
+          "run": "1671df5fde8ffc279c7f156dc4d3d1c242151361304dbc473c13f6857312edb0",
+          "dps": 827.2997305423953,
+          "control_dps": 827.2997305423953,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.68885,
+              "spent": 72.34985,
+              "wasted": 9.35165
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2955.067470000371,
+              "spent": 3021.90625,
+              "wasted": 14.204169999998774
+            },
+            "ResourceTypeMana": {
+              "gained": 13577.692590640676,
+              "spent": 15768.0253,
+              "wasted": 237.0277100091922
+            }
+          },
+          "oom_seconds": 0.00027499999999999996
+        },
+        {
+          "swap": "furor-swiftness",
+          "rotation": "adaptive",
+          "control_run": "1671df5fde8ffc279c7f156dc4d3d1c242151361304dbc473c13f6857312edb0",
+          "run": "cc6a0ea58ce72447275ae8ccfc8d17d7ef346d555594a8020ca86b1be3338c1e",
+          "dps": 825.9025058634331,
+          "control_dps": 827.2997305423953,
+          "delta_dps": -1.3972246789633536,
+          "ci95_halfwidth_dps": 0.10587303301794368,
+          "delta_pct": -0.16888977807925834,
+          "ci95_halfwidth_pct": 0.012797421431351253,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.52785,
+              "spent": 72.1845,
+              "wasted": 9.24755
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2954.8891040000553,
+              "spent": 3021.216983999796,
+              "wasted": 14.082535999973572
+            },
+            "ResourceTypeMana": {
+              "gained": 13569.934163561926,
+              "spent": 15775.378299999998,
+              "wasted": 237.0277100098893
+            }
+          },
+          "oom_seconds": 0.0003750000001
+        },
+        {
+          "swap": "reach-hide-1",
+          "rotation": "adaptive",
+          "control_run": "1671df5fde8ffc279c7f156dc4d3d1c242151361304dbc473c13f6857312edb0",
+          "run": "f7fdd71473a419484bdf42162c2b95ed3d5bba0fb98a7b74c70e582e49936bb1",
+          "dps": 817.826641362903,
+          "control_dps": 827.2997305423953,
+          "delta_dps": -9.473089179491744,
+          "ci95_halfwidth_dps": 0.24996310475221156,
+          "delta_pct": -1.145061315719393,
+          "ci95_halfwidth_pct": 0.030214334119065944,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.1976,
+              "spent": 71.81785,
+              "wasted": 9.2839
+            },
+            "ResourceTypeEnergy": {
+              "gained": 3004.062320000483,
+              "spent": 3071.7781000000004,
+              "wasted": 14.442000000023294
+            },
+            "ResourceTypeMana": {
+              "gained": 13652.457728743035,
+              "spent": 15805.3344,
+              "wasted": 237.38654000489134
+            }
+          },
+          "oom_seconds": 0.00031249999999999995
+        },
+        {
+          "swap": "reach-hide-2",
+          "rotation": "adaptive",
+          "control_run": "1671df5fde8ffc279c7f156dc4d3d1c242151361304dbc473c13f6857312edb0",
+          "run": "ac20d968d14bcc18a92271fc98173112df1d7259a65ceae0fd51716f2db74c05",
+          "dps": 808.1156138338582,
+          "control_dps": 827.2997305423953,
+          "delta_dps": -19.18411670853837,
+          "ci95_halfwidth_dps": 0.27096762662976465,
+          "delta_pct": -2.31888347116478,
+          "ci95_halfwidth_pct": 0.03275325938425152,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 72.6284,
+              "spent": 71.21145,
+              "wasted": 9.2513
+            },
+            "ResourceTypeEnergy": {
+              "gained": 3057.217430000568,
+              "spent": 3125.4344499999997,
+              "wasted": 14.625810000026341
+            },
+            "ResourceTypeMana": {
+              "gained": 13682.278184908642,
+              "spent": 15834.615899999999,
+              "wasted": 238.03761000186728
+            }
+          },
+          "oom_seconds": 0.0008000000001
+        }
+      ]
+    },
+    "prebis-front": {
+      "settings": {
+        "facing": "front"
+      },
+      "screen": [
+        {
+          "build": "shred-hide-3",
+          "rotation": "claw",
+          "dps": 720.6275411188578,
+          "run": "0d69861302c970c14990ea0016a33288d478cc21366b86ee31fae295e7d1a1b0"
+        },
+        {
+          "build": "control",
+          "rotation": "claw",
+          "dps": 720.6199446293887,
+          "run": "c6929f91f62cdec15026c32000d49e8e193a5f7dfc345d379a2c873dfc36cd41"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "claw",
+          "dps": 720.6199446293887,
+          "run": "7380b79e6a7aa83b884418d741e829ce227bed79680ddeefbc5ac731976b03e5"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "claw",
+          "dps": 719.5965011514871,
+          "run": "cffc72bcf2a5291bae1ee3637a5fec2a13c7659cb56a32d069a05597e4cff686"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "bite",
+          "dps": 709.5970318338582,
+          "run": "3fde7580a30d806cf5f0351ba2d13b9f7591cbd31ca617eed249217fdecae202"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "bite",
+          "dps": 709.5513600236727,
+          "run": "97b7e186db9dfa5e7b6fc37d463db7e676e2782bb0455d4f1c50d7905b5c9d45"
+        },
+        {
+          "build": "control",
+          "rotation": "bite",
+          "dps": 708.2389411373618,
+          "run": "15ee8c311a488a26d52a4ace7fcddbf63e094199612f007b6ff85763c1709325"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "claw",
+          "dps": 708.1836887791266,
+          "run": "a89b75f8fb67601cbd83d9e6d7744ce91c5f165dfecf9e3f899a7b6a8eef1c7d"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "bite",
+          "dps": 706.5621996890321,
+          "run": "a4717e1ef0c8a69edbfd5b101ac81915e832311325dd2c1ff0f68a513118ec43"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "claw",
+          "dps": 698.5110204825387,
+          "run": "6e190c7ec174bec328c39150becb6e2b739fcc28338a358ed4b3174bea5ae83c"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "bite",
+          "dps": 696.1020905554582,
+          "run": "accb101c2829888274ea56e1f4f47152186446df8929f2a00adc6a7ce7915563"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "claw",
+          "dps": 695.8382560902783,
+          "run": "bbf67e7d3f225e0c0d265c4f998c1e197d55c9d80c0493fe441b0cf90efce274"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "claw",
+          "dps": 694.977536588783,
+          "run": "f9b49daa386427990fb1b51063569345fc29f8b73c2abd9379ede39ae14b4ae5"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "claw",
+          "dps": 694.977536588783,
+          "run": "0bb1fd91a11e5011373d9c8d38289d89f33f074e74de964664a6d7261a8bc0b2"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "bite",
+          "dps": 686.1700130290169,
+          "run": "f71dad6bb68f7330dee444fbc3aca80a5d946c8846f65eea1e5496bd5e4fb0ee"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "bite",
+          "dps": 684.4752082953773,
+          "run": "c57ec25254cdafc50d975200ec406268ed2bcfcaf61dcd35bf1af38fe98088f9"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "bite",
+          "dps": 683.1834192629353,
+          "run": "555da7e2dfed008c4c7381e50c5875f40c612a6103f2d20e10df3a36a6d88cb5"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "bite",
+          "dps": 683.1834192629353,
+          "run": "420d767801726b2f7639e3088e89d6209d00c13df5793a5aa98013bc57194c99"
+        }
+      ],
+      "confirmed": [
+        {
+          "swap": "shred-hide-3",
+          "rotation": "claw",
+          "control_run": "cfdd303a5114edb55b28783d5ab54ebbe1cace36b79d2165a66d994dfe24da19",
+          "run": "751c06aced3dc4ba7a21b722efd306bfa16facc4887a0c88d00d2367a3fed56d",
+          "dps": 720.8561014283822,
+          "control_dps": 720.835516073319,
+          "delta_dps": 0.020585355063597405,
+          "ci95_halfwidth_dps": 0.2168797168424601,
+          "delta_pct": 0.0028557631532550054,
+          "ci95_halfwidth_pct": 0.030087268455346258,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 72.11685,
+              "spent": 70.73705000000001,
+              "wasted": 7.525450000000001
+            },
+            "ResourceTypeEnergy": {
+              "gained": 3336.5962250001885,
+              "spent": 3405.8867500000006,
+              "wasted": 18.24140000015168
+            },
+            "ResourceTypeMana": {
+              "gained": 13193.864711112252,
+              "spent": 15742.6975,
+              "wasted": 345.3853300097252
+            }
+          },
+          "oom_seconds": 0.01008750000045
+        },
+        {
+          "swap": "control",
+          "rotation": "claw",
+          "control_run": "cfdd303a5114edb55b28783d5ab54ebbe1cace36b79d2165a66d994dfe24da19",
+          "run": "cfdd303a5114edb55b28783d5ab54ebbe1cace36b79d2165a66d994dfe24da19",
+          "dps": 720.835516073319,
+          "control_dps": 720.835516073319,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 71.81855,
+              "spent": 70.46655,
+              "wasted": 7.374549999999999
+            },
+            "ResourceTypeEnergy": {
+              "gained": 3337.172449999882,
+              "spent": 3405.811274999686,
+              "wasted": 18.073950000118117
+            },
+            "ResourceTypeMana": {
+              "gained": 13189.896082248579,
+              "spent": 15734.3655,
+              "wasted": 347.0475400110742
+            }
+          },
+          "oom_seconds": 0.011810000000950002
+        }
+      ]
+    },
+    "prebis-movement": {
+      "settings": {
+        "movement": true
+      },
+      "screen": [
+        {
+          "build": "furor-swiftness",
+          "rotation": "adaptive",
+          "dps": 737.8383514911518,
+          "run": "c48e925e7f442c9a5aec84462159fff56880b754bf9fb7d13652de020157240b"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "bite",
+          "dps": 725.1194238991327,
+          "run": "bf5f0a39c53539a890e9f49442b914b0c203ace231e7ece2a94c8628b630acc7"
+        },
+        {
+          "build": "control",
+          "rotation": "adaptive",
+          "dps": 722.2801532621646,
+          "run": "a6fe0b2e3823fe40f0a9e9b7642c3fb4682df92ab21f1f4b7013a840476b0bf5"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "adaptive",
+          "dps": 719.9393058051851,
+          "run": "aaf31b13079071353c18b2b24f9f38255090a7306b229ae1df20855b3be96b5d"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "adaptive",
+          "dps": 712.8627846044874,
+          "run": "3a0d3c9e81a9d7b1e4666b0abb1d9481a62cb331502f788dd1822ac42b08b3b9"
+        },
+        {
+          "build": "control",
+          "rotation": "bite",
+          "dps": 712.2925882985214,
+          "run": "98ccb5bbb65dcad1d17e076b6dde8cb3d20477de6049e8a20b34fab8f4799677"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "bite",
+          "dps": 707.6821068417719,
+          "run": "6c190a350c6b86146b3c6ea1115da4e2e759e0e8e3a7afffe3576ef472e7fc15"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "adaptive",
+          "dps": 703.1386246724887,
+          "run": "ab9835c275ed237d1bbad09d2e9fa8c77a04829aafa06f888e36fa1a17a49a96"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "adaptive",
+          "dps": 702.3923158136745,
+          "run": "1b82d38fa48cf2f63a4fb9f9581f7628555a22694373157ee2349defa81bd00d"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "bite",
+          "dps": 702.2313003243326,
+          "run": "c9f7692d2d8b687f6562b730ace477af3cd88efd0458ffa07ec5e1937b209691"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "adaptive",
+          "dps": 695.7252070590736,
+          "run": "c9925237773c29b8b2df9320623748efbb3deff7fea6d7ec95c6c9c682746a42"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "adaptive",
+          "dps": 695.684275453666,
+          "run": "f07b3bc8dadc239102a1d3c64601bf14af24b26046b0e8b8af65a603dd5cd19f"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "clearcast-shred",
+          "dps": 695.684275453666,
+          "run": "dba92902a49835b626ba4b4cd46ad4ba697cc86f2a9bf8ee8c7763adc256d270"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "clearcast-shred",
+          "dps": 695.6467897074253,
+          "run": "2c8e166a886290d2e220fcf5c59098e015a8bb473468937b83e08daf7955c0c3"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "bite",
+          "dps": 692.9464368889842,
+          "run": "57d24033641c79a179f8f00a8a9a74e3775e2dd959daa5127b0f1b8ef081bca9"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "adaptive",
+          "dps": 692.6791300999307,
+          "run": "6124cf1b27930ea565131c6509f5e04bae7574ce143898fdf812180e6abc7fb7"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "bite",
+          "dps": 692.1796494281399,
+          "run": "4380272b37b4091ab6edbcf991d3635f2e4b24f0aacd941f0bd07b3ec64be5fd"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "bite",
+          "dps": 686.7229971183857,
+          "run": "d3cb881b7759c91452f26672294b65dd311f19db939fb3dec812fe220e504921"
+        }
+      ],
+      "confirmed": [
+        {
+          "swap": "furor-swiftness",
+          "rotation": "adaptive",
+          "control_run": "0d04bf1b162e84856c761695902fd1142c00bc449adca711ec6b582fde13ad4c",
+          "run": "c484445359d878577dc30e03f07b1f99b54dc6589de3abad63d0e9de38d0dd1f",
+          "dps": 738.764888897479,
+          "control_dps": 722.9269459755371,
+          "delta_dps": 15.83794292194129,
+          "ci95_halfwidth_dps": 0.25114993261549845,
+          "delta_pct": 2.1908082151467103,
+          "ci95_halfwidth_pct": 0.034740707067792295,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 67.01875,
+              "spent": 66.1913,
+              "wasted": 10.0065
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2739.686269799398,
+              "spent": 2800.716405798926,
+              "wasted": 98.66885020060609
+            },
+            "ResourceTypeMana": {
+              "gained": 11519.595215096095,
+              "spent": 13765.4344,
+              "wasted": 239.6583088391535
+            }
+          },
+          "oom_seconds": 0.0014000000000499997
+        },
+        {
+          "swap": "control",
+          "rotation": "adaptive",
+          "control_run": "0d04bf1b162e84856c761695902fd1142c00bc449adca711ec6b582fde13ad4c",
+          "run": "0d04bf1b162e84856c761695902fd1142c00bc449adca711ec6b582fde13ad4c",
+          "dps": 722.9269459755371,
+          "control_dps": 722.9269459755371,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 65.4167,
+              "spent": 64.66985,
+              "wasted": 9.399600000000001
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2663.8627400004116,
+              "spent": 2715.93555,
+              "wasted": 126.9097800002972
+            },
+            "ResourceTypeMana": {
+              "gained": 10904.588762350562,
+              "spent": 12897.833700000001,
+              "wasted": 241.67419460020707
+            }
+          },
+          "oom_seconds": 0.0005250000000999999
+        }
+      ]
+    },
+    "prebis-hit15": {
+      "settings": {
+        "stats": [
+          [
+            "hit",
+            15
+          ]
+        ]
+      },
+      "screen": [
+        {
+          "build": "control",
+          "rotation": "adaptive",
+          "dps": 833.5287866358537,
+          "run": "f564a93be8ee01abe93af0882619cab0e6e3b0c4119ebdbe6db1f6b293a85a07"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "adaptive",
+          "dps": 832.3409951295985,
+          "run": "2c6619465b944d29e558d12744b6383b66d6b4566c852b54ac573878d710179e"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "adaptive",
+          "dps": 823.265080586829,
+          "run": "d0ca90a63c1e23d97b061892b6eb5649b589a228b8cc4b54ca12540c1c3238b3"
+        },
+        {
+          "build": "control",
+          "rotation": "bite",
+          "dps": 821.1095517370547,
+          "run": "59afc640375936078909602577f52da01dbdb94faf6e64fe7d2d6d3e6331a9a8"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "bite",
+          "dps": 819.5198548780949,
+          "run": "d0fb77ff875fd80632e5b0375a5feda34418b8fc6aa5088721c1208e30512a16"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "adaptive",
+          "dps": 816.6473221502551,
+          "run": "35362b716711d441b762f5733cd1b23370d9cff21f32dcf74f6684264bf44e66"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "adaptive",
+          "dps": 814.0510480364231,
+          "run": "09b6a426d850b161bc78bc1bbb4f0cbbfbe413f1822792dd437dea509abc85ef"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "adaptive",
+          "dps": 814.0510480364231,
+          "run": "4fdcbe354a245b6a731f2da3fe5505cc3f7a6a0c6d62b3e406e70a6c71fc5095"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "bite",
+          "dps": 811.5499256614828,
+          "run": "7eac880bd627b4e973507a8fd538ea9bd69a5c0860b70168c10c5e0728d01109"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "adaptive",
+          "dps": 807.1902990136107,
+          "run": "ec8b5e9d97555d862c81df7a10c616cf71fcf9ec964c63f82bc504c7fa4038f4"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "clearcast-shred",
+          "dps": 807.1902990136107,
+          "run": "4ca417f985eaf7567c4d211a56d6925fb1521c7e207621c9056843fb30385734"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "clearcast-shred",
+          "dps": 806.9736504457264,
+          "run": "ae4f74bffa781e8068bb519b25f33ac103e671a539e3a759475dd626e3c341bb"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "bite",
+          "dps": 804.0709742003537,
+          "run": "c1025b904698265092208ea06062d78bda7d62ce396230700a0fa9bfebba4332"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "adaptive",
+          "dps": 804.0391148052172,
+          "run": "85d9634202282160ba4d66390092cfb90dc2c2a91630ff73b49185ff5fd5d4e5"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "bite",
+          "dps": 801.4068061888513,
+          "run": "886c9e60df723ccc130c18f78274f393a8e28864790c81d833c108058c7f563d"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "bite",
+          "dps": 801.4068061888513,
+          "run": "9d1ec27a06de5c14e63d9ab35200f193dac82680b66fe5d7e978e1a183046db1"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "adaptive",
+          "dps": 800.8509306402807,
+          "run": "0b96c4000c9a56c26db23a0abaa15128c98b4918f7d36f01cbcf1a4419d76020"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "bite",
+          "dps": 792.8881915799998,
+          "run": "5d050c8a3774006c2f6409204cbe388e4f2bf15b91f86d00eb7a9b7c970b0c69"
+        }
+      ],
+      "confirmed": [
+        {
+          "swap": "control",
+          "rotation": "adaptive",
+          "control_run": "85fd63b5da6ea6413acee541ae0dd30e38dc1c039df1aa57656ebd5d50cc8e0c",
+          "run": "85fd63b5da6ea6413acee541ae0dd30e38dc1c039df1aa57656ebd5d50cc8e0c",
+          "dps": 834.5294264232648,
+          "control_dps": 834.5294264232648,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 74.05869999999999,
+              "spent": 72.7583,
+              "wasted": 9.4034
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2919.1955100002774,
+              "spent": 2985.37695,
+              "wasted": 14.048610000000778
+            },
+            "ResourceTypeMana": {
+              "gained": 13492.738053842562,
+              "spent": 15730.0424,
+              "wasted": 236.9457400128804
+            }
+          },
+          "oom_seconds": 6.249999999999999e-05
+        },
+        {
+          "swap": "furor-swiftness",
+          "rotation": "adaptive",
+          "control_run": "85fd63b5da6ea6413acee541ae0dd30e38dc1c039df1aa57656ebd5d50cc8e0c",
+          "run": "e0b9ae40408e505135f7852dc0003f058a00796a02e270a7030f47d4cc7264a3",
+          "dps": 833.3126079676892,
+          "control_dps": 834.5294264232648,
+          "delta_dps": -1.2168184555764303,
+          "ci95_halfwidth_dps": 0.10005778345973891,
+          "delta_pct": -0.1458089333999437,
+          "ci95_halfwidth_pct": 0.011989725022469205,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.92385,
+              "spent": 72.5998,
+              "wasted": 9.3238
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2919.64695199999,
+              "spent": 2985.4464019998127,
+              "wasted": 13.917287999975915
+            },
+            "ResourceTypeMana": {
+              "gained": 13486.301449580282,
+              "spent": 15737.463800000001,
+              "wasted": 236.94574001340567
+            }
+          },
+          "oom_seconds": 6.249999999999999e-05
+        },
+        {
+          "swap": "reach-hide-1",
+          "rotation": "adaptive",
+          "control_run": "85fd63b5da6ea6413acee541ae0dd30e38dc1c039df1aa57656ebd5d50cc8e0c",
+          "run": "d019487ed0db0b0667d7bb7266cadd96759e0b2a0ac69cdbb34be527a211080c",
+          "dps": 825.0172092281441,
+          "control_dps": 834.5294264232648,
+          "delta_dps": -9.51221719512211,
+          "ci95_halfwidth_dps": 0.24904006933151823,
+          "delta_pct": -1.139830051995987,
+          "ci95_halfwidth_pct": 0.02984197578255409,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.5934,
+              "spent": 72.2388,
+              "wasted": 9.32615
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2967.041280000379,
+              "spent": 3034.0535999999997,
+              "wasted": 14.202400000007753
+            },
+            "ResourceTypeMana": {
+              "gained": 13592.918663030576,
+              "spent": 15775.632699999998,
+              "wasted": 236.93285800813464
+            }
+          },
+          "oom_seconds": 0.0002125
+        },
+        {
+          "swap": "reach-hide-2",
+          "rotation": "adaptive",
+          "control_run": "85fd63b5da6ea6413acee541ae0dd30e38dc1c039df1aa57656ebd5d50cc8e0c",
+          "run": "d9f541292e59a6587f14d141f4f0b3a7a3bf27ab58803dedb86e53f8eddce80e",
+          "dps": 815.3091334781703,
+          "control_dps": 834.5294264232648,
+          "delta_dps": -19.220292945094307,
+          "ci95_halfwidth_dps": 0.2694368952767196,
+          "delta_pct": -2.303129444754411,
+          "ci95_halfwidth_pct": 0.03228608683476956,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.0269,
+              "spent": 71.65535,
+              "wasted": 9.29245
+            },
+            "ResourceTypeEnergy": {
+              "gained": 3016.1221300005254,
+              "spent": 3084.1839999999997,
+              "wasted": 14.48371000002683
+            },
+            "ResourceTypeMana": {
+              "gained": 13670.441823751222,
+              "spent": 15814.6082,
+              "wasted": 237.64644000389558
+            }
+          },
+          "oom_seconds": 0.000375
+        }
+      ]
+    },
+    "prebis-hit30": {
+      "settings": {
+        "stats": [
+          [
+            "hit",
+            30
+          ]
+        ]
+      },
+      "screen": [
+        {
+          "build": "control",
+          "rotation": "adaptive",
+          "dps": 836.1660521160618,
+          "run": "66cde3bc44a206b20ae6db9e3c886cbbf42123aa9f054ddd4ab40c71aaaa18ca"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "adaptive",
+          "dps": 835.0788655892648,
+          "run": "38ce850f3639834d2145ad27bd0efc78e5439409ca0a31ff2705f8ba8f02f81c"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "adaptive",
+          "dps": 830.8816338314043,
+          "run": "6095a9d2087c0b5763fecc64da5defacb6fe290d7ba4faaed838efe3ff2e0ee4"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "adaptive",
+          "dps": 824.2213483177824,
+          "run": "a8ff994a05efcfbfbe00c7d0143e85875156a72f704b085209fd99fcf82215cb"
+        },
+        {
+          "build": "control",
+          "rotation": "bite",
+          "dps": 823.2086744073526,
+          "run": "c817b0da2f46047cdb82fc78e824a99dd208d2e460cdf4bca256df90ac5e39d5"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "bite",
+          "dps": 822.1860117485317,
+          "run": "21fb36dc4f8308bb72801b3cc4d0f0d00b4d6083cbe86b56afc5339aed49dc8b"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "adaptive",
+          "dps": 821.9153697257859,
+          "run": "62069ef5edd97b5d6b7f1f3a974fa4a2bbc4e0da4dae04067401b0fc67d555a8"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "adaptive",
+          "dps": 821.9153697257859,
+          "run": "15f901851330c7b056bc7e1e27ce13dccb7ab292a870dd1d5652ee8cb80b033c"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "bite",
+          "dps": 818.0216058263234,
+          "run": "92597a704fab0efbd1fdea4cbbb2263638fdac967710bebeae901c9b0e6cc3cb"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "bite",
+          "dps": 811.3329313300776,
+          "run": "56d39123e5f9003477471bb3a6274435baa92a0b220b01d63c9f521d6aa2a794"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "adaptive",
+          "dps": 809.3755589967075,
+          "run": "7e292fbcec5771b5082db8a805dd0b8fa7409211093fc7b3277482b387534d9b"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "clearcast-shred",
+          "dps": 809.3755589967075,
+          "run": "b4a8f9c0eb61583707d627cd9b0982a21350608ea94fd34419d8c6c0d774cac8"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "clearcast-shred",
+          "dps": 809.2811089476056,
+          "run": "d9cc18b85ec6bc6b1ae6bc70d342d0d85a050668dae919abd1a2a5ba0921ea7c"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "bite",
+          "dps": 808.7916707329839,
+          "run": "0581569080b81c022ce3b2fbbfddfcfba5951c5bd63bceb94633b602a270cf80"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "bite",
+          "dps": 808.7916707329839,
+          "run": "a8d8fbd94f26f4222e7cec974b3744624a944b1cb370db9df7d507e1237399e2"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "adaptive",
+          "dps": 806.6484002170375,
+          "run": "afd61a9a9716f0ede570bb55a0dbfe21cfa684b4d0a033d23425887dd17268c7"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "adaptive",
+          "dps": 803.4359130980561,
+          "run": "ce0c28ab3989a094e9a6d08fea5d81bd6b9dbdee8fd48115c69dd12be4214f07"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "bite",
+          "dps": 794.968879495449,
+          "run": "334dab46361d4e8257988e29792a4870230d8e6a60f7a4886b26d6988ea88d6f"
+        }
+      ],
+      "confirmed": [
+        {
+          "swap": "control",
+          "rotation": "adaptive",
+          "control_run": "2a7862ea6b389699d6d1b6f420bfdfc656604bdfb7544f14165ec4482f9f7bc2",
+          "run": "2a7862ea6b389699d6d1b6f420bfdfc656604bdfb7544f14165ec4482f9f7bc2",
+          "dps": 836.8624120814055,
+          "control_dps": 836.8624120814055,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 74.20765,
+              "spent": 72.90265,
+              "wasted": 9.37125
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2907.2589800002675,
+              "spent": 2972.9633999999996,
+              "wasted": 13.959819999989787
+            },
+            "ResourceTypeMana": {
+              "gained": 13465.507662786253,
+              "spent": 15719.5661,
+              "wasted": 237.01070001410469
+            }
+          },
+          "oom_seconds": 0.00010000000005
+        },
+        {
+          "swap": "furor-swiftness",
+          "rotation": "adaptive",
+          "control_run": "2a7862ea6b389699d6d1b6f420bfdfc656604bdfb7544f14165ec4482f9f7bc2",
+          "run": "d7ba46c6cf5dcf6cef69bb6d262d1da7043e49eb225d469e8465a550629f89d8",
+          "dps": 835.6466119317706,
+          "control_dps": 836.8624120814055,
+          "delta_dps": -1.2158001496350643,
+          "ci95_halfwidth_dps": 0.09517580567176726,
+          "delta_pct": -0.1452807692259929,
+          "ci95_halfwidth_pct": 0.01137293350708038,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 74.05245,
+              "spent": 72.7565,
+              "wasted": 9.30065
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2907.45530199999,
+              "spent": 2972.8956759998196,
+              "wasted": 13.8356579999662
+            },
+            "ResourceTypeMana": {
+              "gained": 13458.969767658433,
+              "spent": 15726.2351,
+              "wasted": 237.0107000146823
+            }
+          },
+          "oom_seconds": 0.00013750000005000002
+        },
+        {
+          "swap": "reach-hide-1",
+          "rotation": "adaptive",
+          "control_run": "2a7862ea6b389699d6d1b6f420bfdfc656604bdfb7544f14165ec4482f9f7bc2",
+          "run": "4b3d128c5c416eec0ccfa44afc52cf166914575cf4354680fc8d1dcc1bdcb509",
+          "dps": 832.1909949299663,
+          "control_dps": 836.8624120814055,
+          "delta_dps": -4.671417151439545,
+          "ci95_halfwidth_dps": 0.2213027696695534,
+          "delta_pct": -0.5582061141712665,
+          "ci95_halfwidth_pct": 0.026444343356172417,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.94845,
+              "spent": 72.6352,
+              "wasted": 9.3863
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2930.72263000032,
+              "spent": 2997.41755,
+              "wasted": 14.139769999992568
+            },
+            "ResourceTypeMana": {
+              "gained": 13533.187477505246,
+              "spent": 15742.8218,
+              "wasted": 236.89710001143237
+            }
+          },
+          "oom_seconds": 0
+        },
+        {
+          "swap": "reach-hide-2",
+          "rotation": "adaptive",
+          "control_run": "2a7862ea6b389699d6d1b6f420bfdfc656604bdfb7544f14165ec4482f9f7bc2",
+          "run": "52d64012d98bc909f4e4d8def2c60a3cca5d2f8a23d231207a1813e67d2c01b1",
+          "dps": 822.5601163815458,
+          "control_dps": 836.8624120814055,
+          "delta_dps": -14.302295699858643,
+          "ci95_halfwidth_dps": 0.2610128260727232,
+          "delta_pct": -1.7090378888312874,
+          "ci95_halfwidth_pct": 0.031189455077035202,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.4473,
+              "spent": 72.0663,
+              "wasted": 9.33425
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2979.6349400003996,
+              "spent": 3046.8723999999997,
+              "wasted": 14.287900000022002
+            },
+            "ResourceTypeMana": {
+              "gained": 13616.508797513574,
+              "spent": 15785.562100000001,
+              "wasted": 237.2054700070753
+            }
+          },
+          "oom_seconds": 0.00030000000005
+        }
+      ]
+    },
+    "prebis-hit45": {
+      "settings": {
+        "stats": [
+          [
+            "hit",
+            45
+          ]
+        ]
+      },
+      "screen": [
+        {
+          "build": "control",
+          "rotation": "adaptive",
+          "dps": 836.1660521160618,
+          "run": "6ab263501a1c19ae3dd5b1868d58f30005c7a107f0c80a70a5097467787ca401"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "adaptive",
+          "dps": 836.1660521160618,
+          "run": "9cbad6d69e8f3818ccdd06c2116b452820a0ff879c502d5c60ffa0c9c3a2eabd"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "adaptive",
+          "dps": 835.0788655892648,
+          "run": "b4a2b05676a4bf042d5d5329a82dcbeb06053759b60da7229fda0369b8631e1f"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "adaptive",
+          "dps": 831.2655342702141,
+          "run": "a03d02cffacf100c62b19c27109642ead81c785a39381d44f259251330c6c122"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "adaptive",
+          "dps": 828.5193035718521,
+          "run": "9e906c5ae1b6f0c640304d42f70975f5540e7083f68eb3a8de0cd6f19c1c5d3d"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "adaptive",
+          "dps": 828.5193035718521,
+          "run": "b5d1a6e6db2ad920847828b314654b90d6fbf8fe3f3ab3458581d4488be757a8"
+        },
+        {
+          "build": "control",
+          "rotation": "bite",
+          "dps": 823.2086744073526,
+          "run": "1cfac9313a746b4146931c500915de90eccf3da3bf857854dccd24a5a0504db8"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "bite",
+          "dps": 823.2086744073526,
+          "run": "0102d233a1c46e174a771eaed31d9f4dede392d984ae3824598b3334fc8bd90d"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "bite",
+          "dps": 822.1860117485317,
+          "run": "213666b79874bf46fc266e5202f6f89b26cc84841fb9fc012a9336510963c764"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "bite",
+          "dps": 817.33524157479,
+          "run": "370528489c7fd766a31d4fce0a4d14ee0d80b712090ba70bda958af908efb026"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "bite",
+          "dps": 814.6279596851863,
+          "run": "ab7658a274bd388537c86e82e25e71ec771c86073d49cd8d7060e992bd889f00"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "bite",
+          "dps": 814.6279596851863,
+          "run": "bdd09595eec63d4d8b1565bab5b10a48480b3ffe61345e65520867b542cd9efe"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "adaptive",
+          "dps": 809.3755589967075,
+          "run": "798626ee44cddb08344b44c0bad9ba0618175cd031489699d2d29e6195ca55b3"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "clearcast-shred",
+          "dps": 809.3755589967075,
+          "run": "af5fb5ae90fe881dc055a9c746875961353f6fb78a9e16693851d567681b0e76"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "clearcast-shred",
+          "dps": 809.2811089476056,
+          "run": "4a7dd936408d01604410c6cad7da8279fbbe21cba33de662fec75eed6f78fd6a"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "adaptive",
+          "dps": 806.6484002170375,
+          "run": "c582bfb4dd51a51e3160b75c263327447e58246ad93b00f0d418485e179cd342"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "adaptive",
+          "dps": 803.4359130980561,
+          "run": "9ae92aa27db5f6412c7b458004742b73de0d58d79dbab49505f51ad6554db764"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "bite",
+          "dps": 794.968879495449,
+          "run": "6175a172f86d937f0c2762aa178918ee5fbd069b515a67d3775593be75c80b2e"
+        }
+      ],
+      "confirmed": [
+        {
+          "swap": "control",
+          "rotation": "adaptive",
+          "control_run": "61c466de4bd215790f08ff1166ec658efb6a45852765316a73bb6d437c2a468a",
+          "run": "61c466de4bd215790f08ff1166ec658efb6a45852765316a73bb6d437c2a468a",
+          "dps": 836.8624120814055,
+          "control_dps": 836.8624120814055,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 74.20765,
+              "spent": 72.90265,
+              "wasted": 9.37125
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2907.2589800002675,
+              "spent": 2972.9633999999996,
+              "wasted": 13.959819999989787
+            },
+            "ResourceTypeMana": {
+              "gained": 13465.507662786253,
+              "spent": 15719.5661,
+              "wasted": 237.01070001410469
+            }
+          },
+          "oom_seconds": 0.00010000000005
+        },
+        {
+          "swap": "reach-hide-1",
+          "rotation": "adaptive",
+          "control_run": "61c466de4bd215790f08ff1166ec658efb6a45852765316a73bb6d437c2a468a",
+          "run": "977c7ded6a84bede7611823bd7a60b1ea61367ffc39993ba805e4a7af51492b8",
+          "dps": 836.8624120814055,
+          "control_dps": 836.8624120814055,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 74.20765,
+              "spent": 72.90265,
+              "wasted": 9.37125
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2907.2589800002675,
+              "spent": 2972.9633999999996,
+              "wasted": 13.959819999989787
+            },
+            "ResourceTypeMana": {
+              "gained": 13465.507662786253,
+              "spent": 15719.5661,
+              "wasted": 237.01070001410469
+            }
+          },
+          "oom_seconds": 0.00010000000005
+        },
+        {
+          "swap": "reach-shapeshifter",
+          "rotation": "adaptive",
+          "control_run": "61c466de4bd215790f08ff1166ec658efb6a45852765316a73bb6d437c2a468a",
+          "run": "477068271a477d79b6551c524eece5a45d375b06faccb6baa0745052472d602c",
+          "dps": 832.0097235515209,
+          "control_dps": 836.8624120814055,
+          "delta_dps": -4.852688529882644,
+          "ci95_halfwidth_dps": 0.23740922051167668,
+          "delta_pct": -0.5798669482374362,
+          "ci95_halfwidth_pct": 0.028368966879657488,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.9033,
+              "spent": 72.7042,
+              "wasted": 9.2703
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2947.3243800000723,
+              "spent": 3012.3939,
+              "wasted": 14.086699999936846
+            },
+            "ResourceTypeMana": {
+              "gained": 11374.46564496126,
+              "spent": 12244.85856003444,
+              "wasted": 458.83653004925236
+            }
+          },
+          "oom_seconds": 0
+        },
+        {
+          "swap": "reach-hide-2",
+          "rotation": "adaptive",
+          "control_run": "61c466de4bd215790f08ff1166ec658efb6a45852765316a73bb6d437c2a468a",
+          "run": "d4d8e22ca00aa6fb09022cf700d97caff56e2fe898b1bb9a0d35af95bd8b6543",
+          "dps": 829.6550674713262,
+          "control_dps": 836.8624120814055,
+          "delta_dps": -7.207344610077852,
+          "ci95_halfwidth_dps": 0.23694227588194267,
+          "delta_pct": -0.8612341175835677,
+          "ci95_halfwidth_pct": 0.028313169818755604,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.8108,
+              "spent": 72.47200000000001,
+              "wasted": 9.37235
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2943.335680000343,
+              "spent": 3009.9833,
+              "wasted": 14.134239999997874
+            },
+            "ResourceTypeMana": {
+              "gained": 13553.027195463623,
+              "spent": 15755.8481,
+              "wasted": 236.98049001031632
+            }
+          },
+          "oom_seconds": 0.00018749999999999998
+        }
+      ]
+    },
+    "prebis-hit60": {
+      "settings": {
+        "stats": [
+          [
+            "hit",
+            60
+          ]
+        ]
+      },
+      "screen": [
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "adaptive",
+          "dps": 838.1225847106434,
+          "run": "133049cf191de20d550628a2aae219fafecacece734b70701498fb1e2bb30a03"
+        },
+        {
+          "build": "control",
+          "rotation": "adaptive",
+          "dps": 836.1660521160618,
+          "run": "3d604c554d57c924b22cc4a0d749a8d45b588f95887a1ad4f2ae7504fb283708"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "adaptive",
+          "dps": 836.1660521160618,
+          "run": "87d282dfae6f6ad5d16a8271435d6a295441f63d39982db960df28fee96a5cb4"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "adaptive",
+          "dps": 836.1660521160618,
+          "run": "2815cbe7cd586ada0fedd7cf539348c7e877e49a7f398d23e535a4a915882a39"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "adaptive",
+          "dps": 836.1660521160618,
+          "run": "17d76c3c375ecd4943c7705d967fef541f3b9c3fcc2f06bd9c75bdfd6b85d268"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "adaptive",
+          "dps": 835.0788655892648,
+          "run": "ae2b5928af454712c35ddb8aff4f9008b8a4b60ec0a466c25f6f977503d3f8a6"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "bite",
+          "dps": 825.3259094986104,
+          "run": "d8f41a157e12f7bdd1449c67d7b6065310f4866929f07d8a7e91077a067ae583"
+        },
+        {
+          "build": "control",
+          "rotation": "bite",
+          "dps": 823.2086744073526,
+          "run": "e1b7499ca21b62b544b852c0f8b9141470059e3759c00a49f0f1aa7a862e81bf"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "bite",
+          "dps": 823.2086744073526,
+          "run": "8b30be5eb494c5a7ef4932c86a0054f49f7b0dee188f83b40e002b2a20745760"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "bite",
+          "dps": 823.2086744073526,
+          "run": "404103e031ec32f14b25b4eae0f15101785902f92dad387a22be8d5577b5d639"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "bite",
+          "dps": 823.2086744073526,
+          "run": "32b1d86ed1516bdb80a45c4840e4477d35cc6a2c7e91a61f8df058d8c1aafeb4"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "bite",
+          "dps": 822.1860117485317,
+          "run": "39ad785f6d7f083a19ce885fef7588a9aa68c45f0f63d102a8f2b8b813a89e66"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "adaptive",
+          "dps": 809.3755589967075,
+          "run": "3dd46bded7ce02277dcc160898e172d6ffc0965715957a5d52fb599fcbf6c0d0"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "clearcast-shred",
+          "dps": 809.3755589967075,
+          "run": "209e249447342bb631b31a2e79448800280bbd2ea4f627a3970c7b9642619254"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "clearcast-shred",
+          "dps": 809.2811089476056,
+          "run": "7c0351be801542fbd91b9837c43b6b644593b04d9de962795aa9e6da239ac852"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "adaptive",
+          "dps": 806.6484002170375,
+          "run": "2670cc488c096121f2905c7dfd2236b7cf0917da39a4dff1000307cc657a84f0"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "adaptive",
+          "dps": 803.4359130980561,
+          "run": "572cf4039d0b38a4cb764a8cd637b1a0e6a7de6276e6d9c0a9c9d3f23d260765"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "bite",
+          "dps": 794.968879495449,
+          "run": "94e4aa73dd708b88d9912e83935ece3857b6a3c638a04317ae5e21065bb63e7e"
+        }
+      ],
+      "confirmed": [
+        {
+          "swap": "reach-shapeshifter",
+          "rotation": "adaptive",
+          "control_run": "a75e3febcf514823a5cd5f1efbf86359a2b28a24d1a88642730e785da4feab91",
+          "run": "27f477cbe9a9d917c1419db81c855b9e06e8035bd0161fb2cae43d249811d253",
+          "dps": 839.0622895838469,
+          "control_dps": 836.8624120814055,
+          "delta_dps": 2.1998775024405792,
+          "ci95_halfwidth_dps": 0.10610834783067828,
+          "delta_pct": 0.2628720648319173,
+          "ci95_halfwidth_pct": 0.012679306215554657,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 74.30345,
+              "spent": 73.1131,
+              "wasted": 9.28655
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2910.8717600000236,
+              "spent": 2975.32795,
+              "wasted": 13.900559999932348
+            },
+            "ResourceTypeMana": {
+              "gained": 11458.9830449621,
+              "spent": 12255.9940800345,
+              "wasted": 502.30338004837165
+            }
+          },
+          "oom_seconds": 0
+        },
+        {
+          "swap": "control",
+          "rotation": "adaptive",
+          "control_run": "a75e3febcf514823a5cd5f1efbf86359a2b28a24d1a88642730e785da4feab91",
+          "run": "a75e3febcf514823a5cd5f1efbf86359a2b28a24d1a88642730e785da4feab91",
+          "dps": 836.8624120814055,
+          "control_dps": 836.8624120814055,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 74.20765,
+              "spent": 72.90265,
+              "wasted": 9.37125
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2907.2589800002675,
+              "spent": 2972.9633999999996,
+              "wasted": 13.959819999989787
+            },
+            "ResourceTypeMana": {
+              "gained": 13465.507662786253,
+              "spent": 15719.5661,
+              "wasted": 237.01070001410469
+            }
+          },
+          "oom_seconds": 0.00010000000005
+        },
+        {
+          "swap": "reach-hide-2",
+          "rotation": "adaptive",
+          "control_run": "a75e3febcf514823a5cd5f1efbf86359a2b28a24d1a88642730e785da4feab91",
+          "run": "52320767cf1a72ef1503b78d9642318564962c03268e71d54722bbe068a5ec66",
+          "dps": 836.8624120814055,
+          "control_dps": 836.8624120814055,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 74.20765,
+              "spent": 72.90265,
+              "wasted": 9.37125
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2907.2589800002675,
+              "spent": 2972.9633999999996,
+              "wasted": 13.959819999989787
+            },
+            "ResourceTypeMana": {
+              "gained": 13465.507662786253,
+              "spent": 15719.5661,
+              "wasted": 237.01070001410469
+            }
+          },
+          "oom_seconds": 0.00010000000005
+        }
+      ]
+    },
+    "prebis-hit60-crit56-exp40": {
+      "settings": {
+        "stats": [
+          [
+            "hit",
+            60
+          ],
+          [
+            "crit",
+            56
+          ],
+          [
+            "expertise",
+            40
+          ]
+        ]
+      },
+      "screen": [
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "adaptive",
+          "dps": 888.4274441847756,
+          "run": "62122165cc715d41a3b68754c1bc26c14bb8e059b7084200a4f336a21b14d198"
+        },
+        {
+          "build": "control",
+          "rotation": "adaptive",
+          "dps": 886.763721502225,
+          "run": "7499c753c5666920faee1961599f44a6cfb0f122b2bb7310d6e71c4c5e8dbd18"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "adaptive",
+          "dps": 886.763721502225,
+          "run": "569982321f806b7bf3bbb0d82143340e46512ff8034495de7473a226bcfce6f1"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "adaptive",
+          "dps": 886.763721502225,
+          "run": "a6cfbee11fb2f5df5d835f25643c3b7c3c25c7f1e9742050d12e65f0feff153c"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "adaptive",
+          "dps": 886.763721502225,
+          "run": "9c3c70d269c6b3b8436f4703d790badd8b10062744d78d878c5e09b16cabca9f"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "adaptive",
+          "dps": 885.7178626476057,
+          "run": "b1ab9f7d5055cf53eb951274436b52f7fb17c168bceb3190082d52a7f400fe68"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "bite",
+          "dps": 876.2053849136446,
+          "run": "53eeeafed74cbf1e836f2f5765138e65615a72ac7df83ba641910205ad78872b"
+        },
+        {
+          "build": "control",
+          "rotation": "bite",
+          "dps": 874.791175445743,
+          "run": "f687a97ff83a8dfc237ca1cc2c8da931e27b63f707abc21c9decf44f9ee78bf6"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "bite",
+          "dps": 874.791175445743,
+          "run": "6fc6e725c7ff0fef11ff909282dd90e5096f3feadb7a3e1ecbe84d1535f5718c"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "bite",
+          "dps": 874.791175445743,
+          "run": "beaf7610fb75d0000222b94e362ac941a3e583d3de811dda5135684692485467"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "bite",
+          "dps": 874.791175445743,
+          "run": "aa6939ccec974c4a504264b844bcaec2511a3a7be0b10bf3a5d2bd4542d437d1"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "bite",
+          "dps": 873.7831157844436,
+          "run": "3cb1557cebd27010c92366d8606be29c98e4ac1eae2f352b4d40227e99bac8ca"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "clearcast-shred",
+          "dps": 858.8976128704298,
+          "run": "1fdd013fecf6f9b074914e8a0eb559b7f7218eea67adfccf450a82f33ec83f7c"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "adaptive",
+          "dps": 858.7869412943688,
+          "run": "7bdda2ec6cf167496b1cbbfb0d026994a986c2ce3f2cc20c011888b9c5eaacb8"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "clearcast-shred",
+          "dps": 858.7869412943688,
+          "run": "997d5c8801887a27235f48b635d9d319a8f69714f2f2f422220622ad43a80d3a"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "adaptive",
+          "dps": 855.9971054794771,
+          "run": "3cb60ba44d7c87ca1cc6574cfd64451d0096f1357d09520066f70ed70bde62ad"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "adaptive",
+          "dps": 851.1216015802122,
+          "run": "134abae7f66f67d2c89845536ae18fe37ca24bb9768ea5c8e652692024ae69e2"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "bite",
+          "dps": 845.3115632761906,
+          "run": "055aea7f49b8a6728549c026cf570d53360ef9b91e441694408951b78730edc7"
+        }
+      ],
+      "confirmed": [
+        {
+          "swap": "reach-shapeshifter",
+          "rotation": "adaptive",
+          "control_run": "5be79f744e2908d50c9c31e93db5fcb2463680d083c8adf40a785fba220aafd8",
+          "run": "f647363ded0306c359520cdf08031ffc2a3b24c58031d43ee3668c5b5a85664e",
+          "dps": 888.6987886347109,
+          "control_dps": 887.2913616318879,
+          "delta_dps": 1.407427002824524,
+          "ci95_halfwidth_dps": 0.08591737360335429,
+          "delta_pct": 0.15862061366584404,
+          "ci95_halfwidth_pct": 0.009683107186498112,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 76.97565,
+              "spent": 75.82145,
+              "wasted": 9.790650000000001
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2821.887870000048,
+              "spent": 2884.6636500000004,
+              "wasted": 13.762289999947278
+            },
+            "ResourceTypeMana": {
+              "gained": 11653.225167463115,
+              "spent": 12287.977920034673,
+              "wasted": 656.6383700470046
+            }
+          },
+          "oom_seconds": 0
+        },
+        {
+          "swap": "control",
+          "rotation": "adaptive",
+          "control_run": "5be79f744e2908d50c9c31e93db5fcb2463680d083c8adf40a785fba220aafd8",
+          "run": "5be79f744e2908d50c9c31e93db5fcb2463680d083c8adf40a785fba220aafd8",
+          "dps": 887.2913616318879,
+          "control_dps": 887.2913616318879,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 76.9283,
+              "spent": 75.68365,
+              "wasted": 9.8504
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2819.293000000203,
+              "spent": 2883.2137,
+              "wasted": 13.789799999979197
+            },
+            "ResourceTypeMana": {
+              "gained": 13197.182174575773,
+              "spent": 15615.7765,
+              "wasted": 241.5316900250325
+            }
+          },
+          "oom_seconds": 0
+        },
+        {
+          "swap": "reach-hide-2",
+          "rotation": "adaptive",
+          "control_run": "5be79f744e2908d50c9c31e93db5fcb2463680d083c8adf40a785fba220aafd8",
+          "run": "0032c4d4d6e9c8c692f3a11ef5564dea481b9cc2e4abf5e8dedb106ac765cf51",
+          "dps": 887.2913616318879,
+          "control_dps": 887.2913616318879,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 76.9283,
+              "spent": 75.68365,
+              "wasted": 9.8504
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2819.293000000203,
+              "spent": 2883.2137,
+              "wasted": 13.789799999979197
+            },
+            "ResourceTypeMana": {
+              "gained": 13197.182174575773,
+              "spent": 15615.7765,
+              "wasted": 241.5316900250325
+            }
+          },
+          "oom_seconds": 0
+        }
+      ]
+    },
+    "prebis-hit60-movement": {
+      "settings": {
+        "stats": [
+          [
+            "hit",
+            60
+          ]
+        ],
+        "movement": true
+      },
+      "screen": [
+        {
+          "build": "reach-swiftness",
+          "rotation": "adaptive",
+          "dps": 747.1246140465788,
+          "run": "3369a4e87ac4dc3fd13426cbd7e974218c0649576ea40e145db46ef3ec0ae4e1"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "adaptive",
+          "dps": 746.7194934276961,
+          "run": "e6c1edc934fdcccfac04811908bbe28e920e32decab4d286e7512b9f1967c900"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "bite",
+          "dps": 734.6661430076927,
+          "run": "6ebbf54f9d4c6a76ea7952bb36f75a0d9b34dee7e639418a86dfd2f395a274d7"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "bite",
+          "dps": 733.9480254966113,
+          "run": "24cb9b77588e02f84ea6973afb124b6f4d9e7d45b4c024419551d5c55cd2664e"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "adaptive",
+          "dps": 731.687696917696,
+          "run": "5b1d070e2045d24d249532776cf42405ee6b597363c37bc1c5f0c264cda50787"
+        },
+        {
+          "build": "control",
+          "rotation": "adaptive",
+          "dps": 731.38196093435,
+          "run": "6ecd41dea01d4e6da39cba6113bdbc1f7beb89a871fcd5a185542e84257a8985"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "adaptive",
+          "dps": 731.38196093435,
+          "run": "0554cb4fc3d7e3c2a013f70bdda9f051a9feef9cd238dfe06fe3c5e386299ec0"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "adaptive",
+          "dps": 731.38196093435,
+          "run": "3754f4534575c1a987b543b1576d5d06e607e65cc1fb7c35d879614462bfcd1e"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "bite",
+          "dps": 721.0020777106656,
+          "run": "1e1be81ae509f0282bd9d6be4aa480550b552706ebedf2d3383624511988d1f4"
+        },
+        {
+          "build": "control",
+          "rotation": "bite",
+          "dps": 720.7005997375522,
+          "run": "d70dc11720c13a7551545da67998a80e0e47ee885f9e6284c75e67245808ba8f"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "bite",
+          "dps": 720.7005997375522,
+          "run": "fea83ded7d4e3aa1ddda98ba583f834a61431b7acaf5ee0c304089eb32d56bad"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "bite",
+          "dps": 720.7005997375522,
+          "run": "0fef80215b1bd61d0f6fc44bef9bc96509dca9b048dc4f1dca1cc89ae9d31965"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "adaptive",
+          "dps": 704.5785161626903,
+          "run": "4c2e7ddd56c56af0bfec36b908fbc43d2d0dc1b4d7ea814b55d87360cbbd2662"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "adaptive",
+          "dps": 704.2056900691605,
+          "run": "f819d0a36158fee0bd00ff66bb5de7ec9885407d4381929a5625c463461d3000"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "clearcast-shred",
+          "dps": 704.2056900691605,
+          "run": "8916ab12d7a08e799736171c56e975153095725d9d2b74815de3d13d71994856"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "clearcast-shred",
+          "dps": 703.7307974516226,
+          "run": "e9c9f7ff53bd9d3bda6207e16d91256bbf1d2fd7717b2b9f2cbfee6ce5eb974e"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "adaptive",
+          "dps": 701.3587204108987,
+          "run": "2b564f2a3bd896eff2fc646c9b82e90b50e159c98b2c122b038b6f20e5f43113"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "bite",
+          "dps": 694.9587342032778,
+          "run": "fef553819fdf9629c89a0ec5d58a879b3ecf01ed3f6c6389a6211d40d8b23ef0"
+        }
+      ],
+      "confirmed": [
+        {
+          "swap": "reach-swiftness",
+          "rotation": "adaptive",
+          "control_run": "60c305d9abaf4bb9fbb63177d45aa38e7211360a1325e049b2c8c229794b0c7e",
+          "run": "9454cef3bc2465cd37439ac8e03a354a7caa494003cece372da016bbd2e3a3f0",
+          "dps": 748.3128794279434,
+          "control_dps": 732.5587861006813,
+          "delta_dps": 15.754093327263421,
+          "ci95_halfwidth_dps": 0.24503161681822178,
+          "delta_pct": 2.1505568735473757,
+          "ci95_halfwidth_pct": 0.03344873086875312,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 67.4937,
+              "spent": 66.65325,
+              "wasted": 10.3805
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2699.5461029989438,
+              "spent": 2760.934772998503,
+              "wasted": 92.82865700101635
+            },
+            "ResourceTypeMana": {
+              "gained": 11500.56256952887,
+              "spent": 13707.2057,
+              "wasted": 240.01016653343217
+            }
+          },
+          "oom_seconds": 0.00103750000005
+        },
+        {
+          "swap": "furor-swiftness",
+          "rotation": "adaptive",
+          "control_run": "60c305d9abaf4bb9fbb63177d45aa38e7211360a1325e049b2c8c229794b0c7e",
+          "run": "b777cd5874c4ded0d0579feb393d4e5f535752153665ce9b3ed5de20e38f065f",
+          "dps": 747.8030435373389,
+          "control_dps": 732.5587861006813,
+          "delta_dps": 15.244257436657502,
+          "ci95_halfwidth_dps": 0.24589358730349375,
+          "delta_pct": 2.0809602895899695,
+          "ci95_halfwidth_pct": 0.03356639657717499,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 67.41785,
+              "spent": 66.59385,
+              "wasted": 10.3435
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2699.7484259994676,
+              "spent": 2761.4182277991017,
+              "wasted": 93.69653400049215
+            },
+            "ResourceTypeMana": {
+              "gained": 11495.839408262862,
+              "spent": 13726.9733,
+              "wasted": 240.0024402631201
+            }
+          },
+          "oom_seconds": 0.0007375000000499999
+        },
+        {
+          "swap": "control",
+          "rotation": "adaptive",
+          "control_run": "60c305d9abaf4bb9fbb63177d45aa38e7211360a1325e049b2c8c229794b0c7e",
+          "run": "60c305d9abaf4bb9fbb63177d45aa38e7211360a1325e049b2c8c229794b0c7e",
+          "dps": 732.5587861006813,
+          "control_dps": 732.5587861006813,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 65.8528,
+              "spent": 65.15715,
+              "wasted": 9.7008
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2628.2326700003246,
+              "spent": 2681.4098999999997,
+              "wasted": 119.4489300002143
+            },
+            "ResourceTypeMana": {
+              "gained": 10967.0335686746,
+              "spent": 12892.8113,
+              "wasted": 242.46711248027728
+            }
+          },
+          "oom_seconds": 0.00022500000004999998
+        }
+      ]
+    },
+    "devilsaur-rear": {
+      "settings": {
+        "items": {
+          "hands": 15063,
+          "legs": 15062
+        }
+      },
+      "screen": [
+        {
+          "build": "control",
+          "rotation": "adaptive",
+          "dps": 818.2075653505538,
+          "run": "891fbc8cfdb5a63f28e425cbfbcb22540928137f0f549cadf7ffed2cb3d325d6"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "adaptive",
+          "dps": 817.1531880009296,
+          "run": "d5ae84672e9e67182959d340b5a35f183d9b08507735fed389c7cc073997f72a"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "adaptive",
+          "dps": 808.1907878637883,
+          "run": "2fdbf70ce8f92d3215a376da800f05158221226b794a7408c5cfc7927469071d"
+        },
+        {
+          "build": "control",
+          "rotation": "bite",
+          "dps": 805.7396123504169,
+          "run": "8d9abdbc01b4220298182b0bcaa609451561555b1f4eff3e325b37a9b324a59a"
+        },
+        {
+          "build": "furor-swiftness",
+          "rotation": "bite",
+          "dps": 804.7202810941592,
+          "run": "92e490be0fce9f433ff6065de576a6c88cdabc94bcc7db4c1e273cacb35f0d43"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "adaptive",
+          "dps": 800.9728767854328,
+          "run": "a4a25a976f8793c125ce4e9db25f21e579bf06be1443e363330a66eafd678457"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "adaptive",
+          "dps": 798.9561292478178,
+          "run": "0af6d0296f2f15d9decbdd0e592ca32dd084777e3e2e6c672b68aa9f6b8cd0d3"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "adaptive",
+          "dps": 798.9561292478178,
+          "run": "2608c281001911d27a5af6e4c8b2ec4e0a920a92539882ab08fc886c4d3b1bbd"
+        },
+        {
+          "build": "reach-hide-1",
+          "rotation": "bite",
+          "dps": 795.8016502878193,
+          "run": "73ecae952e7bf416ff773ee71e37c43faafec82669cb4307cda493e98d08151c"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "adaptive",
+          "dps": 792.3705654956387,
+          "run": "0a0a1e439ee7bbaf101fd8cbbad40ebbcce0a4b264db7d4702b31301ecd23bbf"
+        },
+        {
+          "build": "shred-hide-3",
+          "rotation": "clearcast-shred",
+          "dps": 792.3705654956387,
+          "run": "9546d0dc23ced17d61bc69b0de910625f219dfb1319745dc68bcf4e8ad5f3757"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "clearcast-shred",
+          "dps": 792.315990064955,
+          "run": "fc7b87cd7d62e3bce8ca8ab4d8563bf8e011bfcbf03ea67d760aac43b1074d66"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "adaptive",
+          "dps": 789.411752675649,
+          "run": "5094fbc718aef47532811c43a66525b408366a76e5fe96010ada2ff98ae48bf9"
+        },
+        {
+          "build": "reach-shapeshifter",
+          "rotation": "bite",
+          "dps": 788.7636972703654,
+          "run": "27d547d79b9da154280810464bfc5920e1cf5593199c5993051d7cdb131a4077"
+        },
+        {
+          "build": "reach-swiftness",
+          "rotation": "bite",
+          "dps": 786.1466960900551,
+          "run": "4e231f0163fea2c05757c2a8636840ec843463abf1d5ea0e890729bbf0db0a98"
+        },
+        {
+          "build": "reach-hide-2",
+          "rotation": "bite",
+          "dps": 786.1466960900551,
+          "run": "3944818ec55c911132e023588ad636a91d244863e423913725dba0575b2e7e52"
+        },
+        {
+          "build": "shred-hide-1",
+          "rotation": "adaptive",
+          "dps": 786.034832343963,
+          "run": "0d63dff9e48690d2c70fd23e5a1f1b8075451279fc6d73e26ee57626dea12c6b"
+        },
+        {
+          "build": "savage-hide",
+          "rotation": "bite",
+          "dps": 778.1883983934204,
+          "run": "96293ba279e7122dd23f6992163c0706c33bc4a17235b84b130e54b702a3706e"
+        }
+      ],
+      "confirmed": [
+        {
+          "swap": "control",
+          "rotation": "adaptive",
+          "control_run": "5f96d47ee554d215d44aaf6f1a16f1234b9629fe76c9f5f3ee18ade287aaaa8e",
+          "run": "5f96d47ee554d215d44aaf6f1a16f1234b9629fe76c9f5f3ee18ade287aaaa8e",
+          "dps": 818.7930559148577,
+          "control_dps": 818.7930559148577,
+          "delta_dps": 0.0,
+          "ci95_halfwidth_dps": 0.0,
+          "delta_pct": 0.0,
+          "ci95_halfwidth_pct": 0.0,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 74.30605,
+              "spent": 72.99715,
+              "wasted": 9.40775
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2907.1798200002722,
+              "spent": 2972.94445,
+              "wasted": 13.96925999999043
+            },
+            "ResourceTypeMana": {
+              "gained": 13465.980069045494,
+              "spent": 15719.233400000001,
+              "wasted": 237.00858001409455
+            }
+          },
+          "oom_seconds": 0.00010000000005
+        },
+        {
+          "swap": "furor-swiftness",
+          "rotation": "adaptive",
+          "control_run": "5f96d47ee554d215d44aaf6f1a16f1234b9629fe76c9f5f3ee18ade287aaaa8e",
+          "run": "528b9834a61bb715e544b8f0db68a1d828baaedcb454f59e3e5199c84d3ba2dc",
+          "dps": 817.5604860611372,
+          "control_dps": 818.7930559148577,
+          "delta_dps": -1.2325698537204404,
+          "ci95_halfwidth_dps": 0.09436770155567246,
+          "delta_pct": -0.1505349666581209,
+          "ci95_halfwidth_pct": 0.011525220063112662,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 74.14444999999999,
+              "spent": 72.84819999999999,
+              "wasted": 9.339550000000001
+            },
+            "ResourceTypeEnergy": {
+              "gained": 2907.308061999989,
+              "spent": 2972.7502899998162,
+              "wasted": 13.843457999967017
+            },
+            "ResourceTypeMana": {
+              "gained": 13459.296349413762,
+              "spent": 15726.176000000001,
+              "wasted": 237.00858001468424
+            }
+          },
+          "oom_seconds": 0.00013750000005000002
+        },
+        {
+          "swap": "reach-hide-2",
+          "rotation": "adaptive",
+          "control_run": "5f96d47ee554d215d44aaf6f1a16f1234b9629fe76c9f5f3ee18ade287aaaa8e",
+          "run": "c73a5335a71a263c29d57f58a2fe1d8d7c44dc79da043586fc8de69fcb6d81e4",
+          "dps": 800.2030933450309,
+          "control_dps": 818.7930559148577,
+          "delta_dps": -18.589962569824877,
+          "ci95_halfwidth_dps": 0.2648115082318536,
+          "delta_pct": -2.2704103845939256,
+          "ci95_halfwidth_pct": 0.032341689553775366,
+          "iterations": 20000,
+          "seed": "95001",
+          "resources": {
+            "ResourceTypeComboPoints": {
+              "gained": 73.29455,
+              "spent": 71.91165000000001,
+              "wasted": 9.31575
+            },
+            "ResourceTypeEnergy": {
+              "gained": 3004.1894100004843,
+              "spent": 3071.87465,
+              "wasted": 14.445590000024715
+            },
+            "ResourceTypeMana": {
+              "gained": 13652.170992663916,
+              "spent": 15805.5987,
+              "wasted": 237.37054000489536
+            }
+          },
+          "oom_seconds": 0.0003625
+        }
+      ]
+    }
+  },
+  "confidence_method": "95% normal interval of paired per-iteration difference",
+  "screening_iterations": 1000,
+  "confirmation_iterations": 20000
+}

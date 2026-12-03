@@ -1,0 +1,16 @@
+{
+  "source": "Blizzard 2026-12-01 live hotfix and WoWSims master diff from Mission 003, rechecked 2026-12-03",
+  "from_commit": "eaf385d96a62657790529a5002896c7fba9604ca",
+  "to_commit": "f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+  "events": [
+    {"id":"engine-master-spell-icons", "state":"indexed_metadata", "tags":["icon"], "subjects":["assets/database/db.json: spellIcons"]},
+    {"id":"engine-master-shaman-fire-nova", "state":"engine_ready", "tags":["irrelevant-class"], "subjects":["Shaman player abilities only; verify raid buff code fingerprint"]},
+    {"id":"live-stamina-over-20", "state":"already_validated", "tags":["stamina"], "subjects":["5 additional Health per Stamina above 20", "../mission-003/bear-sheet.json", "../mission-002/patch/health-mission-002.json"]},
+    {"id":"outdoor-enemies-and-recovery", "state":"live_only", "tags":["leveling","healing"], "subjects":["outdoor mob damage +20%", "drink mana and specified recovery items +25%", "no modeled leveling"]},
+    {"id":"feral-charge-no-path", "state":"live_only", "tags":["cat-pathing"], "subjects":["Prowl survives failed Feral Charge when blocked by pathing or LoS"]},
+    {"id":"demoralizing-roar-tap", "state":"live_only", "tags":["leveling"], "subjects":["tagging on cast; no numerical boss threat inference"]},
+    {"id":"plated-armorfish-armor-form", "state":"live_only", "tags":["armor","consumable"], "subjects":[286152]},
+    {"id":"alterac-valley-ring-unique-category", "state":"indexed_metadata", "tags":["gear-availability"], "subjects":[19325, "Don Rodrigo's Band"]},
+    {"id":"touch-of-the-grave-cc", "state":"live_only", "tags":["irrelevant-class"], "subjects":["Undead only; Night Elf study"]}
+  ]
+}

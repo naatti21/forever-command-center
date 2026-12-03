@@ -1,0 +1,32 @@
+{
+  "source_commit": "e3baed822e4ed9d8f3e82317cd623a4875f0aadd",
+  "cases": {
+    "DRUID_SOLO": {
+      "compared_path": "solo-cat",
+      "matching_final_ranks": false,
+      "final_string": "050022-552001020230021252-055",
+      "first_different_level": 20,
+      "first_lab_pick": "savageFury",
+      "first_sharpie_pick": "sharpenedClaws",
+      "differing_order_positions": 39
+    },
+    "DRUID_CAT_RAID": {
+      "compared_path": "cat-endgame",
+      "matching_final_ranks": true,
+      "final_string": "050022-55000032023012125001-055",
+      "first_different_level": 20,
+      "first_lab_pick": "savageFury",
+      "first_sharpie_pick": "heartOfTheWild",
+      "differing_order_positions": 41
+    },
+    "DRUID_BEAR_DUNGEON": {
+      "compared_path": "dungeon-bear",
+      "matching_final_ranks": false,
+      "final_string": "-512303321231021255-055",
+      "first_different_level": 15,
+      "first_lab_pick": "thickHide",
+      "first_sharpie_pick": "feralInstinct",
+      "differing_order_positions": 44
+    }
+  }
+}

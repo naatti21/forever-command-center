@@ -1,0 +1,11 @@
+{
+  "observed_utc_date": "2026-12-03",
+  "latest_release": "v1.0.22",
+  "published_at": "2026-12-02T06:06:16Z",
+  "head": "f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+  "urls": [
+    "https://github.com/wowsims/forever/releases/tag/v1.0.22",
+    "https://github.com/wowsims/forever/commit/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288"
+  ],
+  "db_source": "Mission 003 current master JSON; unchanged master sha freshly checked"
+}

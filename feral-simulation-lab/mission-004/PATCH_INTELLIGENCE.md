@@ -1,0 +1,24 @@
+# Patch Intelligence
+
+Pidä simulaattorin commit, pelin flavor/patch/build, gear- ja spell-datan versio sekä addon-profiilin commit eri kentissä. Blizzardin live-hotfix ja simulaattorin tuki voivat saapua eri päivinä. Simulaatiotuloksen identiteetti on käytetyn engine-version ja normalisoidun täyden requestin hash. Vanhat ajot säilyvät sellaisenaan. [Engine lock](../mission-002/ENGINE_LOCK.json) · [Mission 003 Patch Gate](../mission-003/evidence/patch-gate.json)
+
+## Havaitse ja rajaa
+
+1. Nouda upstreamin latest release, oletushaaran commit ja Blizzardin Forever-hotfixut. Vertaa Git-diffiä ja normalisoi item-, consumable-, enchant-, spell-, talent- sekä efektirivit ennen version vaihtoa. Erottele sisältömuutos esimerkiksi spell-ikonin tai lokalisoidun nimen muutoksesta. Muutos raportoi siitä poikkeavat ID:t ja muuttuneet kentät. Kokonaisen DB:n hash yksin ei riitä uusinta-ajojen päättämiseen.
+2. Kirjaa Blizzardin luonnollisen kielen muutoksesta arvioitu domain, subject-ID:t ja tapaus, joka osoittaisi muutoksen. Tila `live_only` tarkoittaa, että uuden käytöksen engine-pariteetti on auki. Jos engine on valmis, valitse pieni regressiojoukko `engine_ready`-tilassa. Tuntematon kategoria pysyy `manual_review`-tilassa. Säännöt tuottavat päätöksen, jonka voi toistaa tai tarkastaa. [Tapahtumat](patch-events.json) · [Uusinta-ajojen valitsin](patch_scope.py)
+3. Valitse ensin golden request ja jokaisen muuttuvan ominaisuuden positiivinen ja negatiivinen kontrolli. Item-ID:tä tai talenttia koskevan muutoksen valintaan kuuluvat kaikki sen sisältävät ehdokkaat **sekä niiden käytetyt vertailupyynnöt**. Setit tarvitsevat yhden alle kynnyksen olevan ja yhden kynnyksen saavuttavan setupin. Racial-muutoksessa valitse vain kyseinen race, raid buff -muutoksessa jokainen request, jonka buff riippuu siitä. Jos upstream ei mallinna jotakin live-muutosta, dokumentoi se ja säilytä aiemmat simut siinä evidence-luokassa, jossa ne mitattiin.
+4. Testaa engine-versioilla yhtäläinen pyyntö. Varmista schema, spell ID, gear ID, rankit, ability-castit ja mekanismispesifinen mittari ennen DPS:n tulkintaa. 1 000 iteraation seulonta voi löytää rikkinäisen tai ison muutoksen. Vahvista vaikutus 20 000:lla ja paritetuilla seedeillä silloin, kun RNG-järjestys soveltuu. Enginejen välisessä vertailussa käytä varovaisesti erillisiä epävarmuuksia, jos RNG:n vastaavuutta ei ole varmistettu. Nosta vain vahvistetun muutoksen kohteena olevat ajot. Version vaihtuessa pidä tuloksen yhteys valittuun patchiin näkyvissä ennen exportia.
+
+## Muutos ja suoraan tarpeellinen uusinta
+
+| Muutos | Tarkistusjoukko |
+| --- | --- |
+| Stamina/EHP | `ComputeStats` alle/yläpuolella kynnystä, Bear baseline, kerran suhteellisen heikko healer-kontrolli ja alkuperäiseen verrattava damage-tulos |
+| Energy/Combo Point tai Claw/Shred | Level 60 Patch Gate, affected builder, vähemmän rankkeja/ilman talenttia, APL vaihtoehdolle, selusta ja tarvittaessa liikkuminen |
+| Hit, Expertise, Crit, Weapon Skill | Pienet rating-tasot capin kummallakin puolella, Cat edestä ja selustasta, White/Yellow ja tarvittaessa Bear avoidance |
+| Set/proc | Samoilla itemeillä alle kynnyksen, kynnyksellä, proc count ja resurssit sekä kalibroitu encounter. Gearscore-vertailuun nimenomaan oikeat variantin item-ID:t |
+| Quest / source / unique equip | Päivitä gear-ehdokkaat ja saatavuus, tarkista jo julkaistujen loadoutien laillisuus. DPS-ajot ainoastaan jos käytetty loadout vaihtuu |
+| Talent-indeksi / definition-ID / Legacy | Validioi lookup ja leveling orderit, aja jokainen export-parseri ja pienen budjetin edge case. Jos spell-efekti säilyy, nykyinen DPS request voidaan replayata goldenina |
+| Ikoni, tooltip-teksti ilman mekaniikkaa tai toisen classin sisäinen muutos | Ei Feral-matriisin uusintaa, tarkista ettei yhteinen raid buff, proc-mask tai combat table muuttunut |
+
+`patch_scope.py` toteuttaa toistettavan ryhmätason rajauksen annotoiduista tapahtumista. [Ajettu suunnitelma](patch-rerun-plan.json) osoitti, ettei uutta matriisia tarvita tämän tarkistushetken engine-muutoksille. Stamina reitittyi aiempaan validointiin ja Don Julio's Bandin unique equip saatavuustietoon. Feral Charge -pathing ja Plated Armorfish jäivät engine-/live-pariteettitarkistuksiksi. Spell- ja item-ID:ihin perustuva täsmävalinta käytetään vasta, kun muutos koskee olemassa olevan pyynnön sisältöä. CLI lukee annotoidun tapahtumalistan ja vertaa haluttaessa kahta DB-JSONia `--db OLD NEW` -parametrilla. Se tuotti tästä DB-parista 140 muuttunutta spell-ikoni-ID:tä. Simulaatioiden käynnistys ja Blizzardin vapaan tekstin tulkinta jäävät erikseen tehtäviksi. [Blizzard 1.12. hotfixut](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026) · [WoWSims master](https://github.com/wowsims/forever/commit/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288)

@@ -1,0 +1,1062 @@
+{
+  "single_change": "Claw Rank 5 effect 687219 base points 110 → 140",
+  "fork_commit": "51c67d6eec05405fab3d8d2cb74615d0c8ec263d",
+  "results": {
+    "shared-control": {
+      "status": "ok",
+      "schema_version": 1,
+      "id": "89ef5d2e1a474b211c6d67cbf809f2ebe2235fc3c0c48ec7ab9a0180196fa8cc",
+      "iterations": 20000,
+      "seed": "95001",
+      "mean": 85.45767303629259,
+      "sd": 2.869638148088942,
+      "actions": [
+        {
+          "id": {
+            "spellId": 9850,
+            "tag": 0,
+            "rank": 5
+          },
+          "targets": [
+            {
+              "unit_index": 0,
+              "damage": 7994.402446007022,
+              "casts": 52.00945
+            }
+          ],
+          "casts": 52.00945,
+          "damage": 7994.402446007022,
+          "crits": 2.2787,
+          "hits": 42.2069,
+          "dodges": 3.36605,
+          "parries": 0.0,
+          "misses": 4.1578,
+          "ticks": 0.0
+        },
+        {
+          "id": {
+            "otherId": "OtherActionAttack",
+            "tag": 1,
+            "rank": 0
+          },
+          "targets": [
+            {
+              "unit_index": 0,
+              "damage": 7387.978700525657,
+              "casts": 180.0045
+            }
+          ],
+          "casts": 180.0045,
+          "damage": 7387.978700525657,
+          "crits": 9.19745,
+          "hits": 72.5831,
+          "dodges": 11.71235,
+          "parries": 0.0,
+          "misses": 14.40705,
+          "ticks": 0.0
+        }
+      ],
+      "resources": {
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "spent": 0,
+          "wasted": 4113.00000024267
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2044.9284,
+          "spent": 2120.74875,
+          "wasted": 0.219
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 5.0,
+          "spent": 0,
+          "wasted": 39.4856
+        }
+      },
+      "resource_actions": [
+        {
+          "id": {
+            "otherId": "OtherActionManaRegen",
+            "tag": 2,
+            "rank": 0
+          },
+          "type": "ResourceTypeMana",
+          "gain": 4113.00000024267,
+          "actual_gain": 0.0,
+          "events": 1800.0
+        },
+        {
+          "id": {
+            "otherId": "OtherActionEnergyRegen",
+            "tag": 0,
+            "rank": 0
+          },
+          "type": "ResourceTypeEnergy",
+          "gain": 1800.0,
+          "actual_gain": 1799.781,
+          "events": 1800.0
+        },
+        {
+          "id": {
+            "otherId": "OtherActionRefund",
+            "tag": 0,
+            "rank": 0
+          },
+          "type": "ResourceTypeEnergy",
+          "gain": 245.1474,
+          "actual_gain": 245.1474,
+          "events": 6.80965
+        },
+        {
+          "id": {
+            "spellId": 9850,
+            "tag": 0,
+            "rank": 0
+          },
+          "type": "ResourceTypeEnergy",
+          "gain": -2120.74875,
+          "actual_gain": -2120.74875,
+          "events": 52.00945
+        },
+        {
+          "id": {
+            "spellId": 9850,
+            "tag": 0,
+            "rank": 0
+          },
+          "type": "ResourceTypeComboPoints",
+          "gain": 44.4856,
+          "actual_gain": 5.0,
+          "events": 44.4856
+        }
+      ],
+      "oom_seconds": 0,
+      "auras": [
+        {
+          "id": {
+            "spellId": 768,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 1,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          }
+        },
+        {
+          "id": {
+            "spellId": 5487,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9634,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 1259799,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 29166,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9910,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 16870,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 2.3230222999999777,
+          "uptimeSecondsStdev": 1.057735678183767,
+          "procsAvg": 4.8923,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 130304.7474240012
+          }
+        },
+        {
+          "id": {
+            "spellId": 22812,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9913,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 20580,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9821,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9881,
+            "tag": 1,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 5229,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 22842,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "otherId": "OtherActionMove",
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        }
+      ],
+      "duration": 180,
+      "tank": {
+        "death": 0,
+        "dtps": 0
+      },
+      "diagnostics": [
+        "2026/12/03 06:32:54 running 6668 iterations took 3.249880342s",
+        "2026/12/03 06:32:55 running 6666 iterations took 3.923332515s",
+        "2026/12/03 06:32:55 running 6666 iterations took 4.000634258s"
+      ]
+    },
+    "shared-feralheart-three": {
+      "status": "ok",
+      "schema_version": 1,
+      "id": "4a5c76bf974a934c7674163ca0a443fdded698b9c75fe9b4d2d037fc11e29bcc",
+      "iterations": 20000,
+      "seed": "95001",
+      "mean": 83.2547373998007,
+      "sd": 2.757949706988133,
+      "actions": [
+        {
+          "id": {
+            "otherId": "OtherActionAttack",
+            "tag": 1,
+            "rank": 0
+          },
+          "targets": [
+            {
+              "unit_index": 0,
+              "damage": 7130.32472811752,
+              "casts": 180.0045
+            }
+          ],
+          "casts": 180.0045,
+          "damage": 7130.32472811752,
+          "crits": 8.19345,
+          "hits": 73.5871,
+          "dodges": 11.71235,
+          "parries": 0.0,
+          "misses": 14.40705,
+          "ticks": 0.0
+        },
+        {
+          "id": {
+            "spellId": 9850,
+            "tag": 0,
+            "rank": 5
+          },
+          "targets": [
+            {
+              "unit_index": 0,
+              "damage": 7855.528003846573,
+              "casts": 52.00945
+            }
+          ],
+          "casts": 52.00945,
+          "damage": 7855.528003846573,
+          "crits": 2.03365,
+          "hits": 42.45195,
+          "dodges": 3.36605,
+          "parries": 0.0,
+          "misses": 4.1578,
+          "ticks": 0.0
+        }
+      ],
+      "resources": {
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "spent": 0,
+          "wasted": 3888.0000002411916
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2044.9284,
+          "spent": 2120.74875,
+          "wasted": 0.219
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 5.0,
+          "spent": 0,
+          "wasted": 39.4856
+        }
+      },
+      "resource_actions": [
+        {
+          "id": {
+            "otherId": "OtherActionManaRegen",
+            "tag": 2,
+            "rank": 0
+          },
+          "type": "ResourceTypeMana",
+          "gain": 3888.0000002411916,
+          "actual_gain": 0.0,
+          "events": 1800.0
+        },
+        {
+          "id": {
+            "otherId": "OtherActionEnergyRegen",
+            "tag": 0,
+            "rank": 0
+          },
+          "type": "ResourceTypeEnergy",
+          "gain": 1800.0,
+          "actual_gain": 1799.781,
+          "events": 1800.0
+        },
+        {
+          "id": {
+            "otherId": "OtherActionRefund",
+            "tag": 0,
+            "rank": 0
+          },
+          "type": "ResourceTypeEnergy",
+          "gain": 245.1474,
+          "actual_gain": 245.1474,
+          "events": 6.80965
+        },
+        {
+          "id": {
+            "spellId": 9850,
+            "tag": 0,
+            "rank": 0
+          },
+          "type": "ResourceTypeEnergy",
+          "gain": -2120.74875,
+          "actual_gain": -2120.74875,
+          "events": 52.00945
+        },
+        {
+          "id": {
+            "spellId": 9850,
+            "tag": 0,
+            "rank": 0
+          },
+          "type": "ResourceTypeComboPoints",
+          "gain": 44.4856,
+          "actual_gain": 5.0,
+          "events": 44.4856
+        }
+      ],
+      "oom_seconds": 0,
+      "auras": [
+        {
+          "id": {
+            "spellId": 768,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 1,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          }
+        },
+        {
+          "id": {
+            "spellId": 5487,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9634,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 1259799,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 29166,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9910,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 16870,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 2.3230222999999777,
+          "uptimeSecondsStdev": 1.057735678183767,
+          "procsAvg": 4.8923,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 130304.7474240012
+          }
+        },
+        {
+          "id": {
+            "spellId": 22812,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9913,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 20580,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9821,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9881,
+            "tag": 1,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 5229,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 22842,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "otherId": "OtherActionMove",
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        }
+      ],
+      "duration": 180,
+      "tank": {
+        "death": 0,
+        "dtps": 0
+      },
+      "diagnostics": [
+        "2026/12/03 06:32:59 running 6666 iterations took 3.706811221s",
+        "2026/12/03 06:32:59 running 6668 iterations took 3.976277319s",
+        "2026/12/03 06:32:59 running 6666 iterations took 4.056418284s"
+      ]
+    },
+    "shared-devilsaur-pair": {
+      "status": "ok",
+      "schema_version": 1,
+      "id": "2324020b8ec7a42db451ad626684f466cdd7cdf315e64aab9f29e4d9e6655696",
+      "iterations": 20000,
+      "seed": "95001",
+      "mean": 91.01981322003446,
+      "sd": 3.2136888934304264,
+      "actions": [
+        {
+          "id": {
+            "spellId": 9850,
+            "tag": 0,
+            "rank": 5
+          },
+          "targets": [
+            {
+              "unit_index": 0,
+              "damage": 8357.471151246073,
+              "casts": 52.00945
+            }
+          ],
+          "casts": 52.00945,
+          "damage": 8357.471151246073,
+          "crits": 3.1732,
+          "hits": 41.3124,
+          "dodges": 3.36605,
+          "parries": 0.0,
+          "misses": 4.1578,
+          "ticks": 0.0
+        },
+        {
+          "id": {
+            "otherId": "OtherActionAttack",
+            "tag": 1,
+            "rank": 0
+          },
+          "targets": [
+            {
+              "unit_index": 0,
+              "damage": 8026.095228360109,
+              "casts": 180.0045
+            }
+          ],
+          "casts": 180.0045,
+          "damage": 8026.095228360109,
+          "crits": 12.79305,
+          "hits": 68.9875,
+          "dodges": 11.71235,
+          "parries": 0.0,
+          "misses": 14.40705,
+          "ticks": 0.0
+        }
+      ],
+      "resources": {
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "spent": 0,
+          "wasted": 4113.00000024267
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2044.9284,
+          "spent": 2120.74875,
+          "wasted": 0.219
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 5.0,
+          "spent": 0,
+          "wasted": 39.4856
+        }
+      },
+      "resource_actions": [
+        {
+          "id": {
+            "otherId": "OtherActionManaRegen",
+            "tag": 2,
+            "rank": 0
+          },
+          "type": "ResourceTypeMana",
+          "gain": 4113.00000024267,
+          "actual_gain": 0.0,
+          "events": 1800.0
+        },
+        {
+          "id": {
+            "otherId": "OtherActionEnergyRegen",
+            "tag": 0,
+            "rank": 0
+          },
+          "type": "ResourceTypeEnergy",
+          "gain": 1800.0,
+          "actual_gain": 1799.781,
+          "events": 1800.0
+        },
+        {
+          "id": {
+            "otherId": "OtherActionRefund",
+            "tag": 0,
+            "rank": 0
+          },
+          "type": "ResourceTypeEnergy",
+          "gain": 245.1474,
+          "actual_gain": 245.1474,
+          "events": 6.80965
+        },
+        {
+          "id": {
+            "spellId": 9850,
+            "tag": 0,
+            "rank": 0
+          },
+          "type": "ResourceTypeEnergy",
+          "gain": -2120.74875,
+          "actual_gain": -2120.74875,
+          "events": 52.00945
+        },
+        {
+          "id": {
+            "spellId": 9850,
+            "tag": 0,
+            "rank": 0
+          },
+          "type": "ResourceTypeComboPoints",
+          "gain": 44.4856,
+          "actual_gain": 5.0,
+          "events": 44.4856
+        }
+      ],
+      "oom_seconds": 0,
+      "auras": [
+        {
+          "id": {
+            "spellId": 768,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 1,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          }
+        },
+        {
+          "id": {
+            "spellId": 5487,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9634,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 1259799,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 29166,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9910,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 16870,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 2.3230222999999777,
+          "uptimeSecondsStdev": 1.057735678183767,
+          "procsAvg": 4.8923,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 130304.7474240012
+          }
+        },
+        {
+          "id": {
+            "spellId": 22812,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9913,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 20580,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9821,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 9881,
+            "tag": 1,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 5229,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "spellId": 22842,
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        },
+        {
+          "id": {
+            "otherId": "OtherActionMove",
+            "tag": 0,
+            "rank": 0
+          },
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0,
+          "procsAvg": 0,
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          }
+        }
+      ],
+      "duration": 180,
+      "tank": {
+        "death": 0,
+        "dtps": 0
+      },
+      "diagnostics": [
+        "2026/12/03 06:33:03 running 6668 iterations took 3.358315464s",
+        "2026/12/03 06:33:03 running 6666 iterations took 3.520725797s",
+        "2026/12/03 06:33:03 running 6666 iterations took 3.896230949s"
+      ]
+    }
+  }
+}
