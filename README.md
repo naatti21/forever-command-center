@@ -1,3 +1,11 @@
+# Forever Command Center · Connected Intelligence
+
+Käynnistä Windowsissa start-fcc.cmd. Muilla alustoilla käytä komentoa python -m local_bridge --open. Pelitön tutkimustila käynnistyy valitsimella --research-only. Connected-näkymä on reitillä /connected.
+
+[Asennus](INTEGRATION_GUIDE.md) · [Addon ZIP](dist/FCC-Addon-0.1.2.zip) · [Testit](TEST_REPORT.md) · [Checkpointit](BUILD_PROGRESS.md)
+
+## Aiemman Bridge- ja alt-näkymän käyttö
+
 # Forever Command Center
 An independent World of Warcraft: Forever addon and local alt dashboard learning project.
 

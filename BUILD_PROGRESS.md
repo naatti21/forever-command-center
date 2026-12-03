@@ -5,3 +5,4 @@
 - C valmis. Bridge hyväksyy vanhan snapshotin ja valinnaiset realm-, build-, equipment- ja stats-havainnot. Prosessin aikana vanhempi havainto ei korvaa uutta. Advisorin siirtokuori muodostetaan Appissa.
 - D valmis. Read-only Advisor avautuu komennoilla /fcc advisor, /fcc talents ja /fcc dungeons. /fcc import avaa liitettävän paketin kentän. Tooltipit ovat valinnaiset. In-game UI:n live-varmennus on käyttäjätestauksen kohta.
 - E valmis. Settings / Integration sisältää Agent Exchange -tiivistelmän, JSON-viennin ja analyysituonnin, SimulationRequestin, varmuuskopion sekä tutkimuksen addon-formaattien esimerkkiviennit.
+- F valmis fixture-testaukseen asti. App, Bridge ja Advisor testattiin yhdessä Chromiumilla ja Lua-tulkilla. Windows ja Forever-client vaativat käyttäjätestauksen. Seuraava vaihe on suorittaa USER_ACCEPTANCE_CHECKLIST.md:n peliosuus, kirjata rajapintahavainnot ja täydentää snapshotin puuttuvat kentät.

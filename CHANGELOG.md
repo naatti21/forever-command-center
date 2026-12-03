@@ -17,3 +17,7 @@
 - Explicit unknowns and last-known profession data.
 - /fcc and /fcc debug; client smoke instructions.
 - Synthetic Lua mock test. Live Forever compatibility is not yet verified.
+
+## Connected Intelligence v0.1
+
+Paikallinen tutkimusdashboard, Mission 005:n versioitu aineisto, Druidin Cat- ja Bear-profiilit, Gear Roadmap, Advisorin käsin liitettävä paketti ja Agent Exchange. Snapshotin skeema 2 saa yhteensopivat valinnaiset realm-, gear-, build- ja stats-kentät.

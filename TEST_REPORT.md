@@ -1,0 +1,7 @@
+# Testiraportti
+
+Testiympäristössä käytettiin Linuxia, Chromiumia, Pythonia ja Luaa (texlua). Fixture kulki Python Bridgen kautta Chromiumiin ja Appin Advisor-vienti luettiin addonin Lua-koodilla. Selain tarkisti mobiilileveyden, Cat Maximumin 817,14 DPS, No Darkmoonin 811,57 DPS, Bearin erilliset mittarit, Idol of the Dreamin Enchanting-vaatimuksen ja agenttianalyysin tuonnin Estimate-luokassa. Lua tarkisti väärän hahmon, väärän buildin, vanhentumisen, vioittuneen kopion, viimeisen paketin säilymisen ja tooltip-asetuksen. Pythonin testit kattavat vakaan tiedostonluvun, vioittuneen snapshotin, loopback-rajoitukset ja vanhan skeeman.
+
+Windows-käynnistintä ja WoW Foreverin oikeaa clientia ei suoritettu. StaticPopupin, item-tooltipin, gear-API:n ja SavedVariables-päivityksen live-yhteensopivuus tarkistetaan käyttäjätestissä.
+
+Snapshotin talentit, aktiivinen spec, bag ja bank jäävät tuntemattomiksi. Variantin item-linkki säilyy, mutta siitä ei poimita enchant- ja suffix-ID:tä yleispätevästi. Asetukset ja suunnitelma säilyvät selaimessa. Bridge säilyttää uusimman havainnon hahmoittain prosessin ajan. Tavoitevalinta käyttää tutkittuja referenssiprofiileja, nykyistä gearia, käsin merkittyä omistusta ja saatavilla olevia ammattitietoja. Käyttäjäkohtainen simulaatiotarve viedään strukturoituna pyyntönä. Täydellinen talenttiero, automaattinen dungeon-tunnistus, englanninkielinen käännöstiedosto, LAN-julkaisu ja WoWSimsin suora paikallisajo jäävät jatkoon. Uusia simulaatioita ei ajettu.

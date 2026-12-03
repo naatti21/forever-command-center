@@ -134,7 +134,6 @@ function UnitGUID()
     error("no GUID available")
 end
 function GetRealmName()
-    obsoleteCalls = obsoleteCalls + 1
     return ""
 end
 
@@ -268,7 +267,7 @@ assert(countCharacters() == 0)
 surname = "Later"
 event("PLAYER_ENTERING_WORLD")
 assert(countCharacters() == 1 and characterKey("Ready", "Later"))
-assert(obsoleteCalls == 0, "Identity must not query GUID or realm")
+assert(obsoleteCalls == 0, "Identity must not query GUID")
 
 -- A trained character can temporarily report no slots or rested data on login.
 -- A successful timed capture must not require a profession event or manual scan.
