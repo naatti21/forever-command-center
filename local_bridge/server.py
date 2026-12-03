@@ -8,7 +8,12 @@ from pathlib import Path
 
 
 _DASHBOARD = Path(__file__).with_name("dashboard")
+_RESEARCH = _DASHBOARD.parents[1] / "research"
+_RESEARCH_FILES = frozenset(json.loads((_RESEARCH / "manifest.json").read_text())["files"]) | {"manifest.json"}
 _ASSETS = {
+    "/connected": ("connected.html", "text/html; charset=utf-8"),
+    "/connected.js": ("connected.js", "text/javascript; charset=utf-8"),
+    "/connected.css": ("connected.css", "text/css; charset=utf-8"),
     "/": ("index.html", "text/html; charset=utf-8"),
     "/dashboard.css": ("dashboard.css", "text/css; charset=utf-8"),
     "/dashboard.js": ("dashboard.js", "text/javascript; charset=utf-8"),
@@ -65,6 +70,16 @@ class _RequestHandler(BaseHTTPRequestHandler):
                 self._reply(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "dashboard unavailable"})
             else:
                 self._reply_bytes(HTTPStatus.OK, body, content_type)
+            return
+        research_file = self.path.removeprefix("/research/")
+        if self.path.startswith("/research/") and research_file in _RESEARCH_FILES:
+            try:
+                body = (_RESEARCH / research_file).read_bytes()
+            except OSError:
+                self._reply(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "research unavailable"})
+            else:
+                mime = "text/csv" if research_file.endswith(".csv") else "application/json"
+                self._reply_bytes(HTTPStatus.OK, body, mime + "; charset=utf-8")
             return
         if self.path not in ("/health", "/api/snapshot"):
             self._reply(HTTPStatus.NOT_FOUND, {"error": "not found"})
