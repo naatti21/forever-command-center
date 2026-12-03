@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FCC Profession Intelligence Snapshot v1",
+  "type": "object",
+  "required": ["schema_version", "patch", "captured_at", "characters"],
+  "properties": {
+    "schema_version": {"const": 1}, "patch": {"type": "string"}, "client_build": {"type": ["string", "null"]},
+    "captured_at": {"type": "string", "format": "date-time"},
+    "characters": {"type": "array", "items": {"$ref": "#/$defs/character"}}
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object", "required": ["state", "observed_at", "source"],
+      "properties": {
+        "state": {"enum": ["observed", "partial", "stale", "unknown", "restricted", "estimate", "reference"]},
+        "observed_at": {"type": ["string", "null"], "format": "date-time"},
+        "source": {"type": "string", "minLength": 1}, "source_version": {"type": ["string", "null"]}
+      }
+    },
+    "character": {
+      "type": "object", "required": ["character_key", "realm_key", "profession_scan", "professions", "storage"],
+      "properties": {
+        "character_key": {"type": "string", "minLength": 1}, "realm_key": {"type": ["string", "null"]},
+        "name": {"type": ["string", "null"]}, "account_scope_key": {"type": ["string", "null"]},
+        "profession_scan": {"$ref": "#/$defs/provenance"},
+        "professions": {"type": "array", "items": {"$ref": "#/$defs/profession"}},
+        "storage": {"type": "array", "items": {"$ref": "#/$defs/storage"}}
+      }
+    },
+    "profession": {
+      "type": "object", "required": ["skill_line_id", "category", "rank", "cap", "measurement", "recipe_scan", "recipes"],
+      "properties": {
+        "skill_line_id": {"type": "integer", "minimum": 1}, "name": {"type": ["string", "null"]},
+        "category": {"enum": ["primary", "secondary", "unknown"]},
+        "rank": {"type": ["integer", "null"], "minimum": 0}, "cap": {"type": ["integer", "null"], "minimum": 0},
+        "specialization_ids": {"type": ["array", "null"], "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+        "measurement": {"$ref": "#/$defs/provenance"}, "recipe_scan": {"$ref": "#/$defs/provenance"},
+        "recipes": {"type": "array", "items": {"$ref": "#/$defs/recipe"}},
+        "leveling_path": {"type": "array", "items": {"type": "object", "required": ["start_rank", "goal_rank", "reference"], "properties": {"start_rank": {"type": "integer", "minimum": 0}, "goal_rank": {"type": "integer", "minimum": 1}, "reference": {"$ref": "#/$defs/provenance"}}}}
+      }
+    },
+    "recipe": {
+      "type": "object", "required": ["recipe_spell_id", "known", "measurement"],
+      "properties": {
+        "recipe_spell_id": {"type": "integer", "minimum": 1}, "known": {"enum": ["learned", "missing", "unknown"]},
+        "measurement": {"$ref": "#/$defs/provenance"}, "output_item_id": {"type": ["integer", "null"], "minimum": 1},
+        "skill_required": {"type": ["integer", "null"], "minimum": 0},
+        "required_specialization_id": {"type": ["integer", "null"], "minimum": 1},
+        "reagents": {"type": ["array", "null"], "items": {"$ref": "#/$defs/reagent"}},
+        "acquisition": {"type": "array", "items": {"type": "object", "required": ["kind", "reference"], "properties": {"kind": {"enum": ["trainer", "vendor", "drop", "quest", "discovery", "unknown"]}, "entity_id": {"type": ["integer", "null"]}, "zone_id": {"type": ["integer", "null"]}, "requirements": {"type": "array", "items": {"type": "string"}}, "reference": {"$ref": "#/$defs/provenance"}}}},
+        "cooldown": {"type": ["object", "null"], "required": ["measurement"], "properties": {"available_at": {"type": ["string", "null"], "format": "date-time"}, "charges": {"type": ["integer", "null"], "minimum": 0}, "measurement": {"$ref": "#/$defs/provenance"}}}
+      }
+    },
+    "reagent": {
+      "type": "object", "required": ["item_id", "quantity"],
+      "properties": {"item_id": {"type": "integer", "minimum": 1}, "quantity": {"type": "integer", "minimum": 1}}
+    },
+    "storage": {
+      "type": "object", "required": ["scope", "snapshot_key", "measurement", "items"],
+      "properties": {
+        "scope": {"enum": ["bags", "personal_bank", "reagent_bank", "mail", "equipped", "account_bank", "unknown"]},
+        "snapshot_key": {"type": "string", "minLength": 1, "description": "Stable storage identity per owner and physical scope. Imports of the same snapshot are never summed."},
+        "measurement": {"$ref": "#/$defs/provenance"},
+        "items": {
+          "type": "array", "items": {"type": "object", "required": ["item_id", "quantity", "transferability"], "properties": {
+            "item_id": {"type": "integer", "minimum": 1}, "quantity": {"type": "integer", "minimum": 0},
+            "transferability": {"enum": ["same_realm_trade", "account_bound", "soulbound", "unknown"]}
+          }}
+        }
+      }
+    }
+  }
+}

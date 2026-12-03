@@ -1,0 +1,190 @@
+{
+  "sha": "f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+  "node_id": "C_kwDOUhxrYNoAKGYwZjBiYjA5ZDBmMWE0MTE4ZjNlNGM1ZGRkZDAxMzlmYzVjYzUyODg",
+  "commit": {
+    "author": {
+      "name": "1337LutZ",
+      "email": "1216787+1337LutZ@users.noreply.github.com",
+      "date": "2026-12-02T22:33:08Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-02T22:33:08Z"
+    },
+    "message": "Merge pull request #1352 from wowsims/shaman/magma-totem-ranks\n\n[Shaman] Register every rank of Magma Totem, and group Fire Nova on the timeline",
+    "tree": {
+      "sha": "2a1bb168ff23671e7785f7ad8180f4908fe0ee31",
+      "url": "https://api.github.com/repos/wowsims/forever/git/trees/2a1bb168ff23671e7785f7ad8180f4908fe0ee31"
+    },
+    "url": "https://api.github.com/repos/wowsims/forever/git/commits/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrEJykCRC1aQ7uu5UhlAAA2kQQALIXXLdSiQd9B2GfyAdE/kvN\nFyDtxc7OhJmtwWBkDJvusbswi+J5X5JNu5a8zJjnKSTAWhb//JDxou2ZUQJR0wp8\nxsSOQYAp8IPCCYiASaByFHzDT8h5AU5rGYwu6NwjExrlQ5ZmHmVdIB7DnPVa5m9I\nLQCZOmSR92odS2WxDyfDlkrjIj/xei4QD4vB22U28+PbLc4ycDDYcTrZsrXYlP/K\nIMPTDp6ULX/7w5vjAHpfefemy8/I4li6a/Qa4quW7QD4cavn9KddffzsyifgSuZu\ndXdlyAasMvY5seQV9cumMUCSAwbw/EpdVuccjgKHGKL1tsNY3PN4nYNOCXjnJeMf\n08jdYE1nZdZ1kiTcCxkG8j7Eq9P9IBsuXe9UKVMGJJpdlr7fobB6witwtDClsegJ\n40QpIW/cdihuo06GbJ7lik12t2D+Ag/PbpB8+0T+EBDfBmi2gIyV/IO7IYNc+nce\niG5dKkn63sBJg098QFYGhkGdGHAK+k93Om4O7K7P6fAUCpzzYmIqJkFBgAWuMzYw\neSb0efshb6TKzuz3X+hqwj7AV3aAkb1isl33Gbi1RgpcYfvu6RQd+5HM9JS0ezO8\n8e+4LLklYin2Ia/BEFAnYNkKRmP8qr1d4CourtRDAat2cexTuN9UrrVAnrMIxfLb\ngw3XPsOc7R3uSUGI8j71\n=8bPt\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 2a1bb168ff23671e7785f7ad8180f4908fe0ee31\nparent 811423a4fc9abf81d45f85bc9bdfb6982c4bf8ee\nparent 98d34f986d8cf0dd5cbcca431853b2d6794ed09b\nauthor 1337LutZ <1216787+1337LutZ@users.noreply.github.com> 1796250788 +0100\ncommitter GitHub <noreply@github.com> 1796250788 +0100\n\nMerge pull request #1352 from wowsims/shaman/magma-totem-ranks\n\n[Shaman] Register every rank of Magma Totem, and group Fire Nova on the timeline",
+      "verified_at": "2026-12-02T22:33:09Z"
+    }
+  },
+  "url": "https://api.github.com/repos/wowsims/forever/commits/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+  "html_url": "https://github.com/wowsims/forever/commit/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+  "comments_url": "https://api.github.com/repos/wowsims/forever/commits/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/comments",
+  "author": {
+    "login": "1337LutZ",
+    "id": 1216787,
+    "node_id": "MDQ6VXNlcjEyMTY3ODc=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1216787?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/1337LutZ",
+    "html_url": "https://github.com/1337LutZ",
+    "followers_url": "https://api.github.com/users/1337LutZ/followers",
+    "following_url": "https://api.github.com/users/1337LutZ/following{/other_user}",
+    "gists_url": "https://api.github.com/users/1337LutZ/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/1337LutZ/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/1337LutZ/subscriptions",
+    "organizations_url": "https://api.github.com/users/1337LutZ/orgs",
+    "repos_url": "https://api.github.com/users/1337LutZ/repos",
+    "events_url": "https://api.github.com/users/1337LutZ/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/1337LutZ/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "web-flow",
+    "id": 19864447,
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/web-flow",
+    "html_url": "https://github.com/web-flow",
+    "followers_url": "https://api.github.com/users/web-flow/followers",
+    "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+    "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+    "organizations_url": "https://api.github.com/users/web-flow/orgs",
+    "repos_url": "https://api.github.com/users/web-flow/repos",
+    "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/web-flow/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "811423a4fc9abf81d45f85bc9bdfb6982c4bf8ee",
+      "url": "https://api.github.com/repos/wowsims/forever/commits/811423a4fc9abf81d45f85bc9bdfb6982c4bf8ee",
+      "html_url": "https://github.com/wowsims/forever/commit/811423a4fc9abf81d45f85bc9bdfb6982c4bf8ee"
+    },
+    {
+      "sha": "98d34f986d8cf0dd5cbcca431853b2d6794ed09b",
+      "url": "https://api.github.com/repos/wowsims/forever/commits/98d34f986d8cf0dd5cbcca431853b2d6794ed09b",
+      "html_url": "https://github.com/wowsims/forever/commit/98d34f986d8cf0dd5cbcca431853b2d6794ed09b"
+    }
+  ],
+  "stats": {
+    "total": 130,
+    "additions": 95,
+    "deletions": 35
+  },
+  "files": [
+    {
+      "sha": "4e068f7efa9ae7adcb395404a9a58bd2ba859191",
+      "filename": "sim/shaman/fire_totems.go",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 12,
+      "changes": 30,
+      "blob_url": "https://github.com/wowsims/forever/blob/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/sim%2Fshaman%2Ffire_totems.go",
+      "raw_url": "https://github.com/wowsims/forever/raw/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/sim%2Fshaman%2Ffire_totems.go",
+      "contents_url": "https://api.github.com/repos/wowsims/forever/contents/sim%2Fshaman%2Ffire_totems.go?ref=f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+      "patch": "@@ -10,11 +10,6 @@ import (\n var searingTotemRank = spellData.SearingTotem.Highest()\n var searingAttackRank = spellData.SearingTotemTriggered.Highest()\n \n-// 10587's tooltip names the pulse, 10581, and the passive that casts it, 10584.\n-var magmaTotemRank = spellData.MagmaTotem.Highest()\n-var magmaPulseRank = spellData.MagmaTotemTriggered.ByID(10581)\n-var magmaPassiveRank = spellData.MagmaTotemTriggered.ByID(10584)\n-\n // A fire totem's own attack: the totem's, not the caster's, so it lands no proc of the caster's.\n // It reports as the totem's spell tagged 1, so the results show the totem and its hits as one row.\n // A Dwarf's or Troll's beast bonus does not reach it. Spell Piercing in EV-0142.\n@@ -41,7 +36,7 @@ func (shaman *Shaman) registerFireTotem(rank *spelldata.Spell, mask int64, perio\n \t\t}\n \t}\n \n-\ttotemAura := shaman.RegisterAura(spelldata.AuraConfig(rank)).AttachPeriodicAction(period)\n+\ttotemAura := shaman.RegisterAura(spelldata.AuraConfig(rank, spelldata.RankLabel(rank, &shaman.Unit))).AttachPeriodicAction(period)\n \n \tconfig := shaman.newTotemSpellConfig(rank)\n \tconfig.ClassSpellMask = mask\n@@ -76,19 +71,29 @@ func (shaman *Shaman) registerSearingTotemSpell() {\n \t})\n }\n \n-// The passive casts the pulse on every enemy around the totem each of its periods.\n+// Every rank, for downranking, with rank 4 last.\n func (shaman *Shaman) registerMagmaTotemSpell() {\n-\tdamage := magmaPulseRank.DamageEffect()\n+\tspellData.MagmaTotem.Each(func(_ int32, rank *spelldata.Spell) {\n+\t\tshaman.MagmaTotem = shaman.registerMagmaTotemRank(rank)\n+\t})\n+}\n+\n+// A rank's tooltip names its pulse and then its passive, 10581 and 10584 at rank 4. The passive casts the pulse on\n+// every enemy around the totem each of its periods.\n+func (shaman *Shaman) registerMagmaTotemRank(rank *spelldata.Spell) *core.Spell {\n+\ttick := rank.Refs()[1].PeriodicEffect()\n+\tpulseRank := tick.Trigger()\n+\tdamage := pulseRank.DamageEffect()\n \n-\tpulseConfig := shaman.newTotemAttackConfig(magmaTotemRank, magmaPulseRank)\n+\tpulseConfig := shaman.newTotemAttackConfig(rank, pulseRank)\n \tpulseConfig.ClassSpellMask = SpellMaskMagmaTotem\n \tpulseConfig.ApplyEffects = func(sim *core.Simulation, _ *core.Unit, spell *core.Spell) {\n \t\tspell.CalcAndDealAoeDamage(sim, damage.Average(), spell.OutcomeMagicHitAndCrit)\n \t}\n \tpulse := shaman.RegisterSpell(pulseConfig)\n \n-\tperiod := magmaPassiveRank.EffectN(1).Period()\n-\tshaman.MagmaTotem = shaman.registerFireTotem(magmaTotemRank, SpellMaskMagmaTotem, core.PeriodicActionOptions{\n+\tperiod := tick.Period()\n+\ttotem := shaman.registerFireTotem(rank, SpellMaskMagmaTotem, core.PeriodicActionOptions{\n \t\tPeriod: period,\n \t\tOnAction: func(sim *core.Simulation) {\n \t\t\tpulse.Cast(sim, shaman.CurrentTarget)\n@@ -97,11 +102,12 @@ func (shaman *Shaman) registerMagmaTotemSpell() {\n \n \t// Pulse at the end in EV-0181. The aura's expiry cancels the pulse that falls due at the same time,\n \t// so that last pulse is cast here.\n-\tshaman.MagmaTotem.RelatedSelfBuff.ApplyOnExpire(func(aura *core.Aura, sim *core.Simulation) {\n+\ttotem.RelatedSelfBuff.ApplyOnExpire(func(aura *core.Aura, sim *core.Simulation) {\n \t\tif sim.CurrentTime == shaman.TotemExpirations[FireTotem] && (sim.CurrentTime-aura.StartedAt())%period == 0 {\n \t\t\tpulse.Cast(sim, shaman.CurrentTarget)\n \t\t}\n \t})\n+\treturn totem\n }\n \n // \"Instantly inflicts $408428s1 fire damage to enemies within $408428a1 yd of your active Fire totem.\""
+    },
+    {
+      "sha": "0420a8d15aa3f0f9908c82d1bcde3e1014301b82",
+      "filename": "sim/shaman/shaman.go",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 3,
+      "changes": 7,
+      "blob_url": "https://github.com/wowsims/forever/blob/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/sim%2Fshaman%2Fshaman.go",
+      "raw_url": "https://github.com/wowsims/forever/raw/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/sim%2Fshaman%2Fshaman.go",
+      "contents_url": "https://api.github.com/repos/wowsims/forever/contents/sim%2Fshaman%2Fshaman.go?ref=f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+      "patch": "@@ -130,9 +130,10 @@ func (shaman *Shaman) GetCharacter() *core.Character {\n func (shaman *Shaman) AddRaidBuffs(raidBuffs *proto.RaidBuffs) {\n }\n \n-// The shocks, Lightning Bolt, Chain Lightning and Fire Nova register every rank: a low rank takes no level penalty on\n-// its spell power coefficient at level 60 (EV-0246), which Chain Lightning and Fire Nova are taken to share unmeasured.\n-// The two totems with a book rank register it beside the trainer's, and the other spells their highest rank.\n+// The shocks, Lightning Bolt, Chain Lightning, Fire Nova and Magma Totem register every rank: a low rank takes no\n+// level penalty on its spell power coefficient at level 60 (EV-0246), which Chain Lightning, Fire Nova and Magma Totem\n+// are taken to share unmeasured. The two totems with a book rank register it beside the trainer's, and the other\n+// spells their highest rank.\n func (shaman *Shaman) Initialize() {\n \tshaman.registerChainLightningSpell()\n \tshaman.registerLightningBoltSpell()"
+    },
+    {
+      "sha": "9f04cebf06fe2ca37c1a18ece57036167c44dbec",
+      "filename": "sim/shaman/shaman_test.go",
+      "status": "modified",
+      "additions": 30,
+      "deletions": 17,
+      "changes": 47,
+      "blob_url": "https://github.com/wowsims/forever/blob/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/sim%2Fshaman%2Fshaman_test.go",
+      "raw_url": "https://github.com/wowsims/forever/raw/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/sim%2Fshaman%2Fshaman_test.go",
+      "contents_url": "https://api.github.com/repos/wowsims/forever/contents/sim%2Fshaman%2Fshaman_test.go?ref=f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+      "patch": "@@ -815,26 +815,39 @@ func TestEarthshattererGivesManaWhileLightningShieldIsUp(t *testing.T) {\n \t}\n }\n \n-// A Magma Totem that stands its full 40 s pulses every 2 s and once more as it ends, 20 pulses.\n+// A Magma Totem that stands its full 40 s pulses every 2 s and once more as it ends, 20 pulses. A low rank's totem\n+// casts the pulse of its own rank, which deals that rank's lower damage.\n func TestMagmaTotemPulsesAsItEnds(t *testing.T) {\n-\tsim := core.NewSim(&proto.RaidSimRequest{\n-\t\tRaid:       enhancementRaid(enhancementTalents),\n-\t\tEncounter:  core.MakeSingleTargetEncounter(0),\n-\t\tSimOptions: &proto.SimOptions{RandomSeed: 1},\n-\t}, simsignals.CreateSignals())\n-\tsim.Reset()\n-\n-\tsham := sim.Raid.Parties[0].Players[0].(shaman.ShamanAgent).GetShaman()\n-\ttarget := sham.CurrentTarget\n-\tpulse := sham.GetSpell(core.ActionID{SpellID: sham.MagmaTotem.ActionID.SpellID, Tag: 1})\n-\tsham.MagmaTotem.SkipCastAndApplyEffects(sim, target)\n-\tfor sham.MagmaTotem.RelatedSelfBuff.IsActive() {\n-\t\tif sim.Step() {\n-\t\t\tt.Fatal(\"the encounter ended before the totem\")\n+\tperPulse := map[int32]float64{}\n+\tfor _, magmaTotem := range []int32{8190, 10587} {\n+\t\tsim := core.NewSim(&proto.RaidSimRequest{\n+\t\t\tRaid:       enhancementRaid(enhancementTalents),\n+\t\t\tEncounter:  core.MakeSingleTargetEncounter(0),\n+\t\t\tSimOptions: &proto.SimOptions{RandomSeed: 1},\n+\t\t}, simsignals.CreateSignals())\n+\t\tsim.Reset()\n+\n+\t\tsham := sim.Raid.Parties[0].Players[0].(shaman.ShamanAgent).GetShaman()\n+\t\ttarget := sham.CurrentTarget\n+\t\ttotem := sham.GetSpell(core.ActionID{SpellID: magmaTotem})\n+\t\tpulse := sham.GetSpell(core.ActionID{SpellID: magmaTotem, Tag: 1})\n+\t\tif totem == nil || pulse == nil {\n+\t\t\tt.Fatalf(\"Magma Totem %d's cast %v, its pulse %v; want both registered\", magmaTotem, totem, pulse)\n+\t\t}\n+\t\ttotem.SkipCastAndApplyEffects(sim, target)\n+\t\tfor totem.RelatedSelfBuff.IsActive() {\n+\t\t\tif sim.Step() {\n+\t\t\t\tt.Fatal(\"the encounter ended before the totem\")\n+\t\t\t}\n+\t\t}\n+\t\tmetrics := pulse.SpellMetrics[target.UnitIndex]\n+\t\tif metrics.Casts != 20 {\n+\t\t\tt.Errorf(\"a 40 s Magma Totem %d pulsed %d times, want 20\", magmaTotem, metrics.Casts)\n \t\t}\n+\t\tperPulse[magmaTotem] = metrics.TotalDamage / float64(metrics.Casts)\n \t}\n-\tif got := pulse.SpellMetrics[target.UnitIndex].Casts; got != 20 {\n-\t\tt.Errorf(\"a 40 s Magma Totem pulsed %d times, want 20\", got)\n+\tif 2*perPulse[8190] >= perPulse[10587] {\n+\t\tt.Errorf(\"Magma Totem rank 1 deals %v a pulse and rank 4 %v; want rank 1's own pulse, under half of rank 4's\", perPulse[8190], perPulse[10587])\n \t}\n }\n "
+    },
+    {
+      "sha": "7e59b88b8aa82f7d396868a670e3ad8c3e7af7e3",
+      "filename": "sim/siml/names.json",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 0,
+      "changes": 9,
+      "blob_url": "https://github.com/wowsims/forever/blob/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/sim%2Fsiml%2Fnames.json",
+      "raw_url": "https://github.com/wowsims/forever/raw/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/sim%2Fsiml%2Fnames.json",
+      "contents_url": "https://api.github.com/repos/wowsims/forever/contents/sim%2Fsiml%2Fnames.json?ref=f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+      "patch": "@@ -2184,6 +2184,9 @@\n         \"maelstrom_ready\": {\"spellId\": 408501, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},\n         \"maelstrom_weapon\": {\"spellId\": 408505, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},\n         \"magma_totem\": {\"spellId\": 10587, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},\n+        \"magma_totem_rank1\": {\"spellId\": 8190, \"rank\": 1, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},\n+        \"magma_totem_rank2\": {\"spellId\": 10585, \"rank\": 2, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},\n+        \"magma_totem_rank3\": {\"spellId\": 10586, \"rank\": 3, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},\n         \"mana_spring\": {\"spellId\": 10494, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},\n         \"mana_spring_external\": {\"spellId\": 10494, \"tag\": -1, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},\n         \"mana_tide\": {\"spellId\": 1325257, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},\n@@ -2323,6 +2326,12 @@\n         \"lightning_shield_26363\": {\"spellId\": 26363, \"rank\": 7, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"], \"uncastable\": true},\n         \"maelstrom_weapon\": {\"spellId\": 408498, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"], \"talentOnlyBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"], \"uncastable\": true},\n         \"magma_totem\": {\"spellId\": 10587, \"rank\": 4, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},\n+        \"magma_totem_10585_tag0\": {\"spellId\": 10585, \"rank\": 2, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},\n+        \"magma_totem_10585_tag1\": {\"spellId\": 10585, \"tag\": 1, \"rank\": 2, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"], \"uncastable\": true},\n+        \"magma_totem_10586_tag0\": {\"spellId\": 10586, \"rank\": 3, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},\n+        \"magma_totem_10586_tag1\": {\"spellId\": 10586, \"tag\": 1, \"rank\": 3, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"], \"uncastable\": true},\n+        \"magma_totem_8190_tag0\": {\"spellId\": 8190, \"rank\": 1, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},\n+        \"magma_totem_8190_tag1\": {\"spellId\": 8190, \"tag\": 1, \"rank\": 1, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"], \"uncastable\": true},\n         \"magma_totem_tag1\": {\"spellId\": 10587, \"tag\": 1, \"rank\": 4, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"], \"uncastable\": true},\n         \"mana_spring_totem\": {\"spellId\": 10497, \"rank\": 4, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},\n         \"mana_tide\": {\"spellId\": 1325257, \"tag\": -1, \"registeredBy\": [\"elemental_shaman\", \"enhancement_shaman\", \"restoration_shaman\"]},"
+    },
+    {
+      "sha": "ce1200ecc9949aed3edbdf81e2ffd4d7d3edf14d",
+      "filename": "ui/features/results/model/timeline/rotation/buckets.ts",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 0,
+      "changes": 8,
+      "blob_url": "https://github.com/wowsims/forever/blob/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/ui%2Ffeatures%2Fresults%2Fmodel%2Ftimeline%2Frotation%2Fbuckets.ts",
+      "raw_url": "https://github.com/wowsims/forever/raw/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/ui%2Ffeatures%2Fresults%2Fmodel%2Ftimeline%2Frotation%2Fbuckets.ts",
+      "contents_url": "https://api.github.com/repos/wowsims/forever/contents/ui%2Ffeatures%2Fresults%2Fmodel%2Ftimeline%2Frotation%2Fbuckets.ts?ref=f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+      "patch": "@@ -60,7 +60,15 @@ export const IDS_TO_GROUP_FOR_ROTATION: Array<number> = [\n \t5019, // Wand - Shoot (the channel and its shots)\n \t10438, // Shaman - Searing Totem (the totem and its attacks)\n \t10587, // Shaman - Magma Totem (the totem and its pulses)\n+\t8190, // Shaman - Magma Totem Rank 1\n+\t10585, // Shaman - Magma Totem Rank 2\n+\t10586, // Shaman - Magma Totem Rank 3\n \t16387, // Shaman - Flametongue Totem (the totem and its strikes)\n+\t408345, // Shaman - Fire Nova (the cast and its hits)\n+\t408341, // Shaman - Fire Nova Rank 1\n+\t408342, // Shaman - Fire Nova Rank 2\n+\t408343, // Shaman - Fire Nova Rank 3\n+\t408344, // Shaman - Fire Nova Rank 4\n ];\n \n // An aura left off the timeline while another aura, which is up over the same time, has its row. It"
+    },
+    {
+      "sha": "be005ee2821636122fd3ce947f59f195a103768e",
+      "filename": "ui/features/results/model/timeline/rotation/build.test.ts",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 0,
+      "changes": 13,
+      "blob_url": "https://github.com/wowsims/forever/blob/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/ui%2Ffeatures%2Fresults%2Fmodel%2Ftimeline%2Frotation%2Fbuild.test.ts",
+      "raw_url": "https://github.com/wowsims/forever/raw/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/ui%2Ffeatures%2Fresults%2Fmodel%2Ftimeline%2Frotation%2Fbuild.test.ts",
+      "contents_url": "https://api.github.com/repos/wowsims/forever/contents/ui%2Ffeatures%2Fresults%2Fmodel%2Ftimeline%2Frotation%2Fbuild.test.ts?ref=f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+      "patch": "@@ -66,6 +66,13 @@ describe('wand shots', () => {\n \tit('keeps the tags of a spell outside the grouped list in rows of their own', () => {\n \t\texpect(castRows([castOf(ActionId.fromSpellId(20293), 1), castOf(ActionId.fromSpellId(20293, 0, 1), 2)])).toHaveLength(2);\n \t});\n+\n+\tit('labels a grouped row with the rank and without the tag', async () => {\n+\t\tvi.spyOn(ActionId, 'getTooltipData').mockImplementation(async () => ({ name: 'Fire Nova', icon: '', rank: 3 }) as never);\n+\t\tconst [hit, nova] = await Promise.all([ActionId.fromSpellId(408343, 0, 1).fill(), ActionId.fromSpellId(408343).fill()]);\n+\t\tconst rows = castRows([castOf(hit, 1), castOf(nova, 1)]);\n+\t\texpect(rows.map(row => row.label)).toEqual([`Fire Nova (${i18n.t('common.action_tags.rank', { rank: 3 })})`]);\n+\t});\n });\n \n describe('buffs section', () => {\n@@ -198,4 +205,10 @@ describe('cast stacks', () => {\n \tit('starts a new stack after a gap of the window or more', () => {\n \t\texpect(stacks([1, 1.22])).toEqual([[1], [1.22]]);\n \t});\n+\n+\tit('counts a cast that deals nothing and its hit under another tag at the same time as one cast', () => {\n+\t\tconst rows = castRows([castOf(ActionId.fromSpellId(408343), 1), castOf(ActionId.fromSpellId(408343, 0, 1), 1)]);\n+\t\tconst items = rows[0].items.filter((item): item is CastItem => item.kind === 'cast');\n+\t\texpect(items.map(item => item.stack.map(log => log.actionId!.tag))).toEqual([[0], [1]]);\n+\t});\n });"
+    },
+    {
+      "sha": "9d5b235d3a9f5f25bd03c069843c2efbcaaccf3f",
+      "filename": "ui/features/results/model/timeline/rotation/build.ts",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 3,
+      "changes": 9,
+      "blob_url": "https://github.com/wowsims/forever/blob/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/ui%2Ffeatures%2Fresults%2Fmodel%2Ftimeline%2Frotation%2Fbuild.ts",
+      "raw_url": "https://github.com/wowsims/forever/raw/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/ui%2Ffeatures%2Fresults%2Fmodel%2Ftimeline%2Frotation%2Fbuild.ts",
+      "contents_url": "https://api.github.com/repos/wowsims/forever/contents/ui%2Ffeatures%2Fresults%2Fmodel%2Ftimeline%2Frotation%2Fbuild.ts?ref=f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+      "patch": "@@ -96,7 +96,10 @@ function castRowItems(castLogs: ReadonlyArray<CastLog>, mergedAuras: ReadonlyArr\n \tcastLogs.forEach(castLog => {\n \t\tconst start = castLog.timestamp;\n \t\tconst previous = stack[stack.length - 1];\n-\t\tstack = previous && start - previous.timestamp < STACK_WINDOW ? [...stack, castLog] : [castLog];\n+\t\t// A cast that deals nothing and its hit, logged at the same time under another tag (Fire Nova), count as one cast.\n+\t\tconst hitOfPrevious = previous?.timestamp === start && previous.damageDealtLogs.length === 0 && previous.actionId!.tag !== castLog.actionId!.tag;\n+\t\tconst run = hitOfPrevious ? stack.slice(0, -1) : stack;\n+\t\tstack = previous && start - previous.timestamp < STACK_WINDOW ? [...run, castLog] : [castLog];\n \t\tconst cancelled = !!castLog.castCancelledLog;\n \t\tconst width = cancelled ? castLog.cancelTime : castLog.castTime + castLog.travelTime;\n \t\tconst hasTravelTime = !cancelled && castLog.travelTime != 0;\n@@ -272,7 +275,7 @@ export function buildRotationModel({ player, targets, duration, showGcd }: Build\n \t\t\tkey: makeRowKey(section.id, 'aura', actionId.equalityKey()),\n \t\t\tsection: section.id,\n \t\t\theight: ROW_HEIGHTS.aura,\n-\t\t\tlabel: IDS_TO_GROUP_FOR_ROTATION.includes(actionId.spellId) ? actionId.baseName : actionId.name,\n+\t\t\tlabel: IDS_TO_GROUP_FOR_ROTATION.includes(actionId.spellId) ? actionId.withoutTag().name : actionId.name,\n \t\t\tactionId,\n \t\t\titems,\n \t\t\tmaxRightUpTo: sortAndPrefixMax(items),\n@@ -294,7 +297,7 @@ export function buildRotationModel({ player, targets, duration, showGcd }: Build\n \t\t\tkey: makeRowKey(section.id, 'cast', actionBucketKey(actionId)),\n \t\t\tsection: section.id,\n \t\t\theight: ROW_HEIGHTS.cast,\n-\t\t\tlabel: grouped ? actionId.baseName : actionId.name,\n+\t\t\tlabel: grouped ? actionId.withoutTag().name : actionId.name,\n \t\t\tactionId,\n \t\t\titems,\n \t\t\tmaxRightUpTo: sortAndPrefixMax(items),"
+    },
+    {
+      "sha": "c22e30e088553ac041bb90613721bbb059bfc2f3",
+      "filename": "ui/features/results/model/timeline/rotation/categories.ts",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "blob_url": "https://github.com/wowsims/forever/blob/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/ui%2Ffeatures%2Fresults%2Fmodel%2Ftimeline%2Frotation%2Fcategories.ts",
+      "raw_url": "https://github.com/wowsims/forever/raw/f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288/ui%2Ffeatures%2Fresults%2Fmodel%2Ftimeline%2Frotation%2Fcategories.ts",
+      "contents_url": "https://api.github.com/repos/wowsims/forever/contents/ui%2Ffeatures%2Fresults%2Fmodel%2Ftimeline%2Frotation%2Fcategories.ts?ref=f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+      "patch": "@@ -20,6 +20,13 @@ export const rotationCategoryOverrides: Record<number, number> = {\n \t// Wand: the row opens with the channel, which deals nothing itself, so it sorts as a spell\n \t[5019]: SPELL_ACTION_CATEGORY, // Shoot\n \n+\t// Fire Nova: the row opens with the cast, which deals nothing itself, so it sorts as a spell\n+\t[408341]: SPELL_ACTION_CATEGORY, // Fire Nova (rank 1)\n+\t[408342]: SPELL_ACTION_CATEGORY, // Fire Nova (rank 2)\n+\t[408343]: SPELL_ACTION_CATEGORY, // Fire Nova (rank 3)\n+\t[408344]: SPELL_ACTION_CATEGORY, // Fire Nova (rank 4)\n+\t[408345]: SPELL_ACTION_CATEGORY, // Fire Nova (rank 5)\n+\n \t// Hunter\n \t[34490]: MELEE_ACTION_CATEGORY + 0.29, // Silencing Shot\n "
+    }
+  ]
+}

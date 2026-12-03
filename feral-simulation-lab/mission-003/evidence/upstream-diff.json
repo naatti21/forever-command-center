@@ -1,0 +1,105 @@
+{
+  "ahead_by": 20,
+  "commits": [
+    [
+      "e94215c533fd458d0ca19b5a11d59745dbca0689",
+      "[Warlock] Update Wrack rotation preset."
+    ],
+    [
+      "b4c4d4b4df6d5fbde111c8ab71c8b2b85fc543e3",
+      "[Shaman] Register every rank of Fire Nova"
+    ],
+    [
+      "49f3f8025365c2025979072401e701271dc8c899",
+      "[Shaman] Review: Fire Nova joins the every-rank comment, the test tells the ranks' hits apart"
+    ],
+    [
+      "2e0866ad8849a654df00ad19689745305d4e33c0",
+      "Merge pull request #1350 from wowsims/shaman/fire-nova-ranks"
+    ],
+    [
+      "25beeb899f6a37b0d9048855c5bb154bc6e2a36d",
+      "[Warlock] Update Shadow Demo sims"
+    ],
+    [
+      "2727f6871d425283afd2e8f6e4789bb13f9ddd94",
+      "Merge pull request #1351 from wowsims/warlock/APL-updates-2"
+    ],
+    [
+      "c48e2ccf961da3e814878d65866f4b8353fee684",
+      "[Shaman] Register every rank of Magma Totem"
+    ],
+    [
+      "c11070b03cedbd9789f3d62efcc7393a3979fc6b",
+      "[Shaman] Review: name the passive's periodic effect, keep rank 4's row first in the list"
+    ],
+    [
+      "57873e20903e82926b10efd74d0979617dccc918",
+      "update consumes, added phalanx and swapped to wizardoil"
+    ],
+    [
+      "590c4a1456c8e90ff5e12eff7deca3172b6eb8c2",
+      "[Rogue] Stormshroud pants MIA Still"
+    ],
+    [
+      "3ec0852b3abebb21bf1cee63f89e85d99fd947df",
+      "[UI] Group Fire Nova's cast with its hits on the timeline, and name a grouped row by its rank"
+    ],
+    [
+      "a219b1aa915eada970f6d4f18f7882248181cd03",
+      "[DB] Spell icon rows for every spell the sim registers"
+    ],
+    [
+      "566926bb71db0e66b41e0c2a6005d2fa8f526565",
+      "[Rogue] Update test files"
+    ],
+    [
+      "791c8911764c265d12c3e6e85db7e47a4405ed4b",
+      "Merge pull request #1353 from wowsims/rogue"
+    ],
+    [
+      "98d34f986d8cf0dd5cbcca431853b2d6794ed09b",
+      "[UI] Review: a Fire Nova cast and its hit count as one cast on the timeline, and the row sorts as a spell"
+    ],
+    [
+      "6a9e99d08a09fd1738e67e50706aa418c7969228",
+      "[DB] Review: name the spec and the race a rotation build skips"
+    ],
+    [
+      "240bf7a0a5e3b2fa173ad6bf41c67a05c3f7d0f5",
+      "Merge pull request #1354 from wowsims/db/spell-icons-registered-ranks"
+    ],
+    [
+      "cba325090a9bc091ed992e24f5c6c42d259ba6ea",
+      "update mage consumes per spec"
+    ],
+    [
+      "811423a4fc9abf81d45f85bc9bdfb6982c4bf8ee",
+      "Merge pull request #1355 from wowsims/mage/updateConsumes"
+    ],
+    [
+      "f0f0bb09d0f1a4118f3e4c5dddd0139fc5cc5288",
+      "Merge pull request #1352 from wowsims/shaman/magma-totem-ranks"
+    ]
+  ],
+  "files": [
+    "assets/database/db.bin",
+    "assets/database/db.json",
+    "sim/rogue/TestRogue.results",
+    "sim/shaman/fire_totems.go",
+    "sim/shaman/shaman.go",
+    "sim/shaman/shaman_test.go",
+    "sim/siml/names.json",
+    "sim/warlock/TestAfflictionWrack.results",
+    "sim/warlock/TestDemonologyShadowBrand.results",
+    "tools/database/gen_db/main.go",
+    "ui/features/results/model/timeline/rotation/buckets.ts",
+    "ui/features/results/model/timeline/rotation/build.test.ts",
+    "ui/features/results/model/timeline/rotation/build.ts",
+    "ui/features/results/model/timeline/rotation/categories.ts",
+    "ui/specs/mage/dps/presets.ts",
+    "ui/specs/rogue/dps/gear_sets/muti.gear.json",
+    "ui/specs/warlock/dps/builds/aff_wrack.build.json",
+    "ui/specs/warlock/dps/builds/demo_shadow_brand.build.json"
+  ]
+}

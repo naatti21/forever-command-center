@@ -1,0 +1,16 @@
+--- FAIL: TestProtoVersioning (70.63s)
+    proto_test.go:55: buf breaking error: exit status 1
+2026/12/03 05:16:00 running 10000 iterations took 109.680124ms
+2026/12/03 05:16:00 running 10000 iterations took 130.021903ms
+2026/12/03 05:16:01 running 10000 iterations took 112.574355ms
+2026/12/03 05:16:01 running 10000 iterations took 116.946195ms
+FAIL
+FAIL	github.com/wowsims/forever/sim/core	75.429s
+ok  	github.com/wowsims/forever/sim/druid	(cached)
+ok  	github.com/wowsims/forever/sim/druid/balance	7.606s
+ok  	github.com/wowsims/forever/sim/druid/feralbear	21.472s
+ok  	github.com/wowsims/forever/sim/druid/feralcat	(cached)
+ok  	github.com/wowsims/forever/sim/druid/restoration	(cached)
+?   	github.com/wowsims/forever/cmd/wowsimcli	[no test files]
+ok  	github.com/wowsims/forever/cmd/wowsimcli/cmd	(cached)
+FAIL

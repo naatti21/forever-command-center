@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FCC Talent Intelligence Dataset v1",
+  "type": "object",
+  "required": ["schema_version", "patch", "engine_commit", "character_level_simulation_min", "paths"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "patch": {"$ref": "#/$defs/patch"},
+    "engine_commit": {"$ref": "#/$defs/commit"},
+    "character_level_simulation_min": {"type": ["integer", "null"], "minimum": 1, "maximum": 60},
+    "paths": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "array", "minItems": 1, "maxItems": 51, "items": {"$ref": "#/$defs/recommendation"}}
+    },
+    "early_abilities": {"type": "array", "items": {"type": "object"}},
+    "milestone_abilities": {"type": "array", "items": {"type": "object"}},
+    "forms": {"type": "object"},
+    "respec_scenarios": {"type": "array", "items": {"type": "object", "required": ["level", "trigger", "alternative"]}},
+    "read_only_advice": {"$ref": "#/$defs/advice"}
+  },
+  "$defs": {
+    "patch": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "point": {
+      "type": "object", "required": ["talent_id", "key", "rank"],
+      "properties": {"talent_id": {"type": "integer", "minimum": 1}, "key": {"type": "string", "minLength": 1}, "rank": {"type": "integer", "minimum": 1}, "on_target_path": {"type": "boolean"}}
+    },
+    "benefit": {
+      "type": "object", "required": ["value", "unit", "uncertainty", "note"],
+      "properties": {
+        "value": {"type": ["number", "null"]},
+        "unit": {"enum": ["DPS", "DPS_percent", "seconds", "percent", null]},
+        "uncertainty": {"type": ["object", "null"], "required": ["method", "lower", "upper"], "properties": {"method": {"type": "string"}, "lower": {"type": "number"}, "upper": {"type": "number"}}},
+        "run_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "note": {"type": "string"}
+      },
+      "if": {"properties": {"value": {"type": "null"}}},
+      "then": {"properties": {"unit": {"type": "null"}, "uncertainty": {"type": "null"}}},
+      "else": {"properties": {"unit": {"type": "string"}}}
+    },
+    "recommendation": {
+      "type": "object",
+      "required": ["class_key", "race", "spec", "path", "character_level", "gear_profile", "talent_id", "key", "name", "rank", "order", "tier_min_points", "prerequisite", "before", "after", "alternatives", "rationale", "benefit", "evidence", "patch", "engine_commit", "sources"],
+      "allOf": [{"$ref": "#/$defs/point"}],
+      "properties": {
+        "class_key": {"type": "string", "minLength": 1},
+        "race": {"type": "string"}, "spec": {"type": "string"}, "path": {"type": "string"},
+        "character_level": {"type": "integer", "minimum": 10, "maximum": 60},
+        "gear_profile": {"type": "string"}, "name": {"type": "string"},
+        "order": {"type": "integer", "minimum": 1, "maximum": 51},
+        "tier_min_points": {"type": "integer", "minimum": 0},
+        "prerequisite": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/point"}]},
+        "before": {"type": "string", "pattern": "^[0-9]*-[0-9]*-[0-9]*$"},
+        "after": {"type": "string", "pattern": "^[0-9]*-[0-9]*-[0-9]*$"},
+        "alternatives": {"type": "array", "items": {"$ref": "#/$defs/point"}},
+        "rationale": {"type": "string", "minLength": 1},
+        "benefit": {"$ref": "#/$defs/benefit"},
+        "evidence": {"enum": ["game_data", "game_data_and_guide", "game_data_path_heuristic", "model_estimate", "live_measurement", "simulation_level_60", "not_evaluated"]},
+        "patch": {"$ref": "#/$defs/patch"}, "engine_commit": {"$ref": "#/$defs/commit"},
+        "sources": {"type": "array", "minItems": 1, "items": {"type": "string", "format": "uri"}}
+      }
+    },
+    "advice": {
+      "type": "object",
+      "description": "Read-only result for an observed build, character level, and selected target. A legal next talent can exist without an available point. Off-target ranks may prevent exact completion.",
+      "required": ["unspent", "target_difference", "off_target", "exact_target_requires_respec", "next_talent", "can_allocate_now"],
+      "properties": {
+        "unspent": {"type": "integer", "minimum": 0, "maximum": 51},
+        "target_difference": {"type": "array"},
+        "off_target": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 1}},
+        "exact_target_requires_respec": {"type": "boolean"},
+        "next_talent": {"type": ["string", "null"]},
+        "can_allocate_now": {"type": "boolean"}
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+ok  	github.com/wowsims/forever/sim/core	6.726s
+ok  	github.com/wowsims/forever/sim/druid	0.130s
+ok  	github.com/wowsims/forever/sim/druid/balance	13.212s
+ok  	github.com/wowsims/forever/sim/druid/feralbear	32.895s
+ok  	github.com/wowsims/forever/sim/druid/feralcat	33.486s
+ok  	github.com/wowsims/forever/sim/druid/restoration	0.159s
+?   	github.com/wowsims/forever/cmd/wowsimcli	[no test files]
+ok  	github.com/wowsims/forever/cmd/wowsimcli/cmd	1.744s

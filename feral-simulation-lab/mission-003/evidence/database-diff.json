@@ -1,0 +1,67 @@
+{
+  "consumables": {
+    "identical": true,
+    "old_length": 441,
+    "new_length": 441
+  },
+  "enchants": {
+    "identical": true,
+    "old_length": 248,
+    "new_length": 248
+  },
+  "encounters": {
+    "identical": true,
+    "old_length": 4,
+    "new_length": 4
+  },
+  "factions": {
+    "identical": true,
+    "old_length": 15,
+    "new_length": 15
+  },
+  "itemEffectRandPropPoints": {
+    "identical": true,
+    "old_length": 241,
+    "new_length": 241
+  },
+  "itemIcons": {
+    "identical": true,
+    "old_length": 441,
+    "new_length": 441
+  },
+  "items": {
+    "identical": true,
+    "old_length": 7424,
+    "new_length": 7424
+  },
+  "npcs": {
+    "identical": true,
+    "old_length": 949,
+    "new_length": 949
+  },
+  "randomSuffixes": {
+    "identical": true,
+    "old_length": 269,
+    "new_length": 269
+  },
+  "setBonusProcRates": {
+    "identical": true,
+    "old_length": 38,
+    "new_length": 38
+  },
+  "spellEffects": {
+    "identical": true,
+    "old_length": 71,
+    "new_length": 71
+  },
+  "spellIcons": {
+    "identical": false,
+    "old_length": 2256,
+    "new_length": 2396
+  },
+  "zones": {
+    "identical": true,
+    "old_length": 121,
+    "new_length": 121
+  }
+}

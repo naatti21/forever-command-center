@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "commit": "eaf385d96a62657790529a5002896c7fba9604ca",
+  "baseline_dps": 903.9284458235766,
+  "repeat_max_dps_delta": 0.0,
+  "level20_player_probe": "",
+  "probe_return_code": 0,
+  "level20_field_ignored": true,
+  "verified_player_level": 60
+}

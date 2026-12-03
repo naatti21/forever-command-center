@@ -1,0 +1,62 @@
+{
+  "bear.bear": {
+    "health": 10963,
+    "stamina": 568,
+    "armor": 12998.8,
+    "dodge_sheet_percent": 15.969999999999999,
+    "melee_crit_sheet_percent": 21.85,
+    "attacker_level": 63,
+    "physical_armor_reduction": 0.6931288592178652,
+    "landed_physical_ehp": 35725.092858384014
+  },
+  "bear.cat": {
+    "health": 8098,
+    "stamina": 377,
+    "armor": 6835.2,
+    "dodge_sheet_percent": 22.599999999999998,
+    "melee_crit_sheet_percent": 37.1,
+    "attacker_level": 63,
+    "physical_armor_reduction": 0.5428984448221632,
+    "landed_physical_ehp": 17715.97560382276
+  },
+  "cat.bear": {
+    "health": 10963,
+    "stamina": 568,
+    "armor": 11683.199999999999,
+    "dodge_sheet_percent": 11.97,
+    "melee_crit_sheet_percent": 21.85,
+    "attacker_level": 63,
+    "physical_armor_reduction": 0.6699774059249235,
+    "landed_physical_ehp": 33218.93772371851
+  },
+  "cat.cat": {
+    "health": 8098,
+    "stamina": 377,
+    "armor": 6007.2,
+    "dodge_sheet_percent": 18.599999999999998,
+    "melee_crit_sheet_percent": 37.1,
+    "attacker_level": 63,
+    "physical_armor_reduction": 0.5107207835268912,
+    "landed_physical_ehp": 16550.87673327541
+  },
+  "swiftness.bear": {
+    "health": 10963,
+    "stamina": 568,
+    "armor": 11683.199999999999,
+    "dodge_sheet_percent": 15.969999999999999,
+    "melee_crit_sheet_percent": 21.85,
+    "attacker_level": 63,
+    "physical_armor_reduction": 0.6699774059249235,
+    "landed_physical_ehp": 33218.93772371851
+  },
+  "thick-hide-2.bear": {
+    "health": 10963,
+    "stamina": 568,
+    "armor": 12559.453999999998,
+    "dodge_sheet_percent": 11.97,
+    "melee_crit_sheet_percent": 21.85,
+    "attacker_level": 63,
+    "physical_armor_reduction": 0.6857673179882949,
+    "landed_physical_ehp": 34888.15972232841
+  }
+}

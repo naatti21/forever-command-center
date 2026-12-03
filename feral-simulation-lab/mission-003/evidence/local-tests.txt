@@ -1,0 +1,13 @@
+test_advice_handles_divergence_and_budget (test_mission003.Mission003.test_advice_handles_divergence_and_budget) ... ok
+test_benchmarks_label_the_evidence (test_mission003.Mission003.test_benchmarks_label_the_evidence) ... ok
+test_five_leveling_paths_spend_legal_points (test_mission003.Mission003.test_five_leveling_paths_spend_legal_points) ... ok
+test_level_gear_checkpoint_requirements (test_mission003.Mission003.test_level_gear_checkpoint_requirements) ... ok
+test_patch_gate_replays_and_probes_level (test_mission003.Mission003.test_patch_gate_replays_and_probes_level) ... ok
+test_rankings_and_breakpoint_records_reference_local_receipts (test_mission003.Mission003.test_rankings_and_breakpoint_records_reference_local_receipts) ... ok
+test_receipts_have_correct_digest_seed_and_legal_build (test_mission003.Mission003.test_receipts_have_correct_digest_seed_and_legal_build) ... ok
+test_schemas (test_mission003.Mission003.test_schemas) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.724s
+
+OK

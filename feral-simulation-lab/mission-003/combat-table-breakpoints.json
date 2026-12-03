@@ -1,0 +1,4179 @@
+{
+  "schema_version": 1,
+  "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca",
+  "runs": [
+    {
+      "facing": "rear",
+      "context": "current",
+      "variant": "standard",
+      "normal_hit_extinction_bracket": {
+        "white": [
+          280,
+          420
+        ],
+        "yellow": [
+          840,
+          980
+        ]
+      },
+      "points": [
+        {
+          "added_crit_rating": 0,
+          "white": {
+            "blocks": 0,
+            "casts": 178870,
+            "crits": 59806,
+            "dodges": 11638,
+            "glances": 71797,
+            "hits": 31965,
+            "misses": 3664,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 47886,
+            "crits": 14817,
+            "dodges": 3029,
+            "glances": 0,
+            "hits": 29107,
+            "misses": 933,
+            "parries": 0
+          },
+          "dps": 825.98129601598,
+          "cp": {
+            "gained": 73.599,
+            "spent": 72.26599999999999,
+            "wasted": 9.363
+          },
+          "comparison": {
+            "control_run": "e7f72a66b0fb1918dff00011d09a6d17309580843740384de46967a669b66076",
+            "run": "e7f72a66b0fb1918dff00011d09a6d17309580843740384de46967a669b66076",
+            "control_dps": 825.98129601598,
+            "dps": 825.98129601598,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "e7f72a66b0fb1918dff00011d09a6d17309580843740384de46967a669b66076",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 140,
+          "white": {
+            "blocks": 0,
+            "casts": 178849,
+            "crits": 76960,
+            "dodges": 11551,
+            "glances": 71737,
+            "hits": 14942,
+            "misses": 3659,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 47227,
+            "crits": 18870,
+            "dodges": 3027,
+            "glances": 0,
+            "hits": 24375,
+            "misses": 955,
+            "parries": 0
+          },
+          "dps": 901.4860494082741,
+          "cp": {
+            "gained": 77.236,
+            "spent": 75.845,
+            "wasted": 10.725999999999999
+          },
+          "comparison": {
+            "control_run": "66b6efd6bbc894cdccacf19ef540dc27e1d9318e1c573c10ab46018d6339be58",
+            "run": "66b6efd6bbc894cdccacf19ef540dc27e1d9318e1c573c10ab46018d6339be58",
+            "control_dps": 901.4860494082741,
+            "dps": 901.4860494082741,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "66b6efd6bbc894cdccacf19ef540dc27e1d9318e1c573c10ab46018d6339be58",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 280,
+          "white": {
+            "blocks": 0,
+            "casts": 178921,
+            "crits": 91841,
+            "dodges": 11667,
+            "glances": 71692,
+            "hits": 33,
+            "misses": 3688,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 46419,
+            "crits": 22945,
+            "dodges": 2957,
+            "glances": 0,
+            "hits": 19626,
+            "misses": 891,
+            "parries": 0
+          },
+          "dps": 976.823175510912,
+          "cp": {
+            "gained": 81.21499999999999,
+            "spent": 79.827,
+            "wasted": 11.973
+          },
+          "comparison": {
+            "control_run": "0ded8fed3905d971f6aee1b80845faf10d2b46a833c44113ce3f5b5359f7b10b",
+            "run": "0ded8fed3905d971f6aee1b80845faf10d2b46a833c44113ce3f5b5359f7b10b",
+            "control_dps": 976.823175510912,
+            "dps": 976.823175510912,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "0ded8fed3905d971f6aee1b80845faf10d2b46a833c44113ce3f5b5359f7b10b",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 420,
+          "white": {
+            "blocks": 0,
+            "casts": 178915,
+            "crits": 92012,
+            "dodges": 11542,
+            "glances": 71707,
+            "hits": 0,
+            "misses": 3654,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 45764,
+            "crits": 26792,
+            "dodges": 2945,
+            "glances": 0,
+            "hits": 15047,
+            "misses": 980,
+            "parries": 0
+          },
+          "dps": 1038.8355727406188,
+          "cp": {
+            "gained": 85.111,
+            "spent": 83.726,
+            "wasted": 12.819999999999999
+          },
+          "comparison": {
+            "control_run": "6b2816fc4f089e605ad678958ecfa50181b68fb2d1d8c68f9daf7cd50146643c",
+            "run": "6b2816fc4f089e605ad678958ecfa50181b68fb2d1d8c68f9daf7cd50146643c",
+            "control_dps": 1038.8355727406188,
+            "dps": 1038.8355727406188,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "6b2816fc4f089e605ad678958ecfa50181b68fb2d1d8c68f9daf7cd50146643c",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 560,
+          "white": {
+            "blocks": 0,
+            "casts": 178933,
+            "crits": 91979,
+            "dodges": 11696,
+            "glances": 71640,
+            "hits": 0,
+            "misses": 3618,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 45001,
+            "crits": 30359,
+            "dodges": 2874,
+            "glances": 0,
+            "hits": 10858,
+            "misses": 910,
+            "parries": 0
+          },
+          "dps": 1101.4238661359366,
+          "cp": {
+            "gained": 88.75099999999999,
+            "spent": 87.33099999999999,
+            "wasted": 14.009
+          },
+          "comparison": {
+            "control_run": "ca37c0f57e215d15c83355b7ed3aa8189e35c73dae6e3c22f50fc5fa3f34e2d1",
+            "run": "ca37c0f57e215d15c83355b7ed3aa8189e35c73dae6e3c22f50fc5fa3f34e2d1",
+            "control_dps": 1101.4238661359366,
+            "dps": 1101.4238661359366,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "ca37c0f57e215d15c83355b7ed3aa8189e35c73dae6e3c22f50fc5fa3f34e2d1",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 700,
+          "white": {
+            "blocks": 0,
+            "casts": 178975,
+            "crits": 92135,
+            "dodges": 11539,
+            "glances": 71730,
+            "hits": 0,
+            "misses": 3571,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 44334,
+            "crits": 33918,
+            "dodges": 2858,
+            "glances": 0,
+            "hits": 6633,
+            "misses": 925,
+            "parries": 0
+          },
+          "dps": 1163.065658528838,
+          "cp": {
+            "gained": 91.87299999999999,
+            "spent": 90.445,
+            "wasted": 15.578
+          },
+          "comparison": {
+            "control_run": "9701010a1d9da092945a019cfdf44a0afdf64397e1caacd0bb2f0d751c7cfcbc",
+            "run": "9701010a1d9da092945a019cfdf44a0afdf64397e1caacd0bb2f0d751c7cfcbc",
+            "control_dps": 1163.065658528838,
+            "dps": 1163.065658528838,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "9701010a1d9da092945a019cfdf44a0afdf64397e1caacd0bb2f0d751c7cfcbc",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 840,
+          "white": {
+            "blocks": 0,
+            "casts": 179020,
+            "crits": 92281,
+            "dodges": 11548,
+            "glances": 71619,
+            "hits": 0,
+            "misses": 3572,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 43643,
+            "crits": 37014,
+            "dodges": 2907,
+            "glances": 0,
+            "hits": 2813,
+            "misses": 909,
+            "parries": 0
+          },
+          "dps": 1221.1249280483303,
+          "cp": {
+            "gained": 94.45599999999999,
+            "spent": 93.095,
+            "wasted": 17.073
+          },
+          "comparison": {
+            "control_run": "d7fcd6c3f6e022913b2c502fee639247f5537551ad6041024f7b5025041dd852",
+            "run": "d7fcd6c3f6e022913b2c502fee639247f5537551ad6041024f7b5025041dd852",
+            "control_dps": 1221.1249280483303,
+            "dps": 1221.1249280483303,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "d7fcd6c3f6e022913b2c502fee639247f5537551ad6041024f7b5025041dd852",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 980,
+          "white": {
+            "blocks": 0,
+            "casts": 179005,
+            "crits": 92265,
+            "dodges": 11535,
+            "glances": 71584,
+            "hits": 0,
+            "misses": 3621,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 43120,
+            "crits": 39326,
+            "dodges": 2901,
+            "glances": 0,
+            "hits": 0,
+            "misses": 893,
+            "parries": 0
+          },
+          "dps": 1263.4962365421452,
+          "cp": {
+            "gained": 96.131,
+            "spent": 94.731,
+            "wasted": 18.405
+          },
+          "comparison": {
+            "control_run": "759a9390ca17273e64c1e3d363bd90c04351432bf601ddf8de56ae67dadb8407",
+            "run": "759a9390ca17273e64c1e3d363bd90c04351432bf601ddf8de56ae67dadb8407",
+            "control_dps": 1263.4962365421452,
+            "dps": 1263.4962365421452,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "759a9390ca17273e64c1e3d363bd90c04351432bf601ddf8de56ae67dadb8407",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1120,
+          "white": {
+            "blocks": 0,
+            "casts": 179005,
+            "crits": 92265,
+            "dodges": 11535,
+            "glances": 71584,
+            "hits": 0,
+            "misses": 3621,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 43120,
+            "crits": 39326,
+            "dodges": 2901,
+            "glances": 0,
+            "hits": 0,
+            "misses": 893,
+            "parries": 0
+          },
+          "dps": 1263.552547379154,
+          "cp": {
+            "gained": 96.131,
+            "spent": 94.731,
+            "wasted": 18.405
+          },
+          "comparison": {
+            "control_run": "f6b4b046494bb26ba53645b242fc0d5e5ff040d403b011d8535075004b98cde3",
+            "run": "f6b4b046494bb26ba53645b242fc0d5e5ff040d403b011d8535075004b98cde3",
+            "control_dps": 1263.552547379154,
+            "dps": 1263.552547379154,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "f6b4b046494bb26ba53645b242fc0d5e5ff040d403b011d8535075004b98cde3",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1260,
+          "white": {
+            "blocks": 0,
+            "casts": 179005,
+            "crits": 92265,
+            "dodges": 11535,
+            "glances": 71584,
+            "hits": 0,
+            "misses": 3621,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 43120,
+            "crits": 39326,
+            "dodges": 2901,
+            "glances": 0,
+            "hits": 0,
+            "misses": 893,
+            "parries": 0
+          },
+          "dps": 1263.552547379154,
+          "cp": {
+            "gained": 96.131,
+            "spent": 94.731,
+            "wasted": 18.405
+          },
+          "comparison": {
+            "control_run": "0890ae9b0b13113e72aa0ea78c631f66b954f803ae7ac58569b3c5d3fc25fbed",
+            "run": "0890ae9b0b13113e72aa0ea78c631f66b954f803ae7ac58569b3c5d3fc25fbed",
+            "control_dps": 1263.552547379154,
+            "dps": 1263.552547379154,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "0890ae9b0b13113e72aa0ea78c631f66b954f803ae7ac58569b3c5d3fc25fbed",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1400,
+          "white": {
+            "blocks": 0,
+            "casts": 179005,
+            "crits": 92265,
+            "dodges": 11535,
+            "glances": 71584,
+            "hits": 0,
+            "misses": 3621,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 43120,
+            "crits": 39326,
+            "dodges": 2901,
+            "glances": 0,
+            "hits": 0,
+            "misses": 893,
+            "parries": 0
+          },
+          "dps": 1263.552547379154,
+          "cp": {
+            "gained": 96.131,
+            "spent": 94.731,
+            "wasted": 18.405
+          },
+          "comparison": {
+            "control_run": "08096eb10587bc273cb291230bbb6c7532480a5b63939ca724b84d51e1214b70",
+            "run": "08096eb10587bc273cb291230bbb6c7532480a5b63939ca724b84d51e1214b70",
+            "control_dps": 1263.552547379154,
+            "dps": 1263.552547379154,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "08096eb10587bc273cb291230bbb6c7532480a5b63939ca724b84d51e1214b70",
+          "iterations": 1000
+        }
+      ]
+    },
+    {
+      "facing": "rear",
+      "context": "hit-exp",
+      "variant": "standard",
+      "normal_hit_extinction_bracket": {
+        "white": [
+          420,
+          560
+        ],
+        "yellow": [
+          840,
+          980
+        ]
+      },
+      "points": [
+        {
+          "added_crit_rating": 0,
+          "white": {
+            "blocks": 0,
+            "casts": 180211,
+            "crits": 60135,
+            "dodges": 0,
+            "glances": 72377,
+            "hits": 47699,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 45473,
+            "crits": 15354,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 30119,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 866.0209024682149,
+          "cp": {
+            "gained": 75.76,
+            "spent": 74.588,
+            "wasted": 9.502999999999998
+          },
+          "comparison": {
+            "control_run": "e7f72a66b0fb1918dff00011d09a6d17309580843740384de46967a669b66076",
+            "run": "096feb23cfbef58b8b8c007a50f3b3f9a485460534d5f7c51cf945f1f8a369af",
+            "control_dps": 825.98129601598,
+            "dps": 866.0209024682149,
+            "delta_dps": 40.03960645223425,
+            "ci95_halfwidth_dps": 1.2968750492062402,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "096feb23cfbef58b8b8c007a50f3b3f9a485460534d5f7c51cf945f1f8a369af",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 140,
+          "white": {
+            "blocks": 0,
+            "casts": 180241,
+            "crits": 78553,
+            "dodges": 0,
+            "glances": 72128,
+            "hits": 29560,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 44743,
+            "crits": 19602,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 25141,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 945.8450424379407,
+          "cp": {
+            "gained": 79.92500000000001,
+            "spent": 78.738,
+            "wasted": 10.537
+          },
+          "comparison": {
+            "control_run": "66b6efd6bbc894cdccacf19ef540dc27e1d9318e1c573c10ab46018d6339be58",
+            "run": "912f9c9ef17925f10c3526acc967e3ccd5d2bb3c07b4743bfbf7bdc6813cceaa",
+            "control_dps": 901.4860494082741,
+            "dps": 945.8450424379407,
+            "delta_dps": 44.35899302966706,
+            "ci95_halfwidth_dps": 1.4214083541931621,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "912f9c9ef17925f10c3526acc967e3ccd5d2bb3c07b4743bfbf7bdc6813cceaa",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 280,
+          "white": {
+            "blocks": 0,
+            "casts": 180244,
+            "crits": 95630,
+            "dodges": 0,
+            "glances": 72176,
+            "hits": 12438,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 44093,
+            "crits": 23857,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 20236,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1025.6794036538643,
+          "cp": {
+            "gained": 83.998,
+            "spent": 82.642,
+            "wasted": 11.889
+          },
+          "comparison": {
+            "control_run": "0ded8fed3905d971f6aee1b80845faf10d2b46a833c44113ce3f5b5359f7b10b",
+            "run": "36b61254685070b1cd21394230af3166d0674998e2ce01967cc2a52dde8d460d",
+            "control_dps": 976.823175510912,
+            "dps": 1025.6794036538643,
+            "delta_dps": 48.85622814295263,
+            "ci95_halfwidth_dps": 1.4796863331316408,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "36b61254685070b1cd21394230af3166d0674998e2ce01967cc2a52dde8d460d",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 420,
+          "white": {
+            "blocks": 0,
+            "casts": 180268,
+            "crits": 108131,
+            "dodges": 0,
+            "glances": 72130,
+            "hits": 7,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 43402,
+            "crits": 27643,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 15759,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1101.5651271803285,
+          "cp": {
+            "gained": 87.705,
+            "spent": 86.43299999999999,
+            "wasted": 13.155
+          },
+          "comparison": {
+            "control_run": "6b2816fc4f089e605ad678958ecfa50181b68fb2d1d8c68f9daf7cd50146643c",
+            "run": "435fdd860ed105f73513471a007362957c1009997f150b80a8dbeaa446452b06",
+            "control_dps": 1038.8355727406188,
+            "dps": 1101.5651271803285,
+            "delta_dps": 62.72955443970969,
+            "ci95_halfwidth_dps": 1.498150304127249,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "435fdd860ed105f73513471a007362957c1009997f150b80a8dbeaa446452b06",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 560,
+          "white": {
+            "blocks": 0,
+            "casts": 180286,
+            "crits": 108052,
+            "dodges": 0,
+            "glances": 72234,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 42744,
+            "crits": 31528,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 11216,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1165.5218870658036,
+          "cp": {
+            "gained": 91.349,
+            "spent": 90.084,
+            "wasted": 14.337
+          },
+          "comparison": {
+            "control_run": "ca37c0f57e215d15c83355b7ed3aa8189e35c73dae6e3c22f50fc5fa3f34e2d1",
+            "run": "bd472b05b5e754679720fbce7db6e67ad783b6bdb0681dcf0f70c673bb515346",
+            "control_dps": 1101.4238661359366,
+            "dps": 1165.5218870658036,
+            "delta_dps": 64.0980209298665,
+            "ci95_halfwidth_dps": 1.4875549955922107,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "bd472b05b5e754679720fbce7db6e67ad783b6bdb0681dcf0f70c673bb515346",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 700,
+          "white": {
+            "blocks": 0,
+            "casts": 180304,
+            "crits": 108112,
+            "dodges": 0,
+            "glances": 72192,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 42055,
+            "crits": 35210,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 6845,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1230.387437746701,
+          "cp": {
+            "gained": 94.447,
+            "spent": 93.298,
+            "wasted": 16.169999999999998
+          },
+          "comparison": {
+            "control_run": "9701010a1d9da092945a019cfdf44a0afdf64397e1caacd0bb2f0d751c7cfcbc",
+            "run": "b5801410ad456d93c97c8b3ab6bfed0e56a9033ad91cc5e2dff6f8a5d0639e6e",
+            "control_dps": 1163.065658528838,
+            "dps": 1230.387437746701,
+            "delta_dps": 67.32177921786241,
+            "ci95_halfwidth_dps": 1.418580385177231,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "b5801410ad456d93c97c8b3ab6bfed0e56a9033ad91cc5e2dff6f8a5d0639e6e",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 840,
+          "white": {
+            "blocks": 0,
+            "casts": 180307,
+            "crits": 107975,
+            "dodges": 0,
+            "glances": 72332,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 41407,
+            "crits": 38574,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 2833,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1291.7000042134741,
+          "cp": {
+            "gained": 97.273,
+            "spent": 96.14099999999999,
+            "wasted": 17.764
+          },
+          "comparison": {
+            "control_run": "d7fcd6c3f6e022913b2c502fee639247f5537551ad6041024f7b5025041dd852",
+            "run": "c4e699067a93592e9aa0ccb8677d29f4becca3611f1041fe0662d0dd55e0bc9c",
+            "control_dps": 1221.1249280483303,
+            "dps": 1291.7000042134741,
+            "delta_dps": 70.57507616514356,
+            "ci95_halfwidth_dps": 1.318702560409523,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "c4e699067a93592e9aa0ccb8677d29f4becca3611f1041fe0662d0dd55e0bc9c",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 980,
+          "white": {
+            "blocks": 0,
+            "casts": 180340,
+            "crits": 108073,
+            "dodges": 0,
+            "glances": 72267,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 40940,
+            "crits": 40940,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1335.1101075558684,
+          "cp": {
+            "gained": 98.731,
+            "spent": 97.666,
+            "wasted": 19.439
+          },
+          "comparison": {
+            "control_run": "759a9390ca17273e64c1e3d363bd90c04351432bf601ddf8de56ae67dadb8407",
+            "run": "3029571c8ae3a9782423ae117c4797b0009256b3be273dea9b2ae8e96ad1b762",
+            "control_dps": 1263.4962365421452,
+            "dps": 1335.1101075558684,
+            "delta_dps": 71.61387101372317,
+            "ci95_halfwidth_dps": 1.1938870342114865,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "3029571c8ae3a9782423ae117c4797b0009256b3be273dea9b2ae8e96ad1b762",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1120,
+          "white": {
+            "blocks": 0,
+            "casts": 180340,
+            "crits": 108073,
+            "dodges": 0,
+            "glances": 72267,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 40940,
+            "crits": 40940,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1335.1369052807086,
+          "cp": {
+            "gained": 98.731,
+            "spent": 97.666,
+            "wasted": 19.439
+          },
+          "comparison": {
+            "control_run": "f6b4b046494bb26ba53645b242fc0d5e5ff040d403b011d8535075004b98cde3",
+            "run": "c0a784349760b860ac5af50db80e07a4322325a46eb62f575a814d753bb574ac",
+            "control_dps": 1263.552547379154,
+            "dps": 1335.1369052807086,
+            "delta_dps": 71.58435790155433,
+            "ci95_halfwidth_dps": 1.1925631513998856,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "c0a784349760b860ac5af50db80e07a4322325a46eb62f575a814d753bb574ac",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1260,
+          "white": {
+            "blocks": 0,
+            "casts": 180340,
+            "crits": 108073,
+            "dodges": 0,
+            "glances": 72267,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 40940,
+            "crits": 40940,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1335.1369052807086,
+          "cp": {
+            "gained": 98.731,
+            "spent": 97.666,
+            "wasted": 19.439
+          },
+          "comparison": {
+            "control_run": "0890ae9b0b13113e72aa0ea78c631f66b954f803ae7ac58569b3c5d3fc25fbed",
+            "run": "31a9c83958d75379356f554ae821831e41888b69cae7daff28f5b22956f1a1b4",
+            "control_dps": 1263.552547379154,
+            "dps": 1335.1369052807086,
+            "delta_dps": 71.58435790155433,
+            "ci95_halfwidth_dps": 1.1925631513998856,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "31a9c83958d75379356f554ae821831e41888b69cae7daff28f5b22956f1a1b4",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1400,
+          "white": {
+            "blocks": 0,
+            "casts": 180340,
+            "crits": 108073,
+            "dodges": 0,
+            "glances": 72267,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 40940,
+            "crits": 40940,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1335.1369052807086,
+          "cp": {
+            "gained": 98.731,
+            "spent": 97.666,
+            "wasted": 19.439
+          },
+          "comparison": {
+            "control_run": "08096eb10587bc273cb291230bbb6c7532480a5b63939ca724b84d51e1214b70",
+            "run": "513310a095ad53112d0601e3bc8266164da066ce42be120fa6ca3d36bcfed4de",
+            "control_dps": 1263.552547379154,
+            "dps": 1335.1369052807086,
+            "delta_dps": 71.58435790155433,
+            "ci95_halfwidth_dps": 1.1925631513998856,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "513310a095ad53112d0601e3bc8266164da066ce42be120fa6ca3d36bcfed4de",
+          "iterations": 1000
+        }
+      ]
+    },
+    {
+      "facing": "rear",
+      "context": "skill+10",
+      "variant": "standard",
+      "normal_hit_extinction_bracket": {
+        "white": [
+          280,
+          420
+        ],
+        "yellow": [
+          840,
+          980
+        ]
+      },
+      "points": [
+        {
+          "added_crit_rating": 0,
+          "white": {
+            "blocks": 0,
+            "casts": 179359,
+            "crits": 60002,
+            "dodges": 9961,
+            "glances": 71785,
+            "hits": 37603,
+            "misses": 8,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 47002,
+            "crits": 15008,
+            "dodges": 2560,
+            "glances": 0,
+            "hits": 29434,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 861.1769036070875,
+          "cp": {
+            "gained": 74.426,
+            "spent": 73.079,
+            "wasted": 9.47
+          },
+          "comparison": {
+            "control_run": "e7f72a66b0fb1918dff00011d09a6d17309580843740384de46967a669b66076",
+            "run": "a60d897dd201d41667831b50011c42f9c90808a3efa1bcd52c2f7a6eb0190384",
+            "control_dps": 825.98129601598,
+            "dps": 861.1769036070875,
+            "delta_dps": 35.19560759110716,
+            "ci95_halfwidth_dps": 1.1765943290263536,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "a60d897dd201d41667831b50011c42f9c90808a3efa1bcd52c2f7a6eb0190384",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 140,
+          "white": {
+            "blocks": 0,
+            "casts": 179359,
+            "crits": 77709,
+            "dodges": 9967,
+            "glances": 71824,
+            "hits": 19847,
+            "misses": 12,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 46254,
+            "crits": 19168,
+            "dodges": 2523,
+            "glances": 0,
+            "hits": 24563,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 937.8974102420765,
+          "cp": {
+            "gained": 78.431,
+            "spent": 77.049,
+            "wasted": 10.621
+          },
+          "comparison": {
+            "control_run": "66b6efd6bbc894cdccacf19ef540dc27e1d9318e1c573c10ab46018d6339be58",
+            "run": "3eaa7b0b1474b89afc51fe8caf35780a486edc2dfc4ef4bd31fe90c4bcd5e343",
+            "control_dps": 901.4860494082741,
+            "dps": 937.8974102420765,
+            "delta_dps": 36.41136083380248,
+            "ci95_halfwidth_dps": 1.2554556530776488,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "3eaa7b0b1474b89afc51fe8caf35780a486edc2dfc4ef4bd31fe90c4bcd5e343",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 280,
+          "white": {
+            "blocks": 0,
+            "casts": 179347,
+            "crits": 93939,
+            "dodges": 9970,
+            "glances": 71862,
+            "hits": 3564,
+            "misses": 12,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 45589,
+            "crits": 23296,
+            "dodges": 2532,
+            "glances": 0,
+            "hits": 19761,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1015.0941521074448,
+          "cp": {
+            "gained": 82.317,
+            "spent": 80.949,
+            "wasted": 11.713000000000001
+          },
+          "comparison": {
+            "control_run": "0ded8fed3905d971f6aee1b80845faf10d2b46a833c44113ce3f5b5359f7b10b",
+            "run": "2b7c0046faf9c575539489b1dcadcf535b88ca28fdbd0f37f1334289c2213ef1",
+            "control_dps": 976.823175510912,
+            "dps": 1015.0941521074448,
+            "delta_dps": 38.270976596532925,
+            "ci95_halfwidth_dps": 1.3552263796128514,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "2b7c0046faf9c575539489b1dcadcf535b88ca28fdbd0f37f1334289c2213ef1",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 420,
+          "white": {
+            "blocks": 0,
+            "casts": 179380,
+            "crits": 97584,
+            "dodges": 9961,
+            "glances": 71827,
+            "hits": 0,
+            "misses": 8,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 44846,
+            "crits": 27047,
+            "dodges": 2456,
+            "glances": 0,
+            "hits": 15343,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1080.4267027358128,
+          "cp": {
+            "gained": 85.92,
+            "spent": 84.517,
+            "wasted": 13.133
+          },
+          "comparison": {
+            "control_run": "6b2816fc4f089e605ad678958ecfa50181b68fb2d1d8c68f9daf7cd50146643c",
+            "run": "cb28820ce00a36b7e07bfb2a247e1de8134278ed17821dedeaaf6541b0cb585d",
+            "control_dps": 1038.8355727406188,
+            "dps": 1080.4267027358128,
+            "delta_dps": 41.5911299951943,
+            "ci95_halfwidth_dps": 1.325273508386337,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "cb28820ce00a36b7e07bfb2a247e1de8134278ed17821dedeaaf6541b0cb585d",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 560,
+          "white": {
+            "blocks": 0,
+            "casts": 179425,
+            "crits": 97728,
+            "dodges": 9963,
+            "glances": 71723,
+            "hits": 0,
+            "misses": 11,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 44171,
+            "crits": 30792,
+            "dodges": 2438,
+            "glances": 0,
+            "hits": 10941,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1144.3617885303754,
+          "cp": {
+            "gained": 89.602,
+            "spent": 88.29599999999999,
+            "wasted": 14.321
+          },
+          "comparison": {
+            "control_run": "ca37c0f57e215d15c83355b7ed3aa8189e35c73dae6e3c22f50fc5fa3f34e2d1",
+            "run": "77d691f6744a5c736b225607c42a53385ca5adffb61dabac689ecadc5a4a2158",
+            "control_dps": 1101.4238661359366,
+            "dps": 1144.3617885303754,
+            "delta_dps": 42.937922394438424,
+            "ci95_halfwidth_dps": 1.335628884409771,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "77d691f6744a5c736b225607c42a53385ca5adffb61dabac689ecadc5a4a2158",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 700,
+          "white": {
+            "blocks": 0,
+            "casts": 179455,
+            "crits": 97840,
+            "dodges": 9852,
+            "glances": 71756,
+            "hits": 0,
+            "misses": 7,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 43497,
+            "crits": 34354,
+            "dodges": 2417,
+            "glances": 0,
+            "hits": 6726,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1207.2068972135917,
+          "cp": {
+            "gained": 92.608,
+            "spent": 91.25,
+            "wasted": 15.919
+          },
+          "comparison": {
+            "control_run": "9701010a1d9da092945a019cfdf44a0afdf64397e1caacd0bb2f0d751c7cfcbc",
+            "run": "80510afe5c2de4b0f66f926650484b313a6275636e1c7d493963046d5f488e95",
+            "control_dps": 1163.065658528838,
+            "dps": 1207.2068972135917,
+            "delta_dps": 44.14123868475394,
+            "ci95_halfwidth_dps": 1.3177975856749506,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "80510afe5c2de4b0f66f926650484b313a6275636e1c7d493963046d5f488e95",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 840,
+          "white": {
+            "blocks": 0,
+            "casts": 179461,
+            "crits": 97651,
+            "dodges": 9889,
+            "glances": 71914,
+            "hits": 0,
+            "misses": 7,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 42798,
+            "crits": 37558,
+            "dodges": 2361,
+            "glances": 0,
+            "hits": 2879,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1265.9404431779753,
+          "cp": {
+            "gained": 95.39699999999999,
+            "spent": 94.00399999999999,
+            "wasted": 17.378
+          },
+          "comparison": {
+            "control_run": "d7fcd6c3f6e022913b2c502fee639247f5537551ad6041024f7b5025041dd852",
+            "run": "cb48a59b5095a4c892ee6a930f039a2568b95958afc4bccb47dc3363559a14f1",
+            "control_dps": 1221.1249280483303,
+            "dps": 1265.9404431779753,
+            "delta_dps": 44.81551512964475,
+            "ci95_halfwidth_dps": 1.1099824785117194,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "cb48a59b5095a4c892ee6a930f039a2568b95958afc4bccb47dc3363559a14f1",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 980,
+          "white": {
+            "blocks": 0,
+            "casts": 179482,
+            "crits": 97890,
+            "dodges": 9765,
+            "glances": 71815,
+            "hits": 0,
+            "misses": 12,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 42263,
+            "crits": 39856,
+            "dodges": 2407,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1309.7176877686584,
+          "cp": {
+            "gained": 97.281,
+            "spent": 95.992,
+            "wasted": 18.494999999999997
+          },
+          "comparison": {
+            "control_run": "759a9390ca17273e64c1e3d363bd90c04351432bf601ddf8de56ae67dadb8407",
+            "run": "f79526e48b6de04256276ed6c4b6f8077e5af88171efb194694525ba869d5c94",
+            "control_dps": 1263.4962365421452,
+            "dps": 1309.7176877686584,
+            "delta_dps": 46.22145122651345,
+            "ci95_halfwidth_dps": 1.0122663912992182,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "f79526e48b6de04256276ed6c4b6f8077e5af88171efb194694525ba869d5c94",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1120,
+          "white": {
+            "blocks": 0,
+            "casts": 179482,
+            "crits": 97890,
+            "dodges": 9765,
+            "glances": 71815,
+            "hits": 0,
+            "misses": 12,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 42263,
+            "crits": 39856,
+            "dodges": 2407,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1309.7694060508688,
+          "cp": {
+            "gained": 97.281,
+            "spent": 95.992,
+            "wasted": 18.494999999999997
+          },
+          "comparison": {
+            "control_run": "f6b4b046494bb26ba53645b242fc0d5e5ff040d403b011d8535075004b98cde3",
+            "run": "019d55b1fe4f2112a36329d8389fe8162cc98093d4ab1d6d10e1bbc6f14d44b7",
+            "control_dps": 1263.552547379154,
+            "dps": 1309.7694060508688,
+            "delta_dps": 46.216858671714654,
+            "ci95_halfwidth_dps": 1.0108325320563083,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "019d55b1fe4f2112a36329d8389fe8162cc98093d4ab1d6d10e1bbc6f14d44b7",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1260,
+          "white": {
+            "blocks": 0,
+            "casts": 179482,
+            "crits": 97890,
+            "dodges": 9765,
+            "glances": 71815,
+            "hits": 0,
+            "misses": 12,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 42263,
+            "crits": 39856,
+            "dodges": 2407,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1309.7694060508688,
+          "cp": {
+            "gained": 97.281,
+            "spent": 95.992,
+            "wasted": 18.494999999999997
+          },
+          "comparison": {
+            "control_run": "0890ae9b0b13113e72aa0ea78c631f66b954f803ae7ac58569b3c5d3fc25fbed",
+            "run": "28259687d93359e4f280ddbffb345d9dbdbc45ace2f5c728b4218204db65dde4",
+            "control_dps": 1263.552547379154,
+            "dps": 1309.7694060508688,
+            "delta_dps": 46.216858671714654,
+            "ci95_halfwidth_dps": 1.0108325320563083,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "28259687d93359e4f280ddbffb345d9dbdbc45ace2f5c728b4218204db65dde4",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1400,
+          "white": {
+            "blocks": 0,
+            "casts": 179482,
+            "crits": 97890,
+            "dodges": 9765,
+            "glances": 71815,
+            "hits": 0,
+            "misses": 12,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 42263,
+            "crits": 39856,
+            "dodges": 2407,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1309.7694060508688,
+          "cp": {
+            "gained": 97.281,
+            "spent": 95.992,
+            "wasted": 18.494999999999997
+          },
+          "comparison": {
+            "control_run": "08096eb10587bc273cb291230bbb6c7532480a5b63939ca724b84d51e1214b70",
+            "run": "3adbc8915f0a0ca9fd7e3319a20b53c6aad460e03b5e4a772024d2b74f44c97f",
+            "control_dps": 1263.552547379154,
+            "dps": 1309.7694060508688,
+            "delta_dps": 46.216858671714654,
+            "ci95_halfwidth_dps": 1.0108325320563083,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "3adbc8915f0a0ca9fd7e3319a20b53c6aad460e03b5e4a772024d2b74f44c97f",
+          "iterations": 1000
+        }
+      ]
+    },
+    {
+      "facing": "rear",
+      "context": "current",
+      "variant": "no-elune",
+      "normal_hit_extinction_bracket": {
+        "white": [
+          280,
+          420
+        ],
+        "yellow": null
+      },
+      "points": [
+        {
+          "added_crit_rating": 0,
+          "white": {
+            "hits": 33383,
+            "crits": 58367,
+            "misses": 3658,
+            "dodges": 11723,
+            "parries": 0,
+            "blocks": 0,
+            "glances": 71715,
+            "casts": 178846
+          },
+          "yellow": {
+            "hits": 29530,
+            "crits": 14460,
+            "misses": 944,
+            "dodges": 3015,
+            "parries": 0,
+            "blocks": 0,
+            "glances": 0,
+            "casts": 47949
+          },
+          "dps": 819.8303083550691,
+          "cp": {
+            "gained": 73.187,
+            "spent": 71.86,
+            "wasted": 9.311
+          },
+          "comparison": {
+            "control_run": "e7f72a66b0fb1918dff00011d09a6d17309580843740384de46967a669b66076",
+            "run": "cde3251282ca42a46eeb711c5819409d6d089ab9567cbfe5a33aa2e856b478ce",
+            "control_dps": 825.98129601598,
+            "dps": 819.8303083550691,
+            "delta_dps": -6.150987660911414,
+            "ci95_halfwidth_dps": 0.6075638257659929,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "cde3251282ca42a46eeb711c5819409d6d089ab9567cbfe5a33aa2e856b478ce",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 140,
+          "white": {
+            "hits": 15573,
+            "crits": 76358,
+            "misses": 3695,
+            "dodges": 11558,
+            "parries": 0,
+            "blocks": 0,
+            "glances": 71674,
+            "casts": 178858
+          },
+          "yellow": {
+            "hits": 24678,
+            "crits": 18603,
+            "misses": 922,
+            "dodges": 3033,
+            "parries": 0,
+            "blocks": 0,
+            "glances": 0,
+            "casts": 47236
+          },
+          "dps": 896.623918303997,
+          "cp": {
+            "gained": 76.96300000000001,
+            "spent": 75.596,
+            "wasted": 10.676
+          },
+          "comparison": {
+            "control_run": "66b6efd6bbc894cdccacf19ef540dc27e1d9318e1c573c10ab46018d6339be58",
+            "run": "f534d031ef4321b6eb107e1b15e8fd598c3407f229fb6f6c474a5c5fc977d7fe",
+            "control_dps": 901.4860494082741,
+            "dps": 896.623918303997,
+            "delta_dps": -4.862131104276988,
+            "ci95_halfwidth_dps": 0.5700644187675404,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "f534d031ef4321b6eb107e1b15e8fd598c3407f229fb6f6c474a5c5fc977d7fe",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 280,
+          "white": {
+            "hits": 32,
+            "crits": 91819,
+            "misses": 3687,
+            "dodges": 11680,
+            "parries": 0,
+            "blocks": 0,
+            "glances": 71697,
+            "casts": 178915
+          },
+          "yellow": {
+            "hits": 20070,
+            "crits": 22592,
+            "misses": 899,
+            "dodges": 2952,
+            "parries": 0,
+            "blocks": 0,
+            "glances": 0,
+            "casts": 46513
+          },
+          "dps": 971.5331166093636,
+          "cp": {
+            "gained": 80.738,
+            "spent": 79.37,
+            "wasted": 12.003
+          },
+          "comparison": {
+            "control_run": "0ded8fed3905d971f6aee1b80845faf10d2b46a833c44113ce3f5b5359f7b10b",
+            "run": "eb8cee8c628227d5da95b4b719f8d2820dcf8f74a3a763be3b5e2aa629488244",
+            "control_dps": 976.823175510912,
+            "dps": 971.5331166093636,
+            "delta_dps": -5.290058901548488,
+            "ci95_halfwidth_dps": 0.6492746549057695,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "eb8cee8c628227d5da95b4b719f8d2820dcf8f74a3a763be3b5e2aa629488244",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 420,
+          "white": {
+            "blocks": 0,
+            "casts": 178900,
+            "crits": 91982,
+            "dodges": 11571,
+            "glances": 71667,
+            "hits": 0,
+            "misses": 3680,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 45794,
+            "crits": 26466,
+            "dodges": 2950,
+            "glances": 0,
+            "hits": 15442,
+            "misses": 936,
+            "parries": 0
+          },
+          "dps": 1033.3323816460022,
+          "cp": {
+            "gained": 84.69,
+            "spent": 83.35900000000001,
+            "wasted": 12.767
+          },
+          "comparison": {
+            "control_run": "6b2816fc4f089e605ad678958ecfa50181b68fb2d1d8c68f9daf7cd50146643c",
+            "run": "5aa023f16a5dd08dbdb23ad35ab80a773957b1692a2db601df0deba680777f50",
+            "control_dps": 1038.8355727406188,
+            "dps": 1033.3323816460022,
+            "delta_dps": -5.503191094616709,
+            "ci95_halfwidth_dps": 0.6822447628185957,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "5aa023f16a5dd08dbdb23ad35ab80a773957b1692a2db601df0deba680777f50",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 560,
+          "white": {
+            "blocks": 0,
+            "casts": 178948,
+            "crits": 91909,
+            "dodges": 11667,
+            "glances": 71753,
+            "hits": 0,
+            "misses": 3619,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 45127,
+            "crits": 30071,
+            "dodges": 2901,
+            "glances": 0,
+            "hits": 11246,
+            "misses": 909,
+            "parries": 0
+          },
+          "dps": 1095.7539768968402,
+          "cp": {
+            "gained": 88.201,
+            "spent": 86.743,
+            "wasted": 14.218000000000002
+          },
+          "comparison": {
+            "control_run": "ca37c0f57e215d15c83355b7ed3aa8189e35c73dae6e3c22f50fc5fa3f34e2d1",
+            "run": "1abf1908f2aaa6ccea3d9876106a6782210ddb67c98457df9dffdfa418f74b5d",
+            "control_dps": 1101.4238661359366,
+            "dps": 1095.7539768968402,
+            "delta_dps": -5.669889239096754,
+            "ci95_halfwidth_dps": 0.6641062430074902,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "1abf1908f2aaa6ccea3d9876106a6782210ddb67c98457df9dffdfa418f74b5d",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 700,
+          "white": {
+            "blocks": 0,
+            "casts": 178969,
+            "crits": 92189,
+            "dodges": 11582,
+            "glances": 71642,
+            "hits": 0,
+            "misses": 3556,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 44403,
+            "crits": 33614,
+            "dodges": 2852,
+            "glances": 0,
+            "hits": 6992,
+            "misses": 945,
+            "parries": 0
+          },
+          "dps": 1157.80249653875,
+          "cp": {
+            "gained": 91.47099999999999,
+            "spent": 90.02199999999999,
+            "wasted": 15.584
+          },
+          "comparison": {
+            "control_run": "9701010a1d9da092945a019cfdf44a0afdf64397e1caacd0bb2f0d751c7cfcbc",
+            "run": "5e64aa52f94affe845c4700298a5f7efe06efaaf60fc7ccf5e5dc7dae3545f08",
+            "control_dps": 1163.065658528838,
+            "dps": 1157.80249653875,
+            "delta_dps": -5.263161990088026,
+            "ci95_halfwidth_dps": 0.6549774708348024,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "5e64aa52f94affe845c4700298a5f7efe06efaaf60fc7ccf5e5dc7dae3545f08",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 840,
+          "white": {
+            "blocks": 0,
+            "casts": 179020,
+            "crits": 92197,
+            "dodges": 11566,
+            "glances": 71668,
+            "hits": 0,
+            "misses": 3589,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 43665,
+            "crits": 36968,
+            "dodges": 2894,
+            "glances": 0,
+            "hits": 2895,
+            "misses": 908,
+            "parries": 0
+          },
+          "dps": 1219.713949300437,
+          "cp": {
+            "gained": 94.39699999999999,
+            "spent": 93.032,
+            "wasted": 17.066
+          },
+          "comparison": {
+            "control_run": "d7fcd6c3f6e022913b2c502fee639247f5537551ad6041024f7b5025041dd852",
+            "run": "f5fd241304b4896c38c698fce241c629cacd526260f3bdc4de7f6a130241c667",
+            "control_dps": 1221.1249280483303,
+            "dps": 1219.713949300437,
+            "delta_dps": -1.4109787478937368,
+            "ci95_halfwidth_dps": 0.36616222799909526,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "f5fd241304b4896c38c698fce241c629cacd526260f3bdc4de7f6a130241c667",
+          "iterations": 1000
+        }
+      ]
+    },
+    {
+      "facing": "rear",
+      "context": "current",
+      "variant": "no-frenzy",
+      "normal_hit_extinction_bracket": {
+        "white": [
+          280,
+          420
+        ],
+        "yellow": null
+      },
+      "points": [
+        {
+          "added_crit_rating": 0,
+          "white": {
+            "hits": 32080,
+            "crits": 59984,
+            "misses": 3610,
+            "dodges": 11544,
+            "parries": 0,
+            "blocks": 0,
+            "glances": 71586,
+            "casts": 178804
+          },
+          "yellow": {
+            "hits": 30709,
+            "crits": 15907,
+            "misses": 1059,
+            "dodges": 3270,
+            "parries": 0,
+            "blocks": 0,
+            "glances": 0,
+            "casts": 50945
+          },
+          "dps": 814.9745802804011,
+          "cp": {
+            "gained": 61.133,
+            "spent": 59.61,
+            "wasted": 3.638
+          },
+          "comparison": {
+            "control_run": "e7f72a66b0fb1918dff00011d09a6d17309580843740384de46967a669b66076",
+            "run": "6b0d9711ddee755f11489048e3900ffdc2d82eaedb22f991e41bed4094fd9988",
+            "control_dps": 825.98129601598,
+            "dps": 814.9745802804011,
+            "delta_dps": -11.006715735578915,
+            "ci95_halfwidth_dps": 1.0370381616401891,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "6b0d9711ddee755f11489048e3900ffdc2d82eaedb22f991e41bed4094fd9988",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 140,
+          "white": {
+            "hits": 14837,
+            "crits": 77227,
+            "misses": 3610,
+            "dodges": 11544,
+            "parries": 0,
+            "blocks": 0,
+            "glances": 71586,
+            "casts": 178804
+          },
+          "yellow": {
+            "hits": 26113,
+            "crits": 20503,
+            "misses": 1059,
+            "dodges": 3270,
+            "parries": 0,
+            "blocks": 0,
+            "glances": 0,
+            "casts": 50945
+          },
+          "dps": 884.0001107771955,
+          "cp": {
+            "gained": 61.133,
+            "spent": 59.61,
+            "wasted": 3.638
+          },
+          "comparison": {
+            "control_run": "66b6efd6bbc894cdccacf19ef540dc27e1d9318e1c573c10ab46018d6339be58",
+            "run": "c4cfbc9145891debec8b635b60aaf9034b101bde656ed781e75db87286c791ec",
+            "control_dps": 901.4860494082741,
+            "dps": 884.0001107771955,
+            "delta_dps": -17.485938631078692,
+            "ci95_halfwidth_dps": 1.117621819362942,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "c4cfbc9145891debec8b635b60aaf9034b101bde656ed781e75db87286c791ec",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 280,
+          "white": {
+            "hits": 30,
+            "crits": 92034,
+            "misses": 3610,
+            "dodges": 11544,
+            "parries": 0,
+            "blocks": 0,
+            "glances": 71586,
+            "casts": 178804
+          },
+          "yellow": {
+            "hits": 21552,
+            "crits": 25064,
+            "misses": 1059,
+            "dodges": 3270,
+            "parries": 0,
+            "blocks": 0,
+            "glances": 0,
+            "casts": 50945
+          },
+          "dps": 950.6538612765273,
+          "cp": {
+            "gained": 61.133,
+            "spent": 59.61,
+            "wasted": 3.638
+          },
+          "comparison": {
+            "control_run": "0ded8fed3905d971f6aee1b80845faf10d2b46a833c44113ce3f5b5359f7b10b",
+            "run": "a81f08e5eec9d6f9684c9f92c2c33d44a29318685c28afa625bfb6a7d405994f",
+            "control_dps": 976.823175510912,
+            "dps": 950.6538612765273,
+            "delta_dps": -26.169314234384796,
+            "ci95_halfwidth_dps": 1.1819301516375245,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "a81f08e5eec9d6f9684c9f92c2c33d44a29318685c28afa625bfb6a7d405994f",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 420,
+          "white": {
+            "blocks": 0,
+            "casts": 178804,
+            "crits": 92064,
+            "dodges": 11544,
+            "glances": 71586,
+            "hits": 0,
+            "misses": 3610,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 50945,
+            "crits": 29725,
+            "dodges": 3270,
+            "glances": 0,
+            "hits": 16891,
+            "misses": 1059,
+            "parries": 0
+          },
+          "dps": 1003.5448612277517,
+          "cp": {
+            "gained": 61.133,
+            "spent": 59.61,
+            "wasted": 3.638
+          },
+          "comparison": {
+            "control_run": "6b2816fc4f089e605ad678958ecfa50181b68fb2d1d8c68f9daf7cd50146643c",
+            "run": "3e078d44072eee8e476b885085646eed6f61b080402697e8dba347634f3d0da7",
+            "control_dps": 1038.8355727406188,
+            "dps": 1003.5448612277517,
+            "delta_dps": -35.29071151286718,
+            "ci95_halfwidth_dps": 1.1767277791064648,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "3e078d44072eee8e476b885085646eed6f61b080402697e8dba347634f3d0da7",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 560,
+          "white": {
+            "blocks": 0,
+            "casts": 178804,
+            "crits": 92064,
+            "dodges": 11544,
+            "glances": 71586,
+            "hits": 0,
+            "misses": 3610,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 50945,
+            "crits": 34441,
+            "dodges": 3270,
+            "glances": 0,
+            "hits": 12175,
+            "misses": 1059,
+            "parries": 0
+          },
+          "dps": 1056.6183817430526,
+          "cp": {
+            "gained": 61.133,
+            "spent": 59.61,
+            "wasted": 3.638
+          },
+          "comparison": {
+            "control_run": "ca37c0f57e215d15c83355b7ed3aa8189e35c73dae6e3c22f50fc5fa3f34e2d1",
+            "run": "1775a66d45ea2669fb1a1ef05737cc0e3bcc5f9cc9166d9cc4b4e1258c7bbe4f",
+            "control_dps": 1101.4238661359366,
+            "dps": 1056.6183817430526,
+            "delta_dps": -44.80548439288417,
+            "ci95_halfwidth_dps": 1.1987059096406945,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "1775a66d45ea2669fb1a1ef05737cc0e3bcc5f9cc9166d9cc4b4e1258c7bbe4f",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 700,
+          "white": {
+            "blocks": 0,
+            "casts": 178804,
+            "crits": 92064,
+            "dodges": 11544,
+            "glances": 71586,
+            "hits": 0,
+            "misses": 3610,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 50945,
+            "crits": 39160,
+            "dodges": 3270,
+            "glances": 0,
+            "hits": 7456,
+            "misses": 1059,
+            "parries": 0
+          },
+          "dps": 1110.1310136883571,
+          "cp": {
+            "gained": 61.133,
+            "spent": 59.61,
+            "wasted": 3.638
+          },
+          "comparison": {
+            "control_run": "9701010a1d9da092945a019cfdf44a0afdf64397e1caacd0bb2f0d751c7cfcbc",
+            "run": "a15faccf07dfb1311236ab2c3d43377561867bd6d191e63ee5efbceb3c77fc14",
+            "control_dps": 1163.065658528838,
+            "dps": 1110.1310136883571,
+            "delta_dps": -52.934644840481134,
+            "ci95_halfwidth_dps": 1.1155275687924748,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "a15faccf07dfb1311236ab2c3d43377561867bd6d191e63ee5efbceb3c77fc14",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 840,
+          "white": {
+            "blocks": 0,
+            "casts": 178804,
+            "crits": 92064,
+            "dodges": 11544,
+            "glances": 71586,
+            "hits": 0,
+            "misses": 3610,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 0,
+            "casts": 50945,
+            "crits": 43483,
+            "dodges": 3270,
+            "glances": 0,
+            "hits": 3133,
+            "misses": 1059,
+            "parries": 0
+          },
+          "dps": 1160.0408802869345,
+          "cp": {
+            "gained": 61.133,
+            "spent": 59.61,
+            "wasted": 3.638
+          },
+          "comparison": {
+            "control_run": "d7fcd6c3f6e022913b2c502fee639247f5537551ad6041024f7b5025041dd852",
+            "run": "fee607b4029b383749110828618cb8d7a5d2feba53357d9839f68fc157f8c819",
+            "control_dps": 1221.1249280483303,
+            "dps": 1160.0408802869345,
+            "delta_dps": -61.084047761396434,
+            "ci95_halfwidth_dps": 1.0206490705250812,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "fee607b4029b383749110828618cb8d7a5d2feba53357d9839f68fc157f8c819",
+          "iterations": 1000
+        }
+      ]
+    },
+    {
+      "facing": "front",
+      "context": "current",
+      "variant": "standard",
+      "normal_hit_extinction_bracket": {
+        "white": [
+          0,
+          140
+        ],
+        "yellow": [
+          840,
+          980
+        ]
+      },
+      "points": [
+        {
+          "added_crit_rating": 0,
+          "white": {
+            "blocks": 8871,
+            "casts": 178021,
+            "crits": 57315,
+            "dodges": 11502,
+            "glances": 71245,
+            "hits": 362,
+            "misses": 3590,
+            "parries": 25136
+          },
+          "yellow": {
+            "blocks": 2851,
+            "casts": 56581,
+            "crits": 13853,
+            "dodges": 3796,
+            "glances": 0,
+            "hits": 27199,
+            "misses": 1156,
+            "parries": 7726
+          },
+          "dps": 717.1238577741515,
+          "cp": {
+            "gained": 70.28699999999999,
+            "spent": 68.619,
+            "wasted": 9.709
+          },
+          "comparison": {
+            "control_run": "c317c6ef43221cab944abd13706fb1b649dac3ba0256ffa865eee37557599afa",
+            "run": "c317c6ef43221cab944abd13706fb1b649dac3ba0256ffa865eee37557599afa",
+            "control_dps": 717.1238577741515,
+            "dps": 717.1238577741515,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "c317c6ef43221cab944abd13706fb1b649dac3ba0256ffa865eee37557599afa",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 140,
+          "white": {
+            "blocks": 8953,
+            "casts": 178021,
+            "crits": 57625,
+            "dodges": 11546,
+            "glances": 71246,
+            "hits": 0,
+            "misses": 3575,
+            "parries": 25076
+          },
+          "yellow": {
+            "blocks": 2761,
+            "casts": 55690,
+            "crits": 17733,
+            "dodges": 3664,
+            "glances": 0,
+            "hits": 22664,
+            "misses": 1131,
+            "parries": 7737
+          },
+          "dps": 769.3614816325769,
+          "cp": {
+            "gained": 73.63900000000001,
+            "spent": 72.03999999999999,
+            "wasted": 11.127
+          },
+          "comparison": {
+            "control_run": "01f62deefdb5d44691fef8a1e639014174ea2168dc62dae6e083400c4f213213",
+            "run": "01f62deefdb5d44691fef8a1e639014174ea2168dc62dae6e083400c4f213213",
+            "control_dps": 769.3614816325769,
+            "dps": 769.3614816325769,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "01f62deefdb5d44691fef8a1e639014174ea2168dc62dae6e083400c4f213213",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 280,
+          "white": {
+            "blocks": 8820,
+            "casts": 178021,
+            "crits": 57874,
+            "dodges": 11539,
+            "glances": 71035,
+            "hits": 0,
+            "misses": 3609,
+            "parries": 25144
+          },
+          "yellow": {
+            "blocks": 2709,
+            "casts": 54855,
+            "crits": 21444,
+            "dodges": 3658,
+            "glances": 0,
+            "hits": 18321,
+            "misses": 1126,
+            "parries": 7597
+          },
+          "dps": 822.6606095015507,
+          "cp": {
+            "gained": 76.998,
+            "spent": 75.467,
+            "wasted": 12.462
+          },
+          "comparison": {
+            "control_run": "ac9a8f45030dd45d7003c1dab31336ddddbf84be7de6bed21445962a7fde6350",
+            "run": "ac9a8f45030dd45d7003c1dab31336ddddbf84be7de6bed21445962a7fde6350",
+            "control_dps": 822.6606095015507,
+            "dps": 822.6606095015507,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "ac9a8f45030dd45d7003c1dab31336ddddbf84be7de6bed21445962a7fde6350",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 420,
+          "white": {
+            "blocks": 8955,
+            "casts": 178033,
+            "crits": 57694,
+            "dodges": 11521,
+            "glances": 71244,
+            "hits": 0,
+            "misses": 3600,
+            "parries": 25019
+          },
+          "yellow": {
+            "blocks": 2646,
+            "casts": 53855,
+            "crits": 25082,
+            "dodges": 3564,
+            "glances": 0,
+            "hits": 14026,
+            "misses": 1112,
+            "parries": 7425
+          },
+          "dps": 876.4089778375763,
+          "cp": {
+            "gained": 80.268,
+            "spent": 78.689,
+            "wasted": 13.835
+          },
+          "comparison": {
+            "control_run": "27d6f9108128cca22e515384a94ed133cd6f72ecd94f074132f885adc5b3da92",
+            "run": "27d6f9108128cca22e515384a94ed133cd6f72ecd94f074132f885adc5b3da92",
+            "control_dps": 876.4089778375763,
+            "dps": 876.4089778375763,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "27d6f9108128cca22e515384a94ed133cd6f72ecd94f074132f885adc5b3da92",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 560,
+          "white": {
+            "blocks": 8981,
+            "casts": 178033,
+            "crits": 57805,
+            "dodges": 11588,
+            "glances": 70964,
+            "hits": 0,
+            "misses": 3625,
+            "parries": 25070
+          },
+          "yellow": {
+            "blocks": 2618,
+            "casts": 52892,
+            "crits": 28391,
+            "dodges": 3462,
+            "glances": 0,
+            "hits": 10018,
+            "misses": 1067,
+            "parries": 7336
+          },
+          "dps": 930.9929884912748,
+          "cp": {
+            "gained": 83.24700000000001,
+            "spent": 81.763,
+            "wasted": 15.131999999999998
+          },
+          "comparison": {
+            "control_run": "8be0598849ebdb2d3bcbdbe0bb445714e80c38c6505be2b2ae65bb1440bac9ce",
+            "run": "8be0598849ebdb2d3bcbdbe0bb445714e80c38c6505be2b2ae65bb1440bac9ce",
+            "control_dps": 930.9929884912748,
+            "dps": 930.9929884912748,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "8be0598849ebdb2d3bcbdbe0bb445714e80c38c6505be2b2ae65bb1440bac9ce",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 700,
+          "white": {
+            "blocks": 8996,
+            "casts": 178048,
+            "crits": 57851,
+            "dodges": 11574,
+            "glances": 71069,
+            "hits": 0,
+            "misses": 3647,
+            "parries": 24911
+          },
+          "yellow": {
+            "blocks": 2601,
+            "casts": 51939,
+            "crits": 31620,
+            "dodges": 3373,
+            "glances": 0,
+            "hits": 6029,
+            "misses": 1055,
+            "parries": 7261
+          },
+          "dps": 986.536121570405,
+          "cp": {
+            "gained": 86.37,
+            "spent": 84.875,
+            "wasted": 16.226
+          },
+          "comparison": {
+            "control_run": "904295a3c39925ca85ce51349ded9cb85034ed2e981dffaf56630bddc54a8690",
+            "run": "904295a3c39925ca85ce51349ded9cb85034ed2e981dffaf56630bddc54a8690",
+            "control_dps": 986.536121570405,
+            "dps": 986.536121570405,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "904295a3c39925ca85ce51349ded9cb85034ed2e981dffaf56630bddc54a8690",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 840,
+          "white": {
+            "blocks": 8840,
+            "casts": 178048,
+            "crits": 57917,
+            "dodges": 11546,
+            "glances": 71127,
+            "hits": 0,
+            "misses": 3644,
+            "parries": 24974
+          },
+          "yellow": {
+            "blocks": 2564,
+            "casts": 51029,
+            "crits": 34433,
+            "dodges": 3365,
+            "glances": 0,
+            "hits": 2532,
+            "misses": 1013,
+            "parries": 7122
+          },
+          "dps": 1039.1518278102872,
+          "cp": {
+            "gained": 89.16499999999999,
+            "spent": 87.66900000000001,
+            "wasted": 16.982
+          },
+          "comparison": {
+            "control_run": "2c730db38c85639554fb0cee93b6e70fcc4767fbbfb7bbb188ba5d9682982d27",
+            "run": "2c730db38c85639554fb0cee93b6e70fcc4767fbbfb7bbb188ba5d9682982d27",
+            "control_dps": 1039.1518278102872,
+            "dps": 1039.1518278102872,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "2c730db38c85639554fb0cee93b6e70fcc4767fbbfb7bbb188ba5d9682982d27",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 980,
+          "white": {
+            "blocks": 8876,
+            "casts": 178054,
+            "crits": 58016,
+            "dodges": 11484,
+            "glances": 71092,
+            "hits": 0,
+            "misses": 3674,
+            "parries": 24912
+          },
+          "yellow": {
+            "blocks": 2497,
+            "casts": 50375,
+            "crits": 36463,
+            "dodges": 3366,
+            "glances": 0,
+            "hits": 0,
+            "misses": 1010,
+            "parries": 7039
+          },
+          "dps": 1077.0376506001521,
+          "cp": {
+            "gained": 90.861,
+            "spent": 89.426,
+            "wasted": 17.917
+          },
+          "comparison": {
+            "control_run": "d318ec4e7d907e38080604c1b3c1fb0f62926ac97740f27303eb3893e8d02ec6",
+            "run": "d318ec4e7d907e38080604c1b3c1fb0f62926ac97740f27303eb3893e8d02ec6",
+            "control_dps": 1077.0376506001521,
+            "dps": 1077.0376506001521,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "d318ec4e7d907e38080604c1b3c1fb0f62926ac97740f27303eb3893e8d02ec6",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1120,
+          "white": {
+            "blocks": 8876,
+            "casts": 178054,
+            "crits": 58016,
+            "dodges": 11484,
+            "glances": 71092,
+            "hits": 0,
+            "misses": 3674,
+            "parries": 24912
+          },
+          "yellow": {
+            "blocks": 2497,
+            "casts": 50375,
+            "crits": 36463,
+            "dodges": 3366,
+            "glances": 0,
+            "hits": 0,
+            "misses": 1010,
+            "parries": 7039
+          },
+          "dps": 1077.0943656909362,
+          "cp": {
+            "gained": 90.861,
+            "spent": 89.426,
+            "wasted": 17.917
+          },
+          "comparison": {
+            "control_run": "0efd9a4597f2ce7ffe046a44859150f0baaec1afa19af15bd91586ff883a40d8",
+            "run": "0efd9a4597f2ce7ffe046a44859150f0baaec1afa19af15bd91586ff883a40d8",
+            "control_dps": 1077.0943656909362,
+            "dps": 1077.0943656909362,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "0efd9a4597f2ce7ffe046a44859150f0baaec1afa19af15bd91586ff883a40d8",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1260,
+          "white": {
+            "blocks": 8876,
+            "casts": 178054,
+            "crits": 58016,
+            "dodges": 11484,
+            "glances": 71092,
+            "hits": 0,
+            "misses": 3674,
+            "parries": 24912
+          },
+          "yellow": {
+            "blocks": 2497,
+            "casts": 50375,
+            "crits": 36463,
+            "dodges": 3366,
+            "glances": 0,
+            "hits": 0,
+            "misses": 1010,
+            "parries": 7039
+          },
+          "dps": 1077.0943656909362,
+          "cp": {
+            "gained": 90.861,
+            "spent": 89.426,
+            "wasted": 17.917
+          },
+          "comparison": {
+            "control_run": "d659f92173a4528040d56e3d5aaf80bebc8b71bf18765b1a19da6b4406fd7408",
+            "run": "d659f92173a4528040d56e3d5aaf80bebc8b71bf18765b1a19da6b4406fd7408",
+            "control_dps": 1077.0943656909362,
+            "dps": 1077.0943656909362,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "d659f92173a4528040d56e3d5aaf80bebc8b71bf18765b1a19da6b4406fd7408",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1400,
+          "white": {
+            "blocks": 8876,
+            "casts": 178054,
+            "crits": 58016,
+            "dodges": 11484,
+            "glances": 71092,
+            "hits": 0,
+            "misses": 3674,
+            "parries": 24912
+          },
+          "yellow": {
+            "blocks": 2497,
+            "casts": 50375,
+            "crits": 36463,
+            "dodges": 3366,
+            "glances": 0,
+            "hits": 0,
+            "misses": 1010,
+            "parries": 7039
+          },
+          "dps": 1077.0943656909362,
+          "cp": {
+            "gained": 90.861,
+            "spent": 89.426,
+            "wasted": 17.917
+          },
+          "comparison": {
+            "control_run": "14b99de9b9f299a98e70f3156e3305b1f41fc772b9a3fb17a894e3a207f2ea21",
+            "run": "14b99de9b9f299a98e70f3156e3305b1f41fc772b9a3fb17a894e3a207f2ea21",
+            "control_dps": 1077.0943656909362,
+            "dps": 1077.0943656909362,
+            "delta_dps": 0.0,
+            "ci95_halfwidth_dps": 0.0,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "14b99de9b9f299a98e70f3156e3305b1f41fc772b9a3fb17a894e3a207f2ea21",
+          "iterations": 1000
+        }
+      ]
+    },
+    {
+      "facing": "front",
+      "context": "hit-exp",
+      "variant": "standard",
+      "normal_hit_extinction_bracket": {
+        "white": [
+          280,
+          420
+        ],
+        "yellow": [
+          840,
+          980
+        ]
+      },
+      "points": [
+        {
+          "added_crit_rating": 0,
+          "white": {
+            "blocks": 8884,
+            "casts": 180277,
+            "crits": 60521,
+            "dodges": 0,
+            "glances": 72322,
+            "hits": 38550,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 2422,
+            "casts": 48402,
+            "crits": 15593,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 30387,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 824.3280360174983,
+          "cp": {
+            "gained": 77.25800000000001,
+            "spent": 75.773,
+            "wasted": 9.552
+          },
+          "comparison": {
+            "control_run": "c317c6ef43221cab944abd13706fb1b649dac3ba0256ffa865eee37557599afa",
+            "run": "4435607c7bb9fbddeced98dc8d917984ea1fb92000b4603a861e030dd6c7ee26",
+            "control_dps": 717.1238577741515,
+            "dps": 824.3280360174983,
+            "delta_dps": 107.20417824334687,
+            "ci95_halfwidth_dps": 1.4223274363766276,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "4435607c7bb9fbddeced98dc8d917984ea1fb92000b4603a861e030dd6c7ee26",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 140,
+          "white": {
+            "blocks": 8970,
+            "casts": 180289,
+            "crits": 78536,
+            "dodges": 0,
+            "glances": 72061,
+            "hits": 20722,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 2404,
+            "casts": 47518,
+            "crits": 19852,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 25262,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 900.4019867492243,
+          "cp": {
+            "gained": 81.34700000000001,
+            "spent": 79.947,
+            "wasted": 10.650999999999998
+          },
+          "comparison": {
+            "control_run": "01f62deefdb5d44691fef8a1e639014174ea2168dc62dae6e083400c4f213213",
+            "run": "9e988cdd442f41dbf74c27d96e5df87be0fd0b683f2a6cade1afeedb8ae7ac61",
+            "control_dps": 769.3614816325769,
+            "dps": 900.4019867492243,
+            "delta_dps": 131.04050511664713,
+            "ci95_halfwidth_dps": 1.522952426471383,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "9e988cdd442f41dbf74c27d96e5df87be0fd0b683f2a6cade1afeedb8ae7ac61",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 280,
+          "white": {
+            "blocks": 8972,
+            "casts": 180298,
+            "crits": 94633,
+            "dodges": 0,
+            "glances": 72320,
+            "hits": 4373,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 2364,
+            "casts": 46872,
+            "crits": 24128,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 20380,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 975.181870097871,
+          "cp": {
+            "gained": 85.052,
+            "spent": 83.61,
+            "wasted": 12.284
+          },
+          "comparison": {
+            "control_run": "ac9a8f45030dd45d7003c1dab31336ddddbf84be7de6bed21445962a7fde6350",
+            "run": "6045ed4c770313002ec6849a3b29bcb722ede3f0fbae894fa666487e8234efca",
+            "control_dps": 822.6606095015507,
+            "dps": 975.181870097871,
+            "delta_dps": 152.5212605963205,
+            "ci95_halfwidth_dps": 1.6325237556596042,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "6045ed4c770313002ec6849a3b29bcb722ede3f0fbae894fa666487e8234efca",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 420,
+          "white": {
+            "blocks": 8889,
+            "casts": 180331,
+            "crits": 99042,
+            "dodges": 0,
+            "glances": 72400,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 2333,
+            "casts": 46133,
+            "crits": 28099,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 15701,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1040.0528472439946,
+          "cp": {
+            "gained": 88.81,
+            "spent": 87.328,
+            "wasted": 13.527000000000001
+          },
+          "comparison": {
+            "control_run": "27d6f9108128cca22e515384a94ed133cd6f72ecd94f074132f885adc5b3da92",
+            "run": "d9f4cb7d2407cbd779f27fd38250b0907446150c15b7e73b7aba27d11c2d3f04",
+            "control_dps": 876.4089778375763,
+            "dps": 1040.0528472439946,
+            "delta_dps": 163.64386940641836,
+            "ci95_halfwidth_dps": 1.7189792713267904,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "d9f4cb7d2407cbd779f27fd38250b0907446150c15b7e73b7aba27d11c2d3f04",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 560,
+          "white": {
+            "blocks": 8878,
+            "casts": 180355,
+            "crits": 99152,
+            "dodges": 0,
+            "glances": 72325,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 2268,
+            "casts": 45577,
+            "crits": 32086,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 11223,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1100.7418243067382,
+          "cp": {
+            "gained": 91.76200000000001,
+            "spent": 90.243,
+            "wasted": 15.790000000000001
+          },
+          "comparison": {
+            "control_run": "8be0598849ebdb2d3bcbdbe0bb445714e80c38c6505be2b2ae65bb1440bac9ce",
+            "run": "efd721445054e3bbdca43a37a31d5f385a5f92a91b23761fcc16f421c6ad6b4e",
+            "control_dps": 930.9929884912748,
+            "dps": 1100.7418243067382,
+            "delta_dps": 169.7488358154634,
+            "ci95_halfwidth_dps": 1.7410458075145323,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "efd721445054e3bbdca43a37a31d5f385a5f92a91b23761fcc16f421c6ad6b4e",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 700,
+          "white": {
+            "blocks": 9011,
+            "casts": 180406,
+            "crits": 98939,
+            "dodges": 0,
+            "glances": 72456,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 2274,
+            "casts": 44872,
+            "crits": 35935,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 6663,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1162.5721576325593,
+          "cp": {
+            "gained": 94.592,
+            "spent": 93.161,
+            "wasted": 17.96
+          },
+          "comparison": {
+            "control_run": "904295a3c39925ca85ce51349ded9cb85034ed2e981dffaf56630bddc54a8690",
+            "run": "923cbc674f7abdebb6b4ba589048fb6f1e41a442473a8701186c8f1321457ef1",
+            "control_dps": 986.536121570405,
+            "dps": 1162.5721576325593,
+            "delta_dps": 176.03603606215395,
+            "ci95_halfwidth_dps": 1.7778630132886268,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "923cbc674f7abdebb6b4ba589048fb6f1e41a442473a8701186c8f1321457ef1",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 840,
+          "white": {
+            "blocks": 8910,
+            "casts": 180442,
+            "crits": 99093,
+            "dodges": 0,
+            "glances": 72439,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 2279,
+            "casts": 44155,
+            "crits": 39035,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 2841,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1221.3410201031454,
+          "cp": {
+            "gained": 97.387,
+            "spent": 96.02799999999999,
+            "wasted": 19.246
+          },
+          "comparison": {
+            "control_run": "2c730db38c85639554fb0cee93b6e70fcc4767fbbfb7bbb188ba5d9682982d27",
+            "run": "5efd0979702f6b9ececcb557102695e327545faf7656e8a09b166cc088e4e6c2",
+            "control_dps": 1039.1518278102872,
+            "dps": 1221.3410201031454,
+            "delta_dps": 182.18919229285746,
+            "ci95_halfwidth_dps": 1.613845114105506,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "5efd0979702f6b9ececcb557102695e327545faf7656e8a09b166cc088e4e6c2",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 980,
+          "white": {
+            "blocks": 9003,
+            "casts": 180469,
+            "crits": 99063,
+            "dodges": 0,
+            "glances": 72403,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 2181,
+            "casts": 43626,
+            "crits": 41445,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1264.9018329376577,
+          "cp": {
+            "gained": 99.143,
+            "spent": 97.81299999999999,
+            "wasted": 20.617
+          },
+          "comparison": {
+            "control_run": "d318ec4e7d907e38080604c1b3c1fb0f62926ac97740f27303eb3893e8d02ec6",
+            "run": "90cf09d359f6d4a015cb259bae22ea63321fa68f18092372d036cdc5b0cdff2b",
+            "control_dps": 1077.0376506001521,
+            "dps": 1264.9018329376577,
+            "delta_dps": 187.8641823375054,
+            "ci95_halfwidth_dps": 1.5618945668145483,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "90cf09d359f6d4a015cb259bae22ea63321fa68f18092372d036cdc5b0cdff2b",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1120,
+          "white": {
+            "blocks": 9003,
+            "casts": 180469,
+            "crits": 99063,
+            "dodges": 0,
+            "glances": 72403,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 2181,
+            "casts": 43626,
+            "crits": 41445,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1264.9153336623822,
+          "cp": {
+            "gained": 99.143,
+            "spent": 97.81299999999999,
+            "wasted": 20.617
+          },
+          "comparison": {
+            "control_run": "0efd9a4597f2ce7ffe046a44859150f0baaec1afa19af15bd91586ff883a40d8",
+            "run": "d9d55675835bc1e4cfdc6ce0cc5f865f3276a861b6f547e148a6418f7c5939b0",
+            "control_dps": 1077.0943656909362,
+            "dps": 1264.9153336623822,
+            "delta_dps": 187.8209679714463,
+            "ci95_halfwidth_dps": 1.5616438598410174,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "d9d55675835bc1e4cfdc6ce0cc5f865f3276a861b6f547e148a6418f7c5939b0",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1260,
+          "white": {
+            "blocks": 9003,
+            "casts": 180469,
+            "crits": 99063,
+            "dodges": 0,
+            "glances": 72403,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 2181,
+            "casts": 43626,
+            "crits": 41445,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1264.9153336623822,
+          "cp": {
+            "gained": 99.143,
+            "spent": 97.81299999999999,
+            "wasted": 20.617
+          },
+          "comparison": {
+            "control_run": "d659f92173a4528040d56e3d5aaf80bebc8b71bf18765b1a19da6b4406fd7408",
+            "run": "747ece778a427b571abe36acf38fdea3f2316e9926cc13811eabe00ebb43513e",
+            "control_dps": 1077.0943656909362,
+            "dps": 1264.9153336623822,
+            "delta_dps": 187.8209679714463,
+            "ci95_halfwidth_dps": 1.5616438598410174,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "747ece778a427b571abe36acf38fdea3f2316e9926cc13811eabe00ebb43513e",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1400,
+          "white": {
+            "blocks": 9003,
+            "casts": 180469,
+            "crits": 99063,
+            "dodges": 0,
+            "glances": 72403,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "yellow": {
+            "blocks": 2181,
+            "casts": 43626,
+            "crits": 41445,
+            "dodges": 0,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 0
+          },
+          "dps": 1264.9153336623822,
+          "cp": {
+            "gained": 99.143,
+            "spent": 97.81299999999999,
+            "wasted": 20.617
+          },
+          "comparison": {
+            "control_run": "14b99de9b9f299a98e70f3156e3305b1f41fc772b9a3fb17a894e3a207f2ea21",
+            "run": "b0b51a86984be9d0e112d3c55a3d9dc3d48393bb3c1644de9e7b0dc20f531031",
+            "control_dps": 1077.0943656909362,
+            "dps": 1264.9153336623822,
+            "delta_dps": 187.8209679714463,
+            "ci95_halfwidth_dps": 1.5616438598410174,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "b0b51a86984be9d0e112d3c55a3d9dc3d48393bb3c1644de9e7b0dc20f531031",
+          "iterations": 1000
+        }
+      ]
+    },
+    {
+      "facing": "front",
+      "context": "skill+10",
+      "variant": "standard",
+      "normal_hit_extinction_bracket": {
+        "white": [
+          0,
+          140
+        ],
+        "yellow": [
+          840,
+          980
+        ]
+      },
+      "points": [
+        {
+          "added_crit_rating": 0,
+          "white": {
+            "blocks": 8954,
+            "casts": 178039,
+            "crits": 58288,
+            "dodges": 9826,
+            "glances": 70876,
+            "hits": 5147,
+            "misses": 25,
+            "parries": 24923
+          },
+          "yellow": {
+            "blocks": 2853,
+            "casts": 55378,
+            "crits": 14168,
+            "dodges": 3058,
+            "glances": 0,
+            "hits": 27548,
+            "misses": 0,
+            "parries": 7751
+          },
+          "dps": 751.8500164378918,
+          "cp": {
+            "gained": 70.971,
+            "spent": 69.407,
+            "wasted": 10.023
+          },
+          "comparison": {
+            "control_run": "c317c6ef43221cab944abd13706fb1b649dac3ba0256ffa865eee37557599afa",
+            "run": "21d7a3f2a62a218eccba73142277ee361d350acaf8486fee3e7e3ef4f9997d3a",
+            "control_dps": 717.1238577741515,
+            "dps": 751.8500164378918,
+            "delta_dps": 34.72615866374056,
+            "ci95_halfwidth_dps": 1.0430919481184717,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "21d7a3f2a62a218eccba73142277ee361d350acaf8486fee3e7e3ef4f9997d3a",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 140,
+          "white": {
+            "blocks": 8899,
+            "casts": 178054,
+            "crits": 63316,
+            "dodges": 9834,
+            "glances": 71083,
+            "hits": 0,
+            "misses": 21,
+            "parries": 24901
+          },
+          "yellow": {
+            "blocks": 2724,
+            "casts": 54567,
+            "crits": 18091,
+            "dodges": 3025,
+            "glances": 0,
+            "hits": 23068,
+            "misses": 0,
+            "parries": 7659
+          },
+          "dps": 808.8480709692274,
+          "cp": {
+            "gained": 74.46900000000001,
+            "spent": 72.985,
+            "wasted": 11.446
+          },
+          "comparison": {
+            "control_run": "01f62deefdb5d44691fef8a1e639014174ea2168dc62dae6e083400c4f213213",
+            "run": "b2f82d66cff782968eb82424f1ca5649dfc3b096e0bc6b342e1ff3332c2f0b89",
+            "control_dps": 769.3614816325769,
+            "dps": 808.8480709692274,
+            "delta_dps": 39.48658933665028,
+            "ci95_halfwidth_dps": 1.1681757582784529,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "b2f82d66cff782968eb82424f1ca5649dfc3b096e0bc6b342e1ff3332c2f0b89",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 280,
+          "white": {
+            "blocks": 8848,
+            "casts": 178051,
+            "crits": 63264,
+            "dodges": 9769,
+            "glances": 71229,
+            "hits": 0,
+            "misses": 16,
+            "parries": 24925
+          },
+          "yellow": {
+            "blocks": 2748,
+            "casts": 53641,
+            "crits": 21961,
+            "dodges": 3032,
+            "glances": 0,
+            "hits": 18432,
+            "misses": 0,
+            "parries": 7468
+          },
+          "dps": 862.4624409900779,
+          "cp": {
+            "gained": 78.107,
+            "spent": 76.525,
+            "wasted": 12.519
+          },
+          "comparison": {
+            "control_run": "ac9a8f45030dd45d7003c1dab31336ddddbf84be7de6bed21445962a7fde6350",
+            "run": "b918029ad69c229cad1dc1f06e1bf04cf2aac0481758a39d2c19b83eb4df6222",
+            "control_dps": 822.6606095015507,
+            "dps": 862.4624409900779,
+            "delta_dps": 39.80183148852738,
+            "ci95_halfwidth_dps": 1.2209828677985874,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "b918029ad69c229cad1dc1f06e1bf04cf2aac0481758a39d2c19b83eb4df6222",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 420,
+          "white": {
+            "blocks": 8909,
+            "casts": 178075,
+            "crits": 63334,
+            "dodges": 9887,
+            "glances": 71022,
+            "hits": 0,
+            "misses": 16,
+            "parries": 24907
+          },
+          "yellow": {
+            "blocks": 2713,
+            "casts": 52750,
+            "crits": 25450,
+            "dodges": 2927,
+            "glances": 0,
+            "hits": 14226,
+            "misses": 0,
+            "parries": 7434
+          },
+          "dps": 918.8310211334651,
+          "cp": {
+            "gained": 81.545,
+            "spent": 80.014,
+            "wasted": 13.700999999999999
+          },
+          "comparison": {
+            "control_run": "27d6f9108128cca22e515384a94ed133cd6f72ecd94f074132f885adc5b3da92",
+            "run": "b0af53d42c935b7856bf8394af9d0b0dbcbd640caaaca9868a1ef31fea6bec73",
+            "control_dps": 876.4089778375763,
+            "dps": 918.8310211334651,
+            "delta_dps": 42.42204329588866,
+            "ci95_halfwidth_dps": 1.362389784519754,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "b0af53d42c935b7856bf8394af9d0b0dbcbd640caaaca9868a1ef31fea6bec73",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 560,
+          "white": {
+            "blocks": 8914,
+            "casts": 178090,
+            "crits": 63201,
+            "dodges": 9849,
+            "glances": 71116,
+            "hits": 0,
+            "misses": 12,
+            "parries": 24998
+          },
+          "yellow": {
+            "blocks": 2633,
+            "casts": 51715,
+            "crits": 28884,
+            "dodges": 2919,
+            "glances": 0,
+            "hits": 10208,
+            "misses": 0,
+            "parries": 7071
+          },
+          "dps": 973.8725161295251,
+          "cp": {
+            "gained": 84.66000000000001,
+            "spent": 83.125,
+            "wasted": 14.988
+          },
+          "comparison": {
+            "control_run": "8be0598849ebdb2d3bcbdbe0bb445714e80c38c6505be2b2ae65bb1440bac9ce",
+            "run": "74011f55ff8ca8ed719b3770d0ad0a3758610cdcf601d68f9d085b9971f053b1",
+            "control_dps": 930.9929884912748,
+            "dps": 973.8725161295251,
+            "delta_dps": 42.8795276382508,
+            "ci95_halfwidth_dps": 1.3986165005862579,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "74011f55ff8ca8ed719b3770d0ad0a3758610cdcf601d68f9d085b9971f053b1",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 700,
+          "white": {
+            "blocks": 8896,
+            "casts": 178093,
+            "crits": 63331,
+            "dodges": 9809,
+            "glances": 71283,
+            "hits": 0,
+            "misses": 15,
+            "parries": 24759
+          },
+          "yellow": {
+            "blocks": 2551,
+            "casts": 50825,
+            "crits": 32259,
+            "dodges": 2814,
+            "glances": 0,
+            "hits": 6111,
+            "misses": 0,
+            "parries": 7090
+          },
+          "dps": 1029.8240437849872,
+          "cp": {
+            "gained": 87.562,
+            "spent": 86.01599999999999,
+            "wasted": 16.479000000000003
+          },
+          "comparison": {
+            "control_run": "904295a3c39925ca85ce51349ded9cb85034ed2e981dffaf56630bddc54a8690",
+            "run": "5a8332c8c51564b1b887744687ef083cd1e6d6c929ac34ff4aa2d7df16535086",
+            "control_dps": 986.536121570405,
+            "dps": 1029.8240437849872,
+            "delta_dps": 43.28792221458204,
+            "ci95_halfwidth_dps": 1.411830773456763,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "5a8332c8c51564b1b887744687ef083cd1e6d6c929ac34ff4aa2d7df16535086",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 840,
+          "white": {
+            "blocks": 8935,
+            "casts": 178114,
+            "crits": 63293,
+            "dodges": 9841,
+            "glances": 71105,
+            "hits": 0,
+            "misses": 17,
+            "parries": 24923
+          },
+          "yellow": {
+            "blocks": 2521,
+            "casts": 49986,
+            "crits": 35156,
+            "dodges": 2800,
+            "glances": 0,
+            "hits": 2546,
+            "misses": 0,
+            "parries": 6963
+          },
+          "dps": 1083.3031593870255,
+          "cp": {
+            "gained": 90.39099999999999,
+            "spent": 88.878,
+            "wasted": 17.424000000000003
+          },
+          "comparison": {
+            "control_run": "2c730db38c85639554fb0cee93b6e70fcc4767fbbfb7bbb188ba5d9682982d27",
+            "run": "ff5364a09c4b5c576f4e4bca07a0fe9d7e47a9870203652f64ac69856a279fec",
+            "control_dps": 1039.1518278102872,
+            "dps": 1083.3031593870255,
+            "delta_dps": 44.1513315767386,
+            "ci95_halfwidth_dps": 1.4027614778189417,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "ff5364a09c4b5c576f4e4bca07a0fe9d7e47a9870203652f64ac69856a279fec",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 980,
+          "white": {
+            "blocks": 8948,
+            "casts": 178135,
+            "crits": 63296,
+            "dodges": 9824,
+            "glances": 71226,
+            "hits": 0,
+            "misses": 17,
+            "parries": 24824
+          },
+          "yellow": {
+            "blocks": 2504,
+            "casts": 49246,
+            "crits": 37123,
+            "dodges": 2707,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 6912
+          },
+          "dps": 1122.0446059628782,
+          "cp": {
+            "gained": 92.21700000000001,
+            "spent": 90.84700000000001,
+            "wasted": 18.061
+          },
+          "comparison": {
+            "control_run": "d318ec4e7d907e38080604c1b3c1fb0f62926ac97740f27303eb3893e8d02ec6",
+            "run": "c480e7f5db062af4ab88eae5d2e2aa653596ea22b135057a7873865e4add01ac",
+            "control_dps": 1077.0376506001521,
+            "dps": 1122.0446059628782,
+            "delta_dps": 45.00695536272622,
+            "ci95_halfwidth_dps": 1.3114179264461816,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "c480e7f5db062af4ab88eae5d2e2aa653596ea22b135057a7873865e4add01ac",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1120,
+          "white": {
+            "blocks": 8948,
+            "casts": 178135,
+            "crits": 63296,
+            "dodges": 9824,
+            "glances": 71226,
+            "hits": 0,
+            "misses": 17,
+            "parries": 24824
+          },
+          "yellow": {
+            "blocks": 2504,
+            "casts": 49246,
+            "crits": 37123,
+            "dodges": 2707,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 6912
+          },
+          "dps": 1122.1044627822446,
+          "cp": {
+            "gained": 92.21700000000001,
+            "spent": 90.84700000000001,
+            "wasted": 18.061
+          },
+          "comparison": {
+            "control_run": "0efd9a4597f2ce7ffe046a44859150f0baaec1afa19af15bd91586ff883a40d8",
+            "run": "fd3b35db73b9fba20981a6098e92f8e71040a7377c70cb4b8e9737db7f9ed6d0",
+            "control_dps": 1077.0943656909362,
+            "dps": 1122.1044627822446,
+            "delta_dps": 45.010097091308396,
+            "ci95_halfwidth_dps": 1.3103517172241845,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "fd3b35db73b9fba20981a6098e92f8e71040a7377c70cb4b8e9737db7f9ed6d0",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1260,
+          "white": {
+            "blocks": 8948,
+            "casts": 178135,
+            "crits": 63296,
+            "dodges": 9824,
+            "glances": 71226,
+            "hits": 0,
+            "misses": 17,
+            "parries": 24824
+          },
+          "yellow": {
+            "blocks": 2504,
+            "casts": 49246,
+            "crits": 37123,
+            "dodges": 2707,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 6912
+          },
+          "dps": 1122.1044627822446,
+          "cp": {
+            "gained": 92.21700000000001,
+            "spent": 90.84700000000001,
+            "wasted": 18.061
+          },
+          "comparison": {
+            "control_run": "d659f92173a4528040d56e3d5aaf80bebc8b71bf18765b1a19da6b4406fd7408",
+            "run": "29ba5d9246be0828ee2c6eb3d8393838c9e80e4c6b6ddda9f9d1cf798c12d445",
+            "control_dps": 1077.0943656909362,
+            "dps": 1122.1044627822446,
+            "delta_dps": 45.010097091308396,
+            "ci95_halfwidth_dps": 1.3103517172241845,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "29ba5d9246be0828ee2c6eb3d8393838c9e80e4c6b6ddda9f9d1cf798c12d445",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 1400,
+          "white": {
+            "blocks": 8948,
+            "casts": 178135,
+            "crits": 63296,
+            "dodges": 9824,
+            "glances": 71226,
+            "hits": 0,
+            "misses": 17,
+            "parries": 24824
+          },
+          "yellow": {
+            "blocks": 2504,
+            "casts": 49246,
+            "crits": 37123,
+            "dodges": 2707,
+            "glances": 0,
+            "hits": 0,
+            "misses": 0,
+            "parries": 6912
+          },
+          "dps": 1122.1044627822446,
+          "cp": {
+            "gained": 92.21700000000001,
+            "spent": 90.84700000000001,
+            "wasted": 18.061
+          },
+          "comparison": {
+            "control_run": "14b99de9b9f299a98e70f3156e3305b1f41fc772b9a3fb17a894e3a207f2ea21",
+            "run": "033fc3e1282fc2eaf8f10d126f893767ae18610f5a4285058fdc8b6bfb2bd8ef",
+            "control_dps": 1077.0943656909362,
+            "dps": 1122.1044627822446,
+            "delta_dps": 45.010097091308396,
+            "ci95_halfwidth_dps": 1.3103517172241845,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "033fc3e1282fc2eaf8f10d126f893767ae18610f5a4285058fdc8b6bfb2bd8ef",
+          "iterations": 1000
+        }
+      ]
+    },
+    {
+      "facing": "front",
+      "context": "current",
+      "variant": "no-elune",
+      "normal_hit_extinction_bracket": {
+        "white": [
+          0,
+          140
+        ],
+        "yellow": null
+      },
+      "points": [
+        {
+          "added_crit_rating": 0,
+          "white": {
+            "hits": 355,
+            "crits": 57223,
+            "misses": 3555,
+            "dodges": 11444,
+            "parries": 25169,
+            "blocks": 8969,
+            "glances": 71303,
+            "casts": 178018
+          },
+          "yellow": {
+            "hits": 27621,
+            "crits": 13632,
+            "misses": 1196,
+            "dodges": 3766,
+            "parries": 7693,
+            "blocks": 2817,
+            "glances": 0,
+            "casts": 56725
+          },
+          "dps": 712.7231267113067,
+          "cp": {
+            "gained": 69.886,
+            "spent": 68.19,
+            "wasted": 9.799
+          },
+          "comparison": {
+            "control_run": "c317c6ef43221cab944abd13706fb1b649dac3ba0256ffa865eee37557599afa",
+            "run": "ddb447082d72946513be768a44cebc2fb980d0353ffa17b6bfa272b6110da861",
+            "control_dps": 717.1238577741515,
+            "dps": 712.7231267113067,
+            "delta_dps": -4.400731062844862,
+            "ci95_halfwidth_dps": 0.6092030542372696,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "ddb447082d72946513be768a44cebc2fb980d0353ffa17b6bfa272b6110da861",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 140,
+          "white": {
+            "hits": 0,
+            "crits": 57629,
+            "misses": 3561,
+            "dodges": 11542,
+            "parries": 25166,
+            "blocks": 8944,
+            "glances": 71179,
+            "casts": 178021
+          },
+          "yellow": {
+            "hits": 23214,
+            "crits": 17321,
+            "misses": 1135,
+            "dodges": 3626,
+            "parries": 7639,
+            "blocks": 2759,
+            "glances": 0,
+            "casts": 55694
+          },
+          "dps": 765.1196368594995,
+          "cp": {
+            "gained": 73.389,
+            "spent": 71.773,
+            "wasted": 11.033
+          },
+          "comparison": {
+            "control_run": "01f62deefdb5d44691fef8a1e639014174ea2168dc62dae6e083400c4f213213",
+            "run": "43bad8d38a847ec154b20c857649d1ea665f6e0fd98692cd2f014c3800c0c1c8",
+            "control_dps": 769.3614816325769,
+            "dps": 765.1196368594995,
+            "delta_dps": -4.241844773077373,
+            "ci95_halfwidth_dps": 0.6654720307601831,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "43bad8d38a847ec154b20c857649d1ea665f6e0fd98692cd2f014c3800c0c1c8",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 280,
+          "white": {
+            "hits": 0,
+            "crits": 57750,
+            "misses": 3597,
+            "dodges": 11548,
+            "parries": 25066,
+            "blocks": 8863,
+            "glances": 71191,
+            "casts": 178015
+          },
+          "yellow": {
+            "hits": 18721,
+            "crits": 21083,
+            "misses": 1128,
+            "dodges": 3608,
+            "parries": 7669,
+            "blocks": 2752,
+            "glances": 0,
+            "casts": 54961
+          },
+          "dps": 817.9904456083732,
+          "cp": {
+            "gained": 76.80799999999999,
+            "spent": 75.203,
+            "wasted": 12.170000000000002
+          },
+          "comparison": {
+            "control_run": "ac9a8f45030dd45d7003c1dab31336ddddbf84be7de6bed21445962a7fde6350",
+            "run": "02825b0442f0e52dedf4e1dc6a366557d69c69acaeee08aed4fb2da7b6aa6007",
+            "control_dps": 822.6606095015507,
+            "dps": 817.9904456083732,
+            "delta_dps": -4.670163893177778,
+            "ci95_halfwidth_dps": 0.754575687586346,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "02825b0442f0e52dedf4e1dc6a366557d69c69acaeee08aed4fb2da7b6aa6007",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 420,
+          "white": {
+            "blocks": 8937,
+            "casts": 178033,
+            "crits": 57653,
+            "dodges": 11557,
+            "glances": 71361,
+            "hits": 0,
+            "misses": 3603,
+            "parries": 24922
+          },
+          "yellow": {
+            "blocks": 2661,
+            "casts": 54067,
+            "crits": 24750,
+            "dodges": 3574,
+            "glances": 0,
+            "hits": 14433,
+            "misses": 1138,
+            "parries": 7511
+          },
+          "dps": 872.1022443816912,
+          "cp": {
+            "gained": 80.093,
+            "spent": 78.486,
+            "wasted": 13.543000000000001
+          },
+          "comparison": {
+            "control_run": "27d6f9108128cca22e515384a94ed133cd6f72ecd94f074132f885adc5b3da92",
+            "run": "4b606217c5d657bd518a39ba0df6aa3cfb9c2c8518af6103787115d68eb319e8",
+            "control_dps": 876.4089778375763,
+            "dps": 872.1022443816912,
+            "delta_dps": -4.306733455885206,
+            "ci95_halfwidth_dps": 0.7339527856091522,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "4b606217c5d657bd518a39ba0df6aa3cfb9c2c8518af6103787115d68eb319e8",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 560,
+          "white": {
+            "blocks": 8947,
+            "casts": 178033,
+            "crits": 57698,
+            "dodges": 11532,
+            "glances": 71168,
+            "hits": 0,
+            "misses": 3675,
+            "parries": 25013
+          },
+          "yellow": {
+            "blocks": 2614,
+            "casts": 53047,
+            "crits": 28162,
+            "dodges": 3516,
+            "glances": 0,
+            "hits": 10310,
+            "misses": 1042,
+            "parries": 7403
+          },
+          "dps": 927.6163478879929,
+          "cp": {
+            "gained": 83.602,
+            "spent": 82.015,
+            "wasted": 14.318
+          },
+          "comparison": {
+            "control_run": "8be0598849ebdb2d3bcbdbe0bb445714e80c38c6505be2b2ae65bb1440bac9ce",
+            "run": "91ca1b7ca3614ac19aa5863e1a3553d44cf526ec15a642150a607af4a7acc810",
+            "control_dps": 930.9929884912748,
+            "dps": 927.6163478879929,
+            "delta_dps": -3.376640603282009,
+            "ci95_halfwidth_dps": 0.748487104324775,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "91ca1b7ca3614ac19aa5863e1a3553d44cf526ec15a642150a607af4a7acc810",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 700,
+          "white": {
+            "blocks": 8944,
+            "casts": 178045,
+            "crits": 57846,
+            "dodges": 11554,
+            "glances": 71098,
+            "hits": 0,
+            "misses": 3675,
+            "parries": 24928
+          },
+          "yellow": {
+            "blocks": 2573,
+            "casts": 52117,
+            "crits": 31266,
+            "dodges": 3386,
+            "glances": 0,
+            "hits": 6471,
+            "misses": 1027,
+            "parries": 7394
+          },
+          "dps": 982.7573197616391,
+          "cp": {
+            "gained": 86.559,
+            "spent": 85.029,
+            "wasted": 15.5
+          },
+          "comparison": {
+            "control_run": "904295a3c39925ca85ce51349ded9cb85034ed2e981dffaf56630bddc54a8690",
+            "run": "8445c53262aeab7a3d3c74b6492e187ebff2fb19fd325b9108e99475d703c91e",
+            "control_dps": 986.536121570405,
+            "dps": 982.7573197616391,
+            "delta_dps": -3.778801808765912,
+            "ci95_halfwidth_dps": 0.8231464768461539,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "8445c53262aeab7a3d3c74b6492e187ebff2fb19fd325b9108e99475d703c91e",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 840,
+          "white": {
+            "blocks": 8859,
+            "casts": 178051,
+            "crits": 57887,
+            "dodges": 11573,
+            "glances": 71163,
+            "hits": 0,
+            "misses": 3639,
+            "parries": 24930
+          },
+          "yellow": {
+            "blocks": 2564,
+            "casts": 51151,
+            "crits": 34371,
+            "dodges": 3355,
+            "glances": 0,
+            "hits": 2639,
+            "misses": 1035,
+            "parries": 7187
+          },
+          "dps": 1037.969526438416,
+          "cp": {
+            "gained": 89.231,
+            "spent": 87.67599999999999,
+            "wasted": 16.823
+          },
+          "comparison": {
+            "control_run": "2c730db38c85639554fb0cee93b6e70fcc4767fbbfb7bbb188ba5d9682982d27",
+            "run": "aabb2e4c681267163dd27a6493c2d5c9e7ab445aedd29cccc8186d3319235735",
+            "control_dps": 1039.1518278102872,
+            "dps": 1037.969526438416,
+            "delta_dps": -1.1823013718712785,
+            "ci95_halfwidth_dps": 0.4031646981029056,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "aabb2e4c681267163dd27a6493c2d5c9e7ab445aedd29cccc8186d3319235735",
+          "iterations": 1000
+        }
+      ]
+    },
+    {
+      "facing": "front",
+      "context": "current",
+      "variant": "no-frenzy",
+      "normal_hit_extinction_bracket": {
+        "white": [
+          0,
+          140
+        ],
+        "yellow": null
+      },
+      "points": [
+        {
+          "added_crit_rating": 0,
+          "white": {
+            "hits": 385,
+            "crits": 57400,
+            "misses": 3689,
+            "dodges": 11545,
+            "parries": 24868,
+            "blocks": 8930,
+            "glances": 71195,
+            "casts": 178012
+          },
+          "yellow": {
+            "hits": 28688,
+            "crits": 14849,
+            "misses": 1225,
+            "dodges": 3979,
+            "parries": 8437,
+            "blocks": 3138,
+            "glances": 0,
+            "casts": 60316
+          },
+          "dps": 704.0942162165834,
+          "cp": {
+            "gained": 58.721,
+            "spent": 57.277,
+            "wasted": 4.391
+          },
+          "comparison": {
+            "control_run": "c317c6ef43221cab944abd13706fb1b649dac3ba0256ffa865eee37557599afa",
+            "run": "eab5d9c2249c072f6e011938ac58d081ea38d2c421bc269878039104cc766780",
+            "control_dps": 717.1238577741515,
+            "dps": 704.0942162165834,
+            "delta_dps": -13.029641557567977,
+            "ci95_halfwidth_dps": 0.9423971085303743,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "eab5d9c2249c072f6e011938ac58d081ea38d2c421bc269878039104cc766780",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 140,
+          "white": {
+            "hits": 0,
+            "crits": 57785,
+            "misses": 3689,
+            "dodges": 11545,
+            "parries": 24868,
+            "blocks": 8930,
+            "glances": 71195,
+            "casts": 178012
+          },
+          "yellow": {
+            "hits": 24359,
+            "crits": 19178,
+            "misses": 1225,
+            "dodges": 3979,
+            "parries": 8437,
+            "blocks": 3138,
+            "glances": 0,
+            "casts": 60316
+          },
+          "dps": 749.5080000481518,
+          "cp": {
+            "gained": 58.721,
+            "spent": 57.277,
+            "wasted": 4.391
+          },
+          "comparison": {
+            "control_run": "01f62deefdb5d44691fef8a1e639014174ea2168dc62dae6e083400c4f213213",
+            "run": "d3aadb5290efa76f6e0c4c45503d0db20dcd1d53b9ee247de02a89f3a75b9177",
+            "control_dps": 769.3614816325769,
+            "dps": 749.5080000481518,
+            "delta_dps": -19.85348158442515,
+            "ci95_halfwidth_dps": 1.0588683870048228,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "d3aadb5290efa76f6e0c4c45503d0db20dcd1d53b9ee247de02a89f3a75b9177",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 280,
+          "white": {
+            "hits": 0,
+            "crits": 57785,
+            "misses": 3689,
+            "dodges": 11545,
+            "parries": 24868,
+            "blocks": 8930,
+            "glances": 71195,
+            "casts": 178012
+          },
+          "yellow": {
+            "hits": 19993,
+            "crits": 23544,
+            "misses": 1225,
+            "dodges": 3979,
+            "parries": 8437,
+            "blocks": 3138,
+            "glances": 0,
+            "casts": 60316
+          },
+          "dps": 794.2031095010525,
+          "cp": {
+            "gained": 58.721,
+            "spent": 57.277,
+            "wasted": 4.391
+          },
+          "comparison": {
+            "control_run": "ac9a8f45030dd45d7003c1dab31336ddddbf84be7de6bed21445962a7fde6350",
+            "run": "1a2281a94f67e11f87d750a7e33f0b12a35dc51f274c21f67a380d739606cf2b",
+            "control_dps": 822.6606095015507,
+            "dps": 794.2031095010525,
+            "delta_dps": -28.457500000498047,
+            "ci95_halfwidth_dps": 1.1058569968081156,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "1a2281a94f67e11f87d750a7e33f0b12a35dc51f274c21f67a380d739606cf2b",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 420,
+          "white": {
+            "blocks": 8930,
+            "casts": 178012,
+            "crits": 57785,
+            "dodges": 11545,
+            "glances": 71195,
+            "hits": 0,
+            "misses": 3689,
+            "parries": 24868
+          },
+          "yellow": {
+            "blocks": 3138,
+            "casts": 60316,
+            "crits": 27948,
+            "dodges": 3979,
+            "glances": 0,
+            "hits": 15589,
+            "misses": 1225,
+            "parries": 8437
+          },
+          "dps": 839.4155266836588,
+          "cp": {
+            "gained": 58.721,
+            "spent": 57.277,
+            "wasted": 4.391
+          },
+          "comparison": {
+            "control_run": "27d6f9108128cca22e515384a94ed133cd6f72ecd94f074132f885adc5b3da92",
+            "run": "9ce7fc3d63a695b04e2d7725a584de12d1e9bc5b30916ef83f1e147d1a240e68",
+            "control_dps": 876.4089778375763,
+            "dps": 839.4155266836588,
+            "delta_dps": -36.99345115391767,
+            "ci95_halfwidth_dps": 1.195133719327136,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "9ce7fc3d63a695b04e2d7725a584de12d1e9bc5b30916ef83f1e147d1a240e68",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 560,
+          "white": {
+            "blocks": 8930,
+            "casts": 178012,
+            "crits": 57785,
+            "dodges": 11545,
+            "glances": 71195,
+            "hits": 0,
+            "misses": 3689,
+            "parries": 24868
+          },
+          "yellow": {
+            "blocks": 3138,
+            "casts": 60316,
+            "crits": 32328,
+            "dodges": 3979,
+            "glances": 0,
+            "hits": 11209,
+            "misses": 1225,
+            "parries": 8437
+          },
+          "dps": 884.5423941707836,
+          "cp": {
+            "gained": 58.721,
+            "spent": 57.277,
+            "wasted": 4.391
+          },
+          "comparison": {
+            "control_run": "8be0598849ebdb2d3bcbdbe0bb445714e80c38c6505be2b2ae65bb1440bac9ce",
+            "run": "ef8a9f8036129a7779910b356be49df037bec1385e18605ad75829df1863e51c",
+            "control_dps": 930.9929884912748,
+            "dps": 884.5423941707836,
+            "delta_dps": -46.45059432049119,
+            "ci95_halfwidth_dps": 1.216371981213689,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "ef8a9f8036129a7779910b356be49df037bec1385e18605ad75829df1863e51c",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 700,
+          "white": {
+            "blocks": 8930,
+            "casts": 178012,
+            "crits": 57785,
+            "dodges": 11545,
+            "glances": 71195,
+            "hits": 0,
+            "misses": 3689,
+            "parries": 24868
+          },
+          "yellow": {
+            "blocks": 3138,
+            "casts": 60316,
+            "crits": 36603,
+            "dodges": 3979,
+            "glances": 0,
+            "hits": 6934,
+            "misses": 1225,
+            "parries": 8437
+          },
+          "dps": 929.6013610764342,
+          "cp": {
+            "gained": 58.721,
+            "spent": 57.277,
+            "wasted": 4.391
+          },
+          "comparison": {
+            "control_run": "904295a3c39925ca85ce51349ded9cb85034ed2e981dffaf56630bddc54a8690",
+            "run": "79c35c064380b208e513492a76b64dea79b670669fb39b12d1fa76012a5b4103",
+            "control_dps": 986.536121570405,
+            "dps": 929.6013610764342,
+            "delta_dps": -56.93476049397069,
+            "ci95_halfwidth_dps": 1.2379476338487523,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "79c35c064380b208e513492a76b64dea79b670669fb39b12d1fa76012a5b4103",
+          "iterations": 1000
+        },
+        {
+          "added_crit_rating": 840,
+          "white": {
+            "blocks": 8930,
+            "casts": 178012,
+            "crits": 57785,
+            "dodges": 11545,
+            "glances": 71195,
+            "hits": 0,
+            "misses": 3689,
+            "parries": 24868
+          },
+          "yellow": {
+            "blocks": 3138,
+            "casts": 60316,
+            "crits": 40605,
+            "dodges": 3979,
+            "glances": 0,
+            "hits": 2932,
+            "misses": 1225,
+            "parries": 8437
+          },
+          "dps": 972.1439841298251,
+          "cp": {
+            "gained": 58.721,
+            "spent": 57.277,
+            "wasted": 4.391
+          },
+          "comparison": {
+            "control_run": "2c730db38c85639554fb0cee93b6e70fcc4767fbbfb7bbb188ba5d9682982d27",
+            "run": "84dd24bd41da16711cda05b4e318bc504a2a2543fbef630d29c0db1cd36d6c2a",
+            "control_dps": 1039.1518278102872,
+            "dps": 972.1439841298251,
+            "delta_dps": -67.0078436804622,
+            "ci95_halfwidth_dps": 1.214644926475826,
+            "seed": "101",
+            "iterations": 1000,
+            "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca"
+          },
+          "run": "84dd24bd41da16711cda05b4e318bc504a2a2543fbef630d29c0db1cd36d6c2a",
+          "iterations": 1000
+        }
+      ]
+    }
+  ],
+  "white_confirmations": [
+    {
+      "facing": "rear",
+      "added_crit_rating": 280,
+      "run": "fc28778619380b2550f202c6b924c937987bccdbd0550b92ad193ecf6e3c1d90",
+      "iterations": 20000,
+      "white": {
+        "hits": 718,
+        "crits": 1840174,
+        "misses": 71959,
+        "dodges": 232378,
+        "parries": 0,
+        "blocks": 0,
+        "glances": 1433449,
+        "casts": 3578678
+      }
+    },
+    {
+      "facing": "rear",
+      "added_crit_rating": 420,
+      "run": "3563a2db3cf66826e1a8963a0b30635d0bc71a4a630e804f89a2e7c3583053b6",
+      "iterations": 20000,
+      "white": {
+        "hits": 0,
+        "crits": 1841457,
+        "misses": 71628,
+        "dodges": 232091,
+        "parries": 0,
+        "blocks": 0,
+        "glances": 1433976,
+        "casts": 3579152
+      }
+    },
+    {
+      "facing": "front",
+      "added_crit_rating": 0,
+      "run": "334cc1e2425fbac0e03bd9f3207a550532587e8786ad2a08fe43c5eaf209f59c",
+      "iterations": 20000,
+      "white": {
+        "hits": 7390,
+        "crits": 1149110,
+        "misses": 71304,
+        "dodges": 231296,
+        "parries": 499728,
+        "blocks": 177818,
+        "glances": 1423831,
+        "casts": 3560477
+      }
+    },
+    {
+      "facing": "front",
+      "added_crit_rating": 140,
+      "run": "9684d8b3e61a5d34397ef49e11b9c89b0f5fd2adc663cb4b0862da839e083336",
+      "iterations": 20000,
+      "white": {
+        "hits": 0,
+        "crits": 1155760,
+        "misses": 71148,
+        "dodges": 231189,
+        "parries": 500425,
+        "blocks": 177675,
+        "glances": 1424364,
+        "casts": 3560561
+      }
+    }
+  ],
+  "metric": "added Crit Rating bracket in pooled Elune windows; observed normal hit extinction, not a live cap"
+}
