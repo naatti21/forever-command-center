@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "engine_commit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+  "game_patch": "1.60.1",
+  "edges": [
+    [
+      "Hunter Skinning",
+      "Druid Leatherworking",
+      "Leather, hides, scales"
+    ],
+    [
+      "Hunter Mining",
+      "Engineering/Blacksmithing",
+      "Ore, bars and stone"
+    ],
+    [
+      "Herbalist",
+      "Alchemy",
+      "Herbs and Scarce reagents"
+    ],
+    [
+      "Any cloth drops",
+      "Mage Tailoring",
+      "Cloth; bags and unbound disenchant fodder"
+    ],
+    [
+      "Enchanter",
+      "Druid Enchanting",
+      "Dust, essence and shards; send mats, not BoP relic"
+    ],
+    [
+      "Raid access",
+      "Leatherworking and Enchanting",
+      "Malleable Essence of Nature and required raid materials"
+    ]
+  ],
+  "dream_exact_reagents": {
+    "Large Brilliant Shard": 2,
+    "Greater Eternal Essence": 4,
+    "Illusion Dust": 6,
+    "Viridian Dye": 8,
+    "Magenta Dye": 4,
+    "Cerulean Dye": 2,
+    "Star Wood": 4
+  },
+  "twins_exact_reagents": {
+    "Malleable Essence of Nature": 1,
+    "Nexus Crystal": 1,
+    "Greater Eternal Essence": 2,
+    "Illusion Dust": 12
+  },
+  "storage": "Dedicated bank slots for rare materials. Duplicate Skinning only with separate active travel/farm routes. Avoid duplicating recipe reputation absent personal gear need."
+}

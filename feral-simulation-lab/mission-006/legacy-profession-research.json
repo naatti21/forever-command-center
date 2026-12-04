@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "engine_commit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+  "game_patch": "1.60.1",
+  "source": "https://worldofwarcraft.blizzard.com/en-gb/news/24307383/get-to-know-the-world-of-warcraft-forever-legacy-system",
+  "milestones": [
+    150,
+    225,
+    300
+  ],
+  "eligible_crafts": [
+    "Alchemy",
+    "Blacksmithing",
+    "Enchanting",
+    "Engineering",
+    "Leatherworking",
+    "Tailoring"
+  ],
+  "gathering_legacy_points": 0,
+  "distinct_challenges": 18,
+  "points_after_unlearn": "Official account-wide challenge design supports persistence as inference. Direct before/after evidence unknown.",
+  "perks": {
+    "Working Overtime": "increased skill-up chance",
+    "Bountiful Harvest": "Scarce materials",
+    "Performance Bonus": "possible doubled Merchant’s Favor",
+    "Dedicated Study": "daily tradeskill gains",
+    "Bartering": "vendor discount"
+  }
+}
