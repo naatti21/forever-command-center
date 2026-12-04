@@ -1,0 +1,11 @@
+test_artisan (test_mission006.MissionTests.test_artisan) ... ok
+test_cost (test_mission006.MissionTests.test_cost) ... ok
+test_idol (test_mission006.MissionTests.test_idol) ... ok
+test_pairs (test_mission006.MissionTests.test_pairs) ... ok
+test_patch (test_mission006.MissionTests.test_patch) ... ok
+test_sources (test_mission006.MissionTests.test_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.093s
+
+OK

@@ -18,8 +18,8 @@ CATALOG={
  272427:dict(binding=None,when='pre_raid_vendor',effect='Shifting Power cooldown −0.5 s',mechanism='Equip trigger 1291059; upstream focused test',price_real=50),
  272428:dict(binding=None,when='pre_raid_vendor',effect='Enrage +10 Rage over duration',price_real=50,mechanism='Equip trigger 1291060, applied on ticks; upstream focused test'),
  279251:dict(binding='BoE',skill_to_craft=300,skill_to_equip=None,recipe=279300,materials=TWINS,when='raid_material_gate',effect='10% on landed Lacerate direct hit to reset Primal Bite',mechanism='Equip trigger 1306483 uses lacerateHitSpellID and PrimalBite.CD.Reset; internal buff label still Mangle',caveat='Fully absorbed hits count in sim, live unknown. Live test after raid unlock.',sources=['https://www.wowhead.com/forever/item=279300']),
- 263411:dict(binding=None,when='quest_db_route',effect='Shapeshift mana cost −40 before percent modifiers',mechanism='Equip trigger 1270470; upstream focused test'),
- 263435:dict(binding=None,when='unresolved',effect='+4% Armor contribution from items; equip aura 1270490',mechanism='Core item effect; source missing'),
+ 263411:dict(binding='BoP',when='quest_db_route',effect='Shapeshift mana cost −40 before percent modifiers',mechanism='Equip trigger 1270470; upstream focused test'),
+ 263435:dict(binding='BoP',when='unresolved',effect='+4% Armor contribution from items; equip aura 1270490',mechanism='Core item effect; source missing'),
  249396:dict(binding=None,when='crafted',effect='Spirit +5%',mechanism='Equip trigger 1248751'),
 }
 def catalogs():
@@ -55,7 +55,7 @@ def catalogs():
       '2115':{'title':'Grovekeeper Ferocity','thresholds':{'2':'1% attack/casting speed, implemented','3':'Hibernate in Cat Form, utility and outside sim','4':'+36 melee AP vs Demon, implemented','5':'Shifting Power −1 s implemented, acquisition gate for complete tier'},
               'howling':'Static CD estimate 8−1−0.5 = 6.5 s if additive; pending legal complete set, no fabricated profile.'},
       '2113':{'title':'Grovekeeper Rage','thresholds':{'2':'+7 Defense, implemented','3':'Challenging Roar −300 s live hotfix, absent in lock','4':'+12 Expertise Rating, implemented','5':'Barkskin −20 s live hotfix, absent in lock (previous placeholder Berserk)'},'review_required':['3p repeated add waves and forced targeting','5p Barkskin readiness/uptime and spike alignment','Ursine Twins proc with tier']},
-      '2116':{'title':'Grovekeeper Raiment','live_3':'Rebirth +15 yd and 50% lower mana cost replaces Barkskin'},
+      '2112':{'title':'Grovekeeper Raiment','live_3':'Rebirth +15 yd and 50% lower mana cost replaces Barkskin'},
       'Feralheart':{'4':'4 Energy/sec for 5 sec in Cat, 10 Rage on strike in Bear (proc), upstream implementation and focused test'},
       'Devilsaur':{'2':'Hit-dependent joint gain, Mission 005 factorial; old result preserved'},
       'Stormshroud':{'2':'Nature damage proc','3':'3% ×18 Energy per Blizzard Nov 23 hotfix, compare engine rates','4':'Check set data and item sources independently'},

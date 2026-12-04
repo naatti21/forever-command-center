@@ -56,7 +56,7 @@
       "indexed_effects": [],
       "registered_in_idol_file": true,
       "review": {
-        "binding": null,
+        "binding": "BoP",
         "when": "quest_db_route",
         "effect": "Shapeshift mana cost −40 before percent modifiers",
         "mechanism": "Equip trigger 1270470; upstream focused test"
@@ -92,7 +92,7 @@
       "indexed_effects": [],
       "registered_in_idol_file": true,
       "review": {
-        "binding": null,
+        "binding": "BoP",
         "when": "unresolved",
         "effect": "+4% Armor contribution from items; equip aura 1270490",
         "mechanism": "Core item effect; source missing"

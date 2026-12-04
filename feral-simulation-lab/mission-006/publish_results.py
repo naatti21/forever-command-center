@@ -77,9 +77,14 @@ def summarize():
             estimates.append(dict(relic=i,change=step,unit=unit,average_slope_dps_per_unit=statistics.mean(deltas)/step,
               ci95_half=ci(deltas)/step,runs=[r['run'] for r in rs],n=1000))
     write('updated-stat-weights',dict(status='screen_only_finite_step_sensitivity',not_local_derivatives=True,rows=estimates))
+    isolated=HERE/'isolated-feralheart.json'
+    set_test=(dict(name='Dream × Feralheart 4p',status='isolated_set_threshold',file=isolated.name,
+                   contrast=engine.load(isolated)['contrast']) if isolated.exists() else
+              dict(name='Dream × Feralheart 4p',status='measured_cross_context',
+                   runs=[r for r in synergies if r['item_id']==220606 and r['variant']=='no-four']))
     write('tier-relic-synergies',dict(legality='At most one Artisan tier piece per character; verified mixing trials in mixed-set-ranking.json',
         tests=[dict(name='Howling × Grovekeeper Ferocity 5p',status='blocked_gear_availability',conditional_cooldown_seconds=6.5),
-               dict(name='Dream × Feralheart 4p',status='measured_cross_context',runs=[r for r in synergies if r['item_id']==220606 and r['variant']=='no-four']),
+               set_test,
                dict(name='Ursine Twins × Rage tier threshold',status='blocked_mechanic_and_availability'),
                dict(name='Grovekeeper Rage Barkskin 5p',status='analytic_bound_only',base_cooldown_s=60,hotfix_cooldown_s=40,cast_duration_s=15,
                     maximum_continuous_uptime_no_delays=[.25,.375],caveat='Upper bound in long encounter. Burst requires spell alignment; fixed APL health gates and lethal hits lower uptime.'),

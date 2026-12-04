@@ -6,3 +6,4 @@
 - D valmis rajatulla suorituskykymatriisilla. Kaikki 36 paria luokiteltu, valikoitujen exclusive-aseiden ja explosive-käytön erot mitattu. Bearin threat ja survivability säilyvät erillään.
 - E valmis. Kolmen, neljän ja viiden hahmon skenaariot, täysi kattavuus valinnaisena, kustannusmalli ostamisen ja levuttamisen vertailuun.
 - F valmis päätösporteilla. Skinningin säilyttäminen on nykyinen suositus. Tee uusi päätös 50–55, kun Hunter, materiaalit ja resepti on varmistettu. Suora post-unlearn-varmennus avoin.
+- Addendum varmennettu rajatulla yhden Artisan-osan holdoutilla sekä erillisellä Tier-estelistalla. Lopulliset profiilit, paritys, testit ja arkistot julkaistu.
