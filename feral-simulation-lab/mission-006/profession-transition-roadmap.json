@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "engine_commit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+  "game_patch": "1.60.1",
+  "recommendation": "Retain Leatherworking + Skinning until prerequisites pass. Earliest possible timing differs from optimal timing.",
+  "craft_training_level": 35,
+  "dream_wear_level": 55,
+  "required": [
+    "Hunter Skinning output verified or priced alternative",
+    "Leatherworking plan stock including hides and class gear crafts",
+    "Real Enchanting 1–300 cost based on owned inventory and quotes",
+    "Alynsia formula and reputation/Favor requirements validated",
+    "Confirm 220606 use restriction with live tooltip",
+    "Control comparison with attainable alternative idol in actual gear"
+  ],
+  "dream_exact_reagents": {
+    "Large Brilliant Shard": 2,
+    "Greater Eternal Essence": 4,
+    "Illusion Dust": 6,
+    "Viridian Dye": 8,
+    "Magenta Dye": 4,
+    "Cerulean Dye": 2,
+    "Star Wood": 4
+  },
+  "stages": [
+    {
+      "timing": "now",
+      "decision": "Delay if no replacement leather source; earlier training gives preparation only."
+    },
+    {
+      "timing": "35",
+      "decision": "Artisan training floor. Compare Hunter readiness and early opportunity cost."
+    },
+    {
+      "timing": "45",
+      "decision": "Possible preparation if Hunter is working. Do not lose gathering while stocking LW."
+    },
+    {
+      "timing": "50",
+      "decision": "Useful decision checkpoint for material and reputation stock."
+    },
+    {
+      "timing": "before 55",
+      "decision": "Switch only if Dream is verified obtainable and personal gain matters for intended APL."
+    },
+    {
+      "timing": "60",
+      "decision": "Compare fully geared current APL, currency idol and first raid drops before paying."
+    },
+    {
+      "timing": "never",
+      "decision": "Valid if Dream gain is small or constrained and the Leatherworking pipeline matters."
+    }
+  ],
+  "irreversible_action": "Player approval after evidence. No changes were made to characters."
+}
