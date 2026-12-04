@@ -1,0 +1,1494 @@
+{
+  "schema_version": 1,
+  "engine_commit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+  "game_patch": "1.60.1",
+  "pairs": [
+    {
+      "pair": [
+        "Alchemy",
+        "Blacksmithing"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": true,
+        "engineering": false
+      },
+      "cat_context": "smith",
+      "bear_context": "smith",
+      "cat": [
+        {
+          "run": "e13fe04b16d18647f1e7ed4f734a34012f1fc388eb94166c9b0923c9b4b11d4d",
+          "dps": 813.2235698219534,
+          "threat": 603.6654189217522,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 5.234917389007023,
+          "paired_ci95_half": 0.19661380922268734
+        }
+      ],
+      "bear": [
+        {
+          "run": "c94a133a4a0626226db0a64d36f0badb1238ba949f347eec83ca7f2d8b0328f4",
+          "dps": 446.0158131861309,
+          "threat": 2193.9459820454294,
+          "dtps": 568.6964925447131,
+          "tmi": 7.188600047338269,
+          "death_probability": 0,
+          "delta": 97.98332726455659,
+          "paired_ci95_half": 1.0770162579048845
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Alchemy",
+        "Enchanting"
+      ],
+      "signature": {
+        "enchanting": true,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "dream",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "62f79da223a0b90e15b6c5c3ab5025fb10d8733b79af2f55fb45045612bc4e46",
+          "dps": 816.9129955475134,
+          "threat": 605.8859282999699,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 8.924343114566964,
+          "paired_ci95_half": 0.23093303943939683
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Alchemy",
+        "Engineering"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": true
+      },
+      "cat_context": "engineer",
+      "bear_context": "engineer",
+      "cat": [
+        {
+          "run": "22f5a99d363c6bd38de37c8f51e54dd0daa4ec8cdd97bf3fc8cacb2150db3f7c",
+          "dps": 811.6097814603297,
+          "threat": 602.3043025182847,
+          "dtps": 3.148011364237215,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 3.62112902738325,
+          "paired_ci95_half": 0.021561672652145925
+        }
+      ],
+      "bear": [
+        {
+          "run": "e2dee51d5b70237f1926655cd6dc4b2da56f9a63e9a575a853906448349e9ba5",
+          "dps": 438.5809279990791,
+          "threat": 2136.0341359820745,
+          "dtps": 540.6401158017486,
+          "tmi": 5.326528841120024,
+          "death_probability": 0,
+          "delta": 40.07148120120188,
+          "paired_ci95_half": 1.295270308602446
+        }
+      ],
+      "dungeon_utility": "Explosives and gadget options",
+      "wsg_utility": "Potential gadgets depend on live item and flag restrictions",
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Alchemy",
+        "Herbalism"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Alchemy",
+        "Leatherworking"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Alchemy",
+        "Mining"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Alchemy",
+        "Skinning"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Alchemy",
+        "Tailoring"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Blacksmithing",
+        "Enchanting"
+      ],
+      "signature": {
+        "enchanting": true,
+        "blacksmithing": true,
+        "engineering": false
+      },
+      "cat_context": "smith_dream",
+      "bear_context": "smith",
+      "cat": [
+        {
+          "run": "89511ec8374769637e9d2c28751220a3afc6d3617f70399ce9a7ec9f0ee9c193",
+          "dps": 822.3414409683832,
+          "threat": 609.9511861935905,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 14.352788535436739,
+          "paired_ci95_half": 0.23675086236235843
+        }
+      ],
+      "bear": [
+        {
+          "run": "c94a133a4a0626226db0a64d36f0badb1238ba949f347eec83ca7f2d8b0328f4",
+          "dps": 446.0158131861309,
+          "threat": 2193.9459820454294,
+          "dtps": 568.6964925447131,
+          "tmi": 7.188600047338269,
+          "death_probability": 0,
+          "delta": 97.98332726455659,
+          "paired_ci95_half": 1.0770162579048845
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Blacksmithing",
+        "Engineering"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": true,
+        "engineering": true
+      },
+      "cat_context": "smith_engineer",
+      "bear_context": "smith_engineer",
+      "cat": [
+        {
+          "run": "c81fe3b22c1b8cd6d4c91bb8c3063a40c2631609c27106afaae1e6ec49c3f5fc",
+          "dps": 816.8757829574222,
+          "threat": 606.2584902479351,
+          "dtps": 3.132697275107975,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": null,
+          "paired_ci95_half": null
+        }
+      ],
+      "bear": [
+        {
+          "run": "c5ff2328c33f4618bfc3a3231c4bc85bb29812ae2a3a72c15f436a510d9242ed",
+          "dps": 459.0735333741052,
+          "threat": 2234.138099574228,
+          "dtps": 578.185613319146,
+          "tmi": 7.036437126762829,
+          "death_probability": 0,
+          "delta": null,
+          "paired_ci95_half": null
+        }
+      ],
+      "dungeon_utility": "Explosives and gadget options",
+      "wsg_utility": "Potential gadgets depend on live item and flag restrictions",
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Blacksmithing",
+        "Herbalism"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": true,
+        "engineering": false
+      },
+      "cat_context": "smith",
+      "bear_context": "smith",
+      "cat": [
+        {
+          "run": "e13fe04b16d18647f1e7ed4f734a34012f1fc388eb94166c9b0923c9b4b11d4d",
+          "dps": 813.2235698219534,
+          "threat": 603.6654189217522,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 5.234917389007023,
+          "paired_ci95_half": 0.19661380922268734
+        }
+      ],
+      "bear": [
+        {
+          "run": "c94a133a4a0626226db0a64d36f0badb1238ba949f347eec83ca7f2d8b0328f4",
+          "dps": 446.0158131861309,
+          "threat": 2193.9459820454294,
+          "dtps": 568.6964925447131,
+          "tmi": 7.188600047338269,
+          "death_probability": 0,
+          "delta": 97.98332726455659,
+          "paired_ci95_half": 1.0770162579048845
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Blacksmithing",
+        "Leatherworking"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": true,
+        "engineering": false
+      },
+      "cat_context": "smith",
+      "bear_context": "smith",
+      "cat": [
+        {
+          "run": "e13fe04b16d18647f1e7ed4f734a34012f1fc388eb94166c9b0923c9b4b11d4d",
+          "dps": 813.2235698219534,
+          "threat": 603.6654189217522,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 5.234917389007023,
+          "paired_ci95_half": 0.19661380922268734
+        }
+      ],
+      "bear": [
+        {
+          "run": "c94a133a4a0626226db0a64d36f0badb1238ba949f347eec83ca7f2d8b0328f4",
+          "dps": 446.0158131861309,
+          "threat": 2193.9459820454294,
+          "dtps": 568.6964925447131,
+          "tmi": 7.188600047338269,
+          "death_probability": 0,
+          "delta": 97.98332726455659,
+          "paired_ci95_half": 1.0770162579048845
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Blacksmithing",
+        "Mining"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": true,
+        "engineering": false
+      },
+      "cat_context": "smith",
+      "bear_context": "smith",
+      "cat": [
+        {
+          "run": "e13fe04b16d18647f1e7ed4f734a34012f1fc388eb94166c9b0923c9b4b11d4d",
+          "dps": 813.2235698219534,
+          "threat": 603.6654189217522,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 5.234917389007023,
+          "paired_ci95_half": 0.19661380922268734
+        }
+      ],
+      "bear": [
+        {
+          "run": "c94a133a4a0626226db0a64d36f0badb1238ba949f347eec83ca7f2d8b0328f4",
+          "dps": 446.0158131861309,
+          "threat": 2193.9459820454294,
+          "dtps": 568.6964925447131,
+          "tmi": 7.188600047338269,
+          "death_probability": 0,
+          "delta": 97.98332726455659,
+          "paired_ci95_half": 1.0770162579048845
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Blacksmithing",
+        "Skinning"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": true,
+        "engineering": false
+      },
+      "cat_context": "smith",
+      "bear_context": "smith",
+      "cat": [
+        {
+          "run": "e13fe04b16d18647f1e7ed4f734a34012f1fc388eb94166c9b0923c9b4b11d4d",
+          "dps": 813.2235698219534,
+          "threat": 603.6654189217522,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 5.234917389007023,
+          "paired_ci95_half": 0.19661380922268734
+        }
+      ],
+      "bear": [
+        {
+          "run": "c94a133a4a0626226db0a64d36f0badb1238ba949f347eec83ca7f2d8b0328f4",
+          "dps": 446.0158131861309,
+          "threat": 2193.9459820454294,
+          "dtps": 568.6964925447131,
+          "tmi": 7.188600047338269,
+          "death_probability": 0,
+          "delta": 97.98332726455659,
+          "paired_ci95_half": 1.0770162579048845
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Blacksmithing",
+        "Tailoring"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": true,
+        "engineering": false
+      },
+      "cat_context": "smith",
+      "bear_context": "smith",
+      "cat": [
+        {
+          "run": "e13fe04b16d18647f1e7ed4f734a34012f1fc388eb94166c9b0923c9b4b11d4d",
+          "dps": 813.2235698219534,
+          "threat": 603.6654189217522,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 5.234917389007023,
+          "paired_ci95_half": 0.19661380922268734
+        }
+      ],
+      "bear": [
+        {
+          "run": "c94a133a4a0626226db0a64d36f0badb1238ba949f347eec83ca7f2d8b0328f4",
+          "dps": 446.0158131861309,
+          "threat": 2193.9459820454294,
+          "dtps": 568.6964925447131,
+          "tmi": 7.188600047338269,
+          "death_probability": 0,
+          "delta": 97.98332726455659,
+          "paired_ci95_half": 1.0770162579048845
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Enchanting",
+        "Engineering"
+      ],
+      "signature": {
+        "enchanting": true,
+        "blacksmithing": false,
+        "engineering": true
+      },
+      "cat_context": "engineer_dream",
+      "bear_context": "engineer",
+      "cat": [
+        {
+          "run": "bf228b0af8a4a9babf0dbce6226e2798ced48c2453a10587a34c7996820d9d8b",
+          "dps": 820.5361943311333,
+          "threat": 608.4583994363401,
+          "dtps": 3.148011364237215,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 12.547541898186918,
+          "paired_ci95_half": 0.2318325567853455
+        }
+      ],
+      "bear": [
+        {
+          "run": "e2dee51d5b70237f1926655cd6dc4b2da56f9a63e9a575a853906448349e9ba5",
+          "dps": 438.5809279990791,
+          "threat": 2136.0341359820745,
+          "dtps": 540.6401158017486,
+          "tmi": 5.326528841120024,
+          "death_probability": 0,
+          "delta": 40.07148120120188,
+          "paired_ci95_half": 1.295270308602446
+        }
+      ],
+      "dungeon_utility": "Explosives and gadget options",
+      "wsg_utility": "Potential gadgets depend on live item and flag restrictions",
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Enchanting",
+        "Herbalism"
+      ],
+      "signature": {
+        "enchanting": true,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "dream",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "62f79da223a0b90e15b6c5c3ab5025fb10d8733b79af2f55fb45045612bc4e46",
+          "dps": 816.9129955475134,
+          "threat": 605.8859282999699,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 8.924343114566964,
+          "paired_ci95_half": 0.23093303943939683
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Enchanting",
+        "Leatherworking"
+      ],
+      "signature": {
+        "enchanting": true,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "dream",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "62f79da223a0b90e15b6c5c3ab5025fb10d8733b79af2f55fb45045612bc4e46",
+          "dps": 816.9129955475134,
+          "threat": 605.8859282999699,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 8.924343114566964,
+          "paired_ci95_half": 0.23093303943939683
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Enchanting",
+        "Mining"
+      ],
+      "signature": {
+        "enchanting": true,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "dream",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "62f79da223a0b90e15b6c5c3ab5025fb10d8733b79af2f55fb45045612bc4e46",
+          "dps": 816.9129955475134,
+          "threat": 605.8859282999699,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 8.924343114566964,
+          "paired_ci95_half": 0.23093303943939683
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Enchanting",
+        "Skinning"
+      ],
+      "signature": {
+        "enchanting": true,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "dream",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "62f79da223a0b90e15b6c5c3ab5025fb10d8733b79af2f55fb45045612bc4e46",
+          "dps": 816.9129955475134,
+          "threat": 605.8859282999699,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 8.924343114566964,
+          "paired_ci95_half": 0.23093303943939683
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Enchanting",
+        "Tailoring"
+      ],
+      "signature": {
+        "enchanting": true,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "dream",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "62f79da223a0b90e15b6c5c3ab5025fb10d8733b79af2f55fb45045612bc4e46",
+          "dps": 816.9129955475134,
+          "threat": 605.8859282999699,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 8.924343114566964,
+          "paired_ci95_half": 0.23093303943939683
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Engineering",
+        "Herbalism"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": true
+      },
+      "cat_context": "engineer",
+      "bear_context": "engineer",
+      "cat": [
+        {
+          "run": "22f5a99d363c6bd38de37c8f51e54dd0daa4ec8cdd97bf3fc8cacb2150db3f7c",
+          "dps": 811.6097814603297,
+          "threat": 602.3043025182847,
+          "dtps": 3.148011364237215,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 3.62112902738325,
+          "paired_ci95_half": 0.021561672652145925
+        }
+      ],
+      "bear": [
+        {
+          "run": "e2dee51d5b70237f1926655cd6dc4b2da56f9a63e9a575a853906448349e9ba5",
+          "dps": 438.5809279990791,
+          "threat": 2136.0341359820745,
+          "dtps": 540.6401158017486,
+          "tmi": 5.326528841120024,
+          "death_probability": 0,
+          "delta": 40.07148120120188,
+          "paired_ci95_half": 1.295270308602446
+        }
+      ],
+      "dungeon_utility": "Explosives and gadget options",
+      "wsg_utility": "Potential gadgets depend on live item and flag restrictions",
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Engineering",
+        "Leatherworking"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": true
+      },
+      "cat_context": "engineer",
+      "bear_context": "engineer",
+      "cat": [
+        {
+          "run": "22f5a99d363c6bd38de37c8f51e54dd0daa4ec8cdd97bf3fc8cacb2150db3f7c",
+          "dps": 811.6097814603297,
+          "threat": 602.3043025182847,
+          "dtps": 3.148011364237215,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 3.62112902738325,
+          "paired_ci95_half": 0.021561672652145925
+        }
+      ],
+      "bear": [
+        {
+          "run": "e2dee51d5b70237f1926655cd6dc4b2da56f9a63e9a575a853906448349e9ba5",
+          "dps": 438.5809279990791,
+          "threat": 2136.0341359820745,
+          "dtps": 540.6401158017486,
+          "tmi": 5.326528841120024,
+          "death_probability": 0,
+          "delta": 40.07148120120188,
+          "paired_ci95_half": 1.295270308602446
+        }
+      ],
+      "dungeon_utility": "Explosives and gadget options",
+      "wsg_utility": "Potential gadgets depend on live item and flag restrictions",
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Engineering",
+        "Mining"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": true
+      },
+      "cat_context": "engineer",
+      "bear_context": "engineer",
+      "cat": [
+        {
+          "run": "22f5a99d363c6bd38de37c8f51e54dd0daa4ec8cdd97bf3fc8cacb2150db3f7c",
+          "dps": 811.6097814603297,
+          "threat": 602.3043025182847,
+          "dtps": 3.148011364237215,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 3.62112902738325,
+          "paired_ci95_half": 0.021561672652145925
+        }
+      ],
+      "bear": [
+        {
+          "run": "e2dee51d5b70237f1926655cd6dc4b2da56f9a63e9a575a853906448349e9ba5",
+          "dps": 438.5809279990791,
+          "threat": 2136.0341359820745,
+          "dtps": 540.6401158017486,
+          "tmi": 5.326528841120024,
+          "death_probability": 0,
+          "delta": 40.07148120120188,
+          "paired_ci95_half": 1.295270308602446
+        }
+      ],
+      "dungeon_utility": "Explosives and gadget options",
+      "wsg_utility": "Potential gadgets depend on live item and flag restrictions",
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Engineering",
+        "Skinning"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": true
+      },
+      "cat_context": "engineer",
+      "bear_context": "engineer",
+      "cat": [
+        {
+          "run": "22f5a99d363c6bd38de37c8f51e54dd0daa4ec8cdd97bf3fc8cacb2150db3f7c",
+          "dps": 811.6097814603297,
+          "threat": 602.3043025182847,
+          "dtps": 3.148011364237215,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 3.62112902738325,
+          "paired_ci95_half": 0.021561672652145925
+        }
+      ],
+      "bear": [
+        {
+          "run": "e2dee51d5b70237f1926655cd6dc4b2da56f9a63e9a575a853906448349e9ba5",
+          "dps": 438.5809279990791,
+          "threat": 2136.0341359820745,
+          "dtps": 540.6401158017486,
+          "tmi": 5.326528841120024,
+          "death_probability": 0,
+          "delta": 40.07148120120188,
+          "paired_ci95_half": 1.295270308602446
+        }
+      ],
+      "dungeon_utility": "Explosives and gadget options",
+      "wsg_utility": "Potential gadgets depend on live item and flag restrictions",
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Engineering",
+        "Tailoring"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": true
+      },
+      "cat_context": "engineer",
+      "bear_context": "engineer",
+      "cat": [
+        {
+          "run": "22f5a99d363c6bd38de37c8f51e54dd0daa4ec8cdd97bf3fc8cacb2150db3f7c",
+          "dps": 811.6097814603297,
+          "threat": 602.3043025182847,
+          "dtps": 3.148011364237215,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 3.62112902738325,
+          "paired_ci95_half": 0.021561672652145925
+        }
+      ],
+      "bear": [
+        {
+          "run": "e2dee51d5b70237f1926655cd6dc4b2da56f9a63e9a575a853906448349e9ba5",
+          "dps": 438.5809279990791,
+          "threat": 2136.0341359820745,
+          "dtps": 540.6401158017486,
+          "tmi": 5.326528841120024,
+          "death_probability": 0,
+          "delta": 40.07148120120188,
+          "paired_ci95_half": 1.295270308602446
+        }
+      ],
+      "dungeon_utility": "Explosives and gadget options",
+      "wsg_utility": "Potential gadgets depend on live item and flag restrictions",
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Herbalism",
+        "Leatherworking"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Herbalism",
+        "Mining"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Herbalism",
+        "Skinning"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Herbalism",
+        "Tailoring"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Leatherworking",
+        "Mining"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Leatherworking",
+        "Skinning"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Leatherworking",
+        "Tailoring"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Mining",
+        "Skinning"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Mining",
+        "Tailoring"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    },
+    {
+      "pair": [
+        "Skinning",
+        "Tailoring"
+      ],
+      "signature": {
+        "enchanting": false,
+        "blacksmithing": false,
+        "engineering": false
+      },
+      "cat_context": "base",
+      "bear_context": "base",
+      "cat": [
+        {
+          "run": "312a9fc10ac101c1b12478e5b0660cc32c1cc4a1c7535c505e9131d1532f4443",
+          "dps": 807.9886524329464,
+          "threat": 599.7333009088426,
+          "dtps": 0,
+          "tmi": 0,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "bear": [
+        {
+          "run": "a2c4251bdd4e8f70af37042906967635959be2af435812185c818231cb4d881e",
+          "dps": 425.60127053013554,
+          "threat": 2095.962654780873,
+          "dtps": 530.9452656675488,
+          "tmi": 5.478845272050969,
+          "death_probability": 0,
+          "delta": 0.0,
+          "paired_ci95_half": 0.0
+        }
+      ],
+      "dungeon_utility": "Gear, services and materials per profession universe",
+      "wsg_utility": null,
+      "leveling_utility": "Shared logistics, material flow, recipe and training convenience",
+      "caveat": "Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open."
+    }
+  ],
+  "axes": [
+    "conditional cat DPS",
+    "bear TPS",
+    "bear DTPS",
+    "TMI",
+    "acquisition",
+    "leveling",
+    "utility"
+  ],
+  "full_pair_count": 36,
+  "eligibility": "Enchanting unlocks BoP Dream craft. Ursine Twins is BoE and raid-gated, not counted as personal Enchanting."
+}

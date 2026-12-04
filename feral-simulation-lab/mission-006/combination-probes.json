@@ -1,0 +1,3826 @@
+{
+  "schema_version": 1,
+  "engine_commit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+  "game_patch": "1.60.1",
+  "profession": [
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 22397,
+      "item": "Idol of Ferocity",
+      "apl": "bleed-pool",
+      "variant": "smith_engineer",
+      "stage": "holdout",
+      "seed": "620062",
+      "iterations": 20000,
+      "run": "c81fe3b22c1b8cd6d4c91bb8c3063a40c2631609c27106afaae1e6ec49c3f5fc",
+      "death_probability": 0,
+      "engine": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+      "dps": 816.8757829574222,
+      "dps_ci95_half": 0.37083623003137167,
+      "threat": 606.2584902479351,
+      "threat_ci95_half": 0.2673423590865862,
+      "dtps": 3.132697275107975,
+      "dtps_ci95_half": 0.0108904165300041,
+      "tmi": 0,
+      "tmi_ci95_half": 0.0,
+      "resource_stats": {
+        "ResourceTypeMana": {
+          "gained": 12945.851910786681,
+          "spent": 15335.6013,
+          "wasted": 255.50717004053303
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2919.002530000114,
+          "spent": 2991.9973,
+          "wasted": 11.035749999995367
+        },
+        "ResourceTypeHealth": {
+          "gained": 0.0,
+          "spent": 563.8855095194368,
+          "wasted": 9.313225746154786e-14
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 72.51115,
+          "spent": 71.37025,
+          "wasted": 11.707299999999998
+        }
+      },
+      "casts": {
+        "{'rank': 3, 'spellId': 9826, 'tag': 0}": 0.0,
+        "{'rank': 6, 'spellId': 31018, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9908, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 10610, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9850, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 8983, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 5209, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9830, 'tag': 0}": 48.683,
+        "{'rank': 6, 'spellId': 9896, 'tag': 0}": 14.80405,
+        "{'rank': 0, 'spellId': 5487, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 22812, 'tag': 0}": 0.0,
+        "{'rank': 4, 'spellId': 9867, 'tag': 0}": 1.0,
+        "{'rank': 0, 'spellId': 20580, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 768, 'tag': 0}": 0.43875,
+        "{'rank': 3, 'spellId': 9913, 'tag': 0}": 1.0,
+        "{'rank': 5, 'spellId': 22829, 'tag': 0}": 1.42275,
+        "{'rank': 0, 'spellId': 22842, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9898, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 16979, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 414924, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 1259799, 'tag': 0}": 1.0,
+        "{'rank': 2, 'spellId': 9821, 'tag': 0}": 1.0,
+        "{'rank': 0, 'spellId': 1322605, 'tag': 0}": 21.94195,
+        "{'rank': 0, 'spellId': 29166, 'tag': 0}": 0.43875,
+        "{'rank': 3, 'spellId': 9827, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 9892, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 5229, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 6795, 'tag': 0}": 0.0,
+        "{'rank': 4, 'spellId': 9907, 'tag': 0}": 0.0,
+        "{'rank': 7, 'spellId': 9881, 'tag': 1}": 0.0,
+        "{'rank': 0, 'spellId': 27784, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 9634, 'tag': 0}": 0.0,
+        "{'rank': 4, 'spellId': 9904, 'tag': 0}": 19.09945
+      },
+      "auras": [
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 643281243.7499163
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 768,
+            "tag": 0
+          },
+          "procsAvg": 1.43875,
+          "uptimeSecondsAvg": 179.34187499998816,
+          "uptimeSecondsStdev": 0.744351385056117
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 5487,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9634,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 4500000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 1259799,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 14.999999999999998,
+          "uptimeSecondsStdev": 2.384185791015625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 27851,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 6892837.184996765
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 27784,
+            "tag": 0
+          },
+          "procsAvg": 3.47905,
+          "uptimeSecondsAvg": 16.472164999995613,
+          "uptimeSecondsStdev": 8.562104850021273
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10494,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10157,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 27681,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9885,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10938,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10958,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10441,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10612,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10614,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 11551,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 24932,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 25898,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 25782,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 3363815.2499908786
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 29166,
+            "tag": 0
+          },
+          "procsAvg": 0.43875,
+          "uptimeSecondsAvg": 8.576724999987498,
+          "uptimeSecondsStdev": 9.727823537366072
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 407997.69514736964
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 16870,
+            "tag": 0
+          },
+          "procsAvg": 5.716099999999999,
+          "uptimeSecondsAvg": 4.186124000851733,
+          "uptimeSecondsStdev": 1.6959512395294745
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 22812,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9913,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 1.9999999999998286
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 1328827,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 0.009999999999999579,
+          "uptimeSecondsStdev": "NaN"
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 20580,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 4494002.000000251
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9821,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 14.990000000001366,
+          "uptimeSecondsStdev": "NaN"
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9881,
+            "tag": 1
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 5229,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 22842,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 16979,
+            "tag": 1
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "otherId": "OtherActionMove",
+            "rank": 0,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        }
+      ],
+      "target_auras": [
+        [
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 14325,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 20355,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11717,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9907,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11198,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11597,
+              "tag": -1
+            },
+            "procsAvg": 5,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11374,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 8000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 1318944,
+              "tag": 0
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 20,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9907,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 493457509.5899811
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9904,
+              "tag": 0
+            },
+            "procsAvg": 17.6529,
+            "uptimeSecondsAvg": 157.03059249960336,
+            "uptimeSecondsStdev": 3.777366638620841
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9826,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9827,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 533572922.0133654
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9896,
+              "tag": 0
+            },
+            "procsAvg": 13.6848,
+            "uptimeSecondsAvg": 163.25578999975576,
+            "uptimeSecondsStdev": 5.117922647316417
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9898,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 8983,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 19675,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "otherId": "OtherActionMove",
+              "rank": 0,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          }
+        ]
+      ]
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "item_id": 23198,
+      "item": "Idol of Brutality",
+      "apl": "enrage",
+      "variant": "smith_engineer",
+      "stage": "holdout",
+      "seed": "620062",
+      "iterations": 20000,
+      "run": "c5ff2328c33f4618bfc3a3231c4bc85bb29812ae2a3a72c15f436a510d9242ed",
+      "death_probability": 0,
+      "engine": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+      "dps": 459.0735333741052,
+      "dps_ci95_half": 0.6068619150331386,
+      "threat": 2234.138099574228,
+      "threat_ci95_half": 2.583142096416815,
+      "dtps": 578.185613319146,
+      "dtps_ci95_half": 0.8629883054310534,
+      "tmi": 7.036437126762829,
+      "tmi_ci95_half": 0.041577251911079534,
+      "resource_stats": {
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "spent": 0.0,
+          "wasted": 3823.095800063905
+        },
+        "ResourceTypeEnergy": {
+          "gained": 0.0,
+          "spent": 0.0,
+          "wasted": 6.1642
+        },
+        "ResourceTypeRage": {
+          "gained": 825.3997940315338,
+          "spent": 738.56535,
+          "wasted": 116.20634204309425
+        },
+        "ResourceTypeHealth": {
+          "gained": 33838.8965503605,
+          "spent": 34691.13679914848,
+          "wasted": 7762.38444214007
+        }
+      },
+      "casts": {
+        "{'rank': 0, 'spellId': 9634, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 20580, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9908, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 1238070, 'tag': 0}": 9.97335,
+        "{'rank': 0, 'spellId': 22842, 'tag': 0}": 0.00015,
+        "{'rank': 3, 'spellId': 8983, 'tag': 0}": 0.0,
+        "{'rank': 4, 'spellId': 9907, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 22812, 'tag': 0}": 0.102,
+        "{'rank': 5, 'spellId': 9850, 'tag': 0}": 0.0,
+        "{'rank': 4, 'spellId': 9867, 'tag': 0}": 0.0,
+        "{'rank': 6, 'spellId': 9896, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 1248759, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 9892, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 5229, 'tag': 0}": 2.0,
+        "{'rank': 0, 'spellId': 414924, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 768, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 5487, 'tag': 0}": 0.0,
+        "{'rank': 7, 'spellId': 9881, 'tag': 1}": 23.4227,
+        "{'rank': 0, 'spellId': 6795, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 5209, 'tag': 0}": 0.0,
+        "{'rank': 4, 'spellId': 9904, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 414647, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 1322605, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9898, 'tag': 0}": 2.23345,
+        "{'rank': 0, 'spellId': 27784, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 29166, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9830, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 9826, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 22829, 'tag': 0}": 0.0,
+        "{'rank': 2, 'spellId': 9821, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 16979, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 10610, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 9913, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 9827, 'tag': 0}": 0.0,
+        "{'rank': 6, 'spellId': 31018, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 1235827, 'tag': 0}": 27.3534,
+        "{'rank': 0, 'spellId': 1259799, 'tag': 0}": 1.0
+      },
+      "auras": [
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 5487,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9634,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 768,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 4500000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 1259799,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 14.999999999999998,
+          "uptimeSecondsStdev": 2.384185791015625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 13889,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 10712.495235873685
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 1302264,
+            "tag": 0
+          },
+          "procsAvg": 0.0055,
+          "uptimeSecondsAvg": 0.04321247922235,
+          "uptimeSecondsStdev": 0.7305870539731335
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 2325414.6087952442
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 15595,
+            "tag": 0
+          },
+          "procsAvg": 0.9810999999999999,
+          "uptimeSecondsAvg": 9.046415663895038,
+          "uptimeSecondsStdev": 5.867971887781733
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 28855,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 199183.28472006135
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 27784,
+            "tag": 0
+          },
+          "procsAvg": 0.32445,
+          "uptimeSecondsAvg": 1.5593233497527499,
+          "uptimeSecondsStdev": 2.7436608622274967
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 902390.4955984296
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 1302707,
+            "tag": 0
+          },
+          "procsAvg": 0.73685,
+          "uptimeSecondsAvg": 5.7067354695471515,
+          "uptimeSecondsStdev": 3.542978275481509
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10494,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10157,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 27681,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9885,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10938,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10958,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10441,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10612,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10614,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 11551,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 24932,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 25898,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 25782,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 29166,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 152517.99257866645
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 16870,
+            "tag": 0
+          },
+          "procsAvg": 2.5281,
+          "uptimeSecondsAvg": 2.4732025009594363,
+          "uptimeSecondsStdev": 1.2284824045061908
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 319742.74137563485
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 22812,
+            "tag": 0
+          },
+          "procsAvg": 0.10199999999999998,
+          "uptimeSecondsAvg": 1.1645169492660492,
+          "uptimeSecondsStdev": 3.825053900751444
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9913,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 72000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 1328827,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 59.99999999999999,
+          "uptimeSecondsStdev": 9.5367431640625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 20580,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9821,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 62763507.04698127
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9881,
+            "tag": 1
+          },
+          "procsAvg": 24.56375,
+          "uptimeSecondsAvg": 55.96905743274394,
+          "uptimeSecondsStdev": 2.374860509434998
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 1979785.5012101517
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 5229,
+            "tag": 0
+          },
+          "procsAvg": 2,
+          "uptimeSecondsAvg": 9.949053445861995,
+          "uptimeSecondsStdev": 0.07490388433944928
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 92.249999265
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 22842,
+            "tag": 0
+          },
+          "procsAvg": 0.00015,
+          "uptimeSecondsAvg": 0.00082499999665,
+          "uptimeSecondsStdev": 0.06791037725013407
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 16979,
+            "tag": 1
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "otherId": "OtherActionMove",
+            "rank": 0,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        }
+      ],
+      "target_auras": [
+        [
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 72000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 14325,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 59.99999999999999,
+            "uptimeSecondsStdev": 9.5367431640625e-07
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 72000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 20355,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 59.99999999999999,
+            "uptimeSecondsStdev": 9.5367431640625e-07
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 72000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11717,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 59.99999999999999,
+            "uptimeSecondsStdev": 9.5367431640625e-07
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 72000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9907,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 59.99999999999999,
+            "uptimeSecondsStdev": 9.5367431640625e-07
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 72000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11198,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 59.99999999999999,
+            "uptimeSecondsStdev": 9.5367431640625e-07
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 72000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11597,
+              "tag": -1
+            },
+            "procsAvg": 5,
+            "uptimeSecondsAvg": 59.99999999999999,
+            "uptimeSecondsStdev": 9.5367431640625e-07
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 72000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11374,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 59.99999999999999,
+            "uptimeSecondsStdev": 9.5367431640625e-07
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9907,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9904,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9826,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9827,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9896,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 63368453.394490704
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 1235827,
+              "tag": 0
+            },
+            "procsAvg": 1.00265,
+            "uptimeSecondsAvg": 56.274339048046095,
+            "uptimeSecondsStdev": 1.2733555788112452
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 70538757.32705715
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9898,
+              "tag": 0
+            },
+            "procsAvg": 2.00005,
+            "uptimeSecondsAvg": 59.37800028982329,
+            "uptimeSecondsStdev": 1.091305610085082
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 8983,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 19675,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "otherId": "OtherActionMove",
+              "rank": 0,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          }
+        ]
+      ]
+    }
+  ],
+  "cast_policy": [
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 0,
+      "item": "Empty",
+      "apl": "bleed-pool",
+      "variant": "no-shifting-power",
+      "stage": "holdout",
+      "seed": "620062",
+      "iterations": 20000,
+      "run": "92ee314af598268411ef3575cfbcaa0b8fc6560fc44549de7bfc9aeb71a8fa79",
+      "death_probability": 0,
+      "engine": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+      "dps": 661.8940236940078,
+      "dps_ci95_half": 0.3791061483065353,
+      "threat": 469.9447568227456,
+      "threat_ci95_half": 0.2691653652976401,
+      "dtps": 0,
+      "dtps_ci95_half": 0.0,
+      "tmi": 0,
+      "tmi_ci95_half": 0.0,
+      "resource_stats": {
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "spent": 0.0,
+          "wasted": 14454.99285000436
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2002.9711599999666,
+          "spent": 2083.48985,
+          "wasted": 10.013
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 56.274649999999994,
+          "spent": 55.1328,
+          "wasted": 0.9185
+        }
+      },
+      "casts": {
+        "{'rank': 0, 'spellId': 5487, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 9892, 'tag': 0}": 0.0,
+        "{'rank': 7, 'spellId': 9881, 'tag': 1}": 0.0,
+        "{'rank': 0, 'spellId': 22842, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 6795, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 5209, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 9827, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9898, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 16979, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 10610, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 29166, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 9634, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 9826, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 1322605, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 1259799, 'tag': 0}": 1.0,
+        "{'rank': 4, 'spellId': 9907, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 768, 'tag': 0}": 0.0,
+        "{'rank': 4, 'spellId': 9867, 'tag': 0}": 1.0,
+        "{'rank': 0, 'spellId': 20580, 'tag': 0}": 0.0,
+        "{'rank': 6, 'spellId': 9896, 'tag': 0}": 13.12145,
+        "{'rank': 3, 'spellId': 8983, 'tag': 0}": 0.0,
+        "{'rank': 6, 'spellId': 31018, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9908, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 22812, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9850, 'tag': 0}": 0.0,
+        "{'rank': 4, 'spellId': 9904, 'tag': 0}": 17.4319,
+        "{'rank': 0, 'spellId': 5229, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 27784, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9830, 'tag': 0}": 28.7577,
+        "{'rank': 5, 'spellId': 22829, 'tag': 0}": 0.7903,
+        "{'rank': 3, 'spellId': 9913, 'tag': 0}": 1.0,
+        "{'rank': 2, 'spellId': 9821, 'tag': 0}": 1.0,
+        "{'rank': 0, 'spellId': 414924, 'tag': 0}": 0.0
+      },
+      "auras": [
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 768,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 5487,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9634,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 4500000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 1259799,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 14.999999999999998,
+          "uptimeSecondsStdev": 2.384185791015625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 6597172.332499992
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 27784,
+            "tag": 0
+          },
+          "procsAvg": 3.38865,
+          "uptimeSecondsAvg": 16.070537500000142,
+          "uptimeSecondsStdev": 8.46146802192674
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10494,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10157,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 27681,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9885,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10938,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10958,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10441,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10612,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10614,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 11551,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 24932,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 25898,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 25782,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 29166,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 173605.7579000006
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 16870,
+            "tag": 0
+          },
+          "procsAvg": 5.2981,
+          "uptimeSecondsAvg": 2.709106499999994,
+          "uptimeSecondsStdev": 1.158028439485755
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 22812,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9913,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 1.9999999999998286
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 1328827,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 0.009999999999999579,
+          "uptimeSecondsStdev": "NaN"
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 20580,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 4494002.000000251
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9821,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 14.990000000001366,
+          "uptimeSecondsStdev": "NaN"
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9881,
+            "tag": 1
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 5229,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 22842,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 16979,
+            "tag": 1
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "otherId": "OtherActionMove",
+            "rank": 0,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        }
+      ],
+      "target_auras": [
+        [
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 14325,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 20355,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11717,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9907,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11198,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11597,
+              "tag": -1
+            },
+            "procsAvg": 5,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11374,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 8000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 1318944,
+              "tag": 0
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 20,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9907,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 402548296.9374957
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9904,
+              "tag": 0
+            },
+            "procsAvg": 15.941949999999999,
+            "uptimeSecondsAvg": 141.7291374999992,
+            "uptimeSecondsStdev": 6.3455835335375905
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9826,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9827,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 412860388.5625
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9896,
+              "tag": 0
+            },
+            "procsAvg": 12.007099999999998,
+            "uptimeSecondsAvg": 143.5065625,
+            "uptimeSecondsStdev": 6.991848651007279
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9898,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 8983,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 19675,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "otherId": "OtherActionMove",
+              "rank": 0,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          }
+        ]
+      ]
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 220606,
+      "item": "Idol of the Dream",
+      "apl": "bleed-pool",
+      "variant": "no-shifting-power",
+      "stage": "holdout",
+      "seed": "620062",
+      "iterations": 20000,
+      "run": "96fb18adcf17f468edcb1be009a0cd84bf23b25045486d7bb2db836da6a8887e",
+      "death_probability": 0,
+      "engine": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+      "dps": 687.7408408291868,
+      "dps_ci95_half": 0.3778003772853266,
+      "threat": 488.2959969887228,
+      "threat_ci95_half": 0.26823826787258176,
+      "dtps": 0,
+      "dtps_ci95_half": 0.0,
+      "tmi": 0,
+      "tmi_ci95_half": 0.0,
+      "resource_stats": {
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "spent": 0.0,
+          "wasted": 14453.184500004361
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2002.743359999967,
+          "spent": 2082.89755,
+          "wasted": 10.013
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 55.213849999999994,
+          "spent": 54.0899,
+          "wasted": 2.8417
+        }
+      },
+      "casts": {
+        "{'rank': 3, 'spellId': 10610, 'tag': 0}": 0.0,
+        "{'rank': 4, 'spellId': 9907, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 9827, 'tag': 0}": 0.0,
+        "{'rank': 6, 'spellId': 9896, 'tag': 0}": 12.3091,
+        "{'rank': 0, 'spellId': 1322605, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 768, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9830, 'tag': 0}": 28.83605,
+        "{'rank': 0, 'spellId': 5229, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9898, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 414924, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9908, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 8983, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 6795, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 5209, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 27784, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 9634, 'tag': 0}": 0.0,
+        "{'rank': 4, 'spellId': 9904, 'tag': 0}": 18.06225,
+        "{'rank': 3, 'spellId': 9826, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 22829, 'tag': 0}": 0.8462,
+        "{'rank': 6, 'spellId': 31018, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 22842, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9850, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 29166, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 22812, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 5487, 'tag': 0}": 0.0,
+        "{'rank': 4, 'spellId': 9867, 'tag': 0}": 1.0,
+        "{'rank': 3, 'spellId': 9913, 'tag': 0}": 1.0,
+        "{'rank': 0, 'spellId': 20580, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 16979, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 1259799, 'tag': 0}": 1.0,
+        "{'rank': 3, 'spellId': 9892, 'tag': 0}": 0.0,
+        "{'rank': 7, 'spellId': 9881, 'tag': 1}": 0.0,
+        "{'rank': 2, 'spellId': 9821, 'tag': 0}": 1.0
+      },
+      "auras": [
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 768,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 5487,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9634,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 4500000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 1259799,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 14.999999999999998,
+          "uptimeSecondsStdev": 2.384185791015625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 446212,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 6595522.075699994
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 27784,
+            "tag": 0
+          },
+          "procsAvg": 3.3861999999999997,
+          "uptimeSecondsAvg": 16.06819650000015,
+          "uptimeSecondsStdev": 8.461038058204366
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10494,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10157,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 27681,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9885,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10938,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10958,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10441,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10612,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10614,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 11551,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 24932,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 25898,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 25782,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 29166,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 173300.4616000167
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 16870,
+            "tag": 0
+          },
+          "procsAvg": 5.30015,
+          "uptimeSecondsAvg": 2.706511000000093,
+          "uptimeSecondsStdev": 1.1575064953940128
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 22812,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9913,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 1.9999999999998286
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 1328827,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 0.009999999999999579,
+          "uptimeSecondsStdev": "NaN"
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 20580,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 4494002.000000251
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9821,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 14.990000000001366,
+          "uptimeSecondsStdev": "NaN"
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9881,
+            "tag": 1
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 5229,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 22842,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 16979,
+            "tag": 1
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "otherId": "OtherActionMove",
+            "rank": 0,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        }
+      ],
+      "target_auras": [
+        [
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 14325,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 20355,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11717,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9907,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11198,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11597,
+              "tag": -1
+            },
+            "procsAvg": 5,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11374,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 8000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 1318944,
+              "tag": 0
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 20,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9907,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 433020982.3124931
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9904,
+              "tag": 0
+            },
+            "procsAvg": 16.52725,
+            "uptimeSecondsAvg": 147.01026249999882,
+            "uptimeSecondsStdev": 6.247546342852837
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9826,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9827,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 490232544.125
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9896,
+              "tag": 0
+            },
+            "procsAvg": 11.26085,
+            "uptimeSecondsAvg": 156.45499999999998,
+            "uptimeSecondsStdev": 5.784477612542389
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9898,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 8983,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 19675,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "otherId": "OtherActionMove",
+              "rank": 0,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          }
+        ]
+      ]
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 272427,
+      "item": "Howling Idol",
+      "apl": "bleed-pool",
+      "variant": "no-shifting-power",
+      "stage": "holdout",
+      "seed": "620062",
+      "iterations": 20000,
+      "run": "7519b85ddf187d1d10c37f086ef94e05dc94d68017dc7d93c3023b52789ab4cf",
+      "death_probability": 0,
+      "engine": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+      "dps": 661.8940236940078,
+      "dps_ci95_half": 0.3791061483065353,
+      "threat": 469.9447568227456,
+      "threat_ci95_half": 0.2691653652976401,
+      "dtps": 0,
+      "dtps_ci95_half": 0.0,
+      "tmi": 0,
+      "tmi_ci95_half": 0.0,
+      "resource_stats": {
+        "ResourceTypeMana": {
+          "gained": 0.0,
+          "spent": 0.0,
+          "wasted": 14454.99285000436
+        },
+        "ResourceTypeEnergy": {
+          "gained": 2002.9711599999666,
+          "spent": 2083.48985,
+          "wasted": 10.013
+        },
+        "ResourceTypeComboPoints": {
+          "gained": 56.274649999999994,
+          "spent": 55.1328,
+          "wasted": 0.9185
+        }
+      },
+      "casts": {
+        "{'rank': 0, 'spellId': 29166, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9850, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 9892, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 27784, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 9634, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 9827, 'tag': 0}": 0.0,
+        "{'rank': 6, 'spellId': 9896, 'tag': 0}": 13.12145,
+        "{'rank': 0, 'spellId': 1322605, 'tag': 0}": 0.0,
+        "{'rank': 4, 'spellId': 9907, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 20580, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 22829, 'tag': 0}": 0.7903,
+        "{'rank': 2, 'spellId': 9821, 'tag': 0}": 1.0,
+        "{'rank': 0, 'spellId': 22842, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 1259799, 'tag': 0}": 1.0,
+        "{'rank': 0, 'spellId': 768, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 8983, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 5209, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 16979, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 414924, 'tag': 0}": 0.0,
+        "{'rank': 4, 'spellId': 9904, 'tag': 0}": 17.4319,
+        "{'rank': 5, 'spellId': 9908, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 5229, 'tag': 0}": 0.0,
+        "{'rank': 5, 'spellId': 9830, 'tag': 0}": 28.7577,
+        "{'rank': 6, 'spellId': 31018, 'tag': 0}": 0.0,
+        "{'rank': 3, 'spellId': 10610, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 22812, 'tag': 0}": 0.0,
+        "{'rank': 4, 'spellId': 9867, 'tag': 0}": 1.0,
+        "{'rank': 3, 'spellId': 9913, 'tag': 0}": 1.0,
+        "{'rank': 3, 'spellId': 9826, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 5487, 'tag': 0}": 0.0,
+        "{'rank': 7, 'spellId': 9881, 'tag': 1}": 0.0,
+        "{'rank': 5, 'spellId': 9898, 'tag': 0}": 0.0,
+        "{'rank': 0, 'spellId': 6795, 'tag': 0}": 0.0
+      },
+      "auras": [
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 768,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 5487,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9634,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 4500000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 1259799,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 14.999999999999998,
+          "uptimeSecondsStdev": 2.384185791015625e-07
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 1291059,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 6597172.332499992
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 27784,
+            "tag": 0
+          },
+          "procsAvg": 3.38865,
+          "uptimeSecondsAvg": 16.070537500000142,
+          "uptimeSecondsStdev": 8.46146802192674
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10494,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10157,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 27681,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9885,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10938,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10958,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10441,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10612,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 10614,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 11551,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 24932,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 25898,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 648000000
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 25782,
+            "tag": -1
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 180,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 29166,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 173605.7579000006
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 16870,
+            "tag": 0
+          },
+          "procsAvg": 5.2981,
+          "uptimeSecondsAvg": 2.709106499999994,
+          "uptimeSecondsStdev": 1.158028439485755
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 22812,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9913,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 1.9999999999998286
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 1328827,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 0.009999999999999579,
+          "uptimeSecondsStdev": "NaN"
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 20580,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 4494002.000000251
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9821,
+            "tag": 0
+          },
+          "procsAvg": 1,
+          "uptimeSecondsAvg": 14.990000000001366,
+          "uptimeSecondsStdev": "NaN"
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 9881,
+            "tag": 1
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 5229,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 22842,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "rank": 0,
+            "spellId": 16979,
+            "tag": 1
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        },
+        {
+          "aggregatorData": {
+            "n": 20000,
+            "sumSq": 0
+          },
+          "id": {
+            "otherId": "OtherActionMove",
+            "rank": 0,
+            "tag": 0
+          },
+          "procsAvg": 0,
+          "uptimeSecondsAvg": 0,
+          "uptimeSecondsStdev": 0
+        }
+      ],
+      "target_auras": [
+        [
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 14325,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 20355,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11717,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9907,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11198,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11597,
+              "tag": -1
+            },
+            "procsAvg": 5,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 648000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 11374,
+              "tag": -1
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 180,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 8000000
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 1318944,
+              "tag": 0
+            },
+            "procsAvg": 1,
+            "uptimeSecondsAvg": 20,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9907,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 402548296.9374957
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9904,
+              "tag": 0
+            },
+            "procsAvg": 15.941949999999999,
+            "uptimeSecondsAvg": 141.7291374999992,
+            "uptimeSecondsStdev": 6.3455835335375905
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9826,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9827,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 412860388.5625
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9896,
+              "tag": 0
+            },
+            "procsAvg": 12.007099999999998,
+            "uptimeSecondsAvg": 143.5065625,
+            "uptimeSecondsStdev": 6.991848651007279
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 9898,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 8983,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "rank": 0,
+              "spellId": 19675,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          },
+          {
+            "aggregatorData": {
+              "n": 20000,
+              "sumSq": 0
+            },
+            "id": {
+              "otherId": "OtherActionMove",
+              "rank": 0,
+              "tag": 0
+            },
+            "procsAvg": 0,
+            "uptimeSecondsAvg": 0,
+            "uptimeSecondsStdev": 0
+          }
+        ]
+      ]
+    }
+  ],
+  "scope": "Shifting Power disabled at APL. This preserves talent and mana policy, and is not a forced powershifting rotation."
+}

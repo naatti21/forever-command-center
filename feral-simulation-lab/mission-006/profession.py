@@ -52,18 +52,20 @@ def generate():
                           craftable_equipment=recipes,craftable_enchants=enchants,non_equipment_coverage='Selected source-based facts; not a full recipe scrape'))
     write('profession-universe',dict(rows=summary,sources=[TRADES,CAMP,LEGACY,CRAFT],known_boundaries=['Item DB primarily describes equipment; binding and required skill are not populated by inference','Artisan crafts share Unique-Equipped category 708','Forge class restrictions differ from equip requirements','Camp buff is shareable where supported by game; provider and recipient differ']))
     trials=engine.load(HERE/'profession-trials.json')['rows'] if (HERE/'profession-trials.json').exists() else []
+    if (HERE/'combination-probes.json').exists():
+        trials += engine.load(HERE/'combination-probes.json')['profession']
     pairs=[]
     for pair in combinations(PROF,2):
         a,b,c=pair_signature(pair).values()
-        label= 'smith_dream' if a and b else 'engineer_dream' if a and c else 'dream' if a else 'smith' if b else 'engineer' if c else 'base'
-        bear_label='smith' if b else 'engineer' if c else 'base'
-        matches=lambda role,variant:[{k:r[k] for k in ('run','dps','threat','dtps','tmi','death_probability','delta','paired_ci95_half')} for r in trials if r['role']==role and r['variant']==variant and r['stage']=='holdout']
+        label= 'smith_dream' if a and b else 'engineer_dream' if a and c else 'dream' if a else 'smith_engineer' if b and c else 'smith' if b else 'engineer' if c else 'base'
+        bear_label='smith_engineer' if b and c else 'smith' if b else 'engineer' if c else 'base'
+        matches=lambda role,variant:[{k:r.get(k) for k in ('run','dps','threat','dtps','tmi','death_probability','delta','paired_ci95_half')} for r in trials if r['role']==role and r['variant']==variant and r['stage']=='holdout']
         pairs.append(dict(pair=pair,signature=pair_signature(pair),cat_context=label,bear_context=bear_label,
                 cat=matches('cat',label),bear=matches('bear',bear_label),
                 dungeon_utility='Explosives and gadget options' if c else 'Gear, services and materials per profession universe',
                 wsg_utility='Potential gadgets depend on live item and flag restrictions' if c else None,
                 leveling_utility='Shared logistics, material flow, recipe and training convenience',
-                caveat='Simulated matched option under bounded profiles. Smith+Engineering combined gear/gadget scenario is distinct and pending; no claim of equal maximum.' if b and c else 'Conditional effects on tested setup. Unverified personal effects and baseline alternatives remain open.'))
+                caveat='Conditional effects on tested setups. Unverified personal effects and baseline alternatives remain open.'))
     write('profession-pair-ranking',dict(pairs=pairs,axes=['conditional cat DPS','bear TPS','bear DTPS','TMI','acquisition','leveling','utility'],full_pair_count=len(pairs),eligibility='Enchanting unlocks BoP Dream craft. Ursine Twins is BoE and raid-gated, not counted as personal Enchanting.'))
     write('account-profession-plans',dict(character_status=ROLES,plans=[dict(id=k,assignments=a,unique_coverage=len({v for p in a.values() for v in p}),description=t) for k,a,t in PLANS],
         assumptions=['Magen ja Hunterin toteutuneet professionit tuntemattomia.','Muut altit skenaarioita.','Crafting Artisan standard threshold level 35 and skill 200 to train; verify trainer per profession.','Ei level- tai gold/hour-arvausta. Rested ja Legacy lyhentävät reittiä vain pelaajan todennetussa tilanteessa.'],
