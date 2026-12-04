@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "engine_commit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+  "game_patch": "1.60.1",
+  "character_status": {
+    "druid": "Nykyinen Night Elf Feral Druid",
+    "mage": "Gnome Frost Mage, Tailoring + Enchanting suunnitelma",
+    "hunter": "Hunter, ehdokas; olemassaolo ja taso varmistettava"
+  },
+  "plans": [
+    {
+      "id": "minimal-current",
+      "assignments": {
+        "Druid": [
+          "Leatherworking",
+          "Skinning"
+        ],
+        "Mage": [
+          "Tailoring",
+          "Enchanting"
+        ],
+        "Hunter": [
+          "Mining",
+          "Herbalism"
+        ]
+      },
+      "unique_coverage": 6,
+      "description": "Kuusi eri ammattia ilman mainin vaihtoa; Hunterin parempi pari, jos Druid ehtii kerätä nahat."
+    },
+    {
+      "id": "minimal-transition",
+      "assignments": {
+        "Druid": [
+          "Leatherworking",
+          "Enchanting"
+        ],
+        "Mage": [
+          "Tailoring",
+          "Alchemy"
+        ],
+        "Hunter": [
+          "Skinning",
+          "Mining"
+        ]
+      },
+      "unique_coverage": 6,
+      "description": "Kuusi eri ammattia. Mage Alchemy vain jos Enchantingia ei ole jo levutettu eikä omille BoP-crafteille ole tarvetta."
+    },
+    {
+      "id": "minimal-keep-mage",
+      "assignments": {
+        "Druid": [
+          "Leatherworking",
+          "Enchanting"
+        ],
+        "Mage": [
+          "Tailoring",
+          "Enchanting"
+        ],
+        "Hunter": [
+          "Skinning",
+          "Mining"
+        ]
+      },
+      "unique_coverage": 5,
+      "description": "Viisi ammattia. Säilyttää Magen tunnetut reseptit ja Disenchanting-työn."
+    },
+    {
+      "id": "four",
+      "assignments": {
+        "Druid": [
+          "Leatherworking",
+          "Enchanting"
+        ],
+        "Mage": [
+          "Tailoring",
+          "Alchemy"
+        ],
+        "Hunter": [
+          "Skinning",
+          "Mining"
+        ],
+        "Shaman": [
+          "Herbalism",
+          "Engineering"
+        ]
+      },
+      "unique_coverage": 8,
+      "description": "Kahdeksan ammattia. Osta Blacksmithing-tuotteet tarpeen mukaan."
+    },
+    {
+      "id": "full-five",
+      "assignments": {
+        "Druid": [
+          "Leatherworking",
+          "Enchanting"
+        ],
+        "Mage": [
+          "Tailoring",
+          "Alchemy"
+        ],
+        "Hunter": [
+          "Skinning",
+          "Mining"
+        ],
+        "Shaman": [
+          "Herbalism",
+          "Engineering"
+        ],
+        "Warrior": [
+          "Blacksmithing",
+          "Mining"
+        ]
+      },
+      "unique_coverage": 9,
+      "description": "Yhdeksän. Viides hahmo kannattaa, jos reseptit tai oman käytön arvo maksavat levutus- ja ylläpitokulun."
+    },
+    {
+      "id": "personal-utility",
+      "assignments": {
+        "Druid": [
+          "Enchanting",
+          "Engineering"
+        ],
+        "Mage": [
+          "Tailoring",
+          "Enchanting"
+        ],
+        "Hunter": [
+          "Skinning",
+          "Mining"
+        ],
+        "Shaman": [
+          "Leatherworking",
+          "Alchemy"
+        ]
+      },
+      "unique_coverage": 7,
+      "description": "Henkilökohtainen Dream ja Engineer-gadgetit. Siirtää BoE Leatherworkingin altille. Tarkista henkilökohtaiset reseptit ensin."
+    },
+    {
+      "id": "main-personal-smith",
+      "assignments": {
+        "Druid": [
+          "Enchanting",
+          "Blacksmithing"
+        ],
+        "Mage": [
+          "Tailoring",
+          "Alchemy"
+        ],
+        "Hunter": [
+          "Skinning",
+          "Mining"
+        ],
+        "Shaman": [
+          "Leatherworking",
+          "Herbalism"
+        ]
+      },
+      "unique_coverage": 8,
+      "description": "Dream ja Legionite Glaive samalla hahmolla. Harkitse vain mitatun weapon-verrokin ja vaihtokustannuksen perusteella."
+    }
+  ],
+  "assumptions": [
+    "Magen ja Hunterin toteutuneet professionit tuntemattomia.",
+    "Muut altit skenaarioita.",
+    "Crafting Artisan standard threshold level 35 and skill 200 to train; verify trainer per profession.",
+    "Ei level- tai gold/hour-arvausta. Rested ja Legacy lyhentävät reittiä vain pelaajan todennetussa tilanteessa."
+  ],
+  "recommendations": {
+    "low_maintenance": "minimal-current",
+    "performant_without_forced_mage_change": "minimal-keep-mage",
+    "full_coverage": "full-five",
+    "budget": "Compare each additional alt with buying inputs using profession-cost-model.json."
+  }
+}

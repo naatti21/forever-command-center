@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "engine_commit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+  "game_patch": "1.60.1",
+  "currency": "gold equivalent, user inputs",
+  "unknown_values": null,
+  "formulas": {
+    "leveling": "sum(expected crafts by stage × reagent quantities × marginal prices) + trainers + recipes + travel time × value of hour",
+    "expected crafts": "sum over required skill points of 1 / user observed skill-up probability",
+    "switch": "leveling + cost of lost recipes/spec + displaced Skinning supply + time before usable item − savings from retained services",
+    "alt versus buy": "alt fixed investment + upkeep < expected future net savings on bought inputs",
+    "break_even_units": "fixed investment / positive per-unit modeled savings"
+  },
+  "sensitivity_axes": [
+    "material price × user-selected multiplier",
+    "Hunter readiness true/false",
+    "crafting cooldown utilization",
+    "same-class recipe duplicates",
+    "PV/threshold on personal DPS",
+    "no-market / zero-cost assumption is disallowed"
+  ],
+  "milestones": [
+    1,
+    75,
+    150,
+    225,
+    300
+  ],
+  "leveling_materials_status": "Use selected Forever recipe route and observed skill-up rates; see source. The item craft quantities are exact, leveling totals conditional.",
+  "sources": [
+    "https://foreverbriefing.com/professions/enchanting"
+  ]
+}
