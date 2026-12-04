@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "engine_commit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+  "game_patch": "1.60.1",
+  "legality": "At most one Artisan tier piece per character; verified mixing trials in mixed-set-ranking.json",
+  "tests": [
+    {
+      "name": "Howling × Grovekeeper Ferocity 5p",
+      "status": "blocked_gear_availability",
+      "conditional_cooldown_seconds": 6.5
+    },
+    {
+      "name": "Dream × Feralheart 4p",
+      "status": "isolated_set_threshold",
+      "file": "isolated-feralheart.json",
+      "contrast": {
+        "delta": -0.8720224086543847,
+        "ci95_half": 0.2976917663789636,
+        "metric": "dps",
+        "runs": [
+          "422b3274fda7f1c6e1f93125d717e4349e0cf3bb9a45e3ddeaddcb92d4ab5a2b",
+          "4e9bd77ae11658b2cad3e031652eb43b852395dda6666f3c38d5396c584d0ee5",
+          "3915450d8c0d73429da3c1a6cf9cf018f578e3bc66b0a10ecda8dc18ee5dd933",
+          "199e31ff55fdc15d84195da57edd3b492a9a1761eeb15741f5cefa42c6390ee5"
+        ],
+        "iterations": 20000,
+        "seed": "620062"
+      }
+    },
+    {
+      "name": "Ursine Twins × Rage tier threshold",
+      "status": "blocked_mechanic_and_availability"
+    },
+    {
+      "name": "Grovekeeper Rage Barkskin 5p",
+      "status": "analytic_bound_only",
+      "base_cooldown_s": 60,
+      "hotfix_cooldown_s": 40,
+      "cast_duration_s": 15,
+      "maximum_continuous_uptime_no_delays": [
+        0.25,
+        0.375
+      ],
+      "caveat": "Upper bound in long encounter. Burst requires spell alignment; fixed APL health gates and lethal hits lower uptime."
+    },
+    {
+      "name": "Grovekeeper Rage Challenging Roar 3p",
+      "status": "analytic_bound_only",
+      "base_cooldown_s": 600,
+      "hotfix_cooldown_s": 300,
+      "caveat": "Single short pull has one use either way; benefit on recurring add waves when another use at 300–599 s is actionable. Taunt immunity and raid assignments matter."
+    }
+  ]
+}

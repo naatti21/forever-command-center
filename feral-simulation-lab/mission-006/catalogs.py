@@ -12,14 +12,14 @@ DIRECT='https://www.wowhead.com/forever/item='
 DREAM={'Large Brilliant Shard':2,'Greater Eternal Essence':4,'Illusion Dust':6,'Viridian Dye':8,'Magenta Dye':4,'Cerulean Dye':2,'Star Wood':4}
 TWINS={'Malleable Essence of Nature':1,'Nexus Crystal':1,'Greater Eternal Essence':2,'Illusion Dust':12}
 CATALOG={
- 220606:dict(binding='BoP',skill_to_craft=300,recipe=249529,materials=DREAM,when='pre_raid',effect='Rip +2 s',mechanism='Tier-independent Rip duration; upstream focused test',equip_after_unlearn=None,sources=['https://www.wowhead.com/forever/item=249529','https://endgametools.com/en/wow-forever/items/220606'],skill_to_equip='Conflicting public tooltips; secondary source shows 320, Wowhead recipe output lists level 55 only. Test live before investment.'),
+ 220606:dict(binding='BoP',skill_to_craft=300,recipe=249529,materials=DREAM,when='pre_raid',effect='Rip +2 s',mechanism='Tier-independent Rip duration; upstream focused test',equip_after_unlearn=None,sources=['https://www.wowhead.com/forever/item=249529','https://endgametools.com/en/wow-forever/items/220606'],skill_to_equip='Public item tooltip lists level 55 and no equip skill. 320 is the recipe yellow threshold, not an equip requirement. Whether an already crafted item can still be equipped after unlearning is not tested.'),
  22397:dict(binding='BoP',when='pre_raid',effect='Claw and Rake cost reduction',mechanism='Equip trigger 27851'),
  23198:dict(binding='BoP',when='pre_raid',effect='Maul and Swipe cost reduction',mechanism='Equip trigger 28855'),
  272427:dict(binding=None,when='pre_raid_vendor',effect='Shifting Power cooldown −0.5 s',mechanism='Equip trigger 1291059; upstream focused test',price_real=50),
- 272428:dict(binding=None,when='pre_raid_vendor',effect='Enrage +10 Rage over duration',mechanism='Equip trigger 1291060, applied on ticks; upstream focused test'),
+ 272428:dict(binding=None,when='pre_raid_vendor',effect='Enrage +10 Rage over duration',price_real=50,mechanism='Equip trigger 1291060, applied on ticks; upstream focused test'),
  279251:dict(binding='BoE',skill_to_craft=300,skill_to_equip=None,recipe=279300,materials=TWINS,when='raid_material_gate',effect='10% on landed Lacerate direct hit to reset Primal Bite',mechanism='Equip trigger 1306483 uses lacerateHitSpellID and PrimalBite.CD.Reset; internal buff label still Mangle',caveat='Fully absorbed hits count in sim, live unknown. Live test after raid unlock.',sources=['https://www.wowhead.com/forever/item=279300']),
  263411:dict(binding=None,when='quest_db_route',effect='Shapeshift mana cost −40 before percent modifiers',mechanism='Equip trigger 1270470; upstream focused test'),
- 263435:dict(binding=None,when='unresolved',effect='Registered equip aura 1270490',mechanism='Core item effect; source missing'),
+ 263435:dict(binding=None,when='unresolved',effect='+4% Armor contribution from items; equip aura 1270490',mechanism='Core item effect; source missing'),
  249396:dict(binding=None,when='crafted',effect='Spirit +5%',mechanism='Equip trigger 1248751'),
 }
 def catalogs():

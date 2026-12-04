@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "engine_commit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+  "game_patch": "1.60.1",
+  "status": "screen_only_finite_step_sensitivity",
+  "not_local_derivatives": true,
+  "rows": [
+    {
+      "relic": 0,
+      "change": 56,
+      "unit": "Crit Rating",
+      "average_slope_dps_per_unit": 0.5260230885364463,
+      "ci95_half": 0.012966830179088135,
+      "runs": [
+        "d404aab6d60d876941dacb86edbee44ca7ca3bf9ea2d8ff1f16fcb1d92a68726",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "n": 1000
+    },
+    {
+      "relic": 220606,
+      "change": 56,
+      "unit": "Crit Rating",
+      "average_slope_dps_per_unit": 0.5368492199498373,
+      "ci95_half": 0.015923848464892434,
+      "runs": [
+        "d4f831e1129f95057a9f2a0665a6545c13e5dab2a450ff198d4cc7e2336ff122",
+        "55febba0cc0042a970ec6e2341ce9e7f9d41931b37dee5aa7b11c56c171843d1"
+      ],
+      "n": 1000
+    },
+    {
+      "relic": 22397,
+      "change": 56,
+      "unit": "Crit Rating",
+      "average_slope_dps_per_unit": 0.5347186127079054,
+      "ci95_half": 0.013899539239993958,
+      "runs": [
+        "b65e889d351de8fa26f4e7e35455ebd44f32e820587b47d8b82ede806e7fa06f",
+        "8da2754958483eeae157ae9ef2978a52a0ddca80fd9fbb1e31c678b01f23975c"
+      ],
+      "n": 1000
+    },
+    {
+      "relic": 272427,
+      "change": 56,
+      "unit": "Crit Rating",
+      "average_slope_dps_per_unit": 0.5364230778049041,
+      "ci95_half": 0.013759254240350982,
+      "runs": [
+        "e5d49f649520c82d8880ef26aa33017c8b0468390c977300c8d54f49056c7cb3",
+        "8d1841993b14c371a0419d7c7dcf6f058dc6d4f96d78ac6075dc949008e4e07c"
+      ],
+      "n": 1000
+    },
+    {
+      "relic": 0,
+      "change": 12,
+      "unit": "Weapon DPS",
+      "average_slope_dps_per_unit": 2.166616398096896,
+      "ci95_half": 0.005661079089747341,
+      "runs": [
+        "7890ef1c0db57a7f299794733062dd3ba4c087713c50b3b6d8bdddca780b71c5",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "n": 1000
+    },
+    {
+      "relic": 220606,
+      "change": 12,
+      "unit": "Weapon DPS",
+      "average_slope_dps_per_unit": 2.1676885864311086,
+      "ci95_half": 0.005661249278551727,
+      "runs": [
+        "53b7e968356417b05a545ae4e5b9ff33985bbf2108d3a0ef0308499dbed9b96e",
+        "55febba0cc0042a970ec6e2341ce9e7f9d41931b37dee5aa7b11c56c171843d1"
+      ],
+      "n": 1000
+    },
+    {
+      "relic": 22397,
+      "change": 12,
+      "unit": "Weapon DPS",
+      "average_slope_dps_per_unit": 2.177190228008626,
+      "ci95_half": 0.0057453227057105045,
+      "runs": [
+        "cca4b6e36ee9c7830aea4be6a4a97ef83a276368d0a7c2805fd15de7f160d45b",
+        "8da2754958483eeae157ae9ef2978a52a0ddca80fd9fbb1e31c678b01f23975c"
+      ],
+      "n": 1000
+    },
+    {
+      "relic": 272427,
+      "change": 12,
+      "unit": "Weapon DPS",
+      "average_slope_dps_per_unit": 2.1820418487051163,
+      "ci95_half": 0.00572393673445015,
+      "runs": [
+        "486f16fef2a3e65e60a5726a8798b66348e1d57af9802241d9ae444104ce87e7",
+        "8d1841993b14c371a0419d7c7dcf6f058dc6d4f96d78ac6075dc949008e4e07c"
+      ],
+      "n": 1000
+    },
+    {
+      "relic": 0,
+      "change": 40,
+      "unit": "Expertise Rating",
+      "average_slope_dps_per_unit": 0.4505394427631706,
+      "ci95_half": 0.02563621477818544,
+      "runs": [
+        "13fd1df1ab5a2d49d26b77c60670256cd6de2c69400da9b9b32e1840ecb1b176",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "n": 1000
+    },
+    {
+      "relic": 220606,
+      "change": 40,
+      "unit": "Expertise Rating",
+      "average_slope_dps_per_unit": 0.44778585271433863,
+      "ci95_half": 0.02665606633078781,
+      "runs": [
+        "3c02b8618de8c53c39466785668e08326b9c753b1e6d8652cd153c90a66976aa",
+        "55febba0cc0042a970ec6e2341ce9e7f9d41931b37dee5aa7b11c56c171843d1"
+      ],
+      "n": 1000
+    },
+    {
+      "relic": 22397,
+      "change": 40,
+      "unit": "Expertise Rating",
+      "average_slope_dps_per_unit": 0.4658536000508217,
+      "ci95_half": 0.02559391727857358,
+      "runs": [
+        "d3291c1c329a35dcfa0b9da53c1ff71c4fc42f4ff7e9bed8d98afb9365c37490",
+        "8da2754958483eeae157ae9ef2978a52a0ddca80fd9fbb1e31c678b01f23975c"
+      ],
+      "n": 1000
+    },
+    {
+      "relic": 272427,
+      "change": 40,
+      "unit": "Expertise Rating",
+      "average_slope_dps_per_unit": 0.45797075988651226,
+      "ci95_half": 0.027444941329852545,
+      "runs": [
+        "93ce6efb4eb97041429863982985c81c4aa6c2f5fc00883e247d6353503836a4",
+        "8d1841993b14c371a0419d7c7dcf6f058dc6d4f96d78ac6075dc949008e4e07c"
+      ],
+      "n": 1000
+    }
+  ]
+}

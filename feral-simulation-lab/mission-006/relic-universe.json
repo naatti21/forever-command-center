@@ -94,7 +94,7 @@
       "review": {
         "binding": null,
         "when": "unresolved",
-        "effect": "Registered equip aura 1270490",
+        "effect": "+4% Armor contribution from items; equip aura 1270490",
         "mechanism": "Core item effect; source missing"
       },
       "role_tests": [
@@ -471,7 +471,7 @@
           "https://www.wowhead.com/forever/item=249529",
           "https://endgametools.com/en/wow-forever/items/220606"
         ],
-        "skill_to_equip": "Conflicting public tooltips; secondary source shows 320, Wowhead recipe output lists level 55 only. Test live before investment."
+        "skill_to_equip": "Public item tooltip lists level 55 and no equip skill. 320 is the recipe yellow threshold, not an equip requirement. Whether an already crafted item can still be equipped after unlearning is not tested."
       },
       "role_tests": [
         "cat"
@@ -701,6 +701,7 @@
         "binding": null,
         "when": "pre_raid_vendor",
         "effect": "Enrage +10 Rage over duration",
+        "price_real": 50,
         "mechanism": "Equip trigger 1291060, applied on ticks; upstream focused test"
       },
       "role_tests": [

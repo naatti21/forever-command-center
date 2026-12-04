@@ -34,7 +34,7 @@ def prepare(role, context, item, policy, variant, stage):
         build=CAT_CAP if variant=='hit-shifter' else cat.BASE
         req=cat.make_request(cat.Candidate(family,build,policy),context,seed,n)
         p=engine.only_player(req['raid'])
-        if variant=='no-four':
+        if variant in ('no-four','no-four-isolated'):
             p['equipment']['items'][5]={'id':12966,'enchant':7656}
         if variant=='hit-shifter': bonus(req,'hit',90)
         if variant=='crit': bonus(req,'crit',56)

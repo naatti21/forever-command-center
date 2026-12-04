@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "engine_commit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+  "game_patch": "1.60.1",
+  "rows": [
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 220606,
+      "variant": "no-four",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 0.02033816037701672,
+      "ci95_half": 1.3414394266297514,
+      "metric": "dps",
+      "runs": [
+        "37cdd813a0a929f9b58ee39549764dc438171a27eae1d3930cb1a5f644a22291",
+        "bf061cceb2a68d34d1de3e36ae6389b5f5413fedae2c1b2a0b3d3e16e0dd0afd",
+        "55febba0cc0042a970ec6e2341ce9e7f9d41931b37dee5aa7b11c56c171843d1",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 220606,
+      "variant": "no-four",
+      "stage": "holdout",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 0.8281627015685109,
+      "ci95_half": 0.29696084362372854,
+      "metric": "dps",
+      "runs": [
+        "4319b107ebd0f1e036053b96cb07f7c4668938e256eaff444ec661971aa8dfc3",
+        "461cd01146dc7c694ae88dda2028090d2bee7f0a2663e075d2af29bc02c88f4a",
+        "422b3274fda7f1c6e1f93125d717e4349e0cf3bb9a45e3ddeaddcb92d4ab5a2b",
+        "4e9bd77ae11658b2cad3e031652eb43b852395dda6666f3c38d5396c584d0ee5"
+      ],
+      "iterations": 20000,
+      "seed": "620062"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 220606,
+      "variant": "hit-shifter",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": -0.5752433241545141,
+      "ci95_half": 1.2971194301369935,
+      "metric": "dps",
+      "runs": [
+        "34322dc9d862e3ced85364a5b81ca27f14e042e83592cdea9d909d9845850baa",
+        "443c3e52fadd0b654227335e2e7166a71ed8c82a2130ceb3d419b61e4143593f",
+        "55febba0cc0042a970ec6e2341ce9e7f9d41931b37dee5aa7b11c56c171843d1",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 220606,
+      "variant": "crit",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 0.6062633591498929,
+      "ci95_half": 0.8632938838908399,
+      "metric": "dps",
+      "runs": [
+        "d4f831e1129f95057a9f2a0665a6545c13e5dab2a450ff198d4cc7e2336ff122",
+        "d404aab6d60d876941dacb86edbee44ca7ca3bf9ea2d8ff1f16fcb1d92a68726",
+        "55febba0cc0042a970ec6e2341ce9e7f9d41931b37dee5aa7b11c56c171843d1",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 220606,
+      "variant": "weapon",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 0.012866260010546056,
+      "ci95_half": 0.05021731505903521,
+      "metric": "dps",
+      "runs": [
+        "53b7e968356417b05a545ae4e5b9ff33985bbf2108d3a0ef0308499dbed9b96e",
+        "7890ef1c0db57a7f299794733062dd3ba4c087713c50b3b6d8bdddca780b71c5",
+        "55febba0cc0042a970ec6e2341ce9e7f9d41931b37dee5aa7b11c56c171843d1",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 220606,
+      "variant": "expertise",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": -0.11014360195327823,
+      "ci95_half": 1.3623166435988512,
+      "metric": "dps",
+      "runs": [
+        "3c02b8618de8c53c39466785668e08326b9c753b1e6d8652cd153c90a66976aa",
+        "13fd1df1ab5a2d49d26b77c60670256cd6de2c69400da9b9b32e1840ecb1b176",
+        "55febba0cc0042a970ec6e2341ce9e7f9d41931b37dee5aa7b11c56c171843d1",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 22397,
+      "variant": "no-four",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 0.2609262790298906,
+      "ci95_half": 1.3034391013140345,
+      "metric": "dps",
+      "runs": [
+        "3dde983444c366d5e0ce10cc22c8be1fc11159cf350d61b81c3b47da69ef562c",
+        "bf061cceb2a68d34d1de3e36ae6389b5f5413fedae2c1b2a0b3d3e16e0dd0afd",
+        "8da2754958483eeae157ae9ef2978a52a0ddca80fd9fbb1e31c678b01f23975c",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 22397,
+      "variant": "hit-shifter",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 0.15827886872507543,
+      "ci95_half": 1.247624317187362,
+      "metric": "dps",
+      "runs": [
+        "2214021536409209c25e0a863fa30a3155cc98165f1bd61687483dd70eb59964",
+        "443c3e52fadd0b654227335e2e7166a71ed8c82a2130ceb3d419b61e4143593f",
+        "8da2754958483eeae157ae9ef2978a52a0ddca80fd9fbb1e31c678b01f23975c",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 22397,
+      "variant": "crit",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 0.4869493536017098,
+      "ci95_half": 0.7925918923617451,
+      "metric": "dps",
+      "runs": [
+        "b65e889d351de8fa26f4e7e35455ebd44f32e820587b47d8b82ede806e7fa06f",
+        "d404aab6d60d876941dacb86edbee44ca7ca3bf9ea2d8ff1f16fcb1d92a68726",
+        "8da2754958483eeae157ae9ef2978a52a0ddca80fd9fbb1e31c678b01f23975c",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 22397,
+      "variant": "weapon",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 0.12688595894075694,
+      "ci95_half": 0.0494610550323473,
+      "metric": "dps",
+      "runs": [
+        "cca4b6e36ee9c7830aea4be6a4a97ef83a276368d0a7c2805fd15de7f160d45b",
+        "7890ef1c0db57a7f299794733062dd3ba4c087713c50b3b6d8bdddca780b71c5",
+        "8da2754958483eeae157ae9ef2978a52a0ddca80fd9fbb1e31c678b01f23975c",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 22397,
+      "variant": "expertise",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 0.6125662915060439,
+      "ci95_half": 1.288979724933515,
+      "metric": "dps",
+      "runs": [
+        "d3291c1c329a35dcfa0b9da53c1ff71c4fc42f4ff7e9bed8d98afb9365c37490",
+        "13fd1df1ab5a2d49d26b77c60670256cd6de2c69400da9b9b32e1840ecb1b176",
+        "8da2754958483eeae157ae9ef2978a52a0ddca80fd9fbb1e31c678b01f23975c",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 272427,
+      "variant": "no-four",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 0.6396774115195167,
+      "ci95_half": 1.2754374047208181,
+      "metric": "dps",
+      "runs": [
+        "ecfd972459a64eaf2a211ed613035c2de68b4916d82cc386bb3b7592edce46b3",
+        "bf061cceb2a68d34d1de3e36ae6389b5f5413fedae2c1b2a0b3d3e16e0dd0afd",
+        "8d1841993b14c371a0419d7c7dcf6f058dc6d4f96d78ac6075dc949008e4e07c",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 272427,
+      "variant": "hit-shifter",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 0.8934661473120052,
+      "ci95_half": 1.2456246266506514,
+      "metric": "dps",
+      "runs": [
+        "447ec953f40c34def4d4393924c9d43a4dc574cdccfd313c00ee8fcfff4a526c",
+        "443c3e52fadd0b654227335e2e7166a71ed8c82a2130ceb3d419b61e4143593f",
+        "8d1841993b14c371a0419d7c7dcf6f058dc6d4f96d78ac6075dc949008e4e07c",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 272427,
+      "variant": "crit",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 0.5823993990336325,
+      "ci95_half": 0.7794923248700143,
+      "metric": "dps",
+      "runs": [
+        "e5d49f649520c82d8880ef26aa33017c8b0468390c977300c8d54f49056c7cb3",
+        "d404aab6d60d876941dacb86edbee44ca7ca3bf9ea2d8ff1f16fcb1d92a68726",
+        "8d1841993b14c371a0419d7c7dcf6f058dc6d4f96d78ac6075dc949008e4e07c",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 272427,
+      "variant": "weapon",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 0.18510540729863748,
+      "ci95_half": 0.05210648182679445,
+      "metric": "dps",
+      "runs": [
+        "486f16fef2a3e65e60a5726a8798b66348e1d57af9802241d9ae444104ce87e7",
+        "7890ef1c0db57a7f299794733062dd3ba4c087713c50b3b6d8bdddca780b71c5",
+        "8d1841993b14c371a0419d7c7dcf6f058dc6d4f96d78ac6075dc949008e4e07c",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "cat",
+      "context": "raid-rear-180",
+      "item_id": 272427,
+      "variant": "expertise",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 0.29725268493366674,
+      "ci95_half": 1.360397840072906,
+      "metric": "dps",
+      "runs": [
+        "93ce6efb4eb97041429863982985c81c4aa6c2f5fc00883e247d6353503836a4",
+        "13fd1df1ab5a2d49d26b77c60670256cd6de2c69400da9b9b32e1840ecb1b176",
+        "8d1841993b14c371a0419d7c7dcf6f058dc6d4f96d78ac6075dc949008e4e07c",
+        "8bf525638d582be8d715874b6d8486f9dca2106b28c719368f93014b42d15193"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "item_id": 23198,
+      "variant": "mixed",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": -0.172796787661056,
+      "ci95_half": 4.107311819988996,
+      "metric": "threat",
+      "runs": [
+        "dda78f93a2c16204e4621318dec9f3f7eaf2b8810b90a339f4f9461ed6a0e893",
+        "545eb054e4f5aade827f495ed418232ef0b1aaa0bfcda2d6c3e17c7b41f28304",
+        "eef1eeb86f0d89ea13fb2decc52794585c14f2623bd1d1419bf93ed728c44484",
+        "0bf5ad9b68ed962846ecbaa4029cbdf0db854e2d49f2cba578aa1c1d0041192b"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "item_id": 23198,
+      "variant": "reaction",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": -1.424580857849045,
+      "ci95_half": 4.466850647905112,
+      "metric": "threat",
+      "runs": [
+        "fa6d32033dca2079d761b92e570165082061b1cbad330af37cfa31b3543b88e2",
+        "eb6b8ac8736c06c063b1feec3402f45fcc86cc3153f9b0f5583ab540dd7d5a13",
+        "eef1eeb86f0d89ea13fb2decc52794585c14f2623bd1d1419bf93ed728c44484",
+        "0bf5ad9b68ed962846ecbaa4029cbdf0db854e2d49f2cba578aa1c1d0041192b"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "item_id": 272428,
+      "variant": "mixed",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": 2.0989289555941792,
+      "ci95_half": 5.593350311835911,
+      "metric": "threat",
+      "runs": [
+        "ac4fe8841d483f45dec686df2431ed8ea1dc7e9304bb0ef2b8a3876bcba2151f",
+        "545eb054e4f5aade827f495ed418232ef0b1aaa0bfcda2d6c3e17c7b41f28304",
+        "91e9aa9b52cce57bfccf60bf6bf85c5a4f2fec0d4b9db58c1b20b0554c8f99c3",
+        "0bf5ad9b68ed962846ecbaa4029cbdf0db854e2d49f2cba578aa1c1d0041192b"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "item_id": 272428,
+      "variant": "reaction",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": -0.3791377881075564,
+      "ci95_half": 5.395045172584729,
+      "metric": "threat",
+      "runs": [
+        "e0bd25d20a37716b7c67ec58ceca72f63f42a39f99de1671cb6d8d6602f8d035",
+        "eb6b8ac8736c06c063b1feec3402f45fcc86cc3153f9b0f5583ab540dd7d5a13",
+        "91e9aa9b52cce57bfccf60bf6bf85c5a4f2fec0d4b9db58c1b20b0554c8f99c3",
+        "0bf5ad9b68ed962846ecbaa4029cbdf0db854e2d49f2cba578aa1c1d0041192b"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "item_id": 279251,
+      "variant": "mixed",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": -0.6666693622742048,
+      "ci95_half": 5.091625777716671,
+      "metric": "threat",
+      "runs": [
+        "d7fc27668e0a28e8f661c48564289c4c9911ed1f3b7c63d10fe9417fcf2a7f2b",
+        "545eb054e4f5aade827f495ed418232ef0b1aaa0bfcda2d6c3e17c7b41f28304",
+        "ef5ee20f4f669e0df1326946cc2a72a8f92f74af91615ff7a57331ec7b8bbd06",
+        "0bf5ad9b68ed962846ecbaa4029cbdf0db854e2d49f2cba578aa1c1d0041192b"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "item_id": 279251,
+      "variant": "reaction",
+      "stage": "screen",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": -1.8822429326389094,
+      "ci95_half": 3.948859259546344,
+      "metric": "threat",
+      "runs": [
+        "4b1bebc37152c2c71453ad4e7e68ed40c1de04f92669b6b537fa648fdb4d6fdd",
+        "eb6b8ac8736c06c063b1feec3402f45fcc86cc3153f9b0f5583ab540dd7d5a13",
+        "ef5ee20f4f669e0df1326946cc2a72a8f92f74af91615ff7a57331ec7b8bbd06",
+        "0bf5ad9b68ed962846ecbaa4029cbdf0db854e2d49f2cba578aa1c1d0041192b"
+      ],
+      "iterations": 1000,
+      "seed": "620061"
+    },
+    {
+      "role": "bear",
+      "context": "raid-mt",
+      "item_id": 279251,
+      "variant": "reaction",
+      "stage": "holdout",
+      "definition": "(idol−empty in variant) − (idol−empty in base); no-four also swaps neck, hit-shifter changes talent and adds Hit",
+      "delta": -1.365851070485783,
+      "ci95_half": 0.8826196525204429,
+      "metric": "threat",
+      "runs": [
+        "13f8ff6d7141570739bb0aa58484c5db30e81836e5c943ef102ddad3fef17fd8",
+        "9a36e94367cc0c96544593e60138a9ba0f445cc2bd613120aeb8ea855357f0d0",
+        "c2134d796ffd79a134889fed797c83c7c351f721dcc4495461dc996e6ff7b105",
+        "cc03f3e4d1bd6a1534b2ea2638b058f60f6ebb017994f70e3bc045af61dd98fc"
+      ],
+      "iterations": 20000,
+      "seed": "620062"
+    }
+  ],
+  "screen_only": "Nominal CIs; prioritization only where separate holdout pending."
+}
