@@ -1,0 +1,932 @@
+{
+  "schema_version": 1,
+  "engine_commit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+  "patch": "1.60.1",
+  "client_item_build": "1.60.1.71139",
+  "items": [
+    {
+      "item": {
+        "id": 263411,
+        "name": "Idol of Shifting Tides",
+        "icon": "inv_relics_idolofrejuvenation",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "phase": 1,
+        "quality": 2,
+        "classAllowlist": [
+          11
+        ],
+        "sources": [
+          {
+            "quest": {
+              "id": 31,
+              "name": "Aquatic Form",
+              "faction": 2,
+              "zoneId": -263
+            }
+          },
+          {
+            "quest": {
+              "id": 5061,
+              "name": "Aquatic Form",
+              "faction": 1,
+              "zoneId": -263
+            }
+          },
+          {
+            "quest": {
+              "id": 94411,
+              "name": "Meddlesome Mages",
+              "faction": 2,
+              "zoneId": 16593
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 2,
+            "ilvl": 16
+          }
+        }
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=263411"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [],
+      "registered_in_idol_file": true,
+      "review": {
+        "binding": null,
+        "when": "quest_db_route",
+        "effect": "Shapeshift mana cost −40 before percent modifiers",
+        "mechanism": "Equip trigger 1270470; upstream focused test"
+      },
+      "role_tests": [
+        "cat",
+        "bear"
+      ]
+    },
+    {
+      "item": {
+        "id": 263435,
+        "name": "Mark of Urs'endris",
+        "icon": "talentspec_druid_feral_bear",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "phase": 1,
+        "quality": 2,
+        "classAllowlist": [
+          11
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 1,
+            "ilvl": 10
+          }
+        }
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=263435"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [],
+      "registered_in_idol_file": true,
+      "review": {
+        "binding": null,
+        "when": "unresolved",
+        "effect": "Registered equip aura 1270490",
+        "mechanism": "Core item effect; source missing"
+      },
+      "role_tests": [
+        "bear"
+      ]
+    },
+    {
+      "item": {
+        "id": 22397,
+        "name": "Idol of Ferocity",
+        "icon": "inv_relics_idolofferocity",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 52,
+        "phase": 1,
+        "quality": 3,
+        "expansion": 1,
+        "sources": [
+          {
+            "drop": {
+              "difficulty": 1,
+              "npcId": 9025,
+              "zoneId": 1584
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 18,
+            "ilvl": 57
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 27851,
+            "buffName": "Reduced Claw and Rake Cost (27851)"
+          }
+        ]
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=22397"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [
+        {
+          "buffId": 27851,
+          "buffName": "Reduced Claw and Rake Cost (27851)",
+          "spell_name": "Reduced Claw and Rake Cost",
+          "description": "Reduces the energy cost of Claw and Rake by $s1."
+        }
+      ],
+      "registered_in_idol_file": true,
+      "review": {
+        "binding": "BoP",
+        "when": "pre_raid",
+        "effect": "Claw and Rake cost reduction",
+        "mechanism": "Equip trigger 27851"
+      },
+      "role_tests": [
+        "cat"
+      ]
+    },
+    {
+      "item": {
+        "id": 22398,
+        "name": "Idol of Rejuvenation",
+        "icon": "inv_relics_idolofrejuvenation",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 57,
+        "phase": 1,
+        "quality": 3,
+        "expansion": 1,
+        "sources": [
+          {
+            "drop": {
+              "difficulty": 1,
+              "npcId": 16080,
+              "zoneId": 1583
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 20,
+            "ilvl": 62
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 27853,
+            "buffName": "Increased Regrowth Healing (27853)"
+          }
+        ]
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=22398"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [
+        {
+          "buffId": 27853,
+          "buffName": "Increased Regrowth Healing (27853)",
+          "spell_name": "Increased Regrowth Healing",
+          "description": "Increases the initial healing of Regrowth by $s1% when cast on a target affected by your Rejuvenation."
+        }
+      ],
+      "registered_in_idol_file": false,
+      "review": {},
+      "role_tests": []
+    },
+    {
+      "item": {
+        "id": 22399,
+        "name": "Idol of Health",
+        "icon": "inv_relics_idolofhealth",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 60,
+        "phase": 2,
+        "quality": 4,
+        "unique": true,
+        "expansion": 1,
+        "sources": [
+          {
+            "drop": {
+              "difficulty": 2,
+              "npcId": 15299,
+              "zoneId": 3428
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 30,
+            "ilvl": 78
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 27846,
+            "buffName": "Faster Healing Touch Cast (27846)"
+          }
+        ]
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=22399"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [
+        {
+          "buffId": 27846,
+          "buffName": "Faster Healing Touch Cast (27846)",
+          "spell_name": "Faster Healing Touch Cast",
+          "description": "Reduces the casting time of your Healing Touch spell by 0.15 sec."
+        }
+      ],
+      "registered_in_idol_file": true,
+      "review": {},
+      "role_tests": []
+    },
+    {
+      "item": {
+        "id": 23004,
+        "name": "Idol of Longevity",
+        "icon": "inv_relics_idolofhealth",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 60,
+        "phase": 2,
+        "quality": 4,
+        "unique": true,
+        "expansion": 1,
+        "sources": [
+          {
+            "drop": {
+              "difficulty": 2,
+              "npcId": 16061,
+              "zoneId": 3456
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 32,
+            "ilvl": 83
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 28847,
+            "buffName": "Healing Touch Refund (28847)",
+            "proc": {}
+          }
+        ]
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=23004"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [
+        {
+          "buffId": 28847,
+          "buffName": "Healing Touch Refund (28847)",
+          "proc": {},
+          "spell_name": "Healing Touch Refund",
+          "description": "Gain up to $28848s1 mana each time you cast Healing Touch."
+        }
+      ],
+      "registered_in_idol_file": false,
+      "review": {},
+      "role_tests": []
+    },
+    {
+      "item": {
+        "id": 23197,
+        "name": "Idol of the Moon",
+        "icon": "inv_relics_idolofrejuvenation",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 60,
+        "phase": 1,
+        "quality": 3,
+        "unique": true,
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 21,
+            "ilvl": 65
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 28854,
+            "buffName": "Improved Moonfire (28854)"
+          }
+        ]
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=23197"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [
+        {
+          "buffId": 28854,
+          "buffName": "Improved Moonfire (28854)",
+          "spell_name": "Improved Moonfire",
+          "description": "Increases the damage of your Moonfire spell by up to $s1."
+        }
+      ],
+      "registered_in_idol_file": false,
+      "review": {},
+      "role_tests": []
+    },
+    {
+      "item": {
+        "id": 23198,
+        "name": "Idol of Brutality",
+        "icon": "inv_relics_idolofferocity",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 60,
+        "phase": 1,
+        "quality": 3,
+        "expansion": 1,
+        "sources": [
+          {
+            "drop": {
+              "difficulty": 1,
+              "npcId": 10435,
+              "zoneId": 2017
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 21,
+            "ilvl": 65
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 28855,
+            "buffName": "Reduced Maul and Swipe Cost (28855)"
+          }
+        ]
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=23198"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [
+        {
+          "buffId": 28855,
+          "buffName": "Reduced Maul and Swipe Cost (28855)",
+          "spell_name": "Reduced Maul and Swipe Cost",
+          "description": "Reduces the Rage cost of Maul and Swipe by $/10;s1."
+        }
+      ],
+      "registered_in_idol_file": true,
+      "review": {
+        "binding": "BoP",
+        "when": "pre_raid",
+        "effect": "Maul and Swipe cost reduction",
+        "mechanism": "Equip trigger 28855"
+      },
+      "role_tests": [
+        "bear"
+      ]
+    },
+    {
+      "item": {
+        "id": 220606,
+        "name": "Idol of the Dream",
+        "icon": "inv_relics_idolofferocity",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 55,
+        "phase": 1,
+        "quality": 3,
+        "sources": [
+          {
+            "crafted": {
+              "profession": 3,
+              "spellId": 1249128
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 19,
+            "ilvl": 60
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 446212,
+            "buffName": "Improved Rip (446212)"
+          }
+        ]
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=220606",
+        "https://www.wowhead.com/forever/item=249529",
+        "https://endgametools.com/en/wow-forever/items/220606"
+      ],
+      "evidence": "public_tooltip_and_game_db",
+      "indexed_effects": [
+        {
+          "buffId": 446212,
+          "buffName": "Improved Rip (446212)",
+          "spell_name": "Improved Rip",
+          "description": "Increases the duration of Rip by ${$s1/1000} sec."
+        }
+      ],
+      "registered_in_idol_file": false,
+      "review": {
+        "binding": "BoP",
+        "skill_to_craft": 300,
+        "recipe": 249529,
+        "materials": {
+          "Large Brilliant Shard": 2,
+          "Greater Eternal Essence": 4,
+          "Illusion Dust": 6,
+          "Viridian Dye": 8,
+          "Magenta Dye": 4,
+          "Cerulean Dye": 2,
+          "Star Wood": 4
+        },
+        "when": "pre_raid",
+        "effect": "Rip +2 s",
+        "mechanism": "Tier-independent Rip duration; upstream focused test",
+        "equip_after_unlearn": null,
+        "sources": [
+          "https://www.wowhead.com/forever/item=249529",
+          "https://endgametools.com/en/wow-forever/items/220606"
+        ],
+        "skill_to_equip": "Conflicting public tooltips; secondary source shows 320, Wowhead recipe output lists level 55 only. Test live before investment."
+      },
+      "role_tests": [
+        "cat"
+      ]
+    },
+    {
+      "item": {
+        "id": 249396,
+        "name": "Mystic Mushroom",
+        "icon": "inv_mushroom_11",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 20,
+        "phase": 1,
+        "quality": 3,
+        "classAllowlist": [
+          11
+        ],
+        "sources": [
+          {
+            "crafted": {
+              "profession": 3,
+              "spellId": 1248752
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 8,
+            "ilvl": 25
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 1248751,
+            "buffName": "Increased Spirit (1248751)"
+          }
+        ]
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=249396"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [
+        {
+          "buffId": 1248751,
+          "buffName": "Increased Spirit (1248751)",
+          "spell_name": "Increased Spirit",
+          "description": "Increases Spirit by $s1%."
+        }
+      ],
+      "registered_in_idol_file": true,
+      "review": {
+        "binding": null,
+        "when": "crafted",
+        "effect": "Spirit +5%",
+        "mechanism": "Equip trigger 1248751"
+      },
+      "role_tests": [
+        "cat",
+        "bear"
+      ]
+    },
+    {
+      "item": {
+        "id": 249441,
+        "name": "Talons of Wrath",
+        "icon": "spell_nature_natureswrath",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 40,
+        "phase": 1,
+        "quality": 3,
+        "classAllowlist": [
+          11
+        ],
+        "sources": [
+          {
+            "crafted": {
+              "profession": 3,
+              "spellId": 1248974
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 14,
+            "ilvl": 45
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 1302521,
+            "buffName": "Improved Wrath (1248996)",
+            "proc": {
+              "procChance": 0.5
+            }
+          }
+        ],
+        "procRate": {
+          "kind": 2,
+          "rate": 50,
+          "status": 2
+        }
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=249441"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [
+        {
+          "buffId": 1302521,
+          "buffName": "Improved Wrath (1248996)",
+          "proc": {
+            "procChance": 0.5
+          },
+          "spell_name": "Improved Wrath",
+          "description": "Restores $s1 mana."
+        }
+      ],
+      "registered_in_idol_file": false,
+      "review": {},
+      "role_tests": []
+    },
+    {
+      "item": {
+        "id": 272427,
+        "name": "Howling Idol",
+        "icon": "inv_relics_idolofferocity",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 60,
+        "phase": 1,
+        "quality": 3,
+        "sources": [
+          {
+            "soldBy": {
+              "npcId": 227853,
+              "npcName": "Pix Xizzix",
+              "zoneId": 33
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 21,
+            "ilvl": 65
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 1291059,
+            "buffName": "Shifting Power Cooldown Reduction (1291059)"
+          }
+        ]
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=272427"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [
+        {
+          "buffId": 1291059,
+          "buffName": "Shifting Power Cooldown Reduction (1291059)",
+          "spell_name": "Shifting Power Cooldown Reduction",
+          "description": "Reduces the cooldown of your Shifting Power ability by ${$m1/-1000}.1 sec."
+        }
+      ],
+      "registered_in_idol_file": true,
+      "review": {
+        "binding": null,
+        "when": "pre_raid_vendor",
+        "effect": "Shifting Power cooldown −0.5 s",
+        "mechanism": "Equip trigger 1291059; upstream focused test",
+        "price_real": 50
+      },
+      "role_tests": [
+        "cat"
+      ]
+    },
+    {
+      "item": {
+        "id": 272428,
+        "name": "Enraged Idol",
+        "icon": "talentspec_druid_feral_bear",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 60,
+        "phase": 1,
+        "quality": 3,
+        "sources": [
+          {
+            "soldBy": {
+              "npcId": 227853,
+              "npcName": "Pix Xizzix",
+              "zoneId": 33
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 21,
+            "ilvl": 65
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 1291060,
+            "buffName": "Increased Enrage Rage (1291060)"
+          }
+        ]
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=272428"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [
+        {
+          "buffId": 1291060,
+          "buffName": "Increased Enrage Rage (1291060)",
+          "spell_name": "Increased Enrage Rage",
+          "description": "Your Enrage ability generates an additional $s1 Rage over its duration."
+        }
+      ],
+      "registered_in_idol_file": true,
+      "review": {
+        "binding": null,
+        "when": "pre_raid_vendor",
+        "effect": "Enrage +10 Rage over duration",
+        "mechanism": "Equip trigger 1291060, applied on ticks; upstream focused test"
+      },
+      "role_tests": [
+        "bear"
+      ]
+    },
+    {
+      "item": {
+        "id": 272429,
+        "name": "Idol of Synthesis",
+        "icon": "inv_elemental_primal_life",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 60,
+        "phase": 1,
+        "quality": 3,
+        "sources": [
+          {
+            "soldBy": {
+              "npcId": 227853,
+              "npcName": "Pix Xizzix",
+              "zoneId": 33
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 21,
+            "ilvl": 65
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 1291075,
+            "buffName": "Swiftmend Cooldown Reduction (1291075)"
+          }
+        ]
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=272429"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [
+        {
+          "buffId": 1291075,
+          "buffName": "Swiftmend Cooldown Reduction (1291075)",
+          "spell_name": "Swiftmend Cooldown Reduction",
+          "description": "Each of your heal over time effects on the target reduces the remaining cooldown on Swiftmend by ${$m1/1000} sec when you cast it."
+        }
+      ],
+      "registered_in_idol_file": false,
+      "review": {},
+      "role_tests": []
+    },
+    {
+      "item": {
+        "id": 272430,
+        "name": "Swarming Idol",
+        "icon": "trade_archaeology_insect-in-amber",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 60,
+        "phase": 1,
+        "quality": 3,
+        "sources": [
+          {
+            "soldBy": {
+              "npcId": 227853,
+              "npcName": "Pix Xizzix",
+              "zoneId": 33
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 21,
+            "ilvl": 65
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 1291061,
+            "buffName": "Increased Insect Swarm Duration (1291061)"
+          }
+        ]
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=272430"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [
+        {
+          "buffId": 1291061,
+          "buffName": "Increased Insect Swarm Duration (1291061)",
+          "spell_name": "Increased Insect Swarm Duration",
+          "description": "Increases the duration of your Insect Swarm ability by ${$m1/1000} sec."
+        }
+      ],
+      "registered_in_idol_file": true,
+      "review": {},
+      "role_tests": []
+    },
+    {
+      "item": {
+        "id": 279250,
+        "name": "Idol of Swiftness",
+        "icon": "ability_druid_nourish",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 60,
+        "phase": 1,
+        "quality": 4,
+        "sources": [
+          {
+            "crafted": {
+              "profession": 3,
+              "spellId": 1306524
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 27,
+            "ilvl": 65
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 1306488,
+            "buffName": "Swiftmend Cooldown Reduction (1306488)"
+          }
+        ]
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=279250"
+      ],
+      "evidence": "engine_db_and_linked_tooltip_reference",
+      "indexed_effects": [
+        {
+          "buffId": 1306488,
+          "buffName": "Swiftmend Cooldown Reduction (1306488)",
+          "spell_name": "Swiftmend Cooldown Reduction",
+          "description": "Reduces the cooldown of your Swiftmend spell by ${$m1/-1000} sec."
+        }
+      ],
+      "registered_in_idol_file": true,
+      "review": {},
+      "role_tests": []
+    },
+    {
+      "item": {
+        "id": 279251,
+        "name": "Idol of the Ursine Twins",
+        "icon": "inv_misc_idol_04",
+        "type": 14,
+        "rangedWeaponType": 6,
+        "reqLvl": 60,
+        "phase": 1,
+        "quality": 4,
+        "sources": [
+          {
+            "crafted": {
+              "profession": 3,
+              "spellId": 1306525
+            }
+          }
+        ],
+        "scalingOptions": {
+          "0": {
+            "randPropPoints": 27,
+            "ilvl": 65
+          }
+        },
+        "itemEffects": [
+          {
+            "buffId": 1306483,
+            "buffName": "Lacerate Mangle Reset Chance (1306483)"
+          }
+        ],
+        "procRate": {
+          "kind": 2,
+          "rate": 10,
+          "status": 2
+        }
+      },
+      "tooltips": [
+        "https://www.wowhead.com/forever/item=279251",
+        "https://www.wowhead.com/forever/item=279300"
+      ],
+      "evidence": "public_tooltip_and_game_db",
+      "indexed_effects": [
+        {
+          "buffId": 1306483,
+          "buffName": "Lacerate Mangle Reset Chance (1306483)",
+          "spell_name": "Lacerate Mangle Reset Chance",
+          "description": "Your Lacerate hits have a $h% chance to reset the cooldown on Primal Bite."
+        }
+      ],
+      "registered_in_idol_file": true,
+      "review": {
+        "binding": "BoE",
+        "skill_to_craft": 300,
+        "skill_to_equip": null,
+        "recipe": 279300,
+        "materials": {
+          "Malleable Essence of Nature": 1,
+          "Nexus Crystal": 1,
+          "Greater Eternal Essence": 2,
+          "Illusion Dust": 12
+        },
+        "when": "raid_material_gate",
+        "effect": "10% on landed Lacerate direct hit to reset Primal Bite",
+        "mechanism": "Equip trigger 1306483 uses lacerateHitSpellID and PrimalBite.CD.Reset; internal buff label still Mangle",
+        "caveat": "Fully absorbed hits count in sim, live unknown. Live test after raid unlock.",
+        "sources": [
+          "https://www.wowhead.com/forever/item=279300"
+        ]
+      },
+      "role_tests": [
+        "bear"
+      ]
+    }
+  ],
+  "reconciliation": "Mangle is the legacy database name. Current tooltip and Go target Primal Bite.",
+  "live_client_direct_test": false,
+  "supported_tests": "upstream-tests.txt",
+  "controls": "relic_lab.py",
+  "forbidden_interpretation": "Unresolved sources, an inert APL or an unsupported effect cannot establish zero utility."
+}

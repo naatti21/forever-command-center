@@ -1,0 +1,57 @@
+{
+  "engine_commit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+  "sources": [
+    "https://www.wowhead.com/news/tier-set-bonuses-updated-for-wow-forevers-first-raid-tier-384092",
+    "https://www.wowhead.com/forever/news/itemization-of-crafted-tier-sets-revealed-in-wow-forevers-first-raid-tier-383946",
+    "https://worldofwarcraft.blizzard.com/en-us/news/24315281"
+  ],
+  "audit": {
+    "2115": {
+      "title": "Grovekeeper Ferocity",
+      "thresholds": {
+        "2": "1% attack/casting speed, implemented",
+        "3": "Hibernate in Cat Form, utility and outside sim",
+        "4": "+36 melee AP vs Demon, implemented",
+        "5": "Shifting Power −1 s implemented, acquisition gate for complete tier"
+      },
+      "howling": "Static CD estimate 8−1−0.5 = 6.5 s if additive; pending legal complete set, no fabricated profile."
+    },
+    "2113": {
+      "title": "Grovekeeper Rage",
+      "thresholds": {
+        "2": "+7 Defense, implemented",
+        "3": "Challenging Roar −300 s live hotfix, absent in lock",
+        "4": "+12 Expertise Rating, implemented",
+        "5": "Barkskin −20 s live hotfix, absent in lock (previous placeholder Berserk)"
+      },
+      "review_required": [
+        "3p repeated add waves and forced targeting",
+        "5p Barkskin readiness/uptime and spike alignment",
+        "Ursine Twins proc with tier"
+      ]
+    },
+    "2116": {
+      "title": "Grovekeeper Raiment",
+      "live_3": "Rebirth +15 yd and 50% lower mana cost replaces Barkskin"
+    },
+    "Feralheart": {
+      "4": "4 Energy/sec for 5 sec in Cat, 10 Rage on strike in Bear (proc), upstream implementation and focused test"
+    },
+    "Devilsaur": {
+      "2": "Hit-dependent joint gain, Mission 005 factorial; old result preserved"
+    },
+    "Stormshroud": {
+      "2": "Nature damage proc",
+      "3": "3% ×18 Energy per Blizzard Nov 23 hotfix, compare engine rates",
+      "4": "Check set data and item sources independently"
+    },
+    "Cenarion": {
+      "status": "variant-specific raw items indexed; cross-variant set membership belongs to current item set ID only"
+    }
+  },
+  "known_obstacles": [
+    "4 crafted choices, shared limit 708; wearing all four is illegal",
+    "Noncrafted slots and live Tier 1 drops pending acquisition verification",
+    "Live Rage 3p and 5p lack implementation in pinned engine"
+  ]
+}
