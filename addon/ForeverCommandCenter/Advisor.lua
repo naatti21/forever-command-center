@@ -46,8 +46,8 @@ local function message(text) print("FCC Advisor · "..text) end
 local active
 
 function Advisor.import(packet, identity)
-    if not FCCDB or type(FCCDB.characters)~="table" then return false end
-    local packages=FCCDB.advisor or {}
+    if type(FCCDB)~="table" or FCCDB.schemaVersion~=2 or type(FCCDB.characters)~="table" then return false end
+    local packages=type(FCCDB.advisor)=="table" and FCCDB.advisor or {}
     local data=Advisor.validate(packet,identity,currentBuild(),now(),identity and packages[identity.key])
     if not data then return false end
     packages[identity.key]=data
@@ -61,7 +61,8 @@ local function fresh()
 end
 
 function Advisor.setCharacter(identity)
-    active=identity and FCCDB and FCCDB.advisor and FCCDB.advisor[identity.key]
+    active=identity and type(FCCDB)=="table" and type(FCCDB.advisor)=="table" and FCCDB.advisor[identity.key]
+    if type(active)~="table" or type(active.timestamp)~="number" or type(active.rows)~="table" then active=nil end
 end
 
 local function show(identity, mode)
@@ -94,7 +95,7 @@ function Advisor.command(msg, identity)
     local command=msg:match("^%s*(%a+)")
     if command=="advisor" or command=="talents" or command=="dungeons" then show(identity,command)
     elseif command=="import" then prompt(identity)
-    elseif command=="tooltips" and FCCDB then
+    elseif command=="tooltips" and type(FCCDB)=="table" and FCCDB.schemaVersion==2 then
         FCCDB.advisorTooltips = FCCDB.advisorTooltips == false
         message(FCCDB.advisorTooltips and "Tooltipit näkyvät." or "Tooltipit piilotettu.")
     else return false end
@@ -103,7 +104,7 @@ end
 
 if TooltipDataProcessor and Enum and Enum.TooltipDataType and TooltipDataProcessor.AddTooltipPostCall then
     TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item,function(tooltip,data)
-        if not fresh() or not FCCDB or FCCDB.advisorTooltips==false or not data then return end
+        if not fresh() or not FCCDB or FCCDB.advisorTooltips==false or (issecretvalue and issecretvalue(data)) or type(data)~="table" then return end
         local id=data.id
         if (issecretvalue and issecretvalue(id)) or type(id)~="number" then return end
         for _,r in ipairs(active.rows) do

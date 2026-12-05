@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "engine_commit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+  "game_patch": "1.60.1",
+  "rows": [
+    {
+      "context": "raid-rear-180",
+      "metric": "dps",
+      "first": 220606,
+      "second": 272427,
+      "delta": 6.306651953096273,
+      "ci95_half": 0.23969605652859396,
+      "runs": [
+        "422b3274fda7f1c6e1f93125d717e4349e0cf3bb9a45e3ddeaddcb92d4ab5a2b",
+        "2945c59969ba02215b689a9093b2fa1b1469ca22c33115c56371cec8c3c52c30"
+      ]
+    },
+    {
+      "context": "raid-front-180",
+      "metric": "dps",
+      "first": 22397,
+      "second": 220606,
+      "delta": 0.688870028034466,
+      "ci95_half": 0.22733198561333723,
+      "runs": [
+        "3e2cfe427052914adca213285056642da79937201d479c704849077adb925f1e",
+        "305656b965accf10fc4ca4dd965ea960ab9a40dac655fe3b8e98943ceb96cea9"
+      ]
+    },
+    {
+      "context": "raid-mt",
+      "metric": "threat",
+      "first": 272428,
+      "second": 279251,
+      "delta": 0.3814855700663014,
+      "ci95_half": 1.4494120792345886,
+      "runs": [
+        "cb5eef652409c366c06c21d8fb81025ab55f1fc353dba7448ce01bd3afbdff20",
+        "c2134d796ffd79a134889fed797c83c7c351f721dcc4495461dc996e6ff7b105"
+      ]
+    },
+    {
+      "context": "raid-mt",
+      "metric": "dtps",
+      "first": 263435,
+      "second": 0,
+      "delta": -11.489278938810683,
+      "ci95_half": 0.03455462458943739,
+      "runs": [
+        "53d1386df189efebfa057458fd9937c6215803a5282756c67d40b004e7fae526",
+        "cc03f3e4d1bd6a1534b2ea2638b058f60f6ebb017994f70e3bc045af61dd98fc"
+      ]
+    }
+  ]
+}

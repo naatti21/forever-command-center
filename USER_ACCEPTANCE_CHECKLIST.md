@@ -1,5 +1,18 @@
 # Käyttäjätestaus Foreverissa
 
+## Research Intelligence 0.2.0
+
+- [ ] Kirjaudu druidille. Tarkista AddOns-listasta `Forever Command Center 0.2.0` ja `FCC Research Pack 2026.12.05.1`. Varmista, että `/fcc` ja minimap-painike avaavat ja sulkevat ikkunan DaylightUI:n kanssa.
+- [ ] Siirrä ja skaalaa ikkuna. Testaa käytössä olevilla resoluutioilla ja kirjaudu uudelleen. Tarkista sijainti, skaala ja suodattimet.
+- [ ] Hae `220606` sekä `Idol of Ferocity`. Vertaa hankintapaikkaa, reseptiä ja pelin omaa item-tooltipia. Testaa `/fcc tooltips` ja tarkista valinnan säilyminen.
+- [ ] Valitse Cat ja Bear vuorotellen. Selaa Blackrock Depthsiä ja Stratholmea. Merkitse esine tavoitteeksi, omistetuksi tai sivuutetuksi. Tarkista, että ruutu muistaa valinnat ja toinen hahmo saa omat merkintänsä.
+- [ ] Vertaa Talents-välilehteä oikeaan talenttipaneeliin. Tarkista `/fcc debug`. Kirjaa mahdolliset puuttuvat tai rankeissaan poikkeavat spellID:t.
+- [ ] Vertaa varusteita, linkkejä, suffixia ja enchantia pelin omaan tooltipiin. Tallenna uloskirjautumalla tai `/reload`-komennolla. Tarkista, että uusi havainto näkyy Bridgessä eikä aiemmin mitattu tieto katoa vanhentuessaan.
+- [ ] Sulje Bridge ja varmista, että Research, haku, Dungeons ja tavoitemerkinnät toimivat edelleen. Kokeile Craftingissa Dreamin materiaalimäärää ja valmiusehtoa.
+- [ ] Avaa App uudelleen työpöydältä. Tarkista Gear Intelligence sekä Mission 006. Kokeile Agent Exchangea ja henkilösuunnitelman tuontia omalle hahmolle. Advisor-tuonti tarvitsee yhteensopivan buildin ja realm-tiedon.
+
+## Connected Intelligence v0.1
+
 - [ ] Windows käynnistää Appin loopback-osoitteeseen.
 - [ ] Druidin etunimi, sukunimi, realm ja build täsmäävät pelissä ja Appissa.
 - [ ] Tarkista gear ja item-linkin variantti. Vertaa ammatteja, XP:tä ja Rested XP:tä.

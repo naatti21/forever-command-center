@@ -1,5 +1,13 @@
 # Changelog
 
+## Research Intelligence 0.2.0 — 2026-12-05
+
+- FCC avaa oman ikkunan komennolla `/fcc` ja minimapin painikkeesta. Gear, Talents, Dungeons, Crafting ja Research toimivat myös Bridgen ollessa suljettuna.
+- Yhteinen versioitu Research Pack tuo Mission 001–006:n löydöksiä ja hankintalähteitä sekä kontekstikohtaiset Cat/Bear-suositukset. Pelissä käytetään generoituja tietotauluja.
+- Luetaan aktiivisen trait-konfiguraation talentit, saatavilla olevat statit ja item-linkin enchant- ja suffix-kentät. Uloskirjautuminen säilyttää viimeisen pelinaikaisen tallenteen. Aiemmat varuste- ja Rested XP -havainnot erotellaan tarvittaessa nykyisistä.
+- Hahmokohtainen suunnitelma tallentaa tavoitteet, omistuksen, materiaalimäärät, valmiusmerkinnät ja UI-asetukset. App voi tuoda validoidun suunnitelman ja viedä paikallisen tavoitepaketin addoniin.
+- Connected näyttää varustelistat ja Mission 006:n idolivertailut. Aiempi Alt Dashboard pysyy omassa osoitteessaan.
+
 ## 0.2.0-dev — 2026-12-01
 
 - Discover the Windows Forever SavedVariables file and parse schema 2 as Lua literals without executing the file.

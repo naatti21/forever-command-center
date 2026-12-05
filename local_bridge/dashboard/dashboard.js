@@ -34,9 +34,16 @@ function card(character) {
   item.append(node("p", [`Taso ${formatNumber.format(character.level)}`, character.className].filter(Boolean).join(" · "), "meta"));
 
   const stats = node("dl", undefined, "stats");
-  stats.append(node("dt", "Rested XP"), node("dd",
-    finite(character.restedXP) ? formatNumber.format(character.restedXP) : "Ei tiedossa", "xp"));
-  if (character.isResting === true) stats.append(node("dt", "Lepoalue"), node("dd", "Lepoalueella tallennushetkellä", "meta"));
+  const xp = finite(character.xp) ? formatNumber.format(character.xp) : "Ei tiedossa";
+  const xpMax = finite(character.xpMax) && character.xpMax > 0 ? formatNumber.format(character.xpMax) : null;
+  stats.append(node("dt", "XP"), node("dd", xpMax ? `${xp} / ${xpMax}` : xp));
+  const rested = character.restedXP ?? character.lastKnownRestedXP;
+  const oldRested = character.restedXP == null && finite(rested);
+  stats.append(node("dt", "Rested XP (viimeksi mitattu)"), node("dd",
+    finite(rested) ? formatNumber.format(rested) + (oldRested ? " · aiempi tallenne" : "") : "Ei tiedossa", "xp"));
+  const resting = character.isResting === true ? "Lepoalueella tallennushetkellä"
+    : character.isResting === false ? "Lepoalueen ulkopuolella tallennushetkellä" : "Ei tiedossa";
+  stats.append(node("dt", "Lepoalue"), node("dd", resting, "meta"));
   item.append(stats);
 
   item.append(node("h3", "Ammatit"));

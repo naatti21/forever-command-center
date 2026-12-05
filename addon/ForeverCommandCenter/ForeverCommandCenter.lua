@@ -1,8 +1,9 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
-local ADDON = ...
-local VERSION, SCHEMA = "0.1.2", 2
+local ADDON, ns = ...
+local VERSION, SCHEMA = "0.2.0", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
+local talentRows, talentStatus
 local loginGeneration, startupRetryStarted = 0, false
 local startupRetryDelays = {0.25, 1, 3}
 local function say(s) print("|cffd9bc79FCC|r: " .. s) end
@@ -128,20 +129,44 @@ local function snapshot(identity)
     if type(version) == "string" and type(build) == "string" and build:match("^%d+$") then
         row.gameBuild = version .. "." .. build
     end
-    if type(GetInventoryItemID) == "function" then
+    if type(GetInventoryItemID) == "function" or (ns and type(GetInventoryItemLink) == "function") then
         local equipped = {}
         for slot=1,19 do
+            local link = value(GetInventoryItemLink,"player",slot)
+            local linkID = ns and ns.itemID(link)
             local itemID = numeric(value(GetInventoryItemID, "player", slot))
+            if (not itemID or itemID == 0) and linkID then itemID = linkID end
             if itemID and itemID > 0 then
-                equipped[#equipped+1] = {slot=slot,itemID=itemID,link=value(GetInventoryItemLink,"player",slot)}
+                if linkID and itemID ~= linkID then link = nil end
+                local item = {slot=slot,itemID=itemID,link=link}
+                if ns then item.enchantID, item.suffixID = ns.itemVariants(link, itemID) end
+                equipped[#equipped+1] = item
             end
         end
         if #equipped > 0 then row.equipment = equipped end
     end
     local stats = {health=numeric(value(UnitHealthMax,"player")), crit=numeric(value(GetCritChance)), dodge=numeric(value(GetDodgeChance))}
+    for i, key in ipairs({"strength", "agility", "stamina", "intellect", "spirit"}) do
+        local _, _, effective = read(UnitStat, "player", i)
+        stats[key] = numeric(effective)
+    end
     if next(stats) then row.stats = stats end
+    if ns then
+        if talentStatus == nil or talentStatus == "deferred" then talentRows, talentStatus = ns.readTalents() end
+        row.talents, row.talentStatus = talentRows, talentStatus
+    end
     -- Keep the last known professions separately if the API is not ready.
     local previous=FCCDB.characters[identity.key]
+    if type(previous)=="table" then
+        if row.equipment == nil then
+            row.lastKnownEquipment = previous.equipment or previous.lastKnownEquipment
+            row.lastKnownEquipmentAt = previous.equipment and previous.capturedAt or previous.lastKnownEquipmentAt
+        end
+        if row.restedXP == nil then
+            row.lastKnownRestedXP = previous.restedXP or previous.lastKnownRestedXP
+            row.lastKnownRestedXPAt = previous.restedXP and previous.capturedAt or previous.lastKnownRestedXPAt
+        end
+    end
     if profs==nil and type(previous)=="table" then
         if type(previous.professions)=="table" and #previous.professions>0 then
             row.lastKnownProfessions=previous.professions
@@ -152,10 +177,12 @@ local function snapshot(identity)
         end
     end
     FCCDB.characters[identity.key]=row
+    if ns and ns.updateSnapshot then ns.updateSnapshot(row) end
     if FCCAdvisor then FCCAdvisor.setCharacter(identity) end
     return true,row
 end
 local function captureStartup()
+    if talentStatus == "unavailable" or talentStatus == "incomplete" then talentStatus = nil end
     local ok,row = snapshot(characterIdentity())
     return ok and row.professionStatus=="ok" and row.restedXP~=nil
 end
@@ -195,7 +222,8 @@ frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("PLAYER_ENTERING_WORLD")
 frame:RegisterEvent("PLAYER_LOGOUT")
 -- Optional events may differ across clients.
-for _,event in ipairs({"PLAYER_LEVEL_UP","PLAYER_XP_UPDATE","UPDATE_EXHAUSTION","PLAYER_MONEY","PLAYER_UPDATE_RESTING","SKILL_LINES_CHANGED","TRADE_SKILL_LIST_UPDATE","PLAYER_EQUIPMENT_CHANGED","PLAYER_TALENT_UPDATE"}) do
+local talentEvents = {PLAYER_TALENT_UPDATE=true, TRAIT_CONFIG_UPDATED=true, ACTIVE_PLAYER_SPECIALIZATION_CHANGED=true}
+for _,event in ipairs({"PLAYER_LEVEL_UP","PLAYER_XP_UPDATE","UPDATE_EXHAUSTION","PLAYER_MONEY","PLAYER_UPDATE_RESTING","SKILL_LINES_CHANGED","TRADE_SKILL_LIST_UPDATE","PLAYER_EQUIPMENT_CHANGED","PLAYER_TALENT_UPDATE","TRAIT_CONFIG_UPDATED","ACTIVE_PLAYER_SPECIALIZATION_CHANGED","PLAYER_REGEN_ENABLED"}) do
     pcall(frame.RegisterEvent,frame,event)
 end
 frame:SetScript("OnEvent",function(_,event,arg)
@@ -205,13 +233,30 @@ frame:SetScript("OnEvent",function(_,event,arg)
         loginGeneration=loginGeneration+1
         startupRetryStarted=false
         loggedIn=true
+        talentStatus=nil
         if ready then onStartupEvent() end
     elseif event=="PLAYER_LOGOUT" then
         loginGeneration=loginGeneration+1
-        if ready and loggedIn then snapshot(characterIdentity()) end
+        if ready and loggedIn then
+            local identity = characterIdentity()
+            local previous = identity and FCCDB.characters[identity.key]
+            if type(previous)=="table" then
+                -- At logout, some APIs have already cleared gear and measured XP.
+                local level = numeric(value(UnitLevel, "player"))
+                if level and level >= 1 then previous.level = level end
+            else
+                snapshot(identity)
+            end
+        end
         loggedIn=false
     elseif event=="PLAYER_ENTERING_WORLD" then
+        talentStatus=nil
         if ready and loggedIn then onStartupEvent() end
+    elseif talentEvents[event] then
+        talentStatus=nil
+        if ready and loggedIn then snapshot(characterIdentity()) end
+    elseif event=="PLAYER_REGEN_ENABLED" then
+        if ready and loggedIn and talentStatus=="deferred" then snapshot(characterIdentity()) end
     elseif ready and loggedIn and (event~="PLAYER_XP_UPDATE" or plain(arg)=="player") then
         snapshot(characterIdentity())
     end
@@ -220,6 +265,8 @@ SLASH_FCC1="/fcc"
 SlashCmdList.FCC=function(msg)
     local identity, unmodifiedStatus, nameStatus = characterIdentity()
     if FCCAdvisor and FCCAdvisor.command(msg, identity) then return end
+    if ns and ns.toggle and (msg == nil or (type(msg)=="string" and msg:match("^%s*$"))) then ns.toggle(); return end
+    talentStatus=nil
     local ok,row=snapshot(identity)
     if type(msg)=="string" and msg:match("^%s*debug%s*$") then
         local _,version,build,_,interface=read(GetBuildInfo)
@@ -228,6 +275,7 @@ SlashCmdList.FCC=function(msg)
         say("snapshot: "..(ok and "updated in memory" or row))
         if ok then
             say("professions: "..row.professionStatus.."; rested XP: "..tostring(row.restedXP))
+            if row.talentStatus then say("talents: "..row.talentStatus) end
             if row.professions then
                 for _,p in ipairs(row.professions) do say(p.name.." "..p.rank.."/"..p.maxRank) end
             end

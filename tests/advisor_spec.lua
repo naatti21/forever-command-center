@@ -5,7 +5,9 @@ file:close()
 local id={key="realm:4:Testname:5:FeralDruid",realm="Test"}
 function GetBuildInfo() return "1.60.1","71139" end
 function time() return tonumber(package:match(";M005;(%d+);")) end
-FCCDB={characters={}}
+FCCDB={schemaVersion=99,characters={}}
+assert(not FCCAdvisor.import(package,id) and FCCDB.advisor==nil)
+FCCDB.schemaVersion=2
 assert(FCCAdvisor.import(package,id))
 local stored=FCCDB.advisor[id.key]
 assert(#stored.rows>=1 and stored.rows[1].itemID>0)

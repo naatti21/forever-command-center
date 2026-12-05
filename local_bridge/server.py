@@ -9,7 +9,7 @@ from pathlib import Path
 
 _DASHBOARD = Path(__file__).with_name("dashboard")
 _RESEARCH = _DASHBOARD.parents[1] / "research"
-_RESEARCH_FILES = frozenset(json.loads((_RESEARCH / "manifest.json").read_text())["files"]) | {"manifest.json"}
+_RESEARCH_FILES = frozenset(json.loads((_RESEARCH / "manifest.json").read_text())["files"]) | {"manifest.json", "research-pack.json"}
 _ASSETS = {
     "/connected": ("connected.html", "text/html; charset=utf-8"),
     "/connected.js": ("connected.js", "text/javascript; charset=utf-8"),

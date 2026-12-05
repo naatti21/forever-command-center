@@ -24,6 +24,44 @@ def _nonnegative(value):
     return (type(value) is int or (type(value) is float and math.isfinite(value))) and value >= 0
 
 
+def _integer(value, low=1, high=2**31 - 1):
+    return type(value) is int and low <= value <= high
+
+
+def _talents(entries):
+    if entries == {}:
+        return []
+    if not isinstance(entries, list) or len(entries) > 200:
+        raise SnapshotError("Invalid talents")
+    seen = set()
+    for entry in entries:
+        if (not isinstance(entry, dict) or not _integer(entry.get("nodeID"))
+                or not _integer(entry.get("spellID")) or not _integer(entry.get("rank"), 1, 100)
+                or entry["nodeID"] in seen or set(entry) - {"nodeID", "spellID", "rank", "name"}):
+            raise SnapshotError("Invalid talent entry")
+        _optional(entry, "name", lambda v: isinstance(v, str) and len(v) <= 256)
+        seen.add(entry["nodeID"])
+    return entries
+
+
+def _equipment(entries):
+    if not isinstance(entries, list) or len(entries) > 19:
+        raise SnapshotError("Invalid equipment")
+    slots, output = set(), []
+    for item in entries:
+        if not isinstance(item, dict):
+            raise SnapshotError("Invalid equipment item")
+        slot, iid = item.get("slot"), item.get("itemID")
+        if not _integer(slot, 1, 19) or slot in slots or not _integer(iid):
+            raise SnapshotError("Invalid item ID or slot")
+        slots.add(slot)
+        _optional(item, "link", lambda v: isinstance(v, str) and len(v) <= 1024)
+        _optional(item, "enchantID", lambda v: _integer(v, 0))
+        _optional(item, "suffixID", lambda v: _integer(v, -2**31))
+        output.append({k: item[k] for k in ("slot", "itemID", "link", "enchantID", "suffixID") if k in item})
+    return output
+
+
 def _optional(row, field, valid):
     value = row.get(field)
     if value is not None and not valid(value):
@@ -81,25 +119,22 @@ def _character(key, row):
     for field in ("realm", "gameBuild"):
         if field in row:
             record[field] = _optional(row, field, lambda v: _text(v) and len(v) <= 128)
-    if "equipment" in row:
-        entries = row["equipment"]
-        if not isinstance(entries, list) or len(entries) > 19:
-            raise SnapshotError("Invalid equipment")
-        slots = set()
-        for item in entries:
-            if not isinstance(item, dict):
-                raise SnapshotError("Invalid equipment item")
-            slot, iid = item.get("slot"), item.get("itemID")
-            if type(slot) is not int or not 1 <= slot <= 19 or slot in slots or type(iid) is not int or not 1 <= iid <= 2**31-1:
-                raise SnapshotError("Invalid item ID or slot")
-            slots.add(slot)
-            _optional(item, "link", lambda v: isinstance(v, str) and len(v) <= 1024)
-        record["equipment"] = [{k: entry[k] for k in ("slot", "itemID", "link") if k in entry} for entry in entries]
+    for field in ("equipment", "lastKnownEquipment"):
+        if field in row:
+            record[field] = _equipment(row[field])
+    for field in ("lastKnownEquipmentAt", "lastKnownRestedXP", "lastKnownRestedXPAt"):
+        if field in row:
+            record[field] = _optional(row, field, _nonnegative)
     if "stats" in row:
         stats = row["stats"]
-        if not isinstance(stats, dict) or any(k not in {"health", "crit", "dodge"} or not _nonnegative(v) for k,v in stats.items()):
+        valid_stats = {"health", "crit", "dodge", "strength", "agility", "stamina", "intellect", "spirit"}
+        if not isinstance(stats, dict) or any(k not in valid_stats or not _nonnegative(v) for k,v in stats.items()):
             raise SnapshotError("Invalid stats")
         record["stats"] = stats
+    if "talentStatus" in row:
+        record["talentStatus"] = _optional(row, "talentStatus", lambda v: v in ("ok", "deferred", "unavailable", "incomplete"))
+    if "talents" in row:
+        record["talents"] = _talents(row["talents"])
     return record
 
 

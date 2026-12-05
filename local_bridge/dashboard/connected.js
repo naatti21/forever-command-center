@@ -6,7 +6,7 @@ const tabNames = ["Overview", "Cat", "Bear", "Gear Intelligence", "Progression",
 const labels = {default_pool:"Oletushaku", no_darkmoon:"No Darkmoon", no_t0_5:"No T0.5",
     no_expensive_craft:"No expensive crafted gear", dungeon:"Dungeon loot only", dungeon_quest:"Dungeon + quest", quest_priority:"Quest-painotteinen"};
 const base = "/research/mission-005/";
-let research, catalogue, items, roadmap, paths, lock, manifest, status, snapshots = [], tab = 0;
+let research, catalogue, items, roadmap, paths, lock, manifest, pack, status, snapshots = [], tab = 0;
 const cache = new Map();
 const stateKey = "fcc.connected.v1";
 let state = {schemaVersion:1,profiles:{}};
@@ -69,6 +69,7 @@ function observation(row) {
     return new Date(row.capturedAt*1000).toLocaleString("fi") + (age > 86400 ? " · vanhentunut" : "");
 }
 const obsolete = row => Boolean(row?.gameBuild && row.gameBuild !== lock.game_build);
+const packLabel = () => `Mission 006 · Research Pack ${pack.manifest.version}`;
 function gearing(role, id) { return research[role].profiles.find(r => r.id === id); }
 function itemTitle(id) { return items.get(Number(id))?.name ?? ("Item " + id); }
 function gearList(parent, gear) {
@@ -136,6 +137,7 @@ function bearMetrics(parent,m) {
     if (m.death_ci95) element(parent,"p","Simuloitu kuolema "+fmt.format(m.death_probability*100)+" % · 95 % väli "+m.death_ci95.map(x=>fmt.format(x*100)).join("–")+" %");
 }
 async function rolePage(role) {
+    relicCards(role);
     const grid = element(view,"div"); grid.className = "cards";
     const data = research[role];
     compareCard(grid, role==="cat"?"Maximum DPS":"Balanced · tutkimuksen selviytymisraja", role, gearing(role,data.reference_id));
@@ -170,7 +172,38 @@ async function rolePage(role) {
         }
     }
 }
+function relicCards(role) {
+    element(view,"h3","Idolit · Mission 006");
+    element(view,"p","Level 60 -tutkimuskontekstit. Henkilökohtainen suorituskyky riippuu gearista, talenteista ja taistelusta.");
+    for (const item of pack.items.filter(item=>item.finding?.role===role)) {
+        const card=element(view,"article");
+        element(card,"h4",item.name+" · "+item.finding.context);
+        element(card,"p",item.uses[role]+" · "+pack.evidence[item.finding.evidence]);
+        const locations=item.routes.map(r=>[r.zone||r.zoneId,r.npc||r.npcName,r.name,r.spellId&&`Spell #${r.spellId}`].filter(Boolean).join(" · ")).filter(Boolean);
+        element(card,"p",locations.join(" / ")||"Hankintapaikka tuntematon");
+        for (const comparison of pack.relicComparisons.filter(r=>r.first===item.id && r.context===item.finding.context)) {
+            element(card,"p",`Δ ${fmt.format(comparison.delta)} ± ${fmt.format(comparison.ci95_half)} ${comparison.metric.toUpperCase()} verrattuna esineeseen #${comparison.second}`);
+        }
+    }
+}
+const slotNames = ["Pää","Kaula","Hartiat","Paita","Rinta","Vyö","Jalat","Jalkineet","Ranteet","Kädet",
+    "Sormus 1","Sormus 2","Trinket 1","Trinket 2","Viitta","Pääkäsi","Sivukäsi","Ranged / Relic","Tabard"];
+function equippedGear(parent, row) {
+    const section=element(parent,"section");
+    element(section,"h3","Varustetut esineet");
+    const gear=row?.equipment??row?.lastKnownEquipment;
+    if (!gear?.length) { element(section,"p","Varustesnapshot tuntematon."); return; }
+    if (!row.equipment) element(section,"p","Viimeksi havaitut varusteet · "+observation({capturedAt:row.lastKnownEquipmentAt}));
+    const list=element(section,"ul");
+    for (const equipped of [...gear].sort((a,b)=>a.slot-b.slot)) {
+        const name=equipped.link?.match(/\|h\[([^\]]+)\]\|h/)?.[1]??itemTitle(equipped.itemID);
+        const entry=element(list,"li",`${slotNames[equipped.slot-1]} · ${name} (#${equipped.itemID})`);
+        const variants=[equipped.suffixID && `Suffix #${equipped.suffixID}`, equipped.enchantID && `Enchant #${equipped.enchantID}`].filter(Boolean);
+        if (variants.length) element(entry,"span"," · "+variants.join(" · "));
+    }
+}
 function gearPage() {
+    equippedGear(view,current());
     const controls=element(view,"div");controls.className="controls";
     const q=element(element(controls,"label","Item name tai ID"),"input");
     const stat=element(element(controls,"label","Stat, set tai effect"),"input");
@@ -258,7 +291,9 @@ function overview() {
     element(view,"h3",row.name+" · "+row.level+" · "+(row.className??"tuntematon"));
     element(view,"p","Havaittu "+observation(row)+" · Bridge "+(status.loadedAt??"odottaa synkronointia"));
     if(obsolete(row)) element(view,"p","Game build poikkeaa lukitusta tutkimuksesta.");
-    details(view,"Hahmon gear, talentit ja statsit", {equipment:row.equipment??null,talents:row.talents??null,stats:row.stats??null,professions:row.professions??null});
+    equippedGear(view,row);
+    element(view,"p","Talentit · "+(row.talents?.length ?? row.talentStatus ?? "tuntematon"));
+    details(view,"Diagnostiikka · hahmon raakadata", row);
     for(const r of recommendations()) {
         const box=element(view,"article"); element(box,"h3",r.label); element(box,"p",r.reason);
         for(const [label,value] of [["Hyväksy","accepted"],["Ohita","dismissed"],["Myöhemmin","later"]])
@@ -298,10 +333,13 @@ async function synergy() {
     details(view,"Kontekstisidonnaiset respec-rajat",await get(base+"respec-triggers.json"));
 }
 async function patch() {
-    element(view,"p",lock.game_patch+" · "+lock.game_build+" · "+lock.engine_commit);
+    element(view,"p",packLabel()+" · "+pack.manifest.gameBuild+" · "+pack.manifest.engineCommit);
+    if (!current()?.gameBuild) element(view,"p","Snapshotin build tuntematon. Varmista tutkimuksen soveltuvuus.");
     if(obsolete(current())) element(view,"p","Snapshotin build "+current().gameBuild+" vaatii päivitysarvion.");
     details(view,"Patch Gate",await get(base+"ENGINE_VALIDATION.json"));
     details(view,"Kohdennettu uusinta-ajosuunnitelma",await get("/research/mission-004/patch-rerun-plan.json"));
+    for (const finding of pack.findings) element(view,"p",`${pack.evidence[finding.evidence]} · Mission ${finding.mission} · ${finding.text}`);
+    for (const [mission,url] of Object.entries(pack.manifest.sources)) element(view,"p").append(Object.assign(document.createElement("a"),{textContent:`Mission ${mission}`,href:url}));
 }
 async function integration() {
     const row=current(), prefs=profile();
@@ -322,13 +360,27 @@ async function integration() {
             if(!key||key.length>100||!price.value||!Number.isSafeInteger(value)||value<0) throw new Error("Anna nimi ja kokonaisluku.");
             prefs.prices={...prefs.prices,[key]:value};save();display(prefs.prices);
         });
+        action(view,"Vie henkilökohtainen suunnitelma JSON",()=>display(personalPlan(row,prefs)));
+        action(view,"Tuo henkilökohtainen suunnitelma",()=>{
+            const plan=validatePersonalPlan(parseImport(text.value),row);
+            const mapped={target:"Target",owned:"Owned",ignored:"Skip"};
+            for (const [id,mark] of Object.entries(plan.items)) prefs.items[id]=mapped[mark];
+            prefs.role=plan.role; role.value=prefs.role;
+            save(); display(plan);
+        });
+        action(view,"Addonin tavoitepaketti",()=>{
+            const marks={target:"t",owned:"o",ignored:"i"};
+            const entries=Object.entries(personalPlan(row,prefs).items);
+            if (!entries.length) throw new Error("Merkitse ensin vähintään yksi tavoite.");
+            display("FCCPLAN1:"+entries.map(([id,mark])=>`${id}=${marks[mark]}`).join(","));
+        });
     }
     const question=element(element(view,"label","Kysymys agentille"),"textarea");
     const packet=()=>({schemaVersion:1,kind:"AgentExchangePackage",characterId:row?.id??null,
-        timestamp:new Date().toISOString(),gameBuild:row?.gameBuild??null,researchVersion:manifest.researchVersion,
-        engineCommit:manifest.engineCommit,source:"FCC Connected",dataFreshness:observation(row),
+        timestamp:new Date().toISOString(),gameBuild:row?.gameBuild??null,researchVersion:packLabel(),
+        engineCommit:pack.manifest.engineCommit,referenceEngineCommit:manifest.engineCommit,source:"FCC Connected",dataFreshness:observation(row),
         snapshot:row??null,goals:prefs,recommendations:recommendations(),
-        research:{cat:gearing("cat",research.cat.reference_id),bear:gearing("bear",research.bear.reference_id)},
+        research:{cat:gearing("cat",research.cat.reference_id),bear:gearing("bear",research.bear.reference_id),relics:pack.relicComparisons},
         patchStatus:obsolete(row)?"build_mismatch":row?.gameBuild?"matching_build":"unknown",
         researchGaps:["Person-specific simulation pending","Bag and bank observations unavailable"],question:question.value.slice(0,2000)});
     action(view,"Agent Exchange JSON",()=>display(packet()));
@@ -360,6 +412,21 @@ async function integration() {
     const formats=await get("/research/mission-004/export-samples.json");
     for(const [key,label] of [["talent_paths","Leveling Codex ja WoWSims"],["stat_weights","Sharpie Pawn · pre-BiS Cat"],["gear","Sharpie Laboratory"]])
         details(view,label,formats[key]);
+}
+
+function personalPlan(row,prefs) {
+    const marks={Target:"target","In progress":"target",Owned:"owned",Equipped:"owned",Skip:"ignored"};
+    return validatePersonalPlan({schemaVersion:1,kind:"PersonalPlan",characterId:row.id,role:prefs.role,
+        items:Object.fromEntries(Object.entries(prefs.items).filter(([,v])=>Object.hasOwn(marks,v)).map(([id,v])=>[id,marks[v]]))},row);
+}
+function validatePersonalPlan(plan,row) {
+    if (plan.kind!=="PersonalPlan" || plan.characterId!==row.id || !["cat","bear"].includes(plan.role)
+        || !plan.items || typeof plan.items!=="object" || Array.isArray(plan.items)
+        || Object.keys(plan.items).length>200 || Object.entries(plan.items).some(([id,mark])=>
+            !/^[1-9]\d{0,9}$/.test(id) || Number(id)>2147483647 || !["target","owned","ignored"].includes(mark))) {
+        throw new Error("Henkilökohtainen suunnitelma ei vastaa valittua hahmoa tai skeemaa.");
+    }
+    return {schemaVersion:1,kind:plan.kind,characterId:plan.characterId,role:plan.role,items:plan.items};
 }
 
 function parseImport(text) {
@@ -396,13 +463,13 @@ async function refresh() {
     if (!snapshots.length) element(picker,"option","Ei snapshotia").value="";
     for(const row of snapshots) element(picker,"option",row.name+(row.realm?" · "+row.realm:"")).value=identity(row);
     if(snapshots.some(r=>identity(r)===prior)) picker.value=prior;
-    document.querySelector("#metadata").textContent=manifest.researchVersion+" · Bridge "+status.status+(status.loadedAt?" · "+new Date(status.loadedAt).toLocaleString("fi"):"");
+    document.querySelector("#metadata").textContent=packLabel()+" · Bridge "+status.status+(status.loadedAt?" · "+new Date(status.loadedAt).toLocaleString("fi"):"");
     if(prior!==picker.value||tab===0) await render();
 }
 async function init() {
-    [research,catalogue,roadmap,paths,lock,manifest]=await Promise.all([
+    [research,catalogue,roadmap,paths,lock,manifest,pack]=await Promise.all([
         get(base+"smart-bis.json"),get(base+"gear-universe.json"),get(base+"dungeon-roadmap.json"),
-        get("/research/mission-003/leveling-paths.json"),get(base+"ENGINE_LOCK.json"),get("/research/manifest.json")]);
+        get("/research/mission-003/leveling-paths.json"),get(base+"ENGINE_LOCK.json"),get("/research/manifest.json"),get("/research/research-pack.json")]);
     items=new Map(catalogue.items.map(i=>[i.id,i]));
     for(const [i,name] of tabNames.entries()) action(document.querySelector("#tabs"),name,()=>{tab=i;return render();});
     picker.onchange=render;

@@ -1,0 +1,147 @@
+local base = "addon/ForeverCommandCenter/"
+local ns = {}
+local blocked = {}
+local function equal(a,b) assert(a==b, tostring(a) .. " ~= " .. tostring(b)) end
+function issecretvalue(value) return rawequal(value, blocked) end
+assert(loadfile(base .. "Readiness.lua"))("ForeverCommandCenter", ns)
+
+local enchant, suffix = ns.itemVariants("|cff00ff00|Hitem:220606:8490:::::-19:0|h[Idol]|h|r", 220606)
+equal(enchant, 8490); equal(suffix, -19)
+equal(ns.itemVariants("|Hitem:220606:777|h[Item]|h", 1), nil)
+local rows, status = ns.readTalents()
+equal(rows, nil); equal(status, "unavailable")
+C_ClassTalents = {GetActiveConfigID=function() return 7 end}
+C_Traits = {
+    GetConfigInfo=function() return {treeIDs={12}} end,
+    GetTreeNodes=function() return {51, 52} end,
+    GetNodeInfo=function(_,id)
+        if id==51 then return {activeRank=5, activeEntry={entryID=91}} end
+        return {currentRank=0}
+    end,
+    GetEntryInfo=function() return {definitionID=81} end,
+    GetDefinitionInfo=function() return {spellID=16934} end,
+}
+C_Spell={GetSpellName=function() return "Ferocity" end}
+rows, status = ns.readTalents()
+equal(status, "ok"); equal(#rows, 1); equal(rows[1].rank, 5); equal(rows[1].spellID, 16934)
+local readNode = C_Traits.GetNodeInfo
+C_Traits.GetNodeInfo=function() return blocked end
+rows, status = ns.readTalents()
+equal(rows, nil); equal(status, "incomplete")
+C_Traits.GetNodeInfo=readNode
+function InCombatLockdown() return true end
+rows, status = ns.readTalents(); equal(rows, nil); equal(status, "deferred")
+function InCombatLockdown() return false end
+
+local core
+function CreateFrame() return {RegisterEvent=function() end,SetScript=function(_,_,cb) core=cb end} end
+function UnitName() return "Test", "Druid" end
+function UnitLevel() return 52 end
+function time() return 1750000000 end
+local equipped = true
+function GetInventoryItemID() return blocked end
+function GetInventoryItemLink(_,slot)
+    if slot==18 and equipped then return "|Hitem:220606:12:::::19:0|h[Idol]|h" end
+end
+function GetXPExhaustion() if equipped then return 99 end end
+SlashCmdList, FCCDB = {}, nil
+assert(loadfile(base .. "ForeverCommandCenter.lua"))("ForeverCommandCenter",ns)
+core(nil,"ADDON_LOADED","ForeverCommandCenter")
+core(nil,"PLAYER_LOGIN")
+local toon = FCCDB.characters["name:4:TestDruid"]
+equal(toon.talents[1].spellID,16934)
+equal(toon.equipment[1].itemID,220606); equal(toon.equipment[1].enchantID,12)
+equipped=false
+core(nil,"PLAYER_LOGOUT")
+equal(FCCDB.characters["name:4:TestDruid"],toon)
+equal(toon.restedXP,99)
+core(nil,"PLAYER_LOGIN")
+toon = FCCDB.characters["name:4:TestDruid"]
+equal(toon.equipment,nil); equal(toon.lastKnownEquipment[1].itemID,220606)
+equal(toon.restedXP,nil); equal(toon.lastKnownRestedXP,99)
+
+-- Exercise real UI scripts against a minimal WoW frame model at two widths.
+local frames, events, callbacks = {}, {}, {}
+local noop = function() end
+local methods = {
+    SetScript=function(self,k,v) self.scripts[k]=v end,
+    SetText=function(self,text) self.value=text end,
+    GetText=function(self) return self.value or "" end,
+    SetShown=function(self,show) self.visible=show end,
+    IsShown=function(self) return self.visible end,
+    Show=function(self) self.visible=true end,
+    Hide=function(self) self.visible=false end,
+    SetScale=function(self,scale) self.scale=scale end,
+    GetScale=function(self) return self.scale or 1 end,
+    GetStringHeight=function() return 15 end,
+    GetName=function(self) return self.name end,
+    RegisterEvent=function(self,event) events[#events+1]={self,event} end,
+    SetSize=function(self,w,h) self.width=w; self.height=h end,
+    GetWidth=function(self) return self.width end,
+    GetHeight=function(self) return self.height end,
+}
+local function widget(name,parent)
+    local w=setmetatable({name=name or false,parent=parent or false,scripts={},visible=true,value=""}, {__index=function(_,k) return methods[k] or noop end})
+    frames[#frames+1]=w
+    return w
+end
+methods.CreateFontString=function(self) return widget(nil,self) end
+methods.CreateTexture=methods.CreateFontString
+function CreateFrame(_,name,parent) return widget(name,parent) end
+TooltipDataProcessor={AddTooltipPostCall=function(_,cb) callbacks[#callbacks+1]=cb end}
+Enum={TooltipDataType={Item=1}}
+UISpecialFrames={}
+local function visible(text)
+    for _,f in ipairs(frames) do
+        if f.value and f.visible and (not f.parent or f.parent.visible) and f.value:find(text,1,true) then return f end
+    end
+end
+local function click(label)
+    local control=assert(visible(label),label)
+    if not control.scripts.OnClick then control=control.parent end
+    assert(control.scripts.OnClick,label)(control)
+end
+
+dofile("addon/FCCResearchPack/ResearchData.lua")
+local savedPack = FCCResearchPackData
+for _,width in ipairs({640, 1440}) do
+    frames, events, callbacks = {}, {}, {}
+    UIParent, Minimap=widget("UIParent"), widget("Minimap")
+    UIParent:SetSize(width,600)
+    FCCDB={schemaVersion=2,characters={}}
+    FCCPersonalDB=nil
+    assert(loadfile(base .. "ResearchUI.lua"))("ForeverCommandCenter",ns)
+    assert(ns.parsePersonalPlan("FCCPLAN1:220606=t,23198=o")[23198]=="owned")
+    assert(not ns.parsePersonalPlan("FCCPLAN1:1=t,1=i"))
+    assert(not ns.parsePersonalPlan("FCCPLAN1:2147483648=t"))
+    assert(not ns.parsePersonalPlan("FCCPLAN1:2=t,"))
+    events[1][1].scripts.OnEvent(events[1][1], "PLAYER_LOGIN")
+    local open, window, search
+    for _,f in ipairs(frames) do if f.name=="FCCResearchMinimapButton" then open=f end end
+    assert(open); open.scripts.OnClick()
+    for _,f in ipairs(frames) do
+        if f.name=="FCCResearchWindow" then window=f end
+        if f.scripts.OnTextChanged then search=f end
+    end
+    assert(window:IsShown() and window:GetWidth() < width and search)
+    ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",gameBuild="1.60.1.71139",talentStatus="ok",talents=rows})
+    for _,tab in ipairs({"Gear","Talents","Dungeons","Crafting","Research","Overview"}) do click(tab) end
+    click("Dungeons"); click("Blackrock Depths"); assert(visible("Idol of Ferocity"))
+    click("Rooli: kaikki"); assert(visible("Idol of Ferocity"))
+    click("Rooli: cat"); assert(not visible("Idol of Ferocity"))
+    click("Rooli: bear")
+    search:SetText("220606"); search.scripts.OnTextChanged(); click("Idol of the Dream")
+    click("Merkitse: Tavoite"); equal(FCCPersonalDB.items[220606], "target")
+    local tip = {lines={},AddLine=function(self, line) self.lines[#self.lines+1]=line end}
+    callbacks[1](tip,{id=220606}); assert(#tip.lines>0)
+    local count=#tip.lines
+    callbacks[1](tip,{id=blocked}); equal(#tip.lines,count)
+    FCCDB.advisorTooltips=false
+    callbacks[1](tip,{id=220606}); equal(#tip.lines,count)
+    open.scripts.OnClick(); assert(not window:IsShown())
+    open.scripts.OnClick(); assert(window:IsShown()); equal(FCCPersonalDB.items[220606],"target")
+    FCCResearchPackData=nil
+    ns.updateSnapshot(nil); assert(visible("Research Pack puuttuu"))
+    FCCResearchPackData=savedPack
+end
+print("FCC Research Lua tests passed")

@@ -1,8 +1,12 @@
 ## Interface: 16001
 ## AllowLoadGameType: camelot
 ## Title: Forever Command Center
-## Notes: Local account-wide alt snapshots
-## Version: 0.1.2
+## Notes: Forever research and personal acquisition goals
+## Version: 0.2.0
+## OptionalDeps: FCCResearchPack
 ## SavedVariables: FCCDB
+## SavedVariablesPerCharacter: FCCPersonalDB
+Readiness.lua
 Advisor.lua
+ResearchUI.lua
 ForeverCommandCenter.lua
