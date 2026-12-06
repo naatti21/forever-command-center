@@ -79,7 +79,7 @@ def dump(name, data):
 def csv_out(name, rows):
     fields = list(dict.fromkeys(k for row in rows for k in row))
     with (HERE / name).open('w', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=fields)
+        writer = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
 
