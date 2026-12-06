@@ -13,7 +13,7 @@ MAX_BODY = 262144
 ID = re.compile(r"[a-zA-Z0-9._-]{1,80}\Z")
 KINDS = {"profile", "account", "project", "session"}
 PROTECTED = {"constructor", "prototype", "__proto__"}
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 
 def encode(value):
@@ -87,13 +87,14 @@ def equipment(value):
 
 
 def valid_profile(value):
-    return (shape(value, ("role","items","prices","decisions"), ("materials","savedEquipment","agentAnalysis"))
+    return (shape(value, ("role","items","prices","decisions"), ("materials","savedEquipment","agentAnalysis","equipmentSets"))
             and value["role"] in ("cat","bear")
             and mapping(value["items"], lambda k,v: item_id(k) and v in ("Unknown","Owned","Equipped","Target","In progress","Skip"))
             and mapping(value["prices"], lambda k,v: integer(v))
             and mapping(value["decisions"], lambda k,v: v in ("accepted","dismissed","later"))
             and mapping(value.get("materials", {}), lambda k,v: integer(v, 0, 1000000))
             and equipment(value.get("savedEquipment"))
+            and mapping(value.get("equipmentSets",{}),lambda k,v:text(k,100) and equipment(v),12)
             and ("agentAnalysis" not in value or (shape(value["agentAnalysis"], ("analysis",), ("confidence","receivedAt"))
                  and all(text(v, 20000 if k == "analysis" else 80, True) for k,v in value["agentAnalysis"].items()))))
 
@@ -170,6 +171,14 @@ class Database:
             if version == 1:
                 db.execute("CREATE TABLE quick_notes (event_id TEXT PRIMARY KEY, body TEXT NOT NULL)")
                 db.execute("PRAGMA user_version=2")
+                version = 2
+            if version == 2:
+                db.execute("ALTER TABLE observations RENAME TO observations_v2")
+                db.execute("""CREATE TABLE observations (id TEXT, captured REAL, revision INTEGER NOT NULL,
+                    body TEXT NOT NULL, PRIMARY KEY(id,captured,revision))""")
+                db.execute("INSERT INTO observations SELECT * FROM observations_v2")
+                db.execute("DROP TABLE observations_v2")
+                db.execute("PRAGMA user_version=3")
             elif version != SCHEMA_VERSION:
                 raise ValueError("This database requires a newer FCC version.")
 
@@ -273,21 +282,24 @@ class Database:
                 if not captured or captured>time.time()+300:
                     continue
                 key=row["id"]
-                if db.execute("SELECT 1 FROM observations WHERE id=? AND captured=?",(key,captured)).fetchone():
+                body=encode(row)
+                previous=db.execute("""SELECT body FROM observations WHERE id=? AND captured=?
+                    ORDER BY revision DESC LIMIT 1""",(key,captured)).fetchone()
+                if previous and previous["body"]==body:
                     continue
                 revision=self.revision(db,"observation",key)
-                db.execute("INSERT INTO observations VALUES (?,?,?,?)",(key,captured,revision,encode(row)))
+                db.execute("INSERT INTO observations VALUES (?,?,?,?)",(key,captured,revision,body))
 
     def observations(self, history=False):
         with self.transaction() as db:
             if history:
-                rows=db.execute("SELECT body FROM observations ORDER BY captured DESC LIMIT 200")
+                rows=db.execute("SELECT body FROM observations ORDER BY captured DESC,revision DESC LIMIT 200")
                 observed=[json.loads(r[0]) for r in rows]
                 legacy=[json.loads(r[0]) for r in db.execute("SELECT body FROM legacy_history ORDER BY rowid DESC LIMIT 200")]
                 return dict(observed=observed,legacyImported=legacy)
-            rows=db.execute("""SELECT o.body FROM observations o JOIN
-                (SELECT id,MAX(captured) AS captured FROM observations GROUP BY id) latest
-                ON o.id=latest.id AND o.captured=latest.captured ORDER BY o.id""")
+            rows=db.execute("""SELECT body FROM (SELECT body,id, ROW_NUMBER() OVER
+                (PARTITION BY id ORDER BY captured DESC,revision DESC) AS position FROM observations)
+                WHERE position=1 ORDER BY id""")
             return [json.loads(r[0]) for r in rows]
 
     def record_notes(self, entries, known_characters):

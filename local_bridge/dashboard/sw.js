@@ -1,0 +1,27 @@
+"use strict";
+const version="fcc-anywhere-0.4.0-6dab2b02401705e3";
+const paths=["/","/connected","/connected.js","/connected.css","/unified.js","/anywhere.js",
+    "/manifest.webmanifest","/fcc-192.png","/fcc-512.png","/research/manifest.json","/research/research-pack.json",
+    "/research/mission-007/candidate.json"];
+let allowed=new Set(paths);
+self.addEventListener("install",event=>event.waitUntil((async()=>{
+    const cache=await caches.open(version);
+    const manifest=await fetch("/research/manifest.json",{cache:"no-store"});
+    if(!manifest.ok) throw new Error("Research manifest unavailable");
+    const payload=await manifest.json();
+    allowed=new Set([...paths,...Object.keys(payload.files).map(x=>"/research/"+x)]);
+    await cache.addAll([...allowed]);
+})()));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{
+    for(const name of await caches.keys()) if(name.startsWith("fcc-anywhere-")&&name!==version) await caches.delete(name);
+    await self.clients.claim();
+})()));
+self.addEventListener("fetch",event=>{
+    const url=new URL(event.request.url);
+    if(event.request.method!=="GET"||url.origin!==self.location.origin||url.search||url.pathname.startsWith("/api/")) return;
+    if(!allowed.has(url.pathname)&&!url.pathname.startsWith("/research/")) return;
+    event.respondWith((async()=>{
+        const cache=await caches.open(version);
+        return await cache.match(url.pathname)??fetch(event.request);
+    })());
+});

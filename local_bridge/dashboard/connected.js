@@ -3,7 +3,7 @@ const view = document.querySelector("#view");
 const picker = document.querySelector("#character");
 const fmt = new Intl.NumberFormat("en", {minimumFractionDigits:2, maximumFractionDigits:2});
 const labels = {default_pool:"Default pool", no_darkmoon:"No Darkmoon", no_t0_5:"No T0.5",
-    no_expensive_craft:"No expensive crafted gear", dungeon:"Dungeon loot only", dungeon_quest:"Dungeon + quest", quest_priority:"Quest-painotteinen"};
+    no_expensive_craft:"No expensive crafted gear", dungeon:"Dungeon loot only", dungeon_quest:"Dungeon + quest", quest_priority:"Quest priority"};
 const base = "/research/mission-005/";
 let research, catalogue, items, roadmap, paths, lock, manifest, pack, status, snapshots = [];
 const cache = new Map();
@@ -58,7 +58,35 @@ function get(url, type = "json") {
 }
 const current = () => snapshots.find(row => identity(row) === picker.value);
 const identity = row => JSON.stringify([row.realm ?? null, row.firstName, row.surname]);
-const save = () => localStorage.setItem(stateKey, JSON.stringify(state));
+const legacyPlan = structuredClone(state);
+const sharedBases=new Map();
+let saveSequence=Promise.resolve(), sharedReady=false;
+function applySharedProfiles() {
+    if(!anywhere.generation()) return;
+    if(!sharedReady) {
+        sharedReady=true;
+        state={schemaVersion:1,profiles:{}};
+    }
+    for(const entry of anywhere.values("profile")) {
+        const base=sharedBases.get(entry.key);
+        if(base && JSON.stringify(state.profiles[entry.key])!==JSON.stringify(base.value)) continue;
+        state.profiles[entry.key]=structuredClone(entry.value);sharedBases.set(entry.key,entry);
+    }
+}
+function save() {
+    if(!sharedReady) throw new Error("Complete the first online sync before editing shared goals.");
+    const updates=Object.entries(state.profiles).filter(([key,value])=>
+        JSON.stringify(value)!==JSON.stringify(sharedBases.get(key)?.value)).map(([key,value])=>[key,structuredClone(value)]);
+    saveSequence=saveSequence.then(async()=>{
+        for(const [key,value] of updates) {
+            const previous=sharedBases.get(key), current=anywhere.get("profile",key);
+            if(previous && current && JSON.stringify(previous.value)===JSON.stringify(current.value)) sharedBases.set(key,current);
+            await anywhere.enqueue("profile",key,value,sharedBases.get(key));
+            sharedBases.set(key,anywhere.get("profile",key));
+        }
+    }).catch(error=>{document.querySelector("#offline-install").textContent=error.message;});
+    return saveSequence;
+}
 function profile() {
     if (!current()) return {items:{}, prices:{}, decisions:{}, role:ui.role??"cat"};
     return state.profiles[identity(current())] ??= {items:{}, prices:{}, decisions:{}, role:"cat"};
@@ -255,12 +283,10 @@ async function integration() {
     });
     if(prefs.agentAnalysis) details(view,"Saved agent analysis · Estimate",prefs.agentAnalysis);
     action(view,"Download backup",()=>download("fcc-backup.json",JSON.stringify(state,null,2)));
-    action(view,"Restore backup from text",()=>{
+    action(view,"Import backup without overwriting",async()=>{
         const restored=validateBackup(parseImport(text.value));
-        if(!window.confirm("Replace browser goals with this backup?")) return;
-        localStorage.setItem(stateKey,JSON.stringify(restored));
-        state=restored;
-        render();
+        await anywhere.api("migrate-browser",{profiles:restored.profiles,history:[]});
+        await anywhere.sync(); await render();
     });
     const formats=await get("/research/mission-004/export-samples.json");
     for(const [key,label] of [["talent_paths","Leveling Codex and WoWSims"],["stat_weights","Sharpie Pawn · pre-BiS Cat"],["gear","Sharpie Laboratory"]])
@@ -304,7 +330,7 @@ function validateBackup(value) {
         map(p.prices,v=>Number.isSafeInteger(v)&&v>=0)&&
         map(p.decisions,v=>["accepted","dismissed","later"].includes(v))&&
         (p.materials==null||map(p.materials,v=>Number.isSafeInteger(v)&&v>=0&&v<=1000000))&&
-        equipment(p.savedEquipment)&&
+        equipment(p.savedEquipment)&&(p.equipmentSets==null||map(p.equipmentSets,equipment))&&
         (!p.agentAnalysis||(typeof p.agentAnalysis.analysis==="string"&&p.agentAnalysis.analysis.length<=5000))))
         throw new Error("Unknown backup format.");
     return {schemaVersion:1,profiles:value.profiles};
@@ -318,7 +344,7 @@ async function render() {
         while(redrawRequested) {
             redrawRequested=false;
             const [hash,target]=location.hash.slice(1).split("/");
-            const selected=sections.find(([key])=>key===hash)??sections[location.pathname==="/"?1:0];
+            const selected=sections.find(([key])=>key===hash)??sections.find(([key])=>key===(location.pathname==="/"?"roster":"command"));
             const [id,title,build]=selected;
             for(const a of document.querySelectorAll("#tabs a")) {
                 if(a.hash==="#"+id) a.setAttribute("aria-current","page");
@@ -332,14 +358,13 @@ async function render() {
     } finally { drawing=false; }
 }
 async function refresh() {
-    try { status=await fetch("/api/snapshot").then(r=>r.json()); }
-    catch { status={status:"offline",snapshot:{characters:snapshots}}; }
+    status=anywhere.snapshot()??{status:"offline",snapshot:{characters:snapshots}};
     const newRows=status.snapshot?.characters??[];
     const signature=JSON.stringify(newRows);
     const changed=signature!==snapshotSignature;
     if(changed) {
         snapshotSignature=signature;snapshots=newRows;
-        retainObservations(snapshots);
+        if(anywhere.online()&&status.status==="ready") void refreshHistory();
         const prior=picker.value||ui.character;
         picker.replaceChildren();
         if (!snapshots.length) element(picker,"option","No snapshot").value="";
@@ -363,8 +388,15 @@ async function init() {
     roadmap=await get(base+"dungeon-roadmap.json");
     workingAssets.set("talents",talents);
     startUnified();
+    renderSyncControls();
+    await anywhere.load();
     await refresh();
-    setInterval(refresh,5000);
+    await anywhere.sync();
+    await refresh();
+    if(anywhere.online()) void refreshHistory();
+    setInterval(async()=>{
+        if(document.visibilityState==="visible") {await anywhere.sync();await refresh();}
+    },20000);
 }
 document.addEventListener("DOMContentLoaded",()=>init().catch(error=>{
     document.querySelector("#metadata").textContent=error.message;

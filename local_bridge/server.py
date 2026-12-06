@@ -56,10 +56,10 @@ class _RequestHandler(BaseHTTPRequestHandler):
         proxy_headers = any(k.lower().startswith(("tailscale-", "x-forwarded-")) for k in self.headers)
         if name in allowed and not proxy_headers:
             return f"http://{name}"
-        if (self.server.remote_host and name == self.server.remote_host
+        if (self.server.remote_host and name in (self.server.remote_host,self.server.remote_host+":443")
                 and self.headers.get_all("Tailscale-User-Login", []) == [self.server.remote_login]
                 and self.headers.get_all("X-Forwarded-Proto", []) == ["https"]):
-            return f"https://{name}"
+            return f"https://{self.server.remote_host}"
         return None
 
     def _authorized(self, write=False):
@@ -79,7 +79,10 @@ class _RequestHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         if self.command != "HEAD":
-            self.wfile.write(body)
+            try:
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
 
     def do_GET(self):
         if not self._authorized():
@@ -140,6 +143,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
             if not 0<=after<2**53 or (generation and not valid_id(generation)):
                 raise ValueError
             payload=db.sync(after,generation)
+            payload["bridge"]=self.server.store.payload(include_snapshot=False)
         elif parsed.path=="/api/v1/history" and not parsed.query:
             payload=db.observations(history=True)
         elif parsed.path=="/api/v1/quick-notes" and not parsed.query:

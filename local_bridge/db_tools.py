@@ -11,7 +11,7 @@ def restore(database, backup, before):
     if Path(database).resolve() == Path(backup).resolve():
         raise ValueError("Backup must be a separate file.")
     with closing(sqlite3.connect(Path(backup).resolve().as_uri() + "?mode=ro", uri=True)) as source:
-        if source.execute("PRAGMA quick_check").fetchone()[0] != "ok" or source.execute("PRAGMA user_version").fetchone()[0] not in (1, SCHEMA_VERSION):
+        if source.execute("PRAGMA quick_check").fetchone()[0] != "ok" or source.execute("PRAGMA user_version").fetchone()[0] not in (1, 2, SCHEMA_VERSION):
             raise ValueError("Invalid backup.")
         existing = Database(database)
         existing.backup(before)
@@ -32,6 +32,8 @@ def main():
     recover.add_argument("source",type=Path)
     recover.add_argument("--save-current-to",required=True,type=Path)
     args=parser.parse_args()
+    if not args.database.is_file():
+        parser.error("Database file does not exist.")
     if args.action=="backup":
         Database(args.database).backup(args.destination)
     else:

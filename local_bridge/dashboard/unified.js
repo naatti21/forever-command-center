@@ -1,7 +1,7 @@
 "use strict";
 
 const sections = [
-    ["command","Command", overview], ["roster","Roster", rosterPage], ["equipment","Equipment", equipmentPage],
+    ["command","Command", overview], ["session","Next Session",sessionPageBridge], ["roster","Roster", rosterPage], ["equipment","Equipment", equipmentPage],
     ["talents","Talents", talentPage], ["items","Item Library", itemLibrary], ["dungeons","Dungeons", dungeonPage],
     ["professions","Professions", professionPage], ["research","Research", researchPage],
     ["patch","Patch Intelligence", patchPage], ["exchange","Agent Exchange", integration], ["settings","Settings", settingsPage],
@@ -11,7 +11,19 @@ const preferredMain = "Vanu Naatti";
 const workingAssets = new Map();
 const packItems = () => workingAssets.get("packItems");
 const ui = loadLocal("fcc.unified.ui.v1", {});
-const historyRows = loadLocal("fcc.unified.history.v1", []);
+const legacyHistory = loadLocal("fcc.unified.history.v1", []);
+const historyRows = [];
+function sessionPageBridge() { return sessionPage(); }
+async function refreshHistory() {
+    try {
+        const rows=await anywhere.api("history");
+        const observed=rows.observed.map(row=>({id:identity(row),capturedAt:row.capturedAt,facts:{
+            level:row.level,xp:row.xp,xpMax:row.xpMax,profession:row.professions,
+            equipment:row.equipment?.map(({slot,itemID,enchantID,suffixID})=>[slot,itemID,enchantID,suffixID]),
+            talents:row.talents?.map(({nodeID,rank})=>[nodeID,rank]),build:row.gameBuild}}));
+        historyRows.splice(0,historyRows.length,...observed.reverse());
+    } catch { /* The current observation remains available offline. */ }
+}
 const gearSlots = ["Head","Neck","Shoulders","Shirt","Chest","Waist","Legs","Feet","Wrists","Hands",
     "Ring 1","Ring 2","Trinket 1","Trinket 2","Back","Main hand","Off hand","Ranged / Relic","Tabard"];
 const reviewedNames = {
@@ -55,29 +67,6 @@ function shownTime(epoch) {
     if (!valid(epoch) || epoch===0) return "Unknown";
     const date=new Date(epoch*1000);
     return Number.isNaN(date.valueOf()) ? "Unknown" : date.toLocaleString("en");
-}
-function retainObservations(rows) {
-    if (!Array.isArray(historyRows)) return;
-    let changed=false;
-    for (const row of rows) {
-        if (!valid(row.capturedAt)||row.capturedAt===0||row.capturedAt>Date.now()/1000+300) continue;
-        const id=identity(row);
-        const facts={level:row.level,xp:row.xp,xpMax:row.xpMax,profession:row.professions,
-            equipment:row.equipment?.map(({slot,itemID,enchantID,suffixID})=>[slot,itemID,enchantID,suffixID]),
-            talents:row.talents?.map(({nodeID,rank})=>[nodeID,rank]),build:row.gameBuild,research:pack.manifest.version};
-        const recent=historyRows.filter(e=>e.id===id).at(-1);
-        if (recent && (recent.capturedAt>=row.capturedAt||JSON.stringify(recent.facts)===JSON.stringify(facts))) continue;
-        historyRows.push({id,capturedAt:row.capturedAt,facts});changed=true;
-    }
-    if (!changed) return;
-    const count=new Map();
-    const retained=historyRows.slice().reverse().filter(e=>{
-        const seen=count.get(e.id)??0;
-        count.set(e.id,seen+1);
-        return seen<24;
-    }).slice(0,200).reverse();
-    historyRows.splice(0,historyRows.length,...retained);
-    try { localStorage.setItem("fcc.unified.history.v1",JSON.stringify(historyRows)); } catch {}
 }
 function progress(parent,label,value,max) {
     const bar=element(parent,"progress");
@@ -123,6 +112,7 @@ function showProfessions(parent,row) {
     }
 }
 function rosterPage() {
+    sharedAccountPlan(view);
     const grid=element(view,"div");grid.className="cards";
     const renderCards=mode=>{
         ui.rosterSort=mode;persistUI();
@@ -164,6 +154,18 @@ function equipmentPage() {
     if (p.savedEquipment) {
         const box=element(view,"details");element(box,"summary","Saved equipment set · "+shownTime(p.savedEquipment.observedAt));
         for(const e of p.savedEquipment.items) element(box,"p",gearSlots[e.slot-1]+" · "+itemTitle(e.itemID));
+    }
+    if(gear) {
+        const name=element(element(view,"label","Equipment set name"),"input");name.maxLength=50;
+        action(view,"Save named equipment set",async()=>{
+            const key=name.value.trim();
+            if(!key||["__proto__","constructor","prototype"].includes(key)) throw new Error("Enter a set name.");
+            p.equipmentSets??={};
+            if(!Object.hasOwn(p.equipmentSets,key)&&Object.keys(p.equipmentSets).length>=12) throw new Error("Keep up to 12 named sets.");
+            p.equipmentSets[key]={items:gear,observedAt:row.equipment?row.capturedAt:row.lastKnownEquipmentAt};
+            await save();await render();
+        });
+        for(const [key,set] of Object.entries(p.equipmentSets??{})) details(view,key+" · saved equipment",set);
     }
     const target=gearing(p.role,research[p.role].reference_id);
     if(target) compareCard(view,p.role==="cat"?"Cat reference target":"Bear reference target",p.role,target);
@@ -302,6 +304,7 @@ function talentPage() {
     }
 }
 function professionPage() {
+    sharedProjects(view);
     const grid=element(view,"div");grid.className="cards";
     for(const [classID,[name,plan,note]] of Object.entries(reviewedNames)) {
         const card=element(grid,"article");
@@ -361,6 +364,12 @@ async function patchPage() {
     element(view,"p",`Observed build: ${observed??"Unknown"} · Research build: ${locked}`);
     element(view,"p",`Research Pack ${pack.manifest.version} · Last verification ${pack.manifest.updatedAt} · Engine ${pack.manifest.engineCommit}`);
     element(view,"p","Client builds, server hotfixes and simulation updates are separate evidence. A build match alone cannot verify a live mechanic.");
+    const candidate=await get("/research/mission-007/candidate.json");
+    const briefing=element(view,"article");
+    element(briefing,"h3","Mission 007 · Candidate research");
+    element(briefing,"p","Simulation evidence and partial combat-log verification. Regional rollout remains unverified. Active recommendations use the previous research pack.");
+    for(const finding of candidate.findings) element(briefing,"p",finding.display+" · "+finding.status.replaceAll("_"," ").toLowerCase());
+    element(briefing,"a","Mission 007 evidence and archived comparisons").href=candidate.source;
     const plan=await get("/research/mission-004/patch-rerun-plan.json");
     for(const d of plan.decisions??[]) {
         const card=element(view,"article");
@@ -384,8 +393,28 @@ function settingsPage() {
             persistUI();
         };
     }
+    const importBox=element(element(view,"label","Legacy browser migration JSON"),"textarea");
+    action(view,"Verify and import migration JSON",async()=>{
+        if(importBox.value.length>250000) throw new Error("Migration file exceeds the size limit.");
+        const payload=JSON.parse(importBox.value);
+        if(!confirm("Copy these legacy profiles and history into SQLite without overwriting existing profiles?")) return;
+        const result=await anywhere.api("migrate-browser",payload);
+        await anywhere.sync();
+        element(view,"p",result.profiles+" profiles and "+result.history+" history entries verified.");
+    });
     action(view,"Download observed history",()=>download("fcc-observed-history.json",JSON.stringify({schemaVersion:1,observations:historyRows},null,2)));
-    element(view,"p","History is local to this browser. It retains up to 24 meaningful observations per character and 200 observations in total. Recorded goals stay in the existing browser profile store.");
+    element(view,"p","The Bridge records game observations even when this browser is closed. Migration keeps old browser history separate from verified game observations.");
+    const legacy={profiles:legacyPlan.profiles,history:legacyHistory};
+    if(Object.keys(legacy.profiles).length||legacy.history.length) {
+        action(view,"Download legacy browser data",()=>download("fcc-legacy-browser-data.json",JSON.stringify(legacy,null,2)));
+        action(view,"Migrate this browser's v0.3 data",async()=>{
+            if(!confirm("Copy saved browser goals and legacy history into the shared database? Existing server edits are protected.")) return;
+            const result=await anywhere.api("migrate-browser",legacy);
+            await anywhere.sync();
+            element(view,"p",result.profiles+" profiles and "+result.history+" historical entries verified. Original browser data retained.");
+        });
+    }
+    syncConflicts(view);
     linkTo(view,"Agent Exchange and goals backup","exchange");
 }
 function searchPage() {

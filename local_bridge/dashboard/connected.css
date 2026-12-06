@@ -36,3 +36,25 @@ progress{width:100%;height:.65rem;accent-color:var(--gold)}
 .quality-2{color:#82d85d}.quality-3{color:#79bbff}.quality-4{color:#d39cff}.quality-5{color:#ffac55}
 .compact .shell{grid-template-columns:9rem minmax(0,1fr)}.compact article{padding:.52rem}.compact main{max-width:72rem}
 @media(max-width:750px){.shell,.compact .shell{grid-template-columns:minmax(0,1fr);gap:0}nav{flex-direction:row;flex-wrap:wrap;margin:.6rem 0 0}nav a{padding:.35rem .5rem}header .controls{margin:.25rem 0 .7rem}}
+
+.sync-banner { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; }
+#anywhere-status { color:var(--gold,#d9bc79); font-size:.88rem; }
+.session-card label { display:grid; gap:.3rem; max-width:32rem; margin:.65rem 0; }
+.session-card li { margin:.75rem 0; }
+.session-card textarea { min-height:5rem; }
+@media (max-width:680px) {
+    #tabs { display:flex; flex-wrap:nowrap; overflow-x:auto; gap:.3rem; }
+    #tabs a { white-space:nowrap; flex:0 0 auto; display:inline-flex; align-items:center; min-height:44px; }
+    button, select, summary { min-height:44px; }
+    #view, .work-area { min-width:0; overflow-wrap:anywhere; }
+    textarea { max-width:100%; }
+}
+.session-card [hidden] { display:none !important; }
+.session-create { padding:.65rem .85rem; margin:.6rem 0; border:1px solid #334761; border-radius:.4rem; }
+.session-create summary { color:#d9bc79; cursor:pointer; }
+@media (max-width:680px) {
+    #tabs a[href="#session"] { order:-2; }
+    #tabs a[href="#roster"] { order:-1; }
+    header .controls { gap:.45rem; }
+    .session-card button { margin:.15rem .25rem .15rem 0; }
+}
