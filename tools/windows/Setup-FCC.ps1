@@ -133,7 +133,7 @@ if ($hostName -notmatch '^[a-z0-9][a-z0-9.-]{2,130}\.ts\.net$' -or
     throw 'Could not verify the private MagicDNS name and authorized login. See MOBILE_SETUP.md.'
 }
 $served = Get-ServeStatus $tailscale
-if ($served -and @($served.PSObject.Properties.Name).Count -gt 0) {
+if ($served -and @($served.PSObject.Properties | Where-Object { $_.Name }).Count -gt 0) {
     throw 'Existing Tailscale Serve or Funnel configuration detected. It was left intact. See MOBILE_SETUP.md.'
 }
 if (!(Confirm-Setup "Enable private HTTPS at https://$hostName for the login $login?")) { return }
@@ -151,7 +151,7 @@ for ($i=0; $i -lt 24; $i++) {
 }
 if (!$ready) { throw 'The FCC Bridge did not confirm loopback readiness. Private forwarding was not enabled.' }
 $served = Get-ServeStatus $tailscale
-if ($served -and @($served.PSObject.Properties.Name).Count -gt 0) {
+if ($served -and @($served.PSObject.Properties | Where-Object { $_.Name }).Count -gt 0) {
     throw 'Tailscale configuration changed during setup. It was left intact.'
 }
 $serve = Start-Process -FilePath $tailscale -ArgumentList @('serve','--bg','8765') -Verb RunAs -Wait -PassThru
