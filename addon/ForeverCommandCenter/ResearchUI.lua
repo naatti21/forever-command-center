@@ -46,7 +46,7 @@ local function personal()
     if FCCPersonalDB == nil then FCCPersonalDB = {schemaVersion=1} end
     local p = FCCPersonalDB
     if type(p) ~= "table" or p.schemaVersion ~= 1 then return nil end
-    for _, key in ipairs({"items", "materials", "readiness", "ui"}) do
+    for _, key in ipairs({"items", "materials", "readiness", "ui", "tags"}) do
         if type(p[key]) ~= "table" then p[key] = {} end
     end
     return p
@@ -71,7 +71,7 @@ local function importPlan()
     if not StaticPopupDialogs or not StaticPopup_Show or not personal() then return end
     StaticPopupDialogs.FCC_PERSONAL_PLAN = {
         text="Paste FCCPLAN1 for this character. Import updates only the marks in the package.",
-        button1="Tuo", button2="Peruuta", hasEditBox=true, maxLetters=4096, timeout=0, hideOnEscape=true,
+        button1="Import", button2="Cancel", hasEditBox=true, maxLetters=4096, timeout=0, hideOnEscape=true,
         OnAccept=function(dialog)
             local edit = dialog.EditBox or dialog.editBox
             local parsed = edit and ns.parsePersonalPlan(edit:GetText())
@@ -115,7 +115,7 @@ local function routeText(r)
     local names = r.npc or r.npcName or r.name or (r.npcId and "NPC " .. r.npcId) or "Unknown"
     if r.kind == "crafted" then names = "Recipe spell " .. (r.spellId or "unknown") end
     if r.id then names = names .. " (#" .. r.id .. ")" end
-    if r.zone or r.zoneId then names = names .. " · " .. (r.zone or "alue " .. r.zoneId) end
+    if r.zone or r.zoneId then names = names .. " · " .. (r.zone or "Zone " .. r.zoneId) end
     local faction = ({"Alliance", "Horde"})[r.faction]
     if faction then names = names .. " · " .. faction end
     return label .. " · " .. names
@@ -204,10 +204,54 @@ local function refresh()
     filter:SetText("Role: " .. (p and p.ui.role or "all"))
     horizon:SetText("Phase: " .. (p and p.ui.horizon or "all"))
     local term = search:GetText():lower()
-    if not p then row("Hahmoasetusten schema on unknown. Asetuksia ei muuteta.") end
+    if not p then row("Character settings use an unsupported schema.") end
     if not pack then row("Research Pack missing or unsupported.") end
     if pack and not compatible(pack) then row("Review research applicability · Pack build " .. pack.manifest.gameBuild .. " · Observed build " .. (snapshot and snapshot.gameBuild or "unknown")) end
-    if selectedItem then
+    if tab == "Session" and not selectedItem then
+        local plan=ns.activeSession and ns.activeSession()
+        if plan then
+            local escape=ns.sessionDisplay
+            row(escape(plan.objective) .. " · " .. plan.minutes .. " minutes")
+            row((snapshot and snapshot.name or "Character unknown") .. " · Revision " .. plan.revision)
+            if not pack or plan.researchVersion ~= pack.manifest.version then
+                row("Plan research version differs from the installed pack. Review recommendations before acting.")
+            end
+            if plan.notes ~= "" then row(escape(plan.notes)) end
+            local done=0
+            for _,task in ipairs(plan.tasks) do if task.status=="done" then done=done+1 end end
+            row(done .. "/" .. #plan.tasks .. " completed manually")
+            for i,task in ipairs(plan.tasks) do
+                local label=i .. ". " .. escape(task.label) .. " · " .. task.status .. " · " .. task.kind
+                row(label,task.itemId and function() selectedItem=task.itemId; refresh() end or nil,task.itemId)
+                row(task.status=="done" and "Reopen" or "Complete",function()
+                    local ok,message=ns.recordSessionTask(task,task.status=="done" and "pending" or "done",task.note)
+                    if not ok then print("FCC: "..message) end
+                    refresh(); ns.updateTracker()
+                end)
+                row("Defer",function()
+                    local ok,message=ns.recordSessionTask(task,"deferred",task.note)
+                    if not ok then print("FCC: "..message) end
+                    refresh(); ns.updateTracker()
+                end)
+                row(task.note~="" and ("Edit note · "..escape(task.note)) or "Add task note",function() ns.sessionNoteDialog(task) end)
+            end
+        else
+            row("No session imported for this character.")
+        end
+        row("Import with /fcc session import. Changes sync after logout or reload.")
+        if p then
+            row("Toggle compact tracker",function() p.ui.tracker=not p.ui.tracker; ns.updateTracker() end)
+            row("Toggle hiding tracker during combat",function() p.ui.hideTrackerInCombat=not p.ui.hideTrackerInCombat; ns.updateTracker() end)
+        end
+    elseif tab=="Patch" and not selectedItem then
+        local candidate=pack and pack.mission007Candidate
+        if not candidate then row("Mission 007 candidate is not installed.")
+        else
+            row("Mission 007 candidate · Build "..candidate.gameBuild)
+            row("Simulation evidence with partial live log support. Regional rollout unknown. Active advice uses the approved pack.")
+            for _,finding in ipairs(candidate.findings) do row(finding) end
+        end
+    elseif selectedItem then
         local item = index[selectedItem]
         if not item then
             local name, link = itemInfo(selectedItem)
@@ -235,7 +279,7 @@ local function refresh()
             if item.setName then row("Set · " .. item.setName) end
             if item.unique or item.limitCategory then row("Unique or restricted. Check the native tooltip.") end
             local alternatives = {}
-            for _, id in ipairs(item.alternatives) do alternatives[#alternatives + 1] = index[id].name end
+            for _, id in ipairs(item.alternatives) do alternatives[#alternatives + 1] = (index[id] and index[id].name or "Item #" .. id) end
             if #alternatives > 0 then row("Tested slot alternatives · " .. table.concat(alternatives, ", ")) end
             for _, rank in ipairs(item.ranking) do
                 row(rank.role:upper() .. " · " .. rank.context .. " · #" .. rank.rank .. " (" .. rank.metric .. ") · " .. evidence(pack, rank.evidence) .. " · enchant " .. rank.enchantID .. " · suffix " .. rank.suffixID)
@@ -250,6 +294,12 @@ local function refresh()
                 row("Mark: " .. statusNames[choice], function() p.items[selectedItem] = choice; refresh(); ns.updateTracker() end)
             end
             row("Clear personal status", function() p.items[selectedItem] = nil; refresh(); ns.updateTracker() end)
+            for _, tag in ipairs({"Cat target","Bear target","Shared target","Future synergy","Profession material","Wishlist"}) do
+                row((p.tags[selectedItem]==tag and "✓ " or "")..tag, function()
+                    p.tags[selectedItem]=p.tags[selectedItem]~=tag and tag or nil
+                    refresh()
+                end)
+            end
         end
     elseif term ~= "" or tab == "Gear" then
         if term == "" then
@@ -261,7 +311,7 @@ local function refresh()
                 local variants = (e.enchantID and " · Enchant " .. e.enchantID or "") .. (e.suffixID and " · Suffix " .. e.suffixID or "")
                 itemRow(item, (slotNames[e.slot] or "Slot") .. variants .. " · ", e.link)
             end
-            if not gear then row("Varustetieto unknown") end
+            if not gear then row("Equipment is unknown") end
             row("Research targets and alternatives")
         end
         local found = false
@@ -270,7 +320,7 @@ local function refresh()
         end
         if not found then row("No matching research items.") end
     elseif tab == "Overview" then
-        row(snapshot and snapshot.name .. " · Level " .. snapshot.level or "Hahmosnapshot unknown")
+        row(snapshot and snapshot.name .. " · Level " .. snapshot.level or "Character observation unknown")
         row(pack and "Research Pack " .. pack.manifest.version .. " · Mission 001–006" or "Research Pack unavailable")
         row("Capture · Talents " .. (snapshot and snapshot.talentStatus or "unknown") .. " · Professions " .. (snapshot and snapshot.professionStatus or "unknown"))
         if snapshot and snapshot.stats then
@@ -404,13 +454,27 @@ end
 function ns.updateTracker()
     if not tracker then return end
     local p = personal()
-    local names = {}
-    for id, mark in pairs(p and p.items or {}) do
-        if mark == "target" then names[#names+1] = itemIndex[id] and itemIndex[id].name or "Item #" .. id end
+    if not p or p.ui.tracker~=true or (p.ui.hideTrackerInCombat~=false and InCombatLockdown and InCombatLockdown()) then
+        tracker:Hide()
+        return
     end
-    table.sort(names)
-    tracker.text:SetText("FCC · Targets\n" .. (#names > 0 and table.concat(names, "\n", 1, math.min(5, #names)) or "No active targets"))
-    tracker:SetShown(p and p.ui.tracker == true)
+    local plan=ns.activeSession and ns.activeSession()
+    local names={}
+    local title="FCC · Targets"
+    if plan then
+        title="FCC · "..ns.sessionDisplay(plan.objective)
+        for _, task in ipairs(plan.tasks) do
+            if task.status=="pending" and #names<3 then names[#names+1]=ns.sessionDisplay(task.label) end
+        end
+    else
+        for id,mark in pairs(p.items) do
+            if mark=="target" then names[#names+1]=itemIndex[id] and itemIndex[id].name or "Item #"..id end
+        end
+        table.sort(names)
+    end
+    tracker.text:SetText(p.ui.trackerCollapsed and "FCC · Session" or title.."\n"..(#names>0 and table.concat(names,"\n",1,math.min(3,#names)) or "No pending targets"))
+    tracker:SetHeight(p.ui.trackerCollapsed and 24 or 100)
+    tracker:Show()
 end
 
 function ns.updateSnapshot(row)
@@ -471,12 +535,11 @@ local function createWindow()
     end
     scaleUp = button(window, "+", 26, "RIGHT", close, "LEFT", 0, 0, function() changeScale(0.1) end)
     scaleDown = button(window, "−", 26, "RIGHT", scaleUp, "LEFT", 0, 0, function() changeScale(-0.1) end)
-    tabs = {"Overview", "Gear", "Talents", "Dungeons", "Crafting", "Research"}
+    tabs = {"Overview", "Session", "Gear", "Talents", "Dungeons", "Crafting", "Research"}
     for i, label in ipairs(tabs) do
         local tabWidth = math.floor((width-24)/#tabs)
         button(window, label, tabWidth, "TOPLEFT", window, "TOPLEFT", 12 + (i-1)*tabWidth, -39, function()
-            tab, selectedItem, selectedDungeon = label, nil, nil
-            search:SetText(""); scroll:SetVerticalScroll(0); refresh()
+            ns.showSection(label)
         end)
     end
     search = CreateFrame("EditBox", nil, window, "InputBoxTemplate")
@@ -515,10 +578,37 @@ function ns.toggle()
     if window:IsShown() then window:Hide() else window:Show(); refresh() end
 end
 
+function ns.toggleTooltipDetail()
+    local p=personal()
+    if not p then return end
+    p.ui.tooltipDetail=p.ui.tooltipDetail=="full" and "compact" or "full"
+    print("FCC: Tooltip detail "..p.ui.tooltipDetail..".")
+end
+
+function ns.showSection(section)
+    createWindow()
+    tab,selectedItem,selectedDungeon=section,nil,nil
+    if section=="Dungeons" and type(GetInstanceInfo)=="function" then
+        local ok,name,instanceType=pcall(GetInstanceInfo)
+        name=safe(name);instanceType=safe(instanceType)
+        local pack=research()
+        if ok and type(name)=="string" and instanceType=="party" and pack then
+            for _, dungeon in ipairs(pack.dungeons) do if dungeon.name==name then selectedDungeon=name;break end end
+        end
+    end
+    window:Show()
+    search:SetText("")
+    scroll:SetVerticalScroll(0)
+    refresh()
+end
+
 local init = CreateFrame("Frame")
 init:RegisterEvent("PLAYER_LOGIN")
 init:SetScript("OnEvent", function(self)
+    if tracker then ns.updateTracker(); return end
     self:UnregisterEvent("PLAYER_LOGIN")
+    pcall(self.RegisterEvent,self,"PLAYER_REGEN_DISABLED")
+    pcall(self.RegisterEvent,self,"PLAYER_REGEN_ENABLED")
     if Minimap then
         minimap = CreateFrame("Button", "FCCResearchMinimapButton", Minimap)
         minimap:SetSize(27, 27); minimap:SetPoint("BOTTOMLEFT", Minimap, "BOTTOMLEFT", 7, 5)
@@ -528,29 +618,62 @@ init:SetScript("OnEvent", function(self)
     end
     tracker = CreateFrame("Frame", "FCCResearchTracker", UIParent, "BackdropTemplate")
     tracker:SetSize(205, 100); tracker:SetPoint("RIGHT", UIParent, "RIGHT", -28, 8)
+    tracker:SetClampedToScreen(true); tracker:SetMovable(true); tracker:EnableMouse(true)
+    tracker:RegisterForDrag("LeftButton")
+    local settings=personal()
+    local pos=settings and settings.ui
+    if pos and type(pos.trackerX)=="number" and type(pos.trackerY)=="number" then
+        tracker:ClearAllPoints();tracker:SetPoint("CENTER",UIParent,"BOTTOMLEFT",pos.trackerX,pos.trackerY)
+    end
+    tracker:SetScript("OnDragStart",function(self) self:StartMoving() end)
+    tracker:SetScript("OnDragStop",function(self)
+        self:StopMovingOrSizing()
+        if pos then pos.trackerX,pos.trackerY=self:GetCenter() end
+    end)
+    tracker:SetScript("OnMouseUp",function(_,button)
+        if button=="RightButton" and pos then pos.trackerCollapsed=not pos.trackerCollapsed;ns.updateTracker() end
+    end)
     tracker:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8X8"}); tracker:SetBackdropColor(0.06, 0.08, 0.07, 0.82)
     tracker.text = tracker:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     tracker.text:SetPoint("TOPLEFT", 8, -8); tracker.text:SetPoint("RIGHT", -8, 0); tracker.text:SetJustifyH("LEFT")
     indexItems(research()); ns.updateTracker()
 end)
 
+local seenTooltips=setmetatable({}, {__mode="k"})
 if TooltipDataProcessor and Enum and Enum.TooltipDataType and TooltipDataProcessor.AddTooltipPostCall then
     TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
-        local pack, p = research(), FCCPersonalDB
-        data = safe(data)
-        if not pack or type(data) ~= "table" or (type(FCCDB) == "table" and FCCDB.advisorTooltips == false) then return end
-        local id = safe(data.id)
-        if type(id) ~= "number" then return end
-        local item = indexItems(pack)[id]
-        if not item then return end
-        local mark = type(p) == "table" and type(p.items) == "table" and statusNames[p.items[id]]
-        tooltip:AddLine("FCC · " .. item.keeper .. (mark and " · " .. mark or ""), 0.76, 0.87, 0.60, true)
-        for _, role in ipairs({"cat", "bear"}) do
-            if item.uses[role] then tooltip:AddLine(role:upper() .. " · " .. item.uses[role], 0.86, 0.86, 0.82, true) end
+        local pack, p=research(), FCCPersonalDB
+        data=safe(data)
+        if not tooltip or type(data)~="table" or (type(FCCDB)=="table" and FCCDB.advisorTooltips==false) then return end
+        local id=safe(data.id)
+        if type(id)~="number" then return end
+        local item=indexItems(pack)[id]
+        local mark=type(p)=="table" and type(p.items)=="table" and statusNames[p.items[id]]
+        local tag=type(p)=="table" and type(p.tags)=="table" and p.tags[id]
+        if not item and not mark and not tag then return end
+        local previous=seenTooltips[tooltip]
+        local lines=tooltip.NumLines and tooltip:NumLines()
+        if previous and previous.id==id and lines and lines==previous.lines then return end
+        if not previous and tooltip.HookScript then
+            pcall(tooltip.HookScript,tooltip,"OnTooltipCleared",function(self)
+                if seenTooltips[self] then seenTooltips[self].id=nil end
+            end)
         end
-        if item.routes[1] then tooltip:AddLine(routeText(item.routes[1]), 0.85, 0.77, 0.60, true) end
-        if item.effect then tooltip:AddLine(item.effect, 0.85, 0.77, 0.60, true) end
-        if item.finding then tooltip:AddLine(item.finding.context .. " · " .. evidence(pack, item.finding.evidence), 0.85, 0.77, 0.60, true) end
-        if not compatible(pack) then tooltip:AddLine(evidence(pack, "stale"), 0.85, 0.77, 0.60, true) end
+        local top="FCC · "..(item and item.keeper or "Personal plan")
+        tooltip:AddLine(top..(mark and " · "..mark or "")..(tag and " · "..tag or ""),0.76,0.87,0.60,true)
+        local detailed=type(p)=="table" and type(p.ui)=="table" and p.ui.tooltipDetail=="full"
+        if item then
+            if item.routes[1] then tooltip:AddLine(routeText(item.routes[1]),0.85,0.77,0.60,true) end
+            if item.skill_to_equip then tooltip:AddLine(item.skill_to_equip,0.85,0.77,0.60,true) end
+            if detailed then
+                for _,role in ipairs({"cat","bear"}) do
+                    if item.uses[role] then tooltip:AddLine(role:upper().." · "..item.uses[role],0.86,0.86,0.82,true) end
+                end
+                if item.effect then tooltip:AddLine(item.effect,0.85,0.77,0.60,true) end
+                if item.finding then tooltip:AddLine(item.finding.context.." · "..evidence(pack,item.finding.evidence).." · "..pack.manifest.version,0.85,0.77,0.60,true) end
+            end
+            if not compatible(pack) then tooltip:AddLine(evidence(pack,"stale"),0.85,0.77,0.60,true) end
+        end
+        seenTooltips[tooltip]={id=id,lines=tooltip.NumLines and tooltip:NumLines()}
     end)
 end

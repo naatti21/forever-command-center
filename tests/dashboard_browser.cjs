@@ -30,7 +30,7 @@ async function main() {
   const temp = await mkdtemp(join(tmpdir(), "fcc-dashboard-test-"));
   const file = join(temp, "ForeverCommandCenter.lua");
   const server = spawn(process.env.PYTHON || "python",
-    ["-m", "local_bridge", "--saved-variables", file, "--port", "0", "--poll-interval", "0.05"],
+    ["-m", "local_bridge", "--saved-variables", file, "--port", "0", "--poll-interval", "0.05", "--database", join(temp,"shared.db")],
     {cwd: join(__dirname, ".."), stdio: ["ignore", "pipe", "inherit"]});
   let browser;
   try {

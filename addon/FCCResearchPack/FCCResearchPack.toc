@@ -4,3 +4,4 @@
 ## Notes: Versioned, static Forever research tables
 ## Version: 2026.12.06.1
 ResearchData.lua
+Mission007Candidate.lua

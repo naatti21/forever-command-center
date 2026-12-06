@@ -15,10 +15,11 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
       realm="Test",classFile="DRUID",level=60,capturedAt=${Math.floor(Date.now()/1000)},
       gameBuild="1.60.1.71139",equipment={{slot=16,itemID=18420,enchantID=321,suffixID=17}},
       talents={{nodeID=21,spellID=16934,rank=5}},talentStatus="ok"}}}`);
-    const bridge=spawn(process.env.PYTHON || "python",["-m","local_bridge","--saved-variables",saved,"--port","0"]);
+    const bridge=spawn(process.env.PYTHON || "python",["-m","local_bridge","--saved-variables",saved,"--port","0","--database",join(scratch,"shared.db")]);
     let browser;
     try {
-        const [line]=await once(createInterface({input:bridge.stdout}),"line");
+        const [line]=await Promise.race([once(createInterface({input:bridge.stdout}),"line"),
+            once(bridge,"exit").then(([code])=>{throw new Error("Bridge exited before readiness: "+code);})]);
         const url=line.match(/http:\/\/127\.0\.0\.1:\d+/)[0];
         browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||"/usr/bin/chromium", args:["--no-sandbox"]});
         const page=await browser.newPage({viewport:{width:360,height:800}});

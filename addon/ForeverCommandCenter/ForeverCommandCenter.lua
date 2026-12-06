@@ -1,6 +1,6 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON, ns = ...
-local VERSION, SCHEMA = "0.3.0", 2
+local VERSION, SCHEMA = "0.4.0", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
@@ -271,6 +271,7 @@ end)
 SLASH_FCC1="/fcc"
 SlashCmdList.FCC=function(msg)
     local identity, unmodifiedStatus, nameStatus = characterIdentity()
+    if ns and ns.sessionCommand and ns.sessionCommand(msg, identity) then return end
     if FCCAdvisor and FCCAdvisor.command(msg, identity) then return end
     if ns and ns.toggle and (msg == nil or (type(msg)=="string" and msg:match("^%s*$"))) then ns.toggle(); return end
     talentStatus=nil
