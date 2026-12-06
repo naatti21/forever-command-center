@@ -1,0 +1,28 @@
+# Install FCC Anywhere
+
+## Windows
+
+1. Put the FCC checkout somewhere permanent. Run tools\Install-FCC.ps1 from PowerShell to audit desktop entry points. Pass -WowForever with the exact _forever_ directory to inspect its AddOns folder.
+2. Run the same script with -Apply to create the Forever Command Center shortcut. Include -WowForever to back up and install both FCC addon folders while WoW is closed. To move confirmed duplicate shortcuts into the backup, supply their exact desktop paths with -RetireShortcut. Optional -StartAtLogin explicitly enables startup.
+3. Open the shortcut. Sign into each character and log out or use /reload so WoW flushes its SavedVariables. If discovery finds several accounts, use --saved-variables with the chosen account's SavedVariables\ForeverCommandCenter.lua.
+4. In the original v0.3 browser at its original origin, use Settings to download legacy data and migrate it into SQLite. Review the counts and compare saved targets, ownership and prices. Keep the original data. localhost and 127.0.0.1 are independent browser origins.
+
+## Private phone access
+
+Install Tailscale on Windows and your phone and authorize both devices yourself. Verify the Windows machine's MagicDNS name and your login. Stop the existing Bridge and start FCC with these options, substituting your actual hostname and login.
+
+    .\start-fcc.cmd --tailscale-host your-pc.your-tailnet.ts.net --tailscale-login you@example.com
+
+In a Windows administrator terminal, start private HTTPS Serve and inspect the status.
+
+    tailscale serve 8765
+    tailscale serve status
+
+The status must show private tailnet access. Leave Funnel and port forwarding disabled. Use tailscale serve --bg 8765 only if you want Serve to persist while the PC is online. Use tailscale serve off to stop it. A running Bridge and an awake PC are required for new synchronization. [Windows installation](https://tailscale.com/docs/install/windows) · [Serve commands](https://tailscale.com/docs/reference/tailscale-cli/serve)
+
+- On Android, open the private HTTPS URL in Chrome and use Install app or Add to Home screen.
+- On iOS, open the URL in Safari and use Share then Add to Home Screen.
+- Start the installed app online, select your character, use Sync now and wait for the successful sync timestamp. Keep the app open long enough to download the research assets. Turn on airplane mode and verify the cached roster, research and plans before depending on offline access.
+- Open the PWA again after restoring connectivity. If you see a conflict, download the draft before selecting the server copy and deciding what to reapply.
+
+The proxy-header behavior passed local tests. Actual Windows setup, mobile install and private connectivity are device acceptance checks.

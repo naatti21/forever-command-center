@@ -29,3 +29,11 @@
 ## Connected Intelligence v0.1
 
 Paikallinen tutkimusdashboard, Mission 005:n versioitu aineisto, Druidin Cat- ja Bear-profiilit, Gear Roadmap, Advisorin käsin liitettävä paketti ja Agent Exchange. Snapshotin skeema 2 saa yhteensopivat valinnaiset realm-, gear-, build- ja stats-kentät.
+
+## 0.4.0 Anywhere
+
+- Shared SQLite profiles, observation history, profession projects and session plans.
+- Unified installable app with offline research assets and a durable conflict-aware synchronization queue.
+- Optional localhost-backed private Tailscale Serve access.
+- Manual FCCSESSION1 addon handoff, lightweight tracker and SavedVariables progress return.
+- Explicit v0.3 migration, database backup/restore and a separate Mission 007 research candidate.

@@ -1,23 +1,17 @@
-# Testiraportti
+# FCC Anywhere validation
 
-## Research Intelligence v0.2 · 5.12.2026
+The historical v0.1–v0.3 test records remain available at the base revision. [Base validation record](https://github.com/naatti21/forever-command-center/blob/7ea0dfc2393a23d58ebe2f0bbc593be3a53adc16/TEST_REPORT.md)
 
-| Testi | Tulos |
+| Environment | Checks |
 | --- | --- |
-| Python 3.12.16 Windowsissa | 24/24. Mukana vanha schema 2, trait- ja equipment-kentät, tuntemattoman tiedon käsittely, itemID- ja dungeon-viitteet sekä Mission 005/006 -lähdemalli. |
-| Lua 5.1 | Core-smoke, Research-kehystesti ja selaimen muodostaman Advisor-paketin tuonti läpäisivät. Testit kattavat rajoitetut API-palautukset, talentin, esinevariantin, viimeisen mittauksen, minimapin, välilehdet, haun, Cat/Bear-suodatuksen, tooltipit ja merkkien säilymisen. |
-| Chrome, synteettinen aineisto | Kapeat ja isot näkymät, Mission 006, gear-variantit, hyväksytty ja hylätty suunnitelma, Advisor-kierros, Bridge-aineiston palautuminen vajaan kirjoituksen jälkeen. Ei JS-virheitä tai ulospäin lähteviä pyyntöjä. |
-| Asennettu App Windowsissa | `/`, `/connected`, `/health` ja Research Pack vastasivat localhostissa. Molemmat käynnistystavat käyttävät samaa palvelinprosessia. Connected-näkymät ja Alt Dashboard tarkistettu Chrome-selaimella aidoilla paikallisilla tallenteilla. Hahmoaineistoa ei tulostettu tai lähetetty. |
-| Asennettu addon | Core 0.2.0 ja Research Pack 2026.12.05.1 on asennettu pelin ollessa suljettuna. Seitsemän asennetun tiedoston tarkistussummat vastasivat ZIPiä. SavedVariables ja `.bak` säilyivät bitintarkasti. |
+| Python 3.12 on Linux | Original bridge and dashboard regression suite, SQLite migrations, transactional rollback, concurrent conflict, duplicate operations, stable game-file reads, backup integrity, database generation changes, protected game facts, addon journal merge and hostile HTTP request handling. |
+| Chromium and Playwright | v0.3 Dashboard and Connected suites, authentic served assets, 320px legacy roster, desktop and 390px rendered mobile, tap-to-open item details, explicit browser data migration, offline reload, persisted drafts, reconnect, conflicting desktop and mobile edits, Bridge shutdown and restart. |
+| Lua via texlua and actual Addon source | Existing snapshot and research fixtures, legacy Advisor export/import, corrupt and wrong-character FCCSESSION1 import, repeat import, combat write guard, progress transition and return through a real SavedVariables-format file. |
+| Build and artifacts | Research Pack generator checks, Lua syntax, Python compile, package contents and SHA-256 checksums. |
+| Deployment | One server process was exercised in Linux. Windows shortcut and PowerShell installation, native Forever add-on behavior, real Tailscale access, phone installation and live addon performance remain acceptance checks. |
 
-Auditissa tuoreessa tiedostossa oli kolme hahmoa ja game build. Sen `.bak`-versiossa oli varuste- ja yksi lepo-XP-havainto, joita tuoreimmassa tiedostossa ei enää ollut. Uloskirjautumiskorjaus validoitiin Lua-testissä. Aiempaa `.bak`-tiedostoa ei siirretty varsinaiseen tallenteeseen. Realm puuttui kolmesta tallenteesta. Advisor tarvitsee aidon realm-tunnuksen, yhteensopivan buildin ja tuoreen tallenteen. Vienti ja tuonti varmennettiin synteettisellä tunnuksella.
+The browser test plans on a phone-sized touch context, updates a real SQLite service, exports the plan, runs the addon Lua parser and progress recorder, writes the fixture and reads back the result in the browser. The concurrent desktop edit stays on the server while the offline phone draft is retained for review. The phone context opens its cached shell again when the Bridge is stopped. The captured screens use synthetic character data. [Rendered phone session](docs/screenshots/phone-session.png) · [Touch item details](docs/screenshots/phone-item.png) · [Desktop session](docs/screenshots/desktop-session.png)
 
-Oikeassa clientissä ovat avoinna AddOn-lataus, talentti-API:n todellinen palautus ja spellID-variantit, DaylightUI:n yhteiselo, ikkunan ja minimapin sijoittelu, tooltipit, pelisession ja uudelleenkirjautumisen kierros sekä eri resoluutiot. Valmiiden korttien hankintakattavuus riippuu julkaistusta tutkimuksesta. Dungeon-reseptejä, harvinaisia materialeja ja rep-vaatimuksia puuttuu, kun lähde ei varmista niitä.
+Run the Python tests with python -m unittest discover -s tests -p test_*.py. Browser tests are tests/anywhere_browser.cjs, tests/connected_browser.cjs and tests/dashboard_browser.cjs. They require a Playwright module and Chromium. Set PLAYWRIGHT_MODULE and CHROMIUM_EXECUTABLE for existing installations, and LUA to the installed Lua runner if needed.
 
-## Connected Intelligence v0.1
-
-Testiympäristössä käytettiin Linuxia, Chromiumia, Pythonia ja Luaa (texlua). Fixture kulki Python Bridgen kautta Chromiumiin ja Appin Advisor-vienti luettiin addonin Lua-koodilla. Selain tarkisti mobiilileveyden, Cat Maximumin 817,14 DPS, No Darkmoonin 811,57 DPS, Bearin erilliset mittarit, Idol of the Dreamin Enchanting-vaatimuksen ja agenttianalyysin tuonnin Estimate-luokassa. Lua tarkisti väärän hahmon, väärän buildin, vanhentumisen, vioittuneen kopion, viimeisen paketin säilymisen ja tooltip-asetuksen. Pythonin testit kattavat vakaan tiedostonluvun, vioittuneen snapshotin, loopback-rajoitukset ja vanhan skeeman.
-
-Windows-käynnistintä ja WoW Foreverin oikeaa clientia ei suoritettu. StaticPopupin, item-tooltipin, gear-API:n ja SavedVariables-päivityksen live-yhteensopivuus tarkistetaan käyttäjätestissä.
-
-Snapshotin talentit, aktiivinen spec, bag ja bank jäävät tuntemattomiksi. Variantin item-linkki säilyy, mutta siitä ei poimita enchant- ja suffix-ID:tä yleispätevästi. Asetukset ja suunnitelma säilyvät selaimessa. Bridge säilyttää uusimman havainnon hahmoittain prosessin ajan. Tavoitevalinta käyttää tutkittuja referenssiprofiileja, nykyistä gearia, käsin merkittyä omistusta ja saatavilla olevia ammattitietoja. Käyttäjäkohtainen simulaatiotarve viedään strukturoituna pyyntönä. Täydellinen talenttiero, automaattinen dungeon-tunnistus, englanninkielinen käännöstiedosto, LAN-julkaisu ja WoWSimsin suora paikallisajo jäävät jatkoon. Uusia simulaatioita ei ajettu.
+No simulations were run. The Mission 007 candidate is derived from the published research branch and leaves existing active results available.

@@ -14,3 +14,7 @@ Use the same browser origin to retain existing goals. Agent Exchange includes ba
 ## Research and verification
 
 Missions 001–006 remain pinned through the Research Pack manifest. The same compact pack is generated for browser and addon use. Raw simulations stay on the research branch. See [Engineering audit](ENGINEERING_AUDIT.md), [Design system](DESIGN_SYSTEM.md), [Validation](V03_VALIDATION.md), and [Supported integration and rollback](V03_INTEGRATION.md).
+
+## FCC Anywhere 0.4
+
+The unified app uses SQLite for shared goals and Bridge observations, with an installable offline PWA and a manual addon session handoff. Start with **MOBILE_SETUP.md**. The Windows installer defaults to audit mode and supports a single shortcut, addon backup and optional startup. **SYNC_PROTOCOL.md** covers migration, conflicts and rollback. **ADDON_USER_GUIDE.md** documents the companion commands. The addon and candidate Research Pack ZIPs are in **dist/**.

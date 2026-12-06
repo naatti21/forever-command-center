@@ -1,0 +1,19 @@
+# Anywhere synchronization protocol
+
+| API | Contract |
+| --- | --- |
+| GET /api/v1/sync?after=N&generation=ID | Returns changed plan entities, generation, latest cursor, last sync time and Bridge status. A mismatched generation or future cursor returns a reset snapshot. |
+| POST /api/v1/operations | Takes operationId, generation, kind, key, baseRevision and value. Revision zero creates a new entity. An exact operation-ID replay returns the original result. Reusing the ID with a different payload is rejected. |
+| GET /api/v1/history | Returns a bounded game history and separately identified legacy imports. |
+| POST /api/v1/migrate-browser | Loopback desktop only. Writes browser profiles and history transactionally. Existing differing profiles cause a conflict without partial import. Exact retries are safe. |
+| GET /api/v1/session-export/{id} | Serializes a committed plan for manual addon import. |
+| GET /api/v1/session-conflicts and /api/v1/quick-notes | Return the bounded journal review and manual notes. |
+| GET /api/snapshot | Preserves the normalized Bridge observation interface. |
+
+The global cursor selects changes. The per-entity baseRevision protects competing edits. HTTP 409 returns the server version. The browser keeps the rejected draft until the user resolves it and offers a JSON download. Dependent edits stay queued. An acknowledged operation is removed only after its result is persisted. An interrupted or timed-out request retains the same operation ID and payload.
+
+Shared data is cached per origin. A reset preserves queued edits for review. The visible PWA retries when connectivity returns. Closed-app background synchronization is outside this version's contract.
+
+## Backup and rollback
+
+Use the default Windows database at %LOCALAPPDATA%\FCC\anywhere.sqlite3 or the explicit --database path. The Python module local_bridge.db_tools takes the database path, followed by either backup DESTINATION or restore SOURCE --save-current-to DESTINATION. The backup uses SQLite's online backup API and validates integrity. Stop the Bridge before restoration. Restore first backs up the current database, then rotates the synchronization generation. Download pending drafts before rollback when feasible. The Bridge will ingest newer valid game observations again after restart.

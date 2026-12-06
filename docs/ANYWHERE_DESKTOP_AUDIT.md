@@ -1,0 +1,7 @@
+# Desktop consolidation audit
+
+The base is dev/unified-command-center-v0.3 at 7ea0dfc. The Windows launchers already use one Python Bridge. The new shortcut opens that Bridge and its unified shell. The research, roster, titles, item acquisition and plan views are carried forward. The root route still opens the roster. The legacy roster URL remains a local compatibility entry for the older XP and profession readout.
+
+The available Alliance Cheat Sheet copy had manual created-character flags, race selections, profession coverage, material flow and a rested rotation checklist. The account plan has versioned manual declarations and the roster includes a short English reference for the prior assumptions. The original HTML file and its browser storage are preserved. Transfer its current checkbox state by comparing the opened sheet with the new roster and setting the manual flags explicitly. The Linux checkout cannot read the original Windows file-origin storage.
+
+The selected machine has no Windows drive mounted, running game client, or second device. The PowerShell script defaults to audit mode and lists relevant desktop files and addon folders on the real PC. Apply mode backs up matching desktop files, the existing database and FCC addon files when applicable. It moves only explicitly named redundant shortcuts into the backup. It leaves the original HTML planner and other addons in place.

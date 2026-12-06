@@ -21,3 +21,19 @@
 - [ ] Kytke tooltip pois. Tarkista asetusten säilyminen ja väärän paketin hylkäys.
 - [ ] Vertaa Cat Maximumia ja No Darkmoonia sekä Bearin TPS/DTPS-vaihtoehtoja.
 - [ ] Vie backup, muuta tavoitetta ja palauta backup.
+
+## Anywhere 0.4 device acceptance
+
+- [ ] Run the Windows desktop audit and compare all old shortcuts and planner data.
+- [ ] Verify and migrate v0.3 browser goals and legacy history at the original browser origin.
+- [ ] Create the single FCC shortcut and archive only verified redundant shortcuts.
+- [ ] Back up the current addon plus research pack and install with WoW closed.
+- [ ] Confirm private Tailscale Serve access from the authorized phone and denial outside the authorized access.
+- [ ] Install the PWA and check cached research and plans in airplane mode.
+- [ ] Plan an actual session on the phone and verify it on desktop after synchronization.
+- [ ] Import the active session in Forever, complete or defer one task and add a note.
+- [ ] Log out or reload, then verify recorded changes on desktop and phone.
+- [ ] Inspect a live quest reward, merchant, inventory item and chat link with the normal addon set.
+- [ ] Confirm combat tracker behavior, restored panel positions and scaling.
+- [ ] Restore a disposable backup to validate recovery and offline conflict handling.
+- [ ] Review Mission 007 candidate separately before selecting it for active recommendations.
