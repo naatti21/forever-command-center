@@ -113,6 +113,9 @@ def _character(key, row):
         record[field] = _optional(row, field, lambda value: isinstance(value, str))
     for field in ("xp", "xpMax", "restedXP", "goldCopper", "capturedAt", "lastKnownProfessionsAt"):
         record[field] = _optional(row, field, _nonnegative)
+    if record["xp"] is not None and record["xpMax"] and record["xp"] >= record["xpMax"]:
+        # This can occur across a level-up or during initialization.
+        record["xpStatus"] = "inconsistent"
     record["isResting"] = _optional(row, "isResting", lambda value: type(value) is bool)
     for field in ("professions", "lastKnownProfessions"):
         record[field] = _profession_rows(row.get(field))
@@ -133,6 +136,9 @@ def _character(key, row):
         record["stats"] = stats
     if "talentStatus" in row:
         record["talentStatus"] = _optional(row, "talentStatus", lambda v: v in ("ok", "deferred", "unavailable", "incomplete"))
+    for field in ("talentConfigID", "activeFormID"):
+        if field in row:
+            record[field] = _optional(row, field, lambda v: _integer(v, 0))
     if "talents" in row:
         record["talents"] = _talents(row["talents"])
     return record

@@ -1,12 +1,11 @@
 "use strict";
 const view = document.querySelector("#view");
 const picker = document.querySelector("#character");
-const fmt = new Intl.NumberFormat("fi-FI", {minimumFractionDigits:2, maximumFractionDigits:2});
-const tabNames = ["Overview", "Cat", "Bear", "Gear Intelligence", "Progression", "Talent Synergy", "Research & Patch", "Settings / Integration"];
-const labels = {default_pool:"Oletushaku", no_darkmoon:"No Darkmoon", no_t0_5:"No T0.5",
+const fmt = new Intl.NumberFormat("en", {minimumFractionDigits:2, maximumFractionDigits:2});
+const labels = {default_pool:"Default pool", no_darkmoon:"No Darkmoon", no_t0_5:"No T0.5",
     no_expensive_craft:"No expensive crafted gear", dungeon:"Dungeon loot only", dungeon_quest:"Dungeon + quest", quest_priority:"Quest-painotteinen"};
 const base = "/research/mission-005/";
-let research, catalogue, items, roadmap, paths, lock, manifest, pack, status, snapshots = [], tab = 0;
+let research, catalogue, items, roadmap, paths, lock, manifest, pack, status, snapshots = [];
 const cache = new Map();
 const stateKey = "fcc.connected.v1";
 let state = {schemaVersion:1,profiles:{}};
@@ -14,12 +13,13 @@ try {
     const saved=localStorage.getItem(stateKey);
     if(saved) state=validateBackup(parseImport(saved));
 } catch {
-    document.addEventListener("DOMContentLoaded",()=>element(document.querySelector("main"),"p","Tallennettua suunnitelmaa ei voitu lukea."));
+    document.addEventListener("DOMContentLoaded",()=>element(document.querySelector("main"),"p","Saved plan could not be read."));
 }
 
-function element(parent, tag, text = "") {
+function element(parent, tag, text = "", className) {
     const node = document.createElement(tag);
     node.textContent = text;
+    if(className) node.className = className;
     parent.append(node);
     return node;
 }
@@ -51,7 +51,7 @@ function download(name, data) {
 }
 function get(url, type = "json") {
     if (!cache.has(url)) cache.set(url, fetch(url).then(r => {
-        if (!r.ok) throw new Error("Aineisto ei saatavilla: " + url);
+        if (!r.ok) throw new Error("Research file unavailable: " + url);
         return r[type]();
     }).catch(error => { cache.delete(url); throw error; }));
     return cache.get(url);
@@ -60,13 +60,13 @@ const current = () => snapshots.find(row => identity(row) === picker.value);
 const identity = row => JSON.stringify([row.realm ?? null, row.firstName, row.surname]);
 const save = () => localStorage.setItem(stateKey, JSON.stringify(state));
 function profile() {
-    if (!current()) return {items:{}, prices:{}, decisions:{}, role:"cat"};
+    if (!current()) return {items:{}, prices:{}, decisions:{}, role:ui.role??"cat"};
     return state.profiles[identity(current())] ??= {items:{}, prices:{}, decisions:{}, role:"cat"};
 }
 function observation(row) {
-    if (!row?.capturedAt) return "Aika tuntematon";
+    if (!row?.capturedAt) return "Observation time unknown";
     const age = Math.max(0, Date.now()/1000 - row.capturedAt);
-    return new Date(row.capturedAt*1000).toLocaleString("fi") + (age > 86400 ? " · vanhentunut" : "");
+    return new Date(row.capturedAt*1000).toLocaleString("en") + (age > 86400 ? " · stale" : "");
 }
 const obsolete = row => Boolean(row?.gameBuild && row.gameBuild !== lock.game_build);
 const packLabel = () => `Mission 006 · Research Pack ${pack.manifest.version}`;
@@ -81,27 +81,11 @@ function gearList(parent, gear) {
             (entry.enchant ? " · " + (enchant?.name ?? "enchant " + entry.enchant) : ""));
     }
 }
-function csv(text) {
-    const rows = []; let row = [], field = "", quoted = false;
-    for (let i=0; i<text.length; i++) {
-        const c = text[i];
-        if (c === '"') {
-            if (quoted && text[i+1] === '"') { field += '"'; i++; }
-            else quoted = !quoted;
-        } else if (!quoted && (c === "," || c === "\n")) {
-            row.push(field); field = "";
-            if (c === "\n") { rows.push(row); row = []; }
-        } else if (c !== "\r" || quoted) field += c;
-    }
-    if (row.length || field) rows.push([...row,field]);
-    const keys = rows.shift();
-    return rows.map(fields => Object.fromEntries(keys.map((key,i) => [key,fields[i]])));
-}
 function itemRoutes(parent, item) {
     if (!item) return;
-    if (item.pool === "unresolved") element(parent,"p","Saatavuus vaatii tarkistuksen.");
+    if (item.pool === "unresolved") element(parent,"p","Availability needs verification.");
     const extra = item.source_supplement;
-    if (extra?.personal_acquisition_profession) element(parent,"p","Hahmon oma ammatti · " + extra.personal_acquisition_profession);
+    if (extra?.personal_acquisition_profession) element(parent,"p","Character profession required · " + extra.personal_acquisition_profession);
     for (const route of item.routes) {
         const source = Object.values(route.source)[0];
         const description = typeof source === "object" ? (source.name ?? source.otherName ?? "") : "";
@@ -112,148 +96,43 @@ function itemRoutes(parent, item) {
 function compareCard(parent, label, role, row) {
     const card = element(parent, "article");
     element(card, "h3", label);
-    if (!row) { element(card,"p","Varmistettu profiili puuttuu."); return; }
+    if (!row) { element(card,"p","No verified profile."); return; }
     const m = row.holdout;
     const value = role === "cat" ? m.mean : m.tps;
     const ci = role === "cat" ? m.ci95_halfwidth : m.tps_ci95_half;
     element(card,"strong",fmt.format(value)+" ± "+fmt.format(ci)+" "+(role==="cat"?"DPS":"TPS"));
-    if (role === "cat") element(card,"p",fmt.format(100*value/gearing("cat",research.cat.reference_id).holdout.mean)+" % Cat-vertailusta");
+    if (role === "cat") element(card,"p",fmt.format(100*value/gearing("cat",research.cat.reference_id).holdout.mean)+" % of the Cat reference");
     else bearMetrics(card,m);
-    element(card,"p","Simuloitu kokonainen setti · "+research[role].context+" · "+manifest.researchVersion);
-    element(card,"p","Talentit "+row.talents+" · APL "+row.apl);
-    const box = element(card,"details"); element(box,"summary","Gear, enchantit ja reitit");
+    element(card,"p","Simulated loadout · "+research[role].context+" · "+manifest.researchVersion);
+    element(card,"p","Talents "+row.talents+" · APL "+row.apl);
+    const box = element(card,"details"); element(box,"summary","Equipment, enchants and routes");
     gearList(box,row.gear);
     for (const entry of row.gear.items.filter(e=>e.id)) {
         const item = items.get(entry.id);
         const info = element(box,"details"); element(info,"summary",itemTitle(entry.id)+(item?.raw.setName ? " · "+item.raw.setName : ""));
         itemRoutes(info,item);
     }
-    details(card,"Ajotunniste ja otos",m);
+    details(card,"Run and sample",m);
 }
 function bearMetrics(parent,m) {
     const values=[["DTPS",m.dtps],["Health",m.health],["Armor",m.armor],["Effective Health",m.landed_physical_ehp],
       ["Dodge %",m.dodge_sheet_percent],["Rage",m.rage_gained],["Rage waste",m.rage_wasted],["TMI",m.tmi],["Healer HPS",m.healer_attempted_hps]];
     element(parent,"p",values.filter(([,v])=>typeof v==="number").map(([k,v])=>k+" "+fmt.format(v)).join(" · "));
-    if (m.death_ci95) element(parent,"p","Simuloitu kuolema "+fmt.format(m.death_probability*100)+" % · 95 % väli "+m.death_ci95.map(x=>fmt.format(x*100)).join("–")+" %");
-}
-async function rolePage(role) {
-    relicCards(role);
-    const grid = element(view,"div"); grid.className = "cards";
-    const data = research[role];
-    compareCard(grid, role==="cat"?"Maximum DPS":"Balanced · tutkimuksen selviytymisraja", role, gearing(role,data.reference_id));
-    if (role==="bear") compareCard(grid,"Threat",role,gearing(role,data.max_unrestricted_confirm_id));
-    for (const [pct,tier] of Object.entries(data.tiers))
-        compareCard(grid,"Smart BiS "+pct+" %",role,gearing(role,tier.first_by_confirmation_within_frontier));
-    for (const [key,label] of Object.entries(labels))
-        compareCard(grid,label,role,gearing(role,data.restricted[key]?.winner));
-    const other = await get(base+(role==="cat"?"cat-bis.json":"bear-bis.json"));
-    const contexts = await get(base+"encounter-profiles.json");
-    if (role==="bear") {
-        for (const [name, ids] of Object.entries(other.pareto)) {
-            const box = element(view,"details"); element(box,"summary",name);
-            details(box,"Encounter ja healer",contexts.bear[name.split("/")[0]]);
-            for (const r of other.profiles.filter(r=>ids.includes(r.run))) {
-                element(box,"h3",r.family+" · "+fmt.format(r.metrics.tps)+" TPS");
-                bearMetrics(box,r.metrics); gearList(box,r.equipment);
-            }
-        }
-    } else for (const [name,ctx] of Object.entries(other.contexts)) {
-        const box=element(view,"details"); element(box,"summary",name+" · situational gear");
-        details(box,"Encounter",contexts.cat[name]);
-        for (const r of ctx.candidates) { element(box,"p",fmt.format(r.holdout.mean)+" DPS · "+r.apl+" · "+r.build); gearList(box,r.gear); }
-    }
-    const slots = csv(await get(base+role+"-slot-ranking.csv","text"));
-    element(view,"h3","Simuloidut slottivaihdot");
-    for (const slot of new Set(slots.map(r=>r.slot))) {
-        const box=element(view,"details"); element(box,"summary",slot);
-        for (const r of slots.filter(r=>r.slot===slot).slice(0,12)) {
-            element(box,"p",r.name+" · "+r.context+" · "+r.stage+" · Δ "+fmt.format(Number(role==="cat"?r.delta_dps:r.delta_tps))+" ± "+fmt.format(Number(role==="cat"?r.ci95_halfwidth_delta_dps:r.ci95_halfwidth_delta_tps))+(role==="cat"?" DPS":" TPS · "+fmt.format(Number(r.dtps))+" DTPS"));
-            details(box,"Lähde ja asetelma",r);
-        }
-    }
+    if (m.death_ci95) element(parent,"p","Simulated death probability "+fmt.format(m.death_probability*100)+" % · 95% interval "+m.death_ci95.map(x=>fmt.format(x*100)).join("–")+" %");
 }
 function relicCards(role) {
-    element(view,"h3","Idolit · Mission 006");
-    element(view,"p","Level 60 -tutkimuskontekstit. Henkilökohtainen suorituskyky riippuu gearista, talenteista ja taistelusta.");
+    element(view,"h3","Idols · Mission 006");
+    element(view,"p","Level 60 research contexts. Performance depends on gear, talents and encounter.");
     for (const item of pack.items.filter(item=>item.finding?.role===role)) {
         const card=element(view,"article");
         element(card,"h4",item.name+" · "+item.finding.context);
         element(card,"p",item.uses[role]+" · "+pack.evidence[item.finding.evidence]);
         const locations=item.routes.map(r=>[r.zone||r.zoneId,r.npc||r.npcName,r.name,r.spellId&&`Spell #${r.spellId}`].filter(Boolean).join(" · ")).filter(Boolean);
-        element(card,"p",locations.join(" / ")||"Hankintapaikka tuntematon");
+        element(card,"p",locations.join(" / ")||"Acquisition source unknown");
         for (const comparison of pack.relicComparisons.filter(r=>r.first===item.id && r.context===item.finding.context)) {
-            element(card,"p",`Δ ${fmt.format(comparison.delta)} ± ${fmt.format(comparison.ci95_half)} ${comparison.metric.toUpperCase()} verrattuna esineeseen #${comparison.second}`);
+            element(card,"p",`Δ ${fmt.format(comparison.delta)} ± ${fmt.format(comparison.ci95_half)} ${comparison.metric.toUpperCase()} versus item #${comparison.second}`);
         }
     }
-}
-const slotNames = ["Pää","Kaula","Hartiat","Paita","Rinta","Vyö","Jalat","Jalkineet","Ranteet","Kädet",
-    "Sormus 1","Sormus 2","Trinket 1","Trinket 2","Viitta","Pääkäsi","Sivukäsi","Ranged / Relic","Tabard"];
-function equippedGear(parent, row) {
-    const section=element(parent,"section");
-    element(section,"h3","Varustetut esineet");
-    const gear=row?.equipment??row?.lastKnownEquipment;
-    if (!gear?.length) { element(section,"p","Varustesnapshot tuntematon."); return; }
-    if (!row.equipment) element(section,"p","Viimeksi havaitut varusteet · "+observation({capturedAt:row.lastKnownEquipmentAt}));
-    const list=element(section,"ul");
-    for (const equipped of [...gear].sort((a,b)=>a.slot-b.slot)) {
-        const name=equipped.link?.match(/\|h\[([^\]]+)\]\|h/)?.[1]??itemTitle(equipped.itemID);
-        const entry=element(list,"li",`${slotNames[equipped.slot-1]} · ${name} (#${equipped.itemID})`);
-        const variants=[equipped.suffixID && `Suffix #${equipped.suffixID}`, equipped.enchantID && `Enchant #${equipped.enchantID}`].filter(Boolean);
-        if (variants.length) element(entry,"span"," · "+variants.join(" · "));
-    }
-}
-function gearPage() {
-    equippedGear(view,current());
-    const controls=element(view,"div");controls.className="controls";
-    const q=element(element(controls,"label","Item name tai ID"),"input");
-    const stat=element(element(controls,"label","Stat, set tai effect"),"input");
-    const slot=select(controls,"Slot",[["","Kaikki"],...Object.entries(catalogue.item_types)],filter);
-    const route=select(controls,"Hankinta",["","dungeon","quest","crafted","boe","dungeon_currency","reputation","darkmoon","excluded"].map(v=>[v,v||"Oletushaku"]),filter);
-    const max=element(element(controls,"label","Enintään required level"),"input");max.type="number";
-    const results=element(view,"div");results.className="cards";
-    function filter() {
-        results.replaceChildren();
-        const match=q.value.toLowerCase().trim(), statText=stat.value.toLowerCase().trim();
-        const found=catalogue.items.filter(i=>(route.value==="excluded"?i.pool==="excluded":i.pool!=="excluded") &&
-          (!slot.value||i.raw.type===Number(slot.value)) && (!max.value||!i.raw.reqLvl||i.raw.reqLvl<=Number(max.value)) &&
-          (!match||i.name.toLowerCase().includes(match)||String(i.id)===match) &&
-          (!route.value||route.value==="excluded"||i.routes.some(r=>r.category===route.value)) &&
-          (!statText||JSON.stringify([i.raw.setName,i.raw.itemEffects,i.raw.scalingOptions?.["0"]?.mobTypeStats,i.source_supplement,
-              Object.keys(i.raw.scalingOptions?.["0"]?.stats??{}).map(k=>catalogue.stats[k])]).toLowerCase().includes(statText)));
-        element(results,"p",found.length+" osumaa · "+Math.min(32,found.length)+" näkyvissä");
-        for (const i of found.slice(0,32)) {
-            const c=element(results,"article");
-            element(c,"h3",i.name+" · "+i.id);
-            element(c,"p","Required level "+(i.raw.reqLvl ?? "tuntematon")+
-              (i.raw.unique||i.raw.limitCategory?" · Unique / Unique-Equipped":"")+
-              (i.raw.setName?" · "+i.raw.setName:""));
-            const v=i.raw.scalingOptions?.["0"];
-            if (v) element(c,"p",Object.entries(v.stats??{}).map(([k,n])=>(catalogue.stats[k]??k)+" "+n).join(" · "));
-            if (v?.unroundedDps) element(c,"p","Weapon DPS "+fmt.format(v.unroundedDps)+" · Speed "+i.raw.weaponSpeed);
-            if (i.feral_combat_skill) element(c,"p","Feral Combat Skill "+i.feral_combat_skill);
-            itemRoutes(c,i);
-            details(c,"Variantit, procit, set ja rajoitukset",i);
-            action(c,"Näytä mitatut vaihdot",async()=>{
-                for (const role of ["cat","bear"]) {
-                    const rows=csv(await get(base+role+"-slot-ranking.csv","text")).filter(r=>Number(r.item)===i.id);
-                    details(c,role+" · "+(rows.length ? "Simuloitu yksittäinen vaihto" : "Simuloimaton vaihtoehto"),rows);
-                }
-            });
-        }
-    }
-    for (const input of [q,stat,max]) input.oninput=filter;
-    filter();
-    for (const [file,label] of [["ring-combinations","Sormusparit"],["trinket-combinations","Trinkettiparit"],["weapon-enchant-matrix","Weapon × Enchant"]])
-        action(view,label,async()=>{
-            const rows=csv(await get(base+file+".csv","text"));
-            const box=element(view,"div");
-            select(box,"Konteksti",[...new Set(rows.map(r=>r.context))].map(x=>[x,x]),show);
-            const out=element(box,"div");
-            function show(ctx) { out.replaceChildren(); for(const r of rows.filter(r=>r.context===ctx&&(r.phase??r.stage)==="holdout").slice(0,20))
-                details(out,[r.first,r.second,r.name,r.enchant_name,fmt.format(Number(r.dps))+" DPS",fmt.format(Number(r.tps))+" TPS"].filter(Boolean).join(" · "),r); }
-            show(rows[0].context);
-            element(box,"a","Koko CSV, mukaan lukien seulonta").href=base+file+".csv";
-        });
 }
 function hybrid() {
     const key=Object.keys(paths.paths).find(k=>/mixed|hybrid/.test(k));
@@ -261,13 +140,14 @@ function hybrid() {
 }
 function recommendations() {
     const row=current(), prefs=profile();
-    if (!row || row.classFile!=="DRUID" || obsolete(row) || status?.status==="stale" || !row.capturedAt || Date.now()/1000-row.capturedAt>86400) return [];
+    if (!row || row.classFile!=="DRUID" || !row.gameBuild || obsolete(row) || status?.status!=="ready" || !row.capturedAt || Date.now()/1000-row.capturedAt>86400 || row.capturedAt>Date.now()/1000+300) return [];
     if (row.level<60) {
         const step=hybrid().find(r=>r.character_level>row.level);
-        return step ? [{id:"level-"+step.order,type:"talent",label:step.name+" "+step.rank+" · level "+step.character_level,reason:"Feral-hybridipolku",confidence:"Estimate"}] : [];
+        return step ? [{id:"level-"+step.order,type:"talent",label:step.name+" "+step.rank+" · level "+step.character_level,reason:"Feral hybrid leveling plan",confidence:"Estimate"}] : [];
     }
     const selected=gearing(prefs.role,research[prefs.role].restricted.default_pool?.winner) ?? gearing(prefs.role,research[prefs.role].reference_id);
-    const equipped=new Set((row.equipment??[]).map(r=>r.itemID));
+    if (!Array.isArray(row.equipment)) return [];
+    const equipped=new Set(row.equipment.map(r=>r.itemID));
     const knownProfessions=new Set((row.professions??[]).map(r=>r.name.toLowerCase()));
     const found=[];
     for(const entry of selected?.gear.items??[]) {
@@ -281,136 +161,109 @@ function recommendations() {
         const dungeon=roadmap.dungeons.find(d=>d.targets.some(t=>t.item_id===entry.id));
         found.push({id,item:entry.id,type:owned?"equip":"item",role:prefs.role,label:itemTitle(entry.id),
             reason:[reason.zone_name,dungeon?.dungeon,reason.npc_name,Object.values(reason.source)[0]?.name].filter(Boolean).join(" · "),
-            confidence:"Simulation verified reference",limits:"Henkilökohtainen suorituskyky vaatii oman simulaation.",source:selected.holdout.run});
+            confidence:"Simulation verified reference",limits:"Personal performance requires a matching simulation.",source:selected.holdout.run});
     }
     return found.slice(0,3);
 }
 function overview() {
     const row=current();
-    if(!row){element(view,"p","Hahmosnapshot puuttuu. Tutkimusnäkymät ovat käytettävissä.");return;}
-    element(view,"h3",row.name+" · "+row.level+" · "+(row.className??"tuntematon"));
-    element(view,"p","Havaittu "+observation(row)+" · Bridge "+(status.loadedAt??"odottaa synkronointia"));
-    if(obsolete(row)) element(view,"p","Game build poikkeaa lukitusta tutkimuksesta.");
-    equippedGear(view,row);
-    element(view,"p","Talentit · "+(row.talents?.length ?? row.talentStatus ?? "tuntematon"));
-    details(view,"Diagnostiikka · hahmon raakadata", row);
-    for(const r of recommendations()) {
-        const box=element(view,"article"); element(box,"h3",r.label); element(box,"p",r.reason);
-        for(const [label,value] of [["Hyväksy","accepted"],["Ohita","dismissed"],["Myöhemmin","later"]])
-            action(box,label,()=>{profile().decisions[r.id]=value;if(value==="accepted"&&r.item) profile().items[r.item]="Target";save();render();});
+    if(!row){element(view,"p","Waiting for a character snapshot. Research remains available.");return;}
+    element(view,"h3",row.name+" · Level "+row.level+" · "+(row.className??row.classFile??"Unknown"));
+    element(view,"p","Character observed "+observation(row)+" · Bridge read "+(status.loadedAt??"Pending"));
+    if(obsolete(row)) linkTo(element(view,"p"),"Observed build differs. Review patch applicability.","patch");
+    const prefs=profile();
+    for(const [id,mark] of Object.entries(prefs.items).filter(([,mark])=>mark==="Target"||mark==="In progress").slice(0,3))
+        linkTo(element(view,"p"),mark+" · "+itemTitle(id),"items/"+id);
+    const suggested=recommendations();
+    if(!suggested.length) element(view,"p","No current research-backed action for this observation.");
+    for(const r of suggested) {
+        const box=element(view,"article");element(box,"h3",r.label);element(box,"p",r.reason);
+        element(box,"p",r.confidence+(r.limits?" · "+r.limits:""));
+        if(r.item) linkTo(box,"Acquisition details","items/"+r.item);
+        for(const [label,value] of [["Accept","accepted"],["Dismiss","dismissed"],["Later","later"]])
+            action(box,label,()=>{prefs.decisions[r.id]=value;if(value==="accepted"&&r.item) prefs.items[r.item]="Target";save();render();});
     }
-}
-async function progression() {
-    const row=current();
-    element(view,"p","Feral-hybridipolku leveleille 10–60. Tavoitteellinen endgame-varustautuminen noin leveliltä 55. Levelillä 60 erilliset Cat- ja Bear-buildit.");
-    const steps=element(view,"details");element(steps,"summary","Leveling talent path");
-    for(const step of hybrid()) element(steps,"p",step.character_level+" · "+step.name+" "+step.rank+(step.prerequisite?" · "+JSON.stringify(step.prerequisite):""));
-    for(const dungeon of roadmap.dungeons) {
-        const box=element(view,"details");element(box,"summary",dungeon.dungeon);
-        for(const r of dungeon.targets) {
-            const i=items.get(r.item_id);
-            const card=element(box,"article");
-            element(card,"h3",r.name+" · "+r.roles.join(" / "));
-            element(card,"p",[r.boss,r.quest,"Required level "+(i?.raw.reqLvl??"tuntematon")].filter(Boolean).join(" · "));
-            itemRoutes(card,i);
-            if(row) {
-                const input=select(card,"Oma tila",["Unknown","Owned","Equipped","Target","In progress","Skip"].map(x=>[x,x]),
-                    v=>{profile().items[r.item_id]=v;save();});
-                input.value=profile().items[r.item_id]??((row.equipment??[]).some(e=>e.itemID===r.item_id)?"Equipped":"Unknown");
-            }
-        }
+    const progress=historyRows.filter(e=>e.id===identity(row));
+    if(progress.length>=2) {
+        const prev=progress.at(-2);
+        if(prev.facts.level!==row.level) element(view,"p",`Recorded level change: ${prev.facts.level} → ${row.level}`);
+        else if(valid(row.xp)&&valid(prev.facts.xp)&&row.xp>=prev.facts.xp)
+            element(view,"p",`XP since the previous retained observation: ${number(row.xp-prev.facts.xp)}`);
     }
-    details(view,"T0.5-esivaatimukset",roadmap.t0_5_prerequisites);
-    details(view,"Cat / Bear Keeper · yhteiset hankinnat",(await get(base+"dual-spec-progression.json")).practical_path);
-    details(view,"Materiaalit ja hankintavaiva",await get(base+"acquisition-cost-model.json"));
+    linkTo(element(view,"p"),"Review profession projects","professions");
 }
-async function synergy() {
-    element(view,"p","Simulation verified · kontrolloidut referenssikokeet. Hahmokohtainen talenttimuutos edellyttää yhteensopivaa gearia, encounteria ja APL:ää.");
-    const data=await get(base+"talent-gear-synergies.json");
-    for(const r of data.factorial.holdout.rows) details(view,r.group+" · "+fmt.format(r.delta_dps)+" ± "+fmt.format(r.ci95_halfwidth_dps)+" DPS",r);
-    for(const r of data.cat) details(view,r.description,r);
-    for(const r of data.bear.filter(r=>r.stage==="holdout")) details(view,r.test,r);
-    details(view,"Kontekstisidonnaiset respec-rajat",await get(base+"respec-triggers.json"));
-}
-async function patch() {
-    element(view,"p",packLabel()+" · "+pack.manifest.gameBuild+" · "+pack.manifest.engineCommit);
-    if (!current()?.gameBuild) element(view,"p","Snapshotin build tuntematon. Varmista tutkimuksen soveltuvuus.");
-    if(obsolete(current())) element(view,"p","Snapshotin build "+current().gameBuild+" vaatii päivitysarvion.");
-    details(view,"Patch Gate",await get(base+"ENGINE_VALIDATION.json"));
-    details(view,"Kohdennettu uusinta-ajosuunnitelma",await get("/research/mission-004/patch-rerun-plan.json"));
-    for (const finding of pack.findings) element(view,"p",`${pack.evidence[finding.evidence]} · Mission ${finding.mission} · ${finding.text}`);
-    for (const [mission,url] of Object.entries(pack.manifest.sources)) element(view,"p").append(Object.assign(document.createElement("a"),{textContent:`Mission ${mission}`,href:url}));
-}
+
 async function integration() {
     const row=current(), prefs=profile();
     const text=element(view,"textarea");
-    text.setAttribute("aria-label","Siirtopaketti");
+    text.setAttribute("aria-label","Exchange package");
     const display = (value) => { text.value=typeof value==="string"?value:JSON.stringify(value,null,2); };
     const controls=element(view,"div");controls.className="controls";
-    action(controls,"Advisor-paketti",()=>display(advisorPacket(row,recommendations())));
-    action(controls,"Kopioi",()=>navigator.clipboard.writeText(text.value));
-    action(controls,"Lataa teksti",()=>download("fcc-exchange.txt",text.value));
+    action(controls,"Advisor package",()=>display(advisorPacket(row,recommendations())));
+    action(controls,"Copy",()=>navigator.clipboard.writeText(text.value));
+    action(controls,"Download text",()=>download("fcc-exchange.txt",text.value));
     if(row) {
-        const role=select(view,"Rooliprioriteetti",[["cat","Cat"],["bear","Bear"]],v=>{prefs.role=v;save();});
+        const role=select(view,"Role priority",[["cat","Cat"],["bear","Bear"]],v=>{prefs.role=v;save();});
         role.value=prefs.role;
-        const material=element(element(view,"label","Item ID tai materiaalin nimi"),"input");
-        const price=element(element(view,"label","Oma arvio, copper"),"input"); price.type="number";price.min="0";
-        action(view,"Tallenna hinta",()=>{
+        const material=element(element(view,"label","Item ID or material"),"input");
+        const price=element(element(view,"label","Manual price, copper"),"input"); price.type="number";price.min="0";
+        action(view,"Save price",()=>{
             const key=material.value.trim(), value=Number(price.value);
-            if(!key||key.length>100||!price.value||!Number.isSafeInteger(value)||value<0) throw new Error("Anna nimi ja kokonaisluku.");
+            if(!key||key.length>100||!price.value||!Number.isSafeInteger(value)||value<0) throw new Error("Enter a name and a whole number.");
             prefs.prices={...prefs.prices,[key]:value};save();display(prefs.prices);
         });
-        action(view,"Vie henkilökohtainen suunnitelma JSON",()=>display(personalPlan(row,prefs)));
-        action(view,"Tuo henkilökohtainen suunnitelma",()=>{
+        action(view,"Export Personal Plan JSON",()=>display(personalPlan(row,prefs)));
+        action(view,"Import Personal Plan",()=>{
             const plan=validatePersonalPlan(parseImport(text.value),row);
             const mapped={target:"Target",owned:"Owned",ignored:"Skip"};
             for (const [id,mark] of Object.entries(plan.items)) prefs.items[id]=mapped[mark];
             prefs.role=plan.role; role.value=prefs.role;
             save(); display(plan);
         });
-        action(view,"Addonin tavoitepaketti",()=>{
+        action(view,"Addon targets package",()=>{
             const marks={target:"t",owned:"o",ignored:"i"};
             const entries=Object.entries(personalPlan(row,prefs).items);
-            if (!entries.length) throw new Error("Merkitse ensin vähintään yksi tavoite.");
+            if (!entries.length) throw new Error("Mark at least one target first.");
             display("FCCPLAN1:"+entries.map(([id,mark])=>`${id}=${marks[mark]}`).join(","));
         });
     }
-    const question=element(element(view,"label","Kysymys agentille"),"textarea");
+    const question=element(element(view,"label","Question for the agent"),"textarea");
     const packet=()=>({schemaVersion:1,kind:"AgentExchangePackage",characterId:row?.id??null,
         timestamp:new Date().toISOString(),gameBuild:row?.gameBuild??null,researchVersion:packLabel(),
         engineCommit:pack.manifest.engineCommit,referenceEngineCommit:manifest.engineCommit,source:"FCC Connected",dataFreshness:observation(row),
-        snapshot:row??null,goals:prefs,recommendations:recommendations(),
+        snapshot:row?Object.fromEntries(["name","realm","level","classFile","raceFile","gameBuild","equipment","talents","talentStatus","talentConfigID","activeFormID","stats","professions","capturedAt"].map(k=>[k,row[k]??null])):null,
+        goals:{role:prefs.role,items:prefs.items},recommendations:recommendations(),
         research:{cat:gearing("cat",research.cat.reference_id),bear:gearing("bear",research.bear.reference_id),relics:pack.relicComparisons},
         patchStatus:obsolete(row)?"build_mismatch":row?.gameBuild?"matching_build":"unknown",
         researchGaps:["Person-specific simulation pending","Bag and bank observations unavailable"],question:question.value.slice(0,2000)});
     action(view,"Agent Exchange JSON",()=>display(packet()));
-    action(view,"Lataa Agent Exchange JSON",()=>download("fcc-agent-exchange.json",JSON.stringify(packet(),null,2)));
-    action(view,"Luettava tiivistelmä",()=>display([row?.name??"Hahmo tuntematon",row?"Level "+row.level:"",
-        "Build "+(row?.gameBuild??"tuntematon"),"Tutkimus "+manifest.researchVersion,
+    action(view,"Download Agent Exchange JSON",()=>download("fcc-agent-exchange.json",JSON.stringify(packet(),null,2)));
+    action(view,"Readable summary",()=>display([row?.name??"Unknown character",row?"Level "+row.level:"",
+        "Build "+(row?.gameBuild??"unknown"),"Research "+manifest.researchVersion,
         ...recommendations().map(r=>r.label+" · "+r.reason),question.value].join("\n")));
     action(view,"SimulationRequest",()=>display({schemaVersion:1,kind:"SimulationRequest",status:"input_review_required",
         characterId:row?.id??null,gameBuild:row?.gameBuild??null,engineCommit:manifest.engineCommit,
         source:"player_snapshot",researchVersion:manifest.researchVersion,timestamp:new Date().toISOString(),
         snapshot:row??null,role:prefs.role,referenceRun:gearing(prefs.role,research[prefs.role].reference_id)?.holdout.run,
         missingInputs:["verified talents and active spec","variant/enchant normalization","encounter, buffs and APL"]}));
-    action(view,"Tuo agentin analyysi",()=>{
+    action(view,"Import agent analysis",()=>{
         const value=parseImport(text.value);
         if(!row||value.kind!=="AgentAnalysis"||value.characterId!==row.id||typeof value.analysis!=="string"||
-            !value.analysis.trim()||value.analysis.length>5000) throw new Error("AgentAnalysis ei vastaa hahmoa tai skeemaa.");
+            !value.analysis.trim()||value.analysis.length>5000) throw new Error("AgentAnalysis does not match the character or schema.");
         prefs.agentAnalysis={analysis:value.analysis,confidence:"Estimate",receivedAt:new Date().toISOString()};
         save(); display(prefs.agentAnalysis);
     });
-    if(prefs.agentAnalysis) details(view,"Tallennettu agenttianalyysi · Estimate",prefs.agentAnalysis);
-    action(view,"Lataa backup",()=>download("fcc-backup.json",JSON.stringify(state,null,2)));
-    action(view,"Palauta backup tekstikentästä",()=>{
+    if(prefs.agentAnalysis) details(view,"Saved agent analysis · Estimate",prefs.agentAnalysis);
+    action(view,"Download backup",()=>download("fcc-backup.json",JSON.stringify(state,null,2)));
+    action(view,"Restore backup from text",()=>{
         const restored=validateBackup(parseImport(text.value));
-        if(!window.confirm("Korvataanko tämän selaimen FCC-suunnitelma varmuuskopiolla?")) return;
+        if(!window.confirm("Replace browser goals with this backup?")) return;
         localStorage.setItem(stateKey,JSON.stringify(restored));
         state=restored;
         render();
     });
     const formats=await get("/research/mission-004/export-samples.json");
-    for(const [key,label] of [["talent_paths","Leveling Codex ja WoWSims"],["stat_weights","Sharpie Pawn · pre-BiS Cat"],["gear","Sharpie Laboratory"]])
+    for(const [key,label] of [["talent_paths","Leveling Codex and WoWSims"],["stat_weights","Sharpie Pawn · pre-BiS Cat"],["gear","Sharpie Laboratory"]])
         details(view,label,formats[key]);
 }
 
@@ -424,15 +277,15 @@ function validatePersonalPlan(plan,row) {
         || !plan.items || typeof plan.items!=="object" || Array.isArray(plan.items)
         || Object.keys(plan.items).length>200 || Object.entries(plan.items).some(([id,mark])=>
             !/^[1-9]\d{0,9}$/.test(id) || Number(id)>2147483647 || !["target","owned","ignored"].includes(mark))) {
-        throw new Error("Henkilökohtainen suunnitelma ei vastaa valittua hahmoa tai skeemaa.");
+        throw new Error("Plan does not match the selected character or schema.");
     }
     return {schemaVersion:1,kind:plan.kind,characterId:plan.characterId,role:plan.role,items:plan.items};
 }
 
 function parseImport(text) {
-    if(text.length>200000) throw new Error("Tuonti ylittää kokorajan.");
+    if(text.length>200000) throw new Error("Import exceeds the size limit.");
     const result=JSON.parse(text);
-    if(!result || result.schemaVersion!==1 || Array.isArray(result)) throw new Error("Skeemaversio ei kelpaa.");
+    if(!result || result.schemaVersion!==1 || Array.isArray(result)) throw new Error("Unsupported schema version.");
     return result;
 }
 function validateBackup(value) {
@@ -440,52 +293,91 @@ function validateBackup(value) {
     function map(input,check) {
         return object(input)&&Object.entries(input).every(([k,v])=>k.length<=500&&!["__proto__","constructor","prototype"].includes(k)&&check(v));
     }
+    function equipment(value) {
+        return value==null || (object(value)&&Array.isArray(value.items)&&value.items.length<=19&&
+            value.items.every(e=>object(e)&&Number.isSafeInteger(e.slot)&&e.slot>=1&&e.slot<=19&&
+                Number.isSafeInteger(e.itemID)&&e.itemID>0&&e.itemID<=2147483647&&
+                (e.link==null||typeof e.link==="string"&&e.link.length<=1024)));
+    }
     if(!map(value.profiles,p=>object(p)&&["cat","bear"].includes(p.role)&&
         map(p.items,v=>["Unknown","Owned","Equipped","Target","In progress","Skip"].includes(v))&&
         map(p.prices,v=>Number.isSafeInteger(v)&&v>=0)&&
         map(p.decisions,v=>["accepted","dismissed","later"].includes(v))&&
+        (p.materials==null||map(p.materials,v=>Number.isSafeInteger(v)&&v>=0&&v<=1000000))&&
+        equipment(p.savedEquipment)&&
         (!p.agentAnalysis||(typeof p.agentAnalysis.analysis==="string"&&p.agentAnalysis.analysis.length<=5000))))
-        throw new Error("Tuntematon backup-rakenne.");
+        throw new Error("Unknown backup format.");
     return {schemaVersion:1,profiles:value.profiles};
 }
+let redrawRequested=false, drawing=false, snapshotSignature, previousBridgeStatus;
 async function render() {
-    view.replaceChildren();
-    for(const [i,b] of [...document.querySelector("#tabs").children].entries()) b.setAttribute("aria-current",i===tab?"page":"false");
-    element(view,"h2",tabNames[tab]);
-    try { await [overview,()=>rolePage("cat"),()=>rolePage("bear"),gearPage,progression,synergy,patch,integration][tab](); }
-    catch(error) { element(view,"p",error.message); }
+    redrawRequested=true;
+    if(drawing) return;
+    drawing=true;
+    try {
+        while(redrawRequested) {
+            redrawRequested=false;
+            const [hash,target]=location.hash.slice(1).split("/");
+            const selected=sections.find(([key])=>key===hash)??sections[location.pathname==="/"?1:0];
+            const [id,title,build]=selected;
+            for(const a of document.querySelectorAll("#tabs a")) {
+                if(a.hash==="#"+id) a.setAttribute("aria-current","page");
+                else a.removeAttribute("aria-current");
+            }
+            view.replaceChildren();
+            element(view,"h2",title);
+            try { await build(target); }
+            catch(error) { element(view,"p",error.message); }
+        }
+    } finally { drawing=false; }
 }
 async function refresh() {
-    try { status=await fetch("/api/snapshot").then(r=>r.json()); } catch { status={status:"unavailable"}; }
-    const prior=picker.value;
-    snapshots=status.snapshot?.characters??[];
-    picker.replaceChildren();
-    if (!snapshots.length) element(picker,"option","Ei snapshotia").value="";
-    for(const row of snapshots) element(picker,"option",row.name+(row.realm?" · "+row.realm:"")).value=identity(row);
-    if(snapshots.some(r=>identity(r)===prior)) picker.value=prior;
-    document.querySelector("#metadata").textContent=packLabel()+" · Bridge "+status.status+(status.loadedAt?" · "+new Date(status.loadedAt).toLocaleString("fi"):"");
-    if(prior!==picker.value||tab===0) await render();
+    try { status=await fetch("/api/snapshot").then(r=>r.json()); }
+    catch { status={status:"offline",snapshot:{characters:snapshots}}; }
+    const newRows=status.snapshot?.characters??[];
+    const signature=JSON.stringify(newRows);
+    const changed=signature!==snapshotSignature;
+    if(changed) {
+        snapshotSignature=signature;snapshots=newRows;
+        retainObservations(snapshots);
+        const prior=picker.value||ui.character;
+        picker.replaceChildren();
+        if (!snapshots.length) element(picker,"option","No snapshot").value="";
+        for(const row of snapshots) element(picker,"option",row.name+(row.realm?" · "+row.realm:"")).value=identity(row);
+        const preferred=snapshots.find(r=>identity(r)===prior)??snapshots.find(r=>r.name===preferredMain)??snapshots[0];
+        if(preferred) picker.value=identity(preferred);
+        document.querySelector("#role").value=profile().role;
+    }
+    document.querySelector("#metadata").textContent=packLabel()+" · Bridge "+status.status+(status.loadedAt?" · "+new Date(status.loadedAt).toLocaleString("en"):"");
+    const bridgeChanged=status.status!==previousBridgeStatus;
+    previousBridgeStatus=status.status;
+    if(changed||(bridgeChanged&&location.hash==="#command")) await render();
 }
 async function init() {
-    [research,catalogue,roadmap,paths,lock,manifest,pack]=await Promise.all([
-        get(base+"smart-bis.json"),get(base+"gear-universe.json"),get(base+"dungeon-roadmap.json"),
-        get("/research/mission-003/leveling-paths.json"),get(base+"ENGINE_LOCK.json"),get("/research/manifest.json"),get("/research/research-pack.json")]);
+    let talents;
+    [research,catalogue,lock,manifest,pack,paths,talents]=await Promise.all([
+        get(base+"smart-bis.json"),get(base+"gear-universe.json"),get(base+"ENGINE_LOCK.json"),
+        get("/research/manifest.json"),get("/research/research-pack.json"),get("/research/mission-003/leveling-paths.json"),
+        get("/research/mission-002-talent-catalog.json")]);
     items=new Map(catalogue.items.map(i=>[i.id,i]));
-    for(const [i,name] of tabNames.entries()) action(document.querySelector("#tabs"),name,()=>{tab=i;return render();});
-    picker.onchange=render;
+    roadmap=await get(base+"dungeon-roadmap.json");
+    workingAssets.set("talents",talents);
+    startUnified();
     await refresh();
     setInterval(refresh,5000);
 }
-init().catch(error=>{document.querySelector("#metadata").textContent=error.message;});
+document.addEventListener("DOMContentLoaded",()=>init().catch(error=>{
+    document.querySelector("#metadata").textContent=error.message;
+}));
 
 function advisorPacket(row, rows, timestamp = Math.floor(Date.now()/1000)) {
-    if (!row?.gameBuild || obsolete(row) || !row.realm) throw new Error("Advisor tarvitsee snapshotin realmin ja yhteensopivan game buildin.");
-    if (!row.capturedAt || timestamp-row.capturedAt>86400) throw new Error("Päivitä yli vuorokauden vanha snapshot pelissä.");
+    if (!row?.gameBuild || obsolete(row) || !row.realm) throw new Error("Advisor requires a realm and compatible build.");
+    if (!row.capturedAt || timestamp-row.capturedAt>86400) throw new Error("Refresh observations older than 24 hours in game.");
     const hex = text => Array.from(new TextEncoder().encode(text),n=>n.toString(16).padStart(2,"0")).join("");
     const body = [hex(row.id),row.gameBuild,"M005",timestamp,...rows.slice(0,3).map(r=>
         [r.item??0,r.type,hex(r.label),hex(r.reason||"Mission 005")].join(","))].join(";");
-    if (!rows.length) throw new Error("Hahmolle ei ole voimassa olevia suosituksia.");
-    if (body.length>3900) throw new Error("Advisor-paketti on liian pitkä.");
+    if (!rows.length) throw new Error("No current recommendations for this character.");
+    if (body.length>3900) throw new Error("Advisor package exceeds the size limit.");
     let sum=1;
     for(const c of body) sum=(sum*33+c.charCodeAt(0))%65521;
     return "FCC1:"+sum+":"+body;

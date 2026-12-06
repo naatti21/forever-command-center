@@ -1,9 +1,25 @@
 <!doctype html>
-<html lang="fi">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forever Command Center</title><link rel="stylesheet" href="/connected.css"><script defer src="/connected.js"></script></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forever Command Center</title>
+  <link rel="stylesheet" href="/connected.css">
+  <script defer src="/connected.js"></script>
+  <script defer src="/unified.js"></script>
+</head>
 <body><main>
-<header><div><h1>Forever Command Center</h1><p id="metadata" role="status">Ladataan tutkimusta…</p></div><label>Hahmo<select id="character"></select></label></header>
-<nav id="tabs" aria-label="Näkymät"></nav>
-<section id="view" aria-live="polite"></section>
+<header>
+  <div><h1>Forever Command Center</h1><p id="metadata" role="status">Loading research…</p></div>
+  <div class="controls"><label>Character<select id="character"></select></label>
+  <label>Research role<select id="role"><option value="cat">Cat</option><option value="bear">Bear</option></select></label>
+  <button id="compact" type="button" aria-pressed="false">Compact</button></div>
+</header>
+<div class="shell">
+<nav id="tabs" aria-label="Command Center"></nav>
+<div class="work-area">
+  <form id="global-search" role="search"><label>Search research <input id="query" type="search" placeholder="Item, boss, quest, recipe or talent"></label><button>Search</button></form>
+  <div id="view"></div>
+</div>
+</div>
 </main></body></html>

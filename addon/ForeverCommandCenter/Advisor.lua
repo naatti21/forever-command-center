@@ -67,7 +67,7 @@ end
 
 local function show(identity, mode)
     Advisor.setCharacter(identity)
-    if not fresh() then message("Suositus puuttuu tai on vanhentunut."); return end
+    if not fresh() then message("Recommendations are missing or expired."); return end
     for _,r in ipairs(active.rows) do
         if mode=="advisor" or (mode=="talents" and r.kind=="talent") or (mode=="dungeons" and r.itemID>0) then
             local prefix=r.kind=="equip" and "Harkitse varustamista" or (r.kind=="talent" and "Talent" or "Target item")
@@ -77,14 +77,14 @@ local function show(identity, mode)
 end
 
 local function prompt(identity)
-    if not identity or not StaticPopupDialogs or not StaticPopup_Show then message("Import-näkymä ei ole käytettävissä."); return end
+    if not identity or not StaticPopupDialogs or not StaticPopup_Show then message("Import is unavailable."); return end
     StaticPopupDialogs.FCC_ADVISOR_IMPORT = {
-        text="Liitä FCC Appin Advisor-paketti", button1=ACCEPT, button2=CANCEL,
+        text="Paste the FCC Advisor package", button1=ACCEPT, button2=CANCEL,
         hasEditBox=true, maxLetters=4000, timeout=0, hideOnEscape=true, whileDead=true,
         OnAccept=function(dialog)
             local edit=dialog.editBox or dialog.EditBox
             if edit and Advisor.import(edit:GetText(),identity) then show(identity,"advisor")
-            else message("Paketti hylättiin. Aiempi paketti säilyi.") end
+            else message("Package rejected. The previous package was retained.") end
         end,
     }
     StaticPopup_Show("FCC_ADVISOR_IMPORT")
@@ -97,7 +97,7 @@ function Advisor.command(msg, identity)
     elseif command=="import" then prompt(identity)
     elseif command=="tooltips" and type(FCCDB)=="table" and FCCDB.schemaVersion==2 then
         FCCDB.advisorTooltips = FCCDB.advisorTooltips == false
-        message(FCCDB.advisorTooltips and "Tooltipit näkyvät." or "Tooltipit piilotettu.")
+        message(FCCDB.advisorTooltips and "Tooltips enabled." or "Tooltips disabled.")
     else return false end
     return true
 end

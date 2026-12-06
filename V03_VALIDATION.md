@@ -1,0 +1,9 @@
+# v0.3 validation
+
+Fixture coverage includes the unified shell, navigation and browser back, research item lookup through boss name, both roles, all 19 equipment slots, an unresolved suffix, a rank sum distinct from node count, uncertain rested math, Personal Plan and the Advisor round trip. Lua fixtures cover collector, Research Pack and item-link handling. Python tests cover the original SavedVariables and loopback safeguards and deterministic pack generation.
+
+The historical base rest model is a scenario from issue #3, set to 5% of the level XP requirement per eight hours in a rest area and a 150% cap. Zero remains zero, and missing, inconsistent, future and max-level observations are excluded from estimation. The user can set a different rest-area rate, an outdoor rate and an effective cap. Legacy effects are unknown unless reflected in the chosen inputs. The estimate preserves the current measurement and timestamp and is capped for extended offline periods.
+
+The reported level-1 Shaman snapshot at 1,756 / 3,600 XP is arithmetically possible. No valid live observation was available to distinguish a real level-1 snapshot from a startup anomaly. The bridge now flags XP at or above the observed XP requirement. On logout the addon avoids updating only the level in an older observation. Full WoW event debouncing and field-level history across all collector APIs remain future work.
+
+The original Windows installation, DaylightUI and live Forever were unavailable. Before treating the rested model as verified, record a baseline and repeat at two rest intervals on the same level with the same Legacy ranks. Compare an inn or city against an outdoor control. Confirm actual build, Shaman race/level, profession skills, numeric item-link positions, talent configuration, native tooltips and DaylightUI interactions. No simulations were rerun.

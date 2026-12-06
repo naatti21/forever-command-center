@@ -133,15 +133,15 @@ for _,width in ipairs({640, 1440}) do
     assert(visible("Mr. Smite"))
     search:SetText(""); search.scripts.OnTextChanged()
     ns.updateSnapshot({name="Synthetic Mage",level=15,classFile="MAGE",professions={{name="Tailoring",rank=35,maxRank=75}}})
-    click("Crafting"); assert(visible("Mage · Valittu · Tailoring + Engineering")); assert(visible("Tailoring · 35/75"))
-    assert(visible("Tavoitekattavuus 9/9")); assert(visible("Rogue · Suunnitelma · Herbalism + Skinning"))
+    click("Crafting"); assert(visible("Mage · Selected · Tailoring + Engineering")); assert(visible("Tailoring · 35/75"))
+    assert(visible("Planned coverage 9/9")); assert(visible("Rogue · Planned · Herbalism + Skinning"))
     ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",gameBuild="1.60.1.71139",talentStatus="ok",talents=rows})
     click("Dungeons"); click("Blackrock Depths"); assert(visible("Idol of Ferocity"))
-    click("Rooli: kaikki"); assert(visible("Idol of Ferocity"))
-    click("Rooli: cat"); assert(not visible("Idol of Ferocity"))
-    click("Rooli: bear")
+    click("Role: all"); assert(visible("Idol of Ferocity"))
+    click("Role: cat"); assert(not visible("Idol of Ferocity"))
+    click("Role: bear")
     search:SetText("220606"); search.scripts.OnTextChanged(); click("Idol of the Dream")
-    click("Merkitse: Tavoite"); equal(FCCPersonalDB.items[220606], "target")
+    click("Mark: Target"); equal(FCCPersonalDB.items[220606], "target")
     local tip = {lines={},AddLine=function(self, line) self.lines[#self.lines+1]=line end}
     callbacks[1](tip,{id=220606}); assert(#tip.lines>0)
     local count=#tip.lines
@@ -151,7 +151,7 @@ for _,width in ipairs({640, 1440}) do
     open.scripts.OnClick(); assert(not window:IsShown())
     open.scripts.OnClick(); assert(window:IsShown()); equal(FCCPersonalDB.items[220606],"target")
     FCCResearchPackData=nil
-    ns.updateSnapshot(nil); assert(visible("Research Pack puuttuu"))
+    ns.updateSnapshot(nil); assert(visible("Research Pack missing"))
     FCCResearchPackData=savedPack
 end
 print("FCC Research Lua tests passed")

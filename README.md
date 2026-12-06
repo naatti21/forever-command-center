@@ -1,31 +1,16 @@
-# Forever Command Center · Connected Intelligence
+# Forever Command Center v0.3
 
-Käynnistä Windowsissa start-fcc.cmd. Muilla alustoilla käytä komentoa python -m local_bridge --open. Pelitön tutkimustila käynnistyy valitsimella --research-only. Connected-näkymä on reitillä /connected.
+A local research and planning companion for World of Warcraft Forever. The desktop app provides a command view, roster, equipment, talents, an acquisition library, dungeons, professions, patch review and manual Agent Exchange. The in-game addon reads supported character APIs and displays research and personal targets.
 
-[Asennus](INTEGRATION_GUIDE.md) · [Addon ZIP](dist/FCC-Addon-0.1.2.zip) · [Testit](TEST_REPORT.md) · [Checkpointit](BUILD_PROGRESS.md)
+## Start
 
-## Aiemman Bridge- ja alt-näkymän käyttö
+1. On Windows, run `start-fcc.cmd` with Python 3.10 or later. On other platforms use `python -m local_bridge --open`.
+2. Open `http://127.0.0.1:8765/connected`. The previous root URL opens the same shell in Roster. `--research-only` starts the app without SavedVariables.
+3. Before replacing addons, close WoW and keep a copy of the previous addon directories. Extract `dist/FCC-Addon-0.3.0.zip` into the Forever `Interface/AddOns` directory. It contains both the addon and Research Pack. Keep your existing SavedVariables.
+4. Save an in-game observation with `/reload` or logout. The Bridge reads the file on disk. In game, use the FCC minimap button for research and `/fcc import` for Advisor messages. To import item goals, use **Addon targets package** in Agent Exchange and **Import Personal Plan** in the addon's Overview.
 
-# Forever Command Center
-An independent World of Warcraft: Forever addon and local alt dashboard learning project.
+Use the same browser origin to retain existing goals. Agent Exchange includes backup and restore, and Settings exports observed history. No gameplay action results from a desktop recommendation. The addon runs with the desktop and Bridge closed.
 
-**Status: v0.2 local bridge development candidate, with addon v0.1.1.** See the [addon smoke test](docs/SMOKE-TEST.md) for client verification.
+## Research and verification
 
-The addon stores read-only character snapshots in FCCDB. Forever characters are identified by their complete two-part name. The optional Python bridge reads that file and serves JSON over loopback.
-
-## Run the local bridge on Windows
-
-Double-click `start-bridge.cmd` from the extracted or cloned repository. Check the URL printed in the console at `/health`. The current snapshot is available at `/api/snapshot`. WoW writes the source file on logout or `/reload`.
-
-The bridge uses Python 3.10+ and the standard library. See [local bridge setup, options and API](docs/LOCAL-BRIDGE.md).
-
-## Try the development addon
-- Download this development branch as a ZIP and extract it.
-- Copy `addon/ForeverCommandCenter` into `World of Warcraft/_forever_/Interface/AddOns/`.
-- Log in, run `/fcc` and `/fcc debug`, then `/reload`.
-- Follow [the client smoke test](docs/SMOKE-TEST.md).
-- Never commit actual SavedVariables to this public repository.
-
-## Development
-Run `lua5.1 tests/addon_spec.lua` and `python -m unittest discover -s tests -p "test_*.py"` from the repository root.
-See [APP-SPEC](APP-SPEC.md) and [changelog](CHANGELOG.md).
+Missions 001–006 remain pinned through the Research Pack manifest. The same compact pack is generated for browser and addon use. Raw simulations stay on the research branch. See [Engineering audit](ENGINEERING_AUDIT.md), [Design system](DESIGN_SYSTEM.md), [Validation](V03_VALIDATION.md), and [Supported integration and rollback](V03_INTEGRATION.md).

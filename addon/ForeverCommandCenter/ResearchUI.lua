@@ -2,19 +2,19 @@ local _, ns = ...
 local window, content, tracker, minimap, search, heading, scroll, tabs, filter, horizon, scaleDown, scaleUp, back, close, goals
 local tab, selectedItem, selectedDungeon = "Overview", nil, nil
 local snapshot, controls, itemIndex, materialInput, indexedPack = nil, {}, {}, nil, nil
-local statusNames = {target="Tavoite", owned="Omistettu", ignored="Sivuutettu"}
-local slotNames = {"Pää", "Kaula", "Hartiat", "Paita", "Rinta", "Vyö", "Jalat", "Jalkineet", "Ranteet", "Kädet",
-    "Sormus 1", "Sormus 2", "Trinket 1", "Trinket 2", "Viitta", "Pääkäsi", "Sivukäsi", "Ranged / Relic", "Tabard"}
+local statusNames = {target="Target", owned="Owned", ignored="Skipped"}
+local slotNames = {"Head", "Neck", "Shoulders", "Shirt", "Chest", "Waist", "Legs", "Feet", "Wrists", "Hands",
+    "Ring 1", "Ring 2", "Trinket 1", "Trinket 2", "Back", "Main hand", "Off hand", "Ranged / Relic", "Tabard"}
 local professionPlan = {
-    {"DRUID", "Druid", "Tavoite", "Leatherworking", "Enchanting", "Oma gear ja Idol of the Dream. Nykyinen Leatherworking + Skinning säilyy siirtymään asti."},
-    {"MAGE", "Mage", "Valittu", "Tailoring", "Engineering", "Cloth-varusteet, bagit ja Engineering-gadgetit."},
-    {"HUNTER", "Hunter", "Lukittu", "Skinning", "Mining", "Nahkaa Druidille ja malmeja Engineering- ja Blacksmithing-crafteihin."},
-    {"SHAMAN", "Shaman", "Suunnitelma", "Herbalism", "Alchemy", "Herbit potion- ja elixir-tuotantoon."},
-    {"ROGUE", "Rogue", "Suunnitelma", "Herbalism", "Skinning", "Herbejä Shamanille ja lisänahkoja. Vaihtoehto Herbalism + Leatherworking, jos toiselle crafterille on tarvetta."},
-    {"WARRIOR", "Warrior", "Suunnitelma", "Mining", "Blacksmithing", "Malmit omaan ase- ja armor-tuotantoon."},
-    {"PRIEST", "Priest", "Suunnitelma", "Tailoring", "Herbalism", "Cloth-dropit käyttöön ja herbit Shamanille."},
-    {"WARLOCK", "Warlock", "Suunnitelma", "Tailoring", "Enchanting", "Cloth-varusteet ja sopivat disenchantattavat craftit."},
-    {"PALADIN", "Paladin", "Suunnitelma", "Blacksmithing", "Engineering", "Omat craft- ja gadget-vaihtoehdot. Malmit Hunterilta, Warriorilta tai ostamalla."},
+    {"DRUID", "Druid", "Player-confirmed", "Leatherworking", "Enchanting", "Skinning was replaced. Track Idol of the Dream materials."},
+    {"MAGE", "Mage", "Selected", "Tailoring", "Engineering", "Cloth gear, bags and Engineering gadgets."},
+    {"HUNTER", "Hunter", "Locked", "Skinning", "Mining", "Leather for Druid, ore for the account."},
+    {"SHAMAN", "Shaman", "Partial observation", "Herbalism", "Alchemy", "Herbalism is player-reported. Verify whether Alchemy is learned."},
+    {"ROGUE", "Rogue", "Planned", "Herbalism", "Skinning", "Alternative: Herbalism + Leatherworking."},
+    {"WARRIOR", "Warrior", "Planned", "Mining", "Blacksmithing", "Supply ore and craft arms and armor."},
+    {"PRIEST", "Priest", "Planned", "Tailoring", "Herbalism", "Cloth gear and herbs for Alchemy."},
+    {"WARLOCK", "Warlock", "Planned", "Tailoring", "Enchanting", "Cloth gear and disenchanting materials."},
+    {"PALADIN", "Paladin", "Planned", "Blacksmithing", "Engineering", "Personal craft and gadget options."},
 }
 local function planText(plan)
     return plan[2] .. " · " .. plan[3] .. " · " .. plan[4] .. " + " .. plan[5] .. ". " .. plan[6]
@@ -70,13 +70,13 @@ end
 local function importPlan()
     if not StaticPopupDialogs or not StaticPopup_Show or not personal() then return end
     StaticPopupDialogs.FCC_PERSONAL_PLAN = {
-        text="Liitä tämän hahmon FCCPLAN1. Tuonti päivittää paketissa nimetyt tavoitemerkinnät.",
+        text="Paste FCCPLAN1 for this character. Import updates only the marks in the package.",
         button1="Tuo", button2="Peruuta", hasEditBox=true, maxLetters=4096, timeout=0, hideOnEscape=true,
         OnAccept=function(dialog)
             local edit = dialog.EditBox or dialog.editBox
             local parsed = edit and ns.parsePersonalPlan(edit:GetText())
             local p = personal()
-            if not parsed or not p then print("FCC: Virheellinen henkilökohtainen suunnitelma."); return end
+            if not parsed or not p then print("FCC: Invalid Personal Plan."); return end
             for id, mark in pairs(parsed) do p.items[id] = mark end
             ns.updateSnapshot(snapshot)
         end,
@@ -106,14 +106,14 @@ end
 
 local function itemStatus(id)
     local p = personal()
-    return isEquipped(id) and "Varustettu" or p and statusNames[p.items[id]] or "Tuntematon"
+    return isEquipped(id) and "Equipped" or p and statusNames[p.items[id]] or "Unknown"
 end
 
 local function routeText(r)
-    local routeNames = {drop="Boss", quest="Quest", soldBy="Myyjä", crafted="Craft", reputation="Reputation"}
-    local label = routeNames[r.kind] or "Hankinta"
-    local names = r.npc or r.npcName or r.name or (r.npcId and "NPC " .. r.npcId) or "Tuntematon"
-    if r.kind == "crafted" then names = "Reseptispell " .. (r.spellId or "tuntematon") end
+    local routeNames = {drop="Boss", quest="Quest", soldBy="Vendor", crafted="Craft", reputation="Reputation"}
+    local label = routeNames[r.kind] or "Acquisition"
+    local names = r.npc or r.npcName or r.name or (r.npcId and "NPC " .. r.npcId) or "Unknown"
+    if r.kind == "crafted" then names = "Recipe spell " .. (r.spellId or "unknown") end
     if r.id then names = names .. " (#" .. r.id .. ")" end
     if r.zone or r.zoneId then names = names .. " · " .. (r.zone or "alue " .. r.zoneId) end
     local faction = ({"Alliance", "Horde"})[r.faction]
@@ -199,31 +199,31 @@ local function refresh()
         end, item.id, link)
     end
 
-    heading:SetText(selectedItem and "Hankintakortti" or tab)
+    heading:SetText(selectedItem and "Acquisition" or tab)
     back:SetShown(selectedItem ~= nil or selectedDungeon ~= nil)
-    filter:SetText("Rooli: " .. (p and p.ui.role or "kaikki"))
-    horizon:SetText("Vaihe: " .. (p and p.ui.horizon or "kaikki"))
+    filter:SetText("Role: " .. (p and p.ui.role or "all"))
+    horizon:SetText("Phase: " .. (p and p.ui.horizon or "all"))
     local term = search:GetText():lower()
-    if not p then row("Hahmoasetusten schema on tuntematon. Asetuksia ei muuteta.") end
-    if not pack then row("Research Pack puuttuu tai sen schema ei ole tuettu.") end
-    if pack and not compatible(pack) then row("Tutkimus voi olla vanhentunut · build " .. pack.manifest.gameBuild .. " · havaitun buildin tila " .. (snapshot and snapshot.gameBuild or "tuntematon")) end
+    if not p then row("Hahmoasetusten schema on unknown. Asetuksia ei muuteta.") end
+    if not pack then row("Research Pack missing or unsupported.") end
+    if pack and not compatible(pack) then row("Review research applicability · Pack build " .. pack.manifest.gameBuild .. " · Observed build " .. (snapshot and snapshot.gameBuild or "unknown")) end
     if selectedItem then
         local item = index[selectedItem]
         if not item then
             local name, link = itemInfo(selectedItem)
             row((name or "Item #" .. selectedItem) .. " · UNKNOWN", nil, selectedItem, link)
-            row("Hankinta ja tutkimuskonteksti: tuntematon.")
+            row("Acquisition and research context unknown.")
         else
             row(item.name .. " (#" .. item.id .. ")", nil, item.id)
             row(item.keeper .. " · " .. itemStatus(item.id) .. " · " .. item.horizon)
-            row(item.slot .. " · Required level " .. (item.reqLvl or "tuntematon") .. " · Binding " .. (item.binding or "tuntematon"))
-            for _, role in ipairs({"cat", "bear"}) do row(role:upper() .. " · " .. (item.uses[role] or "Tuntematon")) end
-            if item.effect then row("Synergia · " .. item.effect) end
+            row(item.slot .. " · Required level " .. (item.reqLvl or "unknown") .. " · Binding " .. (item.binding or "unknown"))
+            for _, role in ipairs({"cat", "bear"}) do row(role:upper() .. " · " .. (item.uses[role] or "Unknown")) end
+            if item.effect then row("Synergy · " .. item.effect) end
             if item.finding then row(item.finding.context .. " · " .. evidence(pack, item.finding.evidence)) end
-            if #item.routes == 0 then row("Hankintapaikka tuntematon") end
+            if #item.routes == 0 then row("Acquisition source unknown") end
             for _, r in ipairs(item.routes) do row(routeText(r)) end
-            if item.price_real then row("Hinta · " .. item.price_real .. " Real") end
-            if item.recipe then row("Resepti #" .. item.recipe .. " · tarvittava skill " .. (item.skill_to_craft or "tuntematon")) end
+            if item.price_real then row("Price · " .. item.price_real .. " Real") end
+            if item.recipe then row("Recipe #" .. item.recipe .. " · Required skill " .. (item.skill_to_craft or "unknown")) end
             if item.recipeSource then row(item.recipeSource) end
             if item.skill_to_equip then row(item.skill_to_equip) end
             if item.reagents then
@@ -233,10 +233,10 @@ local function refresh()
                 for _, name in ipairs(names) do row(name .. " × " .. item.reagents[name]) end
             end
             if item.setName then row("Set · " .. item.setName) end
-            if item.unique or item.limitCategory then row("Uniikkius / varusterajoitus · tarkista pelin tooltip.") end
+            if item.unique or item.limitCategory then row("Unique or restricted. Check the native tooltip.") end
             local alternatives = {}
             for _, id in ipairs(item.alternatives) do alternatives[#alternatives + 1] = index[id].name end
-            if #alternatives > 0 then row("Kokeiltuja vaihtoehtoja slotissa · " .. table.concat(alternatives, ", ")) end
+            if #alternatives > 0 then row("Tested slot alternatives · " .. table.concat(alternatives, ", ")) end
             for _, rank in ipairs(item.ranking) do
                 row(rank.role:upper() .. " · " .. rank.context .. " · #" .. rank.rank .. " (" .. rank.metric .. ") · " .. evidence(pack, rank.evidence) .. " · enchant " .. rank.enchantID .. " · suffix " .. rank.suffixID)
             end
@@ -247,32 +247,32 @@ local function refresh()
         end
         if p then
             for _, choice in ipairs({"target", "owned", "ignored"}) do
-                row("Merkitse: " .. statusNames[choice], function() p.items[selectedItem] = choice; refresh(); ns.updateTracker() end)
+                row("Mark: " .. statusNames[choice], function() p.items[selectedItem] = choice; refresh(); ns.updateTracker() end)
             end
-            row("Tyhjennä oma merkintä", function() p.items[selectedItem] = nil; refresh(); ns.updateTracker() end)
+            row("Clear personal status", function() p.items[selectedItem] = nil; refresh(); ns.updateTracker() end)
         end
     elseif term ~= "" or tab == "Gear" then
         if term == "" then
             local gear = snapshot and (snapshot.equipment or snapshot.lastKnownEquipment)
-            row(snapshot and not snapshot.equipment and gear and "Viimeksi havaitut varusteet" or "Varustetut esineet")
+            row(snapshot and not snapshot.equipment and gear and "Previously observed equipment" or "Observed equipment")
             for _, e in ipairs(gear or {}) do
                 local name = e.link and e.link:match("|h%[(.-)%]|h") or itemInfo(e.itemID)
                 local item = index[e.itemID] or {id=e.itemID, name=name or "Item #" .. e.itemID}
                 local variants = (e.enchantID and " · Enchant " .. e.enchantID or "") .. (e.suffixID and " · Suffix " .. e.suffixID or "")
                 itemRow(item, (slotNames[e.slot] or "Slot") .. variants .. " · ", e.link)
             end
-            if not gear then row("Varustetieto tuntematon") end
-            row("Tutkimuskohteet ja vaihtoehdot")
+            if not gear then row("Varustetieto unknown") end
+            row("Research targets and alternatives")
         end
         local found = false
         for _, item in ipairs(pack and pack.items or {}) do
             if matches(item, p, term) then itemRow(item, item.keeper .. " · "); found = true end
         end
-        if not found then row("Hakua vastaavia tutkimuskohteita ei löytynyt.") end
+        if not found then row("No matching research items.") end
     elseif tab == "Overview" then
-        row(snapshot and snapshot.name .. " · Level " .. snapshot.level or "Hahmosnapshot tuntematon")
-        row(pack and "Research Pack " .. pack.manifest.version .. " · Mission 001–006" or "Research Pack ei käytettävissä")
-        row("Tiedonkeruu · talentit " .. (snapshot and snapshot.talentStatus or "tuntematon") .. " · ammatit " .. (snapshot and snapshot.professionStatus or "tuntematon"))
+        row(snapshot and snapshot.name .. " · Level " .. snapshot.level or "Hahmosnapshot unknown")
+        row(pack and "Research Pack " .. pack.manifest.version .. " · Mission 001–006" or "Research Pack unavailable")
+        row("Capture · Talents " .. (snapshot and snapshot.talentStatus or "unknown") .. " · Professions " .. (snapshot and snapshot.professionStatus or "unknown"))
         if snapshot and snapshot.stats then
             local values = {}
             for _, stat in ipairs({"health", "strength", "agility", "stamina", "intellect", "spirit", "crit", "dodge"}) do
@@ -280,18 +280,18 @@ local function refresh()
             end
             row(table.concat(values, " · "))
         end
-        row("Aktiiviset tavoitteet")
+        row("Active targets")
         local found = false
         for id, mark in pairs(p and p.items or {}) do
             if mark == "target" then itemRow(index[id] or {id=id, name="Item #" .. id}); found = true end
         end
-        if not found then row("Valitse Gear- tai Dungeon-välilehdeltä hankintatavoite.") end
-        row("Näytä tai piilota tavoiteseuranta", function() if p then p.ui.tracker = not p.ui.tracker; ns.updateTracker() end end)
-        row("Tuo henkilökohtainen suunnitelma", importPlan)
+        if not found then row("Choose a target in Gear or Dungeons.") end
+        row("Toggle target tracker", function() if p then p.ui.tracker = not p.ui.tracker; ns.updateTracker() end end)
+        row("Import Personal Plan", importPlan)
     elseif tab == "Talents" then
-        row("Havaitut aktiiviset talentit")
-        if not snapshot or not snapshot.talents then row("Tuntematon · " .. (snapshot and snapshot.talentStatus or "ei tallennetta")) end
-        if snapshot and snapshot.talents and #snapshot.talents == 0 then row("Pelirajapinta ilmoitti nolla aktiivista talenttia.") end
+        row("Observed learned talents")
+        if not snapshot or not snapshot.talents then row("Unknown · " .. (snapshot and snapshot.talentStatus or "no snapshot")) end
+        if snapshot and snapshot.talents and #snapshot.talents == 0 then row("The game API reported zero learned nodes.") end
         local current = {}
         for _, talent in ipairs(snapshot and snapshot.talents or {}) do
             row((talent.name or "Spell #" .. talent.spellID) .. " · " .. talent.rank)
@@ -300,8 +300,8 @@ local function refresh()
         if pack and (not snapshot or snapshot.classFile == "DRUID") then
             local level = snapshot and snapshot.level or 0
             local key = level < 60 and "mixed" or (p and p.ui.role == "bear" and "bear-endgame" or "cat-endgame")
-            row(level < 60 and "Feral Hybrid 10–59 · sama build levutuksessa" or "Level 60 · " .. key)
-            row("Vertailu käyttää julkaistuja spellID:itä. Tunnistamattomia rankkivariantteja ei tulkita poikkeamiksi.")
+            row(level < 60 and "Feral hybrid leveling · one build" or "Level 60 · " .. key)
+            row("Comparison uses published spell IDs. Unknown rank variants remain unresolved.")
             local latest = {}
             for _, step in ipairs(pack.talentPaths[key] or {}) do
                 if step.character_level <= level then latest[step.talent_id] = step end
@@ -309,7 +309,7 @@ local function refresh()
             for _, step in ipairs(pack.talentPaths[key] or {}) do
                 if latest[step.talent_id] == step or (step.character_level > level and step.character_level <= math.max(level + 4, 13)) then
                     local known = current[step.talent_id]
-                    row("L" .. step.character_level .. " · " .. step.name .. " → " .. step.rank .. (known and " · havaittu " .. known or ""))
+                    row("L" .. step.character_level .. " · " .. step.name .. " → " .. step.rank .. (known and " · observed " .. known or ""))
                 end
             end
         end
@@ -318,7 +318,7 @@ local function refresh()
             if not selectedDungeon then
                 row(dungeon.name, function() selectedDungeon = dungeon.name; refresh() end)
             elseif dungeon.name == selectedDungeon then
-                row(dungeon.name .. " · valmiit tutkimuskohteet")
+                row(dungeon.name .. " · researched targets")
                 for _, id in ipairs(dungeon.items) do
                     local item = index[id]
                     if matches(item, p, "") then
@@ -329,20 +329,27 @@ local function refresh()
             end
         end
     elseif tab == "Crafting" then
-        row("Personal Plan · valinnat ja tavoitteet")
+        row("Personal Plan · choices and goals")
         for _, plan in ipairs(professionPlan) do
             if snapshot and plan[1] == snapshot.classFile then row(planText(plan)) end
         end
-        row("Pelissä havaitut professionit")
+        row("Observed profession skills")
         local professions = snapshot and (snapshot.professions or snapshot.lastKnownProfessions)
-        if not professions then row("Toteutuneet skillit tuntemattomat") end
+        if not professions then row("Observed skills unavailable") end
         for _, profession in ipairs(professions or {}) do
-            row(profession.name .. " · " .. profession.rank .. "/" .. profession.maxRank .. (snapshot.professions and "" or " · viimeksi tunnettu"))
+            row(profession.name .. " · " .. profession.rank .. "/" .. profession.maxRank .. (snapshot.professions and "" or " · last known"))
         end
-        row("Idol of the Dream · Enchanting-siirtymän valmius")
+        row("Idol of the Dream · Crafting readiness")
         if p then
-            for _, check in ipairs({"Hunterin Skinning varmistettu", "Leatherworking-varasto riittää", "Enchanting 1–300 -kustannus arvioitu", "Resepti, maine ja sitoutuminen varmistettu"}) do
-                row((p.readiness[check] and "[✓] " or "[ ] ") .. check, function() p.readiness[check] = not p.readiness[check]; refresh() end)
+            local checks = {
+                {"Hunterin Skinning varmistettu", "Hunter Skinning verified"},
+                {"Leatherworking-varasto riittää", "Leatherworking materials stocked"},
+                {"Enchanting 1–300 -kustannus arvioitu", "Enchanting 1–300 cost estimated"},
+                {"Resepti, maine ja sitoutuminen varmistettu", "Recipe, reputation and binding verified"},
+            }
+            for _, check in ipairs(checks) do
+                local key, label = check[1], check[2]
+                row((p.readiness[key] and "[✓] " or "[ ] ") .. label, function() p.readiness[key] = not p.readiness[key]; refresh() end)
             end
         end
         local dream = index[220606]
@@ -373,17 +380,17 @@ local function refresh()
                 end or nil)
             end
         end
-        row("Alliance-tilin profession-suunnitelma")
+        row("Alliance profession plan")
         for _, plan in ipairs(professionPlan) do row(planText(plan)) end
-        row("Tavoitekattavuus " .. #professionNames .. "/9 · " .. table.concat(coverageLabels, " · "))
-        row("Roguen vaihtoehdolla Leatherworking ×2 ja Skinning ×1. Tavoitekattavuus säilyy.")
-        row("Nahat · Druid kerää siirtymään asti. Sen jälkeen Hunter → Druid. Rogue täydentää keruuta.")
-        row("Malmit ja kivi · Hunter ja Warrior → Mage ja Paladin (Engineering), Warrior ja Paladin (Blacksmithing).")
-        row("Herbit · Shaman, Rogue ja Priest → Shamanin Alchemy.")
-        row("Cloth · kaikkien hahmojen dropit → Mage, Priest ja Warlock.")
-        row("Enchanting-materiaalit · Druid ja Warlock. Ohjaa kaupattavat materiaalit Druidille Idol of the Dreamia varten.")
+        row("Planned coverage " .. #professionNames .. "/9 · " .. table.concat(coverageLabels, " · "))
+        row("Rogue alternative: Leatherworking ×2 and Skinning ×1. Total coverage stays the same.")
+        row("Leather · Hunter supplies Druid. Rogue can supplement gathering.")
+        row("Ore and stone · Hunter and Warrior supply Mage and Paladin Engineering, and Warrior and Paladin Blacksmithing.")
+        row("Herbs · Shaman, Rogue and Priest supply Shaman Alchemy.")
+        row("Cloth · all character drops to Mage, Priest and Warlock.")
+        row("Enchanting · Druid and Warlock. Send tradeable Dream reagents to Druid.")
     elseif pack then
-        row("Level 60 -profiilien tulokset koskevat simuloitua buildia, gearia, APL:ää ja taistelua.")
+        row("Level 60 results apply to the simulated build, gear, APL and encounter.")
         for _, finding in ipairs(pack.findings) do
             if not finding.role or not p or not p.ui.role or finding.role == p.ui.role then
                 row("Mission " .. finding.mission .. " · " .. evidence(pack, finding.evidence) .. " · " .. finding.text)
@@ -402,7 +409,7 @@ function ns.updateTracker()
         if mark == "target" then names[#names+1] = itemIndex[id] and itemIndex[id].name or "Item #" .. id end
     end
     table.sort(names)
-    tracker.text:SetText("FCC · Tavoitteet\n" .. (#names > 0 and table.concat(names, "\n", 1, math.min(5, #names)) or "Ei aktiivisia tavoitteita"))
+    tracker.text:SetText("FCC · Targets\n" .. (#names > 0 and table.concat(names, "\n", 1, math.min(5, #names)) or "No active targets"))
     tracker:SetShown(p and p.ui.tracker == true)
 end
 
@@ -432,7 +439,7 @@ local function createWindow()
     window:SetMovable(true)
     window:EnableMouse(true)
     window:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8X8", edgeFile="Interface\\Tooltips\\UI-Tooltip-Border", edgeSize=12})
-    window:SetBackdropColor(0.055, 0.068, 0.059, 0.98)
+    window:SetBackdropColor(0.055, 0.086, 0.141, 0.98)
     window:SetBackdropBorderColor(0.49, 0.42, 0.25)
     local ui = p and p.ui or {}
     local savedScale = type(ui.scale) == "number" and ui.scale or 1
@@ -476,22 +483,22 @@ local function createWindow()
     search:SetAutoFocus(false); search:SetMaxLetters(72); search:SetSize(math.min(190,width-355), 26)
     search:SetPoint("TOPLEFT", 64, -70)
     local searchLabel = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    searchLabel:SetPoint("RIGHT", search, "LEFT", -7, 0); searchLabel:SetText("Haku")
+    searchLabel:SetPoint("RIGHT", search, "LEFT", -7, 0); searchLabel:SetText("Search")
     search:SetScript("OnTextChanged", function() selectedItem = nil; scroll:SetVerticalScroll(0); refresh() end)
     search:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
-    filter = button(window, "Rooli", 100, "LEFT", search, "RIGHT", 7, 0, function()
+    filter = button(window, "Role", 100, "LEFT", search, "RIGHT", 7, 0, function()
         if not p then return end
         ui.role = ({cat="bear", bear=false})[ui.role or ""]
         if ui.role == nil then ui.role = "cat" end
         refresh()
     end)
-    horizon = button(window, "Vaihe", 118, "LEFT", filter, "RIGHT", 3, 0, function()
+    horizon = button(window, "Phase", 118, "LEFT", filter, "RIGHT", 3, 0, function()
         if not p then return end
         ui.horizon = ({leveling="pre-raid", ["pre-raid"]="raid", raid=false})[ui.horizon or ""]
         if ui.horizon == nil then ui.horizon = "leveling" end
         refresh()
     end)
-    back = button(window, "Takaisin", 68, "LEFT", horizon, "RIGHT", 3, 0, function()
+    back = button(window, "Back", 68, "LEFT", horizon, "RIGHT", 3, 0, function()
         if selectedItem then selectedItem = nil else selectedDungeon = nil end
         scroll:SetVerticalScroll(0); refresh()
     end)

@@ -83,57 +83,57 @@
     }
   ],
   "evidence": {
-    "confirmed_sim": "Vahvistettu simulaatiotulos",
-    "live": "Live-varmennettu tieto",
-    "screen": "Alustava seulonta",
-    "stale": "Mahdollisesti vanhentunut tieto",
-    "theory": "Teoreettinen arvio",
-    "unknown": "Tuntematon"
+    "confirmed_sim": "Confirmed simulation",
+    "live": "Live observation",
+    "screen": "Screening",
+    "stale": "Review required",
+    "theory": "Theory",
+    "unknown": "Unknown"
   },
   "findings": [
     {
       "evidence": "confirmed_sim",
       "mission": 1,
       "role": "cat",
-      "text": "Furor 5 / Shred voitti selustavertailussa Furor 3:n kolmella gear-profiililla. Facing muuttaa buildien järjestystä."
+      "text": "Furor 5 / Shred led Furor 3 from behind on three gear profiles. Facing changes build order."
     },
     {
       "evidence": "confirmed_sim",
       "mission": 2,
       "role": "cat",
-      "text": "Talenttiarvo riippuu rotaatiosta, hyökkäyskulmasta ja muista pisteistä. Staattinen painotaulukko ei kuvaa kaikkia profiileja."
+      "text": "Talent value depends on rotation, facing and supporting points."
     },
     {
       "evidence": "theory",
       "mission": 3,
-      "text": "Feral Hybrid -levutuspolku on pelidataan perustuva reitti. Leveling-DPS:ää ei mitattu."
+      "text": "The hybrid leveling route uses game data. Leveling DPS was not measured."
     },
     {
       "evidence": "stale",
       "mission": 4,
-      "text": "Patchin jälkeen talentti-, esine- ja moottorierot on tarkistettava ennen vanhan tuloksen soveltamista."
+      "text": "Review talents, items and engine changes after patches before applying older findings."
     },
     {
       "evidence": "screen",
       "mission": 5,
-      "text": "Slot-ranking koskee kontekstia, enchantia, suffixin variaatiota ja vertailusettiä. Bearin TPS-järjestys ei ole survivability-ranking."
+      "text": "Slot rankings are specific to their context, enchant, suffix and baseline. Bear TPS and survival are separate."
     },
     {
       "evidence": "screen",
       "mission": 6,
       "role": "cat",
-      "text": "Howling on alustava dungeon-vaihtoehto. Etu edellyttää Shifting Powerin käyttöä."
+      "text": "Howling is a preliminary dungeon option that requires Shifting Power."
     },
     {
       "evidence": "confirmed_sim",
       "mission": 6,
       "role": "cat",
-      "text": "Feralheart 4p -kontekstissa Dreamin lisähyöty muuttui −0,87 ± 0,30 DPS verrattuna 3p-kontekstiin. Bracer-vaihto muuttaa myös statseja."
+      "text": "Dream’s incremental benefit changed by −0.87 ± 0.30 DPS with 4p versus 3p Feralheart. The bracer swap also changes stats."
     },
     {
       "evidence": "unknown",
       "mission": 6,
-      "text": "Tier 1:n kokonaisjärjestys, Grovekeeper Rage 3p/5p ja Dreamin equip professionin poistamisen jälkeen odottavat varmennusta."
+      "text": "Tier 1 ordering, Grovekeeper Rage 3p/5p and equipping Dream after unlearning remain unverified."
     }
   ],
   "items": [
@@ -538,8 +538,8 @@
       "slot": "Head",
       "source": "https://www.wowhead.com/forever/item=8345",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -596,8 +596,8 @@
       "source": "https://www.wowhead.com/forever/item=9449",
       "unique": true,
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -733,7 +733,7 @@
       "source": "https://www.wowhead.com/forever/item=11669",
       "unique": true,
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -790,8 +790,8 @@
       "source": "https://www.wowhead.com/forever/item=11810",
       "unique": true,
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -870,8 +870,8 @@
       "source": "https://www.wowhead.com/forever/item=11815",
       "unique": true,
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -901,7 +901,7 @@
       "slot": "Legs",
       "source": "https://www.wowhead.com/forever/item=11821",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -957,8 +957,8 @@
       "slot": "Weapon",
       "source": "https://www.wowhead.com/forever/item=11921",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -1014,8 +1014,8 @@
       "slot": "Weapon",
       "source": "https://www.wowhead.com/forever/item=11935",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -1043,7 +1043,7 @@
       "slot": "Shoulder",
       "source": "https://www.wowhead.com/forever/item=12082",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -1098,8 +1098,8 @@
       "slot": "Feet",
       "source": "https://www.wowhead.com/forever/item=12553",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -1154,8 +1154,8 @@
       "slot": "Head",
       "source": "https://www.wowhead.com/forever/item=12587",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -1208,8 +1208,8 @@
       "slot": "Weapon",
       "source": "https://www.wowhead.com/forever/item=12796",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -1265,8 +1265,8 @@
       "slot": "Shoulder",
       "source": "https://www.wowhead.com/forever/item=12927",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -1294,7 +1294,7 @@
       "slot": "Legs",
       "source": "https://www.wowhead.com/forever/item=12963",
       "uses": {
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -1348,8 +1348,8 @@
       "slot": "Wrist",
       "source": "https://www.wowhead.com/forever/item=12966",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -1426,8 +1426,8 @@
       "slot": "Finger",
       "source": "https://www.wowhead.com/forever/item=13098",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -1483,8 +1483,8 @@
       "slot": "Weapon",
       "source": "https://www.wowhead.com/forever/item=13167",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -1539,8 +1539,8 @@
       "slot": "Neck",
       "source": "https://www.wowhead.com/forever/item=13177",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -1594,8 +1594,8 @@
       "slot": "Waist",
       "source": "https://www.wowhead.com/forever/item=13252",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -1651,8 +1651,8 @@
       "slot": "Shoulder",
       "source": "https://www.wowhead.com/forever/item=13257",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -1692,7 +1692,7 @@
       "slot": "Hands",
       "source": "https://www.wowhead.com/forever/item=13258",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -1746,8 +1746,8 @@
       "slot": "Back",
       "source": "https://www.wowhead.com/forever/item=13340",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -1803,8 +1803,8 @@
       "slot": "Weapon",
       "source": "https://www.wowhead.com/forever/item=13353",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -1860,8 +1860,8 @@
       "slot": "Weapon",
       "source": "https://www.wowhead.com/forever/item=13385",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -1917,8 +1917,8 @@
       "slot": "Weapon",
       "source": "https://www.wowhead.com/forever/item=13393",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -1972,8 +1972,8 @@
       "slot": "Back",
       "source": "https://www.wowhead.com/forever/item=13397",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -2028,8 +2028,8 @@
       "slot": "Head",
       "source": "https://www.wowhead.com/forever/item=13404",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -2083,8 +2083,8 @@
       "slot": "Chest",
       "source": "https://www.wowhead.com/forever/item=13944",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -2112,7 +2112,7 @@
       "slot": "Hands",
       "source": "https://www.wowhead.com/forever/item=13957",
       "uses": {
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -2177,8 +2177,8 @@
       "source": "https://www.wowhead.com/forever/item=13965",
       "unique": true,
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -2224,8 +2224,8 @@
       "slot": "Shoulder",
       "source": "https://www.wowhead.com/forever/item=14503",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -2301,7 +2301,7 @@
       "slot": "Chest",
       "source": "https://www.wowhead.com/forever/item=14637",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -2361,8 +2361,8 @@
       "slot": "Chest",
       "source": "https://www.wowhead.com/forever/item=15056",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -2421,8 +2421,8 @@
       "slot": "Legs",
       "source": "https://www.wowhead.com/forever/item=15062",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -2480,8 +2480,8 @@
       "slot": "Hands",
       "source": "https://www.wowhead.com/forever/item=15063",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -2563,8 +2563,8 @@
       "slot": "Legs",
       "source": "https://www.wowhead.com/forever/item=15065",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -2663,8 +2663,8 @@
       "slot": "Waist",
       "source": "https://www.wowhead.com/forever/item=15088",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -2717,8 +2717,8 @@
       "slot": "Neck",
       "source": "https://www.wowhead.com/forever/item=15411",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -2759,7 +2759,7 @@
       "slot": "Finger",
       "source": "https://www.wowhead.com/forever/item=15855",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -2853,8 +2853,8 @@
       "source": "https://www.wowhead.com/forever/item=17713",
       "unique": true,
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -2922,8 +2922,8 @@
       "source": "https://www.wowhead.com/forever/item=18370",
       "unique": true,
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -2977,8 +2977,8 @@
       "slot": "Wrist",
       "source": "https://www.wowhead.com/forever/item=18375",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -3032,8 +3032,8 @@
       "slot": "Hands",
       "source": "https://www.wowhead.com/forever/item=18377",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -3097,8 +3097,8 @@
       "slot": "Weapon",
       "source": "https://www.wowhead.com/forever/item=18420",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -3152,8 +3152,8 @@
       "slot": "Back",
       "source": "https://www.wowhead.com/forever/item=18495",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -3221,8 +3221,8 @@
       "source": "https://www.wowhead.com/forever/item=18500",
       "unique": true,
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -3278,8 +3278,8 @@
       "slot": "Weapon",
       "source": "https://www.wowhead.com/forever/item=18502",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -3357,8 +3357,8 @@
       "source": "https://www.wowhead.com/forever/item=18522",
       "unique": true,
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -3414,8 +3414,8 @@
       "slot": "Weapon",
       "source": "https://www.wowhead.com/forever/item=18531",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -3443,7 +3443,7 @@
       "slot": "Weapon",
       "source": "https://www.wowhead.com/forever/item=18717",
       "uses": {
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -3473,7 +3473,7 @@
       "slot": "Neck",
       "source": "https://www.wowhead.com/forever/item=18723",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -3525,8 +3525,8 @@
       "slot": "Legs",
       "source": "https://www.wowhead.com/forever/item=18736",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -3585,8 +3585,8 @@
       "slot": "Hands",
       "source": "https://www.wowhead.com/forever/item=19049",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -3639,8 +3639,8 @@
       "slot": "Neck",
       "source": "https://www.wowhead.com/forever/item=19491",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -3668,7 +3668,7 @@
       "slot": "Feet",
       "source": "https://www.wowhead.com/forever/item=22231",
       "uses": {
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -3724,8 +3724,8 @@
       "slot": "Weapon",
       "source": "https://www.wowhead.com/forever/item=22314",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -3804,8 +3804,8 @@
       "source": "https://www.wowhead.com/forever/item=22321",
       "unique": true,
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -3859,8 +3859,8 @@
       "slot": "Waist",
       "source": "https://www.wowhead.com/forever/item=22325",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -3915,8 +3915,8 @@
       "slot": "Neck",
       "source": "https://www.wowhead.com/forever/item=22340",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -4043,7 +4043,7 @@
       "slot": "Ranged",
       "source": "https://www.wowhead.com/forever/item=22397",
       "uses": {
-        "cat": "Etupuolen Claw-APL:n pieni etu Dreamiin. Johti myös erillisessä 15 s adaptive-burst-vertailussa."
+        "cat": "A small edge over Dream with the frontal Claw APL. Also led a separate 15-second adaptive burst comparison."
       },
       "when": "pre_raid"
     },
@@ -4152,8 +4152,8 @@
       "slot": "Feet",
       "source": "https://www.wowhead.com/forever/item=22472",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -4278,7 +4278,7 @@
       "slot": "Ranged",
       "source": "https://www.wowhead.com/forever/item=23198",
       "uses": {
-        "bear": "Johti Mission 006:n simuloidussa dungeon-packissa."
+        "bear": "Led the simulated Mission 006 dungeon pack."
       },
       "when": "pre_raid"
     },
@@ -4336,7 +4336,7 @@
         "Viridian Dye": 8
       },
       "recipe": 249529,
-      "recipeSource": "Alynsia; reseptin saatavuus, maine- ja Favor-vaatimukset tarkistettava.",
+      "recipeSource": "Alynsia. Verify stock, reputation and Favor requirements.",
       "relicTrials": [
         {
           "apl": "adaptive",
@@ -4407,7 +4407,7 @@
       "slot": "Ranged",
       "source": "https://www.wowhead.com/forever/item=220606",
       "uses": {
-        "cat": "Pitkä selustataistelu, bleed-pool APL. Dream oli Howlingia edellä tässä vertaillussa kokonaisuudessa."
+        "cat": "In the long rear-facing bleed-pool comparison, Dream led Howling."
       },
       "when": "pre_raid"
     },
@@ -4459,7 +4459,7 @@
       "slot": "Wrist",
       "source": "https://www.wowhead.com/forever/item=226788",
       "uses": {
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -4515,8 +4515,8 @@
       "slot": "Shoulder",
       "source": "https://www.wowhead.com/forever/item=226790",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -4571,8 +4571,8 @@
       "slot": "Head",
       "source": "https://www.wowhead.com/forever/item=226792",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -4627,8 +4627,8 @@
       "slot": "Feet",
       "source": "https://www.wowhead.com/forever/item=226794",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -4679,7 +4679,7 @@
       "slot": "Wrist",
       "source": "https://www.wowhead.com/forever/item=226796",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -4732,7 +4732,7 @@
       "slot": "Shoulder",
       "source": "https://www.wowhead.com/forever/item=226798",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -4785,7 +4785,7 @@
       "slot": "Legs",
       "source": "https://www.wowhead.com/forever/item=226799",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -4836,7 +4836,7 @@
       "slot": "Head",
       "source": "https://www.wowhead.com/forever/item=226801",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -4887,7 +4887,7 @@
       "slot": "Feet",
       "source": "https://www.wowhead.com/forever/item=226803",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -4940,7 +4940,7 @@
       "slot": "Chest",
       "source": "https://www.wowhead.com/forever/item=226804",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -5188,8 +5188,8 @@
       "slot": "Feet",
       "source": "https://www.wowhead.com/forever/item=252479",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -5250,8 +5250,8 @@
       "slot": "Chest",
       "source": "https://www.wowhead.com/forever/item=252484",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -5373,8 +5373,8 @@
       "slot": "Shoulder",
       "source": "https://www.wowhead.com/forever/item=252556",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -5416,7 +5416,7 @@
       "source": "https://www.wowhead.com/forever/item=260216",
       "unique": true,
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -5609,8 +5609,8 @@
       "slot": "Wrist",
       "source": "https://www.wowhead.com/forever/item=270124",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -5638,7 +5638,7 @@
       "slot": "Waist",
       "source": "https://www.wowhead.com/forever/item=272396",
       "uses": {
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -5668,7 +5668,7 @@
       "source": "https://www.wowhead.com/forever/item=272408",
       "unique": true,
       "uses": {
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -5763,7 +5763,7 @@
       "slot": "Ranged",
       "source": "https://www.wowhead.com/forever/item=272427",
       "uses": {
-        "cat": "Kilpailukykyinen Shifting Power -vaihtoehto. Dungeon-käyttö on alustava."
+        "cat": "Competitive with Shifting Power. Dungeon evidence is preliminary."
       },
       "when": "pre_raid_vendor"
     },
@@ -5822,7 +5822,7 @@
       "slot": "Ranged",
       "source": "https://www.wowhead.com/forever/item=272428",
       "uses": {
-        "bear": "Raid MT: Enraged ja Ursine Twins olivat TPS:ssä käytännössä tasoissa."
+        "bear": "Raid Main Tank: Enraged and Ursine Twins were within TPS uncertainty."
       },
       "when": "pre_raid_vendor"
     },
@@ -5915,7 +5915,7 @@
       "slot": "Neck",
       "source": "https://www.wowhead.com/forever/item=275736",
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile."
       }
     },
     {
@@ -5963,8 +5963,8 @@
       "slot": "Ranged",
       "source": "https://www.wowhead.com/forever/item=279250",
       "uses": {
-        "bear": "Mission 005:n testattu level 60 -slottiehdokas.",
-        "cat": "Mission 005:n testattu level 60 -slottiehdokas."
+        "bear": "Tested Mission 005 level 60 slot candidate.",
+        "cat": "Tested Mission 005 level 60 slot candidate."
       }
     },
     {
@@ -6057,7 +6057,7 @@
       "slot": "Ranged",
       "source": "https://www.wowhead.com/forever/item=279251",
       "uses": {
-        "bear": "Raidimateriaalia vaativa vaihtoehto Enraged Idolille."
+        "bear": "Requires raid material. An alternative to Enraged Idol."
       },
       "when": "raid_material_gate"
     },
@@ -6104,8 +6104,8 @@
       "source": "https://www.wowhead.com/forever/item=280065",
       "unique": true,
       "uses": {
-        "bear": "Mission 005:n verratun level 60 -kokonaisuuden osa.",
-        "cat": "Mission 005:n verratun level 60 -kokonaisuuden osa."
+        "bear": "Part of a tested Mission 005 level 60 profile.",
+        "cat": "Part of a tested Mission 005 level 60 profile."
       }
     }
   ],
@@ -6132,7 +6132,7 @@
       "6": "https://github.com/naatti21/forever-command-center/blob/73c7be6725ce2e1dceea74a780b2e415022f8f64/feral-simulation-lab/mission-006/MISSION_006_REPORT.md"
     },
     "updatedAt": "2026-12-05",
-    "version": "2026.12.05.1"
+    "version": "2026.12.06.1"
   },
   "relicComparisons": [
     {

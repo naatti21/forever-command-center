@@ -32,7 +32,8 @@ class DashboardHTTPTests(unittest.TestCase):
 
     def test_dashboard_and_fixed_asset_routes_keep_privacy_headers(self):
         for path, mime, content in (
-            ("/", "text/html", b"<h1>Hahmot</h1>"),
+            ("/", "text/html", b"<h1>Forever Command Center</h1>"),
+            ("/legacy-roster", "text/html", b"<h1>Characters</h1>"),
             ("/dashboard.css", "text/css", b".roster"),
             ("/dashboard.js", "text/javascript", b'/api/snapshot'),
         ):

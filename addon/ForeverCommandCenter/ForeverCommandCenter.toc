@@ -2,7 +2,7 @@
 ## AllowLoadGameType: camelot
 ## Title: Forever Command Center
 ## Notes: Forever research and personal acquisition goals
-## Version: 0.2.0
+## Version: 0.3.0
 ## OptionalDeps: FCCResearchPack
 ## SavedVariables: FCCDB
 ## SavedVariablesPerCharacter: FCCPersonalDB

@@ -74,5 +74,5 @@ function ns.readTalents()
         end
     end
     table.sort(rows, function(a,b) return a.nodeID < b.nodeID end)
-    return rows, "ok"
+    return rows, "ok", config
 end

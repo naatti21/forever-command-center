@@ -11,10 +11,12 @@ _DASHBOARD = Path(__file__).with_name("dashboard")
 _RESEARCH = _DASHBOARD.parents[1] / "research"
 _RESEARCH_FILES = frozenset(json.loads((_RESEARCH / "manifest.json").read_text())["files"]) | {"manifest.json", "research-pack.json"}
 _ASSETS = {
+    "/unified.js": ("unified.js", "text/javascript; charset=utf-8"),
     "/connected": ("connected.html", "text/html; charset=utf-8"),
     "/connected.js": ("connected.js", "text/javascript; charset=utf-8"),
     "/connected.css": ("connected.css", "text/css; charset=utf-8"),
-    "/": ("index.html", "text/html; charset=utf-8"),
+    "/": ("connected.html", "text/html; charset=utf-8"),
+    "/legacy-roster": ("index.html", "text/html; charset=utf-8"),
     "/dashboard.css": ("dashboard.css", "text/css; charset=utf-8"),
     "/dashboard.js": ("dashboard.js", "text/javascript; charset=utf-8"),
 }

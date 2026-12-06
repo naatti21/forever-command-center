@@ -1,9 +1,9 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON, ns = ...
-local VERSION, SCHEMA = "0.2.0", 2
+local VERSION, SCHEMA = "0.3.0", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
-local talentRows, talentStatus
+local talentRows, talentStatus, talentConfigID
 local loginGeneration, startupRetryStarted = 0, false
 local startupRetryDelays = {0.25, 1, 3}
 local function say(s) print("|cffd9bc79FCC|r: " .. s) end
@@ -124,6 +124,10 @@ local function snapshot(identity)
         goldCopper=numeric(value(GetMoney)),capturedAt=numeric(value(time)),
         professions=profs,professionStatus=profStatus,
     }
+    if row.xp and row.xpMax and row.xpMax > 0 and row.xp >= row.xpMax then
+        row.xp, row.xpMax = nil, nil
+    end
+    row.activeFormID = numeric(value(GetShapeshiftFormID))
     row.realm = identity.realm
     local _, version, build = read(GetBuildInfo)
     if type(version) == "string" and type(build) == "string" and build:match("^%d+$") then
@@ -152,8 +156,8 @@ local function snapshot(identity)
     end
     if next(stats) then row.stats = stats end
     if ns then
-        if talentStatus == nil or talentStatus == "deferred" then talentRows, talentStatus = ns.readTalents() end
-        row.talents, row.talentStatus = talentRows, talentStatus
+        if talentStatus == nil or talentStatus == "deferred" then talentRows, talentStatus, talentConfigID = ns.readTalents() end
+        row.talents, row.talentStatus, row.talentConfigID = talentRows, talentStatus, talentConfigID
     end
     -- Keep the last known professions separately if the API is not ready.
     local previous=FCCDB.characters[identity.key]
@@ -243,7 +247,10 @@ frame:SetScript("OnEvent",function(_,event,arg)
             if type(previous)=="table" then
                 -- At logout, some APIs have already cleared gear and measured XP.
                 local level = numeric(value(UnitLevel, "player"))
-                if level and level >= 1 then previous.level = level end
+                -- A new level cannot be combined with the previous level's XP pool.
+                if level and level >= 1 and level ~= previous.level then
+                    snapshot(identity)
+                end
             else
                 snapshot(identity)
             end

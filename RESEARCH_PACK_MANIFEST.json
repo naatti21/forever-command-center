@@ -1,5 +1,5 @@
 {
-  "dataSha256": "e53f5f97f833b9a059dff80ae2ce02f10793385f5cc6b5339f2d3070666eb10f",
+  "dataSha256": "4dfd00b6a0501ababcdd7b70c78e9b0e524d608c479ce47518315024c20de196",
   "dungeonCount": 9,
   "engineCommit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
   "gameBuild": "1.60.1.71139",
@@ -24,5 +24,5 @@
     "6": "https://github.com/naatti21/forever-command-center/blob/73c7be6725ce2e1dceea74a780b2e415022f8f64/feral-simulation-lab/mission-006/MISSION_006_REPORT.md"
   },
   "updatedAt": "2026-12-05",
-  "version": "2026.12.05.1"
+  "version": "2026.12.06.1"
 }

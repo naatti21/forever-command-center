@@ -13,19 +13,19 @@ RESEARCH = ROOT / "research"
 SOURCE_COMMIT = "73c7be6725ce2e1dceea74a780b2e415022f8f64"
 SOURCE = f"https://github.com/naatti21/forever-command-center/blob/{SOURCE_COMMIT}/feral-simulation-lab/"
 BUILD = "1.60.1.71139"
-VERSION = "2026.12.05.1"
+VERSION = "2026.12.06.1"
 EVIDENCE = {
-    "confirmed_sim": "Vahvistettu simulaatiotulos", "screen": "Alustava seulonta",
-    "theory": "Teoreettinen arvio", "live": "Live-varmennettu tieto",
-    "unknown": "Tuntematon", "stale": "Mahdollisesti vanhentunut tieto",
+    "confirmed_sim": "Confirmed simulation", "screen": "Screening",
+    "theory": "Theory", "live": "Live observation",
+    "unknown": "Unknown", "stale": "Review required",
 }
 RELICS = {
-    220606: ("cat", "raid-rear-180", "Pitkä selustataistelu, bleed-pool APL. Dream oli Howlingia edellä tässä vertaillussa kokonaisuudessa.", "confirmed_sim"),
-    22397: ("cat", "raid-front-180", "Etupuolen Claw-APL:n pieni etu Dreamiin. Johti myös erillisessä 15 s adaptive-burst-vertailussa.", "confirmed_sim"),
-    272427: ("cat", "raid-rear-180", "Kilpailukykyinen Shifting Power -vaihtoehto. Dungeon-käyttö on alustava.", "confirmed_sim"),
-    272428: ("bear", "raid-mt", "Raid MT: Enraged ja Ursine Twins olivat TPS:ssä käytännössä tasoissa.", "confirmed_sim"),
-    23198: ("bear", "dungeon-pack", "Johti Mission 006:n simuloidussa dungeon-packissa.", "confirmed_sim"),
-    279251: ("bear", "raid-mt", "Raidimateriaalia vaativa vaihtoehto Enraged Idolille.", "confirmed_sim"),
+    220606: ("cat", "raid-rear-180", "In the long rear-facing bleed-pool comparison, Dream led Howling.", "confirmed_sim"),
+    22397: ("cat", "raid-front-180", "A small edge over Dream with the frontal Claw APL. Also led a separate 15-second adaptive burst comparison.", "confirmed_sim"),
+    272427: ("cat", "raid-rear-180", "Competitive with Shifting Power. Dungeon evidence is preliminary.", "confirmed_sim"),
+    272428: ("bear", "raid-mt", "Raid Main Tank: Enraged and Ursine Twins were within TPS uncertainty.", "confirmed_sim"),
+    23198: ("bear", "dungeon-pack", "Led the simulated Mission 006 dungeon pack.", "confirmed_sim"),
+    279251: ("bear", "raid-mt", "Requires raid material. An alternative to Enraged Idol.", "confirmed_sim"),
 }
 MATERIAL_IDS = {
     "Large Brilliant Shard": 14344, "Greater Eternal Essence": 16203, "Illusion Dust": 16204,
@@ -93,13 +93,13 @@ def build():
             for item in profile["gear"]["items"]:
                 if item.get("id") in gear:
                     entry = card(item["id"], 5)
-                    entry["uses"][role] = "Mission 005:n verratun level 60 -kokonaisuuden osa."
+                    entry["uses"][role] = "Part of a tested Mission 005 level 60 profile."
         with (RESEARCH / f"mission-005/{role}-slot-ranking.csv").open(encoding="utf-8", newline="") as source:
             for row in csv.DictReader(source):
                 if not row["item"].isdigit() or int(row["item"]) not in gear:
                     continue
                 entry = card(int(row["item"]), 5)
-                entry["uses"].setdefault(role, "Mission 005:n testattu level 60 -slottiehdokas.")
+                entry["uses"].setdefault(role, "Tested Mission 005 level 60 slot candidate.")
                 entry["ranking"].append({"role": role, "context": row["context"], "slot": row["slot"],
                     "rank": int(row["rank_by_dps_or_tps"]), "metric": "DPS" if role == "cat" else "TPS",
                     "evidence": "confirmed_sim" if row["stage"] == "holdout" else "screen",
@@ -111,7 +111,7 @@ def build():
             entry = card(target["item_id"], 5)
             indexes[dungeon["dungeon"]].append(entry["id"])
             for role in target["roles"]:
-                entry["uses"].setdefault(role, "Missio 005:n dungeon-hankintakohde.")
+                entry["uses"].setdefault(role, "Mission 005 dungeon target.")
 
     for relic in relics["items"]:
         raw = relic["item"]
@@ -125,7 +125,7 @@ def build():
             entry["uses"] = {role: use}
             entry["finding"] = {"role": role, "context": context, "evidence": evidence}
         if raw["id"] == 220606:
-            entry["recipeSource"] = "Alynsia; reseptin saatavuus, maine- ja Favor-vaatimukset tarkistettava."
+            entry["recipeSource"] = "Alynsia. Verify stock, reputation and Favor requirements."
         for r in entry["routes"]:
             if r.get("zone") and r["category"] == "dungeon":
                 indexes[r["zone"]].append(entry["id"])
@@ -169,14 +169,14 @@ def build():
                 "updatedAt": "2026-12-05", "missions": [1, 2, 3, 4, 5, 6],
                 "sources": {m: (SOURCE.replace("/blob/", "/tree/") if path.endswith("/") else SOURCE) + path for m, path in sources.items()}}
     findings = [
-        {"mission": 1, "evidence": "confirmed_sim", "role": "cat", "text": "Furor 5 / Shred voitti selustavertailussa Furor 3:n kolmella gear-profiililla. Facing muuttaa buildien järjestystä."},
-        {"mission": 2, "evidence": "confirmed_sim", "role": "cat", "text": "Talenttiarvo riippuu rotaatiosta, hyökkäyskulmasta ja muista pisteistä. Staattinen painotaulukko ei kuvaa kaikkia profiileja."},
-        {"mission": 3, "evidence": "theory", "text": "Feral Hybrid -levutuspolku on pelidataan perustuva reitti. Leveling-DPS:ää ei mitattu."},
-        {"mission": 4, "evidence": "stale", "text": "Patchin jälkeen talentti-, esine- ja moottorierot on tarkistettava ennen vanhan tuloksen soveltamista."},
-        {"mission": 5, "evidence": "screen", "text": "Slot-ranking koskee kontekstia, enchantia, suffixin variaatiota ja vertailusettiä. Bearin TPS-järjestys ei ole survivability-ranking."},
-        {"mission": 6, "evidence": "screen", "role": "cat", "text": "Howling on alustava dungeon-vaihtoehto. Etu edellyttää Shifting Powerin käyttöä."},
-        {"mission": 6, "evidence": "confirmed_sim", "role": "cat", "text": "Feralheart 4p -kontekstissa Dreamin lisähyöty muuttui −0,87 ± 0,30 DPS verrattuna 3p-kontekstiin. Bracer-vaihto muuttaa myös statseja."},
-        {"mission": 6, "evidence": "unknown", "text": "Tier 1:n kokonaisjärjestys, Grovekeeper Rage 3p/5p ja Dreamin equip professionin poistamisen jälkeen odottavat varmennusta."},
+        {"mission": 1, "evidence": "confirmed_sim", "role": "cat", "text": "Furor 5 / Shred led Furor 3 from behind on three gear profiles. Facing changes build order."},
+        {"mission": 2, "evidence": "confirmed_sim", "role": "cat", "text": "Talent value depends on rotation, facing and supporting points."},
+        {"mission": 3, "evidence": "theory", "text": "The hybrid leveling route uses game data. Leveling DPS was not measured."},
+        {"mission": 4, "evidence": "stale", "text": "Review talents, items and engine changes after patches before applying older findings."},
+        {"mission": 5, "evidence": "screen", "text": "Slot rankings are specific to their context, enchant, suffix and baseline. Bear TPS and survival are separate."},
+        {"mission": 6, "evidence": "screen", "role": "cat", "text": "Howling is a preliminary dungeon option that requires Shifting Power."},
+        {"mission": 6, "evidence": "confirmed_sim", "role": "cat", "text": "Dream’s incremental benefit changed by −0.87 ± 0.30 DPS with 4p versus 3p Feralheart. The bracer swap also changes stats."},
+        {"mission": 6, "evidence": "unknown", "text": "Tier 1 ordering, Grovekeeper Rage 3p/5p and equipping Dream after unlearning remain unverified."},
     ]
     return {"manifest": manifest, "evidence": EVIDENCE, "items": [items[k] for k in sorted(items)],
             "dungeons": [{"name": name, "items": sorted(set(ids))} for name, ids in sorted(indexes.items())],
@@ -209,7 +209,7 @@ def zip_addons(filename, directories):
     with ZipFile(filename, "w") as archive:
         for directory in directories:
             for file in sorted(directory.iterdir()):
-                entry = ZipInfo(f"{directory.name}/{file.name}", (2026, 12, 5, 0, 0, 0))
+                entry = ZipInfo(f"{directory.name}/{file.name}", (2026, 12, 6, 0, 0, 0))
                 archive.writestr(entry, file.read_bytes(), compress_type=ZIP_DEFLATED)
 
 
@@ -227,7 +227,7 @@ def main():
             path.write_bytes(data)
     if args.zip:
         pack = ROOT / "addon/FCCResearchPack"
-        zip_addons(ROOT / "dist/FCC-Addon-0.2.0.zip", [ROOT / "addon/ForeverCommandCenter", pack])
+        zip_addons(ROOT / "dist/FCC-Addon-0.3.0.zip", [ROOT / "addon/ForeverCommandCenter", pack])
         zip_addons(ROOT / f"dist/FCC-Research-Pack-{VERSION}.zip", [pack])
 
 

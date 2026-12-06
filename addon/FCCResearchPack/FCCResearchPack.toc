@@ -2,5 +2,5 @@
 ## AllowLoadGameType: camelot
 ## Title: FCC Research Pack
 ## Notes: Versioned, static Forever research tables
-## Version: 2026.12.05.1
+## Version: 2026.12.06.1
 ResearchData.lua
