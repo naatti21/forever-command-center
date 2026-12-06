@@ -15,7 +15,7 @@ cd "$tree"
 case "${1:-upstream}" in
     upstream) [[ -z $(git status --porcelain) ]] ;;
     isolation)
-      if git apply --check "$mission/isolation.patch"; then git apply "$mission/isolation.patch"; fi
+      if [[ -z $(git status --porcelain) ]]; then git apply "$mission/isolation.patch"; fi
       git apply --reverse --check "$mission/isolation.patch"
       git diff --binary | cmp "$mission/isolation.patch" -
       ;;

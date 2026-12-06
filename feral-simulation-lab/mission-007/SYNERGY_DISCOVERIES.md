@@ -1,0 +1,7 @@
+# Synergy discoveries
+
+1. **Rage-conserving policies matter more in low-incoming-damage Bear.** Independent off-tank baseline dropped to 836.7 TPS. Its best confirmed tested candidate reached 1371.2 TPS. Under zero incoming damage this result speaks to resource economy and threat. [Matched stages](threat-recovery.json)
+2. **Lacerate is more damage and less threat.** It can double direct damage at the same stack count and still generate about 10% less direct threat per identical attack, since `2 × 1.5 / (10/3) = 0.9`. The current periodic threat falls independently. [Mechanic isolation](mechanic-isolation.json)
+3. **Avoidance does not pay for itself through rage in every encounter.** The 3/5 Natural Reaction dodge increment decreases raid DTPS in the isolation profile and also modestly lowers TPS. Screened interactions with Crit, Expertise, weapon DPS and Maul are archived with paired factorial intervals. [Factorial data](factorial-discoveries.json)
+4. **The three-second pack reversal is not a buff to opening threat.** Counterfactual replay on current core retained the added Primal Bite at the horizon. Read it as an engine comparability issue. [Opening diagnostics](diagnostic-runs.json)
+5. **Early Swipe and immediate damage suppression can compete.** A snap opener may delay Demoralizing Roar. Retain the lower DTPS/TMI points separately and use threat per target before judging pack coverage. [Threat breakdown](threat-breakdown.csv) · [Pareto fronts](bear-gear-pareto.json)

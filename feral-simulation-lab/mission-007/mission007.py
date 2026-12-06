@@ -338,11 +338,11 @@ def benchmark():
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('stage', choices=['golden','isolation','benchmark','optimize','additional'])
+    parser.add_argument('stage', choices=['golden','isolation','benchmark','optimize','additional','tier','diagnostics','tier-check'])
     args=parser.parse_args()
     if args.stage!='golden':
         assert engine.load(HERE/'ENGINE_VALIDATION.json')['status']=='pass'
-    globals()[args.stage]()
+    globals()[args.stage.replace('-', '_')]()
 
 def pareto(rows):
     def dominates(a,b):
@@ -480,6 +480,45 @@ def additional():
         }.items():
             cases.append((f'factor/{c}/{tag}',request(c,**kwargs),'B'))
     dump('additional-runs.json',list(execute(cases)))
+
+def tier():
+    rage=(273897,273898,273896,273899)
+    slots=(6,2,8,9)
+    cases=[]
+    for ctx in ('raid-mt','heavy-mt','dungeon-pack'):
+        for count in (0,2,3,4):
+            pieces={slot:{'id':item} for slot,item in zip(slots[:count],rage[:count])}
+            for build in ('base','reaction'):
+                stage=HOLDOUT if ctx=='heavy-mt' and count in (0,4) else SCREEN
+                cases.append((f'{ctx}/rage-tier-{count}/{build}',request(ctx,build=build,stage=stage,slots=pieces),'B'))
+    dump('tier-runs.json',list(execute(cases)))
+
+def diagnostics():
+    cases=[]
+    # Matched short scenarios test whether the 3-second reversal is tuning or upstream event behavior.
+    historical=tuple(k for k in REVERSIONS if k!='thick-hide-level')
+    for dur in (3,5,10,15):
+        req=request('dungeon-pack',duration=dur,stage=(5000,707203))
+        cases.extend([(f'pack/{dur}/A',req,'A'),(f'pack/{dur}/B',req,'B'),
+                      (f'pack/{dur}/model-reverted',req,'I',*historical)])
+    for c in ('raid-mt','dungeon-pack','ot-idle'):
+        for prefix,context in [('prior',{}),('no-prepull',{'apl':'no-prepull'})]:
+            for build in ('base','reaction'):
+                cases.append((f'{c}/{prefix}/{build}',request(c,build=build,stage=(5000,707203),**context),'B'))
+    dump('diagnostic-runs.json',list(execute(cases)))
+
+def tier_check():
+    cases=[]
+    for count in (0,3):
+        slots={6:{'id':273897},2:{'id':273898},8:{'id':273896}} if count else {}
+        req=request('dungeon-pack',slots=slots,duration=320,stage=(1000,707204))
+        # Idle healing/attacks make this a cooldown probe, not a survivability benchmark.
+        for target in req['encounter']['targets']:
+            target.update(tankIndex=-1,secondTankIndex=-1)
+        p=player(req)
+        p['rotation']={'type':'TypeAPL','priorityList':[{'action':{'castSpell':{'spellId':{'spellId':5209}}}}]}
+        cases.append((f'roar-{count}pc',req,'B'))
+    dump('tier-cooldown-probe.json',list(execute(cases)))
 
 if __name__ == "__main__":
     main()

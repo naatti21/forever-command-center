@@ -1,0 +1,11 @@
+test_archived_golden_and_no_double_application (__main__.Mission007Tests.test_archived_golden_and_no_double_application) ... ok
+test_build_legality (__main__.Mission007Tests.test_build_legality) ... ok
+test_lock_and_archive_provenance (__main__.Mission007Tests.test_lock_and_archive_provenance) ... ok
+test_research_pack_classifies_evidence (__main__.Mission007Tests.test_research_pack_classifies_evidence) ... ok
+test_threat_only_toggles_preserve_damage_samples (__main__.Mission007Tests.test_threat_only_toggles_preserve_damage_samples) ... ok
+test_unsupported_level_ignored (__main__.Mission007Tests.test_unsupported_level_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.277s
+
+OK
