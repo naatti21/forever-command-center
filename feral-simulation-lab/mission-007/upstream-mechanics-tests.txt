@@ -1,0 +1,37 @@
+=== RUN   TestBearBarkskinReducesPhysicalDamageWithoutLeavingForm
+    mechanics_test.go:143: Barkskin physical damage multiplier=0.8, GCD=1.5s, cooldown=1m0s
+--- PASS: TestBearBarkskinReducesPhysicalDamageWithoutLeavingForm (0.00s)
+=== RUN   TestFirstLacerateHitsForItsOwnStack
+--- PASS: TestFirstLacerateHitsForItsOwnStack (0.00s)
+=== RUN   TestLacerateHitCritsWithNaturalInstinct
+--- PASS: TestLacerateHitCritsWithNaturalInstinct (0.00s)
+=== RUN   TestLacerateMissesABleedImmuneTarget
+--- PASS: TestLacerateMissesABleedImmuneTarget (0.00s)
+=== RUN   TestLacerateStacksToFive
+--- PASS: TestLacerateStacksToFive (0.00s)
+=== RUN   TestMaulReplacesTheNextSwing
+--- PASS: TestMaulReplacesTheNextSwing (0.00s)
+=== RUN   TestLacerateHitAndTicksThreatenForTheirMultiples
+--- PASS: TestLacerateHitAndTicksThreatenForTheirMultiples (0.00s)
+=== RUN   TestLacerateDoseKeepsTheTickGrid
+--- PASS: TestLacerateDoseKeepsTheTickGrid (0.00s)
+=== RUN   TestNaturalReactionGivesRageOnDodges
+--- PASS: TestNaturalReactionGivesRageOnDodges (0.30s)
+=== RUN   TestSwipeGainsThreePercentOfAttackPower
+--- PASS: TestSwipeGainsThreePercentOfAttackPower (0.01s)
+=== RUN   TestBearFormsScaleBonusArmorAndThickHideDefense
+--- PASS: TestBearFormsScaleBonusArmorAndThickHideDefense (0.01s)
+=== RUN   TestThickHideArmorIsLevelTimesRank
+--- PASS: TestThickHideArmorIsLevelTimesRank (0.01s)
+=== RUN   TestMaulQueueSpendsRageAtTheSwing
+--- PASS: TestMaulQueueSpendsRageAtTheSwing (0.00s)
+=== RUN   TestMaulFallsBackWhenTheQueuedSwingIsUnaffordable
+--- PASS: TestMaulFallsBackWhenTheQueuedSwingIsUnaffordable (0.00s)
+=== RUN   TestMaulProcsOmenOfClarityAtTheSpecialRate
+--- PASS: TestMaulProcsOmenOfClarityAtTheSpecialRate (0.07s)
+=== RUN   TestShippedAPLSwipesInPlaceOfLacerateOnABleedImmuneTarget
+--- PASS: TestShippedAPLSwipesInPlaceOfLacerateOnABleedImmuneTarget (0.02s)
+=== RUN   TestShippedAPLSwipesWithoutLacerate
+--- PASS: TestShippedAPLSwipesWithoutLacerate (0.01s)
+PASS
+ok  	github.com/wowsims/forever/sim/druid/feralbear	1.160s
