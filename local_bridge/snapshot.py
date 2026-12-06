@@ -172,8 +172,9 @@ class _State:
 class SnapshotStore:
     """Replace the in-memory snapshot only after a stable, valid read."""
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, on_observation=None):
         self.path = path
+        self.on_observation = on_observation
         self._refresh_lock = Lock()
         self._state_lock = Lock()
         self._state = _State()
@@ -218,11 +219,19 @@ class SnapshotStore:
             try:
                 if len(raw) > MAX_FILE_BYTES:
                     raise SnapshotError("SavedVariables file exceeds the bridge limit.")
-                payload = normalize_snapshot(parse_saved_variables(raw.decode("utf-8")))
+                parsed = parse_saved_variables(raw.decode("utf-8"))
+                payload = normalize_snapshot(parsed)
                 modified_at = datetime.fromtimestamp(info.st_mtime, timezone.utc).isoformat()
             except (OverflowError, OSError, ValueError):
                 self._set_issue("invalid")
                 return
+
+            if self.on_observation:
+                try:
+                    self.on_observation(payload["characters"], parsed.get("sessionProgress", {}), parsed.get("quickNotes", {}))
+                except OSError:
+                    self._set_issue("storage")
+                    return
 
             with self._state_lock:
                 previous = (self._state.snapshot or {}).get("characters", [])

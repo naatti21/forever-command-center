@@ -2,13 +2,18 @@
 
 import argparse
 import math
+import os
+import re
+import sqlite3
 import threading
 import webbrowser
+import urllib.request
 from pathlib import Path
 
 from .discovery import DiscoveryError, discover_saved_variables
 from .server import make_server
 from .snapshot import SnapshotStore
+from .anywhere_db import Database
 
 
 def _watch(store, interval, stop):
@@ -25,7 +30,14 @@ def main(argv=None):
     parser.add_argument("--poll-interval", type=float, default=1.0, help="file polling interval in seconds")
     parser.add_argument("--research-only", action="store_true", help="start without a game account")
     parser.add_argument("--open", action="store_true", help="open the Connected dashboard")
+    default_db = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / ("FCC" if os.name == "nt" else ".fcc") / "anywhere.sqlite3"
+    parser.add_argument("--database", type=Path, default=default_db)
+    parser.add_argument("--tailscale-host", help="exact private HTTPS hostname")
+    parser.add_argument("--tailscale-login", help="the authorized tailnet user login")
     args = parser.parse_args(argv)
+    if bool(args.tailscale_host) != bool(args.tailscale_login) or (args.tailscale_host and not re.fullmatch(
+            r"[a-z0-9][a-z0-9.-]{2,130}\.ts\.net",args.tailscale_host)):
+        parser.error("Provide a private .ts.net hostname and its authorized login together.")
     if not 0 <= args.port <= 65535:
         parser.error("--port must be between 0 and 65535")
     if not math.isfinite(args.poll_interval) or not 0.05 <= args.poll_interval <= 3600:
@@ -36,13 +48,39 @@ def main(argv=None):
         else:
             path = discover_saved_variables(explicit_path=args.saved_variables, wow_root=args.wow_root)
     except DiscoveryError as error:
-        parser.error(str(error))
+        if not args.open or args.saved_variables or args.wow_root:
+            parser.error(str(error))
+        path = Path.home() / ".fcc" / "research-mode-no-snapshot"
+        print("Game account not selected. Starting research mode. Use --wow-root or --saved-variables to connect observations.", flush=True)
 
-    store = SnapshotStore(path)
+    db = Database(args.database)
+    db.register_research("2026.12.06.1", {"status":"active","file":"research/research-pack.json"})
+    db.register_research("mission-007.1", {"status":"candidate","file":"research/mission-007/candidate.json"})
+    def collect(rows, progress, notes):
+        try:
+            db.observe(rows)
+            known={r["id"] for r in rows}
+            db.record_progress(progress,known)
+            db.record_notes(notes,known)
+        except sqlite3.Error as err:
+            raise OSError("Shared database unavailable") from err
+
+    store = SnapshotStore(path, collect)
     store.refresh()
     try:
-        server = make_server(store, args.port)
+        server = make_server(store, args.port, db, args.tailscale_host, args.tailscale_login)
     except OSError:
+        if args.open and args.port:
+            url=f"http://127.0.0.1:{args.port}"
+            opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            try:
+                response=opener.open(url+"/api/v1/sync",timeout=1)
+                with response:
+                    if response.headers.get("Server","").startswith("FCCBridge/0.4"):
+                        webbrowser.open(url+"/connected")
+                        return 0
+            except OSError:
+                pass
         parser.error("could not listen on the local port. Choose another --port.")
 
     stop = threading.Event()

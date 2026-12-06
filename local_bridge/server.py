@@ -2,6 +2,10 @@
 
 import json
 import os
+import sqlite3
+from urllib.parse import parse_qs, urlsplit
+from .anywhere_db import MAX_BODY, Conflict, valid_id
+from .session import export_session
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -9,8 +13,13 @@ from pathlib import Path
 
 _DASHBOARD = Path(__file__).with_name("dashboard")
 _RESEARCH = _DASHBOARD.parents[1] / "research"
-_RESEARCH_FILES = frozenset(json.loads((_RESEARCH / "manifest.json").read_text())["files"]) | {"manifest.json", "research-pack.json"}
+_RESEARCH_FILES = frozenset(json.loads((_RESEARCH / "manifest.json").read_text())["files"]) | {"manifest.json", "research-pack.json", "mission-007/candidate.json"}
 _ASSETS = {
+    "/anywhere.js": ("anywhere.js", "text/javascript; charset=utf-8"),
+    "/sw.js": ("sw.js", "text/javascript; charset=utf-8"),
+    "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
+    "/fcc-192.png": ("fcc-192.png", "image/png"),
+    "/fcc-512.png": ("fcc-512.png", "image/png"),
     "/unified.js": ("unified.js", "text/javascript; charset=utf-8"),
     "/connected": ("connected.html", "text/html; charset=utf-8"),
     "/connected.js": ("connected.js", "text/javascript; charset=utf-8"),
@@ -32,21 +41,33 @@ class _BridgeServer(ThreadingHTTPServer):
 
 
 class _RequestHandler(BaseHTTPRequestHandler):
-    server_version = "FCCBridge/0.2"
+    server_version = "FCCBridge/0.4"
     sys_version = ""
 
-    def _local_request(self):
+    def _request_origin(self):
         port = self.server.server_port
         allowed = {f"127.0.0.1:{port}", f"localhost:{port}"}
         if port == 80:
             allowed.update(("127.0.0.1", "localhost"))
         hosts = self.headers.get_all("Host", [])
+        if len(hosts) != 1:
+            return None
+        name = hosts[0].lower()
+        proxy_headers = any(k.lower().startswith(("tailscale-", "x-forwarded-")) for k in self.headers)
+        if name in allowed and not proxy_headers:
+            return f"http://{name}"
+        if (self.server.remote_host and name == self.server.remote_host
+                and self.headers.get_all("Tailscale-User-Login", []) == [self.server.remote_login]
+                and self.headers.get_all("X-Forwarded-Proto", []) == ["https"]):
+            return f"https://{name}"
+        return None
+
+    def _authorized(self, write=False):
+        origin = self._request_origin()
         origins = self.headers.get_all("Origin", [])
-        return (
-            len(hosts) == 1
-            and hosts[0].lower() in allowed
-            and (not origins or origins == [f"http://{hosts[0].lower()}"])
-        )
+        if origin is None or (origins and origins != [origin]):
+            return False
+        return not write or (origins == [origin] and self.headers.get_all("X-FCC-Request", []) == ["1"])
 
     def _reply(self, status, payload):
         body = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
@@ -61,8 +82,19 @@ class _RequestHandler(BaseHTTPRequestHandler):
             self.wfile.write(body)
 
     def do_GET(self):
-        if not self._local_request():
+        if not self._authorized():
             self._reply(HTTPStatus.FORBIDDEN, {"error": "forbidden"})
+            return
+        if self.path.startswith("/api/v1/") and self.server.database:
+            try:
+                self._get_api()
+            except (ValueError,TypeError):
+                self._reply(HTTPStatus.BAD_REQUEST, {"error":"Invalid request."})
+            except sqlite3.Error:
+                self._reply(HTTPStatus.SERVICE_UNAVAILABLE, {"error":"Local database unavailable."})
+            return
+        if self._request_origin().startswith("https://") and self.path in ("/health","/legacy-roster"):
+            self._reply(HTTPStatus.NOT_FOUND, {"error":"not found"})
             return
         if self.path in _ASSETS:
             filename, content_type = _ASSETS[self.path]
@@ -87,8 +119,87 @@ class _RequestHandler(BaseHTTPRequestHandler):
             self._reply(HTTPStatus.NOT_FOUND, {"error": "not found"})
             return
         payload = self.server.store.payload(include_snapshot=self.path == "/api/snapshot")
+        if self.path == "/api/snapshot" and self.server.database:
+            rows = self.server.database.observations()
+            if rows:
+                payload["snapshot"] = {"schemaVersion":2,"characters":rows}
+                if payload["status"] == "unavailable":
+                    payload["status"] = "stale"
         status = HTTPStatus.SERVICE_UNAVAILABLE if payload["status"] == "unavailable" else HTTPStatus.OK
         self._reply(status, payload)
+
+    def _get_api(self):
+        parsed=urlsplit(self.path)
+        db=self.server.database
+        if parsed.path=="/api/v1/sync":
+            fields=parse_qs(parsed.query)
+            if set(fields)-{"after","generation"} or any(len(v)!=1 for v in fields.values()):
+                raise ValueError
+            after=int(fields.get("after",["0"])[0])
+            generation=fields.get("generation",[""])[0]
+            if not 0<=after<2**53 or (generation and not valid_id(generation)):
+                raise ValueError
+            payload=db.sync(after,generation)
+        elif parsed.path=="/api/v1/history" and not parsed.query:
+            payload=db.observations(history=True)
+        elif parsed.path=="/api/v1/quick-notes" and not parsed.query:
+            payload=db.quick_notes()
+        elif parsed.path=="/api/v1/session-conflicts" and not parsed.query:
+            payload=db.progress_conflicts()
+        elif parsed.path.startswith("/api/v1/session-export/") and not parsed.query:
+            key=parsed.path.split("/")[-1]
+            if not valid_id(key):
+                raise ValueError
+            with db.transaction() as conn:
+                entity=db.entity(conn,"session",key)
+                generation=db.generation(conn)
+            if not entity:
+                self._reply(HTTPStatus.NOT_FOUND,{"error":"Session not found."})
+                return
+            payload={"packet":export_session(entity,generation)}
+        else:
+            self._reply(HTTPStatus.NOT_FOUND,{"error":"not found"})
+            return
+        self._reply(HTTPStatus.OK,payload)
+
+    def do_POST(self):
+        if self.path not in ("/api/v1/operations","/api/v1/migrate-browser") and self._authorized():
+            self._reply(HTTPStatus.METHOD_NOT_ALLOWED,{"error":"method not allowed"})
+            return
+        if not self._authorized(write=True):
+            self._reply(HTTPStatus.FORBIDDEN,{"error":"forbidden"})
+            return
+        db=self.server.database
+        migrate=self.path=="/api/v1/migrate-browser" and self._request_origin().startswith("http://")
+        if not db or (self.path!="/api/v1/operations" and not migrate):
+            self._reply(HTTPStatus.NOT_FOUND,{"error":"not found"})
+            return
+        lengths=self.headers.get_all("Content-Length",[])
+        if (self.headers.get("Transfer-Encoding") is not None or len(lengths)!=1 or
+                not lengths[0].isascii() or not lengths[0].isdigit() or len(lengths[0])>9 or
+                self.headers.get_all("Content-Type",[])!=["application/json"]):
+            self._reply(HTTPStatus.BAD_REQUEST,{"error":"A bounded JSON body is required."})
+            return
+        size=int(lengths[0])
+        if size>MAX_BODY:
+            self._reply(HTTPStatus.REQUEST_ENTITY_TOO_LARGE,{"error":"Request exceeds the size limit."})
+            return
+        try:
+            raw=self.rfile.read(size)
+            if len(raw)!=size:
+                raise ValueError("Truncated request.")
+            def reject(value):
+                raise ValueError("Only finite JSON values are supported.")
+            data=json.loads(raw.decode("utf-8"), parse_constant=reject)
+            payload=db.migrate_browser(data) if migrate else db.mutate(data)
+        except Conflict as err:
+            self._reply(HTTPStatus.CONFLICT,{"error":str(err),"current":err.current})
+        except (ValueError,TypeError,RecursionError,OverflowError,OSError):
+            self._reply(HTTPStatus.BAD_REQUEST,{"error":"Invalid or incomplete request."})
+        except sqlite3.Error:
+            self._reply(HTTPStatus.SERVICE_UNAVAILABLE,{"error":"Local database unavailable."})
+        else:
+            self._reply(HTTPStatus.OK,payload)
 
     def do_HEAD(self):
         self.do_GET()
@@ -100,7 +211,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("Content-Security-Policy", (
-            "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
+            "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; "
             "frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
         ))
         super().end_headers()
@@ -110,7 +221,10 @@ class _RequestHandler(BaseHTTPRequestHandler):
         pass
 
 
-def make_server(store, port):
+def make_server(store, port, database=None, remote_host=None, remote_login=None):
     server = _BridgeServer(("127.0.0.1", port), _RequestHandler)
     server.store = store
+    server.database = database
+    server.remote_host = remote_host
+    server.remote_login = remote_login
     return server
