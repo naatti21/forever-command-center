@@ -84,6 +84,9 @@ def build():
             if item["id"] in gear:
                 entry = card(item["id"], 3)
                 entry.setdefault("leveling", level["level"])
+                for acquisition in entry["routes"]:
+                    if acquisition.get("zone") and acquisition["category"] == "dungeon":
+                        indexes[acquisition["zone"]].append(entry["id"])
 
     for role in ("cat", "bear"):
         for profile in smart[role]["profiles"]:

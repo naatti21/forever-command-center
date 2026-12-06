@@ -6,11 +6,32 @@ local statusNames = {target="Tavoite", owned="Omistettu", ignored="Sivuutettu"}
 local slotNames = {"Pää", "Kaula", "Hartiat", "Paita", "Rinta", "Vyö", "Jalat", "Jalkineet", "Ranteet", "Kädet",
     "Sormus 1", "Sormus 2", "Trinket 1", "Trinket 2", "Viitta", "Pääkäsi", "Sivukäsi", "Ranged / Relic", "Tabard"}
 local professionPlan = {
-    DRUID="Nyt Leatherworking + Skinning. Myöhemmin Leatherworking + Enchanting, jos valmiusehdot täyttyvät.",
-    HUNTER="Skinning + Mining, lukittu. Nahat Druidille. Malmi säilytetään tarpeen mukaan.",
-    MAGE="Tailoring + Enchanting on suunnitelma. Tarkista skillit ennen kuin ohjaat kankaat ja purettavat esineet Magelle.",
-    SHAMAN="Dwarf Shaman: Herbalism + Alchemy on avoin suunnitelma.",
+    {"DRUID", "Druid", "Tavoite", "Leatherworking", "Enchanting", "Oma gear ja Idol of the Dream. Nykyinen Leatherworking + Skinning säilyy siirtymään asti."},
+    {"MAGE", "Mage", "Valittu", "Tailoring", "Engineering", "Cloth-varusteet, bagit ja Engineering-gadgetit."},
+    {"HUNTER", "Hunter", "Lukittu", "Skinning", "Mining", "Nahkaa Druidille ja malmeja Engineering- ja Blacksmithing-crafteihin."},
+    {"SHAMAN", "Shaman", "Suunnitelma", "Herbalism", "Alchemy", "Herbit potion- ja elixir-tuotantoon."},
+    {"ROGUE", "Rogue", "Suunnitelma", "Herbalism", "Skinning", "Herbejä Shamanille ja lisänahkoja. Vaihtoehto Herbalism + Leatherworking, jos toiselle crafterille on tarvetta."},
+    {"WARRIOR", "Warrior", "Suunnitelma", "Mining", "Blacksmithing", "Malmit omaan ase- ja armor-tuotantoon."},
+    {"PRIEST", "Priest", "Suunnitelma", "Tailoring", "Herbalism", "Cloth-dropit käyttöön ja herbit Shamanille."},
+    {"WARLOCK", "Warlock", "Suunnitelma", "Tailoring", "Enchanting", "Cloth-varusteet ja sopivat disenchantattavat craftit."},
+    {"PALADIN", "Paladin", "Suunnitelma", "Blacksmithing", "Engineering", "Omat craft- ja gadget-vaihtoehdot. Malmit Hunterilta, Warriorilta tai ostamalla."},
 }
+local function planText(plan)
+    return plan[2] .. " · " .. plan[3] .. " · " .. plan[4] .. " + " .. plan[5] .. ". " .. plan[6]
+end
+local coverage, professionNames = {}, {}
+for _, plan in ipairs(professionPlan) do
+    for i = 4, 5 do
+        local name = plan[i]
+        if not coverage[name] then professionNames[#professionNames + 1] = name end
+        coverage[name] = (coverage[name] or 0) + 1
+    end
+end
+table.sort(professionNames)
+local coverageLabels = {}
+for _, name in ipairs(professionNames) do
+    coverageLabels[#coverageLabels + 1] = name .. " ×" .. coverage[name]
+end
 local function safe(value)
     if type(issecretvalue) == "function" and issecretvalue(value) then return nil end
     return value
@@ -308,7 +329,11 @@ local function refresh()
             end
         end
     elseif tab == "Crafting" then
-        row(professionPlan[snapshot and snapshot.classFile] or "Professioiden henkilökohtainen reitti näkyy asianomaisella hahmoluokalla.")
+        row("Personal Plan · valinnat ja tavoitteet")
+        for _, plan in ipairs(professionPlan) do
+            if snapshot and plan[1] == snapshot.classFile then row(planText(plan)) end
+        end
+        row("Pelissä havaitut professionit")
         local professions = snapshot and (snapshot.professions or snapshot.lastKnownProfessions)
         if not professions then row("Toteutuneet skillit tuntemattomat") end
         for _, profession in ipairs(professions or {}) do
@@ -348,6 +373,15 @@ local function refresh()
                 end or nil)
             end
         end
+        row("Alliance-tilin profession-suunnitelma")
+        for _, plan in ipairs(professionPlan) do row(planText(plan)) end
+        row("Tavoitekattavuus " .. #professionNames .. "/9 · " .. table.concat(coverageLabels, " · "))
+        row("Roguen vaihtoehdolla Leatherworking ×2 ja Skinning ×1. Tavoitekattavuus säilyy.")
+        row("Nahat · Druid kerää siirtymään asti. Sen jälkeen Hunter → Druid. Rogue täydentää keruuta.")
+        row("Malmit ja kivi · Hunter ja Warrior → Mage ja Paladin (Engineering), Warrior ja Paladin (Blacksmithing).")
+        row("Herbit · Shaman, Rogue ja Priest → Shamanin Alchemy.")
+        row("Cloth · kaikkien hahmojen dropit → Mage, Priest ja Warlock.")
+        row("Enchanting-materiaalit · Druid ja Warlock. Ohjaa kaupattavat materiaalit Druidille Idol of the Dreamia varten.")
     elseif pack then
         row("Level 60 -profiilien tulokset koskevat simuloitua buildia, gearia, APL:ää ja taistelua.")
         for _, finding in ipairs(pack.findings) do

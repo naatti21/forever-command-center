@@ -38,6 +38,14 @@ class ResearchPackTests(unittest.TestCase):
         self.assertIn(22397, brd["items"])
         self.assertTrue(any(r["npc"] == "Lord Roccor" for r in self.index[22397]["routes"]))
 
+    def test_leveling_route_is_available_from_dungeon_and_item_lookup(self):
+        hammer = self.index[7230]
+        deadmines = next(d for d in self.pack["dungeons"] if d["name"] == "The Deadmines")
+        self.assertEqual(deadmines["items"].count(7230), 1)
+        self.assertEqual(hammer["horizon"], "leveling")
+        self.assertTrue(any(r.get("npc") == "Mr. Smite" and r.get("zone") == deadmines["name"]
+                            for r in hammer["routes"]))
+
     def test_mission_006_situational_results(self):
         contexts = {220606: "raid-rear-180", 22397: "raid-front-180", 272427: "raid-rear-180",
                     272428: "raid-mt", 23198: "dungeon-pack"}

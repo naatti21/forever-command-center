@@ -50,6 +50,13 @@
     },
     {
       "items": [
+        2264,
+        6693
+      ],
+      "name": "Razorfen Kraul"
+    },
+    {
+      "items": [
         13944,
         13957,
         14503,
@@ -65,6 +72,14 @@
         23198
       ],
       "name": "Stratholme"
+    },
+    {
+      "items": [
+        7230,
+        10399,
+        10402
+      ],
+      "name": "The Deadmines"
     }
   ],
   "evidence": {
