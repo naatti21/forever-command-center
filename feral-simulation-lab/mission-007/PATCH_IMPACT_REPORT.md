@@ -1,0 +1,19 @@
+# Patch impact and evidence
+
+Blizzard announced a split December 4 and 7 rollout on December 4. Its latest indexed hotfix history at the December 6 check lists December 4 Hunter tuning and gives no official Druid completion entry. WoWSims documents a December 5 level-60 Stratholme combat log with StatLedger and ThreatLog on build **1.60.1.71309**. This independently supports the new Maul, Primal Bite and both Lacerate threat multipliers and the new Lacerate hit coefficient in that observed session. It does not establish a rollout date for every region or directly measure all talent ranks. [Blizzard EU announcement](https://eu.forums.blizzard.com/en/wow/t/class-tuning-incoming-%E2%80%93-december-4-7/648194) · [Blizzard US announcement](https://us.forums.blizzard.com/en/wow/t/class-tuning-incoming-%E2%80%93-december-4-7/2438971) · [Official hotfix history snapshot](https://worldofwarcraft.blizzard.com/en-us/news/24315281/wow-forever-hotfixes-november-16-2026) · [WoWSims combat-log evidence](https://github.com/wowsims/forever/pull/1426)
+
+| Mechanic | Mission 006 model | December 6 master | Evidence |
+| --- | --- | --- | --- |
+| Natural Reaction dodge | +1–5 percentage points | +2–10 percentage points | Announcement and spell rows. Fresh live rank measurements pending. |
+| Natural Reaction rage | 5 rage on dodge at rank 5 in Bear | Same | Simulator trigger and focused test. |
+| Thick Hide level component | Level × rank before form scaling | Same | Announcement lists 0.66/1.33/2 → 1/2/3. WoWSims had already modeled level × rank using level-30 observations that lack a recorded date/build. |
+| Thick Hide bonus Defense component | 0.67/1.33/2 armor per Defense skill | 1/2/3 base armor per Defense skill | Generated rank data. Direct live verification pending. |
+| Lacerate direct | 10% weapon damage per counted stack | 20% | Uses the resulting stack count, capped at five. The damage uses Bear paw plus AP scaling and then physical mitigation and damage modifiers. |
+| Lacerate periodic | 15 base per stack at max rank | Same spell row | Ticks every three seconds, duration 15 seconds, no direct AP term. Refresh preserves the first application’s tick grid. |
+| Maul threat multiplier | 1.75 | 1.2 | Damage multiplier for threat before the usual form modifier. |
+| Lacerate direct / periodic threat | 10/3 for both | 1.5 / 2.3 | Separate engine spell IDs 414647 and 1235827. |
+| Primal Bite threat multiplier | 3 | 2.1 | Damage multiplier for threat before the usual form modifier. |
+
+The announcement’s Thick Hide before/after text and the simulator’s old and new level terms must be interpreted separately. The isolation run for reverting the level coefficient uses a 2/3-per-rank approximation for the announced old series. It is a counterfactual, excluded from historical A/B estimates. The Defense-only reversion uses the actual old generated values. [Spell-store update](https://github.com/wowsims/forever/commit/a04bfc5175bec7ec82633c029a1a28f4fd332b04) · [Level-30 evidence](https://github.com/wowsims/forever/blob/d32a77a6331d7dc3ac780cf005855b4f3b7efbbe/docs/evidence/EV-0039-thick-hide-armor-level-30.md)
+
+The December 6 release is **v1.0.29** at `010d84c697afa6943ec62a0eb5cf1ff67ec136c7`. Master incorporates log documentation and a Balance APL update. Review of the open PR list found no pending Druid rebalance required for the pinned main comparison. The master tree is used directly. State C aliases B for the seven announced properties as modeled. The diagnostic I binary reverts one property at a time and produces **COUNTERFACTUAL** results. Golden matches between unmodified B and I with no reversion guard against duplicate application. No first-hand client or live server was accessed. [WoWSims v1.0.29](https://github.com/wowsims/forever/releases/tag/v1.0.29) · [Pinned master](https://github.com/wowsims/forever/commit/d32a77a6331d7dc3ac780cf005855b4f3b7efbbe)

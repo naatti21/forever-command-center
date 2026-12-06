@@ -1,0 +1,102 @@
+diff --git a/sim/druid/lacerate.go b/sim/druid/lacerate.go
+index 7c916005d..0087e8805 100644
+--- a/sim/druid/lacerate.go
++++ b/sim/druid/lacerate.go
+@@ -3,6 +3,8 @@ package druid
+ import (
+ 	"github.com/wowsims/forever/sim/core"
+ 	"github.com/wowsims/forever/sim/core/spelldata"
++	"os"
++	"strings"
+ )
+ 
+ // The weapon hit every Lacerate rank casts by script; the store carries it as an extra spell.
+@@ -15,15 +17,27 @@ const (
+ 	lacerateTickThreatMultiplier = 2.3
+ )
+ 
++// Mission 007 counterfactuals are selected before each isolated CLI process starts.
++var mission007Reverted = strings.Split(os.Getenv("FCC_M007_REVERT"), ",")
++
++func mission007Value(key string, current, previous float64) float64 {
++	for _, reverted := range mission007Reverted {
++		if reverted == key {
++			return previous
++		}
++	}
++	return current
++}
++
+ func (druid *Druid) registerLacerateSpell() {
+ 	if !druid.Talents.Lacerate {
+ 		return
+ 	}
+ 	rank := spellData.Lacerate.Highest()
+ 	tick := rank.PeriodicDamageEffect()
+-	perStack := rank.EffectN(2).Percent()
++	perStack := mission007Value("lacerate-damage", rank.EffectN(2).Percent(), 0.10)
+ 	config := spelldata.SpellConfig(&druid.Unit, rank, spelldata.Melee(core.ProcMaskMeleeMHSpecial))
+-	config.ThreatMultiplier = lacerateTickThreatMultiplier
++	config.ThreatMultiplier = mission007Value("lacerate-tick", lacerateTickThreatMultiplier, 10.0/3)
+ 	config.Dot = spelldata.DotConfig(rank, tick)
+ 	// Each application stacks the bleed, so a tick is the spell's amount per stack.
+ 	// The bleed gains no attack power (EV-0040).
+@@ -35,7 +49,7 @@ func (druid *Druid) registerLacerateSpell() {
+ 	// percent is not what lands; the rank's $s2 is.
+ 	hitConfig := spelldata.SpellConfig(&druid.Unit, spelldata.MustFind(lacerateHitSpellID),
+ 		spelldata.Melee(core.ProcMaskMeleeMHSpecial), spelldata.Proc())
+-	hitConfig.ThreatMultiplier = lacerateHitThreatMultiplier
++	hitConfig.ThreatMultiplier = mission007Value("lacerate-hit", lacerateHitThreatMultiplier, 10.0/3)
+ 	hit := druid.RegisterSpell(hitConfig)
+ 	config.ApplyEffects = func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+ 		// The rank's cast is what misses, is dodged, parried or immune (EV-0033). The hit rolls block and
+diff --git a/sim/druid/maul.go b/sim/druid/maul.go
+index 34427ce18..d30d4cdd7 100644
+--- a/sim/druid/maul.go
++++ b/sim/druid/maul.go
+@@ -21,7 +21,7 @@ func (druid *Druid) registerMaulSpell() {
+ 		result := spell.CalcAndDealDamage(sim, target, druid.weaponSpecialDamage(sim, spell, target, rank), spell.OutcomeMeleeWeaponSpecialHitAndCrit)
+ 		druid.refundOnMiss(sim, spell, result)
+ 	}
+-	config.ThreatMultiplier = 1.2 // Not in game files. Rank 7's threat in EV-0268; the lower ranks take the same.
++	config.ThreatMultiplier = mission007Value("maul", 1.2, 1.75) // Not in game files. Rank 7's threat in EV-0268; the lower ranks take the same.
+ 	damage := druid.RegisterSpell(config)
+ 	druid.Maul = druid.makeMaulQueueSpellAndAura(damage)
+ 	druid.AutoAttacks.SetQueuedSwingCanceler(druid.cancelMaulQueue)
+diff --git a/sim/druid/primal_bite.go b/sim/druid/primal_bite.go
+index a61414feb..eeefe8383 100644
+--- a/sim/druid/primal_bite.go
++++ b/sim/druid/primal_bite.go
+@@ -11,7 +11,7 @@ func (druid *Druid) registerPrimalBiteSpell() {
+ 	}
+ 	rank := spellData.PrimalBite.Highest()
+ 	config := spelldata.SpellConfig(&druid.Unit, rank, spelldata.Melee(core.ProcMaskMeleeMHSpecial))
+-	config.ThreatMultiplier = 2.1
++	config.ThreatMultiplier = mission007Value("primal-bite", 2.1, 3)
+ 	// The tooltip's "generating a high amount of threat", which the game files state no effect for.
+ 	// Rank 3's threat in EV-0034; the lower ranks take the same.
+ 	config.ApplyEffects = func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+diff --git a/sim/druid/talents_feral_combat.go b/sim/druid/talents_feral_combat.go
+index d66c2d7c9..7d9c04f20 100644
+--- a/sim/druid/talents_feral_combat.go
++++ b/sim/druid/talents_feral_combat.go
+@@ -66,8 +66,8 @@ func (druid *Druid) applyThickHide() {
+ 	// defense the gear and buffs add (one rating is one skill point). Both are base armor, which the bear
+ 	// forms scale.
+ 	// Level armor in EV-0039.
+-	bonus := float64(druid.level()) * row.EffectN(2).BaseValue()
+-	perDefense := row.EffectN(1).BaseValue() / 100 / core.DefenseRatingPerDefenseLevel
++	bonus := float64(druid.level()) * mission007Value("thick-hide-level", row.EffectN(2).BaseValue(), float64(druid.Talents.ThickHide)*2/3)
++	perDefense := mission007Value("thick-hide-defense", row.EffectN(1).BaseValue(), [...]float64{0, 67, 133, 200}[druid.Talents.ThickHide]) / 100 / core.DefenseRatingPerDefenseLevel
+ 	for _, form := range []struct {
+ 		aura       *core.Aura
+ 		multiplier float64
+@@ -155,6 +155,8 @@ func (druid *Druid) applyNaturalReaction() {
+ 	if druid.Talents.NaturalReaction == 0 {
+ 		return
+ 	}
++	// Parsed game data applies the current dodge. Subtract the announced increment independently.
++	druid.AddStat(stats.DodgePercent, mission007Value("natural-reaction", 0, -float64(druid.Talents.NaturalReaction)))
+ 	row := spellData.NaturalReaction.Rank(druid.Talents.NaturalReaction)
+ 	rageSpell := spellData.NaturalReactionTriggered.Highest()
+ 	metrics := druid.NewRageMetrics(core.ActionID{SpellID: rageSpell.ID})

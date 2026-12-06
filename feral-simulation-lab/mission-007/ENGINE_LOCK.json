@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "checked_utc_date": "2026-12-06",
+  "game_patch": "1.60.1",
+  "toolchain": "go1.27.3",
+  "latest_release": "v1.0.29",
+  "latest_release_commit": "010d84c697afa6943ec62a0eb5cf1ff67ec136c7",
+  "modes": {
+    "A": {
+      "commit": "fe67265b77c8c5ccda0ca425a96d56590222aee1",
+      "spell_client_build": "1.60.1.71091",
+      "item_client_build": "1.60.1.71139",
+      "binary": "wowsimcli-m006",
+      "classification": "Mission 006 locked historical baseline",
+      "binary_sha256": "aef4cc08a72aea81ab6e5e87aea79b7deaa52179c3ef2e3c0a36754c643b4291"
+    },
+    "B": {
+      "commit": "d32a77a6331d7dc3ac780cf005855b4f3b7efbbe",
+      "spell_client_build": "1.60.1.71309",
+      "item_client_build": "1.60.1.71139 with Dec 5 hotfixes",
+      "binary": "wowsimcli-m007-upstream",
+      "classification": "upstream model with partial independent live evidence",
+      "binary_sha256": "76a75b24b5dadb93bf44613bd2e490a5862be116cbe41795418a1f7868d0abe4"
+    },
+    "C": {
+      "alias": "B",
+      "classification": "same announced values already modeled by upstream; no additional patch"
+    },
+    "I": {
+      "base": "B",
+      "binary": "wowsimcli-m007-isolation",
+      "classification": "COUNTERFACTUAL",
+      "patch_sha256": "6b18b33172b6e18f558c24e6cd61c033dd7f941ab4023952c69d5c15bb6cf2d3",
+      "binary_sha256": "fd66573aa56fd11929bd51d08681d2c0f726cb426af0762566cee0bf6af9a020"
+    }
+  },
+  "official_global_druid_rollout_verified": false
+}
