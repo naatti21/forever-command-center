@@ -26,3 +26,11 @@ The status must show private tailnet access. Leave Funnel and port forwarding di
 - Open the PWA again after restoring connectivity. If you see a conflict, download the draft before selecting the server copy and deciding what to reapply.
 
 The proxy-header behavior passed local tests. Actual Windows setup, mobile install and private connectivity are device acceptance checks.
+
+## Guided Windows installer
+
+Extract the package and double-click INSTALL-FCC.cmd. It copies FCC to a per-user installation directory, asks for the Forever game folder, and runs the existing backup and shortcut installer. It reuses Python when possible and asks before installing system dependencies. Close WoW before the addon step.
+
+The optional phone step asks before installing Tailscale and enabling private HTTPS. Authorize the PC in your browser when prompted. On the phone, install Tailscale, authorize it under the same account, and open the HTTPS address printed by setup. Existing Serve or Funnel settings are left intact. If an old FCC process holds port 8765, shut it down from its own window before retrying. The launcher retains your chosen private hostname and authorized login locally. FCC desktop startup at Windows login remains optional.
+
+For browser data migration, open the same FCC origin used with v0.3 and follow the existing migration steps above. The installer does not read or erase browser-local data.
