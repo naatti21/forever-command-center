@@ -1,0 +1,22 @@
+feature,status,evidence,fcc_decision
+Custom weights and brackets,supported,Released Lua profile round trip,Coexist
+FLB1 import supported fields,supported,Released Lua profile round trip,Optional future FCC export
+Pawn import mixed units,supported,Released Lua with corrected FCC input,Optional future FCC export
+Automatic front/rear expertise valuation,unsupported,Same positive marginal score across four baselines,Retain FCC research
+Feral Combat Skill import,unsupported,Fixture ignored and omitted attempted field,Retain FCC research
+Contextual item score and gain,supported,API v5 and fixture,Optional integration after permission
+Complete level 60 optimization,supported,Native fixture selected 16 items,Coexist
+Public complete optimized-set export,unsupported,Actual API v5 table,Do not use private internals
+Public planned enchant list,unsupported,Actual API v5 table,Coexist with FLB UI
+Hit cap and defense standing,supported,API v5 source and hit fixture,Keep semantics in context
+Raid encounter front/rear or healer controls,unsupported,API and model surface,Retain FCC simulations
+Set bonus and item effect valuations,supported,Release scoring and whole-set source,Coexist
+Exact game patch and engine match,unverified,No engine revision or exact build contract,Retain FCC provenance
+In-game locks and blacklist,supported,Native fixture,Coexist
+Profession eligibility filter,supported,Dream availability fixture,Do not infer eligibility from API gain
+Tank Damage and Survival tuner,supported,Native fixture,Retain FCC separate axes
+Multiple scoring lines,supported,API v5 document and released code,Optional context metadata
+Leveling and look-ahead,supported,Level 35 fixture,Coexist
+Actual installed FLB release,unverified,Windows client unavailable,Check on device
+Native rendered FLB UX,unverified,No accessible live client or captured developer images,Review on device
+Rights to persist derived scores across devices,unverified,Public API calls allowed and copying restriction remains,Seek developer confirmation
