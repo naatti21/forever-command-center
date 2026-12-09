@@ -126,6 +126,26 @@ for _,width in ipairs({640, 1440}) do
     assert(window:IsShown() and window:GetWidth() < width and search)
     ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",gameBuild="1.60.1.71139",talentStatus="ok",talents=rows})
     for _,tab in ipairs({"Gear","Talents","Dungeons","Crafting","Research","Overview"}) do click(tab) end
+    assert(loadfile(base .. "Legacy.lua"))("ForeverCommandCenter",ns)
+    local challenge={name="Novice Spelunker",id=62031,complete=false, points=1, criteria={
+        {index=1,name="Shadowfang Keep",assetID=4275,complete=false},
+        {index=2,name="Wailing Caverns"},
+        {index=3,name="The Deadmines",complete=true},
+    }}
+    ns.updateSnapshot({name="Synthetic Mage",level=22,legacy={capturedAt=1700000000,challenges={challenge}}})
+    click("Legacy")
+    assert(visible("Shadowfang Keep · suggested level 20–30"))
+    assert(not visible("Wailing Caverns · suggested"))
+    click("[Missing] Novice Spelunker")
+    assert(visible("[Missing] Shadowfang Keep") and visible("[Not observed] Wailing Caverns"))
+    assert(visible("[Complete] The Deadmines"))
+    ns.updateSnapshot({name="Vanu Naatti",level=27,legacy={capturedAt=1700000000,challenges={challenge}}})
+    ns.showSection("Legacy")
+    assert(visible("Shadowfang Keep · suggested level 20–30"))
+    ns.updateSnapshot({name="Vanu Naatti",level=52,legacy={capturedAt=1700000000,challenges={challenge}}})
+    ns.showSection("Legacy")
+    assert(not visible("Shadowfang Keep · suggested"))
+    assert(visible("No confirmed missing, level-appropriate criterion"))
     click("Dungeons"); click("The Deadmines")
     assert(visible("Smite's Mighty Hammer")); assert(visible("Mr. Smite"))
     click("Smite's Mighty Hammer"); assert(visible("Mr. Smite"))

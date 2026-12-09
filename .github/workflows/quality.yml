@@ -13,6 +13,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y lua5.1
       - run: luac5.1 -p addon/ForeverCommandCenter/*.lua addon/FCCResearchPack/*.lua
       - run: lua5.1 tests/addon_spec.lua
+      - run: lua5.1 tests/legacy_tracker_spec.lua
       - run: lua5.1 tests/research_spec.lua
   bridge:
     strategy:

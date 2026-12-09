@@ -24,7 +24,7 @@ def refresh_cache_version():
     research=ROOT/"research"
     manifest=json.loads((research/"manifest.json").read_text())
     paths=[dashboard/name for name in ("connected.html","connected.css","connected.js","unified.js","anywhere.js",
-            "manifest.webmanifest","fcc-192.png","fcc-512.png")]
+            "manifest.webmanifest","fcc-192.png","fcc-512.png","legacy-planner.html","legacy-planner.css","legacy-planner.js")]
     paths.extend(research/name for name in ("manifest.json","research-pack.json","mission-007/candidate.json",*sorted(manifest["files"])))
     worker=dashboard/"sw.js"
     content=worker.read_text()

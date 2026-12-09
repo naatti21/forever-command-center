@@ -1,6 +1,7 @@
 local _, ns = ...
 local window, content, tracker, minimap, search, heading, scroll, tabs, filter, horizon, scaleDown, scaleUp, back, close, goals
 local tab, selectedItem, selectedDungeon = "Overview", nil, nil
+local selectedLegacyChallenge
 local snapshot, controls, itemIndex, materialInput, indexedPack = nil, {}, {}, nil, nil
 local statusNames = {target="Target", owned="Owned", ignored="Skipped"}
 local slotNames = {"Head", "Neck", "Shoulders", "Shirt", "Chest", "Waist", "Legs", "Feet", "Wrists", "Hands",
@@ -200,7 +201,7 @@ local function refresh()
     end
 
     heading:SetText(selectedItem and "Acquisition" or tab)
-    back:SetShown(selectedItem ~= nil or selectedDungeon ~= nil)
+    back:SetShown(selectedItem ~= nil or selectedDungeon ~= nil or selectedLegacyChallenge ~= nil)
     filter:SetText("Role: " .. (p and p.ui.role or "all"))
     horizon:SetText("Phase: " .. (p and p.ui.horizon or "all"))
     local term = search:GetText():lower()
@@ -378,6 +379,70 @@ local function refresh()
                 end
             end
         end
+    elseif tab == "Legacy" then
+        local native = snapshot and snapshot.legacy
+        local function mark(done)
+            if done==true then return "[Complete] " end
+            if done==false then return "[Missing] " end
+            return "[Not observed] "
+        end
+        local function safeLabel(text)
+            return (tostring(text):gsub("|","||"))
+        end
+        if not native or not native.challenges then
+            row("Legacy challenge progress not observed. Check Y → Legacy Challenges, then /fcc legacy to refresh.")
+        else
+            local imported=native.challengeCapturedAt or native.capturedAt
+            local stamp=type(date)=="function" and date("%m-%d %H:%M",imported)
+            row("Account challenge import · "..(stamp or tostring(imported)))
+            if native.pointBudget then row("Spendable budget cap for this character · "..native.pointBudget) end
+            if selectedLegacyChallenge then
+                for _,challenge in ipairs(native.challenges) do
+                    if challenge.id==selectedLegacyChallenge then
+                        row(mark(challenge.complete)..safeLabel(challenge.name).." · +"..challenge.points.." Legacy")
+                        for _,criterion in ipairs(challenge.criteria or {}) do
+                            row(mark(criterion.complete)..safeLabel(criterion.name or ("Criterion "..criterion.index)))
+                        end
+                        break
+                    end
+                end
+            else
+                if term=="" then
+                    row("Dungeon suggestions for this character · level "..snapshot.level)
+                    local candidates=ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot) or {}
+                    if #candidates==0 then row("No confirmed missing, level-appropriate criterion in the current planning catalog.") end
+                    for _,dungeon in ipairs(candidates) do
+                        row(safeLabel(dungeon.name).." · suggested level "..dungeon.low.."–"..dungeon.high..
+                            " · missing from "..safeLabel(dungeon.challenge))
+                    end
+                    row("Select a challenge to inspect criteria. Search by challenge, category or dungeon.")
+                end
+                local matched = {}
+                for _,challenge in ipairs(native.challenges) do
+                    local match=term=="" or (challenge.name.." "..(challenge.category or "")):lower():find(term,1,true)
+                    for _,criterion in ipairs(challenge.criteria or {}) do
+                        match=match or (criterion.name or ""):lower():find(term,1,true)
+                    end
+                    if match then matched[#matched+1]=challenge end
+                end
+                table.sort(matched,function(a,b)
+                    local function order(challenge)
+                        if challenge.id==62031 or challenge.id==64016 then return 0 end
+                        return challenge.complete==false and 1 or challenge.complete==true and 3 or 2
+                    end
+                    if order(a)~=order(b) then return order(a)<order(b) end
+                    return a.name<b.name
+                end)
+                for i=1,math.min(#matched,18) do
+                    local challenge=matched[i]
+                    row(mark(challenge.complete)..safeLabel(challenge.name).." · +"..challenge.points.." Legacy", function()
+                        selectedLegacyChallenge=challenge.id;scroll:SetVerticalScroll(0);refresh()
+                    end)
+                end
+                if #matched>18 then row("Showing 18 of "..#matched.." challenges. Use Search to narrow the list.") end
+                if #matched==0 then row("No observed challenge matches the search.") end
+            end
+        end
     elseif tab == "Crafting" then
         row("Personal Plan · choices and goals")
         for _, plan in ipairs(professionPlan) do
@@ -535,7 +600,7 @@ local function createWindow()
     end
     scaleUp = button(window, "+", 26, "RIGHT", close, "LEFT", 0, 0, function() changeScale(0.1) end)
     scaleDown = button(window, "−", 26, "RIGHT", scaleUp, "LEFT", 0, 0, function() changeScale(-0.1) end)
-    tabs = {"Overview", "Session", "Gear", "Talents", "Dungeons", "Crafting", "Research"}
+    tabs = {"Overview", "Session", "Gear", "Talents", "Dungeons", "Crafting", "Legacy", "Research"}
     for i, label in ipairs(tabs) do
         local tabWidth = math.floor((width-24)/#tabs)
         button(window, label, tabWidth, "TOPLEFT", window, "TOPLEFT", 12 + (i-1)*tabWidth, -39, function()
@@ -547,7 +612,7 @@ local function createWindow()
     search:SetPoint("TOPLEFT", 64, -70)
     local searchLabel = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     searchLabel:SetPoint("RIGHT", search, "LEFT", -7, 0); searchLabel:SetText("Search")
-    search:SetScript("OnTextChanged", function() selectedItem = nil; scroll:SetVerticalScroll(0); refresh() end)
+    search:SetScript("OnTextChanged", function() selectedItem,selectedLegacyChallenge = nil,nil; scroll:SetVerticalScroll(0); refresh() end)
     search:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     filter = button(window, "Role", 100, "LEFT", search, "RIGHT", 7, 0, function()
         if not p then return end
@@ -562,7 +627,7 @@ local function createWindow()
         refresh()
     end)
     back = button(window, "Back", 68, "LEFT", horizon, "RIGHT", 3, 0, function()
-        if selectedItem then selectedItem = nil else selectedDungeon = nil end
+        if selectedItem then selectedItem = nil else selectedDungeon,selectedLegacyChallenge = nil,nil end
         scroll:SetVerticalScroll(0); refresh()
     end)
     scroll = CreateFrame("ScrollFrame", nil, window, "UIPanelScrollFrameTemplate")
@@ -587,7 +652,7 @@ end
 
 function ns.showSection(section)
     createWindow()
-    tab,selectedItem,selectedDungeon=section,nil,nil
+    tab,selectedItem,selectedDungeon,selectedLegacyChallenge=section,nil,nil,nil
     if section=="Dungeons" and type(GetInstanceInfo)=="function" then
         local ok,name,instanceType=pcall(GetInstanceInfo)
         name=safe(name);instanceType=safe(instanceType)

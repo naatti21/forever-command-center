@@ -376,7 +376,7 @@ async function refresh() {
     document.querySelector("#metadata").textContent=packLabel()+" · Bridge "+status.status+(status.loadedAt?" · "+new Date(status.loadedAt).toLocaleString("en"):"");
     const bridgeChanged=status.status!==previousBridgeStatus;
     previousBridgeStatus=status.status;
-    if(changed||(bridgeChanged&&location.hash==="#command")) await render();
+    if(changed||(bridgeChanged&&["#command","#legacy"].includes(location.hash))) await render();
 }
 async function init() {
     let talents;

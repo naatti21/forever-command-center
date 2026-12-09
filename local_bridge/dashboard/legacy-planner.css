@@ -1,0 +1,14 @@
+#legacy-planner { max-width: 62rem; }
+#legacy-planner header a { color: #b0e8ff; }
+#legacy-planner form, #legacy-planner header { margin-bottom: 1rem; }
+#legacy-planner fieldset { border: 1px solid #53667c; min-width: 0; margin: .8rem 0; }
+#legacy-planner legend { padding: 0 .4rem; }
+.legacy-fields, #legacy-result { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
+.legacy-fields label { display: grid; align-content: end; gap: .25rem; min-width: 0; }
+.legacy-fields input, .legacy-fields select { width: 100%; }
+#legacy-result section { padding: .8rem; border: 1px solid #53667c; border-radius: .6rem; overflow-wrap: anywhere; }
+#legacy-result h2 { font-size: 1rem; margin-top: 0; }
+#legacy-planner [hidden] { display: none !important; }
+.legacy-fields input[type="checkbox"] { width: auto; justify-self: start; }
+#legacy-planner details { margin: .9rem 0; }
+#legacy-current { padding-top: .75rem; }

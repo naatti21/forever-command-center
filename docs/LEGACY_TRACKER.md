@@ -1,0 +1,35 @@
+# FCC Legacy tracker
+
+The **Legacy** tab reports the last native achievement import from the selected
+player's observed ruleset (Hardcore versus non-Hardcore). On an unobserved
+ruleset, it uses only the selected character's import. It does not merge
+unverified status across rulesets, infer credit from kill history, or assume
+unavailable data means incomplete. Account challenges and each character's
+committed perk allocations are separate. Pending/staged changes are not
+exported as committed. Candidate characters are from the observed roster, not
+planned alts. The dungeon ranges are planning suggestions, not rules for
+earning criterion credit. A confirmed missing criterion uses the same level-band
+and ruleset checks for the main and all alts, with no character-specific exceptions.
+
+The in-game **Legacy** tab or `/fcc legacy` offers a searchable challenge list
+and recommends confirmed missing, level-appropriate Novice Spelunker criteria.
+
+On login, relevant achievement events, debug capture and logout, FCC reads
+the achievement/criteria APIs used by Blizzard's Legacy screen. The bridge
+publishes the data only after the SavedVariables file is flushed by logout
+or `/reload`. The app shows the import time, and unknown fields stay unknown.
+
+## Native sources and test
+
+- [Blizzard's published Legacy system guide](https://worldofwarcraft.blizzard.com/en-gb/news/24307383/get-to-know-the-world-of-warcraft-forever-legacy-system).
+- [Forever UI source mirror, Legacy System](https://github.com/Gethe/wow-ui-source/tree/e52e9b10ac9a55e7e3a7956f407da0872bf8a922/Interface/AddOns/Blizzard_LegacySystem): First-party Lua as shipped by the game. `Blizzard_LegacyChallenges.lua` enumerates categories, `Blizzard_LegacyAchievementOverrides.lua` reads each challenge's Legacy currency, and `Blizzard_LegacyTree.lua` looks up committed configs by tree.
+- [Client achievement record](https://www.wowhead.com/forever/achievement=62031/novice-spelunker). Both observed IDs 62031 and 64016 describe the Novice Spelunker challenge; the addon does not assume which variant a character can see.
+- [Shadowfang Keep Group Finder band](https://www.warcrafttavern.com/forever/guides/shadowfang-keep/). Other initial dungeon ranges are advisory where sources disagree.
+
+Windows/game check still required: with the updated addon, compare the
+**Novice Spelunker** list under `Y → Legacy Challenges` against FCC after
+`/reload` and **Sync now**. Compare one known complete and one known missing
+criterion; switch to an alt, confirm roster candidates and compare committed
+ranks; temporarily stage but do not apply a perk and check FCC does not present
+it as purchased. Capture unsupported or mismatched APIs as unknown and report
+the build number, not raw SavedVariables or account information.

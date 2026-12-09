@@ -1,7 +1,7 @@
 "use strict";
-const version="fcc-anywhere-0.4.0-6dab2b02401705e3";
+const version="fcc-anywhere-0.4.0-3fa1090714b53442";
 const paths=["/","/connected","/connected.js","/connected.css","/unified.js","/anywhere.js",
-    "/manifest.webmanifest","/fcc-192.png","/fcc-512.png","/research/manifest.json","/research/research-pack.json",
+    "/legacy-planner","/legacy-planner.css","/legacy-planner.js","/manifest.webmanifest","/fcc-192.png","/fcc-512.png","/research/manifest.json","/research/research-pack.json",
     "/research/mission-007/candidate.json"];
 let allowed=new Set(paths);
 self.addEventListener("install",event=>event.waitUntil((async()=>{

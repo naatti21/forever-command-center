@@ -3,7 +3,7 @@
 const sections = [
     ["command","Command", overview], ["session","Next Session",sessionPageBridge], ["roster","Roster", rosterPage], ["equipment","Equipment", equipmentPage],
     ["talents","Talents", talentPage], ["items","Item Library", itemLibrary], ["dungeons","Dungeons", dungeonPage],
-    ["professions","Professions", professionPage], ["research","Research", researchPage],
+    ["professions","Professions", professionPage], ["legacy","Legacy", legacyPage], ["research","Research", researchPage],
     ["patch","Patch Intelligence", patchPage], ["exchange","Agent Exchange", integration], ["settings","Settings", settingsPage],
     ["search","Search", searchPage],
 ];
@@ -430,6 +430,98 @@ function searchPage() {
     for(const t of workingAssets.get("talents").filter(t=>t.name.toLowerCase().includes(q))) linkTo(element(view,"p"),t.name+" · "+t.tree,"talents");
     if(!view.querySelector("a")) element(view,"p","No research matches.");
 }
+// Planning bands are not instance entry restrictions or criteria completion rules.
+const legacyDungeonBands = new Map([
+    ["Ragefire Chasm or Hall of Thanes", [13,18]],
+    ["Ruins of Lordaeron", [15,22]],
+    ["Wailing Caverns", [15,24]],
+    ["The Deadmines", [17,26]],
+    ["Shadowfang Keep", [20,30]],
+    ["Excavation Site: Wetlands", [24,29]],
+]);
+const legacyDungeonCriteriaByAsset = new Map([[4275,"Shadowfang Keep"]]);
+function legacyStatus(value) {
+    return value===true?"Complete":value===false?"Missing":"Not observed";
+}
+function legacyPage() {
+    const intro=element(view,"article");
+    element(intro,"h3","Account challenge tracker");
+    element(intro,"p","Points are earned by account and allocated separately by character. A dungeon can be missing on the account even when it is no longer a useful run for your main.");
+    const selected=current(), planner=new URLSearchParams();
+    if (Number.isInteger(selected?.level) && selected.level>=1 && selected.level<=60) planner.set("level",selected.level);
+    if (Number.isInteger(selected?.legacy?.pointBudget) && selected.legacy.pointBudget>=0) planner.set("points",selected.legacy.pointBudget);
+    element(intro,"a","Open the Legacy simulation and planner").href="/legacy-planner"+(planner.size?"#"+planner:"");
+    const knownRules=typeof selected?.legacy?.hardcore==="boolean";
+    const challengeTime=r=>r.legacy.challengeCapturedAt??r.legacy.capturedAt;
+    const imports=snapshots.filter(r=>r.legacy?.challenges?.length &&
+        (knownRules ? r.legacy.hardcore===selected.legacy.hardcore : selected ? r.id===selected.id : true))
+        .sort((a,b)=>challengeTime(b)-challengeTime(a));
+    const source=imports[0];
+    element(intro,"p",source?
+        "Last challenge import: "+shownTime(challengeTime(source))+" · "+source.name+
+            (source.legacy.hardcore===true?" · Hardcore":source.legacy.hardcore===false?" · Non-Hardcore":" · Ruleset not observed"):
+        "No challenge import for this selection yet. Log in with the updated FCC addon, then /reload or log out and sync. Not observed is not the same as missing.");
+    if (status?.status==="stale") {
+        element(intro,"p","Showing saved observations. Game completions since the last import may be missing.");
+    }
+    const allocations=element(view,"article");
+    element(allocations,"h3","Current allocation"+(selected?" · "+selected.name:""));
+    if (!Array.isArray(selected?.legacy?.allocations)) element(allocations,"p","Committed Legacy allocations not observed.");
+    else {
+        const perks=selected.legacy.allocations.map(r=>(r.name??"Node #"+r.nodeID)+" "+r.rank+" ("+r.tree+")");
+        element(allocations,"p",(perks.join(" · ")||"No points spent")+" · "+shownTime(selected.legacy.allocationCapturedAt??selected.legacy.capturedAt));
+    }
+    function addCriterion(list, criterion, groupComplete) {
+        const item=element(list,"li");
+        const name=legacyDungeonCriteriaByAsset.get(criterion.assetID)??criterion.name??"Criterion "+criterion.index;
+        const band=legacyDungeonBands.get(name);
+        element(item,"strong",name);
+        element(item,"span"," · "+legacyStatus(criterion.complete));
+        if (groupComplete===true || criterion.complete!==false || !band) return;
+        const [low,high]=band;
+        element(item,"p","Suggested level "+low+"–"+high);
+        const candidates=snapshots.filter(r=>r.level>=low && r.level<=high
+            && (typeof source?.legacy?.hardcore!=="boolean" ||
+                typeof r.legacy?.hardcore!=="boolean" || r.legacy.hardcore===source.legacy.hardcore));
+        if (!candidates.length) element(item,"p","No roster character observed in range.");
+        else element(item,"p","In range from last logged levels: "+candidates.map(r=>
+            r.name+" L"+r.level+" ("+shownTime(r.capturedAt)+
+            (typeof r.legacy?.hardcore!=="boolean"||typeof source?.legacy?.hardcore!=="boolean"?", verify ruleset":"")+")").join(" · "));
+    }
+    const challenges=source?.legacy.challenges??[];
+    const pinned=challenges.find(c=>c.id===62031||c.id===64016||c.name==="Novice Spelunker");
+    const dungeon=element(view,"article");
+    element(dungeon,"h3",pinned?.name??"Novice Spelunker");
+    element(dungeon,"p",legacyStatus(pinned?.complete)+" · +"+(pinned?.points??1)+" Legacy Point for the whole challenge, not per dungeon.");
+    const list=element(dungeon,"ul");
+    if (pinned?.criteria?.length) for (const criterion of pinned.criteria) addCriterion(list,criterion,pinned.complete);
+    else for (const [name] of legacyDungeonBands) addCriterion(list,{name},pinned?.complete);
+    if (!challenges.length) return;
+    const groups=new Map();
+    for (const row of challenges) {
+        if (row===pinned) continue;
+        const group=row.category??"Other challenges";
+        if (!groups.has(group)) groups.set(group,[]);
+        groups.get(group).push(row);
+    }
+    for (const [category,rows] of groups) {
+        const details=element(view,"details");
+        const completed=rows.filter(r=>r.complete===true).length;
+        element(details,"summary",category+" · "+completed+"/"+rows.length+" confirmed");
+        const sorted=[...rows].sort((a,b)=>Number(a.complete===true)-Number(b.complete===true) || a.name.localeCompare(b.name));
+        for (const challenge of sorted) {
+            const row=element(details,"article");
+            element(row,"h3",challenge.name);
+            element(row,"p",legacyStatus(challenge.complete)+" · +"+challenge.points+" Legacy "+(challenge.points===1?"Point":"Points")+
+                (challenge.earnedHere===true?" · Earned on "+source.name:""));
+            if (challenge.criteria?.length) {
+                const criteria=element(row,"ul");
+                for (const criterion of challenge.criteria) addCriterion(criteria,criterion,challenge.complete);
+            }
+        }
+    }
+}
+
 function decodeRoute(fragment) {try{return decodeURIComponent(fragment)}catch{return fragment}}
 function chooseCharacter() {
     if(picker.value) ui.character=picker.value;

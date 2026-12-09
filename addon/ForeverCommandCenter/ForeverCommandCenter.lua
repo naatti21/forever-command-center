@@ -4,6 +4,7 @@ local VERSION, SCHEMA = "0.4.0", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
+local legacyObservation, legacyPending
 local loginGeneration, startupRetryStarted = 0, false
 local startupRetryDelays = {0.25, 1, 3}
 local function say(s) print("|cffd9bc79FCC|r: " .. s) end
@@ -180,15 +181,31 @@ local function snapshot(identity)
             row.lastKnownProfessionsAt=previous.lastKnownProfessionsAt
         end
     end
+    row.legacy = legacyObservation
+    if row.legacy == nil and type(previous)=="table" then row.legacy = previous.legacy end
     FCCDB.characters[identity.key]=row
     if ns and ns.updateSnapshot then ns.updateSnapshot(row) end
     if FCCAdvisor then FCCAdvisor.setCharacter(identity) end
     return true,row
 end
+local function captureLegacy()
+    if ns and ns.observeLegacy then
+        local ok,obs = pcall(ns.observeLegacy,value(time))
+        if ok and obs then
+            local old = legacyObservation
+            if old and old.hardcore == obs.hardcore then
+                if not obs.challenges then obs.challenges,obs.challengeCapturedAt=old.challenges,old.challengeCapturedAt end
+                if not obs.allocations then obs.allocations,obs.allocationCapturedAt=old.allocations,old.allocationCapturedAt end
+            end
+            legacyObservation = obs
+        end
+    end
+end
 local function captureStartup()
     if talentStatus == "unavailable" or talentStatus == "incomplete" then talentStatus = nil end
+    if not legacyObservation or not legacyObservation.challenges then captureLegacy() end
     local ok,row = snapshot(characterIdentity())
-    return ok and row.professionStatus=="ok" and row.restedXP~=nil
+    return ok and row.professionStatus=="ok" and row.restedXP~=nil and (not (ns and ns.observeLegacy) or legacyObservation~=nil)
 end
 local function retryStartup(generation, attempt)
     if generation~=loginGeneration or not ready or not loggedIn then return end
@@ -226,8 +243,9 @@ frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("PLAYER_ENTERING_WORLD")
 frame:RegisterEvent("PLAYER_LOGOUT")
 -- Optional events may differ across clients.
+local legacyEvents = {ACHIEVEMENT_EARNED=true, CRITERIA_UPDATE=true, CRITERIA_EARNED=true}
 local talentEvents = {PLAYER_TALENT_UPDATE=true, TRAIT_CONFIG_UPDATED=true, ACTIVE_PLAYER_SPECIALIZATION_CHANGED=true}
-for _,event in ipairs({"PLAYER_LEVEL_UP","PLAYER_XP_UPDATE","UPDATE_EXHAUSTION","PLAYER_MONEY","PLAYER_UPDATE_RESTING","SKILL_LINES_CHANGED","TRADE_SKILL_LIST_UPDATE","PLAYER_EQUIPMENT_CHANGED","PLAYER_TALENT_UPDATE","TRAIT_CONFIG_UPDATED","ACTIVE_PLAYER_SPECIALIZATION_CHANGED","PLAYER_REGEN_ENABLED"}) do
+for _,event in ipairs({"PLAYER_LEVEL_UP","PLAYER_XP_UPDATE","UPDATE_EXHAUSTION","PLAYER_MONEY","PLAYER_UPDATE_RESTING","SKILL_LINES_CHANGED","TRADE_SKILL_LIST_UPDATE","PLAYER_EQUIPMENT_CHANGED","PLAYER_TALENT_UPDATE","TRAIT_CONFIG_UPDATED","ACTIVE_PLAYER_SPECIALIZATION_CHANGED","PLAYER_REGEN_ENABLED","ACHIEVEMENT_EARNED","CRITERIA_UPDATE","CRITERIA_EARNED"}) do
     pcall(frame.RegisterEvent,frame,event)
 end
 frame:SetScript("OnEvent",function(_,event,arg)
@@ -238,13 +256,16 @@ frame:SetScript("OnEvent",function(_,event,arg)
         startupRetryStarted=false
         loggedIn=true
         talentStatus=nil
+        legacyObservation,legacyPending=nil,nil
         if ready then onStartupEvent() end
     elseif event=="PLAYER_LOGOUT" then
         loginGeneration=loginGeneration+1
         if ready and loggedIn then
+            captureLegacy()
             local identity = characterIdentity()
             local previous = identity and FCCDB.characters[identity.key]
             if type(previous)=="table" then
+                if legacyObservation then previous.legacy = legacyObservation end
                 -- At logout, some APIs have already cleared gear and measured XP.
                 local level = numeric(value(UnitLevel, "player"))
                 -- A new level cannot be combined with the previous level's XP pool.
@@ -259,6 +280,18 @@ frame:SetScript("OnEvent",function(_,event,arg)
     elseif event=="PLAYER_ENTERING_WORLD" then
         talentStatus=nil
         if ready and loggedIn then onStartupEvent() end
+    elseif legacyEvents[event] then
+        if ready and loggedIn and not legacyPending then
+            local generation=loginGeneration
+            legacyPending=true
+            local function refreshLegacy()
+                if generation~=loginGeneration then return end
+                legacyPending=nil
+                if ready and loggedIn then captureLegacy(); snapshot(characterIdentity()) end
+            end
+            local after=type(C_Timer)=="table" and C_Timer.After
+            if type(after)~="function" or not pcall(after,1,refreshLegacy) then refreshLegacy() end
+        end
     elseif talentEvents[event] then
         talentStatus=nil
         if ready and loggedIn then snapshot(characterIdentity()) end
@@ -275,7 +308,12 @@ SlashCmdList.FCC=function(msg)
     if FCCAdvisor and FCCAdvisor.command(msg, identity) then return end
     if ns and ns.toggle and (msg == nil or (type(msg)=="string" and msg:match("^%s*$"))) then ns.toggle(); return end
     talentStatus=nil
+    if ready and loggedIn then captureLegacy() end
     local ok,row=snapshot(identity)
+    if type(msg)=="string" and msg:match("^%s*legacy%s*$") and ns and ns.showSection then
+        ns.showSection("Legacy")
+        return
+    end
     if type(msg)=="string" and msg:match("^%s*debug%s*$") then
         local _,version,build,_,interface=read(GetBuildInfo)
         say("client "..tostring(version).." build "..tostring(build).." / interface "..tostring(interface))
@@ -284,6 +322,7 @@ SlashCmdList.FCC=function(msg)
         if ok then
             say("professions: "..row.professionStatus.."; rested XP: "..tostring(row.restedXP))
             if row.talentStatus then say("talents: "..row.talentStatus) end
+            say("Legacy challenges: "..(row.legacy and row.legacy.challenges and #row.legacy.challenges or "not observed"))
             if row.professions then
                 for _,p in ipairs(row.professions) do say(p.name.." "..p.rank.."/"..p.maxRank) end
             end

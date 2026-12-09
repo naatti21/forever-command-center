@@ -24,6 +24,9 @@ _ASSETS = {
     "/connected": ("connected.html", "text/html; charset=utf-8"),
     "/connected.js": ("connected.js", "text/javascript; charset=utf-8"),
     "/connected.css": ("connected.css", "text/css; charset=utf-8"),
+    "/legacy-planner": ("legacy-planner.html", "text/html; charset=utf-8"),
+    "/legacy-planner.css": ("legacy-planner.css", "text/css; charset=utf-8"),
+    "/legacy-planner.js": ("legacy-planner.js", "text/javascript; charset=utf-8"),
     "/": ("connected.html", "text/html; charset=utf-8"),
     "/legacy-roster": ("index.html", "text/html; charset=utf-8"),
     "/dashboard.css": ("dashboard.css", "text/css; charset=utf-8"),
@@ -166,7 +169,40 @@ class _RequestHandler(BaseHTTPRequestHandler):
             return
         self._reply(HTTPStatus.OK,payload)
 
+    def _plan_legacy(self):
+        lengths = self.headers.get_all("Content-Length", [])
+        if (self.headers.get("Transfer-Encoding") is not None or len(lengths) != 1
+                or not lengths[0].isascii() or not lengths[0].isdigit() or len(lengths[0]) > 5
+                or self.headers.get_all("Content-Type", []) != ["application/json"]):
+            self._reply(HTTPStatus.BAD_REQUEST, {"error": "A bounded JSON body is required."})
+            return
+        size = int(lengths[0])
+        if size > 8192:
+            self._reply(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "Scenario exceeds size limit."})
+            return
+        def reject(_):
+            raise ValueError("Non-finite number")
+        try:
+            from .legacy_optimizer import simulate
+            raw = self.rfile.read(size)
+            if len(raw) != size:
+                raise ValueError("Truncated scenario")
+            data = json.loads(raw.decode("utf-8"), parse_constant=reject)
+            if not isinstance(data, dict) or set(data) - {"mode", "inputs", "point_budget", "current", "allow_respec"}:
+                raise ValueError("Unknown field")
+            payload = simulate(**data)
+        except (ValueError, KeyError, TypeError, RecursionError, OverflowError, OSError):
+            self._reply(HTTPStatus.BAD_REQUEST, {"error": "Invalid scenario. Check your inputs and point budget."})
+            return
+        self._reply(HTTPStatus.OK, payload)
+
     def do_POST(self):
+        if self.path == "/api/v1/legacy-simulate":
+            if self._authorized(write=True):
+                self._plan_legacy()
+            else:
+                self._reply(HTTPStatus.FORBIDDEN, {"error": "forbidden"})
+            return
         if self.path not in ("/api/v1/operations","/api/v1/migrate-browser") and self._authorized():
             self._reply(HTTPStatus.METHOD_NOT_ALLOWED,{"error":"method not allowed"})
             return

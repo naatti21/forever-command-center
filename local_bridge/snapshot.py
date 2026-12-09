@@ -92,6 +92,76 @@ def _profession_rows(value):
     return result
 
 
+_LEGACY_TREES = {"Adventure", "Professions", "Resourcefulness"}
+
+
+def _legacy_observation(value):
+    """Preserve native booleans; absent evidence is not an incomplete challenge."""
+    def rows(raw, limit):
+        if raw == {}:
+            return []
+        if not isinstance(raw, list) or len(raw) > limit or any(not isinstance(row, dict) for row in raw):
+            raise SnapshotError("Invalid Legacy rows.")
+        return raw
+
+    def unique(records, key, high):
+        seen = set()
+        for row in records:
+            field = row.get(key)
+            if not _integer(field, 1, high) or field in seen:
+                raise SnapshotError("Invalid or duplicate Legacy ID.")
+            seen.add(field)
+
+    def label(v):
+        return _text(v) and len(v) <= 240
+
+    if (not isinstance(value, dict) or set(value) - {"capturedAt", "hardcore", "challenges", "allocations", "challengeCapturedAt", "allocationCapturedAt", "pointBudget"}
+            or not _integer(value.get("capturedAt"), 1, 2**53-1)):
+        raise SnapshotError("Invalid Legacy observation.")
+    _optional(value, "hardcore", lambda v: type(v) is bool)
+    for field in ("challengeCapturedAt", "allocationCapturedAt"):
+        _optional(value, field, lambda v: _integer(v, 1, value["capturedAt"]))
+    _optional(value, "pointBudget", lambda v: _integer(v,0,100))
+    result = {k: value[k] for k in ("capturedAt", "hardcore", "challengeCapturedAt", "allocationCapturedAt", "pointBudget") if k in value}
+    if "challenges" in value:
+        challenges = rows(value["challenges"], 120)
+        unique(challenges, "id", 2**31-1)
+        result["challenges"] = []
+        for challenge in challenges:
+            if (set(challenge) - {"id", "name", "category", "points", "complete", "earnedHere", "criteria"}
+                    or not _integer(challenge.get("points"), 1, 100) or not label(challenge.get("name"))):
+                raise SnapshotError("Invalid Legacy challenge.")
+            _optional(challenge, "category", label)
+            for key in ("complete", "earnedHere"):
+                _optional(challenge, key, lambda v: type(v) is bool)
+            challenge = dict(challenge)
+            if "criteria" in challenge:
+                criteria = rows(challenge["criteria"], 100)
+                unique(criteria, "index", 100)
+                for criterion in criteria:
+                    if set(criterion) - {"index", "name", "id", "assetID", "complete"}:
+                        raise SnapshotError("Invalid Legacy criterion.")
+                    _optional(criterion, "name", label)
+                    _optional(criterion, "complete", lambda v: type(v) is bool)
+                    for key in ("id", "assetID"):
+                        _optional(criterion, key, _integer)
+                challenge["criteria"] = criteria
+            result["challenges"].append(challenge)
+    if "allocations" in value:
+        allocations = rows(value["allocations"], 100)
+        unique(allocations, "nodeID", 2**31-1)
+        for allocation in allocations:
+            tree = allocation.get("tree")
+            if (set(allocation) - {"tree", "nodeID", "rank", "name", "spellID"}
+                    or not isinstance(tree, str) or tree not in _LEGACY_TREES
+                    or not _integer(allocation.get("rank"), 1, 100)):
+                raise SnapshotError("Invalid Legacy allocation.")
+            _optional(allocation, "name", label)
+            _optional(allocation, "spellID", _integer)
+        result["allocations"] = allocations
+    return result
+
+
 def _character(key, row):
     if not isinstance(row, dict):
         raise SnapshotError("Expected a character record.")
@@ -141,6 +211,8 @@ def _character(key, row):
             record[field] = _optional(row, field, lambda v: _integer(v, 0))
     if "talents" in row:
         record["talents"] = _talents(row["talents"])
+    if "legacy" in row:
+        record["legacy"] = _legacy_observation(row["legacy"])
     return record
 
 

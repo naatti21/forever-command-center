@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2a">
+  <title>Legacy Planner · Forever Command Center</title>
+  <link rel="stylesheet" href="/connected.css">
+  <link rel="stylesheet" href="/legacy-planner.css">
+  <script defer src="/legacy-planner.js"></script>
+</head>
+<body><main id="legacy-planner">
+  <header><div><h1>Legacy Planner</h1><p>Compare the next point for one character. No in-game settings are changed.</p></div>
+  <a href="/">Back to FCC</a></header>
+  <form id="legacy-inputs">
+    <p>Start with the example values below or replace them with your own. This is a scenario, not live performance data.</p>
+    <div class="legacy-fields" id="legacy-common"></div>
+    <details><summary>Current Legacy allocation (optional)</summary><div class="legacy-fields" id="legacy-current"></div></details>
+    <fieldset id="legacy-adventure"><legend>Adventure · next play session</legend><div class="legacy-fields"></div></fieldset>
+    <fieldset id="legacy-rep"><legend>Reputation · next target</legend><div class="legacy-fields"></div></fieldset>
+    <fieldset id="legacy-prof"><legend>Professions · next skill target</legend><div class="legacy-fields"></div></fieldset>
+    <button type="submit">Compare allocations</button>
+  </form>
+  <p id="legacy-status" role="status">Ready to compare.</p>
+  <div id="legacy-result" aria-live="polite"></div>
+</main></body></html>
