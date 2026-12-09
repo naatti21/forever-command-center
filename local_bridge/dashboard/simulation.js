@@ -81,7 +81,7 @@ function simForm(parent, status, enabled) {
     const row = typeof current === "function" ? current() : null;
     const role = (row ? profile().role : ui.role) || "cat";
     const f = simState.form ??= {mode: "single", budget: "standard", iterations: 5000};
-    if (!f.context || !status.contexts.some(c => c.id === f.context && c.spec === role)) f.context = status.contexts.find(c => c.spec === role)?.id;
+    if (!f.context || !status.contexts.some(c => c.id === f.context)) f.context = status.contexts.find(c => c.spec === role)?.id;
     const ctx = status.contexts.find(c => c.id === f.context);
     const spec = ctx?.spec || role;
     if (f.spec !== spec) { f.spec = spec; f.talents = status.defaults[spec].talents; f.compare = status.defaults[spec].talents; }
@@ -99,7 +99,7 @@ function simForm(parent, status, enabled) {
     pick("Goal", [["single", "Check one build"], ["compare", "Compare builds side by side"], ["optimize", "Find the best talents and start thresholds"]],
         f.mode, v => { f.mode = v; },
         {single: "Fast. One simulation of one talent build.", compare: "Ranks up to six builds on the same random seeds.", optimize: "Searches talents and APL thresholds together. Takes minutes."}[f.mode]);
-    pick("Fight", status.contexts.map(c => [c.id, c.label]), f.context, v => { f.context = v; }, "Switch Cat or Bear with the Role menu at the top.");
+    pick("Fight", status.contexts.map(c => [c.id, c.label]), f.context, v => { f.context = v; }, "Cat fights rank DPS. Bear fights rank threat and keep damage taken in check.");
     const equipment = row?.equipment ?? row?.lastKnownEquipment;
     const gearOptions = [["reference", "Research reference gear"]];
     if (Array.isArray(equipment) && equipment.length) gearOptions.unshift(["observed", `${row.name}'s current gear`]);
