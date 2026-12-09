@@ -26,6 +26,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" release/* \
-            --title "Forever Command Center $(cat VERSION)" \
-            --notes "Desktop app: FCC-$(cat VERSION).zip, unzip and run INSTALL-FCC.cmd. Addon only: unzip FCC-Addon-Pack-$(cat VERSION).zip into Interface/AddOns. See CHANGELOG.md."
+          # A release made by hand on GitHub (which also creates the tag) gets the files attached.
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" release/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" release/* \
+              --title "Forever Command Center $(cat VERSION)" \
+              --notes "Desktop app: FCC-$(cat VERSION).zip, unzip and run INSTALL-FCC.cmd. Addon only: unzip FCC-Addon-Pack-$(cat VERSION).zip into Interface/AddOns. See CHANGELOG.md."
+          fi

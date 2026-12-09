@@ -35,7 +35,8 @@ jobs:
       - name: Run the watch on the newest wowsimcli
         run: |
           extra=""
-          if [ "${{ inputs.accept }}" = "true" ]; then extra="--accept"; fi
+          # The first run (no baseline yet) stores its results as the baseline.
+          if [ "${{ inputs.accept }}" = "true" ] || [ ! -f research/sim-watch/baseline.json ]; then extra="--accept"; fi
           python -m local_bridge.simulation.watch --data "$RUNNER_TEMP/fcc-watch" --out watch-report.json $extra | tee watch-summary.md
           cat watch-summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
@@ -43,8 +44,8 @@ jobs:
           name: watch-report
           path: watch-report.json
       - name: Store the new baseline
-        if: inputs.accept == true
         run: |
+          if git diff --quiet --exit-code -- research/sim-watch 2>/dev/null && [ -z "$(git status --porcelain research/sim-watch)" ]; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add research/sim-watch/baseline.json
