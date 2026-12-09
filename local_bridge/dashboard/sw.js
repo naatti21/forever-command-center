@@ -1,8 +1,8 @@
 "use strict";
-const version="fcc-anywhere-0.4.0-a570d5e277a4c80d";
-const paths=["/","/connected","/connected.js","/connected.css","/simulation.js","/unified.js","/anywhere.js",
-    "/legacy-planner","/legacy-planner.css","/legacy-planner.js","/manifest.webmanifest","/fcc-192.png","/fcc-512.png","/research/manifest.json","/research/research-pack.json",
-    "/research/mission-007/candidate.json","/research/legacy-dungeons.json"];
+const version="fcc-anywhere-0.5.0-cc67ddc97067974b";
+const paths=["/","/connected","/connected.js","/connected.css","/simulation.js","/unified.js","/anywhere.js","/briefing-model.js","/briefing.js",
+    "/legacy-planner","/legacy-planner.css","/legacy-planner.js","/flb-export.js","/manifest.webmanifest","/fcc-192.png","/fcc-512.png","/research/manifest.json","/research/research-pack.json",
+    "/research/mission-007/candidate.json","/research/legacy-dungeons.json","/item-icons.jpg","/item-icons.json"];
 let allowed=new Set(paths);
 self.addEventListener("install",event=>event.waitUntil((async()=>{
     const cache=await caches.open(version);
@@ -11,6 +11,8 @@ self.addEventListener("install",event=>event.waitUntil((async()=>{
     const payload=await manifest.json();
     allowed=new Set([...paths,...Object.keys(payload.files).map(x=>"/research/"+x)]);
     await cache.addAll([...allowed]);
+    // Keep serving the previous complete shell if pre-caching this release fails.
+    await self.skipWaiting();
 })()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{
     for(const name of await caches.keys()) if(name.startsWith("fcc-anywhere-")&&name!==version) await caches.delete(name);

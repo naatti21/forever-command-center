@@ -5,7 +5,7 @@ const fmt = new Intl.NumberFormat("en", {minimumFractionDigits:2, maximumFractio
 const labels = {default_pool:"Default pool", no_darkmoon:"No Darkmoon", no_t0_5:"No T0.5",
     no_expensive_craft:"No expensive crafted gear", dungeon:"Dungeon loot only", dungeon_quest:"Dungeon + quest", quest_priority:"Quest priority"};
 const base = "/research/mission-005/";
-let research, catalogue, items, roadmap, paths, lock, manifest, pack, status, snapshots = [];
+let research, catalogue, items, roadmap, paths, lock, manifest, pack, mission007, itemIcons, status, snapshots = [];
 const cache = new Map();
 const stateKey = "fcc.connected.v1";
 let state = {schemaVersion:1,profiles:{}};
@@ -97,9 +97,18 @@ function observation(row) {
     return new Date(row.capturedAt*1000).toLocaleString("en") + (age > 86400 ? " · stale" : "");
 }
 const obsolete = row => Boolean(row?.gameBuild && row.gameBuild !== lock.game_build);
-const packLabel = () => `Mission 006 · Research Pack ${pack.manifest.version}`;
+const packLabel = () => `Research Pack ${mission007.packVersion} · Mission 007 Bear evidence`;
 function gearing(role, id) { return research[role].profiles.find(r => r.id === id); }
 function itemTitle(id) { return items.get(Number(id))?.name ?? ("Item " + id); }
+function iconFor(parent,id) {
+    const slug=(packItems().get(id)?.icon??items.get(id)?.raw.icon)?.toLowerCase();
+    const position=itemIcons?.[slug];
+    if (!Array.isArray(position)) return;
+    const icon=element(parent,"span","","item-icon");
+    icon.setAttribute("aria-hidden","true");
+    icon.style.backgroundPosition=`-${position[0]}px -${position[1]}px`;
+    return icon;
+}
 function gearList(parent, gear) {
     const ul = element(parent, "ul");
     for (const [slot, entry] of (gear?.items ?? []).entries()) {
@@ -148,11 +157,11 @@ function bearMetrics(parent,m) {
     element(parent,"p",values.filter(([,v])=>typeof v==="number").map(([k,v])=>k+" "+fmt.format(v)).join(" · "));
     if (m.death_ci95) element(parent,"p","Simulated death probability "+fmt.format(m.death_probability*100)+" % · 95% interval "+m.death_ci95.map(x=>fmt.format(x*100)).join("–")+" %");
 }
-function relicCards(role) {
-    element(view,"h3","Idols · Mission 006");
-    element(view,"p","Level 60 research contexts. Performance depends on gear, talents and encounter.");
+function relicCards(role, parent = view) {
+    element(parent,"h3","Idols · Mission 006");
+    element(parent,"p","Level 60 research contexts. Performance depends on gear, talents and encounter.");
     for (const item of pack.items.filter(item=>item.finding?.role===role)) {
-        const card=element(view,"article");
+        const card=element(parent,"article");
         element(card,"h4",item.name+" · "+item.finding.context);
         element(card,"p",item.uses[role]+" · "+pack.evidence[item.finding.evidence]);
         const locations=item.routes.map(r=>[r.zone||r.zoneId,r.npc||r.npcName,r.name,r.spellId&&`Spell #${r.spellId}`].filter(Boolean).join(" · ")).filter(Boolean);
@@ -173,6 +182,7 @@ function recommendations() {
         const step=hybrid().find(r=>r.character_level>row.level);
         return step ? [{id:"level-"+step.order,type:"talent",label:step.name+" "+step.rank+" · level "+step.character_level,reason:"Feral hybrid leveling plan",confidence:"Estimate"}] : [];
     }
+    if (prefs.role === "bear") return [];
     const selected=gearing(prefs.role,research[prefs.role].restricted.default_pool?.winner) ?? gearing(prefs.role,research[prefs.role].reference_id);
     if (!Array.isArray(row.equipment)) return [];
     const equipped=new Set(row.equipment.map(r=>r.itemID));
@@ -193,133 +203,6 @@ function recommendations() {
     }
     return found.slice(0,3);
 }
-const titleCase=v=>typeof v==="string"&&v?v[0].toUpperCase()+v.slice(1).toLowerCase():null;
-function ago(epoch) {
-    if (typeof epoch!=="number"||!Number.isFinite(epoch)||epoch<=0) return "at an unknown time";
-    const seconds=Date.now()/1000-epoch;
-    if (seconds<-300) return "in the future (check the PC clock)";
-    if (seconds<90) return "just now";
-    if (seconds<3600) return Math.round(seconds/60)+" min ago";
-    if (seconds<172800) return Math.round(seconds/3600)+" h ago";
-    return Math.round(seconds/86400)+" days ago";
-}
-const bridgeIssues={
-    changed:"The game was writing its save file. FCC retries automatically.",
-    invalid:"The game save could not be understood. Showing the last good data.",
-    unreadable:"The game save could not be opened. Check file permissions.",
-    missing:"The game save file is gone. Log in and use /reload to recreate it.",
-    storage:"The latest observation could not be stored. Check free disk space.",
-};
-// One plain-language summary of where the game data stands, used in the header and on Home.
-function gameDataState() {
-    if (!status) return {state:"loading",text:"Loading…"};
-    const count=snapshots.length, chars=count+" character"+(count===1?"":"s");
-    const read=status.loadedAt?Date.parse(status.loadedAt)/1000:null;
-    if (status.status==="offline") return {state:"offline",text:count?"Offline · showing "+chars+" saved on this device":"Offline · research only",
-        help:"Reconnect to the PC running FCC to see new game data."};
-    if (status.status==="ready") return {state:"ok",text:"Game data up to date · "+chars+(read?" · read "+ago(read):"")};
-    if (status.status==="stale") return {state:"warn",text:"Showing the last good game data · "+chars,help:bridgeIssues[status.issue]??"FCC will retry automatically."};
-    return {state:"waiting",text:"Waiting for game data",help:"Log in to WoW Forever with the FCC addon enabled, then type /reload or log out."};
-}
-function step(list, done, title, detail) {
-    const li=element(list,"li","",done?"done":"todo");
-    element(li,"span",done?"✓":"",'step-mark').setAttribute("aria-hidden","true");
-    const body=element(li,"div");
-    element(body,"strong",title+(done?" · done":""));
-    if (detail) element(body,"p",detail);
-    return body;
-}
-function shortcutCards(parent, entries) {
-    const grid=element(parent,"div","","shortcuts");
-    for (const [hash,title,text] of entries) {
-        const a=linkTo(grid,"",hash);a.className="shortcut";
-        element(a,"strong",title);element(a,"span",text);
-    }
-}
-function overview() {
-    const row=current(), data=gameDataState();
-    if(!row){
-        const start=element(view,"article","","getting-started");
-        element(start,"h3","Get started");
-        element(start,"p","Three steps connect your characters. Research, items and dungeons already work without them.");
-        const list=element(start,"ol","","steps");
-        step(list,true,"Open Command Center","You are here. Keep this window or the FCC shortcut handy.");
-        step(list,status?.status!=="unavailable"&&status?.status!=="offline","Install the addon",
-            "Close WoW and run INSTALL-FCC.cmd, or extract the addon ZIP from the dist folder into Interface\\AddOns. Enable “Forever Command Center” on the character screen.");
-        step(list,false,"Save a character",
-            "Log in and type /reload, or log out. The character appears here within a few seconds; this page updates by itself.");
-        if (data.help) element(start,"p",data.help,"callout "+data.state);
-        element(view,"h3","Explore while you wait");
-        shortcutCards(view,[["items","Item Library","Where every researched item drops and how to get it."],
-            ["dungeons","Dungeons","Bosses, loot and level ranges."],["research","Research","Simulated Cat and Bear loadouts."],
-            ["legacy","Legacy","Account challenges and point planning."]]);
-        return;
-    }
-    const hero=element(view,"article","","hero");
-    element(hero,"h3",row.name+" · Level "+row.level+" · "+(row.className??titleCase(row.classFile)??"Unknown"),"class-"+String(row.classFile??"").toLowerCase());
-    element(hero,"p",[row.raceName,row.realm,"Saved in game "+ago(row.capturedAt)].filter(Boolean).join(" · "));
-    if (typeof row.xp==="number"&&typeof row.xpMax==="number"&&row.xpMax>0&&row.xp<=row.xpMax&&row.level<60) {
-        element(hero,"p",`${new Intl.NumberFormat("en").format(row.xp)} / ${new Intl.NumberFormat("en").format(row.xpMax)} XP · ${Math.floor(100*row.xp/row.xpMax)}% to level ${row.level+1}`);
-        progress(hero,"Level progress",row.xp,row.xpMax);
-    }
-    if (row.capturedAt && Date.now()/1000-row.capturedAt>86400)
-        element(hero,"p","This snapshot is "+ago(row.capturedAt).replace(" ago"," old")+". Log in and type /reload to refresh it. Suggestions are paused until then.","callout warn");
-    if(obsolete(row)) linkTo(element(hero,"p","","callout warn"),"The game build changed since the research was made. Review what still applies.","patch");
-    if (data.help && data.state!=="ok") element(hero,"p",data.help,"callout "+data.state);
-    element(hero,"p","Character observed "+observation(row)+" · Bridge read "+(status.loadedAt?new Date(status.loadedAt).toLocaleString("en"):"Pending"),"fine-print");
-
-    element(view,"h3","Up next");
-    const prefs=profile();
-    const suggested=recommendations();
-    const source=legacySource(row), openDungeons=source?legacyOpenDungeons(source):[];
-    const legacyNow=openDungeons.filter(d=>legacyCandidates(source,d.low,d.high).includes(row));
-    if (legacyNow.length) {
-        const box=element(view,"article","","suggestion legacy-suggestion");
-        element(box,"h4","Legacy dungeons "+row.name+" can run now");
-        const ul=element(box,"ul","","legacy-now");
-        for (const d of legacyNow) {
-            const li=element(ul,"li");element(li,"strong",d.name);
-            li.append(" · level "+d.low+"–"+d.high+" · missing from "+[...new Set(d.challenges)].join(", "));
-        }
-        element(box,"p","Challenge credit is account-wide, so one run is enough on any character. Check the group finder before queueing.","fine-print");
-        linkTo(box,"See all Legacy challenges","legacy");
-    }
-    if (!legacyNow.length && openDungeons.length) {
-        const next=openDungeons.find(d=>d.low>row.level);
-        if (next) linkTo(element(view,"p","","muted"),"Next missing Legacy dungeon for "+row.name+": "+next.name+" from level "+next.low+".","legacy");
-    } else if (source===undefined && row.level<60) linkTo(element(view,"p","","muted"),"Log in with the FCC addon and /reload to import Legacy challenges and get dungeon suggestions.","legacy");
-    if(!suggested.length&&!legacyNow.length) element(view,"p","Nothing urgent from the research for this character. Plan your next play session or browse items to set new goals.","muted");
-    for(const r of suggested) {
-        const box=element(view,"article","","suggestion");element(box,"h4",r.label);element(box,"p",r.reason);
-        element(box,"p",r.confidence+(r.limits?" · "+r.limits:""),"fine-print");
-        if(r.item) linkTo(box,"How to get it","items/"+r.item);
-        const buttons=element(box,"div","","button-row");
-        for(const [label,value,cls] of [["Add to goals","accepted","primary"],["Later","later","secondary"],["Dismiss","dismissed","secondary"]]) {
-            const b=action(buttons,label,()=>{prefs.decisions[r.id]=value;if(value==="accepted"&&r.item) prefs.items[r.item]="Target";save();render();});
-            b.className=cls;
-        }
-    }
-    const goals=Object.entries(prefs.items).filter(([,mark])=>mark==="Target"||mark==="In progress");
-    if (goals.length) {
-        element(view,"h3","Your goals");
-        const ul=element(view,"ul","","goal-list");
-        for(const [id,mark] of goals.slice(0,6)) linkTo(element(ul,"li"),mark+" · "+itemTitle(id),"items/"+id);
-        if (goals.length>6) element(view,"p",(goals.length-6)+" more in the Item Library.","muted");
-    }
-    const progressRows=historyRows.filter(e=>e.id===identity(row));
-    if(progressRows.length>=2) {
-        const prev=progressRows.at(-2);
-        if(prev.facts.level!==row.level) element(view,"p",`Recorded level change: ${prev.facts.level} → ${row.level}`);
-        else if(valid(row.xp)&&valid(prev.facts.xp)&&row.xp>=prev.facts.xp)
-            element(view,"p",`XP since the previous retained observation: ${number(row.xp-prev.facts.xp)}`);
-    }
-    element(view,"h3","Shortcuts");
-    shortcutCards(view,[["session","Plan next session","Pick an objective and tasks; take them into the game."],
-        ["legacy","Legacy challenges","Missing dungeon criteria and point planning."],
-        ["equipment","Equipment","What you wear compared with the research."],
-        ["professions","Review profession projects","Skill levels, materials and trainer checks."]]);
-}
-
 async function integration() {
     const row=current(), prefs=profile();
     const text=element(view,"textarea");
@@ -360,7 +243,8 @@ async function integration() {
         engineCommit:pack.manifest.engineCommit,referenceEngineCommit:manifest.engineCommit,source:"FCC Connected",dataFreshness:observation(row),
         snapshot:row?Object.fromEntries(["name","realm","level","classFile","raceFile","gameBuild","equipment","talents","talentStatus","talentConfigID","activeFormID","stats","professions","capturedAt"].map(k=>[k,row[k]??null])):null,
         goals:{role:prefs.role,items:prefs.items},recommendations:recommendations(),
-        research:{cat:gearing("cat",research.cat.reference_id),bear:gearing("bear",research.bear.reference_id),relics:pack.relicComparisons},
+        research:{cat:gearing("cat",research.cat.reference_id),bear:gearing("bear",research.bear.reference_id),
+            bearStatus:"historical_missions_005_006",relics:pack.relicComparisons,relicStatus:{cat:"tested_contexts",bear:"historical_mission_006"}},
         patchStatus:obsolete(row)?"build_mismatch":row?.gameBuild?"matching_build":"unknown",
         researchGaps:["Person-specific simulation pending","Bag and bank observations unavailable"],question:question.value.slice(0,2000)});
     action(view,"Agent Exchange JSON",()=>display(packet()));
@@ -443,13 +327,17 @@ async function render() {
         while(redrawRequested) {
             redrawRequested=false;
             const [hash,target]=location.hash.slice(1).split("/");
-            const selected=sections.find(([key])=>key===hash)??sections.find(([key])=>key===(location.pathname==="/"?"roster":"command"));
+            const selected=sections.find(([key])=>key===(hash==="session"?"command":hash))??sections[0];
             const [id,title,build]=selected;
-            for(const a of document.querySelectorAll("#tabs a, #quickbar a")) {
+            for(const a of document.querySelectorAll("#tabs a")) {
                 if(a.hash==="#"+id) a.setAttribute("aria-current","page");
                 else a.removeAttribute("aria-current");
             }
+            const settings=document.querySelector("#settings-controls");
+            settings.hidden=true;
+            document.body.append(settings);
             view.replaceChildren();
+            document.body.dataset.view=id;
             element(view,"h2",title);
             try { await build(target); }
             catch(error) { element(view,"p",error.message); }
@@ -472,20 +360,17 @@ async function refresh() {
         if(preferred) picker.value=identity(preferred);
         document.querySelector("#role").value=profile().role;
     }
-    const health=document.querySelector("#metadata"), data=gameDataState();
-    health.textContent=data.text;health.dataset.state=data.state;
-    health.title=packLabel()+" · Bridge "+status.status+(status.loadedAt?" · "+new Date(status.loadedAt).toLocaleString("en"):"");
+    document.querySelector("#metadata").textContent=packLabel()+" · Bridge "+status.status+(status.loadedAt?" · "+new Date(status.loadedAt).toLocaleString("en"):"");
     const bridgeChanged=status.status!==previousBridgeStatus;
     previousBridgeStatus=status.status;
-    if(changed||(bridgeChanged&&["","#command","#legacy"].includes(location.hash))) await render();
+    if(changed||(bridgeChanged&&["", "#command","#session","#legacy"].includes(location.hash))) await render();
 }
 async function init() {
     let talents;
-    [research,catalogue,lock,manifest,pack,paths,talents]=await Promise.all([
+    [research,catalogue,lock,manifest,pack,paths,talents,mission007,itemIcons]=await Promise.all([
         get(base+"smart-bis.json"),get(base+"gear-universe.json"),get(base+"ENGINE_LOCK.json"),
         get("/research/manifest.json"),get("/research/research-pack.json"),get("/research/mission-003/leveling-paths.json"),
-        get("/research/mission-002-talent-catalog.json")]);
-    workingAssets.set("legacyDungeons",await get("/research/legacy-dungeons.json").catch(()=>({dungeons:[]})));
+        get("/research/mission-002-talent-catalog.json"),get("/research/mission-007/candidate.json"),get("/item-icons.json").catch(()=>({}))]);
     items=new Map(catalogue.items.map(i=>[i.id,i]));
     roadmap=await get(base+"dungeon-roadmap.json");
     workingAssets.set("talents",talents);
@@ -497,7 +382,11 @@ async function init() {
     await refresh();
     if(anywhere.online()) void refreshHistory();
     setInterval(async()=>{
-        if(document.visibilityState==="visible") {await anywhere.sync();await refresh();}
+        if(document.visibilityState==="visible") {
+            const before=JSON.stringify(state.profiles);
+            await anywhere.sync();await refresh();
+            if(before!==JSON.stringify(state.profiles)&&["", "#command","#session","#legacy"].includes(location.hash)) await render();
+        }
     },20000);
 }
 document.addEventListener("DOMContentLoaded",()=>init().catch(error=>{

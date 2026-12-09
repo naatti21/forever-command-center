@@ -11,7 +11,7 @@ from uuid import uuid4
 
 MAX_BODY = 262144
 ID = re.compile(r"[a-zA-Z0-9._-]{1,80}\Z")
-KINDS = {"profile", "account", "project", "session"}
+KINDS = {"profile", "account", "project"}
 PROTECTED = {"constructor", "prototype", "__proto__"}
 SCHEMA_VERSION = 3
 
@@ -87,7 +87,7 @@ def equipment(value):
 
 
 def valid_profile(value):
-    return (shape(value, ("role","items","prices","decisions"), ("materials","savedEquipment","agentAnalysis","equipmentSets"))
+    return (shape(value, ("role","items","prices","decisions"), ("materials","savedEquipment","agentAnalysis","equipmentSets","comparison"))
             and value["role"] in ("cat","bear")
             and mapping(value["items"], lambda k,v: item_id(k) and v in ("Unknown","Owned","Equipped","Target","In progress","Skip"))
             and mapping(value["prices"], lambda k,v: integer(v))
@@ -95,34 +95,43 @@ def valid_profile(value):
             and mapping(value.get("materials", {}), lambda k,v: integer(v, 0, 1000000))
             and equipment(value.get("savedEquipment"))
             and mapping(value.get("equipmentSets",{}),lambda k,v:text(k,100) and equipment(v),12)
+            and valid_comparison(value.get("comparison",{}))
             and ("agentAnalysis" not in value or (shape(value["agentAnalysis"], ("analysis",), ("confidence","receivedAt"))
                  and all(text(v, 20000 if k == "analysis" else 80, True) for k,v in value["agentAnalysis"].items()))))
 
 
-def valid_session(value):
-    if not (shape(value, ("characterId","objective","minutes","tasks","researchVersion"), ("notes",))
-            and character(value["characterId"]) and text(value["objective"], 200)
-            and integer(value["minutes"], 1, 1440)
-            and text(value["researchVersion"], 64) and text(value.get("notes", ""), 400, True)
-            and isinstance(value["tasks"], list) and len(value["tasks"]) <= 12):
+def valid_comparison(value):
+    def bounded_range(v):
+        return isinstance(v,list) and len(v)==2 and all(integer(n,0,10000000) for n in v) and v[0]<=v[1]
+
+    def duration(v):
+        return "minutes" not in v or bounded_range(v["minutes"])
+
+    if not shape(value,(),("killXPPerHour","dungeons","crafting","reputation")):
         return False
-    ids = set()
-    for task in value["tasks"]:
-        if not (shape(task, ("id","label","status","kind"), ("itemId","note")) and valid_id(task["id"])
-                and task["id"] not in ids and text(task["label"], 180) and task["status"] in ("pending","done","deferred")
-                and task["kind"] in ("gear","dungeon","profession","checklist")
-                and text(task.get("note", ""), 240, True)
-                and (task.get("itemId") is None or integer(task["itemId"], 1, 2147483647))):
+    if "killXPPerHour" in value and not bounded_range(value["killXPPerHour"]):
+        return False
+    if not mapping(value.get("dungeons",{}),lambda k,v: text(k,80) and shape(v,(),("minutes","access","includesQueue"))
+            and duration(v) and v.get("access") in (None,"confirmed","unavailable")
+            and type(v.get("includesQueue",False)) is bool,30):
+        return False
+    if "crafting" in value:
+        entry=value["crafting"]
+        if not (shape(entry,("label","profession","skill","complete"),("materialsKnown","minutes")) and duration(entry)
+                and text(entry["label"],100) and text(entry["profession"],80) and integer(entry["skill"],1,1000)
+                and entry["complete"] is False and type(entry.get("materialsKnown",False)) is bool):
             return False
-        ids.add(task["id"])
+    if "reputation" in value:
+        entry=value["reputation"]
+        if not (shape(entry,("label","remaining","complete"),("minutes",)) and duration(entry)
+                and text(entry["label"],100) and integer(entry["remaining"],1,10000000) and entry["complete"] is False):
+            return False
     return True
 
 
 def valid_entity(kind, key, value):
     if kind == "profile":
         return profile_key(key) and valid_profile(value)
-    if kind == "session":
-        return valid_id(key) and valid_session(value)
     if kind == "account":
         return key == "personal" and shape(value, ("notes","professions"), ("created",)) and text(value["notes"], 4000, True) and mapping(
             value["professions"], lambda k,v: re.fullmatch("[A-Z]+", k) and text(v, 200), 12) and mapping(
@@ -222,10 +231,21 @@ class Database:
             latest = db.execute("SELECT COALESCE(MAX(revision),0) FROM changes").fetchone()[0]
             reset = generation != current or after > latest
             entities = [dict(kind=r["kind"],key=r["object_key"],revision=r["revision"],value=json.loads(r["body"]))
-                        for r in db.execute("SELECT * FROM entities WHERE revision>? ORDER BY revision",(0 if reset else after,))]
+                        for r in db.execute("SELECT * FROM entities WHERE revision>? AND kind IN ('profile','account','project') ORDER BY revision",(0 if reset else after,))]
             return dict(version=1,generation=current,cursor=latest,reset=reset,entities=entities,
                         syncedAt=now(), observationsChanged=reset or db.execute(
                             "SELECT 1 FROM changes WHERE revision>? AND domain='observation' LIMIT 1",(after,)).fetchone() is not None)
+
+    def retired_sessions(self):
+        """Export historical data without reactivating its old synchronization protocol."""
+        with self.transaction() as db:
+            sessions = [dict(key=r["object_key"],revision=r["revision"],value=json.loads(r["body"]))
+                        for r in db.execute("SELECT object_key,revision,body FROM entities WHERE kind='session' ORDER BY revision")]
+            events = [dict(id=r["event_id"],status=r["status"],value=json.loads(r["body"]))
+                      for r in db.execute("SELECT event_id,status,body FROM addon_events ORDER BY event_id")]
+            notes = [dict(id=r["event_id"],value=json.loads(r["body"]))
+                     for r in db.execute("SELECT event_id,body FROM quick_notes ORDER BY event_id")]
+            return {"schemaVersion":1,"sessions":sessions,"events":events,"notes":notes}
 
     def mutate(self, op):
         if not (shape(op, ("operationId","generation","kind","key","baseRevision","value"))
@@ -246,8 +266,6 @@ class Database:
             current = self.entity(db,kind,key)
             if op["baseRevision"] != (current["revision"] if current else 0):
                 raise Conflict(current)
-            if kind == "session" and current and value["characterId"] != current["value"]["characterId"]:
-                raise ValueError("Session character is immutable.")
             result = self.put(db,kind,key,value)
             db.execute("INSERT INTO operations VALUES (?,?,?)", (op["operationId"],digest,encode(result)))
             return result
@@ -301,60 +319,6 @@ class Database:
                 (PARTITION BY id ORDER BY captured DESC,revision DESC) AS position FROM observations)
                 WHERE position=1 ORDER BY id""")
             return [json.loads(r[0]) for r in rows]
-
-    def record_notes(self, entries, known_characters):
-        if not isinstance(entries,dict) or len(entries)>80:
-            return
-        with self.transaction(write=True) as db:
-            for key, row in entries.items():
-                if (valid_id(key) and shape(row,("characterId","note","at"),("sessionId",))
-                        and character(row["characterId"]) and row["characterId"] in known_characters
-                        and text(row["note"],240) and integer(row["at"],1,int(time.time())+300)
-                        and ("sessionId" not in row or valid_id(row["sessionId"]))):
-                    db.execute("INSERT OR IGNORE INTO quick_notes VALUES (?,?)",(key,encode(row)))
-
-    def quick_notes(self):
-        with self.transaction() as db:
-            return [json.loads(row[0]) for row in db.execute("SELECT body FROM quick_notes ORDER BY event_id DESC LIMIT 100")]
-
-    def record_progress(self, entries, known_characters):
-        if not isinstance(entries, dict) or len(entries) > 160:
-            return
-        fields=("sessionId","characterId","revision","generation","taskId","label","baseStatus","baseNote","status","note","at")
-        with self.transaction(write=True) as db:
-            for event_id,event in sorted(entries.items(),key=lambda i:str(i[0])):
-                if not (valid_id(event_id) and shape(event,fields) and valid_id(event["sessionId"])
-                        and valid_id(event["taskId"]) and valid_id(event["generation"]) and character(event["characterId"])
-                        and event["characterId"] in known_characters and integer(event["revision"],1)
-                        and text(event["label"],180) and event["baseStatus"] in ("pending","done","deferred") and event["status"] in ("pending","done","deferred")
-                        and text(event["baseNote"],240,True) and text(event["note"],240,True)
-                        and integer(event["at"],1,int(time.time())+300)):
-                    continue
-                if db.execute("SELECT 1 FROM addon_events WHERE event_id=?",(event_id,)).fetchone():
-                    continue
-                row=self.entity(db,"session",event["sessionId"])
-                state="conflict"
-                if (row and self.generation(db)==event["generation"] and row["value"]["characterId"]==event["characterId"]
-                        and row["revision"]>=event["revision"]):
-                    for t in row["value"]["tasks"]:
-                        if t["id"]!=event["taskId"] or t["label"]!=event["label"]:
-                            continue
-                        before=(event["baseStatus"],event["baseNote"])
-                        after=(event["status"],event["note"])
-                        actual=(t["status"],t.get("note",""))
-                        if actual==after:
-                            state="applied"
-                        elif actual==before:
-                            t.update(status=event["status"],note=event["note"])
-                            self.put(db,"session",row["key"],row["value"])
-                            state="applied"
-                        break
-                db.execute("INSERT INTO addon_events VALUES (?,?,?)",(event_id,state,encode(event)))
-
-    def progress_conflicts(self):
-        with self.transaction() as db:
-            return [dict(id=r["event_id"],event=json.loads(r["body"])) for r in db.execute(
-                "SELECT event_id,body FROM addon_events WHERE status='conflict' ORDER BY rowid DESC LIMIT 50")]
 
     def register_research(self, version, provenance):
         with self.transaction(write=True) as db:

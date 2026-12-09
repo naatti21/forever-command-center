@@ -10,6 +10,6 @@ The stdlib Python Bridge stays bound to localhost. Its background watcher loads 
 
 Desktop and mobile share the existing navy and gold shell. The service worker caches versioned research and application assets. IndexedDB stores the latest normalized snapshot, authoritative plan copies and durable drafts. Device UI preferences keep their existing local browser storage. The server enforces revision comparisons and idempotent writes and can reset the synchronization generation after a restore.
 
-Optional private HTTPS uses Tailscale Serve on the same Bridge process. The addon operates offline. A player pastes an FCCSESSION1 packet and WoW writes bounded task progress and manual notes to SavedVariables on logout or reload. The Bridge journals and validates them. Mission 007 remains an independent research candidate and prior research remains active.
+Optional private HTTPS uses Tailscale Serve on the same Bridge process. The addon operates offline and uses WoW’s SavedVariables to export character and Legacy observations. The same browser model runs on desktop and mobile. The Bridge validates observations and synchronizes useful account data. Mission 007 remains a separate research candidate.
 
 The Anywhere builder hashes the application assets and independent research files to stamp the service worker cache key. Re-run tools/build_anywhere.py when updating either pack or application assets. A worker only activates after its complete version has been cached.

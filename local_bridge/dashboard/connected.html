@@ -2,39 +2,43 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101c2a">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1928">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/fcc-192.png">
   <title>Forever Command Center</title>
   <link rel="stylesheet" href="/connected.css">
   <script defer src="/connected.js"></script>
+  <script defer src="/briefing-model.js"></script>
+  <script defer src="/briefing.js"></script>
   <script defer src="/simulation.js"></script>
   <script defer src="/unified.js"></script>
+  <script defer src="/flb-export.js"></script>
   <script defer src="/anywhere.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#view">Skip to content</a>
-<main>
-<header>
-  <div class="brand">
-    <h1>Forever Command Center</h1>
-    <p id="metadata" class="health" role="status" data-state="loading">Loading…</p>
-    <div class="sync-banner"><span id="anywhere-status" role="status">Checking synchronization</span>
-    <button id="sync-now" type="button" class="secondary">Sync now</button><span id="offline-install"></span></div>
-  </div>
-  <div class="controls">
-    <label>Character<select id="character"></select></label>
-    <label>Role<select id="role"><option value="cat">Cat</option><option value="bear">Bear</option></select></label>
-  </div>
-</header>
 <div class="shell">
-<nav id="tabs" aria-label="Command Center"></nav>
-<div class="work-area">
-  <form id="global-search" role="search"><label>Search research <input id="query" type="search" placeholder="Item, boss, quest, recipe or talent" autocomplete="off"></label><button>Search</button></form>
-  <div id="view" tabindex="-1"></div>
+  <aside class="sidebar">
+    <header class="brand"><img src="/fcc-192.png" alt="" width="34" height="34"><h1>Forever Command Center</h1></header>
+    <nav id="tabs" aria-label="Command Center">
+      <div id="primary-links"></div>
+      <details id="more-navigation"><summary>More</summary><div id="secondary-links"></div></details>
+    </nav>
+    <div class="sync-banner"><span id="anywhere-status" role="status">Checking synchronization</span></div>
+  </aside>
+  <main class="work-area">
+    <div class="research-controls">
+      <form id="global-search" role="search"><label>Search <input id="query" type="search" placeholder="Item, boss, quest, recipe or talent"></label><button>Search</button></form>
+      <div class="controls"><label>Character<select id="character"></select></label>
+      <label id="role-control">Research role<select id="role"><option value="cat">Cat</option><option value="bear">Bear</option></select></label></div>
+    </div>
+    <div id="view" tabindex="-1"></div>
+  </main>
 </div>
+<div hidden id="settings-controls">
+  <p id="metadata" role="status">Loading research…</p>
+  <div class="controls"><button id="sync-now" type="button">Sync now</button><button id="compact" type="button" aria-pressed="false">Compact layout</button></div>
+  <span id="offline-install" role="status"></span>
 </div>
-</main>
-<nav id="quickbar" aria-label="Quick navigation"></nav>
 </body></html>

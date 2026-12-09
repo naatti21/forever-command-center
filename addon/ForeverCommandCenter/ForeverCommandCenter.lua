@@ -1,10 +1,10 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON, ns = ...
-local VERSION, SCHEMA = "0.4.1", 2
+local VERSION, SCHEMA = "0.5.1", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
-local legacyObservation, legacyPending
+local legacyObservation, legacyPending, questRows
 local loginGeneration, startupRetryStarted = 0, false
 local startupRetryDelays = {0.25, 1, 3}
 local function say(s) print("|cffd9bc79FCC|r: " .. s) end
@@ -182,6 +182,8 @@ local function snapshot(identity)
         end
     end
     row.legacy = legacyObservation
+    if questRows==nil and ns and ns.readQuests then questRows=ns.readQuests() end
+    row.quests=questRows
     if row.legacy == nil and type(previous)=="table" then row.legacy = previous.legacy end
     FCCDB.characters[identity.key]=row
     if ns and ns.updateSnapshot then ns.updateSnapshot(row) end
@@ -244,6 +246,7 @@ frame:RegisterEvent("PLAYER_ENTERING_WORLD")
 frame:RegisterEvent("PLAYER_LOGOUT")
 -- Optional events may differ across clients.
 local legacyEvents = {ACHIEVEMENT_EARNED=true, CRITERIA_UPDATE=true, CRITERIA_EARNED=true}
+pcall(frame.RegisterEvent,frame,"QUEST_LOG_UPDATE")
 local talentEvents = {PLAYER_TALENT_UPDATE=true, TRAIT_CONFIG_UPDATED=true, ACTIVE_PLAYER_SPECIALIZATION_CHANGED=true}
 for _,event in ipairs({"PLAYER_LEVEL_UP","PLAYER_XP_UPDATE","UPDATE_EXHAUSTION","PLAYER_MONEY","PLAYER_UPDATE_RESTING","SKILL_LINES_CHANGED","TRADE_SKILL_LIST_UPDATE","PLAYER_EQUIPMENT_CHANGED","PLAYER_TALENT_UPDATE","TRAIT_CONFIG_UPDATED","ACTIVE_PLAYER_SPECIALIZATION_CHANGED","PLAYER_REGEN_ENABLED","ACHIEVEMENT_EARNED","CRITERIA_UPDATE","CRITERIA_EARNED"}) do
     pcall(frame.RegisterEvent,frame,event)
@@ -256,7 +259,7 @@ frame:SetScript("OnEvent",function(_,event,arg)
         startupRetryStarted=false
         loggedIn=true
         talentStatus=nil
-        legacyObservation,legacyPending=nil,nil
+        legacyObservation,legacyPending,questRows=nil,nil,nil
         if ready then onStartupEvent() end
     elseif event=="PLAYER_LOGOUT" then
         loginGeneration=loginGeneration+1
@@ -280,6 +283,9 @@ frame:SetScript("OnEvent",function(_,event,arg)
     elseif event=="PLAYER_ENTERING_WORLD" then
         talentStatus=nil
         if ready and loggedIn then onStartupEvent() end
+    elseif event=="QUEST_LOG_UPDATE" then
+        questRows=nil
+        if ready and loggedIn then snapshot(characterIdentity()) end
     elseif legacyEvents[event] then
         if ready and loggedIn and not legacyPending then
             local generation=loginGeneration
@@ -304,9 +310,15 @@ end)
 SLASH_FCC1="/fcc"
 SlashCmdList.FCC=function(msg)
     local identity, unmodifiedStatus, nameStatus = characterIdentity()
-    if ns and ns.sessionCommand and ns.sessionCommand(msg, identity) then return end
     if FCCAdvisor and FCCAdvisor.command(msg, identity) then return end
     if ns and ns.toggle and (msg == nil or (type(msg)=="string" and msg:match("^%s*$"))) then ns.toggle(); return end
+    if type(msg)=="string" and msg:match("^%s*help%s*$") then
+        for _,line in ipairs({"FCC commands:",
+            "/fcc · open or close the window (also the minimap button)",
+            "/fcc legacy · missing Legacy challenges · /fcc import · paste a package from the app",
+            "/fcc tooltips · item tooltip lines on or off · /fcc debug · capture details"}) do say(line) end
+        return
+    end
     talentStatus=nil
     if ready and loggedIn then captureLegacy() end
     local ok,row=snapshot(identity)

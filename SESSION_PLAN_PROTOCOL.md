@@ -1,9 +1,5 @@
-# FCCSESSION1 and the addon journal
+# Retired session protocol
 
-From a synchronized session, select **Show addon import** and copy the packet. In WoW use /fcc session import. The packet contains an ASCII header and rolling checksum, session ID, server revision, realm-qualified character key, playtime, objective, research version, notes, database generation and up to 12 task rows. Text fields are lower-case hex encoded UTF-8. Task rows hold a stable ID, category code, pending/done/deferred state, optional item ID, label and note.
+FCCSESSION1 import, manual progress and `/fcc note` were retired in favor of Character Briefing. The existing per-character settings and account SavedVariables remain intact. Historical SQLite sessions, journal events and notes can be downloaded from desktop Settings. Each upgraded browser can download its own archived drafts from Settings.
 
-The addon validates the envelope, bounds, unique task IDs and exact character identity before changing the active plan. It stores the local import time. Re-importing the same revision keeps local edits. Older revisions and revisions that disagree with unsynchronized task changes are rejected. After restoring an older database, preserve pending progress and create a new session ID.
-
-Changes returned in FCCDB.sessionProgress have an event ID, character, session, generation, prior state, new state and timestamp. The Bridge applies a task change only when the character, generation, known label and prior state still match. Duplicate events are harmless. Conflicts stay reviewable on Next Session. A newer confirming import can clear acknowledged addon events for that session.
-
-The /fcc note command writes a bounded private note to FCCDB.quickNotes, with character, timestamp and optional active-session ID. The Bridge collects it after logout or reload and the app labels it as manual. FCCPLAN1 personal marks and the legacy Advisor package remain supported.
+FCCPLAN1 personal item marks and the read-only Advisor package remain supported. See [Character Briefing](docs/CHARACTER_BRIEFING.md) and [sync and rollback](SYNC_PROTOCOL.md).

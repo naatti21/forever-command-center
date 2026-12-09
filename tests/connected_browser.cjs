@@ -26,13 +26,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         const errors=[];page.on("pageerror",error=>errors.push(error.message));
         await page.goto(url+"/connected");
         await page.getByRole("heading",{name:/Feral Druid · Level 60/}).waitFor();
-        const open=async name=>{
-            // Phones reach secondary sections through the bottom bar's More menu.
-            if(await page.locator("#quickbar").isVisible()) await page.getByRole("button",{name:"More"}).click();
-            await page.getByRole("link",{name,exact:true}).click();
-        };
-        await page.getByRole("link",{name:"Home",exact:true}).first().waitFor();
-        await open("Agent Exchange");
+        await page.getByRole("link",{name:"Agent Exchange",exact:true}).click();
         await page.getByRole("button",{name:"Advisor package",exact:true}).click();
         const transfer=page.getByRole("textbox",{name:"Exchange package"});
         const value=await transfer.inputValue();
@@ -49,7 +43,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         await page.getByRole("button",{name:"Import Personal Plan",exact:true}).click();
         await page.getByRole("button",{name:"Addon targets package",exact:true}).click();
         assert.equal(await transfer.inputValue(),"FCCPLAN1:220606=t");
-        await open("Research");
+        await page.getByRole("link",{name:"Research",exact:true}).click();
         await page.getByText(/Effective Health/).first().waitFor();
         await page.locator("#role").selectOption("cat");
         await page.getByText("817.14 ± 0.37 DPS",{exact:true}).waitFor();

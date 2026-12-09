@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "engine_commit": "eaf385d96a62657790529a5002896c7fba9604ca",
+  "game_patch": "1.60.1",
+  "context": "Mission 003 prebis raid rear 180s Adaptive",
+  "units": "DPS per stat point, per rating point (Crit/Hit/Expertise/Haste), per equipped weapon DPS, per Feral skill",
+  "iterations": 20000,
+  "seed": "95001",
+  "control_run": "1671df5fde8ffc279c7f156dc4d3d1c242151361304dbc473c13f6857312edb0",
+  "dps_per_unit": {
+    "agility": 0.6912889880794764,
+    "strength": 0.6003578219936707,
+    "attack-power": 0.2502851247343828,
+    "crit": 0.5447139997911578,
+    "hit": 0.47813407695048643,
+    "expertise": 0.47342113950392184,
+    "haste": 0.2028111626580526,
+    "weapon-dps": 2.1855853705830195,
+    "feral-skill": 5.06581775414933
+  }
+}

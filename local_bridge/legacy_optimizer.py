@@ -5,7 +5,7 @@ Game tooltips are transcribed in GAME_DATA; rested baseline is an explicit model
 assumption, and all sample inputs are editable scenario data, never observations.
 """
 
-from decimal import Decimal
+from decimal import Decimal, ROUND_FLOOR, ROUND_HALF_UP
 from itertools import product
 from math import ceil, isfinite
 
@@ -50,6 +50,7 @@ PERKS = {
 
 SCENARIO_DEFAULTS = {
     "leveling": {
+        "activity": "outdoor",
         "character_level": 25,
         "rest_hours": 48,
         "current_level_xp": 25_000,
@@ -64,11 +65,14 @@ SCENARIO_DEFAULTS = {
         "remaining_reputation": 21_000,
         "reputation_per_action": 500,
         "minutes_per_action": 12,
+        "payout_rounding": "unverified",
+        "observed_payouts_by_rank": None,
     },
     "crafting": {
         "crafts_without_perk": None,
         "gold_per_craft": None,
         "expected_crafts_by_rank": None,
+        "materials_per_attempt": None,
     },
     "gathering": {"base_scarce_materials": 20},
 }
@@ -153,11 +157,23 @@ def _parse_inputs(mode, inputs):
         raise ValueError("Unknown input for Legacy scenario")
     values = {**SCENARIO_DEFAULTS[mode], **inputs}
     for key, value in values.items():
-        if key == "expected_crafts_by_rank":
+        if key in ("activity","payout_rounding"):
+            allowed = ("outdoor","dungeon","parked_alt") if key=="activity" else ("unverified","floor","nearest")
+            if value not in allowed:
+                raise ValueError(f"Invalid {key}")
+            continue
+        if key in ("expected_crafts_by_rank", "observed_payouts_by_rank"):
             if value is not None:
-                if not isinstance(value, dict) or set(value).difference({"1", "2", "3", "4", "5"}):
-                    raise ValueError("expected_crafts_by_rank must map rank strings 1–5 to expected attempts")
-                values[key] = {r: _number(v, key) for r, v in value.items()}
+                ranks = {str(r) for r in range(0 if key=="observed_payouts_by_rank" else 1,6)}
+                if not isinstance(value, dict) or set(value).difference(ranks):
+                    raise ValueError(f"Invalid {key} rank inputs")
+                values[key] = {r: _number(v, key, minimum=1 if key=="observed_payouts_by_rank" else 0) for r, v in value.items()}
+            continue
+        if key == "materials_per_attempt":
+            if value is not None:
+                if not isinstance(value,dict) or len(value)>20 or any(not isinstance(k,str) or not k.strip() or len(k)>80 for k in value):
+                    raise ValueError("Invalid material requirements")
+                values[key]={k:_number(v,key,maximum=1000000,integer=True) for k,v in value.items()}
             continue
         required_nonzero = {"character_level", "current_level_xp", "baseline_xp_per_hour", "reputation_per_action"}
         values[key] = _number(
@@ -184,7 +200,7 @@ def _score(mode, build, x):
         bonus = min(pool, x["base_kill_xp"])
         no_perk_rested_xp = min(XP * 1.5, x["initial_rested_xp"] + x["rest_hours"] * XP * 0.05 / 8)
         no_perk_bonus = min(no_perk_rested_xp, x["base_kill_xp"]) if level < 60 else 0
-        qualifying = x["qualifying_killing_blows"]
+        qualifying = x["qualifying_killing_blows"] if x["activity"]!="dungeon" else 0
         # Observed time saved is input for this scenario, not inferred from spell proc/overheal rules.
         thrill_minutes = thrill * (x["measured_minutes_saved_per_thrill_rank"] or 0) if qualifying else 0
         talent_points_ahead = min(51, max(0, level - 9 + talented)) - min(51, max(0, level - 9))
@@ -204,13 +220,19 @@ def _score(mode, build, x):
             "talented_minutes_saved_measured_model": talent_minutes,
         }
     if mode == "reputation":
-        per_action_base = Decimal(str(x["reputation_per_action"]))
+        payouts=x["observed_payouts_by_rank"] or {}
+        rank=build.get("diplomat",0)
+        per_action_base = Decimal(str(payouts.get("0",x["reputation_per_action"])))
         remaining = Decimal(str(x["remaining_reputation"]))
-        per_action = per_action_base * (Decimal(1) + Decimal("0.02") * build.get("diplomat", 0))
+        per_action = Decimal(str(payouts[str(rank)])) if str(rank) in payouts else per_action_base*(Decimal(1)+Decimal("0.02")*rank)
+        if str(rank) not in payouts and x["payout_rounding"]!="unverified":
+            rounding=ROUND_FLOOR if x["payout_rounding"]=="floor" else ROUND_HALF_UP
+            per_action=max(Decimal(1),per_action.quantize(Decimal(1),rounding=rounding))
         without = ceil(remaining / per_action_base)
         actions = ceil(remaining / per_action)
         return (without - actions) * x["minutes_per_action"], {
             "reputation_per_action_unrounded": float(per_action),
+            "payout_evidence": "observed" if str(rank) in payouts else x["payout_rounding"],
             "actions_without_perk": without,
             "actions_with_perk": actions,
             "actions_saved": without - actions,
@@ -230,6 +252,8 @@ def _score(mode, build, x):
         "crafts_without_perk": without,
         "expected_crafts": expected,
         "tooltip_skill_up_increase_pct": 4 * rank,
+        "expected_materials": {name:amount*expected for name,amount in x["materials_per_attempt"].items()}
+            if expected is not None and x["materials_per_attempt"] is not None else None,
     }
 
 
@@ -244,7 +268,7 @@ def _record(mode, build, inputs, current):
     }
 
 
-def simulate(mode, inputs=None, *, point_budget=1, current=None, allow_respec=False):
+def simulate(mode, inputs=None, *, point_budget=1, current=None, allow_respec=False, respec_gold=None, reset_verified=False):
     """Compare legal plans for one goal, at a single point budget.
 
     The integer budget is total spendable per character, not unspent points.
@@ -255,6 +279,9 @@ def simulate(mode, inputs=None, *, point_budget=1, current=None, allow_respec=Fa
         raise ValueError("Unknown Legacy optimization goal")
     if not isinstance(allow_respec, bool):
         raise ValueError("allow_respec must be true or false")
+    if not isinstance(reset_verified,bool):
+        raise ValueError("reset_verified must be true or false")
+    quote=_number(respec_gold,"respec_gold",nullable=True)
     budget = _number(point_budget, "point_budget", maximum=LAUNCH_SPEND_CAP, integer=True)
     inputs_supplied = inputs or {}
     x = _parse_inputs(mode, inputs)
@@ -280,6 +307,38 @@ def simulate(mode, inputs=None, *, point_budget=1, current=None, allow_respec=Fa
     best = options[0]
     baseline = _record(mode, {}, x, current)
     current_result = _record(mode, current, x, current)
+    next_ranks=[]
+    if current_result["spent"]<budget:
+        for perk in MODE_PERKS[mode]:
+            rank=current.get(perk,0)+1
+            if rank>PERKS[perk][1]:
+                continue
+            new_build={**current,perk:rank}
+            if not _rank_path(new_build,current):
+                continue
+            value,detail=_score(mode,new_build,x)
+            delta=value-current_result["value"] if value is not None and current_result["value"] is not None else None
+            option={"perk":perk,"rank":rank,"delta":delta}
+            if mode=="reputation":
+                option["runs_saved"]=current_result["details"]["actions_with_perk"]-detail["actions_with_perk"]
+            if perk=="well_rested":
+                option["extra_kill_xp_used"]=detail["rested_bonus_xp_used"]-current_result["details"]["rested_bonus_xp_used"]
+                option["thrill_break_even_minutes"]=detail["rested_minutes_saved"]-current_result["details"]["rested_minutes_saved"]
+            next_ranks.append(option)
+    next_ranks.sort(key=lambda r:(r["delta"] is None,-(r["delta"] or 0)))
+    best_next=next((r for r in next_ranks if r["delta"] is not None and r["delta"]>0),None)
+    respec=None
+    if best["requires_respec"]:
+        net=best["value"]-current_result["value"] if best["value"] is not None and current_result["value"] is not None else None
+        can_compare=quote is not None and reset_verified
+        respec={"quoted_gold":quote,"verified":can_compare,"incremental_benefit":net,
+                "status":"compare" if can_compare and net and net>0 else "keep_current"}
+        if can_compare and mode=="crafting" and net is not None:
+            respec["net_gold"]=net-quote
+            if net<=quote:
+                respec["status"]="keep_current"
+        if can_compare and net and net>0 and mode!="crafting":
+            respec["gold_per_unit_gain"]=quote/net
     warnings = []
     if mode == "reputation" and budget < 6:
         warnings.append("First Diplomat rank requires 5 other points in Resourcefulness; full rank requires at least 10 total.")
@@ -292,15 +351,15 @@ def simulate(mode, inputs=None, *, point_budget=1, current=None, allow_respec=Fa
         if x["character_level"] < 60 and x["measured_minutes_saved_per_talented_rank"] is None:
             warnings.append("Earlier talent unlocks are shown but unmeasured speed gains are excluded; Talented does not raise the 51-point cap.")
     if mode == "reputation":
-        warnings.append("Continuous per-action estimate before possible in-game rounding and faction-specific restrictions. Verify one actual payout.")
+        warnings.append("Run counts are exact for the entered payout and rounding model. Unknown rounding and faction-specific restrictions may change a breakpoint.")
     if mode == "crafting":
         warnings.append("Working Overtime boosts skill-up chance, not finished item yield. Supply attempt estimates by rank; no skill-up formula is assumed.")
     if mode == "gathering":
         warnings.append("Bountiful Harvest affects Scarce materials only, not ordinary ore, skins, or herbs. Projection assumes a relative discovery chance and no saturation; yield is not guaranteed.")
     if allow_respec:
-        warnings.append("Gold fees are not deducted. Compare trainer cost with the benefit before changing the build.")
+        warnings.append("A paid change needs the character's current trainer quote and verified reset availability.")
     if current.get("talented", 0) or best["allocation"].get("talented", 0):
-        warnings.append("Blizzard confirmed a Talented reset bug on Dec 1, 2026: it can require class talent resets (including dual spec). Check current fix and fees at the trainer.")
+        warnings.append("Dec 1 Blizzard support confirmed a US fix and expected an EU fix. A Dec 5 player reported success; current realm behavior and the trainer quote are not observed by FCC.")
     return {
         "mode": mode,
         "point_budget": budget,
@@ -313,6 +372,9 @@ def simulate(mode, inputs=None, *, point_budget=1, current=None, allow_respec=Fa
         "current": current_result,
         "alternatives": options[1:12],
         "rank_path": _rank_path(best["allocation"], None if best["requires_respec"] else current),
+        "next_ranks":next_ranks,
+        "next_rank":best_next,
+        "paid_respec":respec,
         "inputs": x,
         "warnings": warnings,
     }

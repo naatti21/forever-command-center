@@ -4,7 +4,7 @@
 
 1. Open FCC's **Legacy** tab. Identify unfinished challenges from game evidence and review suitable roster characters. An unknown criterion is not an incomplete criterion.
 2. Open **Legacy Planner**. Select a goal: leveling, reputation, crafting or gathering. The offered values are examples, not observations. Enter the character's total eligible spending budget (maximum 16 for this game rules build) and, if already allocated, the current ranks.
-3. Compare allocations. Existing ranks stay in place unless **Include hypothetical respec** is selected. Nothing is applied to WoW by FCC. Costs are not deducted; compare the actual trainer quote and check the Talented reset bug before spending.
+3. Compare legal next ranks. A hypothetical paid change remains comparison-only until the current trainer quote and reset availability are verified. See [Character Briefing](CHARACTER_BRIEFING.md#comparing-ranks) for the evidence and safeguards.
 4. For leveling, measure time spent recovering on the same route before and after the change. Outdoor killing blows can trigger Thrill of Adventure; dungeon kills cannot. Missing recovery inputs do not become projected gains.
 
 ### Transparent examples
@@ -14,13 +14,13 @@
 - **Crafting:** supply expected attempts by rank. The tooltip only states the skill-up chance increase; no recipe-specific gain, yield or gold saving is assumed without input.
 - **Gathering:** Bountiful Harvest estimates extra Scarce materials, not ordinary gathering yield.
 
-The planner compares one goal at a time; it does not invent an exchange rate between gold, reputation, questing speed and raid utility. On an endgame main, make a rep respec before a meaningful rep grind; use profession ranks while skill points are still a bottleneck. A geared main without an active grind need not respec just because it has reached level 60.
+The optimizer compares one goal at a time. Reputation reports runs saved, crafting reports estimated attempts and materials, and gathering projects scarce material yield. Compare these with the current allocation and quoted fee.
 
 ## Validation boundary
 
 Locally served UI/API, pure calculations, and addon snapshots with fixtures do not confirm the real WoW client exposes your live criterion progress. Verify in real play: log in, open Legacy Challenges in WoW, export via the addon's normal capture, `/reload` or relog, then check FCC. Compare a completed and a pending dungeon criterion (e.g. Shadowfang Keep) and compare alt vs main allocations. An offline phone cannot ask the PC Bridge to run a fresh calculation.
 
-## Codex follow-on: model the best next session, not only the best perk
+## Activity comparisons in Character Briefing
 
 Keep the native addon read-only: observe account challenge evidence and the active character's level/build, and show a small number of confirmed pending candidates with a reason. Keep scheduling, simulation and data joins in FCC Desktop. Mobile should mirror the same plan data, not maintain a second set of rules.
 

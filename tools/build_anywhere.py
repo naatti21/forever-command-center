@@ -1,4 +1,4 @@
-"""Build the active v0.3 Research Pack with an independent Mission 007 candidate overlay."""
+"""Build the FCC v0.5 addon and versioned Mission 007 Research Pack."""
 import hashlib
 import json
 import re
@@ -22,19 +22,19 @@ def pack(name, source):
 def refresh_cache_version():
     dashboard=ROOT/"local_bridge/dashboard"
     research=ROOT/"research"
-    manifest=json.loads((research/"manifest.json").read_text())
-    paths=[dashboard/name for name in ("connected.html","connected.css","connected.js","simulation.js","unified.js","anywhere.js",
-            "manifest.webmanifest","fcc-192.png","fcc-512.png","legacy-planner.html","legacy-planner.css","legacy-planner.js")]
+    manifest=json.loads((research/"manifest.json").read_text(encoding="utf-8"))
+    paths=[dashboard/name for name in ("connected.html","connected.css","connected.js","simulation.js","unified.js","anywhere.js","briefing-model.js","briefing.js",
+            "manifest.webmanifest","fcc-192.png","fcc-512.png","legacy-planner.html","legacy-planner.css","legacy-planner.js","flb-export.js","item-icons.jpg","item-icons.json")]
     paths.extend(research/name for name in ("manifest.json","research-pack.json","mission-007/candidate.json","legacy-dungeons.json",*sorted(manifest["files"])))
     worker=dashboard/"sw.js"
-    content=worker.read_text()
+    content=worker.read_text(encoding="utf-8")
     template=re.sub(r'const version="fcc-anywhere-[^"]+";', 'const version="<CACHE_VERSION>";',content,count=1)
     if template==content:
         raise ValueError("Missing versioned service worker.")
     digest=hashlib.sha256(template.encode())
     for path in paths:
         digest.update(hashlib.sha256(path.read_bytes()).digest())
-    worker.write_text(template.replace("<CACHE_VERSION>","fcc-anywhere-0.4.0-"+digest.hexdigest()[:16]),encoding="utf-8")
+    worker.write_text(template.replace("<CACHE_VERSION>","fcc-anywhere-0.5.0-"+digest.hexdigest()[:16]),encoding="utf-8")
 
 
 LEGACY_BEGIN="-- BEGIN GENERATED legacy-dungeons (tools/build_anywhere.py from research/legacy-dungeons.json)\n"
@@ -76,23 +76,27 @@ def main():
     refresh_cache_version()
     research=ROOT/"research/mission-007/candidate.json"
     pack_dir=ROOT/"addon/FCCResearchPack"
-    candidate=json.loads(research.read_text())
-    lines=["-- Static candidate data. Active advice continues to use ResearchData.lua.",
+    candidate=json.loads(research.read_text(encoding="utf-8"))
+    lines=["-- Static candidate data. Simulation evidence is displayed separately from live observations.",
            "if not FCCResearchPackData then return end","FCCResearchPackData.mission007Candidate = {",
            '    status = "candidate",',
            f'    version = "{candidate["researchVersion"]}",',
+           f'    packVersion = "{candidate["packVersion"]}",',
            f'    gameBuild = "{candidate["gameBuild"]}",',
            "    findings = {"]
     for row in candidate["findings"]:
         label = f"{row['display']} [{row['status']}]"
         lines.append("        "+json.dumps(label,ensure_ascii=False)+",")
+    lines.extend(["    },","    bearRelicHighlights = {"])
+    for item_id, label in candidate["bearRelicHighlights"].items():
+        lines.append(f"        [{int(item_id)}] = "+json.dumps(label,ensure_ascii=False)+",")
     lines.extend(["    },","}",""])
     (pack_dir/"Mission007Candidate.lua").write_text("\n".join(lines),encoding="utf-8")
     outputs={
-        "FCC-Addon-0.4.1.zip":ROOT/"addon/ForeverCommandCenter",
-        "FCC-Research-Pack-2026.12.06.1-M007-Candidate.zip":pack_dir,
+        "FCC-Addon-0.5.1.zip":ROOT/"addon/ForeverCommandCenter",
+        f'FCC-Research-Pack-{candidate["packVersion"]}.zip':pack_dir,
     }
-    (ROOT/"dist/SHA256SUMS-0.4.txt").write_text("".join(
+    (ROOT/"dist/SHA256SUMS-0.5.txt").write_text("".join(
         f"{pack(name,source)}  {name}\n" for name,source in outputs.items()))
 
 

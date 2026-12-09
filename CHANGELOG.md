@@ -1,23 +1,16 @@
 # Changelog
 
-## Desktop simulation and addon usability — 2026-12-09
+## 0.5.1 Command Desk + Simulation — 2026-12-09
 
-- New **Simulation** page in the desktop app (Character group). It runs WoWSims Forever's `wowsimcli` on this PC in the background with a progress bar and a Stop button. Three goals: check one talent build, compare up to six builds on shared seeds, or search talents and APL start thresholds together (SimLoop racing search with a holdout on fresh seeds). Bear searches keep DTPS no worse than the starting build.
-- Gear can be the character's last observed equipment from the addon or the research reference gear. Results show the mean with a 95% interval, the difference to the best and a copy button for each talent string, and are kept on this PC.
-- **Install simulator** downloads the latest official `wowsimcli` release for this operating system into `%LOCALAPPDATA%\FCC\simulation\engine`. `--wowsimcli PATH` or `FCC_WOWSIMCLI` point to a self-built binary. Simulation endpoints answer only on the PC itself, never through the phone link.
-- Addon 0.4.1: section titles and short notes are styled apart from list rows, clickable rows end with ›, and actions (Done, Later, notes, Mark, tags, tracker switches) are buttons that show their state. The active tab is highlighted and remembered. Header controls and the minimap button have hover help, right-click on the minimap button opens the session, the search box shows a hint, empty states say what to do, and `/fcc help` lists every command.
+- Combines the Command Desk 0.5.0 build from the player's PC (Character Briefing, FLB export, item icons, retired session workflow) with desktop simulation.
+- New **Simulation** page: installs the official WoWSims Forever `wowsimcli`, then checks one talent build, compares up to six builds on shared seeds, or searches talents and APL start thresholds together on observed or reference gear. Bear searches keep DTPS no worse than the starting build. Endpoints answer only on the PC itself.
+- Addon 0.5.1: hover help on the tabs, header buttons and minimap button, the active tab is highlighted, and `/fcc help` lists the commands. Legacy dungeon suggestions for every challenge come from `research/legacy-dungeons.json`.
 
-## Usability pass — 2026-12-09
+## v0.4 Character Briefing
 
-- Legacy dungeon suggestions now cover every challenge with dungeon criteria, not only Shadowfang Keep and Novice Spelunker. One shared catalog (`research/legacy-dungeons.json`) holds 26 dungeons and wings and feeds both the app and the addon.
-- Home lists the Legacy dungeons the selected character can run now. If it can run none, Home names the next one and the level it opens at. The Legacy page adds a *Dungeons to run now* summary for the whole roster.
-- Level ranges can be adjusted, or added for unknown dungeons, directly on the Legacy page. Open challenge groups stay open.
-- Includes the corrected Legacy tracker and planner (handoff/legacy-v0.4-corrected).
-- New Home page. Before any character is connected, it shows a three-step getting-started checklist and links to research that works offline. With a character, it shows level progress, how old the snapshot is, suggested next steps (Add to goals / Later / Dismiss), current goals and shortcuts.
-- The header shows game-data health as a coloured dot and one plain-language line, for example "Game data up to date · 2 characters · read just now", instead of internal Bridge states. Research and Bridge details moved to Settings → About this data.
-- The sidebar is grouped into Play, Character, Explore and Tools. On phones, a bottom bar holds Home, Session, Roster and Items, and More opens everything else. This replaces the sideways-scrolling tab strip, which overflowed at 320 px.
-- Press / to search from anywhere. The Compact layout option moved into Settings. Added a skip link and visible focus styles.
-- New GETTING_STARTED.md for players, linked from the README.
+- Replace the session workspace with evidence-backed character and activity comparisons on desktop and mobile.
+- Import native Legacy challenge criteria and committed ranks; expose the legal next-rank comparison and its breakpoints.
+- Retire manual session import, execution and logging. Preserve existing database rows, browser drafts and SavedVariables.
 
 ## Research Intelligence 0.2.0 — 2026-12-05
 

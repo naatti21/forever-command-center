@@ -30,9 +30,10 @@
 - [ ] Back up the current addon plus research pack and install with WoW closed.
 - [ ] Confirm private Tailscale Serve access from the authorized phone and denial outside the authorized access.
 - [ ] Install the PWA and check cached research and plans in airplane mode.
-- [ ] Plan an actual session on the phone and verify it on desktop after synchronization.
-- [ ] Import the active session in Forever, complete or defer one task and add a note.
-- [ ] Log out or reload, then verify recorded changes on desktop and phone.
+- [ ] Compare the same 20-, 40- or 60-minute window on desktop and phone after synchronization.
+- [ ] Compare `Y → Legacy Challenges` with `/fcc legacy` and the desktop Legacy tab after `/reload`.
+- [ ] Verify a completed and a missing criterion, the advisory level band on two eligible characters and its exclusion on an out-of-range character.
+- [ ] Check the current trainer quote and realm-specific Talented reset status before considering a paid change, without submitting a reset.
 - [ ] Inspect a live quest reward, merchant, inventory item and chat link with the normal addon set.
 - [ ] Confirm combat tracker behavior, restored panel positions and scaling.
 - [ ] Restore a disposable backup to validate recovery and offline conflict handling.

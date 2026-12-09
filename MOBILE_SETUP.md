@@ -22,7 +22,7 @@ The status must show private tailnet access. Leave Funnel and port forwarding di
 
 - On Android, open the private HTTPS URL in Chrome and use Install app or Add to Home screen.
 - On iOS, open the URL in Safari and use Share then Add to Home Screen.
-- Start the installed app online, select your character, use Sync now and wait for the successful sync timestamp. Keep the app open long enough to download the research assets. Turn on airplane mode and verify the cached roster, research and plans before depending on offline access.
+- Start the installed app online, select your character, use Sync now and wait for the successful sync timestamp. Keep the app open long enough to download the research assets. Turn on airplane mode and verify Character Briefing, the cached roster, and research before depending on offline access.
 - Open the PWA again after restoring connectivity. If you see a conflict, download the draft before selecting the server copy and deciding what to reapply.
 
 The proxy-header behavior passed local tests. Actual Windows setup, mobile install and private connectivity are device acceptance checks.

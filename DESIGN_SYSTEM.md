@@ -1,4 +1,27 @@
-# FCC visual system
+# FCC v0.5 – visuaalinen suunnittelujärjestelmä
+
+## Suunnittelusuunnat
+
+A valittiin Desktopille, Mobilelle ja Addonille. Alla oleva vertailu kuvaa alkuperäistä suunnittelukierrosta. Selain käyttää tutkimuskatalogin item-kuvakkeista koostettua paikallista kuvaspriten tiedostoa, jotta kuvat toimivat myös offline-tilassa. Tuntemattomasta kuvakkeesta jää näkyviin itemin nimi.
+
+| Ympäristö | A · Command Desk | B · Field Journal |
+| --- | --- | --- |
+| Desktop | Pysyvä navigaatio vasemmalla. Hahmolista ja valittu hahmo näkyvät rinnakkain, ja Legacy sekä profession-havainnot löytyvät samalta sivulta. | Päänavigaatio ylhäällä. Valittu hahmo ja havaintojen lukujärjestys ohjaavat sivua. Tilin milestoneilla on oma sivupalsta. |
+| Mobile | Hahmolista. Level, rested-arvio ja tila näkyvät myös suljetussa rivissä. XP, skillit ja olennaiset havainnot avautuvat napauttamalla. | Yhden hahmon briefing kerrallaan, vaihto nimestä. Class, XP ja rested näkyvät heti. Professionit avautuvat tarvittaessa. |
+| Addon | Kapea nykyisen hahmon näkymä. Gear ja Legacy ovat omat lyhyet näkymänsä. | Pysyvä hahmokonteksti ja osiot vasemmalla. Oikealla on valittu havainto tai itemin hankintatiedot. |
+
+A auttaa vertaamaan useita alt-hahmoja yhdellä silmäyksellä. B antaa yksittäiselle hahmolle ja tutkimustuloksen tulkinnalle enemmän tilaa. Työpöydällä A:n rosteri sopii tiheään vertailuun, mutta B:n rakenne palkitsee pitkissä tutkimusnäkymissä. Puhelimessa A vaatii vähemmän napautuksia altien rested-poolien vertailuun. Addonissa A käyttää vähemmän pelitilaa. B:n kahden paneelin rakenne sopii hankintatiedon tarkistukseen, kun käytettävissä on riittävästi leveyttä.
+
+## Yhteiset ratkaisut
+
+- Navy-pohja `#0e1928`, kohopinta `#142235`, teksti `#f3f2eb`, sivuteksti `#aebdd0`, valinta `#e5c27b` ja rested-arvio `#91baf0`. Tilaa kuvaava teksti säilyy värin rinnalla.
+- Otsikkoihin Georgia, käyttötekstiin Segoe UI. Pelissä käytetään natiiveja GameFont-tyylejä, item-kuvakkeita ja item-linkkejä.
+- Pääotsikon jälkeen tärkein havainto. Lähteen laji ja ikä näkyvät havainnon yhteydessä. Mittaus, arvio, simulaatio, julkinen combat log ja tuntematon tieto saavat omat tekstimerkintänsä.
+- Desktopissa itemin hankinta ja yhteenveto valinnan vieressä. Mobiilissa samat lisätiedot avataan koskettamalla. Näppäimistökohdistus näkyy ja tärkeissä mobiilipainikkeissa tavoite on vähintään 44 px.
+
+Toimiva luonnos sisältää hahmon vaihdon, Legacy-tilat, item-haun, hankintatiedot, valittavat talentit ja addonin avaus-/sulkutoiminnon. Addon-luonnos on selaimessa renderöity mallinnus. Item-kuvat haettiin luonnoksen paikallisiin tiedostoihin Wowheadin kuvakejakelusta, varsinaisessa addonissa käytetään pelin kuvake- ja hyperlinkkidataa. Peliruudusta tarkistetaan vielä tekstiskaala, tooltipin sijainti ja muiden addonien samanaikaiset tooltipit.
+
+## v0.4-pohjan alkuperäinen ohje
 
 The Alliance roster supplies the dark navy and gold reference. Use deep navy for the application canvas, raised navy for working areas and gold for selection and primary actions. Borders and secondary text use cool slate. In-game surfaces share the same palette and retain WoW native item quality colors and icon resolution. Class colors label identity, with class text as the accessible equivalent.
 

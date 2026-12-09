@@ -43,7 +43,7 @@ class LegacyOptimizerTest(unittest.TestCase):
         self.assertNotIn("talented", first["recommended"])
         self.assertEqual(sixth["recommended"], {"well_rested": 5, "talented": 1})
         self.assertEqual(sixth["rank_path"][-1], {"perk": "talented", "rank": 1})
-        self.assertIn("Blizzard confirmed", " ".join(sixth["warnings"]))
+        self.assertIn("Blizzard support confirmed", " ".join(sixth["warnings"]))
         self.assertNotIn("talented", level_60["recommended"])
         self.assertEqual(level_60["details"]["rested_pool_xp"], 0)
 
