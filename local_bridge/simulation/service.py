@@ -128,7 +128,7 @@ class SimulationService:
             asset = _asset_name()
             opener = urllib.request.build_opener()
             with opener.open(RELEASES + asset, timeout=60) as response:
-                tag = response.geturl().rstrip("/").split("/")[-2]
+                tag = response.geturl().split("?")[0]
                 raw = response.read(80 * 1024 * 1024 + 1)
             if len(raw) > 80 * 1024 * 1024:
                 raise RuntimeError("The download is unexpectedly large")
@@ -145,9 +145,11 @@ class SimulationService:
             if os.name != "nt":
                 partial.chmod(0o755)
             partial.replace(target)
-            (target.parent / "release.json").write_text(json.dumps({"release": tag, "asset": asset,
+            (target.parent / "release.json").write_text(json.dumps({"source": tag, "asset": asset,
                                                                    "installedAt": int(time.time())}))
-            self._install = {"state": "done", "message": f"Installed wowsimcli {tag}"}
+            self._version_cache = None
+            version = self.engine_info().get("version")
+            self._install = {"state": "done", "message": f"Installed wowsimcli {version}" if version else "Installed the latest wowsimcli"}
         except Exception as error:  # reported in the UI, never raised into the server
             self._install = {"state": "failed", "message": f"Install failed: {error}"[:300]}
 
@@ -158,8 +160,17 @@ class SimulationService:
         job = None
         if self._job:
             job = {k: v for k, v in self._job.items() if k not in ("thread",)}
-        return {"engine": self.engine_info(), "install": dict(self._install), "contexts": CONTEXTS,
+        return {"engine": self.engine_info(), "install": dict(self._install), "contexts": CONTEXTS, "trees": self.tree_view(),
                 "defaults": defaults, "budgets": list(BUDGETS), "job": job, "results": self.results()}
+
+    def tree_view(self) -> list[dict]:
+        """Talent tree layout for the dashboard, in talent-string order."""
+        if not hasattr(self, "_trees_view"):
+            raw = json.loads((Path(__file__).resolve().parent / "data" / "druid-talents.json").read_text(encoding="utf-8"))
+            self._trees_view = [{"name": tree["name"], "talents": [
+                {"key": t["fieldName"], "name": t["fancyName"], "row": t["location"]["rowIdx"], "col": t["location"]["colIdx"],
+                 "max": t["maxPoints"], "spellId": t.get("spellId")} for t in tree["talents"]]} for tree in raw]
+        return self._trees_view
 
     def results(self, limit=12) -> list[dict]:
         if not self.results_dir.is_dir():
@@ -262,6 +273,7 @@ class SimulationService:
                 log("Simulating")
                 sample = engine.run(context, Config(talents[0], start), gear, 101, iterations)
                 rows = [self._single_row(Config(talents[0], start), sample, metric, spec)]
+                rows[0]["meanCi95"] = rows[0]["ci95"]
                 summary = {"rows": rows}
             elif job["mode"] == "compare":
                 progress["total"] = 20000 * len(talents)
@@ -309,7 +321,7 @@ class SimulationService:
 
     @staticmethod
     def _race_row(r, spec):
-        row = {**_describe(r["config"], spec), "mean": r["mean"], "diff": r["diff"], "ci95": r["ci95"],
+        row = {**_describe(r["config"], spec), "mean": r["mean"], "diff": r["diff"], "ci95": r["ci95"], "meanCi95": r.get("meanCi95"),
                "iterations": r["iterations"], "alive": r["alive"], "reason": r["reason"]}
         if "dtps" in r:
             row["dtps"] = r["dtps"]

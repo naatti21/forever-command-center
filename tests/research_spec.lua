@@ -177,4 +177,17 @@ for _,width in ipairs({640, 1440}) do
     ns.updateSnapshot(nil); assert(visible("Research Pack missing"))
     FCCResearchPackData=savedPack
 end
+local packet="FCCSIM1;ctx=Cat raid boss from behind  3 min;m=DPS 491.6;t=050021-541-055;r=16934:5:Ferocity,16858:2:Feral Aggression;th=Bite energy target=35,Bite minimum Rip remaining without Blood Frenzy=0s,Barkskin health threshold=60%"
+local build=assert(ns.parseSimBuild(packet))
+equal(build.talents,"050021-541-055"); equal(#build.ranks,2); equal(build.thresholds[3].value,"60%")
+assert(not ns.parseSimBuild("FCCSIM1;t=9-9-9"))
+assert(not ns.parseSimBuild("FCCSIM1;t=05-5-5;r=1:7:Bad"))
+assert(not ns.parseSimBuild("FCCSIM1;t=05-5-5;th=Bad|cff=1"))
+assert(not ns.parseSimBuild("FCCPLAN1:1=t"))
+FCCPersonalDB.simBuild=build
+ns.updateSnapshot({name="Synthetic Druid",level=60,classFile="DRUID",talentStatus="ok",talents={{spellID=16934,rank=5,name="Ferocity"}}})
+ns.showSection("Talents")
+assert(visible("Simulated build · Cat raid boss"))
+assert(visible("[✓] Ferocity · 5")); assert(visible("[ ] Feral Aggression · 2"))
+assert(visible("2 points still to place")); assert(visible("Bite energy target · 35"))
 print("FCC Research Lua tests passed")

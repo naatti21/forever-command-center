@@ -151,6 +151,9 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(status["engine"]["version"], "v0.0.0-test")
         self.assertIn("cat-raid", [c["id"] for c in status["contexts"]])
         self.assertEqual(status["defaults"]["cat"]["talents"], CAT_TALENTS)
+        trees = status["trees"]
+        self.assertEqual([len(t["talents"]) for t in trees], [16, 20, 16])
+        self.assertEqual(trees[1]["talents"][0]["spellId"], 16934)
 
     def test_single_and_compare_jobs_save_results(self):
         self.service.start({"mode": "single", "context": "cat-burst", "talents": [CAT_TALENTS], "iterations": 600,
@@ -166,6 +169,7 @@ class ServiceTests(unittest.TestCase):
         job = self.wait()
         self.assertEqual(job["state"], "done", job)
         self.assertEqual(len(job["result"]["rows"]), 2)
+        self.assertTrue(all(r["meanCi95"] > 0 for r in job["result"]["rows"]))
         self.assertEqual(len(self.service.results()), 2)
 
     def test_invalid_requests_are_rejected(self):

@@ -49,6 +49,65 @@ function simCopy(parent, label, text) {
 
 function simUnit(metric) { return metric === "tps" ? "TPS" : "DPS"; }
 
+// Talent strings are Balance-Feral-Restoration rank digits in tree order.
+function simDecode(trees, text) {
+    const parts = String(text || "").split("-");
+    return trees.map((tree, i) => tree.talents.map((_, j) => Number((parts[i] || "")[j] || 0)));
+}
+
+function simChanges(trees, talents, base) {
+    const now = simDecode(trees, talents), before = simDecode(trees, base), out = [];
+    trees.forEach((tree, i) => tree.talents.forEach((t, j) => {
+        const d = now[i][j] - before[i][j];
+        if (d) out.push({name: t.name, delta: d, rank: now[i][j], max: t.max});
+    }));
+    return out;
+}
+
+function simTalentTree(parent, trees, talents, base) {
+    const ranks = simDecode(trees, talents), before = base ? simDecode(trees, base) : null;
+    const wrap = element(parent, "div", "", "sim-trees");
+    trees.forEach((tree, i) => {
+        const spent = ranks[i].reduce((a, b) => a + b, 0);
+        const box = element(wrap, "section", "", "sim-tree");
+        element(box, "h4", `${tree.name} · ${spent}`);
+        const grid = element(box, "div", "", "sim-tree-grid");
+        tree.talents.forEach((t, j) => {
+            const r = ranks[i][j], d = before ? r - before[i][j] : 0;
+            const cell = element(grid, "div", "", "sim-talent" + (r ? " on" : "") + (d > 0 ? " up" : d < 0 ? " down" : ""));
+            cell.style.gridRow = String(t.row + 1);
+            cell.style.gridColumn = String(t.col + 1);
+            cell.title = `${t.name} ${r}/${t.max}` + (d ? ` (${d > 0 ? "+" : ""}${d} vs start)` : "");
+            element(cell, "span", t.name, "sim-talent-name");
+            element(cell, "strong", `${r}/${t.max}`);
+        });
+    });
+    return wrap;
+}
+
+// Text the addon imports with /fcc sim: talents, ranks by spell and start thresholds.
+function simAddonPacket(trees, job, best) {
+    const ranks = simDecode(trees, best.talents), list = [];
+    trees.forEach((tree, i) => tree.talents.forEach((t, j) => {
+        if (ranks[i][j]) list.push(`${t.spellId || 0}:${ranks[i][j]}:${t.name.replace(/[,;:=]/g, " ")}`);
+    }));
+    const th = Object.entries(best.thresholds || {}).map(([k, v]) => `${k.replace(/[,;:=]/g, " ")}=${String(v).replace(/[,;:=]/g, "")}`);
+    const top = (job.result?.rows || [])[0];
+    const label = (job.contextLabel || job.context).replace(/[,;:=]/g, " ");
+    return ["FCCSIM1", "ctx=" + label, "m=" + simUnit(job.metric) + " " + (top ? top.mean.toFixed(1) : "?"),
+        "t=" + best.talents, "r=" + list.join(","), "th=" + th.join(",")].join(";");
+}
+
+function simAddonBlock(parent, status, job, best) {
+    const box = element(parent, "details", "", "sim-addon");
+    element(box, "summary", "Send to the addon");
+    element(box, "p", "Copy this, then type /fcc sim in game and paste it. The addon shows the build next to your learned talents (More → Talents) and lists the start thresholds.", "fine-print");
+    const text = element(box, "textarea");
+    text.readOnly = true; text.rows = 3;
+    text.value = simAddonPacket(status.trees, job, best);
+    simCopy(box, "Copy for the addon", text.value);
+}
+
 function simEngineCard(parent, status) {
     const card = element(parent, "article", "", "settings-block");
     element(card, "h3", "1. Simulator");
@@ -102,9 +161,13 @@ function simForm(parent, status, enabled) {
     pick("Fight", status.contexts.map(c => [c.id, c.label]), f.context, v => { f.context = v; }, "Cat fights rank DPS. Bear fights rank threat and keep damage taken in check.");
     const equipment = row?.equipment ?? row?.lastKnownEquipment;
     const gearOptions = [["reference", "Research reference gear"]];
-    if (Array.isArray(equipment) && equipment.length) gearOptions.unshift(["observed", `${row.name}'s current gear`]);
+    const druid = row?.classFile === "DRUID";
+    if (druid && Array.isArray(equipment) && equipment.length) gearOptions.unshift(["observed", `${row.name}'s current gear`]);
     if (!f.gearChosen || !gearOptions.some(([v]) => v === f.gear)) f.gear = gearOptions[0][0];
-    pick("Gear", gearOptions, f.gear, v => { f.gear = v; f.gearChosen = true; }, f.gear === "observed" ? "Read from the addon's last saved observation." : "The gear used in Mission research.");
+    pick("Gear", gearOptions, f.gear, v => { f.gear = v; f.gearChosen = true; },
+        f.gear === "observed" ? "Read from the addon's last saved observation." :
+        row && !druid ? `${row.name} is not a Druid, so the research gear is used.` : "The gear used in Mission research.");
+    if (f.gear === "observed" && row?.level < 60) element(card, "p", `${row.name} is level ${row.level}. The simulator models a level 60 Druid with 51 talent points, so treat these numbers as a gear comparison, not as your current damage.`, "callout warn");
     if (f.mode === "single") pick("Accuracy", [["2000", "Quick (2,000 iterations)"], ["5000", "Normal (5,000)"], ["20000", "Precise (20,000)"]],
         String(f.iterations), v => { f.iterations = Number(v); });
     if (f.mode === "optimize") pick("Search depth", [["quick", "Quick · about 5 min"], ["standard", "Standard · about 20 min"], ["thorough", "Thorough · an hour or more"]],
@@ -149,7 +212,7 @@ function simJobCard(parent, job) {
     stop.onclick = async () => { stop.disabled = true; await simApi("cancel", {}).catch(() => {}); };
 }
 
-function simResultCard(parent, job, heading) {
+function simResultCard(parent, job, heading, status) {
     const card = element(parent, "article", "", "settings-block");
     element(card, "h3", heading);
     element(card, "p", [job.contextLabel, job.gear, "wowsimcli " + job.engine, new Date(job.finishedAt * 1000).toLocaleString("en")].join(" · "), "fine-print");
@@ -163,7 +226,14 @@ function simResultCard(parent, job, heading) {
         const list = element(best, "ul");
         for (const [name, value] of Object.entries(result.best.thresholds)) element(list, "li", `${name}: ${value}`);
         simCopy(best, "Copy talents", result.best.talents);
-        if (result.startingBuild && result.startingBuild.talents === result.best.talents) element(best, "p", "The starting talents held up. Only the thresholds listed above changed.");
+        const trees = status?.trees;
+        if (trees && result.startingBuild) {
+            const changes = simChanges(trees, result.best.talents, result.startingBuild.talents);
+            element(best, "p", changes.length ? "Talent changes from the starting build: " + changes.map(c => `${c.delta > 0 ? "+" : ""}${c.delta} ${c.name} (${c.rank}/${c.max})`).join(", ")
+                : "The starting talents held up. Only the thresholds listed above changed.");
+            simTalentTree(best, trees, result.best.talents, result.startingBuild.talents);
+        }
+        if (trees) simAddonBlock(best, status, job, result.best);
     }
     const table = element(card, "table", "", "sim-table");
     const head = element(element(table, "thead"), "tr");
@@ -174,12 +244,22 @@ function simResultCard(parent, job, heading) {
         if (r.alive === false) tr.className = "muted";
         element(tr, "td", String(i + 1));
         element(element(tr, "td"), "code", r.talents);
-        element(tr, "td", `${simNumber.format(r.mean)} ± ${simNumber.format(r.ci95)}`);
-        element(tr, "td", i === 0 || !r.diff ? "–" : simNumber.format(r.diff));
+        element(tr, "td", `${simNumber.format(r.mean)} ± ${simNumber.format(r.meanCi95 ?? r.ci95)}`);
+        element(tr, "td", i === 0 ? "best" : !r.diff ? "tie" : `${simNumber.format(r.diff)} ± ${simNumber.format(r.ci95)}`);
         if (job.spec === "bear") element(tr, "td", r.dtps == null ? "–" : simNumber.format(r.dtps));
         simCopy(element(tr, "td"), "Copy", r.talents);
     });
-    element(card, "p", "± is the 95% interval. A difference smaller than the interval is a tie.", "fine-print");
+    element(card, "p", "± is the 95% interval. A difference smaller than its interval is a tie.", "fine-print");
+    if (status?.trees && result.rows?.length && !result.best) {
+        const box = element(card, "details");
+        element(box, "summary", "Show the talents of each build");
+        const base = result.rows[0].talents;
+        result.rows.forEach((r, i) => {
+            element(box, "h4", `#${i + 1} ${r.talents}`);
+            simTalentTree(box, status.trees, r.talents, i ? base : null);
+        });
+        simAddonBlock(box, status, job, result.rows[0]);
+    }
     if (result.missingThresholds?.length) element(card, "p", "This simulator version no longer has these APL thresholds, so they were skipped: " + result.missingThresholds.join(", "), "callout warn");
 }
 
@@ -189,12 +269,12 @@ function simDraw(host, status) {
     const job = status.job;
     if (job?.state === "running") simJobCard(element(host, "div", "", "sim-job"), job);
     simForm(host, status, ready);
-    if (job && job.state !== "running") simResultCard(host, job, "Latest result");
+    if (job && job.state !== "running") simResultCard(host, job, "Latest result", status);
     const older = (status.results || []).filter(r => r.id !== job?.id);
     if (older.length) {
         const box = element(host, "details");
         element(box, "summary", `Earlier results (${older.length})`);
-        for (const r of older) simResultCard(box, r, r.contextLabel + " · " + {single: "one build", compare: "comparison", optimize: "optimization"}[r.mode]);
+        for (const r of older) simResultCard(box, r, r.contextLabel + " · " + {single: "one build", compare: "comparison", optimize: "optimization"}[r.mode], status);
     }
     if (status.install?.state === "running" || job?.state === "running") simSchedule(host, 1000);
 }

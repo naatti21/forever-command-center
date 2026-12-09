@@ -68,6 +68,55 @@ function ns.parsePersonalPlan(text)
     return mapped
 end
 
+-- FCCSIM1;ctx=...;m=DPS 491.6;t=<talents>;r=spell:rank:Name,...;th=Name=Value,...
+-- Produced by the desktop Simulation page. Parsed strictly; nothing is executed.
+function ns.parseSimBuild(text)
+    if type(text) ~= "string" or #text > 4096 or text:sub(1, 8) ~= "FCCSIM1;" then return end
+    local fields = {}
+    for part in (text:sub(9) .. ";"):gmatch("(.-);") do
+        local key, value = part:match("^(%a+)=(.*)$")
+        if not key or fields[key] then return end
+        fields[key] = value
+    end
+    local talents = fields.t
+    if not talents or not talents:match("^[0-5]*%-[0-5]*%-[0-5]*$") or #talents > 80 then return end
+    local build = {talents=talents, context=(fields.ctx or ""):sub(1, 80), metric=(fields.m or ""):sub(1, 40), ranks={}, thresholds={}}
+    for entry in ((fields.r or "") .. ","):gmatch("(.-),") do
+        if entry ~= "" then
+            local spell, rank, name = entry:match("^(%d+):([1-5]):([%a %'%-]+)$")
+            if not spell or #build.ranks >= 60 then return end
+            build.ranks[#build.ranks + 1] = {spellID=tonumber(spell), rank=tonumber(rank), name=name}
+        end
+    end
+    for entry in ((fields.th or "") .. ","):gmatch("(.-),") do
+        if entry ~= "" then
+            local name, value = entry:match("^([%w %(%)%-]+)=([%d%.]+[s%%]?)$")
+            if not name or #name > 60 or #build.thresholds >= 16 then return end
+            build.thresholds[#build.thresholds + 1] = {name=name, value=value}
+        end
+    end
+    return build
+end
+
+function ns.importSimBuild()
+    if not StaticPopupDialogs or not StaticPopup_Show or not personal() then return end
+    StaticPopupDialogs.FCC_SIM_BUILD = {
+        text="Paste the build from the FCC app (Simulation → Send to the addon).",
+        button1="Import", button2="Cancel", hasEditBox=true, maxLetters=4096, timeout=0, hideOnEscape=true,
+        OnAccept=function(dialog)
+            local edit = dialog.EditBox or dialog.editBox
+            local build = edit and ns.parseSimBuild(edit:GetText())
+            local p = personal()
+            if not build or not p then print("FCC: That is not a simulated build from the FCC app."); return end
+            build.importedAt = type(time) == "function" and time() or nil
+            p.simBuild = build
+            print("FCC: Simulated build saved. Open More → Talents to compare it with your talents.")
+            if ns.showSection then ns.showSection("Talents") end
+        end,
+    }
+    StaticPopup_Show("FCC_SIM_BUILD")
+end
+
 local function importPlan()
     if not StaticPopupDialogs or not StaticPopup_Show or not personal() then return end
     StaticPopupDialogs.FCC_PERSONAL_PLAN = {
@@ -365,6 +414,31 @@ local function refresh()
         row("Toggle target tracker", function() if p then p.ui.tracker = not p.ui.tracker; ns.updateTracker() end end)
         row("Import Personal Plan", importPlan)
     elseif tab == "Talents" then
+        local sim = p and type(p.simBuild) == "table" and p.simBuild
+        if sim then
+            local learned = {}
+            for _, talent in ipairs(snapshot and snapshot.talents or {}) do
+                learned[talent.spellID] = math.max(learned[talent.spellID] or 0, talent.rank)
+            end
+            row("Simulated build · " .. sim.context .. (sim.metric ~= "" and " · " .. sim.metric or ""))
+            row(sim.talents)
+            local missing = 0
+            for _, t in ipairs(sim.ranks or {}) do
+                local have = learned[t.spellID] or 0
+                if have < t.rank then missing = missing + (t.rank - have) end
+                local mark = have >= t.rank and "[✓] " or (have > 0 and "[" .. have .. "] " or "[ ] ")
+                row(mark .. t.name .. " · " .. t.rank)
+            end
+            row(missing == 0 and "You have every point of this build." or missing .. " points still to place. [n] shows your current rank.")
+            if #(sim.thresholds or {}) > 0 then
+                row("Start thresholds for the rotation")
+                for _, th in ipairs(sim.thresholds) do row(th.name .. " · " .. th.value) end
+            end
+            row("Import a new simulated build", ns.importSimBuild)
+            row("Remove the simulated build", function() p.simBuild = nil; refresh() end)
+        else
+            row("Import a simulated build from the FCC app", ns.importSimBuild)
+        end
         row("Observed learned talents")
         if not snapshot or not snapshot.talents then row("Unknown · " .. (snapshot and snapshot.talentStatus or "no snapshot")) end
         if snapshot and snapshot.talents and #snapshot.talents == 0 then row("The game API reported zero learned nodes.") end

@@ -87,7 +87,8 @@ def race(engine, context, configs, gear, *, metric="dps", base_seed=101, block=5
     for lane in lanes:
         values = lane.series(metric)
         d, se = paired(values, leader.series(metric)) if lane is not leader else (0.0, 0.0)
-        row = {"config": lane.config, "mean": fmean(values), "diff": d, "ci95": 1.96 * se,
+        own = 1.96 * stdev(values) / math.sqrt(len(values)) if len(values) > 1 else 0.0
+        row = {"config": lane.config, "mean": fmean(values), "diff": d, "ci95": 1.96 * se, "meanCi95": own,
                "iterations": len(values), "alive": lane.alive, "reason": lane.reason}
         if lane.blocks and "dtps" in lane.blocks[0] and metric != "dtps":
             row["dtps"] = fmean(lane.series("dtps"))

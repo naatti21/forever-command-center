@@ -41,6 +41,18 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         await page.locator(".sim-running").waitFor();
         await page.locator("article:has(h3:text-is('Latest result')) .sim-table tbody tr").nth(1).waitFor({timeout:30000});
         await page.getByText("Earlier results (1)").waitFor();
+        await page.locator("article:has(h3:text-is('Latest result'))").getByText("Show the talents of each build").click();
+        await page.locator(".sim-talent.on").first().waitFor();
+        const packet=await page.locator("article:has(h3:text-is('Latest result')) .sim-addon textarea").inputValue();
+        assert.match(packet,/^FCCSIM1;ctx=.*;t=050021-53200032123012125001-055;r=.*\b16934:5:Ferocity,/);
+        if(process.env.LUA) {
+            const check=join(scratch,"check.lua");
+            await writeFile(check,`local f=setmetatable({},{__index=function() return function() end end}) function CreateFrame() return f end
+local ns={} assert(loadfile("addon/ForeverCommandCenter/ResearchUI.lua"))("FCC",ns)
+local b=assert(ns.parseSimBuild(${JSON.stringify(packet)})) assert(#b.ranks>10) print("lua ok")`);
+            const out=require("node:child_process").execFileSync(process.env.LUA,[check],{encoding:"utf8"});
+            assert.match(out,/lua ok/);
+        }
         if(process.env.SCREENSHOT) await page.screenshot({path:process.env.SCREENSHOT,fullPage:true});
         await page.setViewportSize({width:360,height:800});
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

@@ -312,10 +312,12 @@ SlashCmdList.FCC=function(msg)
     local identity, unmodifiedStatus, nameStatus = characterIdentity()
     if FCCAdvisor and FCCAdvisor.command(msg, identity) then return end
     if ns and ns.toggle and (msg == nil or (type(msg)=="string" and msg:match("^%s*$"))) then ns.toggle(); return end
+    if type(msg)=="string" and msg:match("^%s*sim%s*$") and ns and ns.importSimBuild then ns.importSimBuild(); return end
     if type(msg)=="string" and msg:match("^%s*help%s*$") then
         for _,line in ipairs({"FCC commands:",
             "/fcc · open or close the window (also the minimap button)",
             "/fcc legacy · missing Legacy challenges · /fcc import · paste a package from the app",
+            "/fcc sim · paste a simulated build from the app's Simulation page",
             "/fcc tooltips · item tooltip lines on or off · /fcc debug · capture details"}) do say(line) end
         return
     end
