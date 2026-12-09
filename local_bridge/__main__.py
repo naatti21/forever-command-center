@@ -14,6 +14,7 @@ from .discovery import DiscoveryError, discover_saved_variables
 from .server import make_server
 from .snapshot import SnapshotStore
 from .anywhere_db import Database
+from .simulation.service import SimulationService
 
 
 def _watch(store, interval, stop):
@@ -32,6 +33,7 @@ def main(argv=None):
     parser.add_argument("--open", action="store_true", help="open the Connected dashboard")
     default_db = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / ("FCC" if os.name == "nt" else ".fcc") / "anywhere.sqlite3"
     parser.add_argument("--database", type=Path, default=default_db)
+    parser.add_argument("--wowsimcli", type=Path, help="use this wowsimcli executable for desktop simulations")
     parser.add_argument("--tailscale-host", help="exact private HTTPS hostname")
     parser.add_argument("--tailscale-login", help="the authorized tailnet user login")
     args = parser.parse_args(argv)
@@ -68,7 +70,8 @@ def main(argv=None):
     store = SnapshotStore(path, collect)
     store.refresh()
     try:
-        server = make_server(store, args.port, db, args.tailscale_host, args.tailscale_login)
+        simulation = SimulationService(args.database.parent / "simulation", args.wowsimcli)
+        server = make_server(store, args.port, db, args.tailscale_host, args.tailscale_login, simulation)
     except OSError:
         if args.open and args.port:
             url=f"http://127.0.0.1:{args.port}"

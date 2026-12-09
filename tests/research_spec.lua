@@ -126,6 +126,11 @@ for _,width in ipairs({640, 1440}) do
     assert(window:IsShown() and window:GetWidth() < width and search)
     ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",gameBuild="1.60.1.71139",talentStatus="ok",talents=rows})
     for _,tab in ipairs({"Gear","Talents","Dungeons","Crafting","Research","Overview"}) do click(tab) end
+    click("Session"); assert(visible("No session for this character yet"))
+    equal(FCCPersonalDB.ui.tab, "Session")
+    click("Tracker: Off"); assert(FCCPersonalDB.ui.tracker); assert(visible("Tracker: On"))
+    click("Tracker: On"); assert(not FCCPersonalDB.ui.tracker)
+    click("Overview"); assert(visible("No targets yet"))
     assert(loadfile(base .. "Legacy.lua"))("ForeverCommandCenter",ns)
     local challenge={name="Novice Spelunker",id=62031,complete=false, points=1, criteria={
         {index=1,name="Shadowfang Keep",assetID=4275,complete=false},

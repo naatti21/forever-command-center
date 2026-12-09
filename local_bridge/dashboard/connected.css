@@ -157,3 +157,19 @@ a.shortcut:hover{border-color:var(--gold);color:var(--text)}
 .band-editor label{margin:.4rem .5rem .4rem 0}
 .band-editor input{width:6rem}
 .band-editor button{margin:.2rem .35rem .2rem 0}
+
+/* Simulation */
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem 1rem;margin:.4rem 0 .9rem}
+.sim-grid small,.sim-talents small{font-size:.8rem}
+.sim-grid select{width:100%}
+.sim-talents{display:grid;width:100%;margin-bottom:.6rem}
+.sim-talents input,.sim-talents textarea{font-family:ui-monospace,Consolas,monospace;width:100%}
+.sim-page .settings-block>button{margin:.3rem .4rem .3rem 0}
+.sim-running{border-color:var(--gold)}
+.sim-table{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.92rem}
+.sim-table th,.sim-table td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--border);vertical-align:middle}
+.sim-table th{color:var(--muted);font-weight:600}
+.sim-table tr.muted td{opacity:.6}
+.sim-table code{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.sim-table button{padding:.15rem .5rem;font-size:.82rem;white-space:nowrap}
+@media (max-width:750px){.sim-table th:nth-child(1),.sim-table td:nth-child(1){display:none}}

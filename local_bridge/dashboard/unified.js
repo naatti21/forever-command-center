@@ -2,7 +2,7 @@
 
 const sections = [
     ["command","Home", overview], ["session","Next Session",sessionPageBridge], ["roster","Roster", rosterPage], ["equipment","Equipment", equipmentPage],
-    ["talents","Talents", talentPage], ["items","Item Library", itemLibrary], ["dungeons","Dungeons", dungeonPage],
+    ["talents","Talents", talentPage], ["simulation","Simulation", simulationPage], ["items","Item Library", itemLibrary], ["dungeons","Dungeons", dungeonPage],
     ["professions","Professions", professionPage], ["legacy","Legacy", legacyPage], ["research","Research", researchPage],
     ["patch","Patch Intelligence", patchPage], ["exchange","Agent Exchange", integration], ["settings","Settings", settingsPage],
     ["search","Search", searchPage],
@@ -11,7 +11,7 @@ const preferredMain = "Vanu Naatti";
 // Sidebar groups. Every section except search appears exactly once.
 const navGroups = [
     ["Play", ["command","session","roster"]],
-    ["Character", ["equipment","talents","professions","legacy"]],
+    ["Character", ["equipment","talents","simulation","professions","legacy"]],
     ["Explore", ["items","dungeons","research"]],
     ["Tools", ["patch","exchange","settings"]],
 ];

@@ -1,0 +1,316 @@
+"""Desktop simulation runner: engine install, one background job at a time, saved results.
+
+The bridge exposes this through /api/v1/sim/*. Jobs run wowsimcli on this PC.
+Nothing here changes the game or the addon.
+"""
+from __future__ import annotations
+
+import io
+import json
+import os
+import platform
+import re
+import subprocess
+import threading
+import time
+import urllib.request
+import zipfile
+from math import sqrt
+from pathlib import Path
+from statistics import fmean, stdev
+from uuid import uuid4
+
+from .engine import Cancelled, WowsimsEngine, equipment_from_observation, load_profile
+from .optimize import BUDGETS, optimize
+from .race import race
+from .space import Config, Trees, load_thresholds
+
+RELEASES = "https://github.com/wowsims/forever/releases/latest/download/"
+CONTEXTS = [
+    {"id": "cat-raid", "spec": "cat", "metric": "dps", "duration": 180, "front": False,
+     "label": "Cat: raid boss from behind, 3 min"},
+    {"id": "cat-front", "spec": "cat", "metric": "dps", "duration": 180, "front": True,
+     "label": "Cat: boss facing you, 3 min"},
+    {"id": "cat-dungeon", "spec": "cat", "metric": "dps", "duration": 60, "front": False,
+     "label": "Cat: dungeon boss, 1 min"},
+    {"id": "cat-burst", "spec": "cat", "metric": "dps", "duration": 15, "front": False,
+     "label": "Cat: short burst, 15 s"},
+    {"id": "bear-tank", "spec": "bear", "metric": "tps", "duration": 60, "survival": "dtps",
+     "label": "Bear: tanking a boss, 1 min"},
+    {"id": "bear-long", "spec": "bear", "metric": "tps", "duration": 180, "survival": "dtps",
+     "label": "Bear: long boss tank, 3 min"},
+]
+_CONTEXTS = {c["id"]: c for c in CONTEXTS}
+MODES = ("single", "compare", "optimize")
+_TALENTS = re.compile(r"[0-5]{0,30}-[0-5]{0,30}-[0-5]{0,30}")
+
+
+def _asset_name() -> str:
+    system = {"Windows": "windows", "Linux": "linux", "Darwin": "darwin"}.get(platform.system())
+    machine = platform.machine().lower()
+    arch = "arm64" if machine in ("arm64", "aarch64") else "amd64"
+    if not system:
+        raise RuntimeError("This operating system has no published wowsimcli build")
+    return f"wowsimcli_{system}_{arch}.zip"
+
+
+def _profile_thresholds(spec: str) -> tuple[tuple[str, float], ...]:
+    names = {t.name for t in load_thresholds(spec)}
+    player = load_profile(spec)["raid"]["parties"][0]["players"][0]
+    values = {}
+    for row in player["rotation"].get("valueVariables", []):
+        val = row["value"].get("const", {}).get("val")
+        if row["name"] in names and val is not None:
+            try:
+                values[row["name"]] = float(str(val).rstrip("s%"))
+            except ValueError:
+                pass
+    return tuple(sorted(values.items()))
+
+
+def _describe(config: Config, spec: str) -> dict:
+    by_name = {t.name: t for t in load_thresholds(spec)}
+    return {"talents": config.talents,
+            "thresholds": {k: (by_name[k].render(v) if k in by_name else f"{v:g}") for k, v in config.thresholds}}
+
+
+class SimulationService:
+    def __init__(self, data_dir: Path, cli: Path | None = None, launcher: tuple[str, ...] = ()):
+        self.data_dir = Path(data_dir)
+        self.launcher = list(launcher)  # tests run a Python stand-in for wowsimcli
+        self.results_dir = self.data_dir / "results"
+        self.cli_override = Path(cli) if cli else None
+        self.trees = Trees()
+        self._lock = threading.Lock()
+        self._job: dict | None = None
+        self._cancel = threading.Event()
+        self._install = {"state": "idle"}
+        self._version_cache: tuple | None = None
+
+    # -- engine ----------------------------------------------------------
+    def engine_path(self) -> Path | None:
+        candidates = [self.cli_override, os.environ.get("FCC_WOWSIMCLI")]
+        exe = "wowsimcli.exe" if os.name == "nt" else "wowsimcli"
+        candidates.append(self.data_dir / "engine" / exe)
+        for c in candidates:
+            if c and Path(c).is_file():
+                return Path(c)
+        return None
+
+    def engine_info(self) -> dict:
+        path = self.engine_path()
+        if not path:
+            return {"available": False}
+        stamp = (str(path), path.stat().st_mtime_ns)
+        if not self._version_cache or self._version_cache[0] != stamp:
+            try:
+                flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
+                out = subprocess.run([*self.launcher, str(path), "version"], capture_output=True, text=True, timeout=20,
+                                     creationflags=flags)
+                version = (out.stdout or "").strip().splitlines()[-1:] or ["unknown"]
+                self._version_cache = (stamp, version[0][:80])
+            except (OSError, subprocess.SubprocessError):
+                return {"available": False, "path": str(path), "error": "wowsimcli did not start"}
+        return {"available": True, "path": str(path), "version": self._version_cache[1]}
+
+    def install_engine(self) -> dict:
+        with self._lock:
+            if self._install.get("state") == "running":
+                return dict(self._install)
+            if self._job and self._job["state"] == "running":
+                raise RuntimeError("Wait for the running simulation to finish")
+            self._install = {"state": "running", "message": "Downloading the simulator"}
+        threading.Thread(target=self._download, daemon=True).start()
+        return dict(self._install)
+
+    def _download(self):
+        try:
+            asset = _asset_name()
+            opener = urllib.request.build_opener()
+            with opener.open(RELEASES + asset, timeout=60) as response:
+                tag = response.geturl().rstrip("/").split("/")[-2]
+                raw = response.read(80 * 1024 * 1024 + 1)
+            if len(raw) > 80 * 1024 * 1024:
+                raise RuntimeError("The download is unexpectedly large")
+            exe = "wowsimcli.exe" if os.name == "nt" else "wowsimcli"
+            with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                member = next((n for n in archive.namelist() if n.rsplit("/", 1)[-1] == exe), None)
+                if not member:
+                    raise RuntimeError("The release archive has no " + exe)
+                data = archive.read(member)
+            target = self.data_dir / "engine" / exe
+            target.parent.mkdir(parents=True, exist_ok=True)
+            partial = target.with_name(exe + ".partial")
+            partial.write_bytes(data)
+            if os.name != "nt":
+                partial.chmod(0o755)
+            partial.replace(target)
+            (target.parent / "release.json").write_text(json.dumps({"release": tag, "asset": asset,
+                                                                   "installedAt": int(time.time())}))
+            self._install = {"state": "done", "message": f"Installed wowsimcli {tag}"}
+        except Exception as error:  # reported in the UI, never raised into the server
+            self._install = {"state": "failed", "message": f"Install failed: {error}"[:300]}
+
+    # -- jobs ------------------------------------------------------------
+    def status(self) -> dict:
+        defaults = {spec: {"talents": load_profile(spec)["raid"]["parties"][0]["players"][0]["talentsString"],
+                           "thresholds": [t.__dict__ for t in load_thresholds(spec)]} for spec in ("cat", "bear")}
+        job = None
+        if self._job:
+            job = {k: v for k, v in self._job.items() if k not in ("thread",)}
+        return {"engine": self.engine_info(), "install": dict(self._install), "contexts": CONTEXTS,
+                "defaults": defaults, "budgets": list(BUDGETS), "job": job, "results": self.results()}
+
+    def results(self, limit=12) -> list[dict]:
+        if not self.results_dir.is_dir():
+            return []
+        rows = []
+        for path in sorted(self.results_dir.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)[:limit]:
+            try:
+                rows.append(json.loads(path.read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                continue
+        return rows
+
+    def _check_talents(self, text, full: bool) -> str:
+        if not isinstance(text, str) or not _TALENTS.fullmatch(text):
+            raise ValueError("Talents must look like 050021-532000321230121-055")
+        build = self.trees.decode(text)
+        if any(r > t.max_rank for r, t in zip(build, self.trees.talents)):
+            raise ValueError("A talent has more points than its maximum rank")
+        if full and not self.trees.legal(build):
+            raise ValueError("Optimization starts from a legal 51-point build")
+        if not full and (sum(build) > 51 or not self.trees.legal(build, sum(build))):
+            raise ValueError("The talent build is not legal")
+        return self.trees.encode(build)
+
+    def start(self, body: dict) -> dict:
+        if not isinstance(body, dict) or set(body) - {"mode", "context", "talents", "iterations", "budget", "gear"}:
+            raise ValueError("Unknown field")
+        mode = body.get("mode")
+        if mode not in MODES:
+            raise ValueError("Unknown mode")
+        context = _CONTEXTS.get(body.get("context"))
+        if not context:
+            raise ValueError("Unknown fight")
+        talents = body.get("talents")
+        if not isinstance(talents, list) or not 1 <= len(talents) <= (6 if mode == "compare" else 1):
+            raise ValueError("Choose talent builds")
+        talents = list(dict.fromkeys(self._check_talents(t, mode == "optimize") for t in talents))
+        iterations = body.get("iterations", 5000)
+        if not isinstance(iterations, int) or not 500 <= iterations <= 50000:
+            raise ValueError("Iterations must be between 500 and 50000")
+        budget = body.get("budget", "standard")
+        if budget not in BUDGETS:
+            raise ValueError("Unknown search depth")
+        gear = body.get("gear") or {"source": "reference"}
+        if not isinstance(gear, dict) or gear.get("source") not in ("reference", "observed"):
+            raise ValueError("Unknown gear source")
+        gear_label = "Research reference gear"
+        engine_gear = {}
+        if gear["source"] == "observed":
+            items = gear.get("equipment")
+            if not isinstance(items, list) or len(items) > 19 or not all(isinstance(i, dict) for i in items):
+                raise ValueError("Observed equipment is missing")
+            engine_gear = {"equipment": equipment_from_observation(items)}
+            name = gear.get("character")
+            gear_label = "Observed gear" + (f" of {name}" if isinstance(name, str) and len(name) <= 60 else "")
+        info = self.engine_info()
+        if not info.get("available"):
+            raise RuntimeError("Install the simulator first")
+        with self._lock:
+            if self._job and self._job["state"] == "running":
+                raise RuntimeError("A simulation is already running")
+            if self._install.get("state") == "running":
+                raise RuntimeError("Wait for the simulator install to finish")
+            self._cancel = threading.Event()
+            job = {"id": uuid4().hex[:12], "state": "running", "mode": mode, "context": context["id"],
+                   "contextLabel": context["label"], "spec": context["spec"], "metric": context["metric"],
+                   "gear": gear_label, "engine": info.get("version"), "startedAt": int(time.time()),
+                   "progress": {"iterations": 0, "total": None, "stage": "Starting"}, "log": []}
+            self._job = job
+        args = (job, context, talents, iterations, BUDGETS[budget], engine_gear, Path(info["path"]))
+        threading.Thread(target=self._run, args=args, daemon=True).start()
+        return {k: v for k, v in job.items()}
+
+    def cancel(self) -> dict:
+        self._cancel.set()
+        return {"cancelling": bool(self._job and self._job["state"] == "running")}
+
+    def _run(self, job, context, talents, iterations, budget, gear, cli):
+        spec, metric = context["spec"], context["metric"]
+        thresholds = load_thresholds(spec)
+        progress = job["progress"]
+
+        def counted(n):
+            progress["iterations"] += n
+
+        def log(text):
+            progress["stage"] = text
+            job["log"] = (job["log"] + [text])[-12:]
+
+        engine = WowsimsEngine([*self.launcher, str(cli)], job["engine"] or "unknown", self.data_dir / "cache", thresholds,
+                               cancel=self._cancel, on_run=counted)
+        start = _profile_thresholds(spec)
+        race_kw = {}
+        if context.get("survival"):
+            race_kw = {"reference": Config(talents[0], start), "survival_metric": context["survival"],
+                       "survival_tol": 0.0}
+        try:
+            if job["mode"] == "single":
+                progress["total"] = iterations
+                log("Simulating")
+                sample = engine.run(context, Config(talents[0], start), gear, 101, iterations)
+                rows = [self._single_row(Config(talents[0], start), sample, metric, spec)]
+                summary = {"rows": rows}
+            elif job["mode"] == "compare":
+                progress["total"] = 20000 * len(talents)
+                log(f"Comparing {len(talents)} builds on shared seeds")
+                result = race(engine, context, [Config(t, start) for t in talents], gear, metric=metric,
+                              block=1000, cap=20000, z=3.0, **race_kw)
+                summary = {"rows": [self._race_row(r, spec) for r in result.ranking]}
+            else:
+                log("Starting the search")
+                result = optimize(engine, context, [Config(talents[0], start)], gear, self.trees, thresholds,
+                                  metric=metric, budget=budget, log=log, **race_kw)
+                summary = {"rows": [self._race_row(r, spec) for r in result["holdout"]],
+                           "best": _describe(result["best"], spec),
+                           "startingBuild": _describe(Config(talents[0], start), spec),
+                           "generations": len(result["history"]) - 1}
+            if engine.missing:
+                summary["missingThresholds"] = sorted(engine.missing)
+            job.update(state="done", result=summary)
+            log("Finished")
+        except Cancelled:
+            job.update(state="cancelled")
+            log("Cancelled")
+        except Exception as error:  # shown in the UI
+            job.update(state="failed", error=str(error)[:400])
+            log("Failed")
+        job["finishedAt"] = int(time.time())
+        if job["state"] == "done":
+            self.results_dir.mkdir(parents=True, exist_ok=True)
+            record = {k: v for k, v in job.items() if k != "log"}
+            (self.results_dir / f"{job['finishedAt']}-{job['id']}.json").write_text(
+                json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    @staticmethod
+    def _single_row(config, sample, metric, spec):
+        values = sample.metrics.get(metric) or sample.metrics["dps"]
+        sd = stdev(values) if len(values) > 1 else 0.0
+        row = {**_describe(config, spec), "mean": fmean(values), "sd": sd,
+               "ci95": 1.96 * sd / sqrt(len(values)), "iterations": len(values), "diff": 0.0}
+        if metric != "dps":
+            row["dps"] = fmean(sample.metrics["dps"])
+        if "dtps" in sample.metrics:
+            row["dtps"] = fmean(sample.metrics["dtps"])
+        row["death"] = sample.death
+        return row
+
+    @staticmethod
+    def _race_row(r, spec):
+        row = {**_describe(r["config"], spec), "mean": r["mean"], "diff": r["diff"], "ci95": r["ci95"],
+               "iterations": r["iterations"], "alive": r["alive"], "reason": r["reason"]}
+        if "dtps" in r:
+            row["dtps"] = r["dtps"]
+        return row

@@ -1,0 +1,235 @@
+"""Desktop simulation: search logic, wowsimcli adapter, job service and HTTP contract."""
+import http.client
+import json
+import random
+import sys
+import tempfile
+import threading
+import time
+import unittest
+import zlib
+from pathlib import Path
+
+from local_bridge.server import make_server
+from local_bridge.simulation.engine import Sample, WowsimsEngine, equipment_from_observation
+from local_bridge.simulation.optimize import Budget, optimize, tune_thresholds
+from local_bridge.simulation.race import race
+from local_bridge.simulation.service import SimulationService
+from local_bridge.simulation.space import Config, Trees, load_thresholds
+
+FAKE = Path(__file__).with_name("fixtures") / "fake_wowsimcli.py"
+CAT_TALENTS = "050021-53200032123012125001-055"
+BEAR_TALENTS = "050022-5023030212310112501-055"
+CAT = {"id": "cat-raid", "spec": "cat"}
+
+
+class MockEngine:
+    """Known optimum: Shifting Power ceiling 47 and Bite target 70, plus per-talent weights."""
+    commit = "mock"
+
+    def __init__(self):
+        rng = random.Random(7)
+        self.trees = Trees()
+        self.weights = [rng.gauss(0, 3) for _ in self.trees.talents]
+
+    def mean(self, config):
+        ranks = self.trees.decode(config.talents)
+        value = 900 + sum(w * r for w, r in zip(self.weights, ranks))
+        th = dict(config.thresholds)
+        value -= 0.08 * (th.get("Shifting Power energy ceiling", 53) - 47) ** 2
+        value -= 0.05 * (th.get("Bite energy target", 75) - 70) ** 2
+        return value
+
+    def run(self, context, config, gear, seed, iterations):
+        common = random.Random(seed)
+        own = random.Random(seed * 7919 + zlib.crc32(config.key().encode()))
+        mu = self.mean(config)
+        return Sample({"dps": [mu + common.gauss(0, 40) + own.gauss(0, 3) for _ in range(iterations)]})
+
+
+class SearchTests(unittest.TestCase):
+    def test_talent_strings_and_moves_are_legal(self):
+        trees = Trees()
+        for text in (CAT_TALENTS, BEAR_TALENTS):
+            build = trees.decode(text)
+            self.assertTrue(trees.legal(build))
+            self.assertEqual(trees.encode(build), text)
+            self.assertTrue(all(trees.legal(m) for m in trees.moves(build)))
+
+    def test_threshold_rendering_units(self):
+        cat = {t.name: t for t in load_thresholds("cat")}
+        self.assertEqual(cat["Bite minimum Rip remaining without Blood Frenzy"].render(4.3), "4.5s")
+        self.assertEqual(cat["Shifting Power energy ceiling"].render(99), "75")
+        bear = {t.name: t for t in load_thresholds("bear")}
+        self.assertEqual(bear["Barkskin health threshold"].render(61), "60%")
+
+    def test_race_drops_bad_candidates_early(self):
+        engine = MockEngine()
+        configs = [Config(CAT_TALENTS, (("Shifting Power energy ceiling", v),)) for v in (30, 47, 75)]
+        result = race(engine, CAT, configs, {}, block=250, cap=8000)
+        self.assertEqual(dict(result.best.thresholds)["Shifting Power energy ceiling"], 47)
+        self.assertLess(result.iterations_spent, 3 * 8000)
+
+    def test_threshold_tuning_finds_known_optimum(self):
+        engine = MockEngine()
+        thresholds = [t for t in load_thresholds("cat") if t.name in ("Shifting Power energy ceiling", "Bite energy target")]
+        best, _ = tune_thresholds(engine, CAT, Config(CAT_TALENTS), {}, thresholds, "dps",
+                                  Budget(block=250, cap=4000), 101)
+        found = dict(best.thresholds)
+        self.assertLessEqual(abs(found["Shifting Power energy ceiling"] - 47), 2)
+        self.assertLessEqual(abs(found["Bite energy target"] - 70), 2)
+
+    def test_optimizer_never_returns_a_worse_build(self):
+        engine = MockEngine()
+        thresholds = [t for t in load_thresholds("cat") if t.name == "Shifting Power energy ceiling"]
+        start = Config(CAT_TALENTS, (("Shifting Power energy ceiling", 53.0),))
+        budget = Budget(block=200, cap=1600, neighbors=8, jumps=1, generations=2, finalists=2, holdout_iterations=1600)
+        out = optimize(engine, CAT, [start], {}, Trees(), thresholds, budget=budget, log=lambda _: None)
+        self.assertTrue(Trees().legal(Trees().decode(out["best"].talents)))
+        self.assertGreaterEqual(engine.mean(out["best"]), engine.mean(start))
+
+
+class AdapterTests(unittest.TestCase):
+    def test_observed_equipment_maps_to_wowsims_slot_order(self):
+        spec = equipment_from_observation([
+            {"slot": 1, "itemID": 100, "enchantID": 5}, {"slot": 15, "itemID": 150},
+            {"slot": 16, "itemID": 160, "suffixID": -7}, {"slot": 4, "itemID": 40}, {"slot": 19, "itemID": 190}])
+        items = spec["items"]
+        self.assertEqual(len(items), 17)
+        self.assertEqual(items[0], {"id": 100, "enchant": 5})
+        self.assertEqual(items[3], {"id": 150})
+        self.assertEqual(items[14], {"id": 160, "randomSuffix": -7})
+        self.assertNotIn({"id": 40}, items)
+        with self.assertRaises(ValueError):
+            equipment_from_observation([{"slot": 4, "itemID": 40}])
+
+    def test_request_writes_talents_thresholds_and_context(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            engine = WowsimsEngine("unused", "v", Path(tmp), load_thresholds("cat"))
+            config = Config("05-5-5", (("Bite minimum Rip remaining without Blood Frenzy", 4.3),
+                                       ("Not in the APL", 1.0)))
+            req = engine.request({"spec": "cat", "duration": 15, "front": True}, config, {}, 9, 700)
+            player = req["raid"]["parties"][0]["players"][0]
+            values = {v["name"]: v["value"] for v in player["rotation"]["valueVariables"]}
+            self.assertEqual(player["talentsString"], "05-5-5")
+            self.assertEqual(values["Bite minimum Rip remaining without Blood Frenzy"], {"const": {"val": "4.5s"}})
+            self.assertEqual(req["encounter"]["duration"], 15)
+            self.assertTrue(player["inFrontOfTarget"])
+            self.assertEqual(req["simOptions"]["randomSeed"], "9")
+            self.assertEqual(engine.missing, {"Not in the APL"})
+
+    def test_fake_cli_round_trip_and_cache(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runs = []
+            engine = WowsimsEngine([sys.executable, str(FAKE)], "v-test", Path(tmp), on_run=runs.append)
+            sample = engine.run({"spec": "cat"}, Config(CAT_TALENTS), {}, 5, 50)
+            self.assertEqual(len(sample.metrics["dps"]), 50)
+            self.assertEqual(len(sample.metrics["tps"]), 50)
+            again = engine.run({"spec": "cat"}, Config(CAT_TALENTS), {}, 5, 50)
+            self.assertEqual(sample.metrics, again.metrics)
+            self.assertEqual(len(list(Path(tmp).glob("*.json"))), 1)
+            with self.assertRaisesRegex(RuntimeError, "bad talents"):
+                engine.run({"spec": "cat"}, Config("9-0-0"), {}, 5, 50)
+
+
+class ServiceTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.service = SimulationService(Path(tmp.name), FAKE, launcher=(sys.executable,))
+
+    def wait(self):
+        for _ in range(600):
+            job = self.service.status()["job"]
+            if job["state"] != "running":
+                return job
+            time.sleep(0.05)
+        self.fail("job did not finish")
+
+    def test_status_reports_engine_and_contexts(self):
+        status = self.service.status()
+        self.assertEqual(status["engine"]["version"], "v0.0.0-test")
+        self.assertIn("cat-raid", [c["id"] for c in status["contexts"]])
+        self.assertEqual(status["defaults"]["cat"]["talents"], CAT_TALENTS)
+
+    def test_single_and_compare_jobs_save_results(self):
+        self.service.start({"mode": "single", "context": "cat-burst", "talents": [CAT_TALENTS], "iterations": 600,
+                            "gear": {"source": "observed", "character": "Vanu",
+                                     "equipment": [{"slot": 1, "itemID": 123, "enchantID": 0}]}})
+        job = self.wait()
+        self.assertEqual(job["state"], "done", job)
+        row = job["result"]["rows"][0]
+        self.assertEqual(row["iterations"], 600)
+        self.assertGreater(row["ci95"], 0)
+        self.assertEqual(job["gear"], "Observed gear of Vanu")
+        self.service.start({"mode": "compare", "context": "cat-raid", "talents": [CAT_TALENTS, "050021-532000321230121251-055"]})
+        job = self.wait()
+        self.assertEqual(job["state"], "done", job)
+        self.assertEqual(len(job["result"]["rows"]), 2)
+        self.assertEqual(len(self.service.results()), 2)
+
+    def test_invalid_requests_are_rejected(self):
+        bad = [{"mode": "x", "context": "cat-raid", "talents": [CAT_TALENTS]},
+               {"mode": "single", "context": "nope", "talents": [CAT_TALENTS]},
+               {"mode": "single", "context": "cat-raid", "talents": ["not talents"]},
+               {"mode": "optimize", "context": "cat-raid", "talents": ["05-5-5"]},
+               {"mode": "single", "context": "cat-raid", "talents": [CAT_TALENTS], "iterations": 10},
+               {"mode": "single", "context": "cat-raid", "talents": [CAT_TALENTS], "extra": 1}]
+        for body in bad:
+            with self.assertRaises(ValueError, msg=body):
+                self.service.start(body)
+
+    def test_missing_engine_blocks_start(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            service = SimulationService(Path(tmp))
+            service.cli_override = None
+            if service.engine_path() is None:
+                with self.assertRaisesRegex(RuntimeError, "Install"):
+                    service.start({"mode": "single", "context": "cat-raid", "talents": [CAT_TALENTS]})
+
+
+class SimulationHTTPTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.server = make_server(None, 0, simulation=SimulationService(Path(tmp.name), FAKE, launcher=(sys.executable,)))
+        thread = threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True)
+        thread.start()
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+        self.origin = f"http://127.0.0.1:{self.server.server_port}"
+
+    def request(self, method, path, body=None, headers=None):
+        conn = http.client.HTTPConnection(*self.server.server_address, timeout=5)
+        try:
+            conn.request(method, path, body, headers or {})
+            response = conn.getresponse()
+            raw = response.read()
+            is_json = response.getheader("Content-Type", "").startswith("application/json")
+            return response.status, json.loads(raw or b"{}") if is_json else raw
+        finally:
+            conn.close()
+
+    def test_status_start_and_write_protection(self):
+        code, status = self.request("GET", "/api/v1/sim/status")
+        self.assertEqual(code, 200)
+        self.assertTrue(status["engine"]["available"])
+        body = json.dumps({"mode": "single", "context": "cat-raid", "talents": [CAT_TALENTS], "iterations": 500})
+        headers = {"Origin": self.origin, "Content-Type": "application/json", "X-FCC-Request": "1"}
+        self.assertEqual(self.request("POST", "/api/v1/sim/start", body, {**headers, "Origin": "http://evil.example"})[0], 403)
+        self.assertEqual(self.request("POST", "/api/v1/sim/start", body, {k: v for k, v in headers.items() if k != "X-FCC-Request"})[0], 403)
+        code, job = self.request("POST", "/api/v1/sim/start", body, headers)
+        self.assertEqual(code, 200, job)
+        self.assertEqual(job["state"], "running")
+        code, error = self.request("POST", "/api/v1/sim/start", json.dumps({"mode": "nope"}), headers)
+        self.assertEqual(code, 400)
+        self.assertIn("mode", error["error"])
+        for _ in range(200):
+            if self.request("GET", "/api/v1/sim/status")[1]["job"]["state"] != "running":
+                break
+            time.sleep(0.05)
+        self.assertEqual(self.request("GET", "/simulation.js")[0], 200)
+
+
+if __name__ == "__main__":
+    unittest.main()

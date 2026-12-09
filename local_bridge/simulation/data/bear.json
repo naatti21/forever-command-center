@@ -1,0 +1,20 @@
+{
+  "spec": "feral_bear_druid",
+  "apl_source": "ui/specs/druid/feralbear/apls/adaptive.apl.siml",
+  "note": "Names match the var rows of the Bear APL in profiles/bear.json. Add 'Maul minimum rage' here once the APL defines it.",
+  "thresholds": [
+    {
+      "name": "Bleed-immune Swipe minimum rage",
+      "lo": 15,
+      "hi": 60,
+      "step": 5
+    },
+    {
+      "name": "Barkskin health threshold",
+      "lo": 30,
+      "hi": 90,
+      "step": 5,
+      "unit": "%"
+    }
+  ]
+}

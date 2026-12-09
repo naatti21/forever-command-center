@@ -32,6 +32,7 @@ Repeat for each alt you want to track. The dot in the top-left corner tells you 
 - **Roster** compares all characters at a glance: level, rested XP and professions.
 - **Legacy** tracks account challenges. When the game reports a dungeon criterion as missing, FCC suggests it to every character whose level is in that dungeon's range, both on Home and under *Dungeons to run now*. If a range looks wrong for Forever, open the dungeon under Legacy and use *Adjust level range*. Dungeons FCC doesn't know yet get a *Set a level range* button.
 - **Item Library**, **Dungeons** and **Research** work even before any character is connected. Press **/** anywhere to search.
+- **Simulation** runs WoWSims Forever on your PC. Click **Install simulator** once (about 10 MB from the official WoWSims Forever releases), pick a fight and press **Run simulation**. It can check one talent build on your own observed gear, compare up to six builds side by side, or search for the best Cat or Bear talents and start thresholds. Click **Update simulator** after a game patch so results follow the game.
 
 On a phone, the five most-used pages sit in the bar at the bottom. **More** opens everything else.
 
@@ -43,7 +44,8 @@ FCC can be opened privately on your phone through Tailscale. Your PC needs to be
 
 | Command | Does |
 | --- | --- |
-| `/fcc` | Open or close the FCC window (the minimap button does the same). |
+| `/fcc` | Open or close the FCC window. Left-click the minimap button does the same, right-click opens the session. |
+| `/fcc help` | List every command in the chat window. |
 | `/fcc session` | Show the active session plan and tracker. |
 | `/fcc legacy` | Show missing Legacy challenges for this character. |
 | `/fcc import` | Paste a package copied from Agent Exchange in the desktop app. |

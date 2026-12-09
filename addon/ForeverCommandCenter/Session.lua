@@ -210,6 +210,15 @@ function ns.sessionCommand(msg, identity)
     elseif cmd=="tooltip detail" and ns.toggleTooltipDetail then ns.toggleTooltipDetail()
     elseif cmd=="patch" and ns.showSection then ns.showSection("Patch")
     elseif cmd=="research" and ns.showSection then ns.showSection("Research")
+    elseif cmd=="help" or cmd=="?" then
+        for _,line in ipairs({
+            "FCC commands:",
+            "/fcc · open or close the window (also the minimap button)",
+            "/fcc session · today's plan · /fcc session import · paste a plan from the app",
+            "/fcc gear · /fcc talents · /fcc dungeons · /fcc crafting · /fcc legacy · /fcc research",
+            "/fcc note · quick note for the app · /fcc tooltip detail · short or full item tooltips",
+            "/fcc status · capture check · /fcc debug · details for troubleshooting",
+        }) do print(line) end
     else return false end
     return true
 end

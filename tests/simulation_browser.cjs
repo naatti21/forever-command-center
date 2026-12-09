@@ -1,0 +1,51 @@
+// Browser check of the desktop Simulation page with a stand-in simulator (Linux/macOS).
+const assert = require("node:assert/strict");
+const {spawn} = require("node:child_process");
+const {once} = require("node:events");
+const {mkdtemp,rm,writeFile,chmod} = require("node:fs/promises");
+const {join,resolve} = require("node:path");
+const {tmpdir} = require("node:os");
+const {createInterface} = require("node:readline");
+const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
+
+(async () => {
+    const scratch=await mkdtemp(join(tmpdir(),"fcc-sim-"));
+    const saved=join(scratch,"saved.lua");
+    await writeFile(saved,`FCCDB={schemaVersion=2,characters={
+      ["realm:4:Testname:5:FeralDruid"]={firstName="Feral",surname="Druid",name="Feral Druid",
+      realm="Test",classFile="DRUID",level=60,capturedAt=${Math.floor(Date.now()/1000)},
+      gameBuild="1.60.1.71139",equipment={{slot=1,itemID=226792,enchantID=1508},{slot=16,itemID=18420,enchantID=321}},
+      talents={{nodeID=21,spellID=16934,rank=5}},talentStatus="ok"}}}`);
+    const cli=join(scratch,"wowsimcli");
+    const python=process.env.PYTHON || "python3";
+    await writeFile(cli,`#!/bin/sh\nexec ${python} ${resolve("tests/fixtures/fake_wowsimcli.py")} "$@"\n`);
+    await chmod(cli,0o755);
+    const bridge=spawn(python,["-m","local_bridge","--saved-variables",saved,"--port","0","--database",join(scratch,"shared.db"),"--wowsimcli",cli]);
+    let browser;
+    try {
+        const [line]=await once(createInterface({input:bridge.stdout}),"line");
+        const url=line.match(/http:\/\/127\.0\.0\.1:\d+/)[0];
+        browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||"/usr/bin/chromium",args:["--no-sandbox"]});
+        const page=await browser.newPage({viewport:{width:1280,height:900}});
+        const errors=[];page.on("pageerror",error=>errors.push(error.message));
+        await page.goto(url+"/connected#simulation");
+        await page.getByText(/Ready · wowsimcli v0.0.0-test/).waitFor();
+        // The page redraws once the character snapshot arrives; observed gear becomes the default.
+        await page.waitForFunction(()=>[...document.querySelectorAll("select")].some(s=>s.value==="observed"));
+        await page.getByRole("button",{name:"Run simulation"}).click();
+        await page.getByRole("heading",{name:"Latest result"}).waitFor({timeout:20000});
+        await page.getByText(/Observed gear of Feral Druid/).waitFor();
+        await page.getByLabel("Goal").selectOption("compare");
+        await page.getByLabel("Talent builds, one per line").fill("050021-53200032123012125001-055\n050021-532000321230121251-055");
+        await page.getByRole("button",{name:"Run simulation"}).click();
+        await page.locator(".sim-running").waitFor();
+        await page.locator("article:has(h3:text-is('Latest result')) .sim-table tbody tr").nth(1).waitFor({timeout:30000});
+        await page.getByText("Earlier results (1)").waitFor();
+        if(process.env.SCREENSHOT) await page.screenshot({path:process.env.SCREENSHOT,fullPage:true});
+        await page.setViewportSize({width:360,height:800});
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        if(process.env.SCREENSHOT) await page.screenshot({path:process.env.SCREENSHOT.replace(".png","-phone.png"),fullPage:true});
+        assert.deepEqual(errors,[]);
+        console.log("Simulation page passed");
+    } finally { await browser?.close(); bridge.kill(); await rm(scratch,{recursive:true,force:true}); }
+})().catch(error=>{console.error(error);process.exitCode=1;});

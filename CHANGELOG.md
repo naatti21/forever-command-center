@@ -1,5 +1,12 @@
 # Changelog
 
+## Desktop simulation and addon usability — 2026-12-09
+
+- New **Simulation** page in the desktop app (Character group). It runs WoWSims Forever's `wowsimcli` on this PC in the background with a progress bar and a Stop button. Three goals: check one talent build, compare up to six builds on shared seeds, or search talents and APL start thresholds together (SimLoop racing search with a holdout on fresh seeds). Bear searches keep DTPS no worse than the starting build.
+- Gear can be the character's last observed equipment from the addon or the research reference gear. Results show the mean with a 95% interval, the difference to the best and a copy button for each talent string, and are kept on this PC.
+- **Install simulator** downloads the latest official `wowsimcli` release for this operating system into `%LOCALAPPDATA%\FCC\simulation\engine`. `--wowsimcli PATH` or `FCC_WOWSIMCLI` point to a self-built binary. Simulation endpoints answer only on the PC itself, never through the phone link.
+- Addon 0.4.1: section titles and short notes are styled apart from list rows, clickable rows end with ›, and actions (Done, Later, notes, Mark, tags, tracker switches) are buttons that show their state. The active tab is highlighted and remembered. Header controls and the minimap button have hover help, right-click on the minimap button opens the session, the search box shows a hint, empty states say what to do, and `/fcc help` lists every command.
+
 ## Usability pass — 2026-12-09
 
 - Legacy dungeon suggestions now cover every challenge with dungeon criteria, not only Shadowfang Keep and Novice Spelunker. One shared catalog (`research/legacy-dungeons.json`) holds 26 dungeons and wings and feeds both the app and the addon.

@@ -21,6 +21,7 @@ _ASSETS = {
     "/fcc-192.png": ("fcc-192.png", "image/png"),
     "/fcc-512.png": ("fcc-512.png", "image/png"),
     "/unified.js": ("unified.js", "text/javascript; charset=utf-8"),
+    "/simulation.js": ("simulation.js", "text/javascript; charset=utf-8"),
     "/connected": ("connected.html", "text/html; charset=utf-8"),
     "/connected.js": ("connected.js", "text/javascript; charset=utf-8"),
     "/connected.css": ("connected.css", "text/css; charset=utf-8"),
@@ -90,6 +91,12 @@ class _RequestHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self._authorized():
             self._reply(HTTPStatus.FORBIDDEN, {"error": "forbidden"})
+            return
+        if self.path == "/api/v1/sim/status":
+            if self.server.simulation is None or not self._request_origin().startswith("http://"):
+                self._reply(HTTPStatus.NOT_FOUND, {"error": "Simulation runs only on the desktop app."})
+            else:
+                self._reply(HTTPStatus.OK, self.server.simulation.status())
             return
         if self.path.startswith("/api/v1/") and self.server.database:
             try:
@@ -196,7 +203,50 @@ class _RequestHandler(BaseHTTPRequestHandler):
             return
         self._reply(HTTPStatus.OK, payload)
 
+    def _simulation(self):
+        sim = self.server.simulation
+        if sim is None or not self._request_origin().startswith("http://"):
+            self._reply(HTTPStatus.NOT_FOUND, {"error": "Simulation runs only on the desktop app."})
+            return
+        lengths = self.headers.get_all("Content-Length", [])
+        if (self.headers.get("Transfer-Encoding") is not None or len(lengths) != 1
+                or not lengths[0].isascii() or not lengths[0].isdigit() or len(lengths[0]) > 5
+                or self.headers.get_all("Content-Type", []) != ["application/json"]):
+            self._reply(HTTPStatus.BAD_REQUEST, {"error": "A bounded JSON body is required."})
+            return
+        size = int(lengths[0])
+        if size > 16384:
+            self._reply(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "Request exceeds the size limit."})
+            return
+        def reject(_):
+            raise ValueError("Non-finite number")
+        try:
+            raw = self.rfile.read(size)
+            if len(raw) != size:
+                raise ValueError("Truncated request")
+            data = json.loads(raw.decode("utf-8"), parse_constant=reject)
+            action = self.path.rsplit("/", 1)[-1]
+            if action == "start":
+                payload = sim.start(data)
+            elif action == "cancel":
+                payload = sim.cancel()
+            else:
+                payload = sim.install_engine()
+        except RuntimeError as error:
+            self._reply(HTTPStatus.CONFLICT, {"error": str(error)})
+        except (ValueError, KeyError, TypeError, RecursionError, OverflowError) as error:
+            message = str(error) if isinstance(error, ValueError) and str(error) else "Invalid simulation request."
+            self._reply(HTTPStatus.BAD_REQUEST, {"error": message})
+        else:
+            self._reply(HTTPStatus.OK, payload)
+
     def do_POST(self):
+        if self.path in ("/api/v1/sim/start", "/api/v1/sim/cancel", "/api/v1/sim/install"):
+            if self._authorized(write=True):
+                self._simulation()
+            else:
+                self._reply(HTTPStatus.FORBIDDEN, {"error": "forbidden"})
+            return
         if self.path == "/api/v1/legacy-simulate":
             if self._authorized(write=True):
                 self._plan_legacy()
@@ -261,8 +311,9 @@ class _RequestHandler(BaseHTTPRequestHandler):
         pass
 
 
-def make_server(store, port, database=None, remote_host=None, remote_login=None):
+def make_server(store, port, database=None, remote_host=None, remote_login=None, simulation=None):
     server = _BridgeServer(("127.0.0.1", port), _RequestHandler)
+    server.simulation = simulation
     server.store = store
     server.database = database
     server.remote_host = remote_host

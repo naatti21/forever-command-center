@@ -3,6 +3,7 @@ local window, content, tracker, minimap, search, heading, scroll, tabs, filter, 
 local tab, selectedItem, selectedDungeon = "Overview", nil, nil
 local selectedLegacyChallenge
 local snapshot, controls, itemIndex, materialInput, indexedPack = nil, {}, {}, nil, nil
+local actionPool, tabButtons, searchHint = {}, {}, nil
 local statusNames = {target="Target", owned="Owned", ignored="Skipped"}
 local slotNames = {"Head", "Neck", "Shoulders", "Shirt", "Chest", "Waist", "Legs", "Feet", "Wrists", "Hands",
     "Ring 1", "Ring 2", "Trinket 1", "Trinket 2", "Back", "Main hand", "Off hand", "Ranged / Relic", "Tabard"}
@@ -138,14 +139,27 @@ local function matches(item, p, term)
     return term == "" or (item.name .. " " .. item.id):lower():find(term, 1, true)
 end
 
+-- Hover help for header controls. Every control says what a click does.
+local function tip(frame, title, text)
+    frame:SetScript("OnEnter", function(self)
+        if not GameTooltip then return end
+        GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+        GameTooltip:SetText(title, 1, 0.82, 0)
+        if text then GameTooltip:AddLine(text, 0.9, 0.9, 0.9, true) end
+        GameTooltip:Show()
+    end)
+    frame:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+end
+
 local function refresh()
     if not window or not window:IsShown() then return end
     for _, c in ipairs(controls) do c:Hide() end
+    for _, b in ipairs(actionPool) do b:Hide() end
     if materialInput then materialInput:Hide() end
     local p, pack = personal(), research()
     local index = indexItems(pack)
     local cursor, used = 0, 0
-    local function row(text, callback, itemID, hyperlink)
+    local function row(text, callback, itemID, hyperlink, style)
         used = used + 1
         local button = controls[used]
         if not button then
@@ -158,17 +172,24 @@ local function refresh()
             button:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight")
             controls[used] = button
         end
+        if style == "header" and cursor > 0 then cursor = cursor + 8 end
         button:ClearAllPoints()
         button:SetPoint("TOPLEFT", content, "TOPLEFT", 2, -cursor)
         button:SetPoint("RIGHT", content, "RIGHT", -4, 0)
         button.text:ClearAllPoints()
         button.text:SetPoint("TOPLEFT", itemID and 35 or 7, -5)
         button.text:SetPoint("RIGHT", button, "RIGHT", -8, 0)
-        button.text:SetTextColor(callback and 0.78 or 0.92, callback and 0.84 or 0.92, callback and 0.56 or 0.9)
-        button.text:SetText(text)
-        local height = math.max(25, button.text:GetStringHeight() + 10)
+        button.text:SetFontObject(style == "header" and "GameFontNormal" or style == "note" and "GameFontHighlightSmall" or "GameFontHighlight")
+        if style == "header" then button.text:SetTextColor(1, 0.82, 0)
+        elseif style == "note" then button.text:SetTextColor(0.62, 0.66, 0.7)
+        else button.text:SetTextColor(callback and 0.78 or 0.92, callback and 0.84 or 0.92, callback and 0.56 or 0.9) end
+        -- A trailing arrow marks rows that open something; plain rows are information.
+        button.text:SetText((callback and not itemID) and text .. "  ›" or text)
+        local height = math.max(style == "note" and 20 or 25, button.text:GetStringHeight() + 10)
         button:SetHeight(height)
         button:SetScript("OnClick", callback)
+        local glow = button.GetHighlightTexture and button:GetHighlightTexture()
+        if glow then glow:SetAlpha(callback and 1 or 0) end
         button:SetScript("OnEnter", nil)
         button:SetScript("OnLeave", nil)
         button.icon:Hide()
@@ -200,6 +221,41 @@ local function refresh()
         end, item.id, link)
     end
 
+    local function header(text) row(text, nil, nil, nil, "header") end
+    local function note(text) row(text, nil, nil, nil, "note") end
+    -- A wrapping row of real buttons for actions, so actions do not look like list entries.
+    local function actions(list)
+        local x, lineHeight, maxWidth = 4, 26, (content:GetWidth() or 400) - 8
+        cursor = cursor + 2
+        for _, entry in ipairs(list) do
+            local label, callback, active, help = entry[1], entry[2], entry[3], entry[4]
+            local index = #actionPool + 1
+            for i, b in ipairs(actionPool) do if not b:IsShown() then index = i; break end end
+            local b = actionPool[index]
+            if not b then
+                b = CreateFrame("Button", nil, content, "UIPanelButtonTemplate")
+                actionPool[index] = b
+            end
+            b:SetText(label)
+            local fs = b.GetFontString and b:GetFontString()
+            local w = math.max(64, math.floor((fs and fs:GetStringWidth() or (#label * 7)) + 26))
+            if x > 4 and x + w > maxWidth then x = 4; cursor = cursor + lineHeight end
+            b:SetSize(w, 22)
+            b:ClearAllPoints()
+            b:SetPoint("TOPLEFT", content, "TOPLEFT", x, -cursor)
+            if active then b:LockHighlight() else b:UnlockHighlight() end
+            b:SetScript("OnClick", callback)
+            if help then tip(b, label, help) else b:SetScript("OnEnter", nil); b:SetScript("OnLeave", nil) end
+            b:Show()
+            x = x + w + 4
+        end
+        cursor = cursor + lineHeight + 2
+    end
+    local function onOff(value) return value and "On" or "Off" end
+
+    for name, b in pairs(tabButtons) do
+        if name == tab and not selectedItem then b:LockHighlight() else b:UnlockHighlight() end
+    end
     heading:SetText(selectedItem and "Acquisition" or tab)
     back:SetShown(selectedItem ~= nil or selectedDungeon ~= nil or selectedLegacyChallenge ~= nil)
     filter:SetText("Role: " .. (p and p.ui.role or "all"))
@@ -212,37 +268,47 @@ local function refresh()
         local plan=ns.activeSession and ns.activeSession()
         if plan then
             local escape=ns.sessionDisplay
-            row(escape(plan.objective) .. " · " .. plan.minutes .. " minutes")
-            row((snapshot and snapshot.name or "Character unknown") .. " · Revision " .. plan.revision)
+            header(escape(plan.objective) .. " · " .. plan.minutes .. " minutes")
+            note((snapshot and snapshot.name or "Character unknown") .. " · Revision " .. plan.revision)
             if not pack or plan.researchVersion ~= pack.manifest.version then
                 row("Plan research version differs from the installed pack. Review recommendations before acting.")
             end
             if plan.notes ~= "" then row(escape(plan.notes)) end
             local done=0
             for _,task in ipairs(plan.tasks) do if task.status=="done" then done=done+1 end end
-            row(done .. "/" .. #plan.tasks .. " completed manually")
+            header("Tasks · " .. done .. "/" .. #plan.tasks .. " done")
+            local statusLabel={done="[Done] ",deferred="[Later] ",pending=""}
             for i,task in ipairs(plan.tasks) do
-                local label=i .. ". " .. escape(task.label) .. " · " .. task.status .. " · " .. task.kind
+                local label=(statusLabel[task.status] or "") .. i .. ". " .. escape(task.label) .. " · " .. task.kind
                 row(label,task.itemId and function() selectedItem=task.itemId; refresh() end or nil,task.itemId)
-                row(task.status=="done" and "Reopen" or "Complete",function()
-                    local ok,message=ns.recordSessionTask(task,task.status=="done" and "pending" or "done",task.note)
-                    if not ok then print("FCC: "..message) end
-                    refresh(); ns.updateTracker()
-                end)
-                row("Defer",function()
-                    local ok,message=ns.recordSessionTask(task,"deferred",task.note)
-                    if not ok then print("FCC: "..message) end
-                    refresh(); ns.updateTracker()
-                end)
-                row(task.note~="" and ("Edit note · "..escape(task.note)) or "Add task note",function() ns.sessionNoteDialog(task) end)
+                if task.note~="" then note("Note · "..escape(task.note)) end
+                actions({
+                    {task.status=="done" and "Reopen" or "Done",function()
+                        local ok,message=ns.recordSessionTask(task,task.status=="done" and "pending" or "done",task.note)
+                        if not ok then print("FCC: "..message) end
+                        refresh(); ns.updateTracker()
+                    end, false, task.status=="done" and "Mark the task as not done." or "Mark the task as done."},
+                    {"Later",function()
+                        local ok,message=ns.recordSessionTask(task,"deferred",task.note)
+                        if not ok then print("FCC: "..message) end
+                        refresh(); ns.updateTracker()
+                    end, task.status=="deferred", "Move the task to a later session."},
+                    {task.note~="" and "Edit note" or "Add note",function() ns.sessionNoteDialog(task) end},
+                })
             end
         else
-            row("No session imported for this character.")
+            header("No session for this character yet")
+            note("Plan a session in the FCC app (Next Session), then paste it here with /fcc session import.")
         end
-        row("Import with /fcc session import. Changes sync after logout or reload.")
+        note("Changes reach the app after /reload or logout.")
         if p then
-            row("Toggle compact tracker",function() p.ui.tracker=not p.ui.tracker; ns.updateTracker() end)
-            row("Toggle hiding tracker during combat",function() p.ui.hideTrackerInCombat=not p.ui.hideTrackerInCombat; ns.updateTracker() end)
+            header("Tracker")
+            actions({
+                {"Tracker: "..onOff(p.ui.tracker),function() p.ui.tracker=not p.ui.tracker; ns.updateTracker(); refresh() end, p.ui.tracker,
+                    "A small list of your next targets on the screen. Drag it to move it, right-click to fold it."},
+                {"Hide in combat: "..onOff(p.ui.hideTrackerInCombat),function() p.ui.hideTrackerInCombat=not p.ui.hideTrackerInCombat; ns.updateTracker(); refresh() end,
+                    p.ui.hideTrackerInCombat, "Hide the tracker while you are in combat."},
+            })
         end
     elseif tab=="Patch" and not selectedItem then
         local candidate=pack and pack.mission007Candidate
@@ -291,29 +357,36 @@ local function refresh()
             row("Mission " .. item.mission .. " · " .. item.source)
         end
         if p then
+            header("Your status for this item")
+            local marks = {}
             for _, choice in ipairs({"target", "owned", "ignored"}) do
-                row("Mark: " .. statusNames[choice], function() p.items[selectedItem] = choice; refresh(); ns.updateTracker() end)
+                marks[#marks+1] = {"Mark: " .. statusNames[choice], function() p.items[selectedItem] = choice; refresh(); ns.updateTracker() end,
+                    p.items[selectedItem] == choice}
             end
-            row("Clear personal status", function() p.items[selectedItem] = nil; refresh(); ns.updateTracker() end)
+            marks[#marks+1] = {"Clear", function() p.items[selectedItem] = nil; refresh(); ns.updateTracker() end, false, "Remove your status from this item."}
+            actions(marks)
+            header("Tag")
+            local tags = {}
             for _, tag in ipairs({"Cat target","Bear target","Shared target","Future synergy","Profession material","Wishlist"}) do
-                row((p.tags[selectedItem]==tag and "✓ " or "")..tag, function()
+                tags[#tags+1] = {(p.tags[selectedItem]==tag and "✓ " or "")..tag, function()
                     p.tags[selectedItem]=p.tags[selectedItem]~=tag and tag or nil
                     refresh()
-                end)
+                end, p.tags[selectedItem]==tag}
             end
+            actions(tags)
         end
     elseif term ~= "" or tab == "Gear" then
         if term == "" then
             local gear = snapshot and (snapshot.equipment or snapshot.lastKnownEquipment)
-            row(snapshot and not snapshot.equipment and gear and "Previously observed equipment" or "Observed equipment")
+            header(snapshot and not snapshot.equipment and gear and "Previously observed equipment" or "Your equipment")
             for _, e in ipairs(gear or {}) do
                 local name = e.link and e.link:match("|h%[(.-)%]|h") or itemInfo(e.itemID)
                 local item = index[e.itemID] or {id=e.itemID, name=name or "Item #" .. e.itemID}
                 local variants = (e.enchantID and " · Enchant " .. e.enchantID or "") .. (e.suffixID and " · Suffix " .. e.suffixID or "")
                 itemRow(item, (slotNames[e.slot] or "Slot") .. variants .. " · ", e.link)
             end
-            if not gear then row("Equipment is unknown") end
-            row("Research targets and alternatives")
+            if not gear then note("Equipment not captured yet. Type /reload or log out once to capture it.") end
+            header("Research targets and alternatives")
         end
         local found = false
         for _, item in ipairs(pack and pack.items or {}) do
@@ -321,7 +394,7 @@ local function refresh()
         end
         if not found then row("No matching research items.") end
     elseif tab == "Overview" then
-        row(snapshot and snapshot.name .. " · Level " .. snapshot.level or "Character observation unknown")
+        header(snapshot and snapshot.name .. " · Level " .. snapshot.level or "Character not captured yet")
         row(pack and "Research Pack " .. pack.manifest.version .. " · Mission 001–006" or "Research Pack unavailable")
         row("Capture · Talents " .. (snapshot and snapshot.talentStatus or "unknown") .. " · Professions " .. (snapshot and snapshot.professionStatus or "unknown"))
         if snapshot and snapshot.stats then
@@ -331,17 +404,20 @@ local function refresh()
             end
             row(table.concat(values, " · "))
         end
-        row("Active targets")
+        header("Active targets")
         local found = false
         for id, mark in pairs(p and p.items or {}) do
             if mark == "target" then itemRow(index[id] or {id=id, name="Item #" .. id}); found = true end
         end
-        if not found then row("Choose a target in Gear or Dungeons.") end
-        row("Toggle target tracker", function() if p then p.ui.tracker = not p.ui.tracker; ns.updateTracker() end end)
-        row("Import Personal Plan", importPlan)
+        if not found then note("No targets yet. Open an item in Gear or Dungeons and click Mark: Target.") end
+        actions({
+            {"Tracker: " .. onOff(p and p.ui.tracker), function() if p then p.ui.tracker = not p.ui.tracker; ns.updateTracker(); refresh() end end,
+                p and p.ui.tracker, "Show your targets in a small movable list on the screen."},
+            {"Import Personal Plan", importPlan, false, "Paste item goals exported from the FCC app (Agent Exchange)."},
+        })
     elseif tab == "Talents" then
-        row("Observed learned talents")
-        if not snapshot or not snapshot.talents then row("Unknown · " .. (snapshot and snapshot.talentStatus or "no snapshot")) end
+        header("Your learned talents")
+        if not snapshot or not snapshot.talents then note("Not captured yet (" .. (snapshot and snapshot.talentStatus or "no snapshot") .. "). Open the talent window or /reload.") end
         if snapshot and snapshot.talents and #snapshot.talents == 0 then row("The game API reported zero learned nodes.") end
         local current = {}
         for _, talent in ipairs(snapshot and snapshot.talents or {}) do
@@ -351,8 +427,8 @@ local function refresh()
         if pack and (not snapshot or snapshot.classFile == "DRUID") then
             local level = snapshot and snapshot.level or 0
             local key = level < 60 and "mixed" or (p and p.ui.role == "bear" and "bear-endgame" or "cat-endgame")
-            row(level < 60 and "Feral hybrid leveling · one build" or "Level 60 · " .. key)
-            row("Comparison uses published spell IDs. Unknown rank variants remain unresolved.")
+            header(level < 60 and "Plan · Feral hybrid leveling" or "Plan · Level 60 " .. (key == "bear-endgame" and "Bear" or "Cat"))
+            note("Compared by spell ID. Unknown rank variants stay unresolved.")
             local latest = {}
             for _, step in ipairs(pack.talentPaths[key] or {}) do
                 if step.character_level <= level then latest[step.talent_id] = step end
@@ -444,17 +520,17 @@ local function refresh()
             end
         end
     elseif tab == "Crafting" then
-        row("Personal Plan · choices and goals")
+        header("Personal Plan · choices and goals")
         for _, plan in ipairs(professionPlan) do
             if snapshot and plan[1] == snapshot.classFile then row(planText(plan)) end
         end
-        row("Observed profession skills")
+        header("Your profession skills")
         local professions = snapshot and (snapshot.professions or snapshot.lastKnownProfessions)
         if not professions then row("Observed skills unavailable") end
         for _, profession in ipairs(professions or {}) do
             row(profession.name .. " · " .. profession.rank .. "/" .. profession.maxRank .. (snapshot.professions and "" or " · last known"))
         end
-        row("Idol of the Dream · Crafting readiness")
+        header("Idol of the Dream · Crafting readiness")
         if p then
             local checks = {
                 {"Hunterin Skinning varmistettu", "Hunter Skinning verified"},
@@ -495,7 +571,7 @@ local function refresh()
                 end or nil)
             end
         end
-        row("Alliance profession plan")
+        header("Alliance profession plan")
         for _, plan in ipairs(professionPlan) do row(planText(plan)) end
         row("Planned coverage " .. #professionNames .. "/9 · " .. table.concat(coverageLabels, " · "))
         row("Rogue alternative: Leatherworking ×2 and Skinning ×1. Total coverage stays the same.")
@@ -505,7 +581,7 @@ local function refresh()
         row("Cloth · all character drops to Mage, Priest and Warlock.")
         row("Enchanting · Druid and Warlock. Send tradeable Dream reagents to Druid.")
     elseif pack then
-        row("Level 60 results apply to the simulated build, gear, APL and encounter.")
+        note("Level 60 results apply to the simulated build, gear, APL and encounter.")
         for _, finding in ipairs(pack.findings) do
             if not finding.role or not p or not p.ui.role or finding.role == p.ui.role then
                 row("Mission " .. finding.mission .. " · " .. evidence(pack, finding.evidence) .. " · " .. finding.text)
@@ -600,20 +676,40 @@ local function createWindow()
     end
     scaleUp = button(window, "+", 26, "RIGHT", close, "LEFT", 0, 0, function() changeScale(0.1) end)
     scaleDown = button(window, "−", 26, "RIGHT", scaleUp, "LEFT", 0, 0, function() changeScale(-0.1) end)
+    tip(scaleUp, "Larger window", "Your size is remembered.")
+    tip(scaleDown, "Smaller window", "Your size is remembered.")
+    tip(drag, "Forever Command Center", "Drag the title bar to move the window. Esc closes it.")
     tabs = {"Overview", "Session", "Gear", "Talents", "Dungeons", "Crafting", "Legacy", "Research"}
+    local tabHelp = {
+        Overview="Your character, active targets and the target tracker.",
+        Session="The play session you planned in the FCC app, with tasks to tick off.",
+        Gear="Your equipment and the researched upgrades.",
+        Talents="Your learned talents next to the researched plan.",
+        Dungeons="Researched loot by dungeon. Opens the current dungeon automatically.",
+        Crafting="Profession plan, skills and Idol of the Dream materials.",
+        Legacy="Legacy challenges and dungeons still missing for this character.",
+        Research="Simulation findings for your role.",
+    }
     for i, label in ipairs(tabs) do
         local tabWidth = math.floor((width-24)/#tabs)
-        button(window, label, tabWidth, "TOPLEFT", window, "TOPLEFT", 12 + (i-1)*tabWidth, -39, function()
+        tabButtons[label] = button(window, label, tabWidth, "TOPLEFT", window, "TOPLEFT", 12 + (i-1)*tabWidth, -39, function()
             ns.showSection(label)
         end)
+        tip(tabButtons[label], label, tabHelp[label])
     end
+    if type(ui.tab) == "string" and tabHelp[ui.tab] then tab = ui.tab end
     search = CreateFrame("EditBox", nil, window, "InputBoxTemplate")
     search:SetAutoFocus(false); search:SetMaxLetters(72); search:SetSize(math.min(190,width-355), 26)
     search:SetPoint("TOPLEFT", 64, -70)
     local searchLabel = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     searchLabel:SetPoint("RIGHT", search, "LEFT", -7, 0); searchLabel:SetText("Search")
-    search:SetScript("OnTextChanged", function() selectedItem,selectedLegacyChallenge = nil,nil; scroll:SetVerticalScroll(0); refresh() end)
-    search:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    searchHint = search:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    searchHint:SetPoint("LEFT", 6, 0); searchHint:SetText("Item, boss or challenge")
+    local function hint() searchHint:SetShown(search:GetText() == "" and not (search.HasFocus and search:HasFocus())) end
+    search:SetScript("OnTextChanged", function() hint(); selectedItem,selectedLegacyChallenge = nil,nil; scroll:SetVerticalScroll(0); refresh() end)
+    search:SetScript("OnEscapePressed", function(self) self:ClearFocus(); hint() end)
+    search:SetScript("OnEditFocusGained", hint)
+    search:SetScript("OnEditFocusLost", hint)
     filter = button(window, "Role", 100, "LEFT", search, "RIGHT", 7, 0, function()
         if not p then return end
         ui.role = ({cat="bear", bear=false})[ui.role or ""]
@@ -630,6 +726,9 @@ local function createWindow()
         if selectedItem then selectedItem = nil else selectedDungeon,selectedLegacyChallenge = nil,nil end
         scroll:SetVerticalScroll(0); refresh()
     end)
+    tip(filter, "Role filter", "Click to switch: all roles, Cat, Bear.")
+    tip(horizon, "Phase filter", "Click to switch: all phases, leveling, pre-raid, raid.")
+    tip(back, "Back", "Return to the previous list.")
     scroll = CreateFrame("ScrollFrame", nil, window, "UIPanelScrollFrameTemplate")
     scroll:SetPoint("TOPLEFT", 12, -105); scroll:SetPoint("BOTTOMRIGHT", -31, 12)
     content = CreateFrame("Frame", nil, scroll)
@@ -653,6 +752,8 @@ end
 function ns.showSection(section)
     createWindow()
     tab,selectedItem,selectedDungeon,selectedLegacyChallenge=section,nil,nil,nil
+    local p=personal()
+    if p and section~="Patch" then p.ui.tab=section end
     if section=="Dungeons" and type(GetInstanceInfo)=="function" then
         local ok,name,instanceType=pcall(GetInstanceInfo)
         name=safe(name);instanceType=safe(instanceType)
@@ -679,7 +780,11 @@ init:SetScript("OnEvent", function(self)
         minimap:SetSize(27, 27); minimap:SetPoint("BOTTOMLEFT", Minimap, "BOTTOMLEFT", 7, 5)
         minimap:SetNormalTexture("Interface\\Icons\\Ability_Druid_CatForm")
         minimap:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-        minimap:SetScript("OnClick", ns.toggle)
+        if minimap.RegisterForClicks then minimap:RegisterForClicks("LeftButtonUp", "RightButtonUp") end
+        minimap:SetScript("OnClick", function(_, mouse)
+            if mouse == "RightButton" then ns.showSection("Session") else ns.toggle() end
+        end)
+        tip(minimap, "Forever Command Center", "Left-click: open or close\nRight-click: Next Session\n/fcc help lists every command.")
     end
     tracker = CreateFrame("Frame", "FCCResearchTracker", UIParent, "BackdropTemplate")
     tracker:SetSize(205, 100); tracker:SetPoint("RIGHT", UIParent, "RIGHT", -28, 8)

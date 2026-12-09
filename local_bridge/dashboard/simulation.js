@@ -1,0 +1,213 @@
+"use strict";
+// Desktop simulation page. Runs wowsimcli on this PC through /api/v1/sim/*.
+// Loaded before unified.js so that the section table can reference simulationPage.
+
+const simState = {timer: null, form: null};
+const simNumber = new Intl.NumberFormat("en", {maximumFractionDigits: 1});
+
+async function simApi(path, body) {
+    const response = await fetch("/api/v1/sim/" + path, body === undefined ? {} : {
+        method: "POST", headers: {"Content-Type": "application/json", "X-FCC-Request": "1"}, body: JSON.stringify(body)});
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "The simulator did not answer.");
+    return data;
+}
+
+function simStopPolling() {
+    if (simState.timer) clearTimeout(simState.timer);
+    simState.timer = null;
+}
+
+function simSchedule(host, delay) {
+    simStopPolling();
+    simState.timer = setTimeout(async () => {
+        if (location.hash.split("/")[0] !== "#simulation" || !host.isConnected) { simStopPolling(); return; }
+        try {
+            const status = await simApi("status");
+            const slot = host.querySelector(".sim-job");
+            // While a job runs, refresh only its card so typing in the form is not interrupted.
+            if (slot && status.job?.state === "running" && status.install?.state !== "running") {
+                slot.replaceChildren();
+                simJobCard(slot, status.job);
+                simSchedule(host, 1000);
+            } else simDraw(host, status);
+        }
+        catch (error) { host.replaceChildren(); element(host, "p", error.message, "callout warn"); }
+    }, delay);
+}
+
+function simCopy(parent, label, text) {
+    const b = element(parent, "button", label, "secondary");
+    b.type = "button";
+    b.onclick = async () => {
+        try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
+        catch { window.prompt("Copy this:", text); }
+        setTimeout(() => { b.textContent = label; }, 1500);
+    };
+    return b;
+}
+
+function simUnit(metric) { return metric === "tps" ? "TPS" : "DPS"; }
+
+function simEngineCard(parent, status) {
+    const card = element(parent, "article", "", "settings-block");
+    element(card, "h3", "1. Simulator");
+    const install = status.install || {};
+    if (status.engine.available) {
+        element(card, "p", `Ready · wowsimcli ${status.engine.version}`, "callout ok");
+        element(card, "p", "WoWSims Forever updates often. Update the simulator when a patch lands so results follow the game.", "fine-print");
+    } else {
+        element(card, "p", "The simulator is not installed yet. FCC downloads the official wowsimcli release from the WoWSims Forever project on GitHub (about 10 MB).", "callout warn");
+    }
+    if (install.state === "running") {
+        element(card, "p", install.message || "Downloading…");
+        element(card, "progress").setAttribute("aria-label", "Installing simulator");
+        return false;
+    }
+    if (install.state === "failed" || install.state === "done") element(card, "p", install.message, install.state === "failed" ? "callout warn" : "muted");
+    const b = element(card, "button", status.engine.available ? "Update simulator" : "Install simulator", status.engine.available ? "secondary" : "primary");
+    b.type = "button";
+    b.onclick = async () => {
+        b.disabled = true;
+        try { await simApi("install", {}); } catch (error) { element(card, "p", error.message, "callout warn"); }
+        simSchedule(parent, 300);
+    };
+    return status.engine.available;
+}
+
+function simForm(parent, status, enabled) {
+    const card = element(parent, "article", "", "settings-block");
+    element(card, "h3", "2. What do you want to simulate?");
+    const row = typeof current === "function" ? current() : null;
+    const role = (row ? profile().role : ui.role) || "cat";
+    const f = simState.form ??= {mode: "single", budget: "standard", iterations: 5000};
+    if (!f.context || !status.contexts.some(c => c.id === f.context && c.spec === role)) f.context = status.contexts.find(c => c.spec === role)?.id;
+    const ctx = status.contexts.find(c => c.id === f.context);
+    const spec = ctx?.spec || role;
+    if (f.spec !== spec) { f.spec = spec; f.talents = status.defaults[spec].talents; f.compare = status.defaults[spec].talents; }
+
+    const grid = element(card, "div", "", "sim-grid");
+    const pick = (label, options, value, changed, help) => {
+        const box = element(grid, "label", label);
+        const input = element(box, "select");
+        for (const [v, name] of options) element(input, "option", name).value = v;
+        input.value = value;
+        input.onchange = () => { changed(input.value); simDraw(parent, status); };
+        if (help) element(box, "small", help, "muted");
+        return input;
+    };
+    pick("Goal", [["single", "Check one build"], ["compare", "Compare builds side by side"], ["optimize", "Find the best talents and start thresholds"]],
+        f.mode, v => { f.mode = v; },
+        {single: "Fast. One simulation of one talent build.", compare: "Ranks up to six builds on the same random seeds.", optimize: "Searches talents and APL thresholds together. Takes minutes."}[f.mode]);
+    pick("Fight", status.contexts.map(c => [c.id, c.label]), f.context, v => { f.context = v; }, "Switch Cat or Bear with the Role menu at the top.");
+    const equipment = row?.equipment ?? row?.lastKnownEquipment;
+    const gearOptions = [["reference", "Research reference gear"]];
+    if (Array.isArray(equipment) && equipment.length) gearOptions.unshift(["observed", `${row.name}'s current gear`]);
+    if (!f.gearChosen || !gearOptions.some(([v]) => v === f.gear)) f.gear = gearOptions[0][0];
+    pick("Gear", gearOptions, f.gear, v => { f.gear = v; f.gearChosen = true; }, f.gear === "observed" ? "Read from the addon's last saved observation." : "The gear used in Mission research.");
+    if (f.mode === "single") pick("Accuracy", [["2000", "Quick (2,000 iterations)"], ["5000", "Normal (5,000)"], ["20000", "Precise (20,000)"]],
+        String(f.iterations), v => { f.iterations = Number(v); });
+    if (f.mode === "optimize") pick("Search depth", [["quick", "Quick · about 5 min"], ["standard", "Standard · about 20 min"], ["thorough", "Thorough · an hour or more"]],
+        f.budget, v => { f.budget = v; }, "Times assume about 1 ms per iteration.");
+
+    const talentBox = element(card, "label", f.mode === "compare" ? "Talent builds, one per line" : (f.mode === "optimize" ? "Starting talent build (51 points)" : "Talent build"));
+    talentBox.className = "sim-talents";
+    const input = element(talentBox, f.mode === "compare" ? "textarea" : "input");
+    input.spellcheck = false;
+    input.value = f.mode === "compare" ? f.compare : f.talents;
+    input.oninput = () => { if (f.mode === "compare") f.compare = input.value; else f.talents = input.value; };
+    if (f.mode === "compare") input.rows = 4;
+    element(talentBox, "small", "Format: Balance-Feral-Restoration ranks, as in WoWSims, for example " + status.defaults[spec].talents, "muted");
+    const reset = element(card, "button", "Use the research build", "secondary");
+    reset.type = "button";
+    reset.onclick = () => { f.talents = status.defaults[spec].talents; f.compare = f.talents; simDraw(parent, status); };
+
+    const run = element(card, "button", "Run simulation", "primary");
+    run.type = "button";
+    run.disabled = !enabled || status.job?.state === "running";
+    if (!enabled) element(card, "p", "Install the simulator first.", "fine-print");
+    run.onclick = async () => {
+        run.disabled = true;
+        const talents = f.mode === "compare" ? f.compare.split(/\s+/).filter(Boolean) : [f.talents.trim()];
+        const body = {mode: f.mode, context: f.context, talents, iterations: f.iterations, budget: f.budget,
+            gear: f.gear === "observed" ? {source: "observed", character: row?.name, equipment: equipment.map(({slot, itemID, enchantID, suffixID}) => ({slot, itemID, enchantID, suffixID}))} : {source: "reference"}};
+        try { await simApi("start", body); simSchedule(parent, 100); }
+        catch (error) { run.disabled = false; element(card, "p", error.message, "callout warn"); }
+    };
+}
+
+function simJobCard(parent, job) {
+    const card = element(parent, "article", "", "settings-block sim-running");
+    element(card, "h3", "Running · " + job.contextLabel);
+    const p = job.progress || {};
+    const bar = element(card, "progress");
+    bar.setAttribute("aria-label", "Simulation progress");
+    if (p.total) { bar.max = p.total; bar.value = Math.min(p.iterations, p.total); }
+    element(card, "p", `${p.stage || "Working"} · ${simNumber.format(p.iterations || 0)} iterations simulated`);
+    const stop = element(card, "button", "Stop", "secondary");
+    stop.type = "button";
+    stop.onclick = async () => { stop.disabled = true; await simApi("cancel", {}).catch(() => {}); };
+}
+
+function simResultCard(parent, job, heading) {
+    const card = element(parent, "article", "", "settings-block");
+    element(card, "h3", heading);
+    element(card, "p", [job.contextLabel, job.gear, "wowsimcli " + job.engine, new Date(job.finishedAt * 1000).toLocaleString("en")].join(" · "), "fine-print");
+    if (job.state === "failed") { element(card, "p", job.error, "callout warn"); return; }
+    if (job.state === "cancelled") { element(card, "p", "Stopped before it finished."); return; }
+    const result = job.result || {};
+    const unit = simUnit(job.metric);
+    if (result.best) {
+        const best = element(card, "div", "", "callout ok");
+        element(best, "strong", "Best found: " + result.best.talents);
+        const list = element(best, "ul");
+        for (const [name, value] of Object.entries(result.best.thresholds)) element(list, "li", `${name}: ${value}`);
+        simCopy(best, "Copy talents", result.best.talents);
+        if (result.startingBuild && result.startingBuild.talents === result.best.talents) element(best, "p", "The starting talents held up. Only the thresholds listed above changed.");
+    }
+    const table = element(card, "table", "", "sim-table");
+    const head = element(element(table, "thead"), "tr");
+    for (const h of ["#", "Talents", unit, "vs best", ...(job.spec === "bear" ? ["DTPS"] : []), ""]) element(head, "th", h);
+    const body = element(table, "tbody");
+    (result.rows || []).forEach((r, i) => {
+        const tr = element(body, "tr");
+        if (r.alive === false) tr.className = "muted";
+        element(tr, "td", String(i + 1));
+        element(element(tr, "td"), "code", r.talents);
+        element(tr, "td", `${simNumber.format(r.mean)} ± ${simNumber.format(r.ci95)}`);
+        element(tr, "td", i === 0 || !r.diff ? "–" : simNumber.format(r.diff));
+        if (job.spec === "bear") element(tr, "td", r.dtps == null ? "–" : simNumber.format(r.dtps));
+        simCopy(element(tr, "td"), "Copy", r.talents);
+    });
+    element(card, "p", "± is the 95% interval. A difference smaller than the interval is a tie.", "fine-print");
+    if (result.missingThresholds?.length) element(card, "p", "This simulator version no longer has these APL thresholds, so they were skipped: " + result.missingThresholds.join(", "), "callout warn");
+}
+
+function simDraw(host, status) {
+    host.replaceChildren();
+    const ready = simEngineCard(host, status);
+    const job = status.job;
+    if (job?.state === "running") simJobCard(element(host, "div", "", "sim-job"), job);
+    simForm(host, status, ready);
+    if (job && job.state !== "running") simResultCard(host, job, "Latest result");
+    const older = (status.results || []).filter(r => r.id !== job?.id);
+    if (older.length) {
+        const box = element(host, "details");
+        element(box, "summary", `Earlier results (${older.length})`);
+        for (const r of older) simResultCard(box, r, r.contextLabel + " · " + {single: "one build", compare: "comparison", optimize: "optimization"}[r.mode]);
+    }
+    if (status.install?.state === "running" || job?.state === "running") simSchedule(host, 1000);
+}
+
+async function simulationPage() {
+    simStopPolling();
+    element(view, "p", "Run WoWSims Forever on this PC with your own gear. Results stay on this computer. Nothing here changes the game.");
+    const host = element(view, "div", "", "sim-page");
+    let status;
+    try { status = await simApi("status"); }
+    catch (error) {
+        element(host, "p", location.protocol === "https:" ? "Simulations run only in the desktop app on your PC." : error.message, "callout warn");
+        return;
+    }
+    simDraw(host, status);
+}

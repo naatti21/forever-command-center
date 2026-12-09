@@ -1,0 +1,50 @@
+{
+  "spec": "feral_cat_druid",
+  "apl_source": "ui/specs/druid/feralcat/apls/adaptive.apl.siml",
+  "note": "Names match rotation.valueVariables[].name in profiles/cat.json.",
+  "thresholds": [
+    {
+      "name": "Shifting Power energy ceiling",
+      "lo": 30,
+      "hi": 75,
+      "step": 1
+    },
+    {
+      "name": "Paid-builder energy threshold",
+      "lo": 40,
+      "hi": 85,
+      "step": 1
+    },
+    {
+      "name": "Bite energy target",
+      "lo": 35,
+      "hi": 100,
+      "step": 1
+    },
+    {
+      "name": "Rip target CP",
+      "lo": 3,
+      "hi": 5,
+      "step": 1
+    },
+    {
+      "name": "Bite minimum CP without Blood Frenzy",
+      "lo": 3,
+      "hi": 5,
+      "step": 1
+    },
+    {
+      "name": "Bite minimum Rip remaining without Blood Frenzy",
+      "lo": 0,
+      "hi": 8,
+      "step": 0.5,
+      "unit": "s"
+    },
+    {
+      "name": "Paid-builder pooling CP",
+      "lo": 2,
+      "hi": 5,
+      "step": 1
+    }
+  ]
+}
