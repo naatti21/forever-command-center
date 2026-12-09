@@ -5,7 +5,7 @@ const fmt = new Intl.NumberFormat("en", {minimumFractionDigits:2, maximumFractio
 const labels = {default_pool:"Default pool", no_darkmoon:"No Darkmoon", no_t0_5:"No T0.5",
     no_expensive_craft:"No expensive crafted gear", dungeon:"Dungeon loot only", dungeon_quest:"Dungeon + quest", quest_priority:"Quest priority"};
 const base = "/research/mission-005/";
-let research, catalogue, items, roadmap, paths, lock, manifest, pack, status, snapshots = [];
+let research, catalogue, items, roadmap, paths, lock, manifest, pack, mission007, itemIcons, status, snapshots = [];
 const cache = new Map();
 const stateKey = "fcc.connected.v1";
 let state = {schemaVersion:1,profiles:{}};
@@ -97,9 +97,18 @@ function observation(row) {
     return new Date(row.capturedAt*1000).toLocaleString("en") + (age > 86400 ? " · stale" : "");
 }
 const obsolete = row => Boolean(row?.gameBuild && row.gameBuild !== lock.game_build);
-const packLabel = () => `Mission 006 · Research Pack ${pack.manifest.version}`;
+const packLabel = () => `Research Pack ${mission007.packVersion} · Mission 007 Bear evidence`;
 function gearing(role, id) { return research[role].profiles.find(r => r.id === id); }
 function itemTitle(id) { return items.get(Number(id))?.name ?? ("Item " + id); }
+function iconFor(parent,id) {
+    const slug=(packItems().get(id)?.icon??items.get(id)?.raw.icon)?.toLowerCase();
+    const position=itemIcons?.[slug];
+    if (!Array.isArray(position)) return;
+    const icon=element(parent,"span","","item-icon");
+    icon.setAttribute("aria-hidden","true");
+    icon.style.backgroundPosition=`-${position[0]}px -${position[1]}px`;
+    return icon;
+}
 function gearList(parent, gear) {
     const ul = element(parent, "ul");
     for (const [slot, entry] of (gear?.items ?? []).entries()) {
@@ -148,11 +157,11 @@ function bearMetrics(parent,m) {
     element(parent,"p",values.filter(([,v])=>typeof v==="number").map(([k,v])=>k+" "+fmt.format(v)).join(" · "));
     if (m.death_ci95) element(parent,"p","Simulated death probability "+fmt.format(m.death_probability*100)+" % · 95% interval "+m.death_ci95.map(x=>fmt.format(x*100)).join("–")+" %");
 }
-function relicCards(role) {
-    element(view,"h3","Idols · Mission 006");
-    element(view,"p","Level 60 research contexts. Performance depends on gear, talents and encounter.");
+function relicCards(role, parent = view) {
+    element(parent,"h3","Idols · Mission 006");
+    element(parent,"p","Level 60 research contexts. Performance depends on gear, talents and encounter.");
     for (const item of pack.items.filter(item=>item.finding?.role===role)) {
-        const card=element(view,"article");
+        const card=element(parent,"article");
         element(card,"h4",item.name+" · "+item.finding.context);
         element(card,"p",item.uses[role]+" · "+pack.evidence[item.finding.evidence]);
         const locations=item.routes.map(r=>[r.zone||r.zoneId,r.npc||r.npcName,r.name,r.spellId&&`Spell #${r.spellId}`].filter(Boolean).join(" · ")).filter(Boolean);
@@ -173,6 +182,7 @@ function recommendations() {
         const step=hybrid().find(r=>r.character_level>row.level);
         return step ? [{id:"level-"+step.order,type:"talent",label:step.name+" "+step.rank+" · level "+step.character_level,reason:"Feral hybrid leveling plan",confidence:"Estimate"}] : [];
     }
+    if (prefs.role === "bear") return [];
     const selected=gearing(prefs.role,research[prefs.role].restricted.default_pool?.winner) ?? gearing(prefs.role,research[prefs.role].reference_id);
     if (!Array.isArray(row.equipment)) return [];
     const equipped=new Set(row.equipment.map(r=>r.itemID));
@@ -193,34 +203,6 @@ function recommendations() {
     }
     return found.slice(0,3);
 }
-function overview() {
-    const row=current();
-    if(!row){element(view,"p","Waiting for a character snapshot. Research remains available.");return;}
-    element(view,"h3",row.name+" · Level "+row.level+" · "+(row.className??row.classFile??"Unknown"));
-    element(view,"p","Character observed "+observation(row)+" · Bridge read "+(status.loadedAt??"Pending"));
-    if(obsolete(row)) linkTo(element(view,"p"),"Observed build differs. Review patch applicability.","patch");
-    const prefs=profile();
-    for(const [id,mark] of Object.entries(prefs.items).filter(([,mark])=>mark==="Target"||mark==="In progress").slice(0,3))
-        linkTo(element(view,"p"),mark+" · "+itemTitle(id),"items/"+id);
-    const suggested=recommendations();
-    if(!suggested.length) element(view,"p","No current research-backed action for this observation.");
-    for(const r of suggested) {
-        const box=element(view,"article");element(box,"h3",r.label);element(box,"p",r.reason);
-        element(box,"p",r.confidence+(r.limits?" · "+r.limits:""));
-        if(r.item) linkTo(box,"Acquisition details","items/"+r.item);
-        for(const [label,value] of [["Accept","accepted"],["Dismiss","dismissed"],["Later","later"]])
-            action(box,label,()=>{prefs.decisions[r.id]=value;if(value==="accepted"&&r.item) prefs.items[r.item]="Target";save();render();});
-    }
-    const progress=historyRows.filter(e=>e.id===identity(row));
-    if(progress.length>=2) {
-        const prev=progress.at(-2);
-        if(prev.facts.level!==row.level) element(view,"p",`Recorded level change: ${prev.facts.level} → ${row.level}`);
-        else if(valid(row.xp)&&valid(prev.facts.xp)&&row.xp>=prev.facts.xp)
-            element(view,"p",`XP since the previous retained observation: ${number(row.xp-prev.facts.xp)}`);
-    }
-    linkTo(element(view,"p"),"Review profession projects","professions");
-}
-
 async function integration() {
     const row=current(), prefs=profile();
     const text=element(view,"textarea");
@@ -261,7 +243,8 @@ async function integration() {
         engineCommit:pack.manifest.engineCommit,referenceEngineCommit:manifest.engineCommit,source:"FCC Connected",dataFreshness:observation(row),
         snapshot:row?Object.fromEntries(["name","realm","level","classFile","raceFile","gameBuild","equipment","talents","talentStatus","talentConfigID","activeFormID","stats","professions","capturedAt"].map(k=>[k,row[k]??null])):null,
         goals:{role:prefs.role,items:prefs.items},recommendations:recommendations(),
-        research:{cat:gearing("cat",research.cat.reference_id),bear:gearing("bear",research.bear.reference_id),relics:pack.relicComparisons},
+        research:{cat:gearing("cat",research.cat.reference_id),bear:gearing("bear",research.bear.reference_id),
+            bearStatus:"historical_missions_005_006",relics:pack.relicComparisons,relicStatus:{cat:"tested_contexts",bear:"historical_mission_006"}},
         patchStatus:obsolete(row)?"build_mismatch":row?.gameBuild?"matching_build":"unknown",
         researchGaps:["Person-specific simulation pending","Bag and bank observations unavailable"],question:question.value.slice(0,2000)});
     action(view,"Agent Exchange JSON",()=>display(packet()));
@@ -344,13 +327,17 @@ async function render() {
         while(redrawRequested) {
             redrawRequested=false;
             const [hash,target]=location.hash.slice(1).split("/");
-            const selected=sections.find(([key])=>key===hash)??sections.find(([key])=>key===(location.pathname==="/"?"roster":"command"));
+            const selected=sections.find(([key])=>key===(hash==="session"?"command":hash))??sections[0];
             const [id,title,build]=selected;
             for(const a of document.querySelectorAll("#tabs a")) {
                 if(a.hash==="#"+id) a.setAttribute("aria-current","page");
                 else a.removeAttribute("aria-current");
             }
+            const settings=document.querySelector("#settings-controls");
+            settings.hidden=true;
+            document.body.append(settings);
             view.replaceChildren();
+            document.body.dataset.view=id;
             element(view,"h2",title);
             try { await build(target); }
             catch(error) { element(view,"p",error.message); }
@@ -376,14 +363,14 @@ async function refresh() {
     document.querySelector("#metadata").textContent=packLabel()+" · Bridge "+status.status+(status.loadedAt?" · "+new Date(status.loadedAt).toLocaleString("en"):"");
     const bridgeChanged=status.status!==previousBridgeStatus;
     previousBridgeStatus=status.status;
-    if(changed||(bridgeChanged&&["#command","#legacy"].includes(location.hash))) await render();
+    if(changed||(bridgeChanged&&["", "#command","#session","#legacy"].includes(location.hash))) await render();
 }
 async function init() {
     let talents;
-    [research,catalogue,lock,manifest,pack,paths,talents]=await Promise.all([
+    [research,catalogue,lock,manifest,pack,paths,talents,mission007,itemIcons]=await Promise.all([
         get(base+"smart-bis.json"),get(base+"gear-universe.json"),get(base+"ENGINE_LOCK.json"),
         get("/research/manifest.json"),get("/research/research-pack.json"),get("/research/mission-003/leveling-paths.json"),
-        get("/research/mission-002-talent-catalog.json")]);
+        get("/research/mission-002-talent-catalog.json"),get("/research/mission-007/candidate.json"),get("/item-icons.json").catch(()=>({}))]);
     items=new Map(catalogue.items.map(i=>[i.id,i]));
     roadmap=await get(base+"dungeon-roadmap.json");
     workingAssets.set("talents",talents);
@@ -395,7 +382,11 @@ async function init() {
     await refresh();
     if(anywhere.online()) void refreshHistory();
     setInterval(async()=>{
-        if(document.visibilityState==="visible") {await anywhere.sync();await refresh();}
+        if(document.visibilityState==="visible") {
+            const before=JSON.stringify(state.profiles);
+            await anywhere.sync();await refresh();
+            if(before!==JSON.stringify(state.profiles)&&["", "#command","#session","#legacy"].includes(location.hash)) await render();
+        }
     },20000);
 }
 document.addEventListener("DOMContentLoaded",()=>init().catch(error=>{

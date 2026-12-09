@@ -21,6 +21,27 @@ function ns.itemID(link)
     if integer(id, 1, 2147483647) then return id end
 end
 
+function ns.readQuests()
+    local api = C_QuestLog
+    if type(api)~="table" then return end
+    local count=call(api.GetNumQuestLogEntries)
+    if not integer(count,0,200) or type(api.GetInfo)~="function" then return end
+    local quests, seen={}, {}
+    for index=1,count do
+        local info=call(api.GetInfo,index)
+        if type(info)=="table" and safe(info.isHeader)==false then
+            local id=safe(info.questID)
+            if integer(id,1,2147483647) and not seen[id] then
+                seen[id]=true
+                local ready=call(api.ReadyForTurnIn,id)
+                quests[#quests+1]={id=id,ready=type(ready)=="boolean" and ready or nil}
+                if ready==false then quests[#quests].ready=false end
+            end
+        end
+    end
+    return quests
+end
+
 function ns.itemVariants(link, id)
     if type(link) ~= "string" then return end
     local item = link:match("|Hitem:([^|]+)|h")

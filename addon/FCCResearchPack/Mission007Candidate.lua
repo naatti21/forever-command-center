@@ -1,8 +1,9 @@
--- Static candidate data. Active advice continues to use ResearchData.lua.
+-- Static candidate data. Simulation evidence is displayed separately from live observations.
 if not FCCResearchPackData then return end
 FCCResearchPackData.mission007Candidate = {
     status = "candidate",
-    version = "mission-007.1",
+    version = "mission-007.2",
+    packVersion = "2026.12.08.1",
     gameBuild = "1.60.1.71309",
     findings = {
         "Matched Feralheart raid control lost 489 TPS. Physical DTPS fell by 6.5. [CHANGED]",
@@ -17,5 +18,12 @@ FCCResearchPackData.mission007Candidate = {
         "Three Cat references stayed within the predeclared ±0.5% DPS band. Keep a separate Bear build. [STILL_VALID]",
         "Bear gear reduces physical damage in the tested Cat-talents pickup. Live form handoff and external threat require separate verification. [CHANGED]",
         "Grovekeeper Rage 5-piece exists in engine code but the catalog contains four pieces. [BLOCKED]",
+    },
+    bearRelicHighlights = {
+        [23198] = "Idol of Brutality gained 6.4 TPS in the raid main-tank model and 10.9 TPS with 3.2 additional DTPS in the three-target dungeon model.",
+        [272428] = "Enraged Idol gained 5.7 TPS in the raid main-tank model and 6.8 TPS in the three-target dungeon model.",
+        [279251] = "Idol of the Ursine Twins belongs to the raid-material pool. No threat gain was measured in the three-target dungeon model.",
+        [263411] = "Idol of Shifting Tides acquisition remains unknown.",
+        [263435] = "Mark of Urs’endris acquisition remains unknown.",
     },
 }

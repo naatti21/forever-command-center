@@ -1,0 +1,47 @@
+const assert = require("node:assert/strict");
+const {challenges,dungeonOptions,next,wellRestedRank}=require("../local_bridge/dashboard/briefing-model.js");
+
+const criterion = {index:1,name:"Shadowfang Keep",assetID:4275,complete:false};
+const challenge = {id:62031,name:"Novice Spelunker",points:1,complete:false,criteria:[criterion]};
+const row = (id,level,ledger) => ({id,name:id,level,legacy:{hardcore:false,capturedAt:100,challenges:ledger}});
+const main = row("main",24,[challenge]);
+const alt = {...row("alt",20),quests:[{id:12,ready:true},{id:13,ready:false}],professions:[{name:"Enchanting",rank:140,maxRank:150}]};
+const old = row("out of range",32);
+const hc = {...row("hardcore",22),legacy:{hardcore:true,capturedAt:100}};
+const names=rows=>dungeonOptions(rows).map(x=>x.character.name);
+assert.deepEqual(names([main,alt,old,hc]),["main","alt"]);
+assert.deepEqual(names([row("main",24,[{...challenge,criteria:[{...criterion,complete:true}]}]),alt,old]),[]);
+assert.deepEqual(names([row("main",24,[{...challenge,criteria:[{...criterion,complete:null}]}]),alt,old]),[]);
+assert.deepEqual(names([main,alt,{...old,legacy:{hardcore:false,capturedAt:50,challenges:[{...challenge,complete:true}]}}]),[]);
+assert.equal(challenges([main,alt],alt).observedAt,100);
+assert.equal(challenges([main,hc],hc).observedAt,null);
+
+const data={profiles:row=>row===alt?{items:{10:"Target",11:"Owned"}}:{},
+    itemLookup:id=>({name:`Item ${id}`,requiredLevel:20,routes:[{zone:"Shadowfang Keep"}]}),
+    rested:row=>row===main?{xp:1000}:undefined,
+    evidence:row=>row===alt?{dungeons:{"Shadowfang Keep":{minutes:[25,38],access:"confirmed",includesQueue:true,
+        quests:[{id:12,name:"Ready quest"},{id:13,name:"Unfinished quest"}]}},crafting:{label:"Enchanting milestone",profession:"Enchanting",skill:150,complete:false,minutes:[45,55]}}
+        :{killXPPerHour:[2000,3000],reputation:{label:"Finish a faction goal",remaining:900,complete:false,minutes:[30,37]}}};
+const short=next([main,alt,old],data,20);
+assert.equal(short.primary.kind,"rested");
+assert(!short.candidates.some(x=>x.kind==="dungeon"&&x.character===alt));
+const middle=next([main,alt,old],data,40);
+assert.equal(middle.primary.kind,"dungeon");assert.equal(middle.primary.character,alt);
+assert.deepEqual(middle.primary.goals,["Missing Novice Spelunker criterion","Loot target: Item 10","Quest ready: Ready quest"]);
+assert.deepEqual(middle.primary.unknown,["Drop chance"]);
+assert.notEqual(middle.alternative.criterion,middle.primary.criterion);
+const long=next([main,alt,old],data,60);
+assert(long.candidates.some(x=>x.kind==="crafting"));
+assert(long.candidates.some(x=>x.kind==="reputation"));
+assert.equal(next([alt],{},20).primary,undefined);
+assert.equal(wellRestedRank(main),undefined);
+const allocation = allocations => ({...main, legacy:{...main.legacy, allocations}});
+assert.equal(wellRestedRank(allocation([])),0);
+assert.equal(wellRestedRank(allocation([{tree:"Adventure",rank:1}])),undefined);
+assert.equal(wellRestedRank(allocation([{tree:"Adventure",spellID:1225478,rank:3}])),3);
+const measuredOnly=next([{...main,legacy:undefined,restedXP:150}],{
+    rested:()=>({measuredOnly:true}), evidence:()=>({killXPPerHour:[2000,3000]})
+},20).primary;
+assert.equal(measuredOnly.fit,"Duration unknown");
+assert.deepEqual(measuredOnly.goals,["Last measured rested pool: 150 XP"]);
+console.log("Briefing model passed: cross-character and ruleset sharing, unknown and complete criteria, overlapping loot and quest evidence, 20/40/60 comparisons.");

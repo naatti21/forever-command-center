@@ -1,4 +1,16 @@
-# FCC v0.4 Anywhere checkpoints
+# FCC v0.5 – kehitysvaihe
+
+Haara `dev/fcc-refinement-v0.5` alkaa paikallisesti asennetusta Briefing-commitista `cac18a9`. Käyttäjä valitsi A-suunnan kaikille kolmelle alustalle.
+
+- Asennettu työpöytänäkymä ja yksityinen PWA auditoitu. Tarkastettu käytössä ollut Research Pack ja Mission 007 -ehdokas addonin tiedostoista.
+- Kuusi FLB-aineistoa luettu ja Mission 001–007:n näkyvyys kirjattu. Toteutettu rajattu Cat-vienti FLB:n Pawn-parserille.
+- Korjattu Well Rested -rankin puuttuvan tiedon tulkinta. Lisätty PWA:n välimuistin päivitys, kun uusi offline-paketti on kokonaan ladattu.
+- Valmisteltu Mission 007 -ehdokkaan toinen versio ja erotettu nykyinen Bear-ehdokas historiallisesta vertailusta. Tulokset erotellaan simulaatioista ja osittaisesta live-lokinäytöstä.
+- A-suunnan työpöytä näyttää hahmolistan ja valitun hahmon rinnakkain. Puhelimessa hahmolista avautuu riveittäin, ja alareunassa ovat Briefing, Legacy ja More. Pelissä kompakti Briefing avautuu ilman hakua ja tutkimus suodattimineen on syvemmällä.
+- Equipment käyttää valittavia slotteja, paikallisia item-kuvakkeita ja hankintatietoja. Talents näyttää tierit ja valitun noden tiedot. Tekniset lisätoiminnot, tilisuunnitelma ja synkronoinnin hallinta löytyvät Settingsistä. Historiallinen vertailu ja käyttäjän tavoitteet säilyvät.
+- Paketit `FCC-Addon-0.5.0.zip` ja `FCC-Research-Pack-2026.12.08.1.zip` rakennetaan samalla työkalulla. Research Packin pohja on Mission 001–006, ja siihen sisältyy Mission 007.2 -aineisto. Bearin live-soveltuvuus pysyy erillisenä simulaationäytöstä.
+
+## v0.4:n aiemmat vaiheet
 
 Base revision `7ea0dfc` from `dev/unified-command-center-v0.3`.
 

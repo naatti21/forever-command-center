@@ -1,15 +1,13 @@
 # In-game companion
 
-Use /fcc or the minimap button to open the existing window. /fcc session opens the active plan. Drag the optional tracker to reposition it and right-click to collapse it. The tracker hides during combat by default when enabled. Session completion, deferral and task notes are manual.
+Use `/fcc` or the minimap button to open the character overview. It explains confirmed missing Legacy opportunities in the character’s advisory level band and displays observed XP, professions and existing item targets. The optional gear-target tracker can hide during combat.
 
 | Command | Opens |
 | --- | --- |
-| /fcc session import | Paste an FCC session from the app |
-| /fcc session | Active Session and tracker options |
-| /fcc note | Private quick note |
+| /fcc legacy | Native Legacy observations and in-range criteria |
 | /fcc gear and /fcc dungeons | Gear and dungeon targets |
 | /fcc talents and /fcc crafting | Observed talents, hybrid path and material targets |
 | /fcc research and /fcc patch | Current research and Mission 007 candidate |
 | /fcc tooltip detail | Toggle compact or full addon detail |
 
-Keep the existing Advisor tooltip enable/disable control. Owned and Wishlist are manual marks. If the import reports conflicting local progress, synchronize through /reload or logout and review both versions before retrying. In the app, use Next Session to review completed tasks and game notes. Dungeon identification falls back to choosing the name manually. DBM and inventory or auction addons keep their established workflows.
+Game observations are collected automatically and written by WoW on `/reload` or logout. Advisor and personal wishlist imports remain optional. FCC leaves talent allocation, quest actions, purchases and trainer interactions to the player. Dungeon level bands are advice; verify actual entry requirements separately.

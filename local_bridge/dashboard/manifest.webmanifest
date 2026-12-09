@@ -3,11 +3,11 @@
   "name": "Forever Command Center",
   "short_name": "FCC",
   "lang": "en",
-  "start_url": "/connected#session",
+  "start_url": "/connected",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#101c2a",
-  "background_color": "#101c2a",
+  "theme_color": "#0e1928",
+  "background_color": "#0e1928",
   "icons": [
     {"src":"/fcc-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
     {"src":"/fcc-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}

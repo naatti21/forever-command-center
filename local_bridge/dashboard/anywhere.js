@@ -14,6 +14,16 @@ const anywhere = (() => {
         });
         return opening;
     }
+    function archiveSessions(state) {
+        const entities=Object.entries(state.entities).filter(([,row])=>row.kind==="session");
+        const queue=state.queue.filter(row=>row.op.kind==="session");
+        if (!entities.length&&!queue.length) return;
+        state.retiredSessions??={entities:[],drafts:[]};
+        state.retiredSessions.entities.push(...entities.map(([,row])=>row));
+        state.retiredSessions.drafts.push(...queue);
+        for(const [key] of entities) delete state.entities[key];
+        state.queue=state.queue.filter(row=>row.op.kind!=="session");
+    }
     async function update(change) {
         const db=await database();
         return new Promise((resolve,reject)=>{
@@ -22,7 +32,7 @@ const anywhere = (() => {
             let next, result;
             read.onsuccess=()=>{
                 next=read.result??initial();
-                try { result=change(next); store.put(next,"shared"); }
+                try { archiveSessions(next); result=change(next); store.put(next,"shared"); }
                 catch(error) { reject(error);tx.abort(); }
             };
             tx.oncomplete=()=>{data=next; displayStatus(); resolve(result);};
@@ -54,6 +64,7 @@ const anywhere = (() => {
         return [...keys].map(key=>get(kind,key));
     }
     async function enqueue(kind,key,value,expected=get(kind,key)) {
+        if (!["profile","account","project"].includes(kind)) throw new Error("This record type is archived.");
         const copy=structuredClone(value);
         await update(s=>{
             if(!s.generation) throw new Error("Complete the first online synchronization before editing.");
@@ -153,7 +164,8 @@ const anywhere = (() => {
         if(typeof applySharedProfiles==="function") applySharedProfiles();
     }
     return {get,values,enqueue,sync,api,discard, pending:()=>data.queue, generation:()=>data.generation,
-        snapshot:()=>data.snapshot && {...data.snapshot,...(online?{}:{status:"offline"})},
+        archivedSessions:()=>data.retiredSessions,
+        lastSync:()=>data.lastSync, snapshot:()=>data.snapshot && {...data.snapshot,...(online?{}:{status:"offline"})},
         load:()=>update(()=>{}), online:()=>online};
 })();
 
@@ -185,136 +197,19 @@ function syncConflicts(parent) {
     }
 }
 
-const noteDrafts=new Map();
-const newSessionDrafts=new Map();
-
-function byteLimit(value,size) {
-    const encoder=new TextEncoder();
-    let result="", length=0;
-    for(const char of value) {
-        length+=encoder.encode(char).length;
-        if(length>size) break;
-        result+=char;
-    }
-    return result;
-}
-function sessionPage() {
-    const row=current();
-    if(!row) {element(view,"p","Select a character with a recorded observation to plan a session.");return;}
-    element(view,"p","Choose a time budget and checklist. Travel time, farming yield, and completion time are unknown.");
-    const sessions=anywhere.values("session").filter(x=>x.value.characterId===row.id).sort((a,b)=>b.revision-a.revision);
-    const field=(parent,label,tag,value,max)=>{
-        const input=element(element(parent,"label",label),tag);
-        input.value=value??"";if(max) input.maxLength=max;return input;
-    };
-    const planner=element(view,"details","","session-card session-create");
-    element(planner,"summary","New session");
-    planner.open=sessions.length===0;
-    const form=newSessionDrafts.get(row.id)??{objective:"",minutes:"30",custom:"45"};
-    newSessionDrafts.set(row.id,form);
-    const objective=field(planner,"Session objective","input",form.objective,200);
-    objective.oninput=()=>{form.objective=objective.value;};
-    const minutes=select(planner,"Available playtime",[[15,"15 minutes"],[30,"30 minutes"],[60,"60 minutes"],[120,"120 minutes"],["custom","Custom"]],()=>{form.minutes=minutes.value;custom.parentElement.hidden=minutes.value!=="custom";});
-    minutes.value=form.minutes;
-    const custom=field(planner,"Custom minutes","input",form.custom);
-    custom.type="number";custom.min=1;custom.max=1440;custom.parentElement.hidden=minutes.value!=="custom";
-    custom.oninput=()=>{form.custom=custom.value;};
-    const add=(label,kind,itemId)=>({id:crypto.randomUUID(),label:byteLimit(label,180),kind,status:"pending",...(itemId?{itemId}:{})});
-    action(planner,"Create session",async()=>{
-        const goal=objective.value.trim(), budget=Number(minutes.value==="custom"?custom.value:minutes.value);
-        if(!goal||new TextEncoder().encode(goal).length>200||!Number.isInteger(budget)||budget<1||budget>1440) throw new Error("Enter an objective and a valid time budget.");
-        const prefs=profile(), tasks=[];
-        for(const [id,mark] of Object.entries(prefs.items)) {
-            if(!["Target","In progress"].includes(mark)||tasks.length>=2) continue;
-            const item=items.get(Number(id));
-            if(!item) continue;
-            tasks.push(add(item.name,"gear",Number(id)));
-            const dungeon=item.routes.find(r=>r.category==="dungeon"&&r.zone_name);
-            if(dungeon) tasks.push(add("Consider "+dungeon.zone_name,"dungeon"));
-        }
-        for(const p of anywhere.values("project").filter(x=>x.value.characterId===row.id).slice(0,2)) {
-            const task=add(p.value.label,"profession");
-            const requirements=Object.entries(p.value.materials).map(([name,n])=>
-                n+" × "+name+(prefs.materials?.[name]===undefined?" (ownership unknown)":" ("+prefs.materials[name]+" declared)"));
-            task.note=byteLimit([...requirements,p.value.notes].filter(Boolean).join(" · "),240);
-            tasks.push(task);
-        }
-        await anywhere.enqueue("session",crypto.randomUUID(),{characterId:row.id,objective:goal,minutes:budget,
-            tasks,researchVersion:pack.manifest.version,notes:""});
-        newSessionDrafts.delete(row.id);
-        await render();
-    });
-    for(const entity of sessions) {
-        const plan=entity.value;
-        const card=element(view,"article","","session-card");
-        element(card,"h3",plan.objective);
-        element(card,"p",plan.minutes+" minutes · "+plan.tasks.filter(t=>t.status==="done").length+"/"+plan.tasks.length+" done · "+(entity.draft?"Sync pending":"Revision "+entity.revision));
-        const notes=field(card,"Session notes","textarea",noteDrafts.get(entity.key)??plan.notes,400);
-        notes.oninput=()=>noteDrafts.set(entity.key,notes.value);
-        const savePlan=async update=>{
-            const fresh=anywhere.get("session",entity.key);
-            if(fresh?.value!==plan && JSON.stringify(fresh?.value)!==JSON.stringify(plan)) throw new Error("This session changed elsewhere. Refresh before editing.");
-            const next=structuredClone(plan);
-            update(next);
-            await anywhere.enqueue("session",entity.key,next,fresh);await render();
-        };
-        action(card,"Save session notes",()=>savePlan(x=>{
-            x.notes=noteDrafts.get(entity.key)??notes.value;
-        }).then(()=>noteDrafts.delete(entity.key)));
-        const list=element(card,"ol");
-        for(const [i,t] of plan.tasks.entries()) {
-            const li=element(list,"li");
-            if(t.itemId) linkTo(li,t.label,"items/"+t.itemId); else element(li,"strong",t.label);
-            element(li,"p",t.kind+" · "+t.status);
-            const buttons=element(li,"div","","controls");
-            action(buttons,t.status==="done"?"Reopen":"Complete",()=>savePlan(x=>x.tasks[i].status=t.status==="done"?"pending":"done"));
-            action(buttons,"Defer",()=>savePlan(x=>x.tasks[i].status="deferred"));
-            if(i) action(buttons,"Move up",()=>savePlan(x=>{[x.tasks[i-1],x.tasks[i]]=[x.tasks[i],x.tasks[i-1]];}));
-            if(i<plan.tasks.length-1) action(buttons,"Move down",()=>savePlan(x=>{[x.tasks[i+1],x.tasks[i]]=[x.tasks[i],x.tasks[i+1]];}));
-            if(t.note) element(li,"p","Game note · "+t.note);
-        }
-        card.insertBefore(list,notes.parentElement);
-        const label=field(card,"New task","input","",180);
-        const kind=select(card,"Task type",[["checklist","Checklist"],["gear","Gear target"],["dungeon","Dungeon"],["profession","Profession"]],()=>{});
-        action(card,"Add task",()=>savePlan(x=>{
-            if(!label.value.trim()||x.tasks.length>=12) throw new Error("Add a task name. A session can hold up to 12 tasks.");
-            x.tasks.push(add(label.value.trim(),kind.value));
-        }));
-        action(card,"Show addon import",async()=>{
-            if(entity.draft) throw new Error("Synchronize the session before exporting.");
-            const payload=await anywhere.api("session-export/"+entity.key);
-            const out=field(card,"Paste in /fcc session import","textarea",payload.packet);
-            out.readOnly=true;out.focus();out.select();
-            action(card,"Copy package",()=>navigator.clipboard.writeText(payload.packet));
-        });
-    }
-    syncConflicts(view);
-    if(anywhere.online()) void anywhere.api("quick-notes").then(entries=>{
-        if(location.hash!=="#session") return;
-        const notes=entries.filter(n=>n.characterId===row.id);
-        if(!notes.length) return;
-        const debrief=element(view,"article");
-        element(debrief,"h3","Session debrief · recorded notes");
-        for(const n of notes) element(debrief,"p",shownTime(n.at)+" · "+n.note);
-    }).catch(()=>{});
-    if(anywhere.online()) void anywhere.api("session-conflicts").then(entries=>{
-        if(!view.isConnected || location.hash!=="#session" || !entries.length) return;
-        details(view,"Addon progress needing manual review",entries.filter(x=>x.event.characterId===row.id));
-    }).catch(()=>{});
-}
-
 function sharedAccountPlan(parent) {
     const entity=anywhere.get("account","personal");
     const plan=entity?.value??{notes:"",professions:{},created:{}};
-    const card=element(parent,"article");
-    element(card,"h3","Personal account plan");
-    element(card,"p","Manual character creation and profession declarations. Check the roster for game observations.");
+    const card=element(parent,"details");
+    element(card,"summary","Optional account plan");
     const classes=Object.entries(reviewedNames);
     const entries=[];
     for(const [key,[name,profession]] of classes) {
         const label=element(card,"label",name+" ");
         const checkbox=element(label,"input"); checkbox.type="checkbox";
-        checkbox.checked=plan.created?.[key]??false;
+        const observed=snapshots.some(row=>row.classFile===key);
+        checkbox.checked=observed || plan.created?.[key]===true;
+        checkbox.disabled=observed;
         const field=element(label,"input");
         field.setAttribute("aria-label",name+" plan");field.maxLength=100;
         field.placeholder=profession;field.value=plan.professions[key]??"";
@@ -326,7 +221,7 @@ function sharedAccountPlan(parent) {
     }
     element(card,"p","Planned coverage · "+Object.entries(coverage).map(([name,n])=>name+" ×"+n).join(" · "));
     const flows=element(card,"details");
-    element(flows,"summary","Account material flow and legacy planner notes");
+    element(flows,"summary","Account material flow");
     element(flows,"p","Hunter supplies leather for the Druid. Hunter and Warrior supply ore for Engineering and Blacksmithing. Shaman, Rogue and Priest can supply herbs for Alchemy. Cloth goes to the Tailors and disenchanting materials to the Enchanters.");
     element(flows,"p","The original checklist suggested Mage, Hunter, Shaman, then the remaining alts. Use measured Rested XP in the roster. Level 25 and profession skill 150 were manual milestones.");
     element(flows,"p","Race choices in the original plan included Gnome Mage and Rogue, Dwarf Hunter, Shaman and Warrior, Night Elf Priest, and Human Warlock and Paladin. Racial values should be verified against current research.");
@@ -335,7 +230,8 @@ function sharedAccountPlan(parent) {
     action(card,"Save account plan",async()=>{
         const value={notes:note.value,professions:{},created:{}};
         for(const {key,checkbox,field} of entries) {
-            value.created[key]=checkbox.checked;
+            if(!checkbox.disabled) value.created[key]=checkbox.checked;
+            else if(Object.hasOwn(plan.created??{},key)) value.created[key]=plan.created[key];
             if(field.value.trim()) value.professions[key]=field.value;
         }
         await anywhere.enqueue("account","personal",value,entity);await render();

@@ -56,12 +56,9 @@ def main(argv=None):
     db = Database(args.database)
     db.register_research("2026.12.06.1", {"status":"active","file":"research/research-pack.json"})
     db.register_research("mission-007.1", {"status":"candidate","file":"research/mission-007/candidate.json"})
-    def collect(rows, progress, notes):
+    def collect(rows):
         try:
             db.observe(rows)
-            known={r["id"] for r in rows}
-            db.record_progress(progress,known)
-            db.record_notes(notes,known)
         except sqlite3.Error as err:
             raise OSError("Shared database unavailable") from err
 

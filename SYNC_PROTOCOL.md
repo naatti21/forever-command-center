@@ -6,13 +6,16 @@
 | POST /api/v1/operations | Takes operationId, generation, kind, key, baseRevision and value. Revision zero creates a new entity. An exact operation-ID replay returns the original result. Reusing the ID with a different payload is rejected. |
 | GET /api/v1/history | Returns a bounded game history and separately identified legacy imports. |
 | POST /api/v1/migrate-browser | Loopback desktop only. Writes browser profiles and history transactionally. Existing differing profiles cause a conflict without partial import. Exact retries are safe. |
-| GET /api/v1/session-export/{id} | Serializes a committed plan for manual addon import. |
-| GET /api/v1/session-conflicts and /api/v1/quick-notes | Return the bounded journal review and manual notes. |
+| GET /api/v1/retired-sessions | Loopback desktop only. Exports historical sessions, addon journal events and notes without restarting their sync. |
 | GET /api/snapshot | Preserves the normalized Bridge observation interface. |
 
 The global cursor selects changes. The per-entity baseRevision protects competing edits. HTTP 409 returns the server version. The browser keeps the rejected draft until the user resolves it and offers a JSON download. Dependent edits stay queued. An acknowledged operation is removed only after its result is persisted. An interrupted or timed-out request retains the same operation ID and payload.
 
 Shared data is cached per origin. A reset preserves queued edits for review. The visible PWA retries when connectivity returns. Closed-app background synchronization is outside this version's contract.
+
+Shared synchronization covers profiles, account planning and profession projects. Character Briefing comparison inputs, when entered, are part of the shared character profile. Plan comparisons use the same code and cached data on desktop and phone.
+
+Retired session rows and journal entries remain in SQLite. An upgraded browser moves cached sessions and their pending operations to a separate IndexedDB archive before synchronization and offers a download from Settings. The archive is local to that browser origin. Addon journals already present in SavedVariables remain untouched and are no longer applied to active records.
 
 ## Backup and rollback
 

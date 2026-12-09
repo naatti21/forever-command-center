@@ -27,6 +27,7 @@
     "mission-005/dual-spec-progression.json": "b21d2521fc6d9cd9bf28f11d3f5b735a46ba65ad58aa4fb411528c4172333ba1",
     "mission-005/dungeon-roadmap.json": "c347c20613eadcd5247f4004f3a8f6cbe847da40038b52fe8cc705706e970ed8",
     "mission-005/acquisition-cost-model.json": "a85f41e50ac0a6cf445f0face5ebd9b2b49bd6726a5d58cda1e1723a5177eb94",
-    "mission-002-talent-catalog.json": "7eb96e5dae8c69c6bd73fb9a95440a7e54913ce941d06074514d25d27b7c3223"
+    "mission-002-talent-catalog.json": "7eb96e5dae8c69c6bd73fb9a95440a7e54913ce941d06074514d25d27b7c3223",
+    "mission-004/export-stat-weights.json": "900680fc5d91d75ce83166df71005f5462249c25004be9085216ffb5a766b75b"
   }
 }

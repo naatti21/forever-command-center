@@ -5,7 +5,6 @@ import os
 import sqlite3
 from urllib.parse import parse_qs, urlsplit
 from .anywhere_db import MAX_BODY, Conflict, valid_id
-from .session import export_session
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -15,11 +14,16 @@ _DASHBOARD = Path(__file__).with_name("dashboard")
 _RESEARCH = _DASHBOARD.parents[1] / "research"
 _RESEARCH_FILES = frozenset(json.loads((_RESEARCH / "manifest.json").read_text())["files"]) | {"manifest.json", "research-pack.json", "mission-007/candidate.json"}
 _ASSETS = {
+    "/briefing-model.js": ("briefing-model.js", "text/javascript; charset=utf-8"),
+    "/briefing.js": ("briefing.js", "text/javascript; charset=utf-8"),
+    "/flb-export.js": ("flb-export.js", "text/javascript; charset=utf-8"),
     "/anywhere.js": ("anywhere.js", "text/javascript; charset=utf-8"),
     "/sw.js": ("sw.js", "text/javascript; charset=utf-8"),
     "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
     "/fcc-192.png": ("fcc-192.png", "image/png"),
     "/fcc-512.png": ("fcc-512.png", "image/png"),
+    "/item-icons.jpg": ("item-icons.jpg", "image/jpeg"),
+    "/item-icons.json": ("item-icons.json", "application/json; charset=utf-8"),
     "/unified.js": ("unified.js", "text/javascript; charset=utf-8"),
     "/connected": ("connected.html", "text/html; charset=utf-8"),
     "/connected.js": ("connected.js", "text/javascript; charset=utf-8"),
@@ -44,7 +48,7 @@ class _BridgeServer(ThreadingHTTPServer):
 
 
 class _RequestHandler(BaseHTTPRequestHandler):
-    server_version = "FCCBridge/0.4"
+    server_version = "FCCBridge/0.5"
     sys_version = ""
 
     def _request_origin(self):
@@ -149,21 +153,8 @@ class _RequestHandler(BaseHTTPRequestHandler):
             payload["bridge"]=self.server.store.payload(include_snapshot=False)
         elif parsed.path=="/api/v1/history" and not parsed.query:
             payload=db.observations(history=True)
-        elif parsed.path=="/api/v1/quick-notes" and not parsed.query:
-            payload=db.quick_notes()
-        elif parsed.path=="/api/v1/session-conflicts" and not parsed.query:
-            payload=db.progress_conflicts()
-        elif parsed.path.startswith("/api/v1/session-export/") and not parsed.query:
-            key=parsed.path.split("/")[-1]
-            if not valid_id(key):
-                raise ValueError
-            with db.transaction() as conn:
-                entity=db.entity(conn,"session",key)
-                generation=db.generation(conn)
-            if not entity:
-                self._reply(HTTPStatus.NOT_FOUND,{"error":"Session not found."})
-                return
-            payload={"packet":export_session(entity,generation)}
+        elif parsed.path=="/api/v1/retired-sessions" and not parsed.query and self._request_origin().startswith("http://"):
+            payload=db.retired_sessions()
         else:
             self._reply(HTTPStatus.NOT_FOUND,{"error":"not found"})
             return
@@ -188,7 +179,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
             if len(raw) != size:
                 raise ValueError("Truncated scenario")
             data = json.loads(raw.decode("utf-8"), parse_constant=reject)
-            if not isinstance(data, dict) or set(data) - {"mode", "inputs", "point_budget", "current", "allow_respec"}:
+            if not isinstance(data, dict) or set(data) - {"mode", "inputs", "point_budget", "current", "allow_respec", "respec_gold", "reset_verified"}:
                 raise ValueError("Unknown field")
             payload = simulate(**data)
         except (ValueError, KeyError, TypeError, RecursionError, OverflowError, OSError):

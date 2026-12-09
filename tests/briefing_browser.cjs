@@ -1,0 +1,135 @@
+/* Optional dependency-free Chromium smoke test. Set FCC_CHROMIUM and FCC_PYTHON as needed. */
+const assert = require("node:assert/strict");
+const { spawn } = require("node:child_process");
+const { once } = require("node:events");
+const { cp, mkdtemp, readFile, writeFile } = require("node:fs/promises");
+const { join } = require("node:path");
+const { tmpdir } = require("node:os");
+
+const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
+async function until(check,label) {
+    for(let i=0;i<100;i++){if(await check()) return;await pause(100);}
+    throw Error(label);
+}
+
+(async()=>{
+    const scratch=await mkdtemp(join(tmpdir(),"fcc-brief-fixture-"));
+    const save=join(scratch,"fixture.lua"), initial=Math.floor(Date.now()/1000)-30;
+    await cp("local_bridge",join(scratch,"local_bridge"),{recursive:true});
+    await cp("research",join(scratch,"research"),{recursive:true});
+    const worker=join(scratch,"local_bridge","dashboard","sw.js");
+    const currentWorker=await readFile(worker,"utf8");
+    await writeFile(worker,currentWorker.replace(/const version="[^"]+"/,'const version="fcc-anywhere-previous-fixture"')
+        .replace("await self.skipWaiting();",""));
+    const fixture=complete=>`FCCDB={schemaVersion=2,characters={
+        ["name:4:MainDruid"]={firstName="Main",surname="Druid",name="Main Druid",classFile="DRUID",raceName="Night Elf",level=24,
+           xp=100,xpMax=5000,restedXP=250, isResting=true,capturedAt=${initial+(complete?2:0)},
+           legacy={capturedAt=${initial+(complete?2:0)},hardcore=false,allocations={},pointBudget=1,challenges={{id=62031,name="Novice Spelunker",points=1,criteria={{index=1,assetID=4275,name="Shadowfang Keep",complete=${complete}}}}}}},
+        ["name:3:AltDruid"]={firstName="Alt",surname="Druid",name="Alt Druid",classFile="DRUID",level=20,capturedAt=${initial},legacy={capturedAt=${initial},hardcore=false},
+           equipment={{slot=18,itemID=220606}},talents={{nodeID=21,spellID=16934,rank=5}},talentStatus="ok"},
+        ["name:3:OldDruid"]={firstName="Old",surname="Druid",name="Old Druid",classFile="DRUID",level=35,capturedAt=${initial},legacy={capturedAt=${initial},hardcore=false}}
+    }}`;
+    await writeFile(save,fixture(false));
+    const python=spawn(process.env.FCC_PYTHON||"python",["-m","local_bridge","--saved-variables",save,"--port","0","--database",join(scratch,"fixture.sqlite"),"--poll-interval","0.1"],{cwd:scratch});
+    const launch=spawn(process.env.FCC_CHROMIUM||"chromium",["--headless=new","--no-sandbox","--disable-background-networking",
+        "--no-first-run","--disable-gpu","--remote-debugging-port=0",`--user-data-dir=${join(scratch,"chrome")}`,"about:blank"]);
+    let origin, debug, wire;
+    python.stdout.on("data",row=>{origin??=String(row).match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];});
+    launch.stderr.on("data",row=>{debug??=String(row).match(/ws:\/\/127\.0\.0\.1:\d+/)?.[0];});
+    try {
+        await until(()=>origin&&debug,"Bridge or browser did not start");
+        const [page]=await (await fetch(debug.replace(/^ws:/,"http:")+"/json/list")).json();
+        wire=new WebSocket(page.webSocketDebuggerUrl);await once(wire,"open");
+        const pending=new Map(), errors=[], outside=[];let seq=0;
+        wire.onmessage=({data})=>{
+            const r=JSON.parse(data);
+            if(r.method==="Runtime.exceptionThrown") errors.push(r.params.exceptionDetails.text);
+            if(r.method==="Network.requestWillBeSent"&&!r.params.request.url.startsWith(origin)) outside.push(r.params.request.url);
+            if(!r.id) return;
+            const job=pending.get(r.id);pending.delete(r.id);r.error?job.reject(r.error):job.resolve(r.result);
+        };
+        const send=(method,params={})=>new Promise((resolve,reject)=>{
+            const id=++seq;pending.set(id,{resolve,reject});wire.send(JSON.stringify({id,method,params}));
+        });
+        const js=async (expression)=>{
+            const result=await send("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});
+            if(result.exceptionDetails) throw Error("Browser evaluation failed: "+(result.exceptionDetails.exception?.description??result.exceptionDetails.text));
+            return result.result.value;
+        };
+        const view=async needle=>{
+            try { await until(()=>js(`document.querySelector('#view')?.innerText.includes(${JSON.stringify(needle)})`),needle); }
+            catch { throw Error(`${needle}: ${await js("document.querySelector('#metadata')?.textContent")} ${errors.join(", ")}`); }
+        };
+        const mobile=()=>send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:false});
+        await send("Page.enable");await send("Runtime.enable");await send("Network.enable");await mobile();
+        await send("Page.navigate",{url:origin+"/connected"});
+        await view("Character Briefing");await view("Shadowfang Keep");
+        assert(await js("document.querySelector('#view h2').getBoundingClientRect().top<140"));
+        assert(await js("!document.querySelector('nav a[href=\"#session\"]')"));
+        assert(await js("document.documentElement.scrollWidth<=innerWidth"));
+        assert(await js("getComputedStyle(document.querySelector('#tabs')).position==='fixed'"));
+        assert(await js("!document.querySelector('.brief-row[open]')"));
+        await js("document.querySelector('#more-navigation summary').click();true");
+        assert(await js("document.querySelector('#more-navigation').open"));
+        await js("document.querySelector('#more-navigation summary').click();true");
+        if(await js("document.querySelector('.brief-row[open] summary')?.textContent.includes('Alt Druid')")) {
+            await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Main Druid')).click();true");
+            await until(()=>js("document.querySelector('.brief-row[open] summary')?.textContent.includes('Main Druid')"),"Mobile character did not switch");
+        }
+        await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Alt Druid')).click();true");
+        await until(()=>js("document.querySelector('.brief-row[open] summary')?.textContent.includes('Alt Druid')"),"Mobile character did not expand");
+        await js("Array.from(document.querySelectorAll('#view summary')).find(e=>e.textContent==='Compare activities').click();true");
+        assert(await js("document.querySelector('#view').innerText.includes('Top option')"));
+        await js(`new Promise((resolve,reject)=>{
+            const request=indexedDB.open('fcc-anywhere',1);
+            request.onerror=()=>reject(request.error);
+            request.onsuccess=()=>{
+                const tx=request.result.transaction('state','readwrite'), store=tx.objectStore('state');
+                const read=store.get('shared');
+                read.onsuccess=()=>{
+                    const state=read.result;
+                    state.entities['retired-fixture']={kind:'session',key:'test',value:{objective:'Kept session'}};
+                    state.queue.push({op:{kind:'session',key:'test',operationId:'fixture-draft',value:{objective:'Kept draft'}}});
+                    store.put(state,'shared');
+                };
+                tx.oncomplete=()=>{request.result.close();resolve(true);};tx.onerror=()=>reject(tx.error);
+            };
+        })`);
+        await send("Page.reload");await view("Shadowfang Keep");
+        await until(()=>js("anywhere.archivedSessions()?.drafts.length===1"),"Old offline session draft was not archived");
+        assert(await js("anywhere.archivedSessions().entities[0].value.objective==='Kept session' && !anywhere.pending().some(q=>q.op.kind==='session')"));
+        await js("location.hash='#legacy';true");await view("Main Druid L24");await view("Alt Druid L20");
+        assert(await js("!document.querySelector('#view').innerText.includes('Old Druid L35')"));
+        await js("location.hash='#professions';true");await view("Shared profession projects");
+        await js("location.hash='#session';true");await view("Character Briefing");
+        await until(()=>js("Boolean(navigator.serviceWorker.controller)"),"service worker not active");
+        assert(await js("caches.has('fcc-anywhere-previous-fixture')"));
+        await writeFile(worker,currentWorker);
+        await js("navigator.serviceWorker.getRegistration().then(registration=>registration.update()).then(()=>true)");
+        await until(()=>js("caches.has('fcc-anywhere-previous-fixture').then(found=>!found)"),"Updated PWA is still waiting for the old tab to close");
+        await send("Network.emulateNetworkConditions",{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+        await send("Page.reload");await view("Shadowfang Keep");
+        await send("Network.emulateNetworkConditions",{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+        await writeFile(save,fixture(true));
+        await pause(500);
+        await js("document.querySelector('#sync-now').click();true");
+        await until(()=>js("document.querySelector('.brief-legacy')?.innerText.includes('Complete')"),"Completed criterion was not imported");
+        assert(await js("!document.querySelector('#view').innerText.includes('Shadowfang Keep · missing account criterion')"));
+        await send("Emulation.setDeviceMetricsOverride",{width:1280,height:800,deviceScaleFactor:1,mobile:false});
+        await js("location.hash='#equipment';true");await view("Idol of the Dream");
+        assert(await js("document.querySelectorAll('.equipment-grid article').length===19 && !!document.querySelector('.equipment-grid .item-icon')"));
+        await js("location.hash='#talents';true");await view("Feral Combat");
+        await js("Array.from(document.querySelectorAll('.talent-tier button')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
+        await view("encounter and legal talent swaps");
+        await js("location.hash='#items';true");await view("Item Library");
+        await js("location.hash='#research';true");await view("Export Cat research weights for FLB");
+        await js(`Array.from(document.querySelectorAll('#view summary')).find(e=>e.textContent==="Export Cat research weights for FLB").click();true`);
+        await js(`Array.from(document.querySelectorAll('#view button')).find(e=>e.textContent==="Generate export").click();true`);
+        await until(()=>js(`document.querySelector('#view textarea')?.value.includes('ExpertiseRating=0.47342114')`),"FLB export missing");
+        await js(`const role=document.querySelector('#role');role.value='bear';role.dispatchEvent(new Event('change'));true`);
+        await view("Mission 007 · Bear simulations");
+        assert(await js(`Array.from(document.querySelectorAll('#view summary')).find(e=>e.textContent.includes('Historical Bear comparisons')).parentElement.open===false`));
+        assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
+        console.log("Chromium passed: desktop/mobile, PWA update with old tab open, offline reload, native-style missing/completed fixture and no session navigation.");
+    } finally {wire?.close();launch.kill();python.kill();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

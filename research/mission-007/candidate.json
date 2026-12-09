@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
   "approval": "candidate",
-  "researchVersion": "mission-007.1",
+  "packVersion": "2026.12.08.1",
+  "researchVersion": "mission-007.2",
   "engineCommit": "d32a77a6331d7dc3ac780cf005855b4f3b7efbbe",
   "gameBuild": "1.60.1.71309",
   "regionalRolloutConfirmed": false,
@@ -134,5 +135,12 @@
   "evidence": {
     "combatLogs": "https://github.com/wowsims/forever/pull/1426",
     "firstHandLiveTest": false
+  },
+  "bearRelicHighlights": {
+    "23198": "Idol of Brutality gained 6.4 TPS in the raid main-tank model and 10.9 TPS with 3.2 additional DTPS in the three-target dungeon model.",
+    "272428": "Enraged Idol gained 5.7 TPS in the raid main-tank model and 6.8 TPS in the three-target dungeon model.",
+    "279251": "Idol of the Ursine Twins belongs to the raid-material pool. No threat gain was measured in the three-target dungeon model.",
+    "263411": "Idol of Shifting Tides acquisition remains unknown.",
+    "263435": "Mark of Urs’endris acquisition remains unknown."
   }
 }

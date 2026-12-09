@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4 Character Briefing
+
+- Replace the session workspace with evidence-backed character and activity comparisons on desktop and mobile.
+- Import native Legacy challenge criteria and committed ranks; expose the legal next-rank comparison and its breakpoints.
+- Retire manual session import, execution and logging. Preserve existing database rows, browser drafts and SavedVariables.
+
 ## Research Intelligence 0.2.0 — 2026-12-05
 
 - FCC avaa oman ikkunan komennolla `/fcc` ja minimapin painikkeesta. Gear, Talents, Dungeons, Crafting ja Research toimivat myös Bridgen ollessa suljettuna.

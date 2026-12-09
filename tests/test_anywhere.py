@@ -7,14 +7,17 @@ import threading
 import time
 import unittest
 
-from local_bridge.anywhere_db import Database, Conflict
+from local_bridge.anywhere_db import Database, Conflict, encode
 from local_bridge.db_tools import restore
 from local_bridge.server import make_server
 from local_bridge.snapshot import SnapshotStore
-from local_bridge.session import export_session
 
 CHAR="realm:4:Testname:5:FeralDruid"
 PROFILE='["Test","Feral","Druid"]'
+
+
+def profile():
+    return dict(role="cat",items={},prices={"Copper":30},decisions={})
 
 
 def session():
@@ -30,15 +33,15 @@ class StoreTests(unittest.TestCase):
         self.db=Database(self.root/"main.db")
         self.generation=self.db.sync(0,"")["generation"]
 
-    def op(self, op="first", base=0, value=None, kind="session", key="session1"):
+    def op(self, op="first", base=0, value=None, kind="profile", key=PROFILE):
         return dict(operationId=op,generation=self.generation,kind=kind,key=key,baseRevision=base,
-                    value=session() if value is None else value)
+                    value=profile() if value is None else value)
 
     def test_persistence_incremental_and_idempotency(self):
         first=self.db.mutate(self.op())
         self.assertEqual(self.db.mutate(self.op()),first)
         with self.assertRaises(ValueError):
-            self.db.mutate(self.op(value={**session(),"minutes":60}))
+            self.db.mutate(self.op(value={**profile(),"prices":{"Copper":60}}))
         reopened=Database(self.db.path)
         self.assertEqual(reopened.sync(0,self.generation)["entities"],[first])
         self.assertEqual(reopened.sync(first["revision"],self.generation)["entities"],[])
@@ -46,12 +49,12 @@ class StoreTests(unittest.TestCase):
     def test_concurrent_conflict_and_interrupted_transaction(self):
         first=self.db.mutate(self.op())
         def race(n):
-            try: return self.db.mutate(self.op(op=f"op{n}",base=first["revision"],value={**session(),"minutes":n}))
+            try: return self.db.mutate(self.op(op=f"op{n}",base=first["revision"],value={**profile(),"prices":{"Copper":n}}))
             except Conflict: return None
         with concurrent.futures.ThreadPoolExecutor(2) as pool:
             self.assertEqual(sum(r is not None for r in pool.map(race,(15,60))),1)
         with self.assertRaises(RuntimeError), self.db.transaction(write=True) as db:
-            self.db.put(db,"session","should-rollback",session())
+            self.db.put(db,"profile","should-rollback",profile())
             raise RuntimeError("interrupted")
         self.assertEqual(len(self.db.sync(0,"")["entities"]),1)
 
@@ -59,11 +62,11 @@ class StoreTests(unittest.TestCase):
         first=self.db.mutate(self.op())
         backup=self.root/"backup.db"
         self.db.backup(backup)
-        self.db.mutate(self.op("new",first["revision"],{**session(),"minutes":120}))
+        self.db.mutate(self.op("new",first["revision"],{**profile(),"prices":{"Copper":120}}))
         restore(self.db.path,backup,self.root/"before.db")
         state=self.db.sync(0,self.generation)
         self.assertTrue(state["reset"])
-        self.assertEqual(state["entities"][0]["value"]["minutes"],30)
+        self.assertEqual(state["entities"][0]["value"]["prices"]["Copper"],30)
         with self.assertRaises(Conflict):
             self.db.mutate(self.op("stale",first["revision"]))
 
@@ -84,7 +87,7 @@ class StoreTests(unittest.TestCase):
         epoch=int(time.time())
         source=self.root/"SavedVariables.lua"
         source.write_text(f'FCCDB={{schemaVersion=2,characters={{["{CHAR}"]={{firstName="Feral",surname="Druid",name="Feral Druid",realm="Test",level=20,capturedAt={epoch}}}}}}}')
-        store=SnapshotStore(source,lambda rows,progress,notes:self.db.observe(rows))
+        store=SnapshotStore(source,self.db.observe)
         store.refresh()
         self.assertEqual(Database(self.db.path).observations()[0]["level"],20)
         source.write_text("invalid partial update")
@@ -92,20 +95,20 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(store.payload()["status"],"stale")
         self.assertEqual(Database(self.db.path).observations()[0]["level"],20)
 
-    def test_addon_progress_merge_repeat_old_generation_and_notes(self):
-        first=self.db.mutate(self.op())
-        self.assertTrue(export_session(first,self.generation).startswith("FCCSESSION1:"))
-        update=dict(sessionId="session1",characterId=CHAR,revision=first["revision"],generation=self.generation,
-                    taskId="task1",label="Check Bonecrusher",baseStatus="pending",baseNote="",status="done",note="Checked",at=int(time.time()))
-        self.db.record_progress({"event1":update},{CHAR})
-        self.db.record_progress({"event1":update},{CHAR})
-        second=self.db.sync(first["revision"],self.generation)["entities"][0]
-        self.assertEqual(second["value"]["tasks"][0]["status"],"done")
-        self.db.record_progress({"event2":{**update,"status":"deferred"}},{CHAR})
-        self.db.record_progress({"event3":{**update,"generation":"previous"}},{CHAR})
-        self.assertEqual(len(self.db.progress_conflicts()),2)
-        self.db.record_notes({"note1":dict(characterId=CHAR,note="A note",at=int(time.time()))},{CHAR})
-        self.assertEqual(self.db.quick_notes()[0]["note"],"A note")
+    def test_retired_sessions_are_exported_without_sync_or_mutation(self):
+        with self.db.transaction(write=True) as db:
+            old = self.db.put(db,"session","old-plan",session())
+            db.execute("INSERT INTO quick_notes VALUES (?,?)", ("note1",encode({"note":"Preserved"})))
+            db.execute("INSERT INTO addon_events VALUES (?,?,?)", ("event1","conflict",encode({"status":"done"})))
+        sync=self.db.sync(0,self.generation)
+        self.assertEqual(sync["cursor"],old["revision"])
+        self.assertEqual(sync["entities"],[])
+        with self.assertRaises(ValueError):
+            self.db.mutate(self.op(kind="session",key="old-plan",value=session()))
+        archive=self.db.retired_sessions()
+        self.assertEqual(archive["sessions"][0]["value"],session())
+        self.assertEqual(archive["notes"][0]["value"]["note"],"Preserved")
+        self.assertEqual(archive["events"][0]["status"],"conflict")
 
     def test_loopback_remote_origin_requests_and_bounds(self):
         snapshot=SnapshotStore(self.root/"missing")
@@ -128,6 +131,8 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(call("/api/v1/sync",{**identity,"Tailscale-User-Login":"other@example.com"}),403)
         self.assertEqual(call("/api/v1/sync",{"X-Forwarded-Proto":"https"}),403)
         self.assertEqual(call("/health",identity),404)
+        self.assertEqual(call("/api/v1/retired-sessions",identity),404)
+        self.assertEqual(call("/api/v1/retired-sessions",{}),200)
         self.assertEqual(call("/api/v1/sync",{**identity,"Origin":"https://other.invalid"}),403)
         write={**identity,"Origin":"https://"+host,"X-FCC-Request":"1","Content-Type":"application/json"}
         self.assertEqual(call("/api/v1/operations",identity,"POST","{}"),403)

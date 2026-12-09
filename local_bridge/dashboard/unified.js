@@ -1,7 +1,7 @@
 "use strict";
 
 const sections = [
-    ["command","Command", overview], ["session","Next Session",sessionPageBridge], ["roster","Roster", rosterPage], ["equipment","Equipment", equipmentPage],
+    ["command","Character Briefing", characterBriefing], ["roster","Roster", rosterPage], ["equipment","Equipment", equipmentPage],
     ["talents","Talents", talentPage], ["items","Item Library", itemLibrary], ["dungeons","Dungeons", dungeonPage],
     ["professions","Professions", professionPage], ["legacy","Legacy", legacyPage], ["research","Research", researchPage],
     ["patch","Patch Intelligence", patchPage], ["exchange","Agent Exchange", integration], ["settings","Settings", settingsPage],
@@ -13,7 +13,6 @@ const packItems = () => workingAssets.get("packItems");
 const ui = loadLocal("fcc.unified.ui.v1", {});
 const legacyHistory = loadLocal("fcc.unified.history.v1", []);
 const historyRows = [];
-function sessionPageBridge() { return sessionPage(); }
 async function refreshHistory() {
     try {
         const rows=await anywhere.api("history");
@@ -85,7 +84,7 @@ function characterCard(parent,row) {
     const measured=row.restedXP??row.lastKnownRestedXP;
     const measuredAt=row.restedXP==null?row.lastKnownRestedXPAt:row.capturedAt;
     element(c,"p","Measured rested XP: "+(valid(measured)?number(measured)+" · "+shownTime(measuredAt):"Unknown"));
-    const rest=restedEstimate(row);
+    const rest=briefRest(row, Date.now()/1000);
     element(c,"p",row.isResting===true?"Rest area at observation":row.isResting===false?"Outside rest area at observation":"Resting status unknown");
     if (rest.reason) element(c,"p","Estimate unavailable. "+rest.reason+".");
     else {
@@ -112,11 +111,10 @@ function showProfessions(parent,row) {
     }
 }
 function rosterPage() {
-    sharedAccountPlan(view);
     const grid=element(view,"div");grid.className="cards";
     const renderCards=mode=>{
         ui.rosterSort=mode;persistUI();
-        const priority = row => mode==="level"?row.level:mode==="rested"?(restedEstimate(row).fullness??-1):
+        const priority = row => mode==="level"?row.level:mode==="rested"?(briefRest(row, Date.now()/1000).fullness??-1):
             mode==="profession"?(Math.max(-1,...(row.professions??[]).map(p=>p.rank))):row.capturedAt??0;
         const ranked=[...snapshots].sort((a,b)=>
             Number(b.name===preferredMain)-Number(a.name===preferredMain)||priority(b)-priority(a)||a.name.localeCompare(b.name));
@@ -127,7 +125,7 @@ function rosterPage() {
     const mode=select(view,"Sort roster",[["rested","Estimated rested fullness"],["level","Level"],["recent","Last observed"],["profession","Profession skill"]],renderCards);
     mode.value=ui.rosterSort??"recent";
     view.insertBefore(mode.parentNode,grid);renderCards(mode.value||"recent");
-    element(view,"p","Rested estimates use an unverified model. The default assumes 5% of level XP per eight hours in a rest area and a 150% cap, with no Legacy modifier. An outdoor rate is optional.").className="muted";
+    element(view,"p","Rested estimates use a historical rate model and require an observed Well Rested rank. Measured XP remains available independently.").className="muted";
 }
 function linkTo(parent,label,hash) {
     const a=element(parent,"a",label);a.href="#"+hash;return a;
@@ -136,28 +134,44 @@ function equipmentPage() {
     const row=current();
     const gear=row?.equipment??row?.lastKnownEquipment;
     element(view,"p",row?.equipment?"Observed equipment":gear?"Previously observed "+shownTime(row.lastKnownEquipmentAt):"Equipment snapshot unavailable");
-    const grid=element(view,"div");grid.className="equipment-grid";
+    const layout=element(view,"div","","equipment-layout");
+    const grid=element(layout,"div","","equipment-grid");
+    const inspector=element(layout,"section");
+    inspector.setAttribute("aria-label","Equipment details");
+    let chosen;
+    function inspect(worn,button) {
+        chosen?.setAttribute("aria-pressed","false");
+        chosen=button;
+        chosen.setAttribute("aria-pressed","true");
+        inspector.replaceChildren();
+        acquisition(inspector,worn.itemID,{observed:worn});
+    }
     for (const [index,slot] of gearSlots.entries()) {
         const c=element(grid,"article");element(c,"h3",slot);
         const worn=gear?.find(e=>e.slot===index+1);
         if (!worn) { element(c,"p",gear?"No item reported":"Unknown");continue; }
         const label=worn.link?.match(/\|h\[([^\]]+)\]\|h/)?.[1]??itemTitle(worn.itemID);
-        const a=linkTo(c,label,"items/"+worn.itemID);
-        a.className="quality-"+(items.get(worn.itemID)?.raw.quality??"");
+        const button=action(c,"",()=>inspect(worn,button));
+        button.className="quality-"+(items.get(worn.itemID)?.raw.quality??"");
+        button.setAttribute("aria-pressed","false");
+        iconFor(button,worn.itemID);
+        element(button,"span",label);
+        if(!chosen) inspect(worn,button);
         if(worn.enchantID) element(c,"p","Observed enchant #"+worn.enchantID);
         if(worn.suffixID) element(c,"p","Observed suffix #"+worn.suffixID+" · Variant stats unresolved");
     }
-    const p=profile();
-    if (row && gear) action(view,"Save observed equipment set",()=>{
+    const p=profile(), saved=element(view,"details");
+    element(saved,"summary","Saved equipment and reference");
+    if (row && gear) action(saved,"Save observed equipment set",()=>{
         p.savedEquipment={items:gear,observedAt:row.equipment?row.capturedAt:row.lastKnownEquipmentAt};save();render();
     });
     if (p.savedEquipment) {
-        const box=element(view,"details");element(box,"summary","Saved equipment set · "+shownTime(p.savedEquipment.observedAt));
+        const box=element(saved,"details");element(box,"summary","Saved equipment set · "+shownTime(p.savedEquipment.observedAt));
         for(const e of p.savedEquipment.items) element(box,"p",gearSlots[e.slot-1]+" · "+itemTitle(e.itemID));
     }
     if(gear) {
-        const name=element(element(view,"label","Equipment set name"),"input");name.maxLength=50;
-        action(view,"Save named equipment set",async()=>{
+        const name=element(element(saved,"label","Equipment set name"),"input");name.maxLength=50;
+        action(saved,"Save named equipment set",async()=>{
             const key=name.value.trim();
             if(!key||["__proto__","constructor","prototype"].includes(key)) throw new Error("Enter a set name.");
             p.equipmentSets??={};
@@ -165,17 +179,20 @@ function equipmentPage() {
             p.equipmentSets[key]={items:gear,observedAt:row.equipment?row.capturedAt:row.lastKnownEquipmentAt};
             await save();await render();
         });
-        for(const [key,set] of Object.entries(p.equipmentSets??{})) details(view,key+" · saved equipment",set);
+        for(const [key,set] of Object.entries(p.equipmentSets??{})) details(saved,key+" · saved equipment",set);
     }
     const target=gearing(p.role,research[p.role].reference_id);
-    if(target) compareCard(view,p.role==="cat"?"Cat reference target":"Bear reference target",p.role,target);
+    if(target) compareCard(saved,p.role==="cat"?"Cat reference target":"Historical Bear reference · Missions 005–006",p.role,target);
+    if(p.role==="bear") linkTo(saved,"Latest Bear simulations","research");
 }
-function acquisition(parent,id) {
+function acquisition(parent,id,{observed}={}) {
     const raw=items.get(id), card=packItems().get(id);
     const title=raw?.name??card?.name??"Item #"+id;
     const section=element(parent,"article");
-    element(section,"h3",title,"quality-"+(raw?.raw.quality??card?.quality??""));
-    const variant=(current()?.equipment??[]).find(e=>e.itemID===id&&e.suffixID);
+    const heading=element(section,"div","","item-label");
+    iconFor(heading,id);
+    element(heading,"h3",observed?.link?.match(/\|h\[([^\]]+)\]\|h/)?.[1]??title,"quality-"+(raw?.raw.quality??card?.quality??""));
+    const variant=observed?.suffixID?observed:(current()?.equipment??[]).find(e=>e.itemID===id&&e.suffixID);
     if (variant) element(section,"p","An equipped variant is present. The suffix is unresolved, so base stats are withheld.");
     const v=raw?.raw.scalingOptions?.["0"];
     element(section,"p",`Item level ${v?.ilvl??"Unknown"} · Required level ${raw?.raw.reqLvl??card?.reqLvl??"Unknown"} · ${card?.slot??catalogue.item_types[raw?.raw.type]??"Unknown slot"}`);
@@ -184,8 +201,9 @@ function acquisition(parent,id) {
     if(card?.recipeSource) element(section,"p",card.recipeSource);
     if(card?.skill_to_craft!=null) element(section,"p","Craft skill: "+card.skill_to_craft);
     if(card?.effect) element(section,"p",card.effect);
+    if(raw?.feral_combat_skill) element(section,"p",`Bonus Feral Combat Skill: ${raw.feral_combat_skill}`);
     if (v&&!variant) {
-        element(section,"p",Object.entries(v.stats??{}).map(([k,n])=>(catalogue.stats[k]??k)+" "+n).join(" · "));
+        element(section,"p",Object.entries(v.stats??{}).map(([k,n])=>String(catalogue.stats[k]??k).replace(/([a-z])([A-Z])/g,"$1 $2")+" "+n).join(" · "));
         if(v.weaponDamageMin!=null) element(section,"p",`Weapon ${v.weaponDamageMin}–${v.weaponDamageMax} · Speed ${raw.raw.weaponSpeed??"Unknown"}`);
     }
     if(variant?.link) details(section,"Observed item link",variant.link);
@@ -202,9 +220,11 @@ function acquisition(parent,id) {
     }
     element(section,"a","Forever item database").href="https://www.wowhead.com/forever/item="+id;
     if(card?.ranking?.length) {
-        const box=element(section,"details");element(box,"summary","Contextual research");
+        const box=element(section,"details");element(box,"summary","Contextual research · Bear results from Missions 005–006 are historical");
         for (const r of card.ranking.slice(0,20)) researchEntry(box,r);
     }
+    const latest=mission007?.bearRelicHighlights?.[id];
+    if(latest) element(section,"p","Mission 007 · "+latest);
 }
 function researchEntry(parent,row) {
     const article=element(parent,"article");
@@ -217,8 +237,10 @@ function researchEntry(parent,row) {
 }
 function itemLibrary(target) {
     if (/^[1-9]\d{0,9}$/.test(target??"")) { acquisition(view,Number(target));return; }
-    const filters=element(view,"div");filters.className="controls";
-    const text=element(element(filters,"label","Name or item ID"),"input");
+    const text=element(element(view,"label","Item or acquisition source"),"input");
+    const optionsBox=element(view,"details");
+    element(optionsBox,"summary","Filters");
+    const filters=element(optionsBox,"div","","controls");
     const level=element(element(filters,"label","Maximum required level"),"input");level.type="number";level.min="1";
     const results=element(view,"section");
     const options=(label,values)=>select(filters,label,[["","All"],...values.map(v=>[v,v])],run);
@@ -234,7 +256,8 @@ function itemLibrary(target) {
         ui.itemFilter=text.value;persistUI();
         const q=text.value.toLowerCase().trim();
         const craft=profession.value.toLowerCase().trim();
-        const found=pack.items.filter(i=>(!q||i.name.toLowerCase().includes(q)||String(i.id)===q)
+        const found=pack.items.filter(i=>(!q||i.name.toLowerCase().includes(q)||String(i.id)===q
+            ||i.routes.some(r=>[r.zone,r.npc,r.npcName,r.name].some(v=>typeof v==="string"&&v.toLowerCase().includes(q))))
             &&(!slot.value||i.slot===slot.value)&&(!level.value||i.reqLvl!=null&&i.reqLvl<=Number(level.value))
             &&(!dungeon.value||i.routes.some(r=>r.zone===dungeon.value))
             &&(!route.value||i.routes.some(r=>r.category===route.value))
@@ -245,9 +268,11 @@ function itemLibrary(target) {
         results.replaceChildren();
         element(results,"p",`${found.length} researched items · showing up to 60`);
         for(const i of found.slice(0,60)) {
-            const row=element(results,"p");
-            linkTo(row,i.name,"items/"+i.id).className="quality-"+(i.quality??"");
-            row.append(" · "+i.slot+" · "+i.horizon);
+            const row=element(results,"p","","item-label");
+            iconFor(row,i.id);
+            const text=element(row,"span");
+            linkTo(text,i.name,"items/"+i.id).className="quality-"+(i.quality??"");
+            text.append(" · "+i.slot+" · "+i.horizon);
         }
         if (/^[1-9]\d{0,9}$/.test(q)&&!found.length&&items.has(Number(q))) linkTo(results,itemTitle(q),"items/"+q);
     }
@@ -275,9 +300,7 @@ function dungeonPage(target) {
 }
 function talentPage() {
     const row=current();
-    element(view,"p","Level with one Feral hybrid build. Separate Cat and Bear at level 60. Cat is the primary endgame role.");
     const observed=row?.talentStatus==="ok"&&Array.isArray(row.talents)?row.talents:null;
-    if (row?.talentConfigID!=null) element(view,"p","Observed talent configuration #"+row.talentConfigID);
     if (!observed) element(view,"p","Learned talent ranks are unknown.");
     else {
         const sum=observed.reduce((n,x)=>n+x.rank,0);
@@ -286,18 +309,49 @@ function talentPage() {
     const talents=workingAssets.get("talents");
     if (row && row.classFile!=="DRUID") { element(view,"p","The research tree covers Druid.");return; }
     const planned=hybrid().filter(t=>t.character_level<=(row?.level??0));
-    const groups=element(view,"div");groups.className="cards";
-    for (const tree of new Set(talents.map(t=>t.tree))) {
-        const c=element(groups,"article");element(c,"h3",tree);
-        for(const node of talents.filter(t=>t.tree===tree)) {
-            const detailsNode=element(c,"details");
-            const actual=observed?.find(t=>t.spellID===node.spell_id||t.name===node.name);
-            const goal=planned.filter(t=>t.talent_id===node.spell_id).at(-1)?.rank;
-            element(detailsNode,"summary",`Tier ${node.tier} · ${node.name} · ${actual?actual.rank+"/"+node.max_rank:"Rank unknown"}${goal?" · Plan "+goal:""}`);
+    const trees=[...new Set(talents.map(t=>t.tree))];
+    const selector=select(view,"Talent tree",trees.map(tree=>[tree,tree]),draw);
+    selector.value=trees.includes(ui.talentTree)?ui.talentTree:"Feral Combat";
+    const layout=element(view,"div","","talent-layout");
+    const treePanel=element(layout,"article","","talent-tree");
+    const detail=element(layout,"article");
+    detail.setAttribute("aria-label","Talent details");
+    const learned=node=>observed?.find(t=>t.spellID===node.spell_id||t.name===node.name);
+    function draw(tree) {
+        ui.talentTree=tree;persistUI();
+        treePanel.replaceChildren();detail.replaceChildren();
+        element(treePanel,"h3",tree);
+        const nodes=talents.filter(t=>t.tree===tree);
+        let selectedButton;
+        const inspect=(node,button)=>{
+            selectedButton?.setAttribute("aria-pressed","false");
+            selectedButton=button;button.setAttribute("aria-pressed","true");
+            detail.replaceChildren();
+            element(detail,"h3",node.name);
+            const actual=learned(node), goal=planned.filter(t=>t.talent_id===node.spell_id).at(-1)?.rank;
+            element(detail,"p",`Tier ${node.tier} · ${actual?`Observed rank ${actual.rank}/${node.max_rank}`:"Rank unknown"}`);
+            if(goal) element(detail,"p","Hybrid leveling path at this level · Rank "+goal);
             const tooltip=String(node.game_tooltip??"").replace(/\$[^\s,.]+/g,"[rank-scaled]");
-            if(tooltip) element(detailsNode,"p",tooltip);
+            if(tooltip) element(detail,"p",tooltip);
+            if(node.prerequisite) element(detail,"p","Prerequisite · "+(talents.find(t=>t.key===node.prerequisite)?.name??node.prerequisite));
+            if(node.name==="Natural Reaction"||node.name==="Rend and Tear") {
+                element(detail,"p","Mission 007 · The tested avoidance and rage trade-off depended on encounter and legal talent swaps.");
+                linkTo(detail,"See role and encounter evidence","research");
+            }
+        };
+        for(const tier of [...new Set(nodes.map(node=>node.tier))]) {
+            const line=element(treePanel,"div","","talent-tier");
+            line.setAttribute("aria-label","Tier "+tier);
+            for(const node of nodes.filter(candidate=>candidate.tier===tier)) {
+                const button=action(line,node.name,()=>inspect(node,button));
+                const actual=learned(node);
+                button.setAttribute("aria-pressed","false");
+                element(button,"small",actual?`${actual.rank}/${node.max_rank}`:"Rank unknown");
+                if(!selectedButton) inspect(node,button);
+            }
         }
     }
+    draw(selector.value||trees[0]);
     for(const [key,title] of [["mixed","Feral hybrid leveling"],["cat-endgame","Cat endgame"],["bear-endgame","Bear endgame"]]) {
         const box=element(view,"details");element(box,"summary",title);
         for (const t of paths.paths[key]??[]) element(box,"p",`Level ${t.character_level} · ${t.name} · rank ${t.rank}`);
@@ -334,24 +388,61 @@ function professionPage() {
 }
 async function researchPage() {
     const p=profile();
+    let destination=view;
+    if (p.role === "bear") {
+        element(view,"p","Mission 007 is the latest Bear simulation evidence. Local client and regional applicability remain unverified.");
+        const candidate=mission007;
+        const briefing=element(view,"article");
+        element(briefing,"h3","Mission 007 · Bear simulations");
+        for (const finding of candidate.findings.filter(row=>row.status==="CHANGED"))
+            element(briefing,"p",finding.display);
+        element(briefing,"h4","Relics · comparison against optimized empty");
+        for (const [id,label] of Object.entries(candidate.bearRelicHighlights)) {
+            const line=element(briefing,"p",label+" ");
+            linkTo(line,"Acquisition details","items/"+id);
+        }
+        element(briefing,"p","Public combat logs support selected coefficients and ranks. Personal gear outcomes are simulated.");
+        element(briefing,"a","Mission 007 sources").href=candidate.source;
+        destination=element(view,"details");
+        element(destination,"summary","Historical Bear comparisons · Missions 005–006");
+    }
     const selected=research[p.role];
     const loadouts=[["Maximum",selected.reference_id],
         ...Object.entries(selected.tiers).map(([pct,t])=>["Smart BiS "+pct+"%",t.first_by_confirmation_within_frontier]),
         ...Object.entries(labels).map(([rule,label])=>[label,selected.restricted[rule]?.winner])];
-    const loadoutHost=element(view,"section");
+    const loadoutHost=element(destination,"section");
     const showLoadout=i=>{loadoutHost.replaceChildren();const [label,id]=loadouts[Number(i)];compareCard(loadoutHost,label,p.role,gearing(p.role,id));};
-    const choice=select(view,"Research profile",loadouts.map(([label],i)=>[String(i),label]),showLoadout);
-    view.insertBefore(choice.parentNode,loadoutHost);
+    const choice=select(destination,"Research profile",loadouts.map(([label],i)=>[String(i),label]),showLoadout);
+    destination.insertBefore(choice.parentNode,loadoutHost);
     showLoadout("0");
-    element(view,"h3","Idol comparisons");
-    relicCards(p.role);
+    element(destination,"h3","Idol comparisons");
+    relicCards(p.role,destination);
     for(const finding of pack.findings) if(!finding.role||finding.role===p.role) {
-        const c=element(view,"article");element(c,"h3",`Mission ${finding.mission} · ${evidenceName(finding.evidence)}`);
+        const c=element(destination,"article");element(c,"h3",`Mission ${finding.mission} · ${evidenceName(finding.evidence)}`);
         element(c,"p",finding.text);
         element(c,"a","Research source").href=pack.manifest.sources[String(finding.mission)];
     }
     for(const [label,file] of [["Talent synergies","talent-gear-synergies.json"],["Weapon enchants","weapon-enchant-matrix.csv"],["Cat slot rankings","cat-slot-ranking.csv"],["Bear slot rankings","bear-slot-ranking.csv"]])
-        element(element(view,"p"),"a",label).href=base+file;
+        element(element(destination,"p"),"a",label).href=base+file;
+    if (p.role === "cat") {
+        const exportBox=element(view,"details");
+        element(exportBox,"summary","Export Cat research weights for FLB");
+        element(exportBox,"p","Historical Mission 004 level-60 pre-raid Cat model, rear, 180 seconds. Import as Druid / Feral / two-handed in FLB v1.14.0.");
+        element(exportBox,"p","Partial export: FLB does not support bonus Feral Combat Skill. FCC’s research weight refers to a gear bonus; normal trained weapon skill is separate.");
+        element(exportBox,"p","FLB values Expertise linearly and cannot apply encounter-facing dodge or parry limits.");
+        const output=element(element(exportBox,"label","FLB-targeted Pawn"),"textarea");
+        output.readOnly=true;
+        action(exportBox,"Generate export",async()=>{
+            const study=await get("/research/mission-004/export-stat-weights.json");
+            output.value=flbCatPawn(study.dps_per_unit);
+            output.focus();
+            output.select();
+        });
+        const skill=element(view,"details");
+        element(skill,"summary","Bonus Feral Combat Skill research");
+        element(skill,"p","Mission 004 tested five additional points of gear bonus in a level-60 pre-raid Cat profile attacking from behind for 180 seconds. That step added 25.33 DPS in the simulation. The result depends on the baseline, facing and distance to caps.");
+        element(skill,"p","Normal trained weapon skill and the equipment bonus are separate. FCC keeps the bonus in its endgame research.");
+    }
 }
 function evidenceName(key) {
     return ({confirmed_sim:"Confirmed simulation",screen:"Screening",theory:"Theory",live:"Live observation",unknown:"Unknown",stale:"Review required"})[key]??"Unknown";
@@ -364,10 +455,10 @@ async function patchPage() {
     element(view,"p",`Observed build: ${observed??"Unknown"} · Research build: ${locked}`);
     element(view,"p",`Research Pack ${pack.manifest.version} · Last verification ${pack.manifest.updatedAt} · Engine ${pack.manifest.engineCommit}`);
     element(view,"p","Client builds, server hotfixes and simulation updates are separate evidence. A build match alone cannot verify a live mechanic.");
-    const candidate=await get("/research/mission-007/candidate.json");
+    const candidate=mission007;
     const briefing=element(view,"article");
-    element(briefing,"h3","Mission 007 · Candidate research");
-    element(briefing,"p","Simulation evidence and partial combat-log verification. Regional rollout remains unverified. Active recommendations use the previous research pack.");
+    element(briefing,"h3","Mission 007 · Evidence and applicability");
+    element(briefing,"p","Simulation evidence and partial combat-log verification. Regional rollout remains unverified. Earlier Bear results are historical; the tested Cat references remain applicable to their declared simulation contexts.");
     for(const finding of candidate.findings) element(briefing,"p",finding.display+" · "+finding.status.replaceAll("_"," ").toLowerCase());
     element(briefing,"a","Mission 007 evidence and archived comparisons").href=candidate.source;
     const plan=await get("/research/mission-004/patch-rerun-plan.json");
@@ -381,6 +472,11 @@ async function patchPage() {
     for (const [mission,url] of Object.entries(pack.manifest.sources)) element(element(view,"p"),"a","Mission "+mission).href=url;
 }
 function settingsPage() {
+    const controls=document.querySelector("#settings-controls");
+    controls.hidden=false;
+    view.append(controls);
+    sharedAccountPlan(view);
+    comparisonSettings(view,current());
     element(view,"p","The estimate is a historical hypothesis. Use rates measured for the relevant character and Legacy ranks when available.");
     for(const [key,label,placeholder] of [["inn","Rest-area fraction of level XP per hour","0.00625"],["outdoors","Outdoor fraction of level XP per hour","Unknown"],["cap","Pool cap in levels of XP","1.5"]]) {
         const field=element(element(view,"label",label),"input");field.type="number";field.min="0";field.step="any";field.placeholder=placeholder;
@@ -415,6 +511,10 @@ function settingsPage() {
         });
     }
     syncConflicts(view);
+    if (anywhere.archivedSessions()) action(view,"Download archived browser sessions",()=>
+        download("fcc-archived-browser-sessions.json",JSON.stringify(anywhere.archivedSessions(),null,2)));
+    if(location.hostname==="127.0.0.1"||location.hostname==="localhost") action(view,"Download archived server sessions",async()=>
+        download("fcc-archived-server-sessions.json",JSON.stringify(await anywhere.api("retired-sessions"),null,2)));
     linkTo(view,"Agent Exchange and goals backup","exchange");
 }
 function searchPage() {
@@ -430,94 +530,49 @@ function searchPage() {
     for(const t of workingAssets.get("talents").filter(t=>t.name.toLowerCase().includes(q))) linkTo(element(view,"p"),t.name+" · "+t.tree,"talents");
     if(!view.querySelector("a")) element(view,"p","No research matches.");
 }
-// Planning bands are not instance entry restrictions or criteria completion rules.
-const legacyDungeonBands = new Map([
-    ["Ragefire Chasm or Hall of Thanes", [13,18]],
-    ["Ruins of Lordaeron", [15,22]],
-    ["Wailing Caverns", [15,24]],
-    ["The Deadmines", [17,26]],
-    ["Shadowfang Keep", [20,30]],
-    ["Excavation Site: Wetlands", [24,29]],
-]);
-const legacyDungeonCriteriaByAsset = new Map([[4275,"Shadowfang Keep"]]);
-function legacyStatus(value) {
-    return value===true?"Complete":value===false?"Missing":"Not observed";
-}
+const legacyStatus = value => value===true?"Complete":value===false?"Missing":"Unknown";
+const perkKey = row => ({1225478:"well_rested",1225472:"thrill_of_adventure",1225474:"talented",1225485:"diplomat",1225435:"bountiful_harvest"})[row.spellID]
+    ?? row.name?.toLowerCase().replace(/[^a-z]+/g,"_").replace(/^_|_$/g,"");
 function legacyPage() {
+    const selected=current(), ledger=briefingModel.challenges(snapshots,selected), planner=new URLSearchParams();
+    if (selected?.level) planner.set("level",selected.level);
+    const ranks=selected?.legacy?.allocations;
+    const pointBudget=selected?.legacy?.pointBudget;
+    const knownPerks=new Set("well_rested thrill_of_adventure talented high_alert field_guide field_medicine frequent_flier working_overtime bountiful_harvest bartering performance_bonus master_chef luremaster dedicated_study gourmand the_quick_and_the_dead reinforce diplomat for_great_honor permanence reagent_economy".split(" "));
+    if (Number.isInteger(pointBudget)&&pointBudget<=16 && Array.isArray(ranks)&&ranks.every(row=>knownPerks.has(perkKey(row)))
+        && ranks.reduce((sum,row)=>sum+row.rank,0)<=pointBudget) {
+        planner.set("points",pointBudget);planner.set("observed","1");
+        for(const row of ranks) planner.set("rank_"+perkKey(row),row.rank);
+    }
     const intro=element(view,"article");
-    element(intro,"h3","Account challenge tracker");
-    element(intro,"p","Points are earned by account and allocated separately by character. A dungeon can be missing on the account even when it is no longer a useful run for your main.");
-    const selected=current(), planner=new URLSearchParams();
-    if (Number.isInteger(selected?.level) && selected.level>=1 && selected.level<=60) planner.set("level",selected.level);
-    if (Number.isInteger(selected?.legacy?.pointBudget) && selected.legacy.pointBudget>=0) planner.set("points",selected.legacy.pointBudget);
-    element(intro,"a","Open the Legacy simulation and planner").href="/legacy-planner"+(planner.size?"#"+planner:"");
-    const knownRules=typeof selected?.legacy?.hardcore==="boolean";
-    const challengeTime=r=>r.legacy.challengeCapturedAt??r.legacy.capturedAt;
-    const imports=snapshots.filter(r=>r.legacy?.challenges?.length &&
-        (knownRules ? r.legacy.hardcore===selected.legacy.hardcore : selected ? r.id===selected.id : true))
-        .sort((a,b)=>challengeTime(b)-challengeTime(a));
-    const source=imports[0];
-    element(intro,"p",source?
-        "Last challenge import: "+shownTime(challengeTime(source))+" · "+source.name+
-            (source.legacy.hardcore===true?" · Hardcore":source.legacy.hardcore===false?" · Non-Hardcore":" · Ruleset not observed"):
-        "No challenge import for this selection yet. Log in with the updated FCC addon, then /reload or log out and sync. Not observed is not the same as missing.");
-    if (status?.status==="stale") {
-        element(intro,"p","Showing saved observations. Game completions since the last import may be missing.");
-    }
+    element(intro,"h3","Account challenges");
+    element(intro,"p",ledger.observedAt?"Last challenge import: "+shownTime(ledger.observedAt):"Challenge import unknown. Save a game observation with /reload.");
+    if(typeof selected?.legacy?.hardcore!=="boolean") element(intro,"p","Ruleset unknown. The ledger uses this character’s own import.");
+    if(status?.status!=="ready") element(intro,"p","Saved data may not include recent game changes.");
+    element(intro,"a","Compare Legacy ranks").href="/legacy-planner"+(planner.size?"#"+planner:"");
     const allocations=element(view,"article");
-    element(allocations,"h3","Current allocation"+(selected?" · "+selected.name:""));
-    if (!Array.isArray(selected?.legacy?.allocations)) element(allocations,"p","Committed Legacy allocations not observed.");
+    element(allocations,"h3",selected?selected.name+" · Committed ranks":"Committed ranks");
+    if(!Array.isArray(ranks)) element(allocations,"p","Allocation unknown.");
     else {
-        const perks=selected.legacy.allocations.map(r=>(r.name??"Node #"+r.nodeID)+" "+r.rank+" ("+r.tree+")");
-        element(allocations,"p",(perks.join(" · ")||"No points spent")+" · "+shownTime(selected.legacy.allocationCapturedAt??selected.legacy.capturedAt));
+        element(allocations,"p",`Observed ${shownTime(selected.legacy.allocationCapturedAt??selected.legacy.capturedAt)}`);
+        const spent=ranks.reduce((sum,row)=>sum+row.rank,0);
+        element(allocations,"p",`${spent} committed${Number.isInteger(pointBudget)?` · ${Math.max(0,pointBudget-spent)} available`:" · budget unknown"}`);
+        const list=element(allocations,"ul");
+        for(const row of ranks) element(list,"li",`${row.name??"Node #"+row.nodeID} ${row.rank} · ${row.tree}`);
     }
-    function addCriterion(list, criterion, groupComplete) {
-        const item=element(list,"li");
-        const name=legacyDungeonCriteriaByAsset.get(criterion.assetID)??criterion.name??"Criterion "+criterion.index;
-        const band=legacyDungeonBands.get(name);
-        element(item,"strong",name);
-        element(item,"span"," · "+legacyStatus(criterion.complete));
-        if (groupComplete===true || criterion.complete!==false || !band) return;
-        const [low,high]=band;
-        element(item,"p","Suggested level "+low+"–"+high);
-        const candidates=snapshots.filter(r=>r.level>=low && r.level<=high
-            && (typeof source?.legacy?.hardcore!=="boolean" ||
-                typeof r.legacy?.hardcore!=="boolean" || r.legacy.hardcore===source.legacy.hardcore));
-        if (!candidates.length) element(item,"p","No roster character observed in range.");
-        else element(item,"p","In range from last logged levels: "+candidates.map(r=>
-            r.name+" L"+r.level+" ("+shownTime(r.capturedAt)+
-            (typeof r.legacy?.hardcore!=="boolean"||typeof source?.legacy?.hardcore!=="boolean"?", verify ruleset":"")+")").join(" · "));
-    }
-    const challenges=source?.legacy.challenges??[];
-    const pinned=challenges.find(c=>c.id===62031||c.id===64016||c.name==="Novice Spelunker");
-    const dungeon=element(view,"article");
-    element(dungeon,"h3",pinned?.name??"Novice Spelunker");
-    element(dungeon,"p",legacyStatus(pinned?.complete)+" · +"+(pinned?.points??1)+" Legacy Point for the whole challenge, not per dungeon.");
-    const list=element(dungeon,"ul");
-    if (pinned?.criteria?.length) for (const criterion of pinned.criteria) addCriterion(list,criterion,pinned.complete);
-    else for (const [name] of legacyDungeonBands) addCriterion(list,{name},pinned?.complete);
-    if (!challenges.length) return;
-    const groups=new Map();
-    for (const row of challenges) {
-        if (row===pinned) continue;
-        const group=row.category??"Other challenges";
-        if (!groups.has(group)) groups.set(group,[]);
-        groups.get(group).push(row);
-    }
-    for (const [category,rows] of groups) {
-        const details=element(view,"details");
-        const completed=rows.filter(r=>r.complete===true).length;
-        element(details,"summary",category+" · "+completed+"/"+rows.length+" confirmed");
-        const sorted=[...rows].sort((a,b)=>Number(a.complete===true)-Number(b.complete===true) || a.name.localeCompare(b.name));
-        for (const challenge of sorted) {
-            const row=element(details,"article");
-            element(row,"h3",challenge.name);
-            element(row,"p",legacyStatus(challenge.complete)+" · +"+challenge.points+" Legacy "+(challenge.points===1?"Point":"Points")+
-                (challenge.earnedHere===true?" · Earned on "+source.name:""));
-            if (challenge.criteria?.length) {
-                const criteria=element(row,"ul");
-                for (const criterion of challenge.criteria) addCriterion(criteria,criterion,challenge.complete);
-            }
+    const eligible=briefingModel.dungeonOptions(snapshots,briefingProfile,opportunity,briefEvidence);
+    for (const challenge of ledger.rows) {
+        const card=element(view,"details");card.open=challenge.key==="novice-spelunker";
+        element(card,"summary",`${challenge.name} · ${legacyStatus(challenge.complete)} · ${challenge.points} account point(s)`);
+        const ul=element(card,"ul");
+        for(const criterion of challenge.criteria) {
+            const name=criterion.name??`Criterion ${criterion.index}`;
+            const line=element(ul,"li",`${name} · ${legacyStatus(criterion.complete)}`);
+            if(challenge.key!=="novice-spelunker"||challenge.complete===true||criterion.complete!==false) continue;
+            const band=briefingModel.bands.get(name);if(!band) continue;
+            const candidates=eligible.filter(x=>x.criterion.endsWith("/"+criterion.key)&&
+                (typeof selected?.legacy?.hardcore==="boolean"?x.character.legacy?.hardcore===selected.legacy.hardcore:x.character.id===selected?.id));
+            element(line,"p",`Suggested level ${band.join("–")} · ${candidates.length?candidates.map(x=>x.character.name+" L"+x.character.level).join(" · "):"No observed character in range"}. Check actual entry and group access separately.`);
         }
     }
 }
@@ -527,12 +582,20 @@ function chooseCharacter() {
     if(picker.value) ui.character=picker.value;
     persistUI();
     document.querySelector("#role").value=profile().role;
-    render();
+    return render();
 }
 function startUnified() {
     workingAssets.set("packItems",new Map(pack.items.map(i=>[i.id,i])));
-    const nav=document.querySelector("#tabs");
-    for(const [id,title] of sections.filter(([i])=>i!=="search")) linkTo(nav,title,id);
+    initializeBriefing();
+    const core=document.querySelector("#primary-links"), extra=document.querySelector("#secondary-links");
+    const mainLinks=new Set(["command","equipment","talents","items","legacy","research","settings"]);
+    for (const [id,title] of sections.filter(([key])=>key!=="search")) {
+        const label=id==="command"?"Briefing":title;
+        if (mainLinks.has(id)) linkTo(core,label,id);
+        if (id!=="command"&&id!=="legacy") linkTo(extra,label,id).classList.toggle("mobile-extra",mainLinks.has(id));
+    }
+    extra.addEventListener("click",event=>{if(event.target.closest("a")) extra.parentElement.open=false;});
+    document.querySelector(".skip-link").onclick=event=>{event.preventDefault();view.focus();};
     picker.onchange=chooseCharacter;
     document.querySelector("#role").onchange=e=>{ if(current()){profile().role=e.target.value;save();} else {ui.role=e.target.value;persistUI();} render(); };
     const q=document.querySelector("#query");q.value=ui.query??"";

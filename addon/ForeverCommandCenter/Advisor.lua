@@ -70,7 +70,7 @@ local function show(identity, mode)
     if not fresh() then message("Recommendations are missing or expired."); return end
     for _,r in ipairs(active.rows) do
         if mode=="advisor" or (mode=="talents" and r.kind=="talent") or (mode=="dungeons" and r.itemID>0) then
-            local prefix=r.kind=="equip" and "Harkitse varustamista" or (r.kind=="talent" and "Talent" or "Target item")
+            local prefix=r.kind=="equip" and "Consider equipping" or (r.kind=="talent" and "Talent" or "Target item")
             message(prefix.." · "..r.name.." · "..r.reason)
         end
     end

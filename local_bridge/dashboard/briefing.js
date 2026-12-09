@@ -1,0 +1,270 @@
+"use strict";
+
+const briefingProfile = row => state.profiles[identity(row)] ?? {items:{},role:"cat"};
+const opportunityCache = new Map(), questsByDungeon = new Map();
+let expandedBriefCharacter;
+function initializeBriefing() {
+    for (const item of catalogue.items) for (const route of item.routes) {
+        const quest=route.source?.quest;
+        if(!route.zone_name || !quest?.id || !quest.name) continue;
+        if (!questsByDungeon.has(route.zone_name)) questsByDungeon.set(route.zone_name,new Map());
+        questsByDungeon.get(route.zone_name).set(quest.id,{id:quest.id,name:quest.name});
+    }
+}
+function opportunity(id) {
+    if (opportunityCache.has(id)) return opportunityCache.get(id);
+    const raw=items.get(id), card=packItems().get(id);
+    if(!raw&&!card) return undefined;
+    const result={name:card?.name??raw.name, requiredLevel:card?.reqLvl??raw?.raw.reqLvl,
+        routes:[...(card?.routes??[]),...(raw?.routes??[]).map(r=>({zone:r.zone_name,name:r.npc_name??r.source?.quest?.name}))]};
+    opportunityCache.set(id,result);
+    return result;
+}
+function briefEvidence(row) {
+    const shared=briefingProfile(row).comparison??{}, dungeons={};
+    for (const name of briefingModel.bands.keys()) {
+        const known=shared.dungeons?.[name];
+        dungeons[name]={...known,quests:[...(questsByDungeon.get(name)?.values()??[])]};
+    }
+    const crafting=shared.crafting??knownCraftingMilestone(row);
+    return {...shared,dungeons,crafting};
+}
+function briefRest(row, now) {
+    const observed = Date.parse(status?.loadedAt??"") / 1000;
+    const at = now ?? (Number.isFinite(observed) ? observed : Math.max(0,...snapshots.map(x=>x.capturedAt??0)));
+    if (row.level>=60) return {reason:"Maximum level"};
+    const rank = briefingModel.wellRestedRank(row);
+    if (rank == null) return {reason:"Well Rested rank is unknown", measuredOnly:true};
+    const multiplier = 1+0.04*rank;
+    return restedEstimate(row,at,{inn:ui.rested?.inn??0.05/8*multiplier,
+        cap:ui.rested?.cap??1.5*multiplier,outdoors:ui.rested?.outdoors});
+}
+function knownCraftingMilestone(row) {
+    const craftingNames=new Set(["Alchemy","Blacksmithing","Enchanting","Engineering","Leatherworking","Tailoring"]);
+    const ledger=briefingModel.challenges(snapshots,row).rows;
+    for (const p of row.professions??[]) {
+        if (!craftingNames.has(p.name)) continue;
+        const skill=[150,225,300].find(n=>p.rank<n&&p.maxRank>=n);
+        if (!skill) continue;
+        const criterion=ledger.flatMap(group=>group.complete===true?[]:[{...group},...group.criteria])
+            .find(c=>c.complete===false && c.name?.toLowerCase().includes(p.name.toLowerCase()) && new RegExp(`\\b${skill}\\b`).test(c.name));
+        if (criterion) return {label:`Reach ${skill} ${p.name}`,profession:p.name,skill,complete:false};
+    }
+}
+
+const classPatch = {
+    DRUID:"Demoralizing Roar now tags targets to the Druid.",
+    MAGE:"Arcane Concentration’s proc chance is split across the cast and each Arcane Missiles bolt.",
+    SHAMAN:"Windfury Totem now triggers from eligible melee abilities and grants Rage correctly.",
+    PRIEST:"The Quick and the Dead now makes Divine Spirit free as intended.",
+    WARLOCK:"Siphon Life rank 1 is blocked while interrupted.",
+    WARRIOR:"Berserker Rage now correctly removes Sap.",
+};
+const classPatchSource="https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040";
+
+function renderRecommendation(parent, label, option) {
+    if (!option) return;
+    const card=element(parent,"article","","brief-recommendation");
+    element(card,"h4",label+" · "+option.character.name);
+    element(card,"strong",option.title);
+    if(option.band) element(card,"p",`Suggested levels ${option.band.join("–")} · Entry requirements separate`);
+    element(card,"p",option.fit+(option.duration?` · ${option.duration.join("–")} min`:""));
+    const goals=element(card,"ul");
+    for (const goal of option.goals) element(goals,"li",goal);
+    if(option.unknown.length) element(card,"p","Unknown: "+option.unknown.join(" · "),"muted");
+}
+
+function nextComparison(parent) {
+    const part=element(parent,"section");
+    element(part,"h3","What’s worth doing next?");
+    const ranges=element(part,"div","","controls"), output=element(part,"div","","cards");
+    const renderRange = minutes=>{
+        output.replaceChildren();
+        for(const button of ranges.children) button.setAttribute("aria-pressed",String(Number(button.dataset.minutes)===minutes));
+        const plan=briefingModel.next(snapshots,{profiles:briefingProfile,itemLookup:opportunity,evidence:briefEvidence,
+            rested:briefRest},minutes);
+        if(!plan.primary){element(output,"p","No supported activity matches this window yet.");return;}
+        renderRecommendation(output,"Top option",plan.primary);
+        renderRecommendation(output,"Alternative",plan.alternative);
+        if(plan.primary.criterion && plan.primary.criterion===plan.alternative?.criterion)
+            element(output,"p","Both characters can pursue the same account criterion. Credit is shared.","muted");
+    };
+    for(const minutes of [20,40,60]) {
+        const button=action(ranges,`${minutes} min`,()=>{ui.briefMinutes=minutes;persistUI();renderRange(minutes);});
+        button.dataset.minutes=minutes;
+    }
+    renderRange([20,40,60].includes(ui.briefMinutes)?ui.briefMinutes:40);
+}
+
+function briefingFacts(header,row,rested) {
+    if(row.raceName) element(header,"p",row.raceName,"muted");
+    element(header,"small",`Observed ${observation(row)}`);
+    const xp=valid(row.xp)&&valid(row.xpMax)&&row.xpMax>0&&row.xp<row.xpMax;
+    if(xp){element(header,"p",`${number(row.xp)} / ${number(row.xpMax)} XP · ${Math.floor(row.xp/row.xpMax*100)}% to next level`);progress(header,"Level progress",row.xp,row.xpMax);}
+    else if(row.level<60) element(header,"p","Level progress unknown.","muted");
+    const measured=row.restedXP??row.lastKnownRestedXP;
+    if(valid(measured)) element(header,"p",`Measured rested XP: ${number(measured)} · ${shownTime(row.restedXP==null?row.lastKnownRestedXPAt:row.capturedAt)}`);
+    if(!rested.reason) {
+        element(header,"p",`Estimated rested pool ${Math.round(rested.fullness*100)}% · ${rested.hours>0?`${rested.hours.toFixed(1)} h to full if parked`:'full'}`);
+        progress(header,"Estimated rested pool",rested.fullness,1);
+        header.lastElementChild.classList.add("rest-meter");
+    } else if(row.level<60) element(header,"p",`Rested estimate unavailable · ${rested.reason}.`,"muted");
+}
+
+function briefingProfessions(parent,row) {
+    const professions=row.professions??row.lastKnownProfessions;
+    if(!professions?.length) {element(parent,"p","Profession skills unavailable");return;}
+    if(!row.professions) element(parent,"small","Previously observed "+shownTime(row.lastKnownProfessionsAt));
+    for (const profession of professions) {
+        const line=element(parent,"div","","brief-profession");
+        element(line,"span",profession.name+(profession.rank===profession.maxRank&&profession.maxRank<300?" · Check trainer":""));
+        element(line,"strong",`${profession.rank} / ${profession.maxRank}`);
+    }
+}
+
+function briefingNotes(parent,row,dungeon) {
+    if(dungeon) element(parent,"p",`${dungeon.title} · missing account criterion · suggested levels ${dungeon.band.join("–")}. Check entry separately.`);
+    const milestone=knownCraftingMilestone(row);
+    if (milestone) element(parent,"p",`${milestone.label} · missing account milestone`);
+    const picks=Object.entries(briefingProfile(row).items??{}).filter(([,state])=>state==="Target"||state==="In progress");
+    if(picks.length) {
+        element(parent,"h4","Gear targets");
+        for(const [id] of picks.slice(0,4)) {
+            linkTo(element(parent,"p"),opportunity(Number(id))?.name??itemTitle(id),"items/"+id);
+            const card=packItems().get(Number(id));
+            if(card?.reagents) element(parent,"small",Object.entries(card.reagents).map(([name,n])=>`${n} × ${name}`).join(" · "));
+        }
+    }
+    const equipped = new Set((row.equipment??[]).map(item=>item.itemID));
+    const prefs=briefingProfile(row), leveling=row.classFile==="DRUID"&&row.level<60;
+    const available=leveling&&row.equipment ? pack.items.find(i=>i.leveling!=null&&i.leveling<=row.level&&i.leveling>=row.level-4
+        && !equipped.has(i.id) && !["Owned","Skip"].includes(prefs.items?.[i.id]) && i.routes.length) : null;
+    if(available) linkTo(element(parent,"p","Leveling research · "),available.name,"items/"+available.id);
+    if(classPatch[row.classFile]) {
+        const patch=element(parent,"p",classPatch[row.classFile]+" ");
+        element(patch,"a","Hotfix source").href=classPatchSource;
+    }
+    if(!parent.querySelector("p")) element(parent,"p","No current character observations to highlight.");
+}
+
+function characterBriefing() {
+    const row=current();
+    if(!row){element(view,"p","No character observation yet. Log out or /reload in Forever to import one.");return;}
+    const grid=element(view,"div","","brief-grid");
+    const roster=element(grid,"article","","brief-roster");
+    element(roster,"h3","Characters");
+    const ordered=[...snapshots].sort((a,b)=>Number(b.name===preferredMain)-Number(a.name===preferredMain)||a.name.localeCompare(b.name));
+    const rests=new Map(ordered.map(entry=>[entry.id,briefRest(entry)]));
+    const dungeon=briefingModel.dungeonOptions(snapshots,briefingProfile,opportunity,briefEvidence).find(option=>option.character.id===row.id);
+    for(const entry of ordered) {
+        const key=identity(entry), active=key===identity(row), rested=rests.get(entry.id);
+        const details=element(roster,"details","","brief-row");
+        details.open=active&&expandedBriefCharacter===key;
+        if(active) details.setAttribute("data-selected","");
+        const summary=element(details,"summary");
+        summary.dataset.character=key;
+        const title=element(summary,"span");
+        element(title,"strong",entry.name);
+        const xp=valid(entry.xp)&&valid(entry.xpMax)&&entry.xpMax>0&&entry.xp<entry.xpMax
+            ? ` · ${Math.floor(entry.xp/entry.xpMax*100)}% XP` : "";
+        element(title,"small",`Level ${entry.level} · ${entry.className??entry.classFile??"Unknown class"}${xp}`);
+        element(summary,"span",entry.level>=60?"Max level":rested.reason?"Rested unknown":`${Math.round(rested.fullness*100)}% rested`,"brief-rest-label");
+        summary.onclick=async event=>{
+            if(active) {
+                if(!matchMedia("(max-width:850px)").matches) event.preventDefault();
+                else expandedBriefCharacter=details.open?undefined:key;
+                return;
+            }
+            event.preventDefault();
+            if(matchMedia("(max-width:850px)").matches) expandedBriefCharacter=key;
+            picker.value=key;
+            await chooseCharacter();
+            Array.from(view.querySelectorAll(".brief-row summary")).find(node=>node.dataset.character===key)?.focus({preventScroll:true});
+        };
+        if(active) {
+            const facts=element(details,"div","","brief-mobile-details brief-facts");
+            briefingFacts(facts,entry,rested);
+            element(facts,"h4","Professions");briefingProfessions(facts,entry);
+            element(facts,"h4","Notable observations");briefingNotes(facts,entry,dungeon);
+        }
+    }
+    const facts=element(grid,"article","","brief-desktop-details");
+    const heading=element(facts,"h3");
+    element(heading,"span",row.level,"level-tag");
+    heading.append(row.name);
+    briefingFacts(element(facts,"div","","brief-facts"),row,rests.get(row.id));
+    const notes=element(grid,"article","","brief-desktop-details");
+    element(notes,"h3","Notable observations");briefingNotes(notes,row,dungeon);
+    const professions=element(grid,"article","","brief-desktop-details");
+    element(professions,"h3","Professions");briefingProfessions(professions,row);
+    const legacy=briefingModel.challenges(snapshots,row);
+    const milestones=element(grid,"article","","brief-wide");
+    element(milestones,"h3","Legacy milestones");
+    const list=element(milestones,"div","","brief-legacy");
+    const criteria=legacy.rows.find(challenge=>challenge.key==="novice-spelunker");
+    const highlights=criteria?.criteria.filter(entry=>entry.complete!==true).slice(0,2)??[];
+    const complete=criteria?.criteria.find(entry=>entry.complete===true);
+    if(complete) highlights.push(complete);
+    for(const entry of highlights) {
+        const line=element(list,"div");
+        const state=criteria.complete===true?"Complete":legacyStatus(entry.complete);
+        element(line,"span",entry.name??`Criterion ${entry.index}`);
+        element(line,"strong",state,"result-"+state.toLowerCase());
+    }
+    if(!highlights.length) element(list,"p",criteria?legacyStatus(criteria.complete):"Dungeon milestones unknown");
+    linkTo(milestones,legacy.observedAt?"Account details · observed "+shownTime(legacy.observedAt):"Account details · import unknown","legacy");
+    const comparison=element(grid,"details","","brief-wide");
+    element(comparison,"summary","Compare activities");
+    nextComparison(comparison);
+}
+
+function comparisonSettings(parent,row) {
+    if(!row) return;
+    const box=element(parent,"details"); element(box,"summary","Optional measured comparison inputs · "+row.name);
+    const saved=briefingProfile(row).comparison??{};
+    const field=(label,value,type="text")=>{
+        const input=element(element(box,"label",label),"input");input.type=type;input.value=value??"";
+        if(type==="number"){input.min="1";input.max="10000000";}
+        else input.maxLength=100;
+        return input;
+    };
+    const parseRange=(input)=>{
+        const text=input.value.trim();if(!text) return undefined;
+        if(!/^\d{1,8}(?:\s*[-–]\s*\d{1,8})?$/.test(text)) throw Error("Enter a whole number or a range such as 20–35.");
+        const [low,high=low]=text.split(/\s*[-–]\s*/).map(Number);
+        if(low>high||high>10000000) throw Error("The range must be ordered and within bounds.");
+        return [low,high];
+    };
+    const xp=field("Observed kill XP per hour or range",saved.killXPPerHour?.join("–"));
+    const dungeon=select(box,"Dungeon for observed timing",[...briefingModel.bands.keys()].map(name=>[name,name]),fillDungeon);
+    const run=field("Run minutes or range");
+    const route=select(box,"Entry and queue evidence",[["unknown","Entry and queue unknown"],["entry","Entry confirmed; queue/travel excluded"],
+        ["all","Entry confirmed; queue/travel included"],["unavailable","Unavailable"]],()=>{});
+    function fillDungeon(name){
+        const data=saved.dungeons?.[name];run.value=data?.minutes?.join("–")??"";
+        route.value=data?.access==="confirmed"?(data.includesQueue?"all":"entry"):(data?.access??"unknown");
+    }
+    dungeon.value=Object.keys(saved.dungeons??{})[0]??dungeon.value;fillDungeon(dungeon.value);
+    const skill=field("Observed crafting target skill",saved.crafting?.skill,"number");
+    const profession=select(box,"Crafting profession",[["","No manual comparison"],...(row.professions??[]).map(p=>[p.name,p.name])],()=>{});
+    profession.value=saved.crafting?.profession??"";
+    const craftTime=field("Estimated crafting minutes or range",saved.crafting?.minutes?.join("–"));
+    const rep=field("Reputation target",saved.reputation?.label);
+    const remaining=field("Reputation remaining",saved.reputation?.remaining,"number");
+    const repTime=field("Measured or estimated minutes to reputation target",saved.reputation?.minutes?.join("–"));
+    action(box,"Save comparison inputs",async()=>{
+        const comparison={...saved,dungeons:{...saved.dungeons}}; const kills=parseRange(xp);const duration=parseRange(run);
+        if(kills) comparison.killXPPerHour=kills;else delete comparison.killXPPerHour;
+        if(duration||route.value!=="unknown") comparison.dungeons[dungeon.value]={...(duration?{minutes:duration}:{}),
+            ...(route.value==="unavailable"?{access:"unavailable"}:route.value!=="unknown"?{access:"confirmed",includesQueue:route.value==="all"}:{})};
+        else delete comparison.dungeons[dungeon.value];
+        if(profession.value&&Number.isSafeInteger(skill.valueAsNumber)&&skill.valueAsNumber>0&&skill.valueAsNumber<=1000) {
+            const minutes=parseRange(craftTime); comparison.crafting={label:`Reach ${skill.value} ${profession.value}`,profession:profession.value,
+                skill:skill.valueAsNumber,complete:false,...(minutes?{minutes}:{})};
+        } else delete comparison.crafting;
+        if(rep.value.trim()&&Number.isSafeInteger(remaining.valueAsNumber)&&remaining.valueAsNumber>0&&remaining.valueAsNumber<=10000000) {
+            const minutes=parseRange(repTime);comparison.reputation={label:rep.value.trim(),remaining:remaining.valueAsNumber,complete:false,...(minutes?{minutes}:{})};
+        } else delete comparison.reputation;
+        profile().comparison=comparison;await save();element(box,"p","Comparison inputs saved.");
+    });
+}

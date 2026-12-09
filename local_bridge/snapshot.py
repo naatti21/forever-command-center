@@ -213,6 +213,17 @@ def _character(key, row):
         record["talents"] = _talents(row["talents"])
     if "legacy" in row:
         record["legacy"] = _legacy_observation(row["legacy"])
+    if "quests" in row:
+        source = [] if row["quests"] == {} else row["quests"]
+        if not isinstance(source,list) or len(source)>200:
+            raise SnapshotError("Invalid quest observations.")
+        seen = set()
+        for quest in source:
+            if (not isinstance(quest,dict) or set(quest)-{"id","ready"} or not _integer(quest.get("id"))
+                    or quest["id"] in seen or ("ready" in quest and type(quest["ready"]) is not bool)):
+                raise SnapshotError("Invalid quest observation.")
+            seen.add(quest["id"])
+        record["quests"] = source
     return record
 
 
@@ -300,7 +311,7 @@ class SnapshotStore:
 
             if self.on_observation:
                 try:
-                    self.on_observation(payload["characters"], parsed.get("sessionProgress", {}), parsed.get("quickNotes", {}))
+                    self.on_observation(payload["characters"])
                 except OSError:
                     self._set_issue("storage")
                     return

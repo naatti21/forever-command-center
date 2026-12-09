@@ -1,4 +1,20 @@
-# FCC Anywhere validation
+# FCC v0.5 – testiraportti
+
+Suunnittelun tarkistuspiste ja A-suunnan varmennus 8.12.2026.
+
+| Tarkistus | Tulos |
+| --- | --- |
+| Python | 49 testiä läpäisty. Bridge, SQLite, snapshots, rajapinnat, tutkimuspaketin lähde ja Legacy-laskuri. |
+| Lua 5.1 | Addon snapshot, Research, Legacy capture sekä Advisor-paketin validointi ja tuonti läpäisty synteettisellä paketilla. |
+| Node | Briefing-mallin ja FLB-viennin testit läpäisty. Mukana puuttuva rank, havaittu nolla ja tunnistamaton positiivinen rank sekä mitatun rested XP:n erillinen käsittely. |
+| Chromium | Desktop- ja 390 px -näkymät, puhelimen hahmorivin avaus, alavalikko ja ensimmäinen sisältöotsikko, varusteslotit ja kuvakkeet, talenttivalinta, PWA:n päivitys vanhan välilehden ollessa auki, offline-uudelleenlataus, vanhojen session-draftien arkistointi, Legacy-tilat, Mission 007 ja FLB-vienti synteettisellä datalla. |
+| Asennettu FCC | Paikallisen ja yksityisen Bridge-osoitteen App-, worker- ja tutkimustiedostot tarkistettu. Havaittu selaimeen jäänyt v0.4 Next Session -välimuisti. v0.5-korjaus testattu erillisessä ympäristössä. |
+| Luonnokset | Kahden suunnan näkymät renderöity. Item-haku, lähteeseen valinta, talentit ja addonin näkymän vaihto sekä avaus ja sulku tarkistettu selaimessa. |
+| Live WoW ja puhelin | Asennettujen addon-tiedostojen ja yksityisen mobiilileveyden näkymän tarkistus tehty. Pelipaneelin kuva, asennettu PWA oikealla puhelimella, FLB:n live-tuonti ja alueellinen Mission 007 -varmennus ovat auki. |
+
+Testit käyttivät erillistä synteettistä Lua-tiedostoa ja SQLite-tietokantaa. Auditointi luki asennetun sovelluksen näkymät. Peliä ei avattu tässä vaiheessa. Tutkimusnäyttö luettiin olemassa olevista tuloksista.
+
+## v0.4:n aiempi varmennus
 
 The historical v0.1–v0.3 test records remain available at the base revision. [Base validation record](https://github.com/naatti21/forever-command-center/blob/7ea0dfc2393a23d58ebe2f0bbc593be3a53adc16/TEST_REPORT.md)
 
