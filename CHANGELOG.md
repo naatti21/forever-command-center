@@ -2,6 +2,9 @@
 
 ## Usability pass — 2026-12-09
 
+- Legacy dungeon suggestions now cover every challenge with dungeon criteria, not only Shadowfang Keep and Novice Spelunker. One shared catalog (`research/legacy-dungeons.json`) holds 26 dungeons and wings and feeds both the app and the addon.
+- Home lists the Legacy dungeons the selected character can run now. If it can run none, Home names the next one and the level it opens at. The Legacy page adds a *Dungeons to run now* summary for the whole roster.
+- Level ranges can be adjusted, or added for unknown dungeons, directly on the Legacy page. Open challenge groups stay open.
 - Includes the corrected Legacy tracker and planner (handoff/legacy-v0.4-corrected).
 - New Home page. Before any character is connected, it shows a three-step getting-started checklist and links to research that works offline. With a character, it shows level progress, how old the snapshot is, suggested next steps (Add to goals / Later / Dismiss), current goals and shortcuts.
 - The header shows game-data health as a coloured dot and one plain-language line, for example "Game data up to date · 2 characters · read just now", instead of internal Bridge states. Research and Bridge details moved to Settings → About this data.

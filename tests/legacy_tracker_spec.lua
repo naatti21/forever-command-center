@@ -43,4 +43,23 @@ staged=true
 assert(ns.observeLegacy(100).allocations==nil, "staged edits must never be treated as committed")
 C_GameRules=nil
 assert(ns.observeLegacy(101).hardcore==nil, "missing ruleset must stay unknown")
+
+-- Dungeon suggestions use one catalog for every challenge, not only Novice Spelunker.
+local function names(rows) local t={} for _,r in ipairs(rows) do t[#t+1]=r.name end return table.concat(t,",") end
+local adept={id=99001,name="Adept Spelunker",complete=false,criteria={
+    {index=1,name="Gnomeregan",complete=false},
+    {index=2,name="Stormwind Stockade",complete=false},
+    {index=3,name="Razorfen Kraul",complete=true},
+    {index=4,name="Blackfathom Deeps"},
+    {index=5,name="Zul\226\128\153Farrak",complete=false},
+    {index=6,name="An Unknown Crypt",complete=false}}}
+assert(names(ns.legacyDungeonSuggestions({level=30,legacy={challenges={adept}}}))=="Gnomeregan,The Stockade",
+    "in-band missing criteria from any challenge, matched through aliases")
+assert(names(ns.legacyDungeonSuggestions({level=45,legacy={challenges={adept}}}))=="Zul'Farrak",
+    "typographic apostrophes match")
+assert(names(ns.legacyDungeonSuggestions({level=20,legacy={challenges={adept}}}))=="", "outside every band")
+adept.complete=true
+assert(#ns.legacyDungeonSuggestions({level=30,legacy={challenges={adept}}})==0, "finished challenges suggest nothing")
+assert(ns.legacyDungeonFor({name="The Deadmines"}).low==17 and ns.legacyDungeonFor({name="deadmines"}).low==17)
+assert(ns.legacyDungeonFor({name="Somewhere",assetID=4275}).name=="Shadowfang Keep")
 print("Legacy capture: game API criteria, missing vs unknown, allocation and staged changes passed.")

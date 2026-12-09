@@ -271,7 +271,24 @@ function overview() {
     element(view,"h3","Up next");
     const prefs=profile();
     const suggested=recommendations();
-    if(!suggested.length) element(view,"p","Nothing urgent from the research for this character. Plan your next play session or browse items to set new goals.","muted");
+    const source=legacySource(row), openDungeons=source?legacyOpenDungeons(source):[];
+    const legacyNow=openDungeons.filter(d=>legacyCandidates(source,d.low,d.high).includes(row));
+    if (legacyNow.length) {
+        const box=element(view,"article","","suggestion legacy-suggestion");
+        element(box,"h4","Legacy dungeons "+row.name+" can run now");
+        const ul=element(box,"ul","","legacy-now");
+        for (const d of legacyNow) {
+            const li=element(ul,"li");element(li,"strong",d.name);
+            li.append(" · level "+d.low+"–"+d.high+" · missing from "+[...new Set(d.challenges)].join(", "));
+        }
+        element(box,"p","Challenge credit is account-wide, so one run is enough on any character. Check the group finder before queueing.","fine-print");
+        linkTo(box,"See all Legacy challenges","legacy");
+    }
+    if (!legacyNow.length && openDungeons.length) {
+        const next=openDungeons.find(d=>d.low>row.level);
+        if (next) linkTo(element(view,"p","","muted"),"Next missing Legacy dungeon for "+row.name+": "+next.name+" from level "+next.low+".","legacy");
+    } else if (source===undefined && row.level<60) linkTo(element(view,"p","","muted"),"Log in with the FCC addon and /reload to import Legacy challenges and get dungeon suggestions.","legacy");
+    if(!suggested.length&&!legacyNow.length) element(view,"p","Nothing urgent from the research for this character. Plan your next play session or browse items to set new goals.","muted");
     for(const r of suggested) {
         const box=element(view,"article","","suggestion");element(box,"h4",r.label);element(box,"p",r.reason);
         element(box,"p",r.confidence+(r.limits?" · "+r.limits:""),"fine-print");
@@ -468,6 +485,7 @@ async function init() {
         get(base+"smart-bis.json"),get(base+"gear-universe.json"),get(base+"ENGINE_LOCK.json"),
         get("/research/manifest.json"),get("/research/research-pack.json"),get("/research/mission-003/leveling-paths.json"),
         get("/research/mission-002-talent-catalog.json")]);
+    workingAssets.set("legacyDungeons",await get("/research/legacy-dungeons.json").catch(()=>({dungeons:[]})));
     items=new Map(catalogue.items.map(i=>[i.id,i]));
     roadmap=await get(base+"dungeon-roadmap.json");
     workingAssets.set("talents",talents);

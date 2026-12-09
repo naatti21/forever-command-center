@@ -457,15 +457,71 @@ function searchPage() {
     if(!view.querySelector("a")) element(view,"p","No research matches.");
 }
 // Planning bands are not instance entry restrictions or criteria completion rules.
-const legacyDungeonBands = new Map([
-    ["Ragefire Chasm or Hall of Thanes", [13,18]],
-    ["Ruins of Lordaeron", [15,22]],
-    ["Wailing Caverns", [15,24]],
-    ["The Deadmines", [17,26]],
-    ["Shadowfang Keep", [20,30]],
-    ["Excavation Site: Wetlands", [24,29]],
-]);
-const legacyDungeonCriteriaByAsset = new Map([[4275,"Shadowfang Keep"]]);
+// Defaults come from research/legacy-dungeons.json; ranges the player adjusts are kept in ui.legacyBands.
+function dungeonKey(name) {
+    if (typeof name!=="string"||!name) return null;
+    return name.toLowerCase().replace(/[’']/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim().replace(/^the /,"");
+}
+function legacyCatalog() {
+    const byKey=new Map(), byAsset=new Map(), rows=[];
+    for (const base of workingAssets.get("legacyDungeons")?.dungeons??[]) {
+        const own=ui.legacyBands?.[dungeonKey(base.name)];
+        const row={...base,defaultSource:base.source,...(own?{low:own.low,high:own.high,source:"you"}:{})};
+        rows.push(row);
+        for (const name of [row.name,...(row.aliases??[])]) if(!byKey.has(dungeonKey(name))) byKey.set(dungeonKey(name),row);
+        for (const id of row.assetIDs??[]) byAsset.set(id,row);
+    }
+    for (const [key,own] of Object.entries(ui.legacyBands??{})) if(!byKey.has(key)) {
+        const row={name:own.name,low:own.low,high:own.high,source:"you"};rows.push(row);byKey.set(key,row);
+    }
+    return {rows,find:criterion=>byAsset.get(criterion?.assetID)??byKey.get(dungeonKey(criterion?.name))};
+}
+function setLegacyBand(name,low,high) {
+    ui.legacyBands??={};
+    if (low==null) delete ui.legacyBands[dungeonKey(name)];
+    else ui.legacyBands[dungeonKey(name)]={name,low,high};
+    persistUI();
+}
+const legacyChallengeTime=r=>r.legacy.challengeCapturedAt??r.legacy.capturedAt;
+// Latest challenge import that applies to the selected character's ruleset (Hardcore or not).
+function legacySource(selected) {
+    const knownRules=typeof selected?.legacy?.hardcore==="boolean";
+    return snapshots.filter(r=>r.legacy?.challenges?.length &&
+        (knownRules ? r.legacy.hardcore===selected.legacy.hardcore : selected ? r.id===selected.id : true))
+        .sort((a,b)=>legacyChallengeTime(b)-legacyChallengeTime(a))[0];
+}
+function legacyCandidates(source,low,high) {
+    return snapshots.filter(r=>r.level>=low && r.level<=high
+        && (typeof source?.legacy?.hardcore!=="boolean" ||
+            typeof r.legacy?.hardcore!=="boolean" || r.legacy.hardcore===source.legacy.hardcore));
+}
+// Confirmed missing dungeon criteria of unfinished challenges, with their planning band.
+function legacyOpenDungeons(source) {
+    const catalog=legacyCatalog(), found=new Map();
+    for (const challenge of source?.legacy?.challenges??[]) {
+        if (challenge.complete===true) continue;
+        for (const criterion of challenge.criteria??[]) {
+            const dungeon=catalog.find(criterion);
+            if (!dungeon || criterion.complete!==false) continue;
+            const entry=found.get(dungeon.name)??{...dungeon,challenges:[]};
+            entry.challenges.push(challenge.name);found.set(dungeon.name,entry);
+        }
+    }
+    return [...found.values()].sort((a,b)=>a.low-b.low||a.name.localeCompare(b.name));
+}
+function bandEditor(parent,name,band) {
+    const box=element(parent,"details","","band-editor");
+    element(box,"summary",band?"Adjust level range":"Set a level range to get suggestions");
+    const low=element(element(box,"label","From level"),"input"), high=element(element(box,"label","To level"),"input");
+    for (const input of [low,high]) {input.type="number";input.min="1";input.max="60";input.inputMode="numeric";}
+    low.value=band?.low??"";high.value=band?.high??"";
+    action(box,"Save range",()=>{
+        const l=Number(low.value),h=Number(high.value);
+        if(!Number.isInteger(l)||!Number.isInteger(h)||l<1||h>60||l>h) throw new Error("Enter whole levels from 1 to 60, lowest first.");
+        setLegacyBand(name,l,h);render();
+    });
+    if (band?.source==="you") action(box,"Use default",()=>{setLegacyBand(name,null);render();});
+}
 function legacyStatus(value) {
     return value===true?"Complete":value===false?"Missing":"Not observed";
 }
@@ -477,18 +533,33 @@ function legacyPage() {
     if (Number.isInteger(selected?.level) && selected.level>=1 && selected.level<=60) planner.set("level",selected.level);
     if (Number.isInteger(selected?.legacy?.pointBudget) && selected.legacy.pointBudget>=0) planner.set("points",selected.legacy.pointBudget);
     element(intro,"a","Open the Legacy simulation and planner").href="/legacy-planner"+(planner.size?"#"+planner:"");
-    const knownRules=typeof selected?.legacy?.hardcore==="boolean";
-    const challengeTime=r=>r.legacy.challengeCapturedAt??r.legacy.capturedAt;
-    const imports=snapshots.filter(r=>r.legacy?.challenges?.length &&
-        (knownRules ? r.legacy.hardcore===selected.legacy.hardcore : selected ? r.id===selected.id : true))
-        .sort((a,b)=>challengeTime(b)-challengeTime(a));
-    const source=imports[0];
+    const source=legacySource(selected), catalog=legacyCatalog();
+    const challengeTime=legacyChallengeTime;
     element(intro,"p",source?
         "Last challenge import: "+shownTime(challengeTime(source))+" · "+source.name+
             (source.legacy.hardcore===true?" · Hardcore":source.legacy.hardcore===false?" · Non-Hardcore":" · Ruleset not observed"):
         "No challenge import for this selection yet. Log in with the updated FCC addon, then /reload or log out and sync. Not observed is not the same as missing.");
     if (status?.status==="stale") {
         element(intro,"p","Showing saved observations. Game completions since the last import may be missing.");
+    }
+    if (source) {
+        const open=legacyOpenDungeons(source);
+        const ready=element(view,"article","","ready-now");
+        element(ready,"h3","Dungeons to run now");
+        const roster=[...snapshots].sort((a,b)=>Number(b.name===preferredMain)-Number(a.name===preferredMain)||b.level-a.level);
+        let any=false;
+        for (const row of roster) {
+            const fits=open.filter(d=>legacyCandidates(source,d.low,d.high).includes(row));
+            if (!fits.length) continue;
+            any=true;
+            const line=element(ready,"p");
+            element(line,"strong",row.name+" L"+row.level,"class-"+String(row.classFile??"").toLowerCase());
+            line.append(" · "+fits.map(d=>d.name).join(", "));
+        }
+        if (!any) element(ready,"p",open.length?"No character is in range of a missing dungeon right now.":"No confirmed missing dungeon criterion in this import.");
+        const soon=open.filter(d=>!legacyCandidates(source,d.low,d.high).length);
+        if (soon.length) element(ready,"p","Later: "+soon.map(d=>d.name+" ("+d.low+"–"+d.high+")").join(" · "),"muted");
+        element(ready,"p","Only criteria the game reports as missing are suggested. Levels are from each character's last save.","fine-print");
     }
     const allocations=element(view,"article");
     element(allocations,"h3","Current allocation"+(selected?" · "+selected.name:""));
@@ -497,22 +568,26 @@ function legacyPage() {
         const perks=selected.legacy.allocations.map(r=>(r.name??"Node #"+r.nodeID)+" "+r.rank+" ("+r.tree+")");
         element(allocations,"p",(perks.join(" · ")||"No points spent")+" · "+shownTime(selected.legacy.allocationCapturedAt??selected.legacy.capturedAt));
     }
+    let groupName="";
     function addCriterion(list, criterion, groupComplete) {
         const item=element(list,"li");
-        const name=legacyDungeonCriteriaByAsset.get(criterion.assetID)??criterion.name??"Criterion "+criterion.index;
-        const band=legacyDungeonBands.get(name);
+        const band=catalog.find(criterion);
+        const name=band?.assetIDs?.includes(criterion.assetID)?band.name:criterion.name??band?.name??"Criterion "+criterion.index;
         element(item,"strong",name);
         element(item,"span"," · "+legacyStatus(criterion.complete));
-        if (groupComplete===true || criterion.complete!==false || !band) return;
-        const [low,high]=band;
-        element(item,"p","Suggested level "+low+"–"+high);
-        const candidates=snapshots.filter(r=>r.level>=low && r.level<=high
-            && (typeof source?.legacy?.hardcore!=="boolean" ||
-                typeof r.legacy?.hardcore!=="boolean" || r.legacy.hardcore===source.legacy.hardcore));
+        if (groupComplete===true || criterion.complete!==false) return;
+        if (!band) {
+            if (criterion.name && /dungeon|spelunk/i.test(String(groupName))) bandEditor(item,criterion.name,null);
+            return;
+        }
+        const {low,high}=band;
+        element(item,"p","Suggested level "+low+"–"+high+(band.source==="you"?" (your range)":band.source==="classic"?" (Classic range, unverified)":""));
+        const candidates=legacyCandidates(source,low,high);
         if (!candidates.length) element(item,"p","No roster character observed in range.");
         else element(item,"p","In range from last logged levels: "+candidates.map(r=>
             r.name+" L"+r.level+" ("+shownTime(r.capturedAt)+
             (typeof r.legacy?.hardcore!=="boolean"||typeof source?.legacy?.hardcore!=="boolean"?", verify ruleset":"")+")").join(" · "));
+        bandEditor(item,band.name,band);
     }
     const challenges=source?.legacy.challenges??[];
     const pinned=challenges.find(c=>c.id===62031||c.id===64016||c.name==="Novice Spelunker");
@@ -520,8 +595,9 @@ function legacyPage() {
     element(dungeon,"h3",pinned?.name??"Novice Spelunker");
     element(dungeon,"p",legacyStatus(pinned?.complete)+" · +"+(pinned?.points??1)+" Legacy Point for the whole challenge, not per dungeon.");
     const list=element(dungeon,"ul");
+    groupName="Dungeons";
     if (pinned?.criteria?.length) for (const criterion of pinned.criteria) addCriterion(list,criterion,pinned.complete);
-    else for (const [name] of legacyDungeonBands) addCriterion(list,{name},pinned?.complete);
+    else for (const row of catalog.rows.filter(r=>r.defaultSource==="handoff")) addCriterion(list,{name:row.name},pinned?.complete);
     if (!challenges.length) return;
     const groups=new Map();
     for (const row of challenges) {
@@ -534,6 +610,12 @@ function legacyPage() {
         const details=element(view,"details");
         const completed=rows.filter(r=>r.complete===true).length;
         element(details,"summary",category+" · "+completed+"/"+rows.length+" confirmed");
+        details.open=Boolean(ui.legacyOpen?.includes(category));
+        details.ontoggle=()=>{
+            const open=new Set(ui.legacyOpen??[]);
+            if(details.open) open.add(category); else open.delete(category);
+            ui.legacyOpen=[...open];persistUI();
+        };
         const sorted=[...rows].sort((a,b)=>Number(a.complete===true)-Number(b.complete===true) || a.name.localeCompare(b.name));
         for (const challenge of sorted) {
             const row=element(details,"article");
@@ -542,6 +624,7 @@ function legacyPage() {
                 (challenge.earnedHere===true?" · Earned on "+source.name:""));
             if (challenge.criteria?.length) {
                 const criteria=element(row,"ul");
+                groupName=category+" "+challenge.name;
                 for (const criterion of challenge.criteria) addCriterion(criteria,criterion,challenge.complete);
             }
         }

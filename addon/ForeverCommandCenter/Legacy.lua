@@ -108,27 +108,67 @@ local function allocations(traits, ids)
     end
     return result
 end
-local dungeonBands = {
-    ["Ragefire Chasm or Hall of Thanes"] = {13,18},
-    ["Ruins of Lordaeron"] = {15,22},
-    ["Wailing Caverns"] = {15,24},
-    ["The Deadmines"] = {17,26},
-    ["Shadowfang Keep"] = {20,30},
-    ["Excavation Site: Wetlands"] = {24,29},
+-- BEGIN GENERATED legacy-dungeons (tools/build_anywhere.py from research/legacy-dungeons.json)
+ns.legacyDungeonData = {
+    {name="Ragefire Chasm or Hall of Thanes", low=13, high=18, aliases={"Ragefire Chasm","Hall of Thanes"}},
+    {name="Ruins of Lordaeron", low=15, high=22},
+    {name="Wailing Caverns", low=15, high=24},
+    {name="The Deadmines", low=17, high=26, aliases={"Deadmines"}},
+    {name="Shadowfang Keep", low=20, high=30, assetIDs={4275}},
+    {name="Excavation Site: Wetlands", low=24, high=29},
+    {name="Blackfathom Deeps", low=24, high=32},
+    {name="The Stockade", low=24, high=32, aliases={"Stormwind Stockade","The Stormwind Stockade"}},
+    {name="Gnomeregan", low=29, high=38},
+    {name="Razorfen Kraul", low=29, high=38},
+    {name="Scarlet Monastery", low=26, high=45},
+    {name="Scarlet Monastery: Graveyard", low=26, high=36, aliases={"Graveyard"}},
+    {name="Scarlet Monastery: Library", low=29, high=39, aliases={"Library"}},
+    {name="Scarlet Monastery: Armory", low=32, high=42, aliases={"Armory"}},
+    {name="Scarlet Monastery: Cathedral", low=35, high=45, aliases={"Cathedral"}},
+    {name="Razorfen Downs", low=37, high=46},
+    {name="Uldaman", low=41, high=51},
+    {name="Zul'Farrak", low=44, high=54},
+    {name="Maraudon", low=46, high=55},
+    {name="Sunken Temple", low=50, high=60, aliases={"Temple of Atal'Hakkar","The Temple of Atal'Hakkar"}},
+    {name="Blackrock Depths", low=52, high=60},
+    {name="Lower Blackrock Spire", low=55, high=60, aliases={"Blackrock Spire"}},
+    {name="Upper Blackrock Spire", low=58, high=60},
+    {name="Dire Maul", low=55, high=60, aliases={"Dire Maul East","Dire Maul West","Dire Maul North"}},
+    {name="Scholomance", low=58, high=60},
+    {name="Stratholme", low=58, high=60},
 }
--- Stable asset aliases are for matching localized criteria, not eligibility.
-local dungeonCriteriaByAsset = {[4275]="Shadowfang Keep"}
+-- END GENERATED legacy-dungeons
+-- Names are compared without case, punctuation or a leading "The".
+local function dungeonKey(name)
+    if not label(name) then return end
+    local key = name:lower():gsub("\226\128\153", ""):gsub("'", ""):gsub("[^%w]+", " "):gsub("^%s+", ""):gsub("%s+$", "")
+    return (key:gsub("^the ", ""))
+end
+local dungeonsByKey, dungeonsByAsset = {}, {}
+for _,row in ipairs(ns.legacyDungeonData or {}) do
+    for _,name in ipairs({row.name, unpack(row.aliases or {})}) do
+        local key = dungeonKey(name)
+        if key and not dungeonsByKey[key] then dungeonsByKey[key] = row end
+    end
+    -- Stable asset aliases are for matching localized criteria, not eligibility.
+    for _,id in ipairs(row.assetIDs or {}) do dungeonsByAsset[id] = row end
+end
+function ns.legacyDungeonFor(criterion)
+    if type(criterion) ~= "table" then return end
+    return dungeonsByAsset[criterion.assetID] or dungeonsByKey[dungeonKey(criterion.name)]
+end
+-- Every confirmed missing dungeon criterion of an unfinished challenge whose planning band
+-- contains the character's level. The same rule applies to the main and every alt.
 function ns.legacyDungeonSuggestions(snapshot)
     local result = {}
     local level = snapshot and snapshot.level
     if not number(level, 1, 60) then return result end
     for _,challenge in ipairs(snapshot.legacy and snapshot.legacy.challenges or {}) do
-        if challenge.complete ~= true and (challenge.id==62031 or challenge.id==64016) then
+        if challenge.complete ~= true then
             for _,criterion in ipairs(challenge.criteria or {}) do
-                local name = dungeonCriteriaByAsset[criterion.assetID] or criterion.name
-                local band = dungeonBands[name]
-                if band and criterion.complete==false and level>=band[1] and level<=band[2] then
-                    result[#result+1]={name=name, low=band[1], high=band[2], challenge=challenge.name}
+                local dungeon = ns.legacyDungeonFor(criterion)
+                if dungeon and criterion.complete==false and level>=dungeon.low and level<=dungeon.high then
+                    result[#result+1]={name=dungeon.name, low=dungeon.low, high=dungeon.high, challenge=challenge.name}
                 end
             end
         end

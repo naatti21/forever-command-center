@@ -17,7 +17,10 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
             challenges={{id=62031,name="Novice Spelunker",category="Dungeons",complete=false,points=1,
             criteria={{index=1,name="Shadowfang Keep",assetID=4275,complete=false},
                       {index=2,name="Wailing Caverns"},
-                      {index=3,name="The Deadmines",complete=true}}}}}},
+                      {index=3,name="The Deadmines",complete=true}}},
+            {id=99001,name="Adept Spelunker",category="Dungeons",complete=false,points=1,
+            criteria={{index=1,name="Blackfathom Deeps",complete=false},
+                      {index=2,name="Crypt of Testing",complete=false}}}}}},
         ["name:4:VesiKirnu"]={firstName="Vesi",surname="Kirnu",name="Vesi Kirnu",classFile="MAGE",level=22,capturedAt=${now},
             legacy={capturedAt=${now},hardcore=false}},
         ["name:4:HardOnly"]={firstName="Hard",surname="Only",name="Hard Only",classFile="ROGUE",level=25,capturedAt=${now},
@@ -49,6 +52,31 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
             await page.getByText(/Last challenge import:/).waitFor();
             assert.equal(await page.getByRole("link",{name:/Legacy simulation/}).getAttribute("href"),"/legacy-planner#level=27&points=3");
             assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+            if(width===1200) {
+                // Any confirmed missing dungeon criterion is suggested to in-band characters, not only Shadowfang Keep.
+                const ready=page.locator(".ready-now");
+                assert.match(await ready.textContent(),/Vanu Naatti L27 · Shadowfang Keep, Blackfathom Deeps/);
+                assert.match(await ready.textContent(),/Vesi Kirnu L22 · Shadowfang Keep/);
+                assert.doesNotMatch(await ready.textContent(),/Vesi Kirnu L22 · [^\n]*Blackfathom/);
+                await page.locator("#character").selectOption({label:"Vanu Naatti"});
+                await page.goto(url+"/#command");
+                const now=page.locator(".legacy-now");
+                await now.getByText("Blackfathom Deeps",{exact:true}).waitFor();
+                assert.match(await now.textContent(),/Shadowfang Keep · level 20–30 · missing from Novice Spelunker/);
+                await page.goto(url+"/#legacy");
+                await page.getByText(/^Dungeons · 0\/1 confirmed/).click();
+                const crypt=page.getByRole("listitem").filter({hasText:"Crypt of Testing"});
+                await crypt.getByText("Set a level range to get suggestions").click();
+                await crypt.getByLabel("From level").fill("25");
+                await crypt.getByLabel("To level").fill("28");
+                await crypt.getByRole("button",{name:"Save range"}).click();
+                await page.locator(".ready-now").getByText(/Vanu Naatti L27 · .*Crypt of Testing/).waitFor();
+                const bfd=page.getByRole("listitem").filter({hasText:"Blackfathom Deeps"});
+                await bfd.getByText("Adjust level range").click();
+                await bfd.getByLabel("From level").fill("30");
+                await bfd.getByRole("button",{name:"Save range"}).click();
+                await page.locator(".ready-now").getByText(/Later: Blackfathom Deeps \(30–32\)/).waitFor();
+            }
             await page.locator("#character").selectOption({label:"Hard Only"});
             await page.getByText(/No challenge import for this selection/).waitFor();
             assert.match(await sfk.textContent(),/Not observed/);

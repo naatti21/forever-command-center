@@ -13,7 +13,7 @@ from pathlib import Path
 
 _DASHBOARD = Path(__file__).with_name("dashboard")
 _RESEARCH = _DASHBOARD.parents[1] / "research"
-_RESEARCH_FILES = frozenset(json.loads((_RESEARCH / "manifest.json").read_text())["files"]) | {"manifest.json", "research-pack.json", "mission-007/candidate.json"}
+_RESEARCH_FILES = frozenset(json.loads((_RESEARCH / "manifest.json").read_text())["files"]) | {"manifest.json", "research-pack.json", "mission-007/candidate.json", "legacy-dungeons.json"}
 _ASSETS = {
     "/anywhere.js": ("anywhere.js", "text/javascript; charset=utf-8"),
     "/sw.js": ("sw.js", "text/javascript; charset=utf-8"),

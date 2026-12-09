@@ -147,3 +147,13 @@ a.shortcut:hover{border-color:var(--gold);color:var(--text)}
 #view>label:not(.check){display:grid;max-width:32rem;margin:.6rem 0}
 #view>label:not(.check)>input,#view>label:not(.check)>select{width:100%}
 #view>button,#view>.controls>button{margin:.25rem .35rem .35rem 0}
+
+/* Legacy */
+.ready-now{border-color:#5a4a2c}
+.ready-now p strong{margin-right:.15rem}
+.legacy-suggestion{border-left:3px solid var(--gold)}
+.band-editor{background:transparent;border-style:dashed;padding:.35rem .7rem;margin:.4rem 0}
+.band-editor summary{color:var(--muted);font-size:.88rem}
+.band-editor label{margin:.4rem .5rem .4rem 0}
+.band-editor input{width:6rem}
+.band-editor button{margin:.2rem .35rem .2rem 0}

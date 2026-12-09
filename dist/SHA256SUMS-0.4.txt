@@ -1,2 +1,2 @@
-a8220b9f4f6e4a7a6cf0e1f71b24a96eb3e0b61d8915381a80caae6147c517ad  FCC-Addon-0.4.0.zip
+fd91c1070d8c186a007c0660bc3f2fe350fb852ebe3b12caae747f0d7aaa3eb3  FCC-Addon-0.4.0.zip
 ac8d5858722bdca12f363a650cc46127dda61f05aff9fe4f671d08a0cf980df7  FCC-Research-Pack-2026.12.06.1-M007-Candidate.zip

@@ -1,0 +1,204 @@
+{
+ "schemaVersion": 1,
+ "purpose": "Planning level bands for suggesting missing Legacy dungeon criteria. Not entrance, queue or credit rules.",
+ "sources": {
+  "handoff": "FCC Legacy v0.4 handoff (Shadowfang Keep checked against the Forever Group Finder band; other initial ranges advisory).",
+  "classic": "Commonly used Classic Era recommended ranges. Not yet verified for Forever; adjust in the app if the game differs."
+ },
+ "dungeons": [
+  {
+   "name": "Ragefire Chasm or Hall of Thanes",
+   "low": 13,
+   "high": 18,
+   "source": "handoff",
+   "aliases": [
+    "Ragefire Chasm",
+    "Hall of Thanes"
+   ]
+  },
+  {
+   "name": "Ruins of Lordaeron",
+   "low": 15,
+   "high": 22,
+   "source": "handoff"
+  },
+  {
+   "name": "Wailing Caverns",
+   "low": 15,
+   "high": 24,
+   "source": "handoff"
+  },
+  {
+   "name": "The Deadmines",
+   "low": 17,
+   "high": 26,
+   "source": "handoff",
+   "aliases": [
+    "Deadmines"
+   ]
+  },
+  {
+   "name": "Shadowfang Keep",
+   "low": 20,
+   "high": 30,
+   "source": "handoff",
+   "assetIDs": [
+    4275
+   ]
+  },
+  {
+   "name": "Excavation Site: Wetlands",
+   "low": 24,
+   "high": 29,
+   "source": "handoff"
+  },
+  {
+   "name": "Blackfathom Deeps",
+   "low": 24,
+   "high": 32,
+   "source": "classic"
+  },
+  {
+   "name": "The Stockade",
+   "low": 24,
+   "high": 32,
+   "source": "classic",
+   "aliases": [
+    "Stormwind Stockade",
+    "The Stormwind Stockade"
+   ]
+  },
+  {
+   "name": "Gnomeregan",
+   "low": 29,
+   "high": 38,
+   "source": "classic"
+  },
+  {
+   "name": "Razorfen Kraul",
+   "low": 29,
+   "high": 38,
+   "source": "classic"
+  },
+  {
+   "name": "Scarlet Monastery",
+   "low": 26,
+   "high": 45,
+   "source": "classic"
+  },
+  {
+   "name": "Scarlet Monastery: Graveyard",
+   "low": 26,
+   "high": 36,
+   "source": "classic",
+   "aliases": [
+    "Graveyard"
+   ]
+  },
+  {
+   "name": "Scarlet Monastery: Library",
+   "low": 29,
+   "high": 39,
+   "source": "classic",
+   "aliases": [
+    "Library"
+   ]
+  },
+  {
+   "name": "Scarlet Monastery: Armory",
+   "low": 32,
+   "high": 42,
+   "source": "classic",
+   "aliases": [
+    "Armory"
+   ]
+  },
+  {
+   "name": "Scarlet Monastery: Cathedral",
+   "low": 35,
+   "high": 45,
+   "source": "classic",
+   "aliases": [
+    "Cathedral"
+   ]
+  },
+  {
+   "name": "Razorfen Downs",
+   "low": 37,
+   "high": 46,
+   "source": "classic"
+  },
+  {
+   "name": "Uldaman",
+   "low": 41,
+   "high": 51,
+   "source": "classic"
+  },
+  {
+   "name": "Zul'Farrak",
+   "low": 44,
+   "high": 54,
+   "source": "classic"
+  },
+  {
+   "name": "Maraudon",
+   "low": 46,
+   "high": 55,
+   "source": "classic"
+  },
+  {
+   "name": "Sunken Temple",
+   "low": 50,
+   "high": 60,
+   "source": "classic",
+   "aliases": [
+    "Temple of Atal'Hakkar",
+    "The Temple of Atal'Hakkar"
+   ]
+  },
+  {
+   "name": "Blackrock Depths",
+   "low": 52,
+   "high": 60,
+   "source": "classic"
+  },
+  {
+   "name": "Lower Blackrock Spire",
+   "low": 55,
+   "high": 60,
+   "source": "classic",
+   "aliases": [
+    "Blackrock Spire"
+   ]
+  },
+  {
+   "name": "Upper Blackrock Spire",
+   "low": 58,
+   "high": 60,
+   "source": "classic"
+  },
+  {
+   "name": "Dire Maul",
+   "low": 55,
+   "high": 60,
+   "source": "classic",
+   "aliases": [
+    "Dire Maul East",
+    "Dire Maul West",
+    "Dire Maul North"
+   ]
+  },
+  {
+   "name": "Scholomance",
+   "low": 58,
+   "high": 60,
+   "source": "classic"
+  },
+  {
+   "name": "Stratholme",
+   "low": 58,
+   "high": 60,
+   "source": "classic"
+  }
+ ]
+}

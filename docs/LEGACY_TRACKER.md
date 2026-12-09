@@ -11,6 +11,20 @@ planned alts. The dungeon ranges are planning suggestions, not rules for
 earning criterion credit. A confirmed missing criterion uses the same level-band
 and ruleset checks for the main and all alts, with no character-specific exceptions.
 
+## Dungeon suggestions
+
+Suggestions cover every unfinished challenge, not only Novice Spelunker. A criterion is suggested
+when the game reports it as missing (`complete=false`) and its dungeon's planning band contains the
+character's last saved level. Not observed criteria are never suggested.
+
+Bands live in one catalog, `research/legacy-dungeons.json`, which the app loads directly.
+`tools/build_anywhere.py` copies it into the generated block in `addon/ForeverCommandCenter/Legacy.lua`,
+and `tests/test_legacy_dungeons.py` fails if the copies drift apart. Each band has a source.
+`handoff` bands came with the Legacy handoff. `classic` bands are common Classic Era ranges that
+have not been verified for Forever. Names match without case, punctuation or a leading "The", with
+aliases such as *Stormwind Stockade*. Players can adjust a band, or add one for an unknown dungeon, on
+the Legacy page. These overrides are stored per browser and do not reach the addon.
+
 The in-game **Legacy** tab or `/fcc legacy` offers a searchable challenge list
 and recommends confirmed missing, level-appropriate Novice Spelunker criteria.
 

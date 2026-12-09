@@ -30,7 +30,7 @@ Repeat for each alt you want to track. The dot in the top-left corner tells you 
 - **Home** shows the selected character, what the research suggests next, your goals and shortcuts.
 - **Next Session** lets you pick an objective and a few tasks. Copy the session into the game with `/fcc session import`, tick tasks off with `/fcc session` while you play, then `/reload` to bring your ticks and notes back.
 - **Roster** compares all characters at a glance: level, rested XP and professions.
-- **Legacy** lists account challenges that are still missing and which of your characters can still do them.
+- **Legacy** tracks account challenges. When the game reports a dungeon criterion as missing, FCC suggests it to every character whose level is in that dungeon's range, both on Home and under *Dungeons to run now*. If a range looks wrong for Forever, open the dungeon under Legacy and use *Adjust level range*. Dungeons FCC doesn't know yet get a *Set a level range* button.
 - **Item Library**, **Dungeons** and **Research** work even before any character is connected. Press **/** anywhere to search.
 
 On a phone, the five most-used pages sit in the bar at the bottom. **More** opens everything else.
