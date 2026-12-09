@@ -1,0 +1,70 @@
+name: Simulation watch
+
+# Every night: download the newest wowsimcli, re-run the research Cat/Bear builds
+# against their nearest rivals and compare with research/sim-watch/baseline.json.
+# When a recommendation may be out of date, the "Simulation watch" issue is opened
+# or updated. Run it by hand with "accept" to store the current results as baseline.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      accept:
+        description: Store these results as the new baseline
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sim-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the watch on the newest wowsimcli
+        run: |
+          extra=""
+          if [ "${{ inputs.accept }}" = "true" ]; then extra="--accept"; fi
+          python -m local_bridge.simulation.watch --data "$RUNNER_TEMP/fcc-watch" --out watch-report.json $extra | tee watch-summary.md
+          cat watch-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watch-report
+          path: watch-report.json
+      - name: Store the new baseline
+        if: inputs.accept == true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/sim-watch/baseline.json
+          git diff --cached --quiet || git commit -m "Accept simulation watch baseline ($(python -c "import json;print(json.load(open('watch-report.json'))['engine'])"))"
+          git push
+      - name: Open or update the watch issue
+        if: inputs.accept != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          attention=$(python -c "import json;print(str(json.load(open('watch-report.json'))['attention']).lower())")
+          if [ "$attention" != "true" ]; then exit 0; fi
+          body="$(cat watch-summary.md)
+
+          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          When the new numbers are right, run this workflow by hand with **accept** to make them the baseline."
+          number=$(gh api "repos/${{ github.repository }}/issues?state=open&labels=sim-watch" --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh api "repos/${{ github.repository }}/issues/$number/comments" -f body="$body" > /dev/null
+          else
+            gh api "repos/${{ github.repository }}/issues" -f title="Simulation watch: recommendations may be out of date" \
+              -f body="$body" -f "labels[]=sim-watch" > /dev/null
+          fi

@@ -4,6 +4,9 @@
 
 - Combines the Command Desk 0.5.0 build from the player's PC (Character Briefing, FLB export, item icons, retired session workflow) with desktop simulation.
 - New **Simulation** page: installs the official WoWSims Forever `wowsimcli`, then checks one talent build, compares up to six builds on shared seeds, or searches talents and APL start thresholds together on observed or reference gear. Bear searches keep DTPS no worse than the starting build. Endpoints answer only on the PC itself.
+- One version number in `VERSION`; pushing a `v*` tag runs the tests and publishes the app and addon pack as a GitHub Release.
+- Nightly **Simulation watch** workflow downloads the newest `wowsimcli`, re-runs the research Cat/Bear builds against their nearest talent rivals on shared seeds and opens a `sim-watch` issue when a recommendation may be out of date.
+- Simulated talents show as trees; `/fcc sim` imports a simulated build (talents and start thresholds) into the addon.
 - Addon 0.5.1: hover help on the tabs, header buttons and minimap button, the active tab is highlighted, and `/fcc help` lists the commands. Legacy dungeon suggestions for every challenge come from `research/legacy-dungeons.json`.
 
 ## v0.4 Character Briefing
