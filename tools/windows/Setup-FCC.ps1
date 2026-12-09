@@ -1,7 +1,8 @@
 $ErrorActionPreference = 'Stop'
 $source = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $base = Join-Path $env:LOCALAPPDATA 'FCC'
-$app = Join-Path $base 'Apps\Anywhere-0.4.0'
+$version = (Get-Content -LiteralPath (Join-Path $source 'VERSION') -Raw).Trim()
+$app = Join-Path $base ('Apps\Anywhere-' + $version)
 $address = 'http://127.0.0.1:8765'
 $privateConfig = Join-Path $base 'private-access.json'
 

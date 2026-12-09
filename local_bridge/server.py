@@ -1,5 +1,7 @@
 """Loopback-only dashboard and JSON endpoints for the local bridge."""
 
+from . import __version__
+
 import json
 import os
 import sqlite3
@@ -49,7 +51,7 @@ class _BridgeServer(ThreadingHTTPServer):
 
 
 class _RequestHandler(BaseHTTPRequestHandler):
-    server_version = "FCCBridge/0.5"
+    server_version = "FCCBridge/" + __version__
     sys_version = ""
 
     def _request_origin(self):

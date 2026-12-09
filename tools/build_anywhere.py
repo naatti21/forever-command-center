@@ -6,6 +6,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = (ROOT/"VERSION").read_text(encoding="utf-8").strip()
 
 
 def pack(name, source):
@@ -34,7 +35,7 @@ def refresh_cache_version():
     digest=hashlib.sha256(template.encode())
     for path in paths:
         digest.update(hashlib.sha256(path.read_bytes()).digest())
-    worker.write_text(template.replace("<CACHE_VERSION>","fcc-anywhere-0.5.0-"+digest.hexdigest()[:16]),encoding="utf-8")
+    worker.write_text(template.replace("<CACHE_VERSION>","fcc-anywhere-"+VERSION+"-"+digest.hexdigest()[:16]),encoding="utf-8")
 
 
 LEGACY_BEGIN="-- BEGIN GENERATED legacy-dungeons (tools/build_anywhere.py from research/legacy-dungeons.json)\n"
@@ -93,10 +94,10 @@ def main():
     lines.extend(["    },","}",""])
     (pack_dir/"Mission007Candidate.lua").write_text("\n".join(lines),encoding="utf-8")
     outputs={
-        "FCC-Addon-0.5.1.zip":ROOT/"addon/ForeverCommandCenter",
+        f"FCC-Addon-{VERSION}.zip":ROOT/"addon/ForeverCommandCenter",
         f'FCC-Research-Pack-{candidate["packVersion"]}.zip':pack_dir,
     }
-    (ROOT/"dist/SHA256SUMS-0.5.txt").write_text("".join(
+    (ROOT/f"dist/SHA256SUMS-{VERSION}.txt").write_text("".join(
         f"{pack(name,source)}  {name}\n" for name,source in outputs.items()))
 
 

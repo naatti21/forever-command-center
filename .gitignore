@@ -10,3 +10,4 @@ FCCDB.lua
 /exports/
 *.local.json
 __pycache__/
+release/

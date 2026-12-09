@@ -76,7 +76,7 @@ def main(argv=None):
             try:
                 response=opener.open(url+"/api/v1/sync",timeout=1)
                 with response:
-                    if response.headers.get("Server","").startswith("FCCBridge/0.4"):
+                    if response.headers.get("Server","").startswith("FCCBridge/"):
                         webbrowser.open(url+"/connected")
                         return 0
             except OSError:
