@@ -1,5 +1,14 @@
 # Changelog
 
+## Usability pass — 2026-12-09
+
+- Includes the corrected Legacy tracker and planner (handoff/legacy-v0.4-corrected).
+- New Home page. Before any character is connected, it shows a three-step getting-started checklist and links to research that works offline. With a character, it shows level progress, how old the snapshot is, suggested next steps (Add to goals / Later / Dismiss), current goals and shortcuts.
+- The header shows game-data health as a coloured dot and one plain-language line, for example "Game data up to date · 2 characters · read just now", instead of internal Bridge states. Research and Bridge details moved to Settings → About this data.
+- The sidebar is grouped into Play, Character, Explore and Tools. On phones, a bottom bar holds Home, Session, Roster and Items, and More opens everything else. This replaces the sideways-scrolling tab strip, which overflowed at 320 px.
+- Press / to search from anywhere. The Compact layout option moved into Settings. Added a skip link and visible focus styles.
+- New GETTING_STARTED.md for players, linked from the README.
+
 ## Research Intelligence 0.2.0 — 2026-12-05
 
 - FCC avaa oman ikkunan komennolla `/fcc` ja minimapin painikkeesta. Gear, Talents, Dungeons, Crafting ja Research toimivat myös Bridgen ollessa suljettuna.

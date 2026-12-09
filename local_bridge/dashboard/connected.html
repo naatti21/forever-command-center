@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101c2a">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/fcc-192.png">
@@ -12,20 +12,28 @@
   <script defer src="/unified.js"></script>
   <script defer src="/anywhere.js"></script>
 </head>
-<body><main>
+<body>
+<a class="skip-link" href="#view">Skip to content</a>
+<main>
 <header>
-  <div><h1>Forever Command Center</h1><p id="metadata" role="status">Loading research…</p>
-  <div class="sync-banner"><span id="anywhere-status" role="status">Checking synchronization</span>
-  <button id="sync-now" type="button">Sync now</button><span id="offline-install"></span></div></div>
-  <div class="controls"><label>Character<select id="character"></select></label>
-  <label>Research role<select id="role"><option value="cat">Cat</option><option value="bear">Bear</option></select></label>
-  <button id="compact" type="button" aria-pressed="false">Compact</button></div>
+  <div class="brand">
+    <h1>Forever Command Center</h1>
+    <p id="metadata" class="health" role="status" data-state="loading">Loading…</p>
+    <div class="sync-banner"><span id="anywhere-status" role="status">Checking synchronization</span>
+    <button id="sync-now" type="button" class="secondary">Sync now</button><span id="offline-install"></span></div>
+  </div>
+  <div class="controls">
+    <label>Character<select id="character"></select></label>
+    <label>Role<select id="role"><option value="cat">Cat</option><option value="bear">Bear</option></select></label>
+  </div>
 </header>
 <div class="shell">
 <nav id="tabs" aria-label="Command Center"></nav>
 <div class="work-area">
-  <form id="global-search" role="search"><label>Search research <input id="query" type="search" placeholder="Item, boss, quest, recipe or talent"></label><button>Search</button></form>
-  <div id="view"></div>
+  <form id="global-search" role="search"><label>Search research <input id="query" type="search" placeholder="Item, boss, quest, recipe or talent" autocomplete="off"></label><button>Search</button></form>
+  <div id="view" tabindex="-1"></div>
 </div>
 </div>
-</main></body></html>
+</main>
+<nav id="quickbar" aria-label="Quick navigation"></nav>
+</body></html>

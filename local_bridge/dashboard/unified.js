@@ -1,13 +1,22 @@
 "use strict";
 
 const sections = [
-    ["command","Command", overview], ["session","Next Session",sessionPageBridge], ["roster","Roster", rosterPage], ["equipment","Equipment", equipmentPage],
+    ["command","Home", overview], ["session","Next Session",sessionPageBridge], ["roster","Roster", rosterPage], ["equipment","Equipment", equipmentPage],
     ["talents","Talents", talentPage], ["items","Item Library", itemLibrary], ["dungeons","Dungeons", dungeonPage],
     ["professions","Professions", professionPage], ["legacy","Legacy", legacyPage], ["research","Research", researchPage],
     ["patch","Patch Intelligence", patchPage], ["exchange","Agent Exchange", integration], ["settings","Settings", settingsPage],
     ["search","Search", searchPage],
 ];
 const preferredMain = "Vanu Naatti";
+// Sidebar groups. Every section except search appears exactly once.
+const navGroups = [
+    ["Play", ["command","session","roster"]],
+    ["Character", ["equipment","talents","professions","legacy"]],
+    ["Explore", ["items","dungeons","research"]],
+    ["Tools", ["patch","exchange","settings"]],
+];
+// Phone bottom bar: the most frequent destinations plus a menu for everything else.
+const quickLinks = [["command","Home","⌂"],["session","Session","✓"],["roster","Roster","☰"],["items","Items","◆"]];
 const workingAssets = new Map();
 const packItems = () => workingAssets.get("packItems");
 const ui = loadLocal("fcc.unified.ui.v1", {});
@@ -381,6 +390,22 @@ async function patchPage() {
     for (const [mission,url] of Object.entries(pack.manifest.sources)) element(element(view,"p"),"a","Mission "+mission).href=url;
 }
 function settingsPage() {
+    const display=element(view,"article","","settings-block");
+    element(display,"h3","Display");
+    const compactLabel=element(display,"label","","check");
+    const compact=element(compactLabel,"input");compact.type="checkbox";compact.checked=Boolean(ui.compact);
+    compactLabel.append(" Compact layout (denser cards for small windows)");
+    compact.onchange=()=>{ui.compact=compact.checked;persistUI();applyCompact();};
+    element(display,"p","Keyboard: press / to search. Esc closes the phone menu.","muted");
+    const about=element(view,"article","","settings-block");
+    element(about,"h3","About this data");
+    const facts=element(about,"dl");
+    for(const [k,v] of [["Research pack",pack.manifest.version],["Research version",manifest.researchVersion],
+        ["Game build in research",lock.game_build],["Bridge status",status?.status??"unknown"],
+        ["Last Bridge read",status?.loadedAt?new Date(status.loadedAt).toLocaleString("en"):"Not yet"]]) {
+        element(facts,"dt",k);element(facts,"dd",String(v??"Unknown"));
+    }
+    element(view,"h3","Rested XP model");
     element(view,"p","The estimate is a historical hypothesis. Use rates measured for the relevant character and Legacy ranks when available.");
     for(const [key,label,placeholder] of [["inn","Rest-area fraction of level XP per hour","0.00625"],["outdoors","Outdoor fraction of level XP per hour","Unknown"],["cap","Pool cap in levels of XP","1.5"]]) {
         const field=element(element(view,"label",label),"input");field.type="number";field.min="0";field.step="any";field.placeholder=placeholder;
@@ -393,6 +418,7 @@ function settingsPage() {
             persistUI();
         };
     }
+    element(view,"h3","Data from older versions");
     const importBox=element(element(view,"label","Legacy browser migration JSON"),"textarea");
     action(view,"Verify and import migration JSON",async()=>{
         if(importBox.value.length>250000) throw new Error("Migration file exceeds the size limit.");
@@ -415,7 +441,7 @@ function settingsPage() {
         });
     }
     syncConflicts(view);
-    linkTo(view,"Agent Exchange and goals backup","exchange");
+    linkTo(element(view,"p"),"Agent Exchange and goals backup","exchange");
 }
 function searchPage() {
     const q=(document.querySelector("#query").value??"").trim().toLowerCase();
@@ -532,14 +558,40 @@ function chooseCharacter() {
 function startUnified() {
     workingAssets.set("packItems",new Map(pack.items.map(i=>[i.id,i])));
     const nav=document.querySelector("#tabs");
-    for(const [id,title] of sections.filter(([i])=>i!=="search")) linkTo(nav,title,id);
+    const titles=new Map(sections.map(([id,title])=>[id,title]));
+    for(const [group,ids] of navGroups) {
+        const box=element(nav,"div","", "nav-group");
+        element(box,"p",group,"nav-heading");
+        for(const id of ids) linkTo(box,titles.get(id),id);
+    }
+    const bar=document.querySelector("#quickbar");
+    for(const [id,title,icon] of quickLinks) {
+        const a=linkTo(bar,"",id);
+        element(a,"span",icon,"quick-icon").setAttribute("aria-hidden","true");
+        element(a,"span",title);
+    }
+    const more=element(bar,"button","","quick-more");
+    more.type="button";more.setAttribute("aria-expanded","false");more.setAttribute("aria-controls","tabs");
+    element(more,"span","⋯","quick-icon").setAttribute("aria-hidden","true");
+    element(more,"span","More");
+    const closeMenu=()=>{document.body.classList.remove("menu-open");more.setAttribute("aria-expanded","false");};
+    more.onclick=()=>{
+        const open=document.body.classList.toggle("menu-open");
+        more.setAttribute("aria-expanded",String(open));
+        if(open) nav.querySelector("a")?.focus();
+    };
+    nav.addEventListener("click",e=>{if(e.target.closest("a")) closeMenu();});
+    document.addEventListener("keydown",e=>{
+        if(e.key==="Escape") closeMenu();
+        const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+        if(e.key==="/"&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey) {e.preventDefault();document.querySelector("#query").focus();}
+    });
     picker.onchange=chooseCharacter;
     document.querySelector("#role").onchange=e=>{ if(current()){profile().role=e.target.value;save();} else {ui.role=e.target.value;persistUI();} render(); };
     const q=document.querySelector("#query");q.value=ui.query??"";
     q.oninput=()=>{ui.query=q.value;persistUI();if(location.hash==="#search")render();};
     document.querySelector("#global-search").onsubmit=e=>{e.preventDefault();if(location.hash==="#search")render();else location.hash="#search";};
-    const compact=document.querySelector("#compact");
-    const sync=()=>{document.body.classList.toggle("compact",Boolean(ui.compact));compact.setAttribute("aria-pressed",String(Boolean(ui.compact)));};
-    compact.onclick=()=>{ui.compact=!ui.compact;persistUI();sync();};sync();
-    window.addEventListener("hashchange",render);
+    applyCompact();
+    window.addEventListener("hashchange",()=>{closeMenu();render();});
 }
+function applyCompact() { document.body.classList.toggle("compact",Boolean(ui.compact)); }

@@ -1,4 +1,6 @@
-# Forever Command Center v0.3
+# Forever Command Center
+
+**New here? Read [GETTING_STARTED.md](GETTING_STARTED.md).** It covers install, connecting characters and everyday use in a few minutes.
 
 A local research and planning companion for World of Warcraft Forever. The desktop app provides a command view, roster, equipment, talents, an acquisition library, dungeons, professions, patch review and manual Agent Exchange. The in-game addon reads supported character APIs and displays research and personal targets.
 
