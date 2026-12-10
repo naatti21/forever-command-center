@@ -53,6 +53,13 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         await page.locator("article:has(h3:text-is('Latest result')) .sim-weights").waitFor({timeout:60000});
         assert.match(await page.locator(".sim-weights tbody tr").first().innerText(),/^Crit rating\s+1\.60/);
         const pawn=await page.locator("article:has(h3:text-is('Latest result')) .sim-addon textarea").inputValue();
+        await page.getByText("Equipment page and Item Library now rate items with these weights").waitFor();
+        await page.evaluate(()=>{location.hash="#equipment";});
+        await page.locator(".doll-score").waitFor();
+        assert.match(await page.locator(".doll-score").innerText(),/^\d+ gear points · Cat weights/);
+        assert(await page.locator(".doll-points").count()>=1);
+        await page.evaluate(()=>{location.hash="#simulation";});
+        await page.locator("article:has(h3:text-is('Latest result')) .sim-weights").waitFor();
         assert.match(pawn,/^\( Pawn: v1: "FCC Cat raid": Class=Druid, Agility=1\.00, Strength=0\.50, Ap=0\.40, HitRating=1\.20, CritRating=1\.60 \)$/);
         assert.equal(await page.locator(".sim-stale").count(),0);
         // A result from an older simulator is marked out of date.

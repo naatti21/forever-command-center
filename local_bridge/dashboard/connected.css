@@ -114,6 +114,11 @@ progress { display:block; width:100%; height:.4rem; accent-color:var(--gold); }
 .doll-character { text-align:center; padding:.65rem; border:1px solid var(--border); border-radius:8px; margin-bottom:.6rem; background:radial-gradient(ellipse at top,rgba(214,170,90,.12),transparent 70%); }
 .doll-character h3 { margin:0; font-size:1.25rem; }.doll-character p { margin:.15rem 0 .4rem; }
 .doll-stats { display:grid; grid-template-columns:repeat(4,auto); justify-content:center; gap:.15rem .9rem; margin:0; font-size:.8rem; }
+.doll-score { margin:.55rem 0 0; font-size:.9rem; }.doll-score strong { font-size:1.35rem; color:var(--gold); margin-right:.2rem; }
+.doll-points { margin-left:auto; flex:none; font-size:.78rem; font-variant-numeric:tabular-nums; color:var(--gold); padding:.1rem .35rem; border:1px solid rgba(214,170,90,.35); border-radius:999px; }
+.doll-right .doll-points { margin-left:0; margin-right:auto; }
+.item-worth .gain,.upgrade-chip.gain { color:#82d85d; }.item-worth .loss,.upgrade-chip.loss { color:#ff8a7a; }
+.upgrade-chip { margin-left:auto; font-variant-numeric:tabular-nums; font-weight:600; padding:.05rem .45rem; border:1px solid var(--border); border-radius:999px; font-size:.82rem; }
 .doll-stats dt { color:var(--muted); }.doll-stats dd { margin:0 0 .25rem; font-weight:600; }
 .equipment-grid p { margin:.3rem 0; }
 .item-label { display:flex; gap:.6rem; align-items:center; width:100%; text-align:left; overflow-wrap:anywhere; }

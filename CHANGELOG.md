@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.4 Gear points from your stat weights — 2026-12-10
+
+- A stat weights result on your own gear becomes that character's weights (other results have a "Use for … gear comparison" button). Weights are stored in the shared profile, so the phone sees them too.
+- **Equipment** shows points per slot and a total gear score; item details show the item's points and the gain over the item it would replace. Random suffixes and enchants count, with stats from the WoWSims database. Weapon damage is not scored yet.
+- **Item Library** sorts by "Biggest upgrade I can wear now" (or at any level) and marks each item's gain.
+- Equipped random-suffix items now show their full stats instead of withholding them.
+- Bear stat weights include bonus armor (armor kits and cloak enchants).
+
 ## 0.5.3 Stat weights — 2026-12-10
 
 - New Simulation goal **Stat weights for this gear**: one simulation per stat with a bonus added, on shared seeds, for Cat (Agility, Strength, Attack power, Hit, Crit, Haste, Expertise) and Bear (also Stamina, Defense, Dodge, Armor, with damage taken per point). Weights are per point with Agility = 1 and come with a Pawn import string.

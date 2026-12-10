@@ -280,6 +280,33 @@ function simResultCard(parent, job, heading, status) {
     if (result.missingThresholds?.length) element(card, "p", "This simulator version no longer has these APL thresholds, so they were skipped: " + result.missingThresholds.join(", "), "callout warn");
 }
 
+const SIM_STAT_INDEX = {strength: 0, agility: 1, stamina: 2, attackPower: 14, hit: 17, crit: 18, haste: 19, expertise: 21, defense: 22, dodge: 25, armor: 27, bonusArmor: 28};
+
+// Stat weights feed the Equipment page and Item Library for the chosen character.
+function simUseWeights(card, job, result) {
+    const row = typeof current === "function" ? current() : null;
+    if (!row || typeof profile !== "function") return;
+    const w = {};
+    for (const r of result.rows || []) {
+        const index = r.index ?? SIM_STAT_INDEX[r.key];
+        if (index != null && r.weight != null && Number.isFinite(r.weight)) w[String(index)] = Math.round(Math.max(-100, Math.min(100, r.weight)) * 1000) / 1000;
+    }
+    if (!Object.keys(w).length) return;
+    const p = profile(), saved = p.statWeights?.[job.spec];
+    const entry = {w, at: job.finishedAt, label: `${job.contextLabel} · ${job.gear}`.slice(0, 120)};
+    const store = async () => { p.statWeights = {...(p.statWeights || {}), [job.spec]: entry}; await save(); };
+    const own = String(job.gear || "").endsWith("of " + row.name);
+    if (saved?.at === job.finishedAt) { element(card, "p", `${row.name}'s Equipment page and Item Library use these weights.`, "callout ok"); return; }
+    if (own && !(saved?.at > job.finishedAt)) {
+        store().catch(() => {});
+        element(card, "p", `${row.name}'s Equipment page and Item Library now rate items with these weights.`, "callout ok");
+        return;
+    }
+    const b = element(card, "button", `Use for ${row.name}'s gear comparison`, "secondary");
+    b.type = "button";
+    b.onclick = async () => { b.disabled = true; try { await store(); b.textContent = "In use"; } catch (error) { b.disabled = false; element(card, "p", error.message, "callout warn"); } };
+}
+
 function simWeightsResult(card, job, result) {
     const unit = simUnit(job.metric), bear = job.spec === "bear";
     element(card, "p", `Build ${result.build?.talents ?? ""} · ${simNumber.format(result.base)} ${unit} at the start · ${simNumber.format(result.iterations)} iterations per stat`, "fine-print");
@@ -300,6 +327,7 @@ function simWeightsResult(card, job, result) {
     }
     element(card, "p", "Weight is the value of one point of the stat compared with one point of Agility. ± is the 95% interval: two stats closer than that are worth the same." +
         (bear ? " For Bear, a negative damage-taken number is good: that stat makes you harder to kill." : ""), "fine-print");
+    simUseWeights(card, job, result);
     if (result.pawn) {
         const box = element(card, "details", "", "sim-addon");
         element(box, "summary", "Use in Pawn");

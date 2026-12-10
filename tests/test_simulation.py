@@ -281,3 +281,14 @@ class StatWeightsTest(unittest.TestCase):
             out = stat_weights(engine, bear, Config("050022-5023030212310112501-055"), {}, iterations=500, block=500)
             armor = next(r for r in out["rows"] if r["key"] == "armor")
             self.assertAlmostEqual(armor["survivalPerPoint"], -0.02, places=6)
+
+
+class StatWeightsProfileTest(unittest.TestCase):
+    def test_profile_accepts_only_bounded_stat_weights(self):
+        from local_bridge.anywhere_db import valid_profile
+        base = {"role": "cat", "items": {}, "prices": {}, "decisions": {}}
+        ok = {**base, "statWeights": {"cat": {"w": {"1": 1.0, "18": 0.79}, "at": 1796900000, "label": "Cat raid"}}}
+        self.assertTrue(valid_profile(ok))
+        for bad in ({"tank": {"w": {}, "at": 1}}, {"cat": {"w": {"99": 1}, "at": 1}}, {"cat": {"w": {"1": 1e9}, "at": 1}},
+                    {"cat": {"w": {"1": float("nan")}, "at": 1}}, {"cat": {"w": {"1": 1}}}):
+            self.assertFalse(valid_profile({**base, "statWeights": bad}), bad)

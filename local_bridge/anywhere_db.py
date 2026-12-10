@@ -3,6 +3,7 @@ from contextlib import contextmanager, closing
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import sqlite3
@@ -87,7 +88,7 @@ def equipment(value):
 
 
 def valid_profile(value):
-    return (shape(value, ("role","items","prices","decisions"), ("materials","savedEquipment","agentAnalysis","equipmentSets","comparison"))
+    return (shape(value, ("role","items","prices","decisions"), ("materials","savedEquipment","agentAnalysis","equipmentSets","comparison","statWeights"))
             and value["role"] in ("cat","bear")
             and mapping(value["items"], lambda k,v: item_id(k) and v in ("Unknown","Owned","Equipped","Target","In progress","Skip"))
             and mapping(value["prices"], lambda k,v: integer(v))
@@ -96,8 +97,18 @@ def valid_profile(value):
             and equipment(value.get("savedEquipment"))
             and mapping(value.get("equipmentSets",{}),lambda k,v:text(k,100) and equipment(v),12)
             and valid_comparison(value.get("comparison",{}))
+            and valid_stat_weights(value.get("statWeights",{}))
             and ("agentAnalysis" not in value or (shape(value["agentAnalysis"], ("analysis",), ("confidence","receivedAt"))
                  and all(text(v, 20000 if k == "analysis" else 80, True) for k,v in value["agentAnalysis"].items()))))
+
+
+def valid_stat_weights(value):
+    """{"cat"|"bear": {"w": {"<stat index>": weight}, "label": text, "at": unix time}}"""
+    def weight(k, v):
+        return (isinstance(k, str) and k.isdigit() and int(k) < 40 and type(v) in (int, float)
+                and math.isfinite(v) and -100 <= v <= 100)
+    return mapping(value, lambda k, v: k in ("cat", "bear") and shape(v, ("w", "at"), ("label",))
+                   and mapping(v["w"], weight, 40) and integer(v["at"]) and text(v.get("label", ""), 120, True), 2)
 
 
 def valid_comparison(value):

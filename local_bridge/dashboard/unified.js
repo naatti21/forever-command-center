@@ -151,6 +151,17 @@ function equipmentPage() {
             const dl=element(head,"dl","","doll-stats");
             for(const [k,v] of shown) { element(dl,"dt",k);element(dl,"dd",String(v)); }
         }
+        const weights=activeWeights();
+        if(weights&&gear) {
+            const total=gear.reduce((sum,worn)=>sum+wornScore(worn,weights),0);
+            const score=element(head,"p","","doll-score");
+            element(score,"strong",total.toFixed(0));
+            score.append(` gear points · ${profile().role==="bear"?"Bear":"Cat"} weights`);
+            element(head,"small",weightsLabel(weights),"muted");
+        } else if(gear) {
+            const hint=element(head,"p","Rate this gear with your own stat weights: ","fine-print");
+            linkTo(hint,"Simulation → Stat weights","simulation");
+        }
     }
     const inspector=element(center,"div","","doll-inspector");
     let chosen;
@@ -187,6 +198,8 @@ function equipmentPage() {
         element(text,"h3",slot);
         element(text,"span",label,"doll-name quality-"+quality);
         if(worn.enchantID) element(text,"small",gearNames?.enchants?.[worn.enchantID]??"Enchant #"+worn.enchantID,"doll-enchant");
+        const weights=activeWeights();
+        if(weights) element(button,"span",wornScore(worn,weights).toFixed(1),"doll-points").title="Points with your stat weights (1 = one Agility)";
         if(!chosen) inspect(worn,button,false);
     }
     const p=profile(), saved=element(view,"details");
@@ -222,7 +235,8 @@ function acquisition(parent,id,{observed}={}) {
     iconFor(heading,id);
     element(heading,"h3",observed?.link?.match(/\|h\[([^\]]+)\]\|h/)?.[1]??title,"quality-"+(raw?.raw.quality??card?.quality??""));
     const variant=observed?.suffixID?observed:(current()?.equipment??[]).find(e=>e.itemID===id&&e.suffixID);
-    if (variant) element(section,"p","An equipped variant is present. The suffix is unresolved, so base stats are withheld.");
+    const suffixKnown=variant&&gearNames?.suffixStats?.[variant.suffixID]&&raw?.raw.scalingOptions?.["0"]?.randPropPoints;
+    if (variant&&!suffixKnown) element(section,"p","An equipped variant is present. The suffix is unresolved, so base stats are withheld.");
     const v=raw?.raw.scalingOptions?.["0"];
     element(section,"p",`Item level ${v?.ilvl??"Unknown"} · Required level ${raw?.raw.reqLvl??card?.reqLvl??"Unknown"} · ${card?.slot??catalogue.item_types[raw?.raw.type]??"Unknown slot"}`);
     if (raw?.source_supplement?.personal_acquisition_profession)
@@ -231,8 +245,22 @@ function acquisition(parent,id,{observed}={}) {
     if(card?.skill_to_craft!=null) element(section,"p","Craft skill: "+card.skill_to_craft);
     if(card?.effect) element(section,"p",card.effect);
     if(raw?.feral_combat_skill) element(section,"p",`Bonus Feral Combat Skill: ${raw.feral_combat_skill}`);
-    if (v&&!variant) {
-        element(section,"p",Object.entries(v.stats??{}).map(([k,n])=>String(catalogue.stats[k]??k).replace(/([a-z])([A-Z])/g,"$1 $2")+" "+n).join(" · "));
+    const weights=activeWeights(), gear=current()?.equipment??current()?.lastKnownEquipment;
+    if(weights&&raw) {
+        const worn=observed??null;
+        const own=statScore(itemStats(id,worn?.suffixID,worn?.enchantID),weights);
+        const box=element(section,"p","","item-worth");
+        element(box,"strong",own.toFixed(1)+" points");
+        const up=worn?null:upgradeFor(id,weights,gear,variant?.suffixID);
+        if(up&&!up.same) {
+            box.append(" · ");
+            element(box,"span",`${pointsText(up.gain)} vs ${up.replaced?itemTitle(up.replaced.itemID):"an empty slot"}`,up.gain>0.05?"gain":up.gain<-0.05?"loss":"muted");
+        } else if(up?.same) box.append(" · equipped");
+        element(section,"small",weightsLabel(weights)+(raw.raw.scalingOptions?.["0"]?.weaponDamageMin!=null?" · weapon damage is not scored":""),"muted");
+    }
+    if (v&&(!variant||suffixKnown)) {
+        const shownStats=variant?itemStats(id,variant.suffixID):(v.stats??{});
+        element(section,"p",Object.entries(shownStats).map(([k,n])=>String(catalogue.stats[k]??k).replace(/([a-z])([A-Z])/g,"$1 $2")+" "+n).join(" · "));
         if(v.weaponDamageMin!=null) element(section,"p",`Weapon ${v.weaponDamageMin}–${v.weaponDamageMax} · Speed ${raw.raw.weaponSpeed??"Unknown"}`);
     }
     if(variant?.link) details(section,"Observed item link",variant.link);
@@ -280,6 +308,8 @@ function itemLibrary(target) {
     const evidence=options("Research evidence",["Confirmed simulation","Screened"]);
     const role=options("Role",["cat","bear"]);
     const profession=element(element(filters,"label","Profession requirement"),"input");
+    const sort=select(filters,"Sort",[["","Default"],["upgrade-now","Biggest upgrade I can wear now"],["upgrade","Biggest upgrade at any level"]],run);
+    if(activeWeights()&&(current()?.equipment??current()?.lastKnownEquipment)) sort.value="upgrade-now";
     text.value=ui.itemFilter??"";
     function run() {
         ui.itemFilter=text.value;persistUI();
@@ -294,14 +324,26 @@ function itemLibrary(target) {
             &&(!role.value||i.uses[role.value])
             &&(!evidence.value||(evidence.value==="Confirmed simulation"?i.ranking.some(r=>r.evidence==="confirmed_sim"):i.ranking.some(r=>r.evidence==="screen")))
             &&(!craft||String(items.get(i.id)?.source_supplement?.personal_acquisition_profession??i.requiresProfession??"").toLowerCase().includes(craft)));
+        const weights=activeWeights(), gear=current()?.equipment??current()?.lastKnownEquipment;
+        const upgrades=new Map();
+        if(weights&&gear) for(const i of found) { const up=upgradeFor(i.id,weights,gear); if(up) upgrades.set(i.id,up); }
+        const myLevel=current()?.level??60;
+        if(sort.value==="upgrade-now") found.splice(0,found.length,...found.filter(i=>(i.reqLvl??items.get(i.id)?.raw.reqLvl??1)<=myLevel));
+        if(sort.value.startsWith("upgrade")) found.sort((a,b)=>(upgrades.get(b.id)?.gain??-1e9)-(upgrades.get(a.id)?.gain??-1e9));
         results.replaceChildren();
-        element(results,"p",`${found.length} researched items · showing up to 60`);
+        element(results,"p",`${found.length} researched items · showing up to 60`+(weights&&gear?" · points from your stat weights":""));
         for(const i of found.slice(0,60)) {
             const row=element(results,"p","","item-label");
             iconFor(row,i.id);
             const text=element(row,"span");
             linkTo(text,i.name,"items/"+i.id).className="quality-"+(i.quality??"");
             text.append(" · "+i.slot+" · "+i.horizon);
+            const req=i.reqLvl??items.get(i.id)?.raw.reqLvl;
+            if(req&&req>myLevel) element(text,"small"," · Requires level "+req,"muted");
+            if(upgrades.has(i.id)) {
+                const up=upgrades.get(i.id);
+                element(row,"span",up.same?"equipped":pointsText(up.gain),"upgrade-chip "+(up.same?"muted":up.gain>0.05?"gain":up.gain<-0.05?"loss":"muted"));
+            }
         }
         if (/^[1-9]\d{0,9}$/.test(q)&&!found.length&&items.has(Number(q))) linkTo(results,itemTitle(q),"items/"+q);
     }
@@ -634,4 +676,49 @@ function startUnified() {
     const sync=()=>{document.body.classList.toggle("compact",Boolean(ui.compact));compact.setAttribute("aria-pressed",String(Boolean(ui.compact)));};
     compact.onclick=()=>{ui.compact=!ui.compact;persistUI();sync();};sync();
     window.addEventListener("hashchange",render);
+}
+
+// ---- Stat weights in gear comparison -------------------------------------
+// Weights come from the Simulation page (per character and role, Agility = 1).
+// An item's worth is the sum of weight × stat over its base stats, random suffix and enchant.
+const ITEM_TYPE_SLOTS = {1:[1],2:[2],3:[3],4:[15],5:[5],6:[9],7:[10],8:[6],9:[7],10:[8],11:[11,12],12:[13,14],13:[16],14:[18]};
+function activeWeights(role) {
+    const w = profile().statWeights?.[role ?? profile().role];
+    return w && w.w && Object.keys(w.w).length ? w : null;
+}
+function itemStats(id, suffixID, enchantID) {
+    const v = items.get(Number(id))?.raw.scalingOptions?.["0"];
+    const out = {};
+    const add = (stats, scale = 1) => { for (const [k, n] of Object.entries(stats ?? {})) out[k] = (out[k] ?? 0) + n * scale; };
+    add(v?.stats);
+    const suffix = suffixID ? gearNames?.suffixStats?.[suffixID] : null;
+    if (suffix && v?.randPropPoints) for (const [k, n] of Object.entries(suffix)) out[k] = (out[k] ?? 0) + Math.round(n * v.randPropPoints / 10000);
+    if (enchantID) add(gearNames?.enchantStats?.[enchantID]);
+    return out;
+}
+function statScore(stats, weights) {
+    let total = 0;
+    for (const [k, n] of Object.entries(stats)) total += (weights.w[k] ?? 0) * n;
+    return total;
+}
+function wornScore(worn, weights) {
+    return worn ? statScore(itemStats(worn.itemID, worn.suffixID, worn.enchantID), weights) : 0;
+}
+function slotsFor(id) {
+    return ITEM_TYPE_SLOTS[items.get(Number(id))?.raw.type] ?? [];
+}
+// Gain of putting this item on, against the weakest equipped item it would replace (enchant kept off the new item).
+function upgradeFor(id, weights, gear, suffixID) {
+    const slots = slotsFor(id);
+    if (!slots.length || !gear) return null;
+    const replaced = slots.map(s => gear.find(e => e.slot === s)).sort((a, b) => wornScore(a, weights) - wornScore(b, weights))[0];
+    if (replaced?.itemID === Number(id)) return {gain: 0, replaced, same: true};
+    const score = statScore(itemStats(id, suffixID), weights);
+    return {gain: score - wornScore(replaced && {...replaced, enchantID: 0}, weights), score, replaced};
+}
+function weightsLabel(weights) {
+    return `${weights.label ?? "Simulated stat weights"} · ${new Date(weights.at * 1000).toLocaleDateString("en")}`;
+}
+function pointsText(n) {
+    return (n > 0 ? "+" : "") + n.toFixed(1);
 }

@@ -314,6 +314,7 @@ function validateBackup(value) {
         map(p.decisions,v=>["accepted","dismissed","later"].includes(v))&&
         (p.materials==null||map(p.materials,v=>Number.isSafeInteger(v)&&v>=0&&v<=1000000))&&
         equipment(p.savedEquipment)&&(p.equipmentSets==null||map(p.equipmentSets,equipment))&&
+        (p.statWeights==null||map(p.statWeights,w=>object(w)&&object(w.w)&&Number.isSafeInteger(w.at)))&&
         (!p.agentAnalysis||(typeof p.agentAnalysis.analysis==="string"&&p.agentAnalysis.analysis.length<=5000))))
         throw new Error("Unknown backup format.");
     return {schemaVersion:1,profiles:value.profiles};

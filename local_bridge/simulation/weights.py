@@ -25,10 +25,11 @@ STATS = {
     "defense": ("Defense rating", 22, 15, "DefenseRating"),
     "dodge": ("Dodge rating", 25, 15, "DodgeRating"),
     "armor": ("Armor", 27, 300, "Armor"),
+    "bonusArmor": ("Bonus armor", 28, 300, "BonusArmor"),
 }
 BY_SPEC = {
     "cat": ("agility", "strength", "attackPower", "hit", "crit", "haste", "expertise"),
-    "bear": ("agility", "strength", "stamina", "attackPower", "hit", "crit", "expertise", "defense", "dodge", "armor"),
+    "bear": ("agility", "strength", "stamina", "attackPower", "hit", "crit", "expertise", "defense", "dodge", "armor", "bonusArmor"),
 }
 
 
@@ -65,7 +66,7 @@ def stat_weights(engine, context, config, gear, *, iterations=20000, block=5000,
         label, index, amount, pawn = STATS[key]
         moved = series(bonus_vector(index, amount), f"+{amount} {label}")
         d, se = paired(moved[metric], base[metric])
-        row = {"key": key, "label": label, "bonus": amount, "perPoint": d / amount, "ci95": 1.96 * se / amount, "pawn": pawn}
+        row = {"key": key, "label": label, "index": index, "bonus": amount, "perPoint": d / amount, "ci95": 1.96 * se / amount, "pawn": pawn}
         if context.get("survival") and context["survival"] in base:
             sd, sse = paired(moved[context["survival"]], base[context["survival"]])
             row["survivalPerPoint"] = sd / amount
