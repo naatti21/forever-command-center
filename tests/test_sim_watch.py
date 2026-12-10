@@ -24,6 +24,8 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual(judge(row(mean=1030.0), before)["status"], "CHANGED")
         beaten = row(leader="b", researchDiff=-12.0, researchDiffCi95=5.0)
         self.assertEqual(judge(beaten, before)["status"], "REOPTIMIZE")
+        tiny = row(leader="b", researchDiff=-0.5, researchDiffCi95=0.1)
+        self.assertEqual(judge(tiny, before)["status"], "STILL_VALID")
         tie = row(leader="b", researchDiff=-2.0, researchDiffCi95=5.0)
         self.assertEqual(judge(tie, before)["status"], "STILL_VALID")
         self.assertEqual(judge(row(dtps=420.0), before)["status"], "REOPTIMIZE")

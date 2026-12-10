@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASELINE = ROOT / "research" / "sim-watch" / "baseline.json"
 WATCHED = ("cat-raid", "cat-dungeon", "bear-tank")
 BAND = 0.01          # 1% move in the research build's result is "the same"
+MIN_GAIN = 0.002     # a rival must also be 0.2% ahead to matter in play
 RIVALS = 3
 
 
@@ -66,7 +67,8 @@ def judge(now: dict, before: dict | None) -> dict:
     shift = now["mean"] / before["mean"] - 1 if before.get("mean") else 0.0
     # race() gives each row a paired difference to the leader; the research build is
     # beaten when the leader is someone else and the gap is past its 95% interval.
-    behind = now["leader"] != now["research"] and now["researchDiff"] + now["researchDiffCi95"] < 0
+    behind = (now["leader"] != now["research"] and now["researchDiff"] + now["researchDiffCi95"] < 0
+              and -now["researchDiff"] > MIN_GAIN * now["mean"])
     dtps_worse = (now.get("dtps") is not None and before.get("dtps")
                   and now["dtps"] > before["dtps"] * 1.01)
     if behind or dtps_worse:
