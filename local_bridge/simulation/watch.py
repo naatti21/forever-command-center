@@ -27,6 +27,7 @@ from .engine import WowsimsEngine, load_profile
 from .race import race
 from .service import CONTEXTS, SimulationService, _profile_thresholds
 from .space import Config, Trees, load_thresholds
+from .weights import stat_weights
 
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = ROOT / "research" / "sim-watch" / "baseline.json"
@@ -114,9 +115,27 @@ def main(argv=None) -> int:
             row = {"context": context["id"], "status": "ERROR", "why": str(error)[:300]}
         report["contexts"].append(row)
         report["attention"] |= row["status"] in ("REOPTIMIZE", "CHANGED", "ERROR") or bool(row.get("missingThresholds"))
+    # Stat weights for the research Cat build: shows how the newest engine values each stat,
+    # and fails loudly if the engine stops reading bonus stats.
+    cat = next(c for c in CONTEXTS if c["id"] == "cat-raid")
+    try:
+        engine = WowsimsEngine([*launcher, info["path"]], info["version"], args.data / "cache", load_thresholds("cat"))
+        talents = load_profile("cat")["raid"]["parties"][0]["players"][0]["talentsString"]
+        w = stat_weights(engine, cat, Config(talents, _profile_thresholds("cat")), {}, iterations=10000)
+        report["weights"] = {r["label"]: round(r["weight"], 3) if r["weight"] is not None else None for r in w["rows"]}
+        if not w["rows"] or not next(r for r in w["rows"] if r["key"] == "agility")["perPoint"] > 0:
+            report["attention"] = True
+            report["weightsError"] = "Agility adds no damage: the engine may have stopped reading bonus stats"
+    except Exception as error:
+        report["attention"] = True
+        report["weightsError"] = str(error)[:300]
     args.out.write_text(json.dumps(report, indent=1), encoding="utf-8")
     lines = [f"Simulation watch {report['checkedAt']} · wowsimcli {report['engine']} (baseline {report['baselineEngine']})", ""]
     lines += [f"- {r['context']}: {r['status']} · {r.get('why', '')}" for r in report["contexts"]]
+    if report.get("weights"):
+        lines += ["", "Cat stat weights (Agility = 1): " + ", ".join(f"{k} {v}" for k, v in report["weights"].items())]
+    if report.get("weightsError"):
+        lines += ["", "Stat weights: " + report["weightsError"]]
     print("\n".join(lines))
     if args.accept:
         new = {"engine": info["version"], "acceptedAt": report["checkedAt"],

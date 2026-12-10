@@ -168,6 +168,9 @@ progress { display:block; width:100%; height:.4rem; accent-color:var(--gold); }
 .sim-table th,.sim-table td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--border);vertical-align:middle}
 .sim-table th{color:var(--muted);font-weight:600}
 .sim-table tr.muted td{opacity:.6}
+.sim-weights td:nth-child(3){width:30%}
+.sim-weight-bar{display:block;height:.55rem;border-radius:.3rem;background:linear-gradient(90deg,var(--gold),#ffcf7a);min-width:2px}
+.sim-weight{font-variant-numeric:tabular-nums;white-space:nowrap}
 .sim-table code{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
 .sim-table button{padding:.15rem .5rem;font-size:.82rem;white-space:nowrap}
 @media (max-width:750px){.sim-table th:nth-child(1),.sim-table td:nth-child(1){display:none}}

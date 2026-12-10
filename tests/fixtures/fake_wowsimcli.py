@@ -15,11 +15,13 @@ if player["talentsString"].startswith("9"):
 variables = {v["name"]: v["value"].get("const", {}).get("val") for v in player["rotation"]["valueVariables"]}
 energy = float(str(variables.get("Shifting Power energy ceiling", "53")).rstrip("s%"))
 base = 800 + 3 * player["talentsString"].count("5") - 0.1 * (energy - 60) ** 2
+bonus = (player.get("bonusStats") or {}).get("stats") or [0] * 40
+base += 0.5 * bonus[1] + 0.25 * bonus[0] + 0.2 * bonus[14] + 0.8 * bonus[18] + 0.6 * bonus[17]
 options = request["simOptions"]
 rng = random.Random(int(options["randomSeed"]))
 values = [base + rng.gauss(0, 30) for _ in range(options["iterations"])]
 unit = {"dps": {"avg": sum(values) / len(values), "allValues": values},
-        "threat": {"allValues": [v * 1.5 for v in values]}, "dtps": {"allValues": [400.0] * len(values)},
+        "threat": {"allValues": [v * 1.5 for v in values]}, "dtps": {"allValues": [400.0 - 0.02 * bonus[27] - 0.3 * bonus[25]] * len(values)},
         "chanceOfDeath": 0}
 result = {"raidMetrics": {"parties": [{"players": [unit]}]},
           "echo": {"duration": request["encounter"]["duration"], "equipment": player["equipment"]}}

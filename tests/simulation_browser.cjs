@@ -46,6 +46,14 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         const packet=await page.locator("article:has(h3:text-is('Latest result')) .sim-addon textarea").inputValue();
         assert.match(packet,/^FCCSIM1;ctx=.*;t=050021-53200032123012125001-055;r=.*\b16934:5:Ferocity,/);
         assert.match(packet,/;e=v0\.0\.0;d=\d{4}-\d\d-\d\d$/);
+        // Stat weights on the observed gear, with a Pawn scale.
+        await page.getByLabel("Goal").selectOption("weights");
+        await page.getByLabel("Accuracy").selectOption("5000");
+        await page.getByRole("button",{name:"Run simulation"}).click();
+        await page.locator("article:has(h3:text-is('Latest result')) .sim-weights").waitFor({timeout:60000});
+        assert.match(await page.locator(".sim-weights tbody tr").first().innerText(),/^Crit rating\s+1\.60/);
+        const pawn=await page.locator("article:has(h3:text-is('Latest result')) .sim-addon textarea").inputValue();
+        assert.match(pawn,/^\( Pawn: v1: "FCC Cat raid": Class=Druid, Agility=1\.00, Strength=0\.50, Ap=0\.40, HitRating=1\.20, CritRating=1\.60 \)$/);
         assert.equal(await page.locator(".sim-stale").count(),0);
         // A result from an older simulator is marked out of date.
         const results=join(scratch,"simulation","results");

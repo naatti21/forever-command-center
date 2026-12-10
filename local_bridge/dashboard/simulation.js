@@ -165,9 +165,10 @@ function simForm(parent, status, enabled) {
         if (help) element(box, "small", help, "muted");
         return input;
     };
-    pick("Goal", [["single", "Check one build"], ["compare", "Compare builds side by side"], ["optimize", "Find the best talents and start thresholds"]],
-        f.mode, v => { f.mode = v; },
-        {single: "Fast. One simulation of one talent build.", compare: "Ranks up to six builds on the same random seeds.", optimize: "Searches talents and APL thresholds together. Takes minutes."}[f.mode]);
+    pick("Goal", [["single", "Check one build"], ["compare", "Compare builds side by side"], ["optimize", "Find the best talents and start thresholds"], ["weights", "Stat weights for this gear"]],
+        f.mode, v => { f.mode = v; if (v === "weights" && f.iterations < 5000) f.iterations = 20000; },
+        {single: "Fast. One simulation of one talent build.", compare: "Ranks up to six builds on the same random seeds.", optimize: "Searches talents and APL thresholds together. Takes minutes.",
+         weights: "How much each stat is worth on this gear and fight, ready for Pawn. Runs one simulation per stat."}[f.mode]);
     pick("Fight", status.contexts.map(c => [c.id, c.label]), f.context, v => { f.context = v; }, "Cat fights rank DPS. Bear fights rank threat and keep damage taken in check.");
     const equipment = row?.equipment ?? row?.lastKnownEquipment;
     const gearOptions = [["reference", "Research reference gear"]];
@@ -178,6 +179,9 @@ function simForm(parent, status, enabled) {
         f.gear === "observed" ? "Read from the addon's last saved observation." :
         row && !druid ? `${row.name} is not a Druid, so the research gear is used.` : "The gear used in Mission research.");
     if (f.gear === "observed" && row?.level < 60) element(card, "p", `${row.name} is level ${row.level}. The simulator models a level 60 Druid with 51 talent points, so treat these numbers as a gear comparison, not as your current damage.`, "callout warn");
+    if (f.mode === "weights") pick("Accuracy", [["5000", "Quick (5,000 per stat)"], ["20000", "Normal (20,000 per stat)"], ["50000", "Precise (50,000 per stat)"]],
+        String([5000, 20000, 50000].includes(f.iterations) ? f.iterations : 20000), v => { f.iterations = Number(v); });
+    if (f.mode === "single" && ![2000, 5000, 20000].includes(f.iterations)) f.iterations = 5000;
     if (f.mode === "single") pick("Accuracy", [["2000", "Quick (2,000 iterations)"], ["5000", "Normal (5,000)"], ["20000", "Precise (20,000)"]],
         String(f.iterations), v => { f.iterations = Number(v); });
     if (f.mode === "optimize") pick("Search depth", [["quick", "Quick · about 5 min"], ["standard", "Standard · about 20 min"], ["thorough", "Thorough · an hour or more"]],
@@ -232,6 +236,7 @@ function simResultCard(parent, job, heading, status) {
     if (job.state === "cancelled") { element(card, "p", "Stopped before it finished."); return; }
     const result = job.result || {};
     const unit = simUnit(job.metric);
+    if (job.mode === "weights") { simWeightsResult(card, job, result); return; }
     if (result.best) {
         const best = element(card, "div", "", "callout ok");
         element(best, "strong", "Best found: " + result.best.talents);
@@ -275,6 +280,36 @@ function simResultCard(parent, job, heading, status) {
     if (result.missingThresholds?.length) element(card, "p", "This simulator version no longer has these APL thresholds, so they were skipped: " + result.missingThresholds.join(", "), "callout warn");
 }
 
+function simWeightsResult(card, job, result) {
+    const unit = simUnit(job.metric), bear = job.spec === "bear";
+    element(card, "p", `Build ${result.build?.talents ?? ""} · ${simNumber.format(result.base)} ${unit} at the start · ${simNumber.format(result.iterations)} iterations per stat`, "fine-print");
+    const rows = [...(result.rows || [])].sort((a, b) => (b.weight ?? 0) - (a.weight ?? 0));
+    const top = Math.max(...rows.map(r => r.weight ?? 0), 1);
+    const table = element(card, "table", "", "sim-table sim-weights");
+    const head = element(element(table, "thead"), "tr");
+    for (const h of ["Stat", "Weight", "", `${unit} per point`, ...(bear ? ["Damage taken per point"] : [])]) element(head, "th", h);
+    const body = element(table, "tbody");
+    for (const r of rows) {
+        const tr = element(body, "tr");
+        element(tr, "td", r.label);
+        element(tr, "td", r.weight == null ? "–" : `${r.weight.toFixed(2)} ± ${r.weightCi95.toFixed(2)}`, "sim-weight");
+        const bar = element(element(tr, "td"), "span", "", "sim-weight-bar");
+        bar.style.width = `${Math.max(0, (r.weight ?? 0) / top) * 100}%`;
+        element(tr, "td", `${r.perPoint.toFixed(3)} ± ${r.ci95.toFixed(3)}`);
+        if (bear) element(tr, "td", r.survivalPerPoint == null ? "–" : `${r.survivalPerPoint.toFixed(3)} ± ${r.survivalCi95.toFixed(3)}`);
+    }
+    element(card, "p", "Weight is the value of one point of the stat compared with one point of Agility. ± is the 95% interval: two stats closer than that are worth the same." +
+        (bear ? " For Bear, a negative damage-taken number is good: that stat makes you harder to kill." : ""), "fine-print");
+    if (result.pawn) {
+        const box = element(card, "details", "", "sim-addon");
+        element(box, "summary", "Use in Pawn");
+        element(box, "p", "In game, open Pawn (/pawn) → Scale → Import scale, paste this text and press Accept. Item tooltips then show how much each item is worth for this fight and gear.", "fine-print");
+        const text = element(box, "textarea");
+        text.readOnly = true; text.rows = 3; text.value = result.pawn;
+        simCopy(box, "Copy for Pawn", result.pawn);
+    }
+}
+
 // Why a finished result may no longer match the game, or "" while it is current.
 function simStale(job, status) {
     const now = simEngineTag(status?.engine?.version), then = simEngineTag(job.engine);
@@ -301,7 +336,7 @@ function simDraw(host, status) {
     if (older.length) {
         const box = element(host, "details");
         element(box, "summary", `Earlier results (${older.length})`);
-        for (const r of older) simResultCard(box, r, r.contextLabel + " · " + {single: "one build", compare: "comparison", optimize: "optimization"}[r.mode], status);
+        for (const r of older) simResultCard(box, r, r.contextLabel + " · " + {single: "one build", compare: "comparison", optimize: "optimization", weights: "stat weights"}[r.mode], status);
     }
     if (status.install?.state === "running" || job?.state === "running") simSchedule(host, 1000);
 }

@@ -258,3 +258,26 @@ class FreshnessTest(unittest.TestCase):
             self.assertEqual(fresh["latestEngine"], "v1.0.36")
             self.assertEqual(fresh["watch"], {"open": True, "url": "https://github.com/x/y/issues/3",
                                               "updatedAt": "2026-12-10T03:40:00Z"})
+
+
+class StatWeightsTest(unittest.TestCase):
+    def test_weights_follow_the_engine_and_make_a_pawn_string(self):
+        from local_bridge.simulation.weights import pawn_string, stat_weights
+        from local_bridge.simulation.service import CONTEXTS
+        with tempfile.TemporaryDirectory() as tmp:
+            engine = WowsimsEngine([sys.executable, str(FAKE)], "v-test", Path(tmp))
+            cat = next(c for c in CONTEXTS if c["id"] == "cat-raid")
+            out = stat_weights(engine, cat, Config("050021-53200032123012125001-055"), {}, iterations=1000, block=500)
+            rows = {r["key"]: r for r in out["rows"]}
+            self.assertAlmostEqual(rows["agility"]["perPoint"], 0.5, places=6)
+            self.assertAlmostEqual(rows["crit"]["weight"], 1.6, places=6)
+            self.assertAlmostEqual(rows["haste"]["weight"], 0.0, places=6)
+            self.assertEqual(out["iterations"], 1000)
+            pawn = pawn_string("FCC Cat raid", out["rows"])
+            self.assertTrue(pawn.startswith('( Pawn: v1: "FCC Cat raid": Class=Druid, Agility=1.00'))
+            self.assertIn("CritRating=1.60", pawn)
+            self.assertNotIn("HasteRating", pawn)
+            bear = next(c for c in CONTEXTS if c["id"] == "bear-tank")
+            out = stat_weights(engine, bear, Config("050022-5023030212310112501-055"), {}, iterations=500, block=500)
+            armor = next(r for r in out["rows"] if r["key"] == "armor")
+            self.assertAlmostEqual(armor["survivalPerPoint"], -0.02, places=6)

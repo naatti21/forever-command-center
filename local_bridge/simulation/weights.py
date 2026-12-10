@@ -1,0 +1,88 @@
+"""Stat weights by paired finite differences: the build once as is and once per stat with a
+bonus, all on the same seeds, so most of the noise cancels.
+
+Weights are per point of each stat, scaled so Agility = 1, as Pawn and most players read them.
+"""
+from __future__ import annotations
+
+import math
+from statistics import fmean, stdev
+
+from .race import paired
+
+NUM_STATS = 40  # proto Stat enum size in WoWSims Forever
+
+# (key, label, proto Stat index, bonus added, Pawn token)
+STATS = {
+    "strength": ("Strength", 0, 25, "Strength"),
+    "agility": ("Agility", 1, 25, "Agility"),
+    "stamina": ("Stamina", 2, 25, "Stamina"),
+    "attackPower": ("Attack power", 14, 50, "Ap"),
+    "hit": ("Hit rating", 17, 15, "HitRating"),
+    "crit": ("Crit rating", 18, 15, "CritRating"),
+    "haste": ("Haste rating", 19, 15, "HasteRating"),
+    "expertise": ("Expertise rating", 21, 15, "ExpertiseRating"),
+    "defense": ("Defense rating", 22, 15, "DefenseRating"),
+    "dodge": ("Dodge rating", 25, 15, "DodgeRating"),
+    "armor": ("Armor", 27, 300, "Armor"),
+}
+BY_SPEC = {
+    "cat": ("agility", "strength", "attackPower", "hit", "crit", "haste", "expertise"),
+    "bear": ("agility", "strength", "stamina", "attackPower", "hit", "crit", "expertise", "defense", "dodge", "armor"),
+}
+
+
+def bonus_vector(index: int, amount: float) -> list[float]:
+    stats = [0.0] * NUM_STATS
+    stats[index] = float(amount)
+    return stats
+
+
+def stat_weights(engine, context, config, gear, *, iterations=20000, block=5000, base_seed=301, log=None) -> dict:
+    """Return {"metric", "base", "rows": [{key,label,perPoint,ci95,weight,weightCi95,pawn}], "pawn"}.
+
+    Each row's perPoint is the metric gained per point of the stat; ci95 is the paired 95% half-width.
+    Bear contexts also report how damage taken (dtps) moves per point.
+    """
+    metric = context["metric"]
+    keys = BY_SPEC[context["spec"]]
+    blocks = max(1, math.ceil(iterations / block))
+
+    def series(extra, label):
+        ctx = dict(context, bonusStats=extra) if extra else context
+        out = {}
+        for b in range(blocks):
+            if log:
+                log(f"{label} · {(b + 1) * block:,} iterations")
+            sample = engine.run(ctx, config, gear, base_seed + b, block)
+            for name, values in sample.metrics.items():
+                out.setdefault(name, []).extend(values)
+        return out
+
+    base = series(None, "Baseline")
+    rows = []
+    for key in keys:
+        label, index, amount, pawn = STATS[key]
+        moved = series(bonus_vector(index, amount), f"+{amount} {label}")
+        d, se = paired(moved[metric], base[metric])
+        row = {"key": key, "label": label, "bonus": amount, "perPoint": d / amount, "ci95": 1.96 * se / amount, "pawn": pawn}
+        if context.get("survival") and context["survival"] in base:
+            sd, sse = paired(moved[context["survival"]], base[context["survival"]])
+            row["survivalPerPoint"] = sd / amount
+            row["survivalCi95"] = 1.96 * sse / amount
+        rows.append(row)
+    ref = next((r["perPoint"] for r in rows if r["key"] == "agility"), 0.0)
+    for row in rows:
+        row["weight"] = row["perPoint"] / ref if ref > 0 else None
+        row["weightCi95"] = row["ci95"] / ref if ref > 0 else None
+    values = base[metric]
+    return {"metric": metric, "base": fmean(values),
+            "baseCi95": 1.96 * stdev(values) / math.sqrt(len(values)) if len(values) > 1 else 0.0,
+            "iterations": len(values), "rows": rows}
+
+
+def pawn_string(name: str, rows: list[dict]) -> str:
+    """Pawn import text, e.g. ( Pawn: v1: "FCC Cat": Class=Druid, Agility=1.00, ... )."""
+    safe = "".join(ch for ch in name if ch.isalnum() or ch in " -_()").strip()[:40] or "FCC"
+    parts = [f"{r['pawn']}={max(r['weight'], 0):.2f}" for r in rows if r.get("weight") is not None and r["weight"] > 0.005]
+    return f'( Pawn: v1: "{safe}": Class=Druid, ' + ", ".join(parts) + " )"

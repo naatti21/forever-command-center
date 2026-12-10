@@ -24,6 +24,7 @@ from .engine import Cancelled, WowsimsEngine, equipment_from_observation, load_p
 from .optimize import BUDGETS, optimize
 from .race import race
 from .space import Config, Trees, load_thresholds
+from .weights import pawn_string, stat_weights
 
 RELEASES = "https://github.com/wowsims/forever/releases/latest/download/"
 LATEST_RELEASE = "https://api.github.com/repos/wowsims/forever/releases/latest"
@@ -44,7 +45,7 @@ CONTEXTS = [
      "label": "Bear: long boss tank, 3 min"},
 ]
 _CONTEXTS = {c["id"]: c for c in CONTEXTS}
-MODES = ("single", "compare", "optimize")
+MODES = ("single", "compare", "optimize", "weights")
 _TALENTS = re.compile(r"[0-5]{0,30}-[0-5]{0,30}-[0-5]{0,30}")
 
 
@@ -69,6 +70,11 @@ def _profile_thresholds(spec: str) -> tuple[tuple[str, float], ...]:
             except ValueError:
                 pass
     return tuple(sorted(values.items()))
+
+
+def _weight_keys(spec: str):
+    from .weights import BY_SPEC
+    return BY_SPEC[spec]
 
 
 def _describe(config: Config, spec: str) -> dict:
@@ -311,6 +317,15 @@ class SimulationService:
                 rows = [self._single_row(Config(talents[0], start), sample, metric, spec)]
                 rows[0]["meanCi95"] = rows[0]["ci95"]
                 summary = {"rows": rows}
+            elif job["mode"] == "weights":
+                stats = len(_weight_keys(spec)) + 1
+                progress["total"] = iterations * stats
+                log("Weighing stats on shared seeds")
+                config = Config(talents[0], start)
+                weights = stat_weights(engine, context, config, gear, iterations=iterations, block=min(iterations, 5000), log=log)
+                name = f"FCC {spec.title()} {context['id'].split('-', 1)[-1]}"
+                summary = {**weights, "build": _describe(config, spec), "pawnName": name,
+                           "pawn": pawn_string(name, weights["rows"])}
             elif job["mode"] == "compare":
                 progress["total"] = 20000 * len(talents)
                 log(f"Comparing {len(talents)} builds on shared seeds")
