@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.3 Stat weights — 2026-12-10
+
+- New Simulation goal **Stat weights for this gear**: one simulation per stat with a bonus added, on shared seeds, for Cat (Agility, Strength, Attack power, Hit, Crit, Haste, Expertise) and Bear (also Stamina, Defense, Dodge, Armor, with damage taken per point). Weights are per point with Agility = 1 and come with a Pawn import string.
+- The nightly simulation watch also reports Cat stat weights on the newest engine and raises a finding if the engine stops reading bonus stats.
+
 ## 0.5.2 Paperdoll and fresh recommendations — 2026-12-10
 
 - **Equipment** is a paperdoll like the Armory: slots left and right of the character, weapons below, the character's level and stats in the middle and the chosen item's details beside them. Item quality colours the icon frame; enchants and random suffixes show by name (names from the WoWSims Forever database, `tools/build_gear_names.py`).
