@@ -1,8 +1,12 @@
 name: Release
-# Push a tag such as v0.5.1 (it must match VERSION). The same checks as the
-# quality gate run first; the release is created only when they pass.
+# A new number in VERSION on main publishes release v<VERSION> by itself; a pushed
+# or hand-made tag v* still works. The same checks as the quality gate run first,
+# and the release is created only when they pass. An existing release is never
+# replaced from main, so pushes that keep the number publish nothing.
 on:
   push:
+    branches: [main]
+    paths: [VERSION]
     tags: ["v*"]
 permissions:
   contents: write
@@ -14,23 +18,40 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
-      - name: Tag matches VERSION
-        run: test "${GITHUB_REF_NAME}" = "v$(cat VERSION)"
-      - run: sudo apt-get update && sudo apt-get install -y lua5.1
-      - run: luac5.1 -p addon/ForeverCommandCenter/*.lua addon/FCCResearchPack/*.lua
-      - run: lua5.1 tests/addon_spec.lua && lua5.1 tests/legacy_tracker_spec.lua && lua5.1 tests/research_spec.lua
-      - run: python -m unittest discover -s tests -p "test_*.py"
-      - run: python tools/build_research_pack.py --check
-      - run: python tools/build_release.py --out release
+      - name: Which release
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(cat VERSION)"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            test "$GITHUB_REF_NAME" = "$tag"
+          elif gh release view "$tag" > /dev/null 2>&1; then
+            echo "Release $tag already exists; nothing to publish."; echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - if: steps.tag.outputs.skip != 'true'
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - if: steps.tag.outputs.skip != 'true'
+        run: luac5.1 -p addon/ForeverCommandCenter/*.lua addon/FCCResearchPack/*.lua
+      - if: steps.tag.outputs.skip != 'true'
+        run: lua5.1 tests/addon_spec.lua && lua5.1 tests/legacy_tracker_spec.lua && lua5.1 tests/research_spec.lua
+      - if: steps.tag.outputs.skip != 'true'
+        run: python -m unittest discover -s tests -p "test_*.py"
+      - if: steps.tag.outputs.skip != 'true'
+        run: python tools/build_research_pack.py --check
+      - if: steps.tag.outputs.skip != 'true'
+        run: python tools/build_release.py --out release
       - name: Publish
+        if: steps.tag.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           # A release made by hand on GitHub (which also creates the tag) gets the files attached.
-          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" release/* --clobber
+          if gh release view "${{ steps.tag.outputs.tag }}" > /dev/null 2>&1; then
+            gh release upload "${{ steps.tag.outputs.tag }}" release/* --clobber
           else
-            gh release create "$GITHUB_REF_NAME" release/* \
+            gh release create "${{ steps.tag.outputs.tag }}" release/* --target "$GITHUB_SHA" \
               --title "Forever Command Center $(cat VERSION)" \
               --notes "Desktop app: FCC-$(cat VERSION).zip, unzip and run INSTALL-FCC.cmd. Addon only: unzip FCC-Addon-Pack-$(cat VERSION).zip into Interface/AddOns. See CHANGELOG.md."
           fi
