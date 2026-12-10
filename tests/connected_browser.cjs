@@ -63,11 +63,14 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         await page.getByRole("heading",{name:"Search",exact:true}).waitFor();
         const estimate=await page.evaluate(()=>{
             const row={level:22,restedXP:0,xpMax:4000,isResting:true,capturedAt:1000};
-            return [restedEstimate(row,1000+86400),restedEstimate(row,999),restedEstimate({...row,isResting:false},1000+86400)];
+            return [restedEstimate(row,1000+86400),restedEstimate(row,999),restedEstimate({...row,isResting:false},1000+86400),restedEstimate({...row,restedXP:undefined},1000+86400)];
         });
         assert.equal(Math.round(estimate[0].xp),600);
         assert.match(estimate[1].reason,/future/);
         assert.match(estimate[2].reason,/No rate/);
+        // No rested pool reported (the game returns nil when it is empty): a lower bound from zero.
+        assert.equal(Math.round(estimate[3].xp),600);
+        assert.equal(estimate[3].assumed,true);
         assert.deepEqual(errors,[]);
         console.log("Connected desktop/mobile and Advisor round trip passed");
     } finally { await browser?.close(); bridge.kill(); await rm(scratch,{recursive:true,force:true}); }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.7 Rested from an empty pool — 2026-12-10
+
+- Fix: the game reports no rested value at all when a character's rested pool is empty, so a character that had used up its rested XP showed "Rested unknown". The app now estimates from zero at the last save, shown as a lower bound ("≥ 12% rested").
+- Releases publish themselves: a new version number on main runs the checks and creates the GitHub release with its files.
+
 ## 0.5.6 Rested XP that survives logging out — 2026-12-10
 
 - Fix: while the game logs a character out it reports XP 0/0, no rested pool and zero stats. The addon saved that as the character's latest state, so the app showed "Rested unknown" and "Level progress unknown". Such a capture is now ignored and the last real measurement (taken seconds earlier) is kept. Characters saved the old way are fixed the next time you log in with them.

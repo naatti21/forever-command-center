@@ -47,7 +47,10 @@ const number = value => new Intl.NumberFormat("en").format(value);
 const valid = value => typeof value === "number" && Number.isFinite(value) && value>=0;
 
 function restedEstimate(row, now = Date.now()/1000, model = ui.rested ?? {}) {
-    const measured = row.restedXP;
+    // The game reports no rested pool (nil) when it is empty, and also for a moment at login,
+    // so a missing value is estimated from zero: a lower bound that is never too high.
+    const missing = row.restedXP == null;
+    const measured = missing ? 0 : row.restedXP;
     if (row.level>=60) return {reason:"Maximum level"};
     if (row.xpStatus==="inconsistent") return {reason:"XP and the level requirement are inconsistent"};
     if (row.xpMax===0) return {reason:"The last save came from logging out, which blanks XP. Log in with this character once to refresh it"};
@@ -61,7 +64,9 @@ function restedEstimate(row, now = Date.now()/1000, model = ui.rested ?? {}) {
     const cap=capRatio*row.xpMax;
     if (measured>cap) return {reason:"Measurement exceeds the assumed cap"};
     const xp=Math.min(cap, measured+(now-at)/3600*rate*row.xpMax);
-    return {xp, fullness:xp/cap, fraction:xp/row.xpMax, hours:(cap-xp)/(rate*row.xpMax)};
+    const estimate = {xp, fullness:xp/cap, fraction:xp/row.xpMax, hours:(cap-xp)/(rate*row.xpMax)};
+    if (missing) estimate.assumed = estimate.fromEmpty = true;
+    return estimate;
 }
 function shownTime(epoch) {
     if (!valid(epoch) || epoch===0) return "Unknown";
