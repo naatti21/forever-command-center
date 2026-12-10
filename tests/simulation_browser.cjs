@@ -52,8 +52,17 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         await page.getByRole("button",{name:"Run simulation"}).click();
         await page.locator("article:has(h3:text-is('Latest result')) .sim-weights").waitFor({timeout:60000});
         assert.match(await page.locator(".sim-weights tbody tr").first().innerText(),/^Crit rating\s+1\.60/);
-        const pawn=await page.locator("article:has(h3:text-is('Latest result')) .sim-addon textarea").inputValue();
+        const pawn=await page.locator("article:has(h3:text-is('Latest result')) .sim-addon textarea").last().inputValue();
         await page.getByText("Equipment page and Item Library now rate items with these weights").waitFor();
+        const weightsPacket=await page.locator("article:has(h3:text-is('Latest result')) .sim-addon textarea").first().inputValue();
+        assert.match(weightsPacket,/^FCCSIM1;ctx=Cat  raid boss.*;t=050021-53200032123012125001-055;e=v0\.0\.0;d=[\d-]+;w=0:0\.500,1:1\.000,14:0\.400,17:1\.200,18:1\.600,19:0\.000,21:0\.000$/);
+        if(process.env.LUA) {
+            const check=join(scratch,"check-w.lua");
+            await writeFile(check,`local f=setmetatable({},{__index=function() return function() end end}) function CreateFrame() return f end
+local ns={} assert(loadfile("addon/ForeverCommandCenter/ResearchUI.lua"))("FCC",ns)
+local b=assert(ns.parseSimBuild(${JSON.stringify(weightsPacket)})) assert(b.weights[18]==1.6) print("lua ok")`);
+            assert.match(require("node:child_process").execFileSync(process.env.LUA,[check],{encoding:"utf8"}),/lua ok/);
+        }
         await page.evaluate(()=>{location.hash="#equipment";});
         await page.locator(".doll-score").waitFor();
         assert.match(await page.locator(".doll-score").innerText(),/^\d+ gear points · Cat weights/);

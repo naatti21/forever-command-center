@@ -68,7 +68,7 @@ function ns.parsePersonalPlan(text)
     return mapped
 end
 
--- FCCSIM1;ctx=...;m=DPS 491.6;t=<talents>;r=spell:rank:Name,...;th=Name=Value,...;e=<engine>;d=<YYYY-MM-DD>
+-- FCCSIM1;ctx=...;m=DPS 491.6;t=<talents>;r=spell:rank:Name,...;th=Name=Value,...;e=<engine>;d=<YYYY-MM-DD>;w=<stat index>:<weight>,...
 -- Produced by the desktop Simulation page. Parsed strictly; nothing is executed.
 function ns.parseSimBuild(text)
     if type(text) ~= "string" or #text > 4096 or text:sub(1, 8) ~= "FCCSIM1;" then return end
@@ -83,6 +83,18 @@ function ns.parseSimBuild(text)
     local build = {talents=talents, context=(fields.ctx or ""):sub(1, 80), metric=(fields.m or ""):sub(1, 40), ranks={}, thresholds={}}
     if fields.e and fields.e:match("^[%w%.%-]+$") and #fields.e <= 40 then build.engine = fields.e end
     if fields.d and fields.d:match("^%d%d%d%d%-%d%d%-%d%d$") then build.simulatedOn = fields.d end
+    if fields.w and fields.w ~= "" then
+        local weights, count = {}, 0
+        for entry in (fields.w .. ","):gmatch("(.-),") do
+            if entry ~= "" then
+                local index, value = entry:match("^(%d+):(%-?%d+%.?%d*)$")
+                index, value = tonumber(index), tonumber(value)
+                if not index or index > 39 or not value or math.abs(value) > 100 or count >= 40 then return end
+                weights[index], count = value, count + 1
+            end
+        end
+        build.weights = weights
+    end
     for entry in ((fields.r or "") .. ","):gmatch("(.-),") do
         if entry ~= "" then
             local spell, rank, name = entry:match("^(%d+):([1-5]):([%a %'%-]+)$")
@@ -131,9 +143,17 @@ function ns.importSimBuild()
             if not build or not p then print("FCC: That is not a simulated build from the FCC app."); return end
             build.importedAt = type(time) == "function" and time() or nil
             build.gameBuild = ns.gameBuild()
-            p.simBuild = build
-            print("FCC: Simulated build saved. Open More → Talents to compare it with your talents.")
-            if ns.showSection then ns.showSection("Talents") end
+            if build.weights then
+                p.simWeights = {w=build.weights, context=build.context, importedAt=build.importedAt, gameBuild=build.gameBuild}
+            end
+            if #build.ranks > 0 or not build.weights then
+                p.simBuild = build
+                print("FCC: Simulated build saved. Open More → Talents to compare it with your talents." .. (build.weights and " Stat weights saved too: Gear shows points." or ""))
+                if ns.showSection then ns.showSection("Talents") end
+            else
+                print("FCC: Stat weights saved. The Gear tab now shows points for each item.")
+                if ns.showSection then ns.showSection("Gear") end
+            end
         end,
     }
     StaticPopup_Show("FCC_SIM_BUILD")
@@ -222,10 +242,211 @@ local function tip(frame, title, text)
     frame:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
 end
 
+-- ---------------------------------------------------------------------------
+-- Look: one dark theme like the desktop app. Flat panels, thin gold edges.
+local THEME = {bg={0.035, 0.05, 0.085, 0.97}, panel={0.075, 0.1, 0.155, 0.92}, edge={0.42, 0.35, 0.2, 1},
+    gold={0.84, 0.67, 0.35}, text={0.92, 0.93, 0.95}, muted={0.6, 0.64, 0.7}}
+local WHITE = "Interface\\Buttons\\WHITE8X8"
+local function flat(frame, color, edge)
+    if not frame.SetBackdrop then return end
+    frame:SetBackdrop({bgFile=WHITE, edgeFile=WHITE, edgeSize=1})
+    frame:SetBackdropColor(unpack(color or THEME.panel))
+    frame:SetBackdropBorderColor(unpack(edge or THEME.edge))
+end
+local function quality(q)
+    local c = ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[q or 1]
+    if c then return c.r, c.g, c.b end
+    return 0.6, 0.6, 0.6
+end
+
+-- Stat weights (Agility = 1) arrive with /fcc sim. Item stats come from the game, so random
+-- suffixes count; enchant stats come from the WoWSims database in GearNames.lua.
+local STAT_INDEX = {ITEM_MOD_STRENGTH_SHORT=0, ITEM_MOD_AGILITY_SHORT=1, ITEM_MOD_STAMINA_SHORT=2, ITEM_MOD_INTELLECT_SHORT=3,
+    ITEM_MOD_SPIRIT_SHORT=13, ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_FERAL_ATTACK_POWER_SHORT=16,
+    ITEM_MOD_HIT_RATING_SHORT=17, ITEM_MOD_CRIT_RATING_SHORT=18, ITEM_MOD_HASTE_RATING_SHORT=19,
+    ITEM_MOD_EXPERTISE_RATING_SHORT=21, ITEM_MOD_DEFENSE_SKILL_RATING_SHORT=22, ITEM_MOD_DODGE_RATING_SHORT=25,
+    RESISTANCE0_NAME=27}
+local function itemStatsOf(link)
+    local get = (C_Item and C_Item.GetItemStats) or GetItemStats
+    if type(get) ~= "function" or type(link) ~= "string" then return end
+    local ok, stats = pcall(get, link)
+    if ok and type(stats) == "table" then return stats end
+end
+function ns.itemPoints(entry, weights)
+    if type(weights) ~= "table" or type(entry) ~= "table" then return end
+    local total, any = 0, false
+    for key, value in pairs(itemStatsOf(entry.link) or {}) do
+        local index = STAT_INDEX[key]
+        if index and weights[index] and type(value) == "number" then total = total + weights[index] * value; any = true end
+    end
+    local enchant = entry.enchantID and ns.gearNames and ns.gearNames.enchantStats[entry.enchantID]
+    for index, value in pairs(enchant or {}) do
+        local w = weights[index] or (index == 28 and weights[27])
+        if w then total = total + w * value; any = true end
+    end
+    if any then return total end
+end
+function ns.enchantName(id)
+    return id and ((ns.gearNames and ns.gearNames.enchants[id]) or ("Enchant #" .. id))
+end
+
+-- Paperdoll in the game's own order: left and right of the character, weapons below.
+local DOLL_LEFT, DOLL_RIGHT, DOLL_BOTTOM = {1, 2, 3, 15, 5, 4, 19, 9}, {10, 6, 7, 8, 11, 12, 13, 14}, {16, 17, 18}
+local doll, briefCard
+local function dollSlot(parent)
+    local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
+    b:SetSize(38, 38)
+    flat(b, {0.02, 0.03, 0.05, 1}, {0.3, 0.3, 0.32, 1})
+    b.icon = b:CreateTexture(nil, "ARTWORK")
+    b.icon:SetPoint("TOPLEFT", 2, -2); b.icon:SetPoint("BOTTOMRIGHT", -2, 2)
+    b.name = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    b.detail = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    b.points = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    b:SetHighlightTexture(WHITE)
+    local hl = b.GetHighlightTexture and b:GetHighlightTexture()
+    if hl and hl.SetVertexColor then hl:SetVertexColor(1, 1, 1, 0.12) end
+    return b
+end
+local function buildDoll()
+    doll = CreateFrame("Frame", nil, content)
+    doll.slots = {}
+    for _, list in ipairs({DOLL_LEFT, DOLL_RIGHT, DOLL_BOTTOM}) do
+        for _, slot in ipairs(list) do doll.slots[slot] = dollSlot(doll) end
+    end
+    doll.center = CreateFrame("Frame", nil, doll, "BackdropTemplate")
+    flat(doll.center, {0.05, 0.07, 0.11, 0.9})
+    doll.title = doll.center:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    doll.title:SetPoint("TOP", 0, -8)
+    doll.sub = doll.center:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    doll.sub:SetPoint("TOP", doll.title, "BOTTOM", 0, -2)
+    local ok, model = pcall(CreateFrame, "PlayerModel", nil, doll.center)
+    if ok and model then
+        doll.model = model
+        model:SetPoint("TOPLEFT", 6, -42); model:SetPoint("BOTTOMRIGHT", -6, 46)
+    end
+    doll.score = doll.center:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge")
+    doll.score:SetPoint("BOTTOM", 0, 20)
+    doll.scoreLabel = doll.center:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    doll.scoreLabel:SetPoint("BOTTOM", 0, 6)
+end
+local function layoutSlot(b, slot, x, y, side)
+    b:ClearAllPoints(); b:SetPoint("TOPLEFT", doll, "TOPLEFT", x, y)
+    for _, f in ipairs({b.name, b.detail}) do f:ClearAllPoints(); f:SetWidth(150); f:SetJustifyH(side == "right" and "RIGHT" or "LEFT") end
+    if side == "right" then
+        b.name:SetPoint("TOPRIGHT", b, "TOPLEFT", -6, -3); b.detail:SetPoint("TOPRIGHT", b.name, "BOTTOMRIGHT", 0, -2)
+    else
+        b.name:SetPoint("TOPLEFT", b, "TOPRIGHT", 6, -3); b.detail:SetPoint("TOPLEFT", b.name, "BOTTOMLEFT", 0, -2)
+    end
+    b.points:ClearAllPoints(); b.points:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -2, 2)
+end
+-- Draws the paperdoll at the top of the scroll area and returns its height.
+local function drawDoll(gear, weights, width, top, onPick)
+    if not doll then buildDoll() end
+    local rowH, cols = 44, width >= 560
+    local height = (cols and 8 or 11) * rowH + rowH + 8
+    doll:ClearAllPoints(); doll:SetPoint("TOPLEFT", content, "TOPLEFT", 2, -top); doll:SetSize(width, height)
+    local bySlot, total, scored = {}, 0, false
+    for _, e in ipairs(gear or {}) do bySlot[e.slot] = e end
+    local function place(slot, x, y, side)
+        local b, e = doll.slots[slot], bySlot[slot]
+        layoutSlot(b, slot, x, y, side)
+        if e then
+            local name, link, q, icon = itemInfo(e.itemID)
+            name = (e.link and e.link:match("|h%[(.-)%]|h")) or name or ("Item #" .. e.itemID)
+            b.icon:SetTexture(icon or "Interface\\Icons\\INV_Misc_QuestionMark"); b.icon:SetDesaturated(false); b.icon:SetAlpha(1)
+            local r, g, bl = quality(q)
+            if b.SetBackdropBorderColor then b:SetBackdropBorderColor(r, g, bl, 1) end
+            b.name:SetText(name); b.name:SetTextColor(r, g, bl)
+            b.detail:SetText(e.enchantID and ns.enchantName(e.enchantID) or slotNames[slot]); b.detail:SetTextColor(e.enchantID and 0.3 or 0.6, e.enchantID and 0.9 or 0.64, e.enchantID and 0.3 or 0.7)
+            local points = ns.itemPoints(e, weights)
+            if points then total = total + points; scored = true end
+            b.points:SetText(points and string.format("%.0f", points) or "")
+            b:SetScript("OnEnter", function(self)
+                if not GameTooltip then return end
+                GameTooltip:SetOwner(self, side == "right" and "ANCHOR_LEFT" or "ANCHOR_RIGHT")
+                GameTooltip:SetHyperlink(e.link or link or ("item:" .. e.itemID))
+                if points then GameTooltip:AddLine("FCC · " .. string.format("%.1f", points) .. " points with your stat weights", THEME.gold[1], THEME.gold[2], THEME.gold[3]) end
+                GameTooltip:Show()
+            end)
+            b:SetScript("OnClick", function() onPick(e.itemID) end)
+        else
+            b.icon:SetTexture("Interface\\PaperDoll\\UI-Backpack-EmptySlot"); b.icon:SetAlpha(0.35)
+            if b.SetBackdropBorderColor then b:SetBackdropBorderColor(0.22, 0.22, 0.25, 1) end
+            b.name:SetText(slotNames[slot]); b.name:SetTextColor(unpack(THEME.muted))
+            b.detail:SetText(gear and "Empty" or "Unknown"); b.detail:SetTextColor(0.45, 0.47, 0.5)
+            b.points:SetText("")
+            b:SetScript("OnEnter", nil); b:SetScript("OnClick", nil)
+        end
+        b:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+        b:Show()
+    end
+    if cols then
+        for i, slot in ipairs(DOLL_LEFT) do place(slot, 0, -(i - 1) * rowH, "left") end
+        for i, slot in ipairs(DOLL_RIGHT) do place(slot, width - 38, -(i - 1) * rowH, "right") end
+        local start = math.max(0, (width - 3 * 194 - 12) / 2)
+        for i, slot in ipairs(DOLL_BOTTOM) do place(slot, start + (i - 1) * 200, -8 * rowH - 6, "left") end
+        doll.center:ClearAllPoints(); doll.center:SetPoint("TOPLEFT", doll, "TOPLEFT", 200, 0); doll.center:SetSize(width - 400, 8 * rowH - 6)
+        doll.center:Show()
+    else
+        local order = {}
+        for _, list in ipairs({DOLL_LEFT, DOLL_RIGHT, DOLL_BOTTOM}) do for _, slot in ipairs(list) do order[#order + 1] = slot end end
+        for i, slot in ipairs(order) do place(slot, ((i - 1) % 2) * (width / 2), -math.floor((i - 1) / 2) * rowH, "left") end
+        doll.center:Hide()
+    end
+    doll.title:SetText(snapshot and snapshot.name or "")
+    local cr, cg, cb = 1, 0.49, 0.04
+    local classColor = snapshot and RAID_CLASS_COLORS and RAID_CLASS_COLORS[snapshot.classFile or ""]
+    if classColor then cr, cg, cb = classColor.r, classColor.g, classColor.b end
+    doll.title:SetTextColor(cr, cg, cb)
+    doll.sub:SetText(snapshot and ("Level " .. (snapshot.level or "?") .. " " .. (snapshot.className or "")) or "")
+    if doll.model and doll.model.SetUnit then pcall(doll.model.SetUnit, doll.model, "player") end
+    doll.score:SetText(scored and string.format("%.0f", total) or "")
+    doll.scoreLabel:SetText(scored and "gear points · your stat weights" or "Stat weights: Simulation in the FCC app, then /fcc sim")
+    doll:Show()
+    return height
+end
+
+-- Briefing header: name, level and an XP bar with the rested part shaded.
+local function drawBriefCard(width, top)
+    if not briefCard then
+        briefCard = CreateFrame("Frame", nil, content, "BackdropTemplate")
+        flat(briefCard)
+        briefCard.name = briefCard:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+        briefCard.name:SetPoint("TOPLEFT", 10, -9)
+        briefCard.level = briefCard:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        briefCard.level:SetPoint("LEFT", briefCard.name, "RIGHT", 8, 0)
+        briefCard.rested = CreateFrame("StatusBar", nil, briefCard)
+        briefCard.rested:SetPoint("TOPLEFT", 10, -34); briefCard.rested:SetPoint("TOPRIGHT", -10, -34); briefCard.rested:SetHeight(10)
+        briefCard.rested:SetStatusBarTexture(WHITE); briefCard.rested:SetStatusBarColor(0.3, 0.45, 0.85, 0.45)
+        briefCard.xp = CreateFrame("StatusBar", nil, briefCard)
+        briefCard.xp:SetAllPoints(briefCard.rested)
+        briefCard.xp:SetStatusBarTexture(WHITE); briefCard.xp:SetStatusBarColor(0.62, 0.33, 0.9, 1)
+        briefCard.track = briefCard:CreateTexture(nil, "BACKGROUND")
+        briefCard.track:SetAllPoints(briefCard.rested); briefCard.track:SetColorTexture(1, 1, 1, 0.06)
+        briefCard.info = briefCard:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+        briefCard.info:SetPoint("TOPLEFT", briefCard.rested, "BOTTOMLEFT", 0, -4)
+    end
+    briefCard:ClearAllPoints(); briefCard:SetPoint("TOPLEFT", content, "TOPLEFT", 2, -top); briefCard:SetSize(width, 62)
+    local s = snapshot or {}
+    briefCard.name:SetText(s.name or "Character observation unknown")
+    local classColor = RAID_CLASS_COLORS and RAID_CLASS_COLORS[s.classFile or ""]
+    if classColor then briefCard.name:SetTextColor(classColor.r, classColor.g, classColor.b) end
+    briefCard.level:SetText(s.level and ("Level " .. s.level .. (s.className and " · " .. s.className or "")) or "")
+    local max = (s.xpMax and s.xpMax > 0) and s.xpMax or 1
+    briefCard.xp:SetMinMaxValues(0, max); briefCard.xp:SetValue(s.xp or 0)
+    briefCard.rested:SetMinMaxValues(0, max); briefCard.rested:SetValue(math.min(max, (s.xp or 0) + (s.restedXP or 0)))
+    local pct = s.xp and s.xpMax and s.xpMax > 0 and math.floor(100 * s.xp / s.xpMax) or nil
+    briefCard.info:SetText(pct and (pct .. "% of level " .. s.level .. (s.restedXP and s.restedXP > 0 and (" · rested " .. s.restedXP .. " XP") or "")) or "XP unknown")
+    briefCard:Show()
+    return 62
+end
+
 local function refresh()
     if not window or not window:IsShown() then return end
     for _, c in ipairs(controls) do c:Hide() end
     if materialInput then materialInput:Hide() end
+    if doll then doll:Hide() end
+    if briefCard then briefCard:Hide() end
     local p, pack = personal(), research()
     local index = indexItems(pack)
     local cursor, used = 0, 0
@@ -239,7 +460,14 @@ local function refresh()
             button.icon = button:CreateTexture(nil, "ARTWORK")
             button.icon:SetSize(22, 22)
             button.icon:SetPoint("TOPLEFT", 6, -3)
-            button:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight")
+            button.bg = button:CreateTexture(nil, "BACKGROUND")
+            button.bg:SetPoint("TOPLEFT", 0, -1); button.bg:SetPoint("BOTTOMRIGHT", 0, 1)
+            button.accent = button:CreateTexture(nil, "BORDER")
+            button.accent:SetPoint("TOPLEFT", 0, -1); button.accent:SetPoint("BOTTOMLEFT", 0, 1); button.accent:SetWidth(2)
+            button.accent:SetColorTexture(THEME.gold[1], THEME.gold[2], THEME.gold[3], 0.8)
+            button:SetHighlightTexture(WHITE)
+            local hl = button.GetHighlightTexture and button:GetHighlightTexture()
+            if hl and hl.SetVertexColor then hl:SetVertexColor(THEME.gold[1], THEME.gold[2], THEME.gold[3], 0.1) end
             controls[used] = button
         end
         button:ClearAllPoints()
@@ -248,9 +476,13 @@ local function refresh()
         button.text:ClearAllPoints()
         button.text:SetPoint("TOPLEFT", itemID and 35 or 7, -5)
         button.text:SetPoint("RIGHT", button, "RIGHT", -8, 0)
-        button.text:SetTextColor(callback and 0.78 or 0.92, callback and 0.84 or 0.92, callback and 0.56 or 0.9)
+        button.text:SetTextColor(callback and 0.95 or 0.86, callback and 0.88 or 0.88, callback and 0.7 or 0.9)
         button.text:SetText(text)
-        local height = math.max(25, button.text:GetStringHeight() + 10)
+        -- Clickable rows sit on a faint card with a gold edge; plain rows are text.
+        button.bg:SetColorTexture(1, 1, 1, callback and 0.04 or 0)
+        button.accent:SetShown(callback ~= nil and not itemID)
+        if button.EnableMouse then button:EnableMouse(callback ~= nil or itemID ~= nil) end
+        local height = math.max(26, button.text:GetStringHeight() + 12)
         button:SetHeight(height)
         button:SetScript("OnClick", callback)
         button:SetScript("OnEnter", nil)
@@ -273,7 +505,10 @@ local function refresh()
             button:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
         end
         button:Show()
-        cursor = cursor + height
+        cursor = cursor + height + 2
+    end
+    local function section(text)
+        row("|cffd6aa5a" .. text:upper() .. "|r")
     end
 
     local function itemRow(item, prefix, link)
@@ -302,7 +537,7 @@ local function refresh()
     scroll:SetPoint("BOTTOMRIGHT",-31,12)
     for name, b in pairs(tabButtons) do
         local active = name == tab or (name == "More" and tab ~= "Overview" and tab ~= "Gear" and tab ~= "Legacy")
-        if active and not selectedItem then b:LockHighlight() else b:UnlockHighlight() end
+        b:SetActive(active and not selectedItem)
     end
     heading:SetText(selectedItem and "Acquisition" or tab=="Overview" and "Character Briefing" or tab)
     back:SetShown(detail)
@@ -385,15 +620,11 @@ local function refresh()
     elseif tab=="Gear" or (tab=="Dungeons" and term~="") then
         if term == "" then
             local gear = snapshot and (snapshot.equipment or snapshot.lastKnownEquipment)
-            row(snapshot and not snapshot.equipment and gear and "Previously observed equipment" or "Observed equipment")
-            for _, e in ipairs(gear or {}) do
-                local name = e.link and e.link:match("|h%[(.-)%]|h") or itemInfo(e.itemID)
-                local item = index[e.itemID] or {id=e.itemID, name=name or "Item #" .. e.itemID}
-                local variants = (e.enchantID and " · Enchant " .. e.enchantID or "") .. (e.suffixID and " · Suffix " .. e.suffixID or "")
-                itemRow(item, (slotNames[e.slot] or "Slot") .. variants .. " · ", e.link)
-            end
-            if not gear then row("Equipment is unknown") end
-            row("Research targets and alternatives")
+            if snapshot and not snapshot.equipment and gear then row("Previously observed equipment") end
+            cursor = cursor + drawDoll(gear, p and p.simWeights and p.simWeights.w, width - 50, cursor, function(id)
+                selectedItem = id; scroll:SetVerticalScroll(0); refresh()
+            end) + 6
+            section("Research targets and alternatives")
         end
         local found = false
         for _, item in ipairs(pack and pack.items or {}) do
@@ -401,18 +632,16 @@ local function refresh()
         end
         if not found then row("No matching research items.") end
     elseif tab == "Overview" then
-        row(snapshot and snapshot.name .. " · Level " .. snapshot.level .. (snapshot.className and " · " .. snapshot.className or "") or "Character observation unknown")
+        cursor = cursor + drawBriefCard(width - 50, cursor) + 6
         if p and ns.simBuildStale(p.simBuild) then
             row("|cffff9933Simulated build may be out of date.|r Open More → Talents.", function() if ns.showSection then ns.showSection("Talents") end end)
         end
         if snapshot then
-            if snapshot.xp and snapshot.xpMax and snapshot.xp < snapshot.xpMax then
-                row("Observed XP "..snapshot.xp.." / "..snapshot.xpMax)
-            end
             local suggested=ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot) or {}
             if suggested[1] then
                 local d=suggested[1]
-                row(d.name.." · missing Legacy criterion · suggested level "..d.low.."–"..d.high..". Check entry separately.")
+                section("Next step")
+                row(d.name.." · missing Legacy criterion · suggested level "..d.low.."–"..d.high..". Check entry separately.", function() ns.showSection("Legacy") end)
             end
             for _, pSkill in ipairs(snapshot.professions or {}) do
                 if pSkill.rank == pSkill.maxRank and pSkill.maxRank < 300 then
@@ -420,8 +649,11 @@ local function refresh()
                 end
             end
         end
-        if snapshot and snapshot.restedXP then row("Measured rested XP · "..snapshot.restedXP) end
-        if pack then row("Research Pack " .. (pack.mission007Candidate and pack.mission007Candidate.packVersion or pack.manifest.version)) end
+        if p and p.simBuild then
+            section("Simulated build")
+            row(p.simBuild.context .. (p.simBuild.metric ~= "" and " · " .. p.simBuild.metric or ""), function() ns.showSection("Talents") end)
+        end
+        if pack then row("|cff8a93a0Research Pack " .. (pack.mission007Candidate and pack.mission007Candidate.packVersion or pack.manifest.version) .. "|r") end
         local shown=0
         for id, mark in pairs(p and p.items or {}) do
             if mark == "target" and shown<2 then
@@ -677,10 +909,36 @@ function ns.updateSnapshot(row)
 end
 
 local function button(parent, label, width, point, relative, relativePoint, x, y, callback)
-    local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
+    local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
     b:SetSize(width, 24)
     b:SetPoint(point, relative, relativePoint, x, y)
-    b:SetText(label)
+    flat(b, {0.1, 0.13, 0.19, 1}, {0.26, 0.28, 0.33, 1})
+    b.label = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    b.label:SetPoint("CENTER", 0, 0)
+    b.label:SetText(label)
+    b.SetText = function(self, text) self.label:SetText(text) end
+    b:SetScript("OnClick", callback)
+    b:SetHighlightTexture(WHITE)
+    local hl = b.GetHighlightTexture and b:GetHighlightTexture()
+    if hl and hl.SetVertexColor then hl:SetVertexColor(THEME.gold[1], THEME.gold[2], THEME.gold[3], 0.14) end
+    return b
+end
+
+-- Flat tab: text with a gold underline when active.
+local function tabButton(parent, label, width, x, callback)
+    local b = CreateFrame("Button", nil, parent)
+    b:SetSize(width, 26)
+    b:SetPoint("TOPLEFT", parent, "TOPLEFT", x, -36)
+    b.label = b:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    b.label:SetPoint("CENTER", 0, 1)
+    b.label:SetText(label)
+    b.line = b:CreateTexture(nil, "ARTWORK")
+    b.line:SetPoint("BOTTOMLEFT", 6, 0); b.line:SetPoint("BOTTOMRIGHT", -6, 0); b.line:SetHeight(2)
+    b.line:SetColorTexture(THEME.gold[1], THEME.gold[2], THEME.gold[3], 1)
+    b.SetActive = function(self, on)
+        self.line:SetShown(on)
+        if on then self.label:SetTextColor(1, 0.86, 0.5) else self.label:SetTextColor(0.62, 0.66, 0.72) end
+    end
     b:SetScript("OnClick", callback)
     return b
 end
@@ -695,9 +953,13 @@ local function createWindow()
     window:SetClampedToScreen(true)
     window:SetMovable(true)
     window:EnableMouse(true)
-    window:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8X8", edgeFile="Interface\\Tooltips\\UI-Tooltip-Border", edgeSize=12})
-    window:SetBackdropColor(0.055, 0.086, 0.141, 0.98)
-    window:SetBackdropBorderColor(0.49, 0.42, 0.25)
+    flat(window, THEME.bg, THEME.edge)
+    local titleBar = window:CreateTexture(nil, "BACKGROUND", nil, 1)
+    titleBar:SetPoint("TOPLEFT", 1, -1); titleBar:SetPoint("TOPRIGHT", -1, -1); titleBar:SetHeight(34)
+    titleBar:SetColorTexture(0.07, 0.09, 0.14, 1)
+    local tabRule = window:CreateTexture(nil, "BORDER")
+    tabRule:SetPoint("TOPLEFT", 8, -62); tabRule:SetPoint("TOPRIGHT", -8, -62); tabRule:SetHeight(1)
+    tabRule:SetColorTexture(1, 1, 1, 0.08)
     local ui = p and p.ui or {}
     local savedScale = type(ui.scale) == "number" and ui.scale or 1
     window:SetScale(math.max(0.65, math.min(1.3, savedScale)))
@@ -718,23 +980,22 @@ local function createWindow()
     end)
     heading = drag:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     heading:SetPoint("LEFT", 10, 0)
-    close = CreateFrame("Button", nil, window, "UIPanelCloseButton")
-    close:SetPoint("TOPRIGHT", 0, 0)
+    close = button(window, "×", 26, "TOPRIGHT", window, "TOPRIGHT", -6, -5, function() window:Hide() end)
     close:SetScript("OnClick", function() window:Hide() end)
     local function changeScale(delta)
         local nextScale = math.max(0.65, math.min(1.3, window:GetScale() + delta))
         window:SetScale(nextScale)
         if p then ui.scale = nextScale end
     end
-    scaleUp = button(window, "+", 26, "RIGHT", close, "LEFT", 0, 0, function() changeScale(0.1) end)
-    scaleDown = button(window, "−", 26, "RIGHT", scaleUp, "LEFT", 0, 0, function() changeScale(-0.1) end)
+    scaleUp = button(window, "+", 26, "RIGHT", close, "LEFT", -4, 0, function() changeScale(0.1) end)
+    scaleDown = button(window, "−", 26, "RIGHT", scaleUp, "LEFT", -4, 0, function() changeScale(-0.1) end)
     tip(scaleUp, "Larger window", "Your size is remembered.")
     tip(scaleDown, "Smaller window", "Your size is remembered.")
     local tabHelp = {Overview="Your character at a glance and what to do next.", Gear="Your equipment and researched upgrades.",
         Legacy="Legacy challenges and dungeons still missing for this character.", More="Talents, dungeons, crafting, targets, research and patch notes."}
     for i, section in ipairs({"Overview", "Gear", "Legacy", "More"}) do
         local label = section=="Overview" and "Briefing" or section
-        tabButtons[section] = button(window, label, 66, "TOPLEFT", window, "TOPLEFT", 12 + (i-1)*69, -39, function()
+        tabButtons[section] = tabButton(window, label, 76, 8 + (i-1)*78, function()
             ns.showSection(section)
         end)
         tip(tabButtons[section], label, tabHelp[section])

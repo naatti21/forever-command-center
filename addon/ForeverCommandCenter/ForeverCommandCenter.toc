@@ -9,5 +9,6 @@
 Readiness.lua
 Legacy.lua
 Advisor.lua
+GearNames.lua
 ResearchUI.lua
 ForeverCommandCenter.lua

@@ -202,4 +202,18 @@ assert(ns.simBuildStale(fresh,1000+15*86400):find("15 days ago",1,true))
 FCCPersonalDB.simBuild=fresh; fresh.gameBuild="1.60.1.71000"
 ns.showSection("Talents"); assert(visible("Recommendation may be out of date"))
 GetBuildInfo=realBuildInfo
+local weighted=assert(ns.parseSimBuild("FCCSIM1;ctx=Cat raid;m=DPS 900;t=050021-541-055;w=1:1,0:0.887,18:0.791,28:-0.5"))
+equal(weighted.weights[1],1); equal(weighted.weights[18],0.791); equal(weighted.weights[28],-0.5); equal(#weighted.ranks,0)
+assert(not ns.parseSimBuild("FCCSIM1;t=05-5-5;w=99:1"))
+assert(not ns.parseSimBuild("FCCSIM1;t=05-5-5;w=1:1e9"))
+C_Item={GetItemStats=function(link) if link=="L" then return {ITEM_MOD_AGILITY_SHORT=4,ITEM_MOD_CRIT_RATING_SHORT=10,ITEM_MOD_SPIRIT_SHORT=3} end end,
+    GetItemInfo=C_Item and C_Item.GetItemInfo}
+assert(loadfile(base .. "GearNames.lua"))("ForeverCommandCenter",ns)
+local pts=ns.itemPoints({link="L",enchantID=247},weighted.weights)
+assert(math.abs(pts-(4+7.91+3))<1e-9, pts)
+equal(ns.enchantName(8481),"Medium Armor Kit"); equal(ns.enchantName(1),"Enchant #1")
+FCCPersonalDB.simWeights={w=weighted.weights}
+ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",equipment={{slot=15,itemID=220606,link="L",enchantID=247}}})
+ns.showSection("Gear"); assert(visible("gear points · your stat weights"))
+ns.showSection("Overview"); assert(visible("Synthetic Druid"))
 print("FCC Research Lua tests passed")

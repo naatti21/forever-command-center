@@ -7,6 +7,8 @@
 - **Item Library** sorts by "Biggest upgrade I can wear now" (or at any level) and marks each item's gain.
 - Equipped random-suffix items now show their full stats instead of withholding them.
 - Bear stat weights include bonus armor (armor kits and cloak enchants).
+- **Addon redesign:** a dark, flat window like the desktop app with underlined tabs. Gear is a paperdoll around your 3D character with quality-coloured slots, the game's own item tooltip on hover, enchant names instead of numbers and a gear score. Briefing opens with a character card and an XP bar that shades rested XP, then "Next step" and "Simulated build" cards.
+- Stat weights reach the addon: every "Send to the addon" text now carries the character's weights (`w=`), and a stat weights result has its own. Item points in game use the item's real stats (random suffixes included) plus enchant stats from the WoWSims database (`GearNames.lua`).
 
 ## 0.5.3 Stat weights — 2026-12-10
 

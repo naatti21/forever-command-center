@@ -101,7 +101,14 @@ function simAddonPacket(trees, job, best) {
     return ["FCCSIM1", "ctx=" + label, "m=" + simUnit(job.metric) + " " + (top ? top.mean.toFixed(1) : "?"),
         "t=" + best.talents, "r=" + list.join(","), "th=" + th.join(","),
         ...(simEngineTag(job.engine) ? ["e=" + simEngineTag(job.engine)] : []),
-        ...(job.finishedAt ? ["d=" + new Date(job.finishedAt * 1000).toISOString().slice(0, 10)] : [])].join(";");
+        ...(job.finishedAt ? ["d=" + new Date(job.finishedAt * 1000).toISOString().slice(0, 10)] : []),
+        ...(simWeightsField(job.spec) ? ["w=" + simWeightsField(job.spec)] : [])].join(";");
+}
+
+// The character's stat weights for this role, as "index:weight,..." for the addon's Gear points.
+function simWeightsField(spec, weights) {
+    const w = weights ?? (typeof profile === "function" && typeof current === "function" && current() ? profile().statWeights?.[spec]?.w : null);
+    return w ? Object.entries(w).map(([k, v]) => `${k}:${Number(v).toFixed(3)}`).join(",") : "";
 }
 
 function simAddonBlock(parent, status, job, best) {
@@ -328,6 +335,22 @@ function simWeightsResult(card, job, result) {
     element(card, "p", "Weight is the value of one point of the stat compared with one point of Agility. ± is the 95% interval: two stats closer than that are worth the same." +
         (bear ? " For Bear, a negative damage-taken number is good: that stat makes you harder to kill." : ""), "fine-print");
     simUseWeights(card, job, result);
+    const w = {};
+    for (const r of result.rows || []) {
+        const index = r.index ?? SIM_STAT_INDEX[r.key];
+        if (index != null && r.weight != null && Number.isFinite(r.weight)) w[index] = Math.max(-100, Math.min(100, r.weight));
+    }
+    if (result.build?.talents && Object.keys(w).length) {
+        const box = element(card, "details", "", "sim-addon");
+        element(box, "summary", "Send to the addon");
+        element(box, "p", "In game, type /fcc sim and paste this. The Gear tab then shows points for every item with these weights.", "fine-print");
+        const text = element(box, "textarea");
+        text.readOnly = true; text.rows = 2;
+        text.value = ["FCCSIM1", "ctx=" + (job.contextLabel || job.context).replace(/[,;:=]/g, " "), "m=" + unit + " " + simNumber.format(result.base).replace(/,/g, ""),
+            "t=" + result.build.talents, ...(simEngineTag(job.engine) ? ["e=" + simEngineTag(job.engine)] : []),
+            ...(job.finishedAt ? ["d=" + new Date(job.finishedAt * 1000).toISOString().slice(0, 10)] : []), "w=" + simWeightsField(job.spec, w)].join(";");
+        simCopy(box, "Copy for the addon", text.value);
+    }
     if (result.pawn) {
         const box = element(card, "details", "", "sim-addon");
         element(box, "summary", "Use in Pawn");
