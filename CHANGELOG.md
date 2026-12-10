@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2 Paperdoll and fresh recommendations — 2026-12-10
+
+- **Equipment** is a paperdoll like the Armory: slots left and right of the character, weapons below, the character's level and stats in the middle and the chosen item's details beside them. Item quality colours the icon frame; enchants and random suffixes show by name (names from the WoWSims Forever database, `tools/build_gear_names.py`).
+- **Out-of-date recommendations are flagged.** The Simulation page marks results made on an older wowsimcli, offers the newest WoWSims release and shows a banner when the nightly simulation watch has an open finding. The bridge checks GitHub at most every 6 hours.
+- Addon: a build sent with `/fcc sim` remembers the game build and date. When the game updates (or the build is over 14 days old) Talents and Overview say so, and a chat line reminds you at login.
+
 ## 0.5.1 Command Desk + Simulation — 2026-12-09
 
 - Combines the Command Desk 0.5.0 build from the player's PC (Character Briefing, FLB export, item icons, retired session workflow) with desktop simulation.

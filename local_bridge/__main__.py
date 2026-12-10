@@ -67,7 +67,7 @@ def main(argv=None):
     store = SnapshotStore(path, collect)
     store.refresh()
     try:
-        simulation = SimulationService(args.database.parent / "simulation", args.wowsimcli)
+        simulation = SimulationService(args.database.parent / "simulation", args.wowsimcli, check_updates=True)
         server = make_server(store, args.port, db, args.tailscale_host, args.tailscale_login, simulation)
     except OSError:
         if args.open and args.port:

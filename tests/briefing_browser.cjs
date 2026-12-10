@@ -117,7 +117,7 @@ async function until(check,label) {
         assert(await js("!document.querySelector('#view').innerText.includes('Shadowfang Keep · missing account criterion')"));
         await send("Emulation.setDeviceMetricsOverride",{width:1280,height:800,deviceScaleFactor:1,mobile:false});
         await js("location.hash='#equipment';true");await view("Idol of the Dream");
-        assert(await js("document.querySelectorAll('.equipment-grid article').length===19 && !!document.querySelector('.equipment-grid .item-icon')"));
+        assert(await js("document.querySelectorAll('.equipment-grid .doll-slot').length===19 && !!document.querySelector('.equipment-grid .item-icon')"));
         await js("location.hash='#talents';true");await view("Feral Combat");
         await js("Array.from(document.querySelectorAll('.talent-tier button')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
         await view("encounter and legal talent swaps");

@@ -5,7 +5,7 @@ const fmt = new Intl.NumberFormat("en", {minimumFractionDigits:2, maximumFractio
 const labels = {default_pool:"Default pool", no_darkmoon:"No Darkmoon", no_t0_5:"No T0.5",
     no_expensive_craft:"No expensive crafted gear", dungeon:"Dungeon loot only", dungeon_quest:"Dungeon + quest", quest_priority:"Quest priority"};
 const base = "/research/mission-005/";
-let research, catalogue, items, roadmap, paths, lock, manifest, pack, mission007, itemIcons, status, snapshots = [];
+let research, catalogue, items, roadmap, paths, lock, manifest, pack, mission007, itemIcons, gearNames, status, snapshots = [];
 const cache = new Map();
 const stateKey = "fcc.connected.v1";
 let state = {schemaVersion:1,profiles:{}};
@@ -367,10 +367,10 @@ async function refresh() {
 }
 async function init() {
     let talents;
-    [research,catalogue,lock,manifest,pack,paths,talents,mission007,itemIcons]=await Promise.all([
+    [research,catalogue,lock,manifest,pack,paths,talents,mission007,itemIcons,gearNames]=await Promise.all([
         get(base+"smart-bis.json"),get(base+"gear-universe.json"),get(base+"ENGINE_LOCK.json"),
         get("/research/manifest.json"),get("/research/research-pack.json"),get("/research/mission-003/leveling-paths.json"),
-        get("/research/mission-002-talent-catalog.json"),get("/research/mission-007/candidate.json"),get("/item-icons.json").catch(()=>({}))]);
+        get("/research/mission-002-talent-catalog.json"),get("/research/mission-007/candidate.json"),get("/item-icons.json").catch(()=>({})),get("/gear-names.json").catch(()=>({}))]);
     items=new Map(catalogue.items.map(i=>[i.id,i]));
     roadmap=await get(base+"dungeon-roadmap.json");
     workingAssets.set("talents",talents);

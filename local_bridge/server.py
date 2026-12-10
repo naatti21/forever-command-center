@@ -26,6 +26,7 @@ _ASSETS = {
     "/fcc-512.png": ("fcc-512.png", "image/png"),
     "/item-icons.jpg": ("item-icons.jpg", "image/jpeg"),
     "/item-icons.json": ("item-icons.json", "application/json; charset=utf-8"),
+    "/gear-names.json": ("gear-names.json", "application/json; charset=utf-8"),
     "/unified.js": ("unified.js", "text/javascript; charset=utf-8"),
     "/simulation.js": ("simulation.js", "text/javascript; charset=utf-8"),
     "/connected": ("connected.html", "text/html; charset=utf-8"),

@@ -134,31 +134,60 @@ function equipmentPage() {
     const row=current();
     const gear=row?.equipment??row?.lastKnownEquipment;
     element(view,"p",row?.equipment?"Observed equipment":gear?"Previously observed "+shownTime(row.lastKnownEquipmentAt):"Equipment snapshot unavailable");
-    const layout=element(view,"div","","equipment-layout");
-    const grid=element(layout,"div","","equipment-grid");
-    const inspector=element(layout,"section");
-    inspector.setAttribute("aria-label","Equipment details");
+    // Paperdoll in the Armory's order: left and right columns around the character, weapons below.
+    const doll=element(view,"div","","equipment-grid paperdoll");
+    const columns={left:element(doll,"div","","doll-col doll-left"),right:element(doll,"div","","doll-col doll-right")};
+    const center=element(doll,"section","","doll-center");
+    center.setAttribute("aria-label","Equipment details");
+    const weapons=element(doll,"div","","doll-weapons");
+    if(row) {
+        const head=element(center,"div","","doll-character");
+        element(head,"h3",row.name,"class-"+String(row.classFile??"").toLowerCase());
+        element(head,"p",["Level "+row.level,row.raceName,row.className??row.classFile].filter(Boolean).join(" "));
+        const st=row.stats??{}, shown=[["Health",st.health],["Strength",st.strength],["Agility",st.agility],["Stamina",st.stamina],
+            ["Intellect",st.intellect],["Spirit",st.spirit],["Crit",st.crit!=null?st.crit.toFixed(2)+"%":null],["Dodge",st.dodge!=null?st.dodge.toFixed(2)+"%":null]]
+            .filter(([,v])=>v!=null);
+        if(shown.length) {
+            const dl=element(head,"dl","","doll-stats");
+            for(const [k,v] of shown) { element(dl,"dt",k);element(dl,"dd",String(v)); }
+        }
+    }
+    const inspector=element(center,"div","","doll-inspector");
     let chosen;
-    function inspect(worn,button) {
+    function inspect(worn,button,picked=true) {
         chosen?.setAttribute("aria-pressed","false");
         chosen=button;
         chosen.setAttribute("aria-pressed","true");
         inspector.replaceChildren();
         acquisition(inspector,worn.itemID,{observed:worn});
+        if(picked&&matchMedia("(max-width:850px)").matches) inspector.scrollIntoView({behavior:"smooth",block:"start"});
     }
-    for (const [index,slot] of gearSlots.entries()) {
-        const c=element(grid,"article");element(c,"h3",slot);
-        const worn=gear?.find(e=>e.slot===index+1);
-        if (!worn) { element(c,"p",gear?"No item reported":"Unknown");continue; }
-        const label=worn.link?.match(/\|h\[([^\]]+)\]\|h/)?.[1]??itemTitle(worn.itemID);
+    const placement=[[columns.left,[1,2,3,15,5,4,19,9]],[columns.right,[10,6,7,8,11,12,13,14]],[weapons,[16,17,18]]];
+    for (const [parent,slots] of placement) for (const slotID of slots) {
+        const slot=gearSlots[slotID-1];
+        const c=element(parent,"article","","doll-slot");
+        const worn=gear?.find(e=>e.slot===slotID);
+        const quality=worn?items.get(worn.itemID)?.raw.quality??packItems().get(worn.itemID)?.quality??"":"";
+        if (!worn) {
+            c.classList.add("doll-empty");
+            element(c,"span","","item-icon doll-placeholder").setAttribute("aria-hidden","true");
+            const text=element(c,"div","","doll-text");
+            element(text,"h3",slot);element(text,"p",gear?"Empty":"Unknown");
+            continue;
+        }
+        const suffix=worn.suffixID?gearNames?.suffixes?.[worn.suffixID]:null;
+        let label=worn.link?.match(/\|h\[([^\]]+)\]\|h/)?.[1]??itemTitle(worn.itemID);
+        if(suffix&&!label.endsWith(suffix)) label+=" "+suffix;
         const button=action(c,"",()=>inspect(worn,button));
-        button.className="quality-"+(items.get(worn.itemID)?.raw.quality??"");
+        button.className="doll-button q-"+quality;
         button.setAttribute("aria-pressed","false");
-        iconFor(button,worn.itemID);
-        element(button,"span",label);
-        if(!chosen) inspect(worn,button);
-        if(worn.enchantID) element(c,"p","Observed enchant #"+worn.enchantID);
-        if(worn.suffixID) element(c,"p","Observed suffix #"+worn.suffixID+" · Variant stats unresolved");
+        button.title=slot+": "+label;
+        if(!iconFor(button,worn.itemID)) element(button,"span","","item-icon doll-placeholder").setAttribute("aria-hidden","true");
+        const text=element(button,"span","","doll-text");
+        element(text,"h3",slot);
+        element(text,"span",label,"doll-name quality-"+quality);
+        if(worn.enchantID) element(text,"small",gearNames?.enchants?.[worn.enchantID]??"Enchant #"+worn.enchantID,"doll-enchant");
+        if(!chosen) inspect(worn,button,false);
     }
     const p=profile(), saved=element(view,"details");
     element(saved,"summary","Saved equipment and reference");

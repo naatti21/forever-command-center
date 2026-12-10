@@ -68,7 +68,7 @@ function ns.parsePersonalPlan(text)
     return mapped
 end
 
--- FCCSIM1;ctx=...;m=DPS 491.6;t=<talents>;r=spell:rank:Name,...;th=Name=Value,...
+-- FCCSIM1;ctx=...;m=DPS 491.6;t=<talents>;r=spell:rank:Name,...;th=Name=Value,...;e=<engine>;d=<YYYY-MM-DD>
 -- Produced by the desktop Simulation page. Parsed strictly; nothing is executed.
 function ns.parseSimBuild(text)
     if type(text) ~= "string" or #text > 4096 or text:sub(1, 8) ~= "FCCSIM1;" then return end
@@ -81,6 +81,8 @@ function ns.parseSimBuild(text)
     local talents = fields.t
     if not talents or not talents:match("^[0-5]*%-[0-5]*%-[0-5]*$") or #talents > 80 then return end
     local build = {talents=talents, context=(fields.ctx or ""):sub(1, 80), metric=(fields.m or ""):sub(1, 40), ranks={}, thresholds={}}
+    if fields.e and fields.e:match("^[%w%.%-]+$") and #fields.e <= 40 then build.engine = fields.e end
+    if fields.d and fields.d:match("^%d%d%d%d%-%d%d%-%d%d$") then build.simulatedOn = fields.d end
     for entry in ((fields.r or "") .. ","):gmatch("(.-),") do
         if entry ~= "" then
             local spell, rank, name = entry:match("^(%d+):([1-5]):([%a %'%-]+)$")
@@ -98,6 +100,25 @@ function ns.parseSimBuild(text)
     return build
 end
 
+function ns.gameBuild()
+    if type(GetBuildInfo) ~= "function" then return end
+    local ok, version, build = pcall(GetBuildInfo)
+    if ok and version then return tostring(version) .. (build and "." .. tostring(build) or "") end
+end
+
+-- Why a saved simulated build may no longer match the game, or nil while it is fresh.
+function ns.simBuildStale(build, now)
+    if type(build) ~= "table" then return end
+    local current = ns.gameBuild()
+    if build.gameBuild and current and build.gameBuild ~= current then
+        return "The game updated since this build was simulated (" .. build.gameBuild .. " → " .. current .. ")."
+    end
+    now = now or (type(time) == "function" and time())
+    if now and build.importedAt and now - build.importedAt > 14 * 86400 then
+        return "This build was simulated " .. math.floor((now - build.importedAt) / 86400) .. " days ago."
+    end
+end
+
 function ns.importSimBuild()
     if not StaticPopupDialogs or not StaticPopup_Show or not personal() then return end
     StaticPopupDialogs.FCC_SIM_BUILD = {
@@ -109,6 +130,7 @@ function ns.importSimBuild()
             local p = personal()
             if not build or not p then print("FCC: That is not a simulated build from the FCC app."); return end
             build.importedAt = type(time) == "function" and time() or nil
+            build.gameBuild = ns.gameBuild()
             p.simBuild = build
             print("FCC: Simulated build saved. Open More → Talents to compare it with your talents.")
             if ns.showSection then ns.showSection("Talents") end
@@ -380,6 +402,9 @@ local function refresh()
         if not found then row("No matching research items.") end
     elseif tab == "Overview" then
         row(snapshot and snapshot.name .. " · Level " .. snapshot.level .. (snapshot.className and " · " .. snapshot.className or "") or "Character observation unknown")
+        if p and ns.simBuildStale(p.simBuild) then
+            row("|cffff9933Simulated build may be out of date.|r Open More → Talents.", function() if ns.showSection then ns.showSection("Talents") end end)
+        end
         if snapshot then
             if snapshot.xp and snapshot.xpMax and snapshot.xp < snapshot.xpMax then
                 row("Observed XP "..snapshot.xp.." / "..snapshot.xpMax)
@@ -421,6 +446,13 @@ local function refresh()
                 learned[talent.spellID] = math.max(learned[talent.spellID] or 0, talent.rank)
             end
             row("Simulated build · " .. sim.context .. (sim.metric ~= "" and " · " .. sim.metric or ""))
+            local stale = ns.simBuildStale(sim)
+            if stale then
+                row("|cffff9933Recommendation may be out of date.|r " .. stale)
+                row("Run the simulation again in the FCC app, then /fcc sim.", ns.importSimBuild)
+            elseif sim.simulatedOn or sim.engine then
+                row("Simulated " .. (sim.simulatedOn or "") .. (sim.engine and " · wowsimcli " .. sim.engine or ""))
+            end
             row(sim.talents)
             local missing = 0
             for _, t in ipairs(sim.ranks or {}) do
@@ -776,6 +808,8 @@ init:RegisterEvent("PLAYER_LOGIN")
 init:SetScript("OnEvent", function(self)
     if tracker then ns.updateTracker(); return end
     self:UnregisterEvent("PLAYER_LOGIN")
+    local stale = personal() and ns.simBuildStale(personal().simBuild)
+    if stale then print("FCC: Your simulated build may be out of date. " .. stale .. " Run it again in the FCC app, then /fcc sim.") end
     pcall(self.RegisterEvent,self,"PLAYER_REGEN_DISABLED")
     pcall(self.RegisterEvent,self,"PLAYER_REGEN_ENABLED")
     if Minimap then

@@ -86,6 +86,10 @@ function simTalentTree(parent, trees, talents, base) {
 }
 
 // Text the addon imports with /fcc sim: talents, ranks by spell and start thresholds.
+function simEngineTag(text) {
+    return String(text || "").match(/v?\d+(?:\.\d+)+/)?.[0] || "";
+}
+
 function simAddonPacket(trees, job, best) {
     const ranks = simDecode(trees, best.talents), list = [];
     trees.forEach((tree, i) => tree.talents.forEach((t, j) => {
@@ -95,7 +99,9 @@ function simAddonPacket(trees, job, best) {
     const top = (job.result?.rows || [])[0];
     const label = (job.contextLabel || job.context).replace(/[,;:=]/g, " ");
     return ["FCCSIM1", "ctx=" + label, "m=" + simUnit(job.metric) + " " + (top ? top.mean.toFixed(1) : "?"),
-        "t=" + best.talents, "r=" + list.join(","), "th=" + th.join(",")].join(";");
+        "t=" + best.talents, "r=" + list.join(","), "th=" + th.join(","),
+        ...(simEngineTag(job.engine) ? ["e=" + simEngineTag(job.engine)] : []),
+        ...(job.finishedAt ? ["d=" + new Date(job.finishedAt * 1000).toISOString().slice(0, 10)] : [])].join(";");
 }
 
 function simAddonBlock(parent, status, job, best) {
@@ -113,7 +119,9 @@ function simEngineCard(parent, status) {
     element(card, "h3", "1. Simulator");
     const install = status.install || {};
     if (status.engine.available) {
-        element(card, "p", `Ready · wowsimcli ${status.engine.version}`, "callout ok");
+        const latest = status.freshness?.latestEngine, have = simEngineTag(status.engine.version);
+        if (latest && have && latest !== have) element(card, "p", `WoWSims released wowsimcli ${latest}. You have ${have}. Update so results follow the game.`, "callout warn");
+        else element(card, "p", `Ready · wowsimcli ${status.engine.version}`, "callout ok");
         element(card, "p", "WoWSims Forever updates often. Update the simulator when a patch lands so results follow the game.", "fine-print");
     } else {
         element(card, "p", "The simulator is not installed yet. FCC downloads the official wowsimcli release from the WoWSims Forever project on GitHub (about 10 MB).", "callout warn");
@@ -124,7 +132,9 @@ function simEngineCard(parent, status) {
         return false;
     }
     if (install.state === "failed" || install.state === "done") element(card, "p", install.message, install.state === "failed" ? "callout warn" : "muted");
-    const b = element(card, "button", status.engine.available ? "Update simulator" : "Install simulator", status.engine.available ? "secondary" : "primary");
+    const behind = status.freshness?.latestEngine && simEngineTag(status.engine.version) && status.freshness.latestEngine !== simEngineTag(status.engine.version);
+    const b = element(card, "button", status.engine.available ? (behind ? "Update to " + status.freshness.latestEngine : "Update simulator") : "Install simulator",
+        status.engine.available && !behind ? "secondary" : "primary");
     b.type = "button";
     b.onclick = async () => {
         b.disabled = true;
@@ -217,6 +227,8 @@ function simResultCard(parent, job, heading, status) {
     element(card, "h3", heading);
     element(card, "p", [job.contextLabel, job.gear, "wowsimcli " + job.engine, new Date(job.finishedAt * 1000).toLocaleString("en")].join(" · "), "fine-print");
     if (job.state === "failed") { element(card, "p", job.error, "callout warn"); return; }
+    const stale = simStale(job, status);
+    if (stale) element(card, "p", "Out of date · " + stale + " Run this fight again before you follow it.", "callout warn sim-stale");
     if (job.state === "cancelled") { element(card, "p", "Stopped before it finished."); return; }
     const result = job.result || {};
     const unit = simUnit(job.metric);
@@ -263,8 +275,23 @@ function simResultCard(parent, job, heading, status) {
     if (result.missingThresholds?.length) element(card, "p", "This simulator version no longer has these APL thresholds, so they were skipped: " + result.missingThresholds.join(", "), "callout warn");
 }
 
+// Why a finished result may no longer match the game, or "" while it is current.
+function simStale(job, status) {
+    const now = simEngineTag(status?.engine?.version), then = simEngineTag(job.engine);
+    if (now && then && now !== then) return `Simulated on wowsimcli ${then}; the simulator is now ${now}.`;
+    const latest = status?.freshness?.latestEngine;
+    if (latest && then && latest !== then) return `WoWSims released ${latest} after this result.`;
+    const days = job.finishedAt ? Math.floor((Date.now() / 1000 - job.finishedAt) / 86400) : 0;
+    return days > 14 ? `This result is ${days} days old.` : "";
+}
+
 function simDraw(host, status) {
     host.replaceChildren();
+    const watch = status.freshness?.watch;
+    if (watch?.open) {
+        const banner = element(host, "p", "The nightly check found that the newest simulator changes a recommended build. Update the simulator and run your fight again. ", "callout warn sim-watch");
+        if (watch.url) { const a = element(banner, "a", "What changed"); a.href = watch.url; a.target = "_blank"; a.rel = "noopener"; }
+    }
     const ready = simEngineCard(host, status);
     const job = status.job;
     if (job?.state === "running") simJobCard(element(host, "div", "", "sim-job"), job);

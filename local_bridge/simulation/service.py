@@ -26,6 +26,9 @@ from .race import race
 from .space import Config, Trees, load_thresholds
 
 RELEASES = "https://github.com/wowsims/forever/releases/latest/download/"
+LATEST_RELEASE = "https://api.github.com/repos/wowsims/forever/releases/latest"
+WATCH_ISSUES = "https://api.github.com/repos/naatti21/forever-command-center/issues?labels=sim-watch&state=open&per_page=1"
+FRESHNESS_EVERY = 6 * 3600
 CONTEXTS = [
     {"id": "cat-raid", "spec": "cat", "metric": "dps", "duration": 180, "front": False,
      "label": "Cat: raid boss from behind, 3 min"},
@@ -75,7 +78,7 @@ def _describe(config: Config, spec: str) -> dict:
 
 
 class SimulationService:
-    def __init__(self, data_dir: Path, cli: Path | None = None, launcher: tuple[str, ...] = ()):
+    def __init__(self, data_dir: Path, cli: Path | None = None, launcher: tuple[str, ...] = (), check_updates=False):
         self.data_dir = Path(data_dir)
         self.launcher = list(launcher)  # tests run a Python stand-in for wowsimcli
         self.results_dir = self.data_dir / "results"
@@ -86,6 +89,9 @@ class SimulationService:
         self._cancel = threading.Event()
         self._install = {"state": "idle"}
         self._version_cache: tuple | None = None
+        self.check_updates = check_updates  # the desktop bridge asks GitHub; tests stay offline
+        self._freshness: dict = {}
+        self._freshness_at = 0.0
 
     # -- engine ----------------------------------------------------------
     def engine_path(self) -> Path | None:
@@ -153,6 +159,35 @@ class SimulationService:
         except Exception as error:  # reported in the UI, never raised into the server
             self._install = {"state": "failed", "message": f"Install failed: {error}"[:300]}
 
+    # -- freshness -------------------------------------------------------
+    def freshness(self) -> dict:
+        """Newest wowsimcli release and the nightly watch issue, refreshed in the background every 6 hours."""
+        if self.check_updates and time.time() - self._freshness_at > FRESHNESS_EVERY:
+            self._freshness_at = time.time()
+            threading.Thread(target=self._check_freshness, daemon=True).start()
+        return dict(self._freshness)
+
+    def _check_freshness(self):
+        found = {"checkedAt": int(time.time())}
+        headers = {"User-Agent": "FCCBridge", "Accept": "application/vnd.github+json"}
+        try:
+            with urllib.request.urlopen(urllib.request.Request(LATEST_RELEASE, headers=headers), timeout=20) as r:
+                tag = str(json.loads(r.read(500_000)).get("tag_name", ""))
+            if re.fullmatch(r"v?\d+(\.\d+)+", tag):
+                found["latestEngine"] = tag
+        except Exception:  # offline is normal; the page just shows no update hint
+            pass
+        try:
+            with urllib.request.urlopen(urllib.request.Request(WATCH_ISSUES, headers=headers), timeout=20) as r:
+                issues = json.loads(r.read(200_000))
+            if isinstance(issues, list):
+                top = issues[0] if issues else None
+                found["watch"] = {"open": bool(top), "url": top.get("html_url") if top else None,
+                                  "updatedAt": top.get("updated_at") if top else None}
+        except Exception:
+            pass
+        self._freshness = found
+
     # -- jobs ------------------------------------------------------------
     def status(self) -> dict:
         defaults = {spec: {"talents": load_profile(spec)["raid"]["parties"][0]["players"][0]["talentsString"],
@@ -161,7 +196,8 @@ class SimulationService:
         if self._job:
             job = {k: v for k, v in self._job.items() if k not in ("thread",)}
         return {"engine": self.engine_info(), "install": dict(self._install), "contexts": CONTEXTS, "trees": self.tree_view(),
-                "defaults": defaults, "budgets": list(BUDGETS), "job": job, "results": self.results()}
+                "defaults": defaults, "budgets": list(BUDGETS), "job": job, "results": self.results(),
+                "freshness": self.freshness()}
 
     def tree_view(self) -> list[dict]:
         """Talent tree layout for the dashboard, in talent-string order."""

@@ -91,10 +91,32 @@ progress { display:block; width:100%; height:.4rem; accent-color:var(--gold); }
 .rest-meter { accent-color:var(--rest); }
 .brief-recommendation h4 { margin-bottom:.4rem; }
 .equipment-layout,.talent-layout { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:1rem; align-items:start; }
-.equipment-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
-.equipment-grid article { min-width:0; padding:.65rem; }
+.paperdoll { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr); grid-template-areas:"left center right" "weapons weapons weapons"; gap:.75rem; align-items:start; }
+.equipment-grid article.doll-slot { display:flex; }
+.doll-slot > * { flex:1; }
+.doll-left { grid-area:left; }.doll-right { grid-area:right; }.doll-center { grid-area:center; min-width:0; }
+.doll-col { display:grid; gap:.35rem; grid-template-rows:repeat(8,minmax(3.5rem,1fr)); align-self:stretch; }
+.doll-weapons { grid-area:weapons; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; max-width:44rem; width:100%; justify-self:center; }
+.equipment-grid article.doll-slot { min-width:0; padding:0; border:0; background:none; box-shadow:none; }
+.doll-slot h3 { margin:0; font-size:.68rem; font-weight:500; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+.doll-slot p,.doll-slot small { margin:0; font-size:.74rem; display:block; }
+.doll-button,.equipment-grid article.doll-empty { display:flex; gap:.55rem; align-items:center; width:100%; min-height:3.2rem; padding:.3rem .45rem; text-align:left; border:1px solid var(--border); border-radius:6px; background:rgba(0,0,0,.18); }
+.equipment-grid article.doll-empty { opacity:.5; border-style:dashed; }
+.doll-text { min-width:0; display:block; overflow-wrap:anywhere; }
+.doll-name { display:block; font-weight:600; line-height:1.2; }
+.doll-enchant { color:#82d85d; }
+.doll-right .doll-button,.equipment-grid .doll-right article.doll-empty { flex-direction:row-reverse; text-align:right; }
+.doll-button:hover { border-color:#786445; background:rgba(214,170,90,.08); }
+.doll-button[aria-pressed="true"] { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold) inset; }
+.doll-button .item-icon,.item-icon.doll-placeholder { width:40px; height:40px; border-width:2px; }
+.item-icon.doll-placeholder { background:rgba(255,255,255,.04); border-style:dashed; border-color:var(--border); }
+.q-0 .item-icon{border-color:#9d9d9d}.q-1 .item-icon{border-color:#ddd}.q-2 .item-icon{border-color:#1eff00}.q-3 .item-icon{border-color:#0070dd}.q-4 .item-icon{border-color:#a335ee}.q-5 .item-icon{border-color:#ff8000}
+.doll-character { text-align:center; padding:.65rem; border:1px solid var(--border); border-radius:8px; margin-bottom:.6rem; background:radial-gradient(ellipse at top,rgba(214,170,90,.12),transparent 70%); }
+.doll-character h3 { margin:0; font-size:1.25rem; }.doll-character p { margin:.15rem 0 .4rem; }
+.doll-stats { display:grid; grid-template-columns:repeat(4,auto); justify-content:center; gap:.15rem .9rem; margin:0; font-size:.8rem; }
+.doll-stats dt { color:var(--muted); }.doll-stats dd { margin:0 0 .25rem; font-weight:600; }
 .equipment-grid p { margin:.3rem 0; }
-.equipment-grid button,.item-label { display:flex; gap:.6rem; align-items:center; width:100%; text-align:left; overflow-wrap:anywhere; }
+.item-label { display:flex; gap:.6rem; align-items:center; width:100%; text-align:left; overflow-wrap:anywhere; }
 .item-label h3 { margin:0; }
 .item-icon { width:38px; height:38px; flex:none; border:1px solid #786445; border-radius:4px; background-image:url("/item-icons.jpg"); background-repeat:no-repeat; background-origin:padding-box; background-clip:padding-box; }
 .talent-tree { display:grid; gap:.45rem; }
@@ -123,7 +145,10 @@ progress { display:block; width:100%; height:.4rem; accent-color:var(--gold); }
   .brief-row[open] .brief-mobile-details { display:block; padding:.7rem 1rem 1rem; }
   button,select,summary { min-height:44px; }
   .research-controls { margin-top:0; }
-  .equipment-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); }
+  .paperdoll { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"char char" "left right" "weapons weapons" "detail detail"; }
+  .doll-center { display:contents; }
+  .doll-character { grid-area:char; margin:0; }.doll-inspector { grid-area:detail; scroll-margin-top:1rem; }
+  .doll-weapons { grid-template-columns:minmax(0,1fr); }
 }
 @media(max-width:370px) {
   .brand h1 { max-width:8rem; }

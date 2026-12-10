@@ -52,7 +52,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         await page.setViewportSize({width:1280,height:800});
         await page.getByRole("link",{name:"Equipment",exact:true}).click();
         await page.getByText("Observed suffix #17 · Variant stats unresolved").waitFor();
-        assert.equal(await page.locator(".equipment-grid article").count(),19);
+        assert.equal(await page.locator(".equipment-grid .doll-slot").count(),19);
         await page.getByRole("link",{name:"Talents",exact:true}).click();
         await page.getByText(/Observed learned ranks: 5 across 1 nodes/).waitFor();
         await page.locator("#query").fill("Mr. Smite");

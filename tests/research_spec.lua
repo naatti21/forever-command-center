@@ -190,4 +190,16 @@ ns.showSection("Talents")
 assert(visible("Simulated build · Cat raid boss"))
 assert(visible("[✓] Ferocity · 5")); assert(visible("[ ] Feral Aggression · 2"))
 assert(visible("2 points still to place")); assert(visible("Bite energy target · 35"))
+local fresh=assert(ns.parseSimBuild(packet..";e=v1.0.35;d=2026-12-10"))
+equal(fresh.engine,"v1.0.35"); equal(fresh.simulatedOn,"2026-12-10")
+assert(not ns.parseSimBuild(packet..";e=v1|bad").engine)
+local realBuildInfo=GetBuildInfo
+GetBuildInfo=function() return "1.60.1","71139","Dec 1 2026",11506 end
+fresh.gameBuild="1.60.1.71000"; fresh.importedAt=1000
+assert(ns.simBuildStale(fresh,2000):find("game updated",1,true))
+fresh.gameBuild=ns.gameBuild(); assert(not ns.simBuildStale(fresh,2000))
+assert(ns.simBuildStale(fresh,1000+15*86400):find("15 days ago",1,true))
+FCCPersonalDB.simBuild=fresh; fresh.gameBuild="1.60.1.71000"
+ns.showSection("Talents"); assert(visible("Recommendation may be out of date"))
+GetBuildInfo=realBuildInfo
 print("FCC Research Lua tests passed")

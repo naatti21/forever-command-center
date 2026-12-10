@@ -237,3 +237,24 @@ class SimulationHTTPTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FreshnessTest(unittest.TestCase):
+    def test_reads_latest_engine_and_watch_issue_and_stays_offline_by_default(self):
+        import io as _io
+        from unittest import mock
+        from local_bridge.simulation import service as svc
+        with tempfile.TemporaryDirectory() as tmp:
+            offline = SimulationService(Path(tmp))
+            self.assertEqual(offline.freshness(), {})
+            answers = {svc.LATEST_RELEASE: {"tag_name": "v1.0.36"},
+                       svc.WATCH_ISSUES: [{"html_url": "https://github.com/x/y/issues/3", "updated_at": "2026-12-10T03:40:00Z"}]}
+
+            def fake(request, timeout):
+                return _io.BytesIO(json.dumps(answers[request.full_url]).encode())
+            with mock.patch.object(svc.urllib.request, "urlopen", fake):
+                offline._check_freshness()
+            fresh = offline.freshness()
+            self.assertEqual(fresh["latestEngine"], "v1.0.36")
+            self.assertEqual(fresh["watch"], {"open": True, "url": "https://github.com/x/y/issues/3",
+                                              "updatedAt": "2026-12-10T03:40:00Z"})

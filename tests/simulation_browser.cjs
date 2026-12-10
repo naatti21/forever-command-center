@@ -2,7 +2,7 @@
 const assert = require("node:assert/strict");
 const {spawn} = require("node:child_process");
 const {once} = require("node:events");
-const {mkdtemp,rm,writeFile,chmod} = require("node:fs/promises");
+const {mkdtemp,rm,writeFile,chmod,readFile,readdir} = require("node:fs/promises");
 const {join,resolve} = require("node:path");
 const {tmpdir} = require("node:os");
 const {createInterface} = require("node:readline");
@@ -45,6 +45,17 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         await page.locator(".sim-talent.on").first().waitFor();
         const packet=await page.locator("article:has(h3:text-is('Latest result')) .sim-addon textarea").inputValue();
         assert.match(packet,/^FCCSIM1;ctx=.*;t=050021-53200032123012125001-055;r=.*\b16934:5:Ferocity,/);
+        assert.match(packet,/;e=v0\.0\.0;d=\d{4}-\d\d-\d\d$/);
+        assert.equal(await page.locator(".sim-stale").count(),0);
+        // A result from an older simulator is marked out of date.
+        const results=join(scratch,"simulation","results");
+        for(const name of await readdir(results)) {
+            const row=JSON.parse(await readFile(join(results,name),"utf8"));
+            await writeFile(join(results,name),JSON.stringify({...row,engine:"v0.0.9"}));
+        }
+        await page.reload();
+        await page.locator(".sim-stale").first().waitFor({state:"attached"});
+        assert.match(await page.locator(".sim-stale").first().textContent(),/Simulated on wowsimcli v0\.0\.9; the simulator is now v0\.0\.0/);
         if(process.env.LUA) {
             const check=join(scratch,"check.lua");
             await writeFile(check,`local f=setmetatable({},{__index=function() return function() end end}) function CreateFrame() return f end
