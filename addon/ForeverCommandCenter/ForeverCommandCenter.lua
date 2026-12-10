@@ -1,6 +1,6 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON, ns = ...
-local VERSION, SCHEMA = "0.5.5", 2
+local VERSION, SCHEMA = "0.5.6", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
@@ -126,6 +126,16 @@ local function snapshot(identity)
         professions=profs,professionStatus=profStatus,
     }
     if row.xp and row.xpMax and row.xpMax > 0 and row.xp >= row.xpMax then
+        row.xp, row.xpMax = nil, nil
+    end
+    -- While the game logs a character out it reports XP 0/0, no rested pool, zero stats and
+    -- empty bags. Such a capture must not replace what was measured a moment earlier.
+    local previousRow = FCCDB.characters[identity.key]
+    if level < 60 and row.xpMax == 0 then
+        if type(previousRow) == "table" then
+            if legacyObservation then previousRow.legacy = legacyObservation end
+            return false, "logging out"
+        end
         row.xp, row.xpMax = nil, nil
     end
     row.activeFormID = numeric(value(GetShapeshiftFormID))

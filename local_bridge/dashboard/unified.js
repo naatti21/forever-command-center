@@ -50,7 +50,8 @@ function restedEstimate(row, now = Date.now()/1000, model = ui.rested ?? {}) {
     const measured = row.restedXP;
     if (row.level>=60) return {reason:"Maximum level"};
     if (row.xpStatus==="inconsistent") return {reason:"XP and the level requirement are inconsistent"};
-    if (!valid(measured) || !valid(row.xpMax) || row.xpMax===0) return {reason:"Current rested measurement or level XP requirement is unavailable"};
+    if (row.xpMax===0) return {reason:"The last save came from logging out, which blanks XP. Log in with this character once to refresh it"};
+    if (!valid(measured) || !valid(row.xpMax)) return {reason:"Current rested measurement or level XP requirement is unavailable"};
     const at=row.capturedAt;
     if (!valid(at)||at===0||at>now) return {reason:"Invalid or future observation time"};
     if (typeof row.isResting!=="boolean") return {reason:"Rest area was not observed"};

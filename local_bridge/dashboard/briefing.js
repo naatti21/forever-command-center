@@ -33,11 +33,17 @@ function briefRest(row, now) {
     const observed = Date.parse(status?.loadedAt??"") / 1000;
     const at = now ?? (Number.isFinite(observed) ? observed : Math.max(0,...snapshots.map(x=>x.capturedAt??0)));
     if (row.level>=60) return {reason:"Maximum level"};
-    const rank = briefingModel.wellRestedRank(row);
-    if (rank == null) return {reason:"Well Rested rank is unknown", measuredOnly:true};
+    // Legacy perks are shared by every character on the same ruleset, so another character's
+    // observed Well Rested rank counts. Without any, estimate without the perk (a lower bound).
+    let rank = briefingModel.wellRestedRank(row), assumed = false;
+    if (rank == null) rank = snapshots.filter(s => s !== row && typeof s.legacy?.hardcore === "boolean" && s.legacy.hardcore === row.legacy?.hardcore)
+        .map(s => briefingModel.wellRestedRank(s)).find(r => r != null);
+    if (rank == null) { rank = 0; assumed = true; }
     const multiplier = 1+0.04*rank;
-    return restedEstimate(row,at,{inn:ui.rested?.inn??0.05/8*multiplier,
+    const estimate = restedEstimate(row,at,{inn:ui.rested?.inn??0.05/8*multiplier,
         cap:ui.rested?.cap??1.5*multiplier,outdoors:ui.rested?.outdoors});
+    if (assumed && !estimate.reason) estimate.assumed = true;
+    return estimate;
 }
 function knownCraftingMilestone(row) {
     const craftingNames=new Set(["Alchemy","Blacksmithing","Enchanting","Engineering","Leatherworking","Tailoring"]);
@@ -105,7 +111,7 @@ function briefingFacts(header,row,rested) {
     const measured=row.restedXP??row.lastKnownRestedXP;
     if(valid(measured)) element(header,"p",`Measured rested XP: ${number(measured)} · ${shownTime(row.restedXP==null?row.lastKnownRestedXPAt:row.capturedAt)}`);
     if(!rested.reason) {
-        element(header,"p",`Estimated rested pool ${Math.round(rested.fullness*100)}% · ${rested.hours>0?`${rested.hours.toFixed(1)} h to full if parked`:'full'}`);
+        element(header,"p",`Estimated rested pool ${rested.assumed?"at least ":""}${Math.round(rested.fullness*100)}% · ${rested.hours>0?`${rested.hours.toFixed(1)} h to full if parked`:'full'}`+(rested.assumed?" · Well Rested rank not yet observed":""));
         progress(header,"Estimated rested pool",rested.fullness,1);
         header.lastElementChild.classList.add("rest-meter");
     } else if(row.level<60) element(header,"p",`Rested estimate unavailable · ${rested.reason}.`,"muted");
@@ -168,7 +174,7 @@ function characterBriefing() {
         const xp=valid(entry.xp)&&valid(entry.xpMax)&&entry.xpMax>0&&entry.xp<entry.xpMax
             ? ` · ${Math.floor(entry.xp/entry.xpMax*100)}% XP` : "";
         element(title,"small",`Level ${entry.level} · ${entry.className??entry.classFile??"Unknown class"}${xp}`);
-        element(summary,"span",entry.level>=60?"Max level":rested.reason?"Rested unknown":`${Math.round(rested.fullness*100)}% rested`,"brief-rest-label");
+        element(summary,"span",entry.level>=60?"Max level":rested.reason?"Rested unknown":`${rested.assumed?"≥ ":""}${Math.round(rested.fullness*100)}% rested`,"brief-rest-label");
         summary.onclick=async event=>{
             if(active) {
                 if(!matchMedia("(max-width:850px)").matches) event.preventDefault();

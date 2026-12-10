@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.6 Rested XP that survives logging out — 2026-12-10
+
+- Fix: while the game logs a character out it reports XP 0/0, no rested pool and zero stats. The addon saved that as the character's latest state, so the app showed "Rested unknown" and "Level progress unknown". Such a capture is now ignored and the last real measurement (taken seconds earlier) is kept. Characters saved the old way are fixed the next time you log in with them.
+- Rested estimates use a Well Rested rank observed on any character of the same ruleset (Legacy perks are shared). Without one, the app shows a lower bound ("≥ 39% rested") instead of "Rested unknown".
+
 ## 0.5.5 Easier import into the game — 2026-12-10
 
 - Every simulation result shows a gold **Copy for the addon** button with the three in-game steps beside it, instead of hiding the text in a collapsed box.

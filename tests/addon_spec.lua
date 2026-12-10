@@ -171,6 +171,19 @@ function GetXPExhaustion() return 0 end
 function IsResting() return false end
 event("UPDATE_EXHAUSTION")
 assert(FCCDB.characters[originalKey].restedXP == 0 and FCCDB.characters[originalKey].isResting == false)
+-- Logging out blanks XP to 0/0 and rested to nothing; that capture must not replace the last real one.
+GetXPExhaustion = function() return 777 end
+function IsResting() return true end
+event("UPDATE_EXHAUSTION")
+local good = FCCDB.characters[originalKey]
+assert(good.restedXP == 777 and good.xpMax == 2000)
+local realXP, realXPMax = UnitXP, UnitXPMax
+UnitXP, UnitXPMax = function() return 0 end, function() return 0 end
+GetXPExhaustion = function() end
+function IsResting() return false end
+event("UPDATE_EXHAUSTION")
+assert(FCCDB.characters[originalKey] == good and good.restedXP == 777 and good.xpMax == 2000 and good.isResting == true)
+UnitXP, UnitXPMax = realXP, realXPMax
 for _, fn in ipairs({ function() end, function() error("unavailable") end, function() return "RESTRICTED" end }) do
     GetXPExhaustion = fn
     event("UPDATE_EXHAUSTION")
