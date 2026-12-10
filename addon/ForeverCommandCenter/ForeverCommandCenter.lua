@@ -1,6 +1,6 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON, ns = ...
-local VERSION, SCHEMA = "0.5.4", 2
+local VERSION, SCHEMA = "0.5.5", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID

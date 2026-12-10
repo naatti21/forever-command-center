@@ -368,3 +368,9 @@ ns.gearNames = {enchants = {
     [8719] = {[2] = 10, [22] = 4},
     [8734] = {[3] = 3},
 }}
+-- Druid talent trees in talent-string order: {spellID, name, max rank}.
+ns.druidTalents = {
+    {{16814, "Starlight Wrath", 5}, {1223081, "Genesis", 5}, {16845, "Moonglow", 3}, {16821, "Moon and Stars", 2}, {1223082, "Nature's Majesty", 2}, {16819, "Nature's Reach", 2}, {16918, "Improved Entangling Roots", 3}, {1223083, "Nature's Splendor", 1}, {5570, "Insect Swarm", 1}, {16909, "Vengeance", 5}, {16850, "Improved Starfire", 2}, {17245, "Overgrowth", 2}, {16880, "Nature's Grace", 1}, {408248, "Eclipse", 3}, {408258, "Dreamstate", 5}, {24858, "Moonkin Form", 1}},
+    {{16934, "Ferocity", 5}, {17056, "Furor", 5}, {17002, "Feral Swiftness", 2}, {16947, "Feral Instinct", 3}, {16940, "Brutal Impact", 2}, {16929, "Thick Hide", 3}, {16966, "Shredding Attacks", 3}, {16998, "Savage Fury", 2}, {1238122, "Feral Charge", 1}, {16942, "Sharpened Claws", 2}, {16972, "Predatory Strikes", 3}, {1328617, "Lacerate", 1}, {1328613, "Predatory Discipline", 1}, {16958, "Blood Frenzy", 2}, {17007, "Leader of the Pack", 1}, {1223242, "Natural Instinct", 2}, {1223246, "Rend and Tear", 5}, {417051, "Natural Reaction", 5}, {407995, "Primal Bite", 1}, {1322605, "Shifting Power", 1}},
+    {{17063, "Nature's Focus", 5}, {17003, "Heart of the Wild", 5}, {17069, "Naturalist", 5}, {17106, "Reflection", 3}, {16833, "Natural Shapeshifter", 3}, {17118, "Subtlety", 3}, {17104, "Gift of Nature", 5}, {1328621, "Bloom", 1}, {24968, "Tranquil Spirit", 5}, {17111, "Improved Rejuvenation", 3}, {18562, "Swiftmend", 1}, {17116, "Nature's Swiftness", 1}, {1309631, "Living Spirit", 3}, {17123, "Improved Tranquility", 2}, {17074, "Improved Regrowth", 5}, {408120, "Wild Growth", 1}},
+}

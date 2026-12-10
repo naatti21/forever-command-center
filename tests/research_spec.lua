@@ -202,6 +202,11 @@ assert(ns.simBuildStale(fresh,1000+15*86400):find("15 days ago",1,true))
 FCCPersonalDB.simBuild=fresh; fresh.gameBuild="1.60.1.71000"
 ns.showSection("Talents"); assert(visible("Recommendation may be out of date"))
 GetBuildInfo=realBuildInfo
+assert(loadfile(base .. "GearNames.lua"))("ForeverCommandCenter",ns)
+local bare=assert(ns.parseSimBuild("  050021-53200032123012125001-055\n"))
+equal(bare.ranks[1].name,"Genesis"); equal(bare.talents,"050021-53200032123012125001-055")
+assert(ns.parseSimBuild("/fcc sim FCCSIM1;t=050021-541-055"))
+assert(not ns.parseSimBuild("050021-9-055")); assert(not ns.parseSimBuild("( Pawn: v1: \"x\": Agility=1 )"))
 local weighted=assert(ns.parseSimBuild("FCCSIM1;ctx=Cat raid;m=DPS 900;t=050021-541-055;w=1:1,0:0.887,18:0.791,28:-0.5"))
 equal(weighted.weights[1],1); equal(weighted.weights[18],0.791); equal(weighted.weights[28],-0.5); equal(#weighted.ranks,0)
 assert(not ns.parseSimBuild("FCCSIM1;t=05-5-5;w=99:1"))

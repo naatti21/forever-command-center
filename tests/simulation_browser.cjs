@@ -44,6 +44,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         await page.locator("article:has(h3:text-is('Latest result'))").getByText("Show the talents of each build").click();
         await page.locator(".sim-talent.on").first().waitFor();
         const packet=await page.locator("article:has(h3:text-is('Latest result')) .sim-addon textarea").inputValue();
+        assert(await page.locator("article:has(h3:text-is('Latest result')) .sim-addon button.primary").isVisible());
         assert.match(packet,/^FCCSIM1;ctx=.*;t=050021-53200032123012125001-055;r=.*\b16934:5:Ferocity,/);
         assert.match(packet,/;e=v0\.0\.0;d=\d{4}-\d\d-\d\d$/);
         // Stat weights on the observed gear, with a Pawn scale.

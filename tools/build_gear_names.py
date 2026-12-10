@@ -23,7 +23,11 @@ def write_lua(names):
     lines += [f"    [{k}] = {lua_string(v)}," for k, v in names["enchants"].items()]
     lines += ["}, enchantStats = {"]
     lines += ["    [%s] = {%s}," % (k, ", ".join(f"[{i}] = {n:g}" for i, n in v.items())) for k, v in names["enchantStats"].items()]
-    lines += ["}}", ""]
+    lines += ["}}", "-- Druid talent trees in talent-string order: {spellID, name, max rank}.", "ns.druidTalents = {"]
+    trees = json.loads((ROOT / "local_bridge" / "simulation" / "data" / "druid-talents.json").read_text(encoding="utf-8"))
+    for tree in trees:
+        lines.append("    {" + ", ".join("{%d, %s, %d}" % (t.get("spellId") or 0, lua_string(t["fancyName"]), t["maxPoints"]) for t in tree["talents"]) + "},")
+    lines += ["}", ""]
     LUA.write_text("\n".join(lines), encoding="utf-8")
 
 

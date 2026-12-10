@@ -111,14 +111,21 @@ function simWeightsField(spec, weights) {
     return w ? Object.entries(w).map(([k, v]) => `${k}:${Number(v).toFixed(3)}`).join(",") : "";
 }
 
+// The one button that matters for the game: visible on every result, with the three steps beside it.
+function simAddonCta(parent, packet, what) {
+    const box = element(parent, "div", "", "sim-addon");
+    const b = simCopy(box, "Copy for the addon", packet);
+    b.className = "primary";
+    element(box, "span", `Then in game: type /fcc sim, press Enter, paste with Ctrl+V and press Import. ${what}`, "fine-print");
+    const more = element(box, "details");
+    element(more, "summary", "Show the text");
+    const text = element(more, "textarea");
+    text.readOnly = true; text.rows = 3; text.value = packet;
+    return box;
+}
+
 function simAddonBlock(parent, status, job, best) {
-    const box = element(parent, "details", "", "sim-addon");
-    element(box, "summary", "Send to the addon");
-    element(box, "p", "Copy this, then type /fcc sim in game and paste it. The addon shows the build next to your learned talents (More → Talents) and lists the start thresholds.", "fine-print");
-    const text = element(box, "textarea");
-    text.readOnly = true; text.rows = 3;
-    text.value = simAddonPacket(status.trees, job, best);
-    simCopy(box, "Copy for the addon", text.value);
+    simAddonCta(parent, simAddonPacket(status.trees, job, best), "The addon shows the build next to your learned talents (More → Talents), the start thresholds and, if you have stat weights, item points in Gear.");
 }
 
 function simEngineCard(parent, status) {
@@ -249,7 +256,7 @@ function simResultCard(parent, job, heading, status) {
         element(best, "strong", "Best found: " + result.best.talents);
         const list = element(best, "ul");
         for (const [name, value] of Object.entries(result.best.thresholds)) element(list, "li", `${name}: ${value}`);
-        simCopy(best, "Copy talents", result.best.talents);
+        simCopy(best, "Copy talent string", result.best.talents);
         const trees = status?.trees;
         if (trees && result.startingBuild) {
             const changes = simChanges(trees, result.best.talents, result.startingBuild.talents);
@@ -275,6 +282,7 @@ function simResultCard(parent, job, heading, status) {
     });
     element(card, "p", "± is the 95% interval. A difference smaller than its interval is a tie.", "fine-print");
     if (status?.trees && result.rows?.length && !result.best) {
+        simAddonBlock(card, status, job, result.rows[0]);
         const box = element(card, "details");
         element(box, "summary", "Show the talents of each build");
         const base = result.rows[0].talents;
@@ -282,7 +290,6 @@ function simResultCard(parent, job, heading, status) {
             element(box, "h4", `#${i + 1} ${r.talents}`);
             simTalentTree(box, status.trees, r.talents, i ? base : null);
         });
-        simAddonBlock(box, status, job, result.rows[0]);
     }
     if (result.missingThresholds?.length) element(card, "p", "This simulator version no longer has these APL thresholds, so they were skipped: " + result.missingThresholds.join(", "), "callout warn");
 }
@@ -341,15 +348,10 @@ function simWeightsResult(card, job, result) {
         if (index != null && r.weight != null && Number.isFinite(r.weight)) w[index] = Math.max(-100, Math.min(100, r.weight));
     }
     if (result.build?.talents && Object.keys(w).length) {
-        const box = element(card, "details", "", "sim-addon");
-        element(box, "summary", "Send to the addon");
-        element(box, "p", "In game, type /fcc sim and paste this. The Gear tab then shows points for every item with these weights.", "fine-print");
-        const text = element(box, "textarea");
-        text.readOnly = true; text.rows = 2;
-        text.value = ["FCCSIM1", "ctx=" + (job.contextLabel || job.context).replace(/[,;:=]/g, " "), "m=" + unit + " " + simNumber.format(result.base).replace(/,/g, ""),
+        simAddonCta(card, ["FCCSIM1", "ctx=" + (job.contextLabel || job.context).replace(/[,;:=]/g, " "), "m=" + unit + " " + simNumber.format(result.base).replace(/,/g, ""),
             "t=" + result.build.talents, ...(simEngineTag(job.engine) ? ["e=" + simEngineTag(job.engine)] : []),
-            ...(job.finishedAt ? ["d=" + new Date(job.finishedAt * 1000).toISOString().slice(0, 10)] : []), "w=" + simWeightsField(job.spec, w)].join(";");
-        simCopy(box, "Copy for the addon", text.value);
+            ...(job.finishedAt ? ["d=" + new Date(job.finishedAt * 1000).toISOString().slice(0, 10)] : []), "w=" + simWeightsField(job.spec, w)].join(";"),
+            "The Gear tab then shows points for every item with these weights.");
     }
     if (result.pawn) {
         const box = element(card, "details", "", "sim-addon");

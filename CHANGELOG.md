@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.5 Easier import into the game — 2026-12-10
+
+- Every simulation result shows a gold **Copy for the addon** button with the three in-game steps beside it, instead of hiding the text in a collapsed box.
+- `/fcc sim` also accepts a bare talent string (from "Copy talent string") and text with stray spaces or a leading `/fcc sim`. The paste box no longer stops at 255 letters, and a failed import says what was pasted and what to copy instead.
+
 ## 0.5.4 Gear points from your stat weights — 2026-12-10
 
 - A stat weights result on your own gear becomes that character's weights (other results have a "Use for … gear comparison" button). Weights are stored in the shared profile, so the phone sees them too.

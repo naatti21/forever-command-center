@@ -1,2 +1,2 @@
-35fdc53752f35c4637d67a29a4c832d371d808ad9feeab3b22e6bf44c953ae5b  FCC-Addon-0.5.4.zip
+14be747e9eec0bc0a3ce4033a7a21ffb5055ca30d8bcf462b354daa5e1eeb92f  FCC-Addon-0.5.5.zip
 038cd5b386136671edd652ad54478adfda58c3a6bb089c97e50c3fecd414559c  FCC-Research-Pack-2026.12.08.1.zip

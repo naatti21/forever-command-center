@@ -70,8 +70,28 @@ end
 
 -- FCCSIM1;ctx=...;m=DPS 491.6;t=<talents>;r=spell:rank:Name,...;th=Name=Value,...;e=<engine>;d=<YYYY-MM-DD>;w=<stat index>:<weight>,...
 -- Produced by the desktop Simulation page. Parsed strictly; nothing is executed.
+-- A bare talent string (Copy talents in the app) becomes a build too, using the tree order in GearNames.lua.
+local function talentsOnly(talents)
+    if not ns.druidTalents then return end
+    local parts, ranks = {}, {}
+    for part in (talents .. "-"):gmatch("([0-5]*)%-") do parts[#parts + 1] = part end
+    if #parts ~= 3 then return end
+    for i, tree in ipairs(ns.druidTalents) do
+        if #parts[i] > #tree then return end
+        for j = 1, #parts[i] do
+            local rank, talent = tonumber(parts[i]:sub(j, j)), tree[j]
+            if rank > talent[3] then return end
+            if rank > 0 then ranks[#ranks + 1] = {spellID=talent[1], rank=rank, name=talent[2]} end
+        end
+    end
+    return {talents=talents, context="Talent string from the FCC app", metric="", ranks=ranks, thresholds={}}
+end
+
 function ns.parseSimBuild(text)
-    if type(text) ~= "string" or #text > 4096 or text:sub(1, 8) ~= "FCCSIM1;" then return end
+    if type(text) ~= "string" then return end
+    text = text:gsub("^%s+", ""):gsub("%s+$", ""):gsub("^/fcc sim%s+", "")
+    if text:match("^[0-5]*%-[0-5]*%-[0-5]*$") and #text <= 80 then return talentsOnly(text) end
+    if #text > 4096 or text:sub(1, 8) ~= "FCCSIM1;" then return end
     local fields = {}
     for part in (text:sub(9) .. ";"):gmatch("(.-);") do
         local key, value = part:match("^(%a+)=(.*)$")
@@ -134,13 +154,24 @@ end
 function ns.importSimBuild()
     if not StaticPopupDialogs or not StaticPopup_Show or not personal() then return end
     StaticPopupDialogs.FCC_SIM_BUILD = {
-        text="Paste the build from the FCC app (Simulation → Send to the addon).",
+        text="Paste the text from the FCC app (simulation result → Copy for the addon) with Ctrl+V.",
         button1="Import", button2="Cancel", hasEditBox=true, maxLetters=4096, timeout=0, hideOnEscape=true,
+        OnShow=function(dialog)
+            -- Long builds must not be cut at the default 255 letters.
+            local edit = dialog.EditBox or dialog.editBox
+            if edit then pcall(edit.SetMaxLetters, edit, 4096); pcall(edit.SetMaxBytes, edit, 0); edit:SetText(""); pcall(edit.SetFocus, edit) end
+        end,
         OnAccept=function(dialog)
             local edit = dialog.EditBox or dialog.editBox
-            local build = edit and ns.parseSimBuild(edit:GetText())
+            local got = edit and edit:GetText() or ""
+            local build = ns.parseSimBuild(got)
             local p = personal()
-            if not build or not p then print("FCC: That is not a simulated build from the FCC app."); return end
+            if not build or not p then
+                got = got:gsub("|", "||")
+                print("FCC: That is not text from the FCC app. It should start with FCCSIM1; but starts with \"" .. got:sub(1, 24) .. "\" (" .. #got .. " characters).")
+                print("FCC: In the app, open a simulation result and press Copy for the addon, then /fcc sim and Ctrl+V.")
+                return
+            end
             build.importedAt = type(time) == "function" and time() or nil
             build.gameBuild = ns.gameBuild()
             if build.weights then
