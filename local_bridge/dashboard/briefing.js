@@ -111,7 +111,7 @@ function briefingFacts(header,row,rested) {
     const measured=row.restedXP??row.lastKnownRestedXP;
     if(valid(measured)) element(header,"p",`Measured rested XP: ${number(measured)} · ${shownTime(row.restedXP==null?row.lastKnownRestedXPAt:row.capturedAt)}`);
     if(!rested.reason) {
-        element(header,"p",`Estimated rested pool ${rested.assumed?"at least ":""}${Math.round(rested.fullness*100)}% · ${rested.hours>0?`${rested.hours.toFixed(1)} h to full if parked`:'full'}`+(rested.fromEmpty?" · no rested pool when last seen":"")+(rested.rankAssumed?" · Well Rested rank not yet observed":""));
+        element(header,"p",`Estimated rested pool ${rested.assumed?"at least ":""}${Math.round(rested.fullness*100)}% · ${rested.hours==null?'park in an inn or city to keep it growing':rested.hours>0?`${rested.hours.toFixed(1)} h to full if parked`:'full'}`+(rested.fromEmpty?" · no rested pool when last seen":"")+(rested.rankAssumed?" · Well Rested rank not yet observed":""));
         progress(header,"Estimated rested pool",rested.fullness,1);
         header.lastElementChild.classList.add("rest-meter");
     } else if(row.level<60) element(header,"p",`Rested estimate unavailable · ${rested.reason}.`,"muted");

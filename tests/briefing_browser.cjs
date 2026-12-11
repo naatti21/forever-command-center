@@ -27,6 +27,8 @@ async function until(check,label) {
            legacy={capturedAt=${initial+(complete?2:0)},hardcore=false,allocations={},pointBudget=1,challenges={{id=62031,name="Novice Spelunker",points=1,criteria={{index=1,assetID=4275,name="Shadowfang Keep",complete=${complete}}}}}}},
         ["name:3:AltDruid"]={firstName="Alt",surname="Druid",name="Alt Druid",classFile="DRUID",level=20,capturedAt=${initial},legacy={capturedAt=${initial},hardcore=false},
            equipment={{slot=18,itemID=220606}},talents={{nodeID=21,spellID=16934,rank=5}},talentStatus="ok"},
+        ["name:5:SpentDruid"]={firstName="Spent",surname="Druid",name="Spent Druid",classFile="DRUID",level=28,
+           xp=3950,xpMax=5000,isResting=false,capturedAt=${initial},legacy={capturedAt=${initial},hardcore=false}},
         ["name:3:OldDruid"]={firstName="Old",surname="Druid",name="Old Druid",classFile="DRUID",level=35,capturedAt=${initial},legacy={capturedAt=${initial},hardcore=false}}
     }}`;
     await writeFile(save,fixture(false));
@@ -67,6 +69,9 @@ async function until(check,label) {
         assert(await js("document.querySelector('#view h2').getBoundingClientRect().top<140"));
         assert(await js("!document.querySelector('nav a[href=\"#session\"]')"));
         assert(await js("document.documentElement.scrollWidth<=innerWidth"));
+        // Logged out with rested used up: the game saves no rested value, the phone shows a lower bound.
+        const spent=await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Spent Druid'))?.textContent");
+        assert(/≥ \d+% rested/.test(spent), "Spent rested label: "+spent);
         assert(await js("getComputedStyle(document.querySelector('#tabs')).position==='fixed'"));
         assert(await js("!document.querySelector('.brief-row[open]')"));
         await js("document.querySelector('#more-navigation summary').click();true");

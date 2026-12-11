@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.8 Rested after logging out anywhere — 2026-12-11
+
+- Fix: a character logged out outside an inn or city showed "Rested unknown" on the desktop and phone, because no outdoor rest rate is configured. The pool never shrinks while offline, so the app now shows the last measured rested as a lower bound ("≥ 10% rested") and suggests parking in a rest area. Set an outdoor rate under Settings to get a full estimate.
+
 ## 0.5.7 Rested from an empty pool — 2026-12-10
 
 - Fix: the game reports no rested value at all when a character's rested pool is empty, so a character that had used up its rested XP showed "Rested unknown". The app now estimates from zero at the last save, shown as a lower bound ("≥ 12% rested").

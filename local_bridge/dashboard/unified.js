@@ -60,12 +60,17 @@ function restedEstimate(row, now = Date.now()/1000, model = ui.rested ?? {}) {
     if (typeof row.isResting!=="boolean") return {reason:"Rest area was not observed"};
     const rate = row.isResting ? (model.inn ?? 0.05/8) : model.outdoors;
     const capRatio = model.cap ?? 1.5;
-    if (!valid(rate)||rate===0||!valid(capRatio)||capRatio===0) return {reason:"No rate model is configured for this rest area"};
+    if (!valid(capRatio)||capRatio===0) return {reason:"No pool cap is configured"};
+    // Outside a rest area the offline rate is not configured by default. The pool never shrinks
+    // while logged out, so the last measurement is still a safe lower bound.
+    const rateKnown = valid(rate) && rate>0;
+    if (!rateKnown && row.isResting) return {reason:"No rate model is configured for this rest area"};
     const cap=capRatio*row.xpMax;
     if (measured>cap) return {reason:"Measurement exceeds the assumed cap"};
-    const xp=Math.min(cap, measured+(now-at)/3600*rate*row.xpMax);
-    const estimate = {xp, fullness:xp/cap, fraction:xp/row.xpMax, hours:(cap-xp)/(rate*row.xpMax)};
+    const xp=rateKnown ? Math.min(cap, measured+(now-at)/3600*rate*row.xpMax) : measured;
+    const estimate = {xp, fullness:xp/cap, fraction:xp/row.xpMax, hours:rateKnown ? (cap-xp)/(rate*row.xpMax) : null};
     if (missing) estimate.assumed = estimate.fromEmpty = true;
+    if (!rateKnown) estimate.assumed = estimate.outdoorsUnknown = true;
     return estimate;
 }
 function shownTime(epoch) {
@@ -94,7 +99,7 @@ function characterCard(parent,row) {
     element(c,"p",row.isResting===true?"Rest area at observation":row.isResting===false?"Outside rest area at observation":"Resting status unknown");
     if (rest.reason) element(c,"p","Estimate unavailable. "+rest.reason+".");
     else {
-        element(c,"p",`Conditional estimate: ${number(Math.round(rest.xp))} XP · ${fmt.format(rest.fraction*100)}% of level · ${fmt.format(rest.fullness*100)}% of pool · ${fmt.format(rest.hours)} h to cap`);
+        element(c,"p",`Conditional estimate: ${rest.assumed?"at least ":""}${number(Math.round(rest.xp))} XP · ${fmt.format(rest.fraction*100)}% of level · ${fmt.format(rest.fullness*100)}% of pool · ${rest.hours==null?"time to cap unknown outside a rest area":fmt.format(rest.hours)+" h to cap"}`);
         progress(c,"Estimated rested pool fullness",rest.fullness,1);
     }
     showProfessions(c,row);
