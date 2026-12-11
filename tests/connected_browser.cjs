@@ -69,7 +69,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         assert.match(estimate[1].reason,/future/);
         // Outside a rest area with no configured rate: the measurement itself, as a lower bound.
         assert.equal(estimate[2].xp,0);
-        assert.equal(estimate[2].assumed,true);
+        assert.equal(estimate[2].growing,false);
         // No rested pool reported (the game returns nil when it is empty): a lower bound from zero.
         assert.equal(Math.round(estimate[3].xp),600);
         assert.equal(estimate[3].assumed,true);

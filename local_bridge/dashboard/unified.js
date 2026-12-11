@@ -57,20 +57,21 @@ function restedEstimate(row, now = Date.now()/1000, model = ui.rested ?? {}) {
     if (!valid(measured) || !valid(row.xpMax)) return {reason:"Current rested measurement or level XP requirement is unavailable"};
     const at=row.capturedAt;
     if (!valid(at)||at===0||at>now) return {reason:"Invalid or future observation time"};
-    if (typeof row.isResting!=="boolean") return {reason:"Rest area was not observed"};
-    const rate = row.isResting ? (model.inn ?? 0.05/8) : model.outdoors;
+    // Rested grows only while the character is in a rest area (an inn, a city or a sleeping bag);
+    // logged out elsewhere it stays as it was. Without an observed rest state the measurement is a lower bound.
+    const resting = row.isResting;
+    const rate = resting===true ? (model.inn ?? 0.05/8) : (model.outdoors ?? 0);
     const capRatio = model.cap ?? 1.5;
     if (!valid(capRatio)||capRatio===0) return {reason:"No pool cap is configured"};
-    // Outside a rest area the offline rate is not configured by default. The pool never shrinks
-    // while logged out, so the last measurement is still a safe lower bound.
-    const rateKnown = valid(rate) && rate>0;
-    if (!rateKnown && row.isResting) return {reason:"No rate model is configured for this rest area"};
+    if (resting===true && (!valid(rate)||rate===0)) return {reason:"No rate model is configured for this rest area"};
+    const growing = valid(rate) && rate>0 && typeof resting==="boolean";
     const cap=capRatio*row.xpMax;
     if (measured>cap) return {reason:"Measurement exceeds the assumed cap"};
-    const xp=rateKnown ? Math.min(cap, measured+(now-at)/3600*rate*row.xpMax) : measured;
-    const estimate = {xp, fullness:xp/cap, fraction:xp/row.xpMax, hours:rateKnown ? (cap-xp)/(rate*row.xpMax) : null};
-    if (missing) estimate.assumed = estimate.fromEmpty = true;
-    if (!rateKnown) estimate.assumed = estimate.outdoorsUnknown = true;
+    const xp=growing ? Math.min(cap, measured+(now-at)/3600*rate*row.xpMax) : measured;
+    const estimate = {xp, fullness:xp/cap, fraction:xp/row.xpMax, resting, growing: growing && xp<cap,
+        hours:growing ? (cap-xp)/(rate*row.xpMax) : null};
+    if (missing) estimate.fromEmpty = true;
+    if (typeof resting!=="boolean") estimate.assumed = true;
     return estimate;
 }
 function shownTime(epoch) {
@@ -99,7 +100,7 @@ function characterCard(parent,row) {
     element(c,"p",row.isResting===true?"Rest area at observation":row.isResting===false?"Outside rest area at observation":"Resting status unknown");
     if (rest.reason) element(c,"p","Estimate unavailable. "+rest.reason+".");
     else {
-        element(c,"p",`Conditional estimate: ${rest.assumed?"at least ":""}${number(Math.round(rest.xp))} XP · ${fmt.format(rest.fraction*100)}% of level · ${fmt.format(rest.fullness*100)}% of pool · ${rest.hours==null?"time to cap unknown outside a rest area":fmt.format(rest.hours)+" h to cap"}`);
+        element(c,"p",`Conditional estimate: ${rest.assumed?"at least ":""}${number(Math.round(rest.xp))} XP · ${fmt.format(rest.fraction*100)}% of level · ${fmt.format(rest.fullness*100)}% of pool · ${rest.hours==null?"not growing outside a rest area":fmt.format(rest.hours)+" h to cap"}`);
         progress(c,"Estimated rested pool fullness",rest.fullness,1);
     }
     showProfessions(c,row);
@@ -560,7 +561,7 @@ function settingsPage() {
     sharedAccountPlan(view);
     comparisonSettings(view,current());
     element(view,"p","The estimate is a historical hypothesis. Use rates measured for the relevant character and Legacy ranks when available.");
-    for(const [key,label,placeholder] of [["inn","Rest-area fraction of level XP per hour","0.00625"],["outdoors","Outdoor fraction of level XP per hour","Unknown"],["cap","Pool cap in levels of XP","1.5"]]) {
+    for(const [key,label,placeholder] of [["inn","Rest-area fraction of level XP per hour","0.00625"],["outdoors","Outdoor fraction of level XP per hour","0"],["cap","Pool cap in levels of XP","1.5"]]) {
         const field=element(element(view,"label",label),"input");field.type="number";field.min="0";field.step="any";field.placeholder=placeholder;
         field.value=ui.rested?.[key]??"";
         field.onchange=()=>{

@@ -71,7 +71,10 @@ async function until(check,label) {
         assert(await js("document.documentElement.scrollWidth<=innerWidth"));
         // Logged out with rested used up: the game saves no rested value, the phone shows a lower bound.
         const spent=await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Spent Druid'))?.textContent");
-        assert(/≥ \d+% rested/.test(spent), "Spent rested label: "+spent);
+        assert(/\D0% rested$/.test(spent), "Spent rested label: "+spent);
+        // Logged out in a rest area (inn, city or sleeping bag): the pool grows while offline.
+        const parked=await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Main Druid'))?.textContent");
+        assert(/% rested ↑$/.test(parked), "Resting rested label: "+parked);
         assert(await js("getComputedStyle(document.querySelector('#tabs')).position==='fixed'"));
         assert(await js("!document.querySelector('.brief-row[open]')"));
         await js("document.querySelector('#more-navigation summary').click();true");

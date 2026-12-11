@@ -42,7 +42,8 @@ function briefRest(row, now) {
     const multiplier = 1+0.04*rank;
     const estimate = restedEstimate(row,at,{inn:ui.rested?.inn??0.05/8*multiplier,
         cap:ui.rested?.cap??1.5*multiplier,outdoors:ui.rested?.outdoors});
-    if (assumed && !estimate.reason) estimate.assumed = estimate.rankAssumed = true;
+    // An unobserved rank only matters while the pool grows; the estimate is then a lower bound.
+    if (assumed && !estimate.reason && estimate.growing) estimate.assumed = estimate.rankAssumed = true;
     return estimate;
 }
 function knownCraftingMilestone(row) {
@@ -111,7 +112,10 @@ function briefingFacts(header,row,rested) {
     const measured=row.restedXP??row.lastKnownRestedXP;
     if(valid(measured)) element(header,"p",`Measured rested XP: ${number(measured)} · ${shownTime(row.restedXP==null?row.lastKnownRestedXPAt:row.capturedAt)}`);
     if(!rested.reason) {
-        element(header,"p",`Estimated rested pool ${rested.assumed?"at least ":""}${Math.round(rested.fullness*100)}% · ${rested.hours==null?'park in an inn or city to keep it growing':rested.hours>0?`${rested.hours.toFixed(1)} h to full if parked`:'full'}`+(rested.fromEmpty?" · no rested pool when last seen":"")+(rested.rankAssumed?" · Well Rested rank not yet observed":""));
+        const where=rested.resting===true?"Last seen in a rest area":rested.resting===false?"Last seen outside a rest area":"Rest area not observed";
+        const growth=rested.growing?`growing, ${rested.hours.toFixed(1)} h to full`:rested.hours===0||rested.fullness>=1?"full":
+            rested.resting===false?"not growing; log out in an inn, a city or a sleeping bag to earn more":"not counted as growing";
+        element(header,"p",`Rested pool ${rested.assumed?"at least ":""}${Math.round(rested.fullness*100)}% · ${where} · ${growth}`+(rested.rankAssumed?" · Well Rested rank not yet observed":""));
         progress(header,"Estimated rested pool",rested.fullness,1);
         header.lastElementChild.classList.add("rest-meter");
     } else if(row.level<60) element(header,"p",`Rested estimate unavailable · ${rested.reason}.`,"muted");
@@ -174,7 +178,7 @@ function characterBriefing() {
         const xp=valid(entry.xp)&&valid(entry.xpMax)&&entry.xpMax>0&&entry.xp<entry.xpMax
             ? ` · ${Math.floor(entry.xp/entry.xpMax*100)}% XP` : "";
         element(title,"small",`Level ${entry.level} · ${entry.className??entry.classFile??"Unknown class"}${xp}`);
-        element(summary,"span",entry.level>=60?"Max level":rested.reason?"Rested unknown":`${rested.assumed?"≥ ":""}${Math.round(rested.fullness*100)}% rested`,"brief-rest-label");
+        element(summary,"span",entry.level>=60?"Max level":rested.reason?"Rested unknown":`${rested.assumed?"≥ ":""}${Math.round(rested.fullness*100)}% rested${rested.growing?" ↑":""}`,"brief-rest-label");
         summary.onclick=async event=>{
             if(active) {
                 if(!matchMedia("(max-width:850px)").matches) event.preventDefault();

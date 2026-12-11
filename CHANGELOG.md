@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.9 Where a character logged out — 2026-12-11
+
+- Each character shows where it was last seen: in a rest area (an inn, a city or a sleeping bag), where rested keeps growing while offline (marked ↑ in the list, with hours to full), or outside one, where rested stays as it was. Outside a rest area the app no longer assumes any growth, so the number is exact instead of a lower bound.
+
 ## 0.5.8 Rested after logging out anywhere — 2026-12-11
 
 - Fix: a character logged out outside an inn or city showed "Rested unknown" on the desktop and phone, because no outdoor rest rate is configured. The pool never shrinks while offline, so the app now shows the last measured rested as a lower bound ("≥ 10% rested") and suggests parking in a rest area. Set an outdoor rate under Settings to get a full estimate.
