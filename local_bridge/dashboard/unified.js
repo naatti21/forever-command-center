@@ -1196,7 +1196,9 @@ function slotUpgrades(gear, weights, level, row = current()) {
         // A unique item already worn can't go in a second slot; a non-unique one (a second ring) can.
         if (!raw || !canWear(raw, row) || (unique && worn.has(card.id)) || (req == null ? level < 60 : req > level)) continue;
         const score = statScore(itemStats(card.id), weights);
-        for (const slot of slotsFor(card.id)) {
+        // Held-in-off-hand items (handType 3, e.g. Tome of Knowledge) belong in slot 17, not the main hand.
+        const slots = raw.type === 13 && raw.handType === 3 ? [17] : slotsFor(card.id);
+        for (const slot of slots) {
             const current = gear.find(e => e.slot === slot);
             if (current?.itemID === card.id) continue;
             const gain = score - wornScore(current && {...current, enchantID: 0}, weights);
