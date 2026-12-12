@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 Clearer Patch Intelligence, Agent Exchange and Settings — 2026-12-12
+
+- Patch Intelligence starts with one answer: does the research match the game build you play (green), is your build newer (amber) or not seen yet. Below it, the latest research findings with a status tag each (Changed, Blocked, Preview only, Still valid) and a count per status, then earlier game changes with what FCC did about them (No change, Needs live check…). Long evidence lists and mission sources are folded away.
+- Agent Exchange is split into cards: the package box on top (copy or download), Ask an agent, Wishlist and addon targets, Material prices and Backup. Export samples for other tools are folded away.
+- Settings: cards for This app, Rested XP estimate (labels above their fields), Planning and Your data; moving data from an old browser version is folded away.
+
 ## 0.10.0 Briefing up next and Dungeons by boss — 2026-12-12
 
 - Briefing opens with three "Up next" cards: which character to play next (most rested XP, with a Select button), the best gear upgrade for the selected character (with an Equipment link, or a hint to set stat weights), and the next Legacy dungeon with its level band and goals. Roster names are in class colours, and phone rows show an open/closed arrow.

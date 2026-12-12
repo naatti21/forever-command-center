@@ -915,75 +915,141 @@ async function researchPage() {
 function evidenceName(key) {
     return ({confirmed_sim:"Confirmed simulation",screen:"Screening",theory:"Theory",live:"Live observation",unknown:"Unknown",stale:"Review required"})[key]??"Unknown";
 }
+// ---- Patch Intelligence ----------------------------------------------------
+// Answers "does a game update change my research?" first; raw evidence stays one tap away.
+const FINDING_STATUS = {
+    CHANGED: ["Changed", "evidence-stale"], STILL_VALID: ["Still valid", "evidence-confirmed_sim"],
+    PREVIEW_ONLY: ["Preview only", "evidence-theory"], BLOCKED: ["Blocked", "status-blocked"],
+};
+const DISPOSITION = {
+    unchanged_results: ["No change", "evidence-confirmed_sim"], reuse_referenced_evidence: ["Earlier evidence holds", "evidence-confirmed_sim"],
+    refresh_only: ["Data refresh only", "evidence-theory"], live_validation_or_engine_parity_pending: ["Needs live check", "evidence-stale"],
+};
+function statusChip(parent, [label, cls]) { return element(parent, "span", label, "chip " + cls); }
+function humanize(id) { const t = String(id).replaceAll("-", " ").replaceAll("_", " "); return t[0].toUpperCase() + t.slice(1); }
 async function patchPage() {
-    const observed=current()?.gameBuild;
-    const locked=pack.manifest.gameBuild;
-    const state=observed==null?"Unknown":observed===locked?"Build match":"Build differs · applicability needs review";
-    element(view,"h3",state);
-    element(view,"p",`Observed build: ${observed??"Unknown"} · Research build: ${locked}`);
-    element(view,"p",`Research Pack ${pack.manifest.version} · Last verification ${pack.manifest.updatedAt} · Engine ${pack.manifest.engineCommit}`);
-    element(view,"p","Client builds, server hotfixes and simulation updates are separate evidence. A build match alone cannot verify a live mechanic.");
-    const candidate=mission007;
-    const briefing=element(view,"article");
-    element(briefing,"h3","Mission 007 · Evidence and applicability");
-    element(briefing,"p","Simulation evidence and partial combat-log verification. Regional rollout remains unverified. Earlier Bear results are historical; the tested Cat references remain applicable to their declared simulation contexts.");
-    for(const finding of candidate.findings) element(briefing,"p",finding.display+" · "+finding.status.replaceAll("_"," ").toLowerCase());
-    element(briefing,"a","Mission 007 evidence and archived comparisons").href=candidate.source;
-    const plan=await get("/research/mission-004/patch-rerun-plan.json");
-    for(const d of plan.decisions??[]) {
-        const card=element(view,"article");
-        element(card,"h3",d.id.replaceAll("-"," "));
-        element(card,"p",d.disposition.replaceAll("_"," "));
-        if(d.groups?.length) element(card,"p","Affected groups: "+d.groups.map(g=>String(g.group??g)).join(", "));
-        if(d.subjects?.length) element(card,"p","Evidence: "+d.subjects.join(", "));
+    const row = current(), observed = row?.gameBuild, locked = pack.manifest.gameBuild;
+    const match = observed != null && observed === locked;
+    // Order builds like 1.60.1.71139 part by part; anything unparseable is just "different".
+    const parts = b => String(b).split(".").map(Number);
+    const order = observed == null || match || [observed, locked].some(b => parts(b).some(Number.isNaN)) ? 0
+        : (() => { const a = parts(observed), b = parts(locked); for (let i = 0; i < Math.max(a.length, b.length); i++) if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) > (b[i] ?? 0) ? 1 : -1; return 0; })();
+    const hero = element(view, "article", "", "patch-hero " + (observed == null ? "patch-unknown" : match ? "patch-ok" : "patch-warn"));
+    element(hero, "span", "Research and your game client", "brief-kicker");
+    element(hero, "h3", observed == null ? "Game build not seen yet" : match ? "Research matches your game build" : order > 0 ? "Your game build is newer than the research"
+        : order < 0 ? "Last seen game build is older than the research" : "Your game build differs from the research");
+    element(hero, "p", observed == null ? "Log in or type /fcc sync so the addon reports the client build."
+        : match ? "Simulation results were made for the build you play. Server hotfixes can still change live mechanics."
+        : order < 0 ? "This character's data is from an older client. Log in with it (or type /fcc sync) to refresh it."
+        : "Results may still hold, but check the items marked “Changed” and “Needs live check” below.", "fine-print");
+    const tiles = element(hero, "div", "", "patch-tiles");
+    for (const [label, value] of [["Your build", observed ?? "Unknown"], ["Research build", locked], ["Research pack", pack.manifest.version], ["Last verified", pack.manifest.updatedAt]]) {
+        const t = element(tiles, "div", "", "patch-tile");
+        element(t, "small", label, "muted"); element(t, "strong", value);
     }
-    for (const [mission,url] of Object.entries(pack.manifest.sources)) element(element(view,"p"),"a","Mission "+mission).href=url;
+    const findings = mission007.findings ?? [];
+    const box = element(view, "article", "", "patch-findings");
+    element(box, "h3", "What the latest research changed");
+    if (row && row.classFile !== "DRUID") element(box, "p", "These findings are about Feral Druid (Cat and Bear). Other classes are not affected.", "fine-print");
+    const counts = element(box, "div", "", "chip-row");
+    for (const [key, status] of Object.entries(FINDING_STATUS)) {
+        const n = findings.filter(f => f.status === key).length;
+        if (n) { const c = statusChip(counts, status); c.textContent = `${status[0]} · ${n}`; }
+    }
+    const statusOrder = ["CHANGED", "BLOCKED", "PREVIEW_ONLY", "STILL_VALID"];
+    const list = element(box, "ul", "", "patch-list");
+    for (const f of [...findings].sort((x, y) => statusOrder.indexOf(x.status) - statusOrder.indexOf(y.status))) {
+        const li = element(list, "li");
+        statusChip(li, FINDING_STATUS[f.status] ?? [humanize(f.status ?? "unknown"), "evidence-unknown"]);
+        element(li, "span", f.display);
+    }
+    const src = element(box, "a", "Mission 007 evidence and archived comparisons", "source-link");
+    src.href = mission007.source;
+    const plan = await get("/research/mission-004/patch-rerun-plan.json");
+    const decisions = element(view, "article", "", "patch-decisions");
+    element(decisions, "h3", "Earlier game changes and what FCC did");
+    element(decisions, "p", "Each change in the game data or engine, and whether the research had to be re-run.", "fine-print");
+    for (const d of plan.decisions ?? []) {
+        const rowEl = element(decisions, "div", "", "patch-decision");
+        const head = element(rowEl, "div", "", "patch-decision-head");
+        element(head, "strong", humanize(d.id));
+        statusChip(head, DISPOSITION[d.disposition] ?? [humanize(d.disposition), "evidence-unknown"]);
+        if (d.groups?.length) {
+            const g = element(rowEl, "div", "", "chip-row");
+            for (const group of d.groups) element(g, "span", humanize(group.group ?? group), "chip");
+        }
+        const evidence = (d.subjects ?? []).join(", ");
+        if (evidence.length > 140) { const more = element(rowEl, "details", "", "patch-evidence"); element(more, "summary", "Evidence"); element(more, "p", evidence, "fine-print"); }
+        else if (evidence) element(rowEl, "p", evidence, "fine-print");
+    }
+    const sources = element(view, "details", "", "patch-sources");
+    element(sources, "summary", "Research sources by mission");
+    const links = element(sources, "p", "", "action-row");
+    for (const [mission, url] of Object.entries(pack.manifest.sources)) element(links, "a", "Mission " + mission, "source-link").href = url;
+    element(sources, "p", `Engine ${pack.manifest.engineCommit}. Client builds, server hotfixes and simulation updates are separate evidence: a build match alone does not verify a live mechanic.`, "fine-print");
+}
+// ---- Settings ----------------------------------------------------------------
+function settingsCard(parent, title, intro) {
+    const c = element(parent, "article", "", "settings-card");
+    element(c, "h3", title);
+    if (intro) element(c, "p", intro, "fine-print");
+    return c;
 }
 function settingsPage() {
-    const controls=document.querySelector("#settings-controls");
-    controls.hidden=false;
-    view.append(controls);
-    sharedAccountPlan(view);
-    comparisonSettings(view,current());
-    element(view,"p","The estimate is a historical hypothesis. Use rates measured for the relevant character and Legacy ranks when available.");
-    for(const [key,label,placeholder] of [["inn","Rest-area fraction of level XP per hour","0.00625"],["outdoors","Outdoor fraction of level XP per hour","0"],["cap","Pool cap in levels of XP","1.5"]]) {
-        const field=element(element(view,"label",label),"input");field.type="number";field.min="0";field.step="any";field.placeholder=placeholder;
-        field.value=ui.rested?.[key]??"";
-        field.onchange=()=>{
-            ui.rested??={};
-            if (field.value==="") delete ui.rested[key];
-            else if(Number(field.value)>0&&Number(field.value)<=10) ui.rested[key]=Number(field.value);
-            else {field.value=ui.rested[key]??"";return;}
+    syncConflicts(view);
+    const grid = element(view, "div", "", "settings-grid");
+    const app = settingsCard(grid, "This app");
+    const controls = document.querySelector("#settings-controls");
+    controls.hidden = false;
+    app.append(controls);
+    const rested = settingsCard(grid, "Rested XP estimate",
+        "Leave empty to use the defaults. Enter rates you have measured for your characters and Legacy ranks to make the estimate closer.");
+    const form = element(rested, "div", "", "form-grid");
+    for (const [key, label, placeholder] of [["inn", "In a rest area · share of a level per hour", "0.00625"], ["outdoors", "Outdoors · share of a level per hour", "0"], ["cap", "Pool cap · levels of XP", "1.5"]]) {
+        const field = element(element(form, "label", label), "input"); field.type = "number"; field.min = "0"; field.step = "any"; field.placeholder = placeholder;
+        field.value = ui.rested?.[key] ?? "";
+        field.onchange = () => {
+            ui.rested ??= {};
+            if (field.value === "") delete ui.rested[key];
+            else if (Number(field.value) > 0 && Number(field.value) <= 10) ui.rested[key] = Number(field.value);
+            else { field.value = ui.rested[key] ?? ""; return; }
             persistUI();
         };
     }
-    const importBox=element(element(view,"label","Legacy browser migration JSON"),"textarea");
-    action(view,"Verify and import migration JSON",async()=>{
-        if(importBox.value.length>250000) throw new Error("Migration file exceeds the size limit.");
-        const payload=JSON.parse(importBox.value);
-        if(!confirm("Copy these legacy profiles and history into SQLite without overwriting existing profiles?")) return;
-        const result=await anywhere.api("migrate-browser",payload);
+    const planning = settingsCard(view, "Planning (optional)", "Which class each alt is for and which professions they take, and measured inputs for comparisons.");
+    sharedAccountPlan(planning);
+    comparisonSettings(planning, current());
+    const data = settingsCard(view, "Your data", "The desktop app records game observations even when this page is closed. Wishlists, goals and the full backup are under Agent Exchange.");
+    const buttons = element(data, "div", "", "action-row");
+    action(buttons, "Download observed history", () => download("fcc-observed-history.json", JSON.stringify({schemaVersion: 1, observations: historyRows}, null, 2))).className = "secondary";
+    if (anywhere.archivedSessions()) action(buttons, "Download archived browser sessions", () =>
+        download("fcc-archived-browser-sessions.json", JSON.stringify(anywhere.archivedSessions(), null, 2))).className = "secondary";
+    if (location.hostname === "127.0.0.1" || location.hostname === "localhost") action(buttons, "Download archived server sessions", async () =>
+        download("fcc-archived-server-sessions.json", JSON.stringify(await anywhere.api("retired-sessions"), null, 2))).className = "secondary";
+    linkTo(data, "Agent Exchange and goals backup", "exchange").className = "source-link";
+    const migrate = element(data, "details", "", "settings-migrate");
+    element(migrate, "summary", "Move data from an old FCC browser version");
+    element(migrate, "p", "Old browser history is kept apart from verified game observations, and nothing existing is overwritten.", "fine-print");
+    const importBox = element(element(migrate, "label", "Legacy browser migration JSON"), "textarea");
+    const status = element(migrate, "p", "", "fine-print");
+    action(migrate, "Verify and import migration JSON", async () => {
+        if (importBox.value.length > 250000) throw new Error("Migration file exceeds the size limit.");
+        const payload = JSON.parse(importBox.value);
+        if (!confirm("Copy these legacy profiles and history into SQLite without overwriting existing profiles?")) return;
+        const result = await anywhere.api("migrate-browser", payload);
         await anywhere.sync();
-        element(view,"p",result.profiles+" profiles and "+result.history+" history entries verified.");
+        status.textContent = result.profiles + " profiles and " + result.history + " history entries verified.";
     });
-    action(view,"Download observed history",()=>download("fcc-observed-history.json",JSON.stringify({schemaVersion:1,observations:historyRows},null,2)));
-    element(view,"p","The Bridge records game observations even when this browser is closed. Migration keeps old browser history separate from verified game observations.");
-    const legacy={profiles:legacyPlan.profiles,history:legacyHistory};
-    if(Object.keys(legacy.profiles).length||legacy.history.length) {
-        action(view,"Download legacy browser data",()=>download("fcc-legacy-browser-data.json",JSON.stringify(legacy,null,2)));
-        action(view,"Migrate this browser's v0.3 data",async()=>{
-            if(!confirm("Copy saved browser goals and legacy history into the shared database? Existing server edits are protected.")) return;
-            const result=await anywhere.api("migrate-browser",legacy);
+    const legacy = {profiles: legacyPlan.profiles, history: legacyHistory};
+    if (Object.keys(legacy.profiles).length || legacy.history.length) {
+        action(migrate, "Download legacy browser data", () => download("fcc-legacy-browser-data.json", JSON.stringify(legacy, null, 2)));
+        action(migrate, "Migrate this browser's v0.3 data", async () => {
+            if (!confirm("Copy saved browser goals and legacy history into the shared database? Existing server edits are protected.")) return;
+            const result = await anywhere.api("migrate-browser", legacy);
             await anywhere.sync();
-            element(view,"p",result.profiles+" profiles and "+result.history+" historical entries verified. Original browser data retained.");
+            status.textContent = result.profiles + " profiles and " + result.history + " historical entries verified. Original browser data retained.";
         });
     }
-    syncConflicts(view);
-    if (anywhere.archivedSessions()) action(view,"Download archived browser sessions",()=>
-        download("fcc-archived-browser-sessions.json",JSON.stringify(anywhere.archivedSessions(),null,2)));
-    if(location.hostname==="127.0.0.1"||location.hostname==="localhost") action(view,"Download archived server sessions",async()=>
-        download("fcc-archived-server-sessions.json",JSON.stringify(await anywhere.api("retired-sessions"),null,2)));
-    linkTo(view,"Agent Exchange and goals backup","exchange");
 }
 function searchPage() {
     const q=(document.querySelector("#query").value??"").trim().toLowerCase();
