@@ -109,6 +109,21 @@ local b=assert(ns.parseSimBuild(${JSON.stringify(packet)})) assert(#b.ranks>10) 
         await page.getByLabel("Goal").selectOption("single");
         await page.getByRole("button",{name:"Run simulation"}).click();
         await page.locator("article:has(h3:text-is('Latest result')):has-text('Protection Warrior: tanking a boss') .sim-table th:text-is('DTPS')").waitFor({timeout:30000});
+        // A Druid's newer Balance scale drives gear points until Feral weights are simulated again.
+        await page.getByRole("combobox",{name:/^Class/}).selectOption("DRUID");
+        await page.getByRole("combobox",{name:/^Spec and build/}).selectOption("balance");
+        await page.getByLabel("Goal").selectOption("weights");
+        await page.getByLabel("Accuracy").selectOption("5000");
+        await page.getByRole("button",{name:"Run simulation"}).click();
+        await page.locator("article:has(h3:text-is('Latest result')):has-text('Balance: raid boss') .sim-weights").waitFor({timeout:60000});
+        await page.getByText("Equipment page and Item Library now rate items with these weights").waitFor();
+        assert.match(await page.locator("article:has(h3:text-is('Latest result'))").innerText(),/compared with one point of Spell damage/);
+        await page.evaluate(()=>{location.hash="#equipment";});
+        await page.locator(".doll-score").waitFor();
+        assert.match(await page.locator(".doll-score").innerText(),/gear points · Balance weights/);
+        await page.evaluate(()=>{location.hash="#simulation";});
+        await page.getByRole("combobox",{name:/^Class/}).waitFor();
+        await page.getByLabel("Goal").selectOption("single");
         await page.getByRole("combobox",{name:/^Class/}).selectOption("DRUID");
         assert.equal(await page.getByRole("combobox",{name:/^Spec and build/}).inputValue(),"cat");
         if(process.env.SCREENSHOT) await page.screenshot({path:process.env.SCREENSHOT,fullPage:true});

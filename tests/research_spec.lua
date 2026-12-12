@@ -216,6 +216,9 @@ C_Item={GetItemStats=function(link) if link=="L" then return {ITEM_MOD_AGILITY_S
 assert(loadfile(base .. "GearNames.lua"))("ForeverCommandCenter",ns)
 local pts=ns.itemPoints({link="L",enchantID=247},weighted.weights)
 assert(math.abs(pts-(4+7.91+3))<1e-9, pts)
+C_Item.GetItemStats=function() return {ITEM_MOD_SPELL_POWER_SHORT=20,ITEM_MOD_INTELLECT_SHORT=10,ITEM_MOD_BLOCK_VALUE_SHORT=5,ITEM_MOD_RANGED_ATTACK_POWER_SHORT=8} end
+local caster=assert(ns.parseSimBuild("FCCSIM1;t=05-5-5;w=5:1,3:0.5,24:0.1,15:0.2"))
+assert(math.abs(ns.itemPoints({link="C"},caster.weights)-(20+5+0.5+1.6))<1e-9)
 equal(ns.enchantName(8481),"Medium Armor Kit"); equal(ns.enchantName(1),"Enchant #1")
 FCCPersonalDB.simWeights={w=weighted.weights}
 ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",equipment={{slot=15,itemID=220606,link="L",enchantID=247}}})

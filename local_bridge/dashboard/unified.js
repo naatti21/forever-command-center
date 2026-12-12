@@ -692,17 +692,20 @@ function startUnified() {
 
 // ---- Stat weights in gear comparison -------------------------------------
 // Weights come from the Simulation page (per character and spec, reference stat = 1).
-// Druids use their Cat or Bear role; other classes use their newest simulated spec.
+// Druids use their Cat or Bear role unless a newer non-Feral scale (Balance) was saved;
+// other classes use their newest simulated spec.
 // An item's worth is the sum of weight × stat over its base stats, random suffix and enchant.
 const ITEM_TYPE_SLOTS = {1:[1],2:[2],3:[3],4:[15],5:[5],6:[9],7:[10],8:[6],9:[7],10:[8],11:[11,12],12:[13,14],13:[16],14:[18]};
 function weightsKey() {
     const row = typeof current === "function" ? current() : null, saved = profile().statWeights || {};
-    if (!row?.classFile || row.classFile === "DRUID") return profile().role;
-    return Object.keys(saved).filter(k => k !== "cat" && k !== "bear").sort((a, b) => (saved[b].at ?? 0) - (saved[a].at ?? 0))[0];
+    const druid = !row?.classFile || row.classFile === "DRUID";
+    const keys = Object.keys(saved).filter(k => k !== "cat" && k !== "bear");
+    if (druid) keys.push(profile().role);
+    return keys.sort((a, b) => (saved[b]?.at ?? 0) - (saved[a]?.at ?? 0))[0] ?? (druid ? profile().role : undefined);
 }
 function weightsName() {
     const key = weightsKey();
-    return key === "bear" ? "Bear" : key === "cat" ? "Cat" : "Simulated";
+    return key === "bear" ? "Bear" : key === "cat" ? "Cat" : key === "balance" ? "Balance" : "Simulated";
 }
 function activeWeights(role) {
     const w = profile().statWeights?.[role ?? weightsKey()];
