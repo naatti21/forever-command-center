@@ -234,6 +234,14 @@ FCCPersonalDB.simBuild=nil; ns.showSection("Talents")
 assert(visible("No talent plan yet") and visible("Your talents now"))
 equal(cell("Ferocity").rank.value, "5/5"); equal(cell("Furor").rank.value, "0/5"); assert(not cell("Furor").glow:IsShown())
 FCCPersonalDB.simBuild=fresh
+-- Points off the plan: respec first, so the tree frames no next pick.
+FCCPersonalDB.simBuild=assert(ns.parseSimBuild("FCCSIM1;ctx=Respec;c=DRUID;t=-05")); ns.showSection("Talents")
+assert(visible("Respec needed: Ferocity has 5, the plan has 0.")); assert(visible("Red frame: more points than the plan"))
+assert(cell("Furor") and not cell("Furor").glow:IsShown() and not cell("Ferocity").glow:IsShown())
+FCCPersonalDB.simBuild=fresh
+-- Readiness ticks saved under the original key (with an en dash) still show as done.
+FCCPersonalDB.readiness={["Enchanting 1–300 -kustannus arvioitu"]=true}
+ns.showSection("Crafting"); assert(visible("[x] Enchanting 1-300 cost estimated"))
 GetBuildInfo=realBuildInfo
 assert(loadfile(base .. "GearNames.lua"))("ForeverCommandCenter",ns)
 local bare=assert(ns.parseSimBuild("  050021-53200032123012125001-055\n"))

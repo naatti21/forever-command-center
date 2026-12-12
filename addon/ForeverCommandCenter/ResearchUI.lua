@@ -918,7 +918,9 @@ local function refresh()
         -- The tree: the plan when it fits this character, otherwise the talents you have now.
         local view
         if status == "ok" then
-            view = {trees=state.trees, want=state.want, have=state.have, next=state.next, planned=true, key=state.class .. sim.talents}
+            -- A respec comes first: like the game window's highlight, no next pick while points sit off the plan.
+            local nextPick = #state.plan.offPlan == 0 and state.next or nil
+            view = {trees=state.trees, want=state.want, have=state.have, next=nextPick, planned=true, key=state.class .. sim.talents}
         else
             local class = ns.playerClass() or (snapshot and snapshot.classFile)
             local trees = ns.classTrees(class)
@@ -948,7 +950,8 @@ local function refresh()
             end
             view.tree = math.min(talentTreeIndex or 1, #view.trees)
             cursor = cursor + drawTalentBoard(view, width - 50, cursor, function(k) talentTreeIndex = k; refresh() end) + 4
-            row("|cff8a93a0" .. (view.planned and "Numbers are the plan's ranks; \"now\" is what you have. Gold frame: pick this next. The game's talent window shows the same frame."
+            row("|cff8a93a0" .. (view.planned and #state.plan.offPlan > 0 and "Numbers are the plan's ranks; \"now\" is what you have. Red frame: more points than the plan, respec first."
+                or view.planned and "Numbers are the plan's ranks; \"now\" is what you have. Gold frame: pick this next. The game's talent window shows the same frame."
                 or "Your talents now. Hover a talent for its tooltip.") .. "|r")
         elseif not rowsSeen then
             row("Talents not observed yet · " .. (snapshot and snapshot.talentStatus or "no snapshot"))
@@ -1095,7 +1098,8 @@ local function refresh()
             local checks = {
                 {"Hunterin Skinning varmistettu", "Hunter Skinning verified"},
                 {"Leatherworking-varasto riittää", "Leatherworking materials stocked"},
-                {"Enchanting 1-300 -kustannus arvioitu", "Enchanting 1-300 cost estimated"},
+                -- Saved key keeps its original en dash (written as bytes) so earlier ticks still match.
+                {"Enchanting 1\226\128\147300 -kustannus arvioitu", "Enchanting 1-300 cost estimated"},
                 {"Resepti, maine ja sitoutuminen varmistettu", "Recipe, reputation and binding verified"},
             }
             for _, check in ipairs(checks) do
