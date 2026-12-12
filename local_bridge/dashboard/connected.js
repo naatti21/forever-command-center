@@ -372,6 +372,9 @@ async function init() {
         get(base+"smart-bis.json"),get(base+"gear-universe.json"),get(base+"ENGINE_LOCK.json"),
         get("/research/manifest.json"),get("/research/research-pack.json"),get("/research/mission-003/leveling-paths.json"),
         get("/research/mission-002-talent-catalog.json"),get("/research/mission-007/candidate.json"),get("/item-icons.json").catch(()=>({})),get("/gear-names.json").catch(()=>({}))]);
+    const [legacyTree,legacyDungeons]=await Promise.all([get("/research/legacy-tree.json").catch(()=>null),get("/research/legacy-dungeons.json").catch(()=>null)]);
+    workingAssets.set("legacyTree",legacyTree);workingAssets.set("legacyDungeons",legacyDungeons);
+    if(legacyDungeons) briefingModel.useDungeonCatalog(legacyModel.dungeonCatalog(legacyDungeons,ui.legacyBands??{}));
     items=new Map(catalogue.items.map(i=>[i.id,i]));
     roadmap=await get(base+"dungeon-roadmap.json");
     workingAssets.set("talents",talents);

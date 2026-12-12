@@ -13,6 +13,11 @@ const briefingModel = (() => {
     const valid = n => typeof n === "number" && Number.isFinite(n) && n >= 0;
     const goalMarks = new Set(["Target","In progress"]);
     const unique = values => [...new Set(values)];
+    // Without the shared catalog (research/legacy-dungeons.json) only the built-in bands are known.
+    let findDungeon = criterion => bands.has(criterion.name) ? {name:criterion.name, low:bands.get(criterion.name)[0], high:bands.get(criterion.name)[1]} : undefined;
+    function useDungeonCatalog(catalog) {
+        if (typeof catalog?.find === "function") findDungeon = criterion => catalog.find(criterion);
+    }
 
     function wellRestedRank(row) {
         const allocations = row.legacy?.allocations;
@@ -50,10 +55,11 @@ const briefingModel = (() => {
 
     function dungeonOptions(rows, profiles = () => ({}), itemLookup = () => undefined, evidenceFor = () => ({})) {
         return rows.flatMap(row => challenges(rows,row).rows.flatMap(group => {
-            if (group.key !== "novice-spelunker" || group.complete === true) return [];
+            if (group.complete === true) return [];
             return group.criteria.flatMap(criterion => {
-                const band = bands.get(criterion.name);
-                if (criterion.complete !== false || !band || row.level < band[0] || row.level > band[1]) return [];
+                const dungeon = criterion.complete === false ? findDungeon(criterion) : undefined;
+                const band = dungeon && [dungeon.low, dungeon.high];
+                if (!band || row.level < band[0] || row.level > band[1]) return [];
                 const char = profiles(row), timing = evidenceFor(row), itemGoals = [];
                 for (const [id,mark] of Object.entries(char.items ?? {})) {
                     const card = itemLookup(Number(id));
@@ -116,7 +122,7 @@ const briefingModel = (() => {
         const alternative = options.slice(1).find(x=>!primary?.criterion || x.criterion!==primary.criterion) ?? options[1];
         return {primary,alternative,candidates:options};
     }
-    return {bands, challenges, dungeonOptions, next, wellRestedRank};
+    return {bands, challenges, dungeonOptions, next, wellRestedRank, useDungeonCatalog};
 })();
 
 if (typeof module !== "undefined") module.exports = briefingModel;
