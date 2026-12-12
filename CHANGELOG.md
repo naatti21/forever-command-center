@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased · Research you can act on
+
+- Research page redesigned: one bar per gear budget (best possible, within 95%, no T0.5, dungeon loot only…) with the simulated DPS/TPS and the gap to the best. Picking a bar shows that set as a gear grid with icons, quality colours and enchants, and a ✓ on every item you already wear.
+- New actions on the chosen set: Simulate with my gear (opens Simulation with the build filled in), Copy for the addon (/fcc sim) and Add missing items to the wishlist.
+- Idols show icons, the fight in plain words and a bar for the measured lead against the named rival idol instead of an item number. Findings are a compact list with an evidence tag (confirmed, screening, theory, review required). Data files and the FLB export moved under "Data files and exports".
+- Equipment shows the enchant name instead of "Enchant #id" when the catalogue knows it.
+
 ## 0.5.9 Where a character logged out — 2026-12-11
 
 - Each character shows where it was last seen: in a rest area (an inn, a city or a sleeping bag), where rested keeps growing while offline (marked ↑ in the list, with hours to full), or outside one, where rested stays as it was. Outside a rest area the app no longer assumes any growth, so the number is exact instead of a lower bound.
