@@ -9,7 +9,7 @@ The owner is Teemu (`naatti21`). Agents collaborate through GitHub pull requests
 
 1. **Author** (usually Claude; Codex for delegated work and graphics) works on a branch (`claude/...`, `codex/...`), opens a pull request against `main` and describes what changed, why, how it was tested and which surfaces were checked.
 2. **Reviewer** (usually Codex; Claude reviews Codex's pull requests) reviews the pull request automatically using the guidelines below.
-3. The author answers every review comment: fixes it and pushes, or replies once with the reason it should stay as it is. Codex reviews automatically only when a pull request is opened or marked ready, so after pushing fixes the author comments `@codex review` on the pull request to get a re-review.
+3. The author answers every review comment: fixes it and pushes, or replies once with the reason it should stay as it is. Codex reviews automatically when a pull request is opened and again on each new push. If no review starts within a few minutes, comment `@codex review` on the pull request.
 4. **Teemu approves and merges.** No agent merges a pull request, pushes straight to `main`, creates tags or releases, or deletes branches without Teemu's explicit approval in that pull request or thread.
 
 If the author and reviewer disagree after one round, leave the thread open and let Teemu decide. Do not loop.
