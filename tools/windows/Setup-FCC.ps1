@@ -107,8 +107,17 @@ call "%LOCALAPPDATA%\FCC\Launcher\FCC-Launch.cmd" alt
 # Automatic updates: the updater and tools\windows\FCC-Launcher.py read these two files.
 @{version=$version; app=('Anywhere-' + $version)} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $base 'Apps\current.json') -Encoding Ascii
 $launcherSettings = Join-Path $base 'launcher.json'
-if ($game -and !(Test-Path -LiteralPath $launcherSettings)) {
-    @{wowRoot=$game; autoUpdate=$true} | ConvertTo-Json | Set-Content -LiteralPath $launcherSettings -Encoding UTF8
+if ($game) {
+    # Keep other settings (autoUpdate) and take the folder chosen in this run.
+    $settings = [ordered]@{autoUpdate=$true}
+    if (Test-Path -LiteralPath $launcherSettings) {
+        try {
+            $old = Get-Content -LiteralPath $launcherSettings -Raw | ConvertFrom-Json
+            foreach ($property in $old.PSObject.Properties) { $settings[$property.Name] = $property.Value }
+        } catch { Write-Host 'launcher.json was unreadable; writing a new one.' }
+    }
+    $settings['wowRoot'] = $game
+    $settings | ConvertTo-Json | Set-Content -LiteralPath $launcherSettings -Encoding UTF8
 }
 
 $install = @{Apply=$true}

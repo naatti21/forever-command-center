@@ -145,6 +145,12 @@ class UpdaterTest(unittest.TestCase):
         self.assertFalse((self.home / "evil.txt").exists())
         self.assertEqual(result["version"], "0.7.0")
 
+    def test_rejects_drive_letter_and_odd_entries(self):
+        for name in ("FCC-9.1.0/C:../current.json", "FCC-9.1.0/a\\..\\b.txt"):
+            result = updater.apply(self.home, None, opener_for(archive(extra={name: "x"})))
+            self.assertIn("Unexpected archive entry", result.get("error", ""), name)
+            self.assertEqual(result["version"], "0.7.0")
+
     def test_rejects_foreign_download_urls(self):
         foreign = [{"name": "FCC-9.1.0.zip", "browser_download_url": "https://example.com/FCC-9.1.0.zip"},
                    {"name": "SHA256SUMS.txt", "browser_download_url": TAG + "SHA256SUMS.txt"}]

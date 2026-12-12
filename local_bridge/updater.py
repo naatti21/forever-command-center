@@ -96,15 +96,23 @@ def installed(home):
     return (".".join(map(str, best[0])), best[1]) if best else (None, None)
 
 
+SAFE_PART = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.+ -]{0,127}")
+
+
 def _safe_extract(archive, prefix, target):
+    root = target.resolve()
     with zipfile.ZipFile(archive) as bundle:
         for info in bundle.infolist():
             path = PurePosixPath(info.filename)
-            if path.is_absolute() or ".." in path.parts or not path.parts or path.parts[0] != prefix or "\\" in info.filename:
+            # Plain names only: no drive letters (C:..), backslashes, absolute paths or "..".
+            if (path.is_absolute() or not path.parts or path.parts[0] != prefix
+                    or not all(SAFE_PART.fullmatch(part) and part not in (".", "..") for part in path.parts[1:])):
                 raise ValueError(f"Unexpected archive entry {info.filename!r}")
             if info.is_dir() or len(path.parts) == 1:
                 continue
             out = target.joinpath(*path.parts[1:])
+            if not out.resolve().is_relative_to(root):
+                raise ValueError(f"Unexpected archive entry {info.filename!r}")
             out.parent.mkdir(parents=True, exist_ok=True)
             with bundle.open(info) as source, out.open("wb") as sink:
                 shutil.copyfileobj(source, sink)
