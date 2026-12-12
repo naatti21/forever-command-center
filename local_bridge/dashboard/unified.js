@@ -209,7 +209,7 @@ function equipmentPage() {
         const text=element(button,"span","","doll-text");
         element(text,"h3",slot);
         element(text,"span",label,"doll-name quality-"+quality);
-        if(worn.enchantID) element(text,"small",gearNames?.enchants?.[worn.enchantID]??"Enchant #"+worn.enchantID,"doll-enchant");
+        if(worn.enchantID) element(text,"small",gearNames?.enchants?.[worn.enchantID]??catalogue.enchants.find(e=>e.effectId===worn.enchantID)?.name??"Enchanted","doll-enchant").title="Enchant "+worn.enchantID;
         const weights=activeWeights();
         if(weights) element(button,"span",wornScore(worn,weights).toFixed(1),"doll-points").title="Points with your stat weights (1 = one Agility)";
         if(!chosen) inspect(worn,button,false);
@@ -469,62 +469,237 @@ function professionPage() {
     }
     element(project,"p","Blizzard describes account-wide Legacy challenges at skill 150, 225 and 300 for each non-gathering primary profession. Check achieved milestones in game.");
 }
-async function researchPage() {
-    const p=profile();
-    let destination=view;
-    if (p.role === "bear") {
-        element(view,"p","Mission 007 is the latest Bear simulation evidence. Local client and regional applicability remain unverified.");
-        const candidate=mission007;
-        const briefing=element(view,"article");
-        element(briefing,"h3","Mission 007 · Bear simulations");
-        for (const finding of candidate.findings.filter(row=>row.status==="CHANGED"))
-            element(briefing,"p",finding.display);
-        element(briefing,"h4","Relics · comparison against optimized empty");
-        for (const [id,label] of Object.entries(candidate.bearRelicHighlights)) {
-            const line=element(briefing,"p",label+" ");
-            linkTo(line,"Acquisition details","items/"+id);
+// ---- Research ------------------------------------------------------------
+// One glance answers "which gear and talents, how much better, and what do I do now":
+// a bar per gear budget, the chosen loadout as a game-like gear grid with ✓ for what you wear,
+// and buttons that hand the build to Simulation, the addon or the wishlist.
+const CONTEXT_NAMES = {"raid-rear-180":"Raid boss · behind · 3 min","raid-front-180":"Raid boss · in front · 3 min",
+    "dungeon-pack":"Dungeon packs","raid-mt":"Raid main tank","raid-ot":"Raid off-tank"};
+const contextName = key => CONTEXT_NAMES[key] ?? String(key ?? "").replaceAll("-"," ");
+const WOWSIMS_SLOTS = ["Head","Neck","Shoulders","Back","Chest","Wrists","Hands","Waist","Legs","Feet",
+    "Ring 1","Ring 2","Trinket 1","Trinket 2","Main hand","Off hand","Ranged / Relic"];
+// Worn check that respects random suffixes: "of the Bear" is not the same item as "of the Monkey".
+function wornMatcher() {
+    const worn = current()?.equipment ?? current()?.lastKnownEquipment ?? [];
+    return entry => worn.some(w => w.itemID === entry.id && (!entry.randomSuffix || w.suffixID === entry.randomSuffix));
+}
+const itemQuality = id => items.get(Number(id))?.raw.quality ?? packItems().get(Number(id))?.quality ?? "";
+function evidenceChip(parent, key) {
+    return element(parent, "span", evidenceName(key), "chip evidence-" + String(key ?? "unknown").replace(/[^a-z_]/g, ""));
+}
+function itemChip(parent, id, {link=true}={}) {
+    const box = element(parent, link ? "a" : "span", "", "item-chip q-" + itemQuality(id));
+    if (link) box.href = "#items/" + id;
+    if (!iconFor(box, Number(id))) element(box, "span", "", "item-icon doll-placeholder").setAttribute("aria-hidden", "true");
+    element(box, "span", itemTitle(id), "quality-" + itemQuality(id));
+    return box;
+}
+function researchLoadouts(role) {
+    const selected = research[role], merged = new Map();
+    const add = (label, id) => {
+        const row = id && gearing(role, id);
+        if (!row) return;
+        if (!merged.has(id)) merged.set(id, {id, row, labels: []});
+        merged.get(id).labels.push(label);
+    };
+    add("Best possible", selected.reference_id);
+    for (const [pct, tier] of Object.entries(selected.tiers)) add(`Within ${pct}% of best`, tier.first_by_confirmation_within_frontier);
+    for (const [rule, label] of Object.entries(labels)) add(label, selected.restricted[rule]?.winner);
+    const metric = row => role === "cat" ? row.holdout.mean : row.holdout.tps;
+    return [...merged.values()].map(x => ({...x, value: metric(x.row),
+        ci: role === "cat" ? x.row.holdout.ci95_halfwidth : x.row.holdout.tps_ci95_half})).sort((a, b) => b.value - a.value);
+}
+function researchSimulate(role, talents) {
+    simState.form = {mode: "single", budget: "standard", iterations: 5000, spec: role, talents, compare: talents};
+    location.hash = "#simulation";
+}
+function researchBuildActions(parent, role, row) {
+    const bar = element(parent, "div", "", "action-row");
+    const sim = element(bar, "button", "Simulate with my gear", "primary");
+    sim.type = "button";
+    sim.onclick = () => researchSimulate(role, row.talents);
+    const addon = simCopy(bar, "Copy for the addon", row.talents);
+    addon.title = "In game: /fcc sim, paste with Ctrl+V, Import";
+    if (current()) {
+        const wears = wornMatcher();
+        const missing = [...new Set(row.gear.items.filter(e => e.id && !wears(e)).map(e => e.id))];
+        const wish = action(bar, missing.length ? `Add ${missing.length} missing to wishlist` : "All items worn", async () => {
+            const p = profile();
+            for (const id of missing) if (!["Owned", "Skip"].includes(p.items[id])) p.items[id] = "Target";
+            await save();
+            wish.textContent = "Added to wishlist";
+            wish.disabled = true;
+        });
+        wish.disabled = !missing.length;
+    }
+    element(parent, "small", "Copy for the addon: in game type /fcc sim, paste with Ctrl+V and press Import. Wishlist targets reach the addon with Agent Exchange → Addon targets package.", "fine-print");
+}
+function researchGearGrid(parent, row) {
+    const grid = element(parent, "div", "", "research-gear");
+    const wears = wornMatcher();
+    let have = 0;
+    row.gear.items.forEach((entry, i) => {
+        if (!entry.id) return;
+        const raw = items.get(entry.id);
+        const enchant = entry.enchant && catalogue.enchants.find(e => e.effectId === entry.enchant && [e.type, ...(e.extraTypes ?? [])].includes(raw?.raw.type));
+        const cell = element(grid, "a", "", "research-slot q-" + itemQuality(entry.id));
+        cell.href = "#items/" + entry.id;
+        if (!iconFor(cell, entry.id)) element(cell, "span", "", "item-icon doll-placeholder").setAttribute("aria-hidden", "true");
+        const text = element(cell, "span", "", "doll-text");
+        element(text, "small", WOWSIMS_SLOTS[i] ?? "", "slot-name");
+        element(text, "span", itemTitle(entry.id) + (entry.randomSuffix ? " " + (gearNames?.suffixes?.[entry.randomSuffix] ?? "") : ""), "doll-name quality-" + itemQuality(entry.id));
+        if (enchant) element(text, "small", enchant.name, "doll-enchant");
+        if (wears(entry)) { have++; element(cell, "span", "✓", "worn-mark").title = "You wear this"; }
+    });
+    return have;
+}
+function researchHero(parent, role) {
+    const loadouts = researchLoadouts(role);
+    const unit = role === "cat" ? "DPS" : "TPS";
+    const top = loadouts[0]?.value ?? 1;
+    const card = element(parent, "article", "", "research-hero");
+    const head0 = element(card, "div", "", "idol-head");
+    element(head0, "h3", role === "cat" ? "Best Cat setup by gear budget" : "Older Bear setups by gear budget · Missions 005–006");
+    if (role === "bear") {
+        element(head0, "span", "Historical", "chip evidence-stale");
+        element(card, "p", "Mission 007 changed Bear threat and relic results. Treat these sets as a starting point and check them with a fresh simulation before buying or respeccing.", "callout warn");
+    }
+    element(card, "p", `${contextName(research[role].context)} · simulated ${unit} · pick a row to see its gear`, "fine-print");
+    const chart = element(card, "div", "", "budget-chart");
+    chart.setAttribute("role", "radiogroup");
+    chart.setAttribute("aria-label", "Gear budget");
+    const detail = element(card, "div", "", "research-detail");
+    ui.researchLoadout ??= {};
+    const show = id => {
+        const pick = loadouts.find(l => l.id === id) ?? loadouts[0];
+        ui.researchLoadout[role] = pick.id; persistUI();
+        for (const b of chart.children) b.setAttribute("aria-checked", String(b.dataset.id === pick.id));
+        detail.replaceChildren();
+        const head = element(detail, "div", "", "research-detail-head");
+        const big = element(head, "p", "", "big-number");
+        element(big, "strong", simNumber.format(pick.value));
+        big.append(` ${unit}`);
+        element(big, "small", ` ± ${fmt.format(pick.ci)}`, "muted");
+        element(head, "p", pick.labels.join(" · "), "muted");
+        const gearBox = element(detail, "div");
+        const have = researchGearGrid(gearBox, pick.row);
+        if (current()) element(detail, "p", `You wear ${have} of ${pick.row.gear.items.filter(e => e.id).length} items in this set.`, have ? "fine-print gain" : "fine-print");
+        const talents = element(detail, "p", "", "talent-line");
+        talents.append("Talents ");
+        element(talents, "code", pick.row.talents);
+        element(talents, "span", ` · rotation ${pick.row.apl}`, "muted");
+        researchBuildActions(detail, role, pick.row);
+        if (role === "bear") bearMetrics(detail, pick.row.holdout);
+        details(detail, "Run and sample", pick.row.holdout);
+    };
+    for (const l of loadouts) {
+        const b = element(chart, "button", "", "budget-row");
+        b.type = "button"; b.dataset.id = l.id;
+        b.setAttribute("role", "radio");
+        element(b, "span", l.labels[0], "budget-label").title = l.labels.join(" · ");
+        const track = element(b, "span", "", "budget-track");
+        element(track, "span", "", "budget-fill").style.width = Math.max(4, 100 * l.value / top).toFixed(1) + "%";
+        element(b, "span", simNumber.format(l.value), "budget-value");
+        element(b, "span", l === loadouts[0] ? "best" : (100 * l.value / top - 100).toFixed(1) + "%", "budget-delta");
+        b.onclick = () => show(l.id);
+    }
+    show(ui.researchLoadout[role]);
+}
+function researchIdols(parent, role) {
+    const rows = pack.items.filter(item => item.finding?.role === role);
+    if (!rows.length) return;
+    const box = element(parent, "article", "", "research-idols");
+    const top = element(box, "div", "", "idol-head");
+    element(top, "h3", role === "bear" ? "Idols · Mission 006" : "Idols");
+    if (role === "bear") element(top, "span", "Historical", "chip evidence-stale");
+    element(box, "p", role === "bear" ? "Older level 60 simulations. For current Bear relic results see Latest Bear simulations above." :
+        "Level 60 simulations. The bar shows how far ahead each idol was in its fight.", "fine-print");
+    const comparisons = pack.relicComparisons.filter(c => rows.some(r => r.id === c.first));
+    const widest = Math.max(1, ...comparisons.map(c => Math.abs(c.delta) + c.ci95_half));
+    for (const item of rows) {
+        const line = element(box, "div", "", "idol-row");
+        const head = element(line, "div", "", "idol-head");
+        itemChip(head, item.id);
+        element(head, "span", contextName(item.finding.context), "chip");
+        evidenceChip(head, item.finding.evidence);
+        element(line, "p", item.uses[role]);
+        for (const c of comparisons.filter(r => r.first === item.id && r.context === item.finding.context)) {
+            const cmp = element(line, "div", "", "idol-compare");
+            const track = element(cmp, "span", "", "budget-track");
+            element(track, "span", "", "budget-fill" + (c.delta < 0 ? " loss" : "")).style.width = (100 * Math.abs(c.delta) / widest).toFixed(1) + "%";
+            element(cmp, "strong", `${c.delta >= 0 ? "+" : "−"}${fmt.format(Math.abs(c.delta))} ${c.metric.toUpperCase()}`, c.delta >= 0 ? "gain" : "loss");
+            element(cmp, "span", `± ${fmt.format(c.ci95_half)} vs`, "muted");
+            itemChip(cmp, c.second);
         }
-        element(briefing,"p","Public combat logs support selected coefficients and ranks. Personal gear outcomes are simulated.");
-        element(briefing,"a","Mission 007 sources").href=candidate.source;
-        destination=element(view,"details");
-        element(destination,"summary","Historical Bear comparisons · Missions 005–006");
+        const where = item.routes.map(r => [r.zone, r.npc || r.npcName, r.name].filter(Boolean).join(" · ")).filter(Boolean);
+        if (where.length) element(line, "small", "Where: " + where.join(" / "), "muted");
     }
-    const selected=research[p.role];
-    const loadouts=[["Maximum",selected.reference_id],
-        ...Object.entries(selected.tiers).map(([pct,t])=>["Smart BiS "+pct+"%",t.first_by_confirmation_within_frontier]),
-        ...Object.entries(labels).map(([rule,label])=>[label,selected.restricted[rule]?.winner])];
-    const loadoutHost=element(destination,"section");
-    const showLoadout=i=>{loadoutHost.replaceChildren();const [label,id]=loadouts[Number(i)];compareCard(loadoutHost,label,p.role,gearing(p.role,id));};
-    const choice=select(destination,"Research profile",loadouts.map(([label],i)=>[String(i),label]),showLoadout);
-    destination.insertBefore(choice.parentNode,loadoutHost);
-    showLoadout("0");
-    element(destination,"h3","Idol comparisons");
-    relicCards(p.role,destination);
-    for(const finding of pack.findings) if(!finding.role||finding.role===p.role) {
-        const c=element(destination,"article");element(c,"h3",`Mission ${finding.mission} · ${evidenceName(finding.evidence)}`);
-        element(c,"p",finding.text);
-        element(c,"a","Research source").href=pack.manifest.sources[String(finding.mission)];
+}
+function researchFindings(parent, role) {
+    const rows = pack.findings.filter(f => !f.role || f.role === role);
+    if (!rows.length) return;
+    const box = element(parent, "article", "", "research-findings");
+    element(box, "h3", "What the research found");
+    const list = element(box, "ul", "", "finding-list");
+    for (const f of rows) {
+        const li = element(list, "li");
+        evidenceChip(li, f.evidence);
+        element(li, "span", f.text);
+        const src = pack.manifest.sources[String(f.mission)];
+        if (src) { const a = element(li, "a", "Study " + f.mission, "source-link"); a.href = src; a.target = "_blank"; a.rel = "noopener"; }
     }
-    for(const [label,file] of [["Talent synergies","talent-gear-synergies.json"],["Weapon enchants","weapon-enchant-matrix.csv"],["Cat slot rankings","cat-slot-ranking.csv"],["Bear slot rankings","bear-slot-ranking.csv"]])
-        element(element(destination,"p"),"a",label).href=base+file;
+}
+async function researchPage() {
+    const p = profile();
+    if (p.role === "bear") {
+        const candidate = mission007;
+        const latest = element(view, "article", "", "research-latest");
+        const head = element(latest, "div", "", "idol-head");
+        element(head, "h3", "Latest Bear simulations");
+        evidenceChip(head, "confirmed_sim");
+        element(latest, "p", "Newest evidence for tanking. Your own client and region are not verified yet.", "fine-print");
+        const list = element(latest, "ul", "", "finding-list");
+        for (const finding of candidate.findings.filter(row => row.status === "CHANGED")) {
+            const li = element(list, "li");
+            element(li, "span", "Changed", "chip evidence-stale");
+            element(li, "span", finding.display);
+        }
+        element(latest, "h4", "Relics against an empty slot");
+        const relics = element(latest, "ul", "", "finding-list");
+        for (const [id, label] of Object.entries(candidate.bearRelicHighlights)) {
+            const li = element(relics, "li");
+            itemChip(li, id);
+            const plain = t => t.replace(/[’‘]/g, "'");
+            element(li, "span", plain(label).replace(plain(itemTitle(id)), "").replace(/^[\s·:–-]+/, "").replace(/^./, c => c.toUpperCase()));
+        }
+        const a = element(latest, "a", "Sources", "source-link"); a.href = candidate.source; a.target = "_blank"; a.rel = "noopener";
+    }
+    researchHero(view, p.role);
+    researchIdols(view, p.role);
+    researchFindings(view, p.role);
+    const more = element(view, "details", "", "research-more");
+    element(more, "summary", "Data files and exports");
+    const files = element(more, "p", "", "action-row");
+    for (const [label, file] of [["Talent synergies","talent-gear-synergies.json"],["Weapon enchants","weapon-enchant-matrix.csv"],["Cat slot rankings","cat-slot-ranking.csv"],["Bear slot rankings","bear-slot-ranking.csv"]])
+        element(files, "a", label).href = base + file;
     if (p.role === "cat") {
-        const exportBox=element(view,"details");
-        element(exportBox,"summary","Export Cat research weights for FLB");
-        element(exportBox,"p","Historical Mission 004 level-60 pre-raid Cat model, rear, 180 seconds. Import as Druid / Feral / two-handed in FLB v1.14.0.");
-        element(exportBox,"p","Partial export: FLB does not support bonus Feral Combat Skill. FCC’s research weight refers to a gear bonus; normal trained weapon skill is separate.");
-        element(exportBox,"p","FLB values Expertise linearly and cannot apply encounter-facing dodge or parry limits.");
-        const output=element(element(exportBox,"label","FLB-targeted Pawn"),"textarea");
-        output.readOnly=true;
-        action(exportBox,"Generate export",async()=>{
-            const study=await get("/research/mission-004/export-stat-weights.json");
-            output.value=flbCatPawn(study.dps_per_unit);
+        const exportBox = element(more, "details");
+        element(exportBox, "summary", "Export Cat research weights for FLB");
+        element(exportBox, "p", "Historical Mission 004 level-60 pre-raid Cat model, rear, 180 seconds. Import as Druid / Feral / two-handed in FLB v1.14.0.");
+        element(exportBox, "p", "Partial export: FLB does not support bonus Feral Combat Skill. FCC’s research weight refers to a gear bonus; normal trained weapon skill is separate.");
+        element(exportBox, "p", "FLB values Expertise linearly and cannot apply encounter-facing dodge or parry limits.");
+        const output = element(element(exportBox, "label", "FLB-targeted Pawn"), "textarea");
+        output.readOnly = true;
+        action(exportBox, "Generate export", async () => {
+            const study = await get("/research/mission-004/export-stat-weights.json");
+            output.value = flbCatPawn(study.dps_per_unit);
             output.focus();
             output.select();
         });
-        const skill=element(view,"details");
-        element(skill,"summary","Bonus Feral Combat Skill research");
-        element(skill,"p","Mission 004 tested five additional points of gear bonus in a level-60 pre-raid Cat profile attacking from behind for 180 seconds. That step added 25.33 DPS in the simulation. The result depends on the baseline, facing and distance to caps.");
-        element(skill,"p","Normal trained weapon skill and the equipment bonus are separate. FCC keeps the bonus in its endgame research.");
+        const skill = element(more, "details");
+        element(skill, "summary", "Bonus Feral Combat Skill research");
+        element(skill, "p", "Mission 004 tested five additional points of gear bonus in a level-60 pre-raid Cat profile attacking from behind for 180 seconds. That step added 25.33 DPS in the simulation. The result depends on the baseline, facing and distance to caps.");
+        element(skill, "p", "Normal trained weapon skill and the equipment bonus are separate. FCC keeps the bonus in its endgame research.");
     }
 }
 function evidenceName(key) {
