@@ -1,5 +1,14 @@
 "use strict";
 
+// Game data older than this gets a hint: type /fcc sync in WoW (or go AFK in town) to save it.
+const GAME_DATA_STALE=30*60;
+function agoText(epoch, now=Date.now()/1000) {
+    const s=Math.max(0,now-epoch);
+    if(s<60) return "just now";
+    if(s<5400) return Math.round(s/60)+" min ago";
+    if(s<129600) return Math.round(s/3600)+" h ago";
+    return Math.round(s/86400)+" days ago";
+}
 const anywhere = (() => {
     const initial = () => ({generation:null,cursor:0,entities:{},queue:[],snapshot:null,lastSync:null});
     let data=initial(), opening, syncing, online=false;
@@ -39,14 +48,41 @@ const anywhere = (() => {
             tx.onabort=tx.onerror=()=>reject(tx.error??new Error("Offline storage failed."));
         });
     }
+    // WoW writes game data only on /reload, logout or the addon's auto-sync, so the newest capture time is
+    // how old the game data is, however recently this page synchronized with the PC.
+    function gameDataAt() {
+        const rows=data.snapshot?.snapshot?.characters??[];
+        const newest=Math.max(0,...rows.map(r=>Number.isFinite(r?.capturedAt)?r.capturedAt:0));
+        return newest>0?newest:null;
+    }
     function displayStatus() {
         const node=document.querySelector("#anywhere-status");
         if(!node) return;
         const blocked=data.queue.filter(x=>x.conflict).length;
-        node.textContent=[online?"Online":"Offline",data.queue.length?data.queue.length+" pending":null,
-            blocked?blocked+" conflict"+(blocked===1?"":"s"):null,
-            "Last synchronized "+(data.lastSync?new Date(data.lastSync).toLocaleString("en"):"unknown"),
-            data.appVersion?"FCC "+data.appVersion:null].filter(Boolean).join(" · ");
+        const now=Date.now()/1000, captured=gameDataAt();
+        const synced=data.lastSync?Date.parse(data.lastSync)/1000:null;
+        const stale=captured!=null&&now-captured>=GAME_DATA_STALE;
+        // Each part is its own span so the narrow phone header can drop "Online" (only "Offline" matters there).
+        const parts=[[online?"Online":"Offline",online?"status-online":null],
+            [data.queue.length?data.queue.length+" pending":null],
+            [blocked?blocked+" conflict"+(blocked===1?"":"s"):null],
+            [captured!=null?"Game data "+agoText(captured,now):null],
+            ["Synced "+(Number.isFinite(synced)?agoText(synced,now):"never")],
+            [data.appVersion?"FCC "+data.appVersion:null]].filter(([text])=>text);
+        node.replaceChildren(...parts.map(([text,cls],index)=>{
+            const span=document.createElement("span");
+            // The hidden "Online" carries its own separator, so the phone line starts cleanly.
+            const lead=index>0&&!(index===1&&parts[0][1]);
+            span.textContent=(lead?" · ":"")+text+(cls&&index<parts.length-1?" · ":"");
+            if(cls) span.className=cls;
+            return span;
+        }));
+        node.title=(captured!=null?"Game data saved "+new Date(captured*1000).toLocaleString("en")+". ":"")
+            +(Number.isFinite(synced)?"Last synchronized with the PC "+new Date(synced*1000).toLocaleString("en")+". ":"")
+            +"WoW saves game data on /reload, logout, or /fcc sync; the addon also saves it when you are AFK in town.";
+        node.closest(".sync-banner")?.classList.toggle("stale",stale);
+        const hint=document.querySelector("#game-data-hint");
+        if(hint) hint.hidden=!stale;
     }
     async function api(path, body) {
         const response=await fetch("/api/v1/"+path,{cache:"no-store",signal:AbortSignal.timeout(6000),
@@ -169,7 +205,7 @@ const anywhere = (() => {
     return {get,values,enqueue,sync,api,discard, pending:()=>data.queue, generation:()=>data.generation,
         archivedSessions:()=>data.retiredSessions,
         lastSync:()=>data.lastSync, snapshot:()=>data.snapshot && {...data.snapshot,...(online?{}:{status:"offline"})},
-        load:()=>update(()=>{}), online:()=>online};
+        load:()=>update(()=>{}), online:()=>online, displayStatus, appVersion:()=>data.appVersion??null};
 })();
 
 // The PC serves sw.js with no-store, so asking the worker to update after each sync picks up a new
@@ -212,7 +248,17 @@ function renderSyncControls() {
     window.addEventListener("online",()=>node.click());
     window.addEventListener("offline",()=>node.click());
     watchShellUpdates();
-    document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") refreshShell(); });
+    const quick=document.querySelector("#sync-quick");
+    if(quick) quick.onclick=async()=>{
+        quick.disabled=true;
+        try { await anywhere.sync(); await refresh(); await render(); } finally { quick.disabled=false; }
+    };
+    // Coming back to the app (phone unlocked, tab shown) syncs at once instead of waiting for the next tick.
+    document.addEventListener("visibilitychange",()=>{
+        if(document.visibilityState!=="visible") return;
+        refreshShell();
+        if(typeof pollNow==="function") void pollNow();
+    });
     if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{
         document.querySelector("#offline-install").textContent="Offline installation unavailable in this browser.";
     });

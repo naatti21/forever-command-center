@@ -347,7 +347,7 @@ async function refresh() {
         if(preferred) picker.value=identity(preferred);
         document.querySelector("#role").value=profile().role;
     }
-    document.querySelector("#metadata").textContent=packLabel()+" · Bridge "+status.status+(status.loadedAt?" · "+new Date(status.loadedAt).toLocaleString("en"):"");
+    document.querySelector("#metadata").textContent=(anywhere.appVersion()?"FCC "+anywhere.appVersion()+" · ":"")+packLabel()+" · Bridge "+status.status+(status.loadedAt?" · "+new Date(status.loadedAt).toLocaleString("en"):"");
     const bridgeChanged=status.status!==previousBridgeStatus;
     previousBridgeStatus=status.status;
     if(changed||(bridgeChanged&&["", "#command","#session","#legacy"].includes(location.hash))) await render();
@@ -371,13 +371,21 @@ async function init() {
     await anywhere.sync();
     await refresh();
     if(anywhere.online()) void refreshHistory();
-    setInterval(async()=>{
-        if(document.visibilityState==="visible") {
-            const before=JSON.stringify(state.profiles);
-            await anywhere.sync();await refresh();
-            if(before!==JSON.stringify(state.profiles)&&["", "#command","#session","#legacy"].includes(location.hash)) await render();
-        }
-    },20000);
+    pollReady=true;
+    setInterval(()=>{ if(document.visibilityState==="visible") void pollNow(); },20000);
+    // Keep "x min ago" current between syncs.
+    setInterval(()=>{ if(document.visibilityState==="visible") anywhere.displayStatus(); },60000);
+}
+// One background sync with the PC: every 20 s while visible, and at once when the app comes back into view.
+let polling=null, pollReady=false;
+function pollNow() {
+    if(!pollReady) return Promise.resolve();
+    polling??=(async()=>{
+        const before=JSON.stringify(state.profiles);
+        await anywhere.sync();await refresh();
+        if(before!==JSON.stringify(state.profiles)&&["", "#command","#session","#legacy"].includes(location.hash)) await render();
+    })().finally(()=>{polling=null;});
+    return polling;
 }
 document.addEventListener("DOMContentLoaded",()=>init().catch(error=>{
     document.querySelector("#metadata").textContent=error.message;

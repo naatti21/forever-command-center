@@ -6,6 +6,13 @@
 - Equipment: with stat weights set, every slot shows its best researched upgrade you can wear now (↑ +points and the item), and the selected slot shows it on top of the item card.
 - Item Library: quick slot and availability chips, a card grid with icons, slot, level and source, your wishlist marks and upgrade points, and "Show more" instead of a hard limit of 60.
 
+## 0.8.1 Fresher game data on the desktop and phone — 2026-12-12
+
+- Why data looked hours old: WoW writes the addon's data to disk only on /reload, logout or exit. The desktop app reads that file within a second and the phone syncs with the PC every 20 seconds, so both could only show what the game had last written.
+- Addon: a Sync button in the window's title bar and `/fcc sync` save the game data for the apps now (the UI reloads; never in combat). The button's tooltip says how old the apps' data is.
+- Addon auto-sync: when you are AFK in a rest area, out of combat and outside instances, and the apps' data is 30 minutes or older, the addon reloads the UI to save it. Once an hour in town it reminds you when data is an hour old. `/fcc autosync off` turns it off.
+- Desktop and phone: the status line shows how old the game data is ("Game data 4 h ago") and when the page last synced, with a Sync button next to it. Data 30 minutes or older turns amber with a hint to type /fcc sync. Opening the phone app (or returning to the tab) syncs at once instead of waiting for the next 20-second round. Settings shows the FCC version.
+
 ## 0.8.0 Updates install themselves, on the PC and the phone — 2026-12-12
 
 - FCC updates itself: the desktop launcher installs each new release when it starts and checks again every few hours while it runs, then restarts on the new version. The in-game addon is updated at the same time; if WoW is open, it is updated the next time the game is closed and FCC starts or checks.
