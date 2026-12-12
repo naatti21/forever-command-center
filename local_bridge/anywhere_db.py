@@ -10,6 +10,8 @@ import sqlite3
 import time
 from uuid import uuid4
 
+from .classes import SPECS
+
 MAX_BODY = 262144
 ID = re.compile(r"[a-zA-Z0-9._-]{1,80}\Z")
 KINDS = {"profile", "account", "project"}
@@ -89,7 +91,7 @@ def equipment(value):
 
 def valid_profile(value):
     return (shape(value, ("role","items","prices","decisions"), ("materials","savedEquipment","agentAnalysis","equipmentSets","comparison","statWeights"))
-            and value["role"] in ("cat","bear")
+            and value["role"] in ("cat","bear")  # Druid research role; other specs use statWeights keys
             and mapping(value["items"], lambda k,v: item_id(k) and v in ("Unknown","Owned","Equipped","Target","In progress","Skip"))
             and mapping(value["prices"], lambda k,v: integer(v))
             and mapping(value["decisions"], lambda k,v: v in ("accepted","dismissed","later"))
@@ -103,12 +105,12 @@ def valid_profile(value):
 
 
 def valid_stat_weights(value):
-    """{"cat"|"bear": {"w": {"<stat index>": weight}, "label": text, "at": unix time}}"""
+    """{"<spec id>": {"w": {"<stat index>": weight}, "label": text, "at": unix time}}"""
     def weight(k, v):
         return (isinstance(k, str) and k.isdigit() and int(k) < 40 and type(v) in (int, float)
                 and math.isfinite(v) and -100 <= v <= 100)
-    return mapping(value, lambda k, v: k in ("cat", "bear") and shape(v, ("w", "at"), ("label",))
-                   and mapping(v["w"], weight, 40) and integer(v["at"]) and text(v.get("label", ""), 120, True), 2)
+    return mapping(value, lambda k, v: k in SPECS and shape(v, ("w", "at"), ("label",))
+                   and mapping(v["w"], weight, 40) and integer(v["at"]) and text(v.get("label", ""), 120, True), 4)
 
 
 def valid_comparison(value):

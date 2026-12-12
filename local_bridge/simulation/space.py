@@ -1,4 +1,4 @@
-"""Search space: legal Druid talent builds and APL start thresholds.
+"""Search space: legal talent builds (any class) and APL start thresholds.
 
 Config = (talents, thresholds). Gear is context, not part of a Config.
 Ported from the SimLoop prototype without third-party dependencies.
@@ -25,7 +25,12 @@ class Talent:
 
 
 class Trees:
-    """Upstream talent tree (ui/sim/talents/trees/druid.json) and legality rules."""
+    """Upstream talent trees (ui/sim/talents/trees/<class>.json) and legality rules."""
+
+    @classmethod
+    def for_class(cls, class_file: str) -> "Trees":
+        from ..classes import CLASSES
+        return cls(DATA / f"{CLASSES[class_file]['tree']}-talents.json")
 
     def __init__(self, path: Path = DATA / "druid-talents.json"):
         self.talents: list[Talent] = []

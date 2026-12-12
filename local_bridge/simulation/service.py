@@ -20,6 +20,7 @@ from pathlib import Path
 from statistics import fmean, stdev
 from uuid import uuid4
 
+from ..classes import registry
 from .engine import Cancelled, WowsimsEngine, equipment_from_observation, load_profile
 from .optimize import BUDGETS, optimize
 from .race import race
@@ -202,7 +203,7 @@ class SimulationService:
         if self._job:
             job = {k: v for k, v in self._job.items() if k not in ("thread",)}
         return {"engine": self.engine_info(), "install": dict(self._install), "contexts": CONTEXTS, "trees": self.tree_view(),
-                "defaults": defaults, "budgets": list(BUDGETS), "job": job, "results": self.results(),
+                "defaults": defaults, "registry": registry(), "budgets": list(BUDGETS), "job": job, "results": self.results(),
                 "freshness": self.freshness()}
 
     def tree_view(self) -> list[dict]:
@@ -325,7 +326,7 @@ class SimulationService:
                 weights = stat_weights(engine, context, config, gear, iterations=iterations, block=min(iterations, 5000), log=log)
                 name = f"FCC {spec.title()} {context['id'].split('-', 1)[-1]}"
                 summary = {**weights, "build": _describe(config, spec), "pawnName": name,
-                           "pawn": pawn_string(name, weights["rows"])}
+                           "pawn": pawn_string(name, weights["rows"], spec)}
             elif job["mode"] == "compare":
                 progress["total"] = 20000 * len(talents)
                 log(f"Comparing {len(talents)} builds on shared seeds")
