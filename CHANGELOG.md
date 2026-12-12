@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0 Briefing up next and Dungeons by boss — 2026-12-12
+
+- Briefing opens with three "Up next" cards: which character to play next (most rested XP, with a Select button), the best gear upgrade for the selected character (with an Equipment link, or a hint to set stat weights), and the next Legacy dungeon with its level band and goals. Roster names are in class colours, and phone rows show an open/closed arrow.
+- Dungeons: a card per dungeon with its level band, the researched loot as icons, and how many items are on your wishlist or are upgrades for you; those dungeons come first. A dungeon's page groups the loot by boss (quest rewards apart), with item cards, upgrade points and wishlist marks.
+
 ## 0.9.0 Equipment and Item Library at a glance — 2026-12-12
 
 - Item cards read like the in-game tooltip: name in quality colour, binding, slot and armour type, white stats, green enchant and equip effects, set name, required level (red if too high) and item level. Below it "How to get" lists each source once with a tag (Dungeon, Crafted, Quest…) and the materials, and "Your plan" sets the wishlist with one tap (Want, Working on it, Have it, Skip).

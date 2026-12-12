@@ -135,6 +135,16 @@ async function until(check,label) {
         assert(await js("document.querySelectorAll('.tt-tree').length===3 && document.querySelectorAll('.tt-arrow').length>0"));
         await js("Array.from(document.querySelectorAll('.tt-cell')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
         await view("Needs 25 points in Feral Combat");
+        await js("location.hash='#dungeons';true");await view("researched item");
+        assert(await js("document.querySelectorAll('.dungeon-grid .dungeon-card').length>=5 && !!document.querySelector('.dungeon-icons .item-icon')"),"Dungeon card grid missing");
+        await js("location.hash='#dungeons/Stratholme';true");await view("Baron Rivendare");
+        assert(await js("!!document.querySelector('.dungeon-boss .lib-card') && document.querySelector('.dungeon-head').innerText.includes('Levels')"),"Dungeon detail missing");
+        await js("location.hash='#dungeons/Scholomance';true");await view("Instructor Malicia");
+        assert(await js("Array.from(document.querySelectorAll('.dungeon-boss .lib-card')).filter(e=>e.href.endsWith('#items/14637')).length>1"),"An item from several bosses must be listed under each");
+        assert(await js(`!slotUpgradesAll([{slot:11,itemID:6693},{slot:12,itemID:17713}], {w:Object.fromEntries(Array.from({length:40},(_,i)=>[String(i),1]))}, {classFile:"DRUID",level:60}).has(17713)`),"A worn unique item must not be suggested again");
+        assert(await js(`!slotUpgradesAll([{slot:16,itemID:1721},{slot:17,itemID:15931}], {w:{"0":1,"2":1,"3":1}}, {classFile:"DRUID",level:60}).has(18420)`),"A two-hander must also count the off-hand it replaces");
+        await js("location.hash='#session';true");await view("Character Briefing");
+        assert(await js("document.querySelectorAll('.brief-next .brief-next-card').length>=2"),"Briefing Up next cards missing");
         await js("location.hash='#items';true");await view("Item Library");
         await until(()=>js("document.querySelectorAll('.lib-grid .lib-card').length>0 && document.querySelectorAll('.lib-quick .chip-button').length>5"),"Item Library grid missing");
         await js(`Array.from(document.querySelectorAll('.lib-quick .chip-button')).find(e=>e.textContent==="Trinket").click();true`);

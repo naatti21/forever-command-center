@@ -513,24 +513,112 @@ function itemLibrary(target) {
     for(const input of [text,level,profession]) input.oninput=()=>run();
     run();
 }
-function dungeonPage(target) {
-    const name=target?decodeRoute(target):"";
-    const list=name?pack.dungeons.filter(d=>d.name===name):pack.dungeons;
-    for(const d of list) {
-        const card=element(view,"article");
-        if (!name) { linkTo(card,d.name,"dungeons/"+encodeURIComponent(d.name));continue; }
-        element(card,"h3",d.name);
-        const itemsInDungeon=d.items.map(id=>packItems().get(id)).filter(Boolean);
-        const targetFirst=i=>profile().items[i.id]==="Target"?0:1;
-        itemsInDungeon.sort((a,b)=>targetFirst(a)-targetFirst(b)||a.name.localeCompare(b.name));
-        for(const i of itemsInDungeon) {
-            const row=element(card,"p");
-            linkTo(row,i.name,"items/"+i.id);
-            row.append(" · "+(Object.keys(i.uses).join(" / ")||"Leveling or general")+" · "+(profile().items[i.id]??"Ownership unknown"));
-            for(const r of i.routes.filter(r=>r.zone===d.name)) element(row,"small"," · "+[r.npc,r.npcName,r.name,r.category,i.reqLvl&&"Level "+i.reqLvl].filter(Boolean).join(" · "));
-        }
+// ---- Dungeons --------------------------------------------------------------
+// Index: a card per dungeon with its level band, loot icons and what is in it for the selected character.
+// Detail: loot grouped by boss as item cards, upgrades and wishlist marks first.
+function dungeonBand(name) {
+    const rows = workingAssets.get("legacyDungeons")?.dungeons ?? [];
+    const hit = rows.find(d => d.name === name || d.aliases?.includes(name)) ??
+        rows.find(d => d.name.startsWith(name) || name.startsWith(d.name.split(":")[0]));
+    if (!hit && name === "Blackrock Spire") {
+        const lower = rows.find(d => d.name === "Lower Blackrock Spire"), upper = rows.find(d => d.name === "Upper Blackrock Spire");
+        if (lower && upper) return [lower.low, upper.high];
     }
-    if(!list.length) element(view,"p","Dungeon not found.");
+    return hit ? [hit.low, hit.high] : null;
+}
+function dungeonLoot(d) {
+    const row = current(), gear = row?.equipment ?? row?.lastKnownEquipment, weights = activeWeights();
+    const ups = weights && gear ? slotUpgradesAll(gear, weights, row) : new Map();
+    return d.items.map(id => packItems().get(id)).filter(Boolean).map(card => {
+        const wish = profile().items?.[card.id];
+        return {card, wish, gain: ups.get(card.id) ?? null};
+    });
+}
+// Points each researched item would add for this character (wearable now or later), keyed by item id.
+function slotUpgradesAll(gear, weights, row) {
+    const out = new Map();
+    for (const card of pack.items) {
+        const raw = items.get(card.id)?.raw;
+        if (!raw || !canWear(raw, {...row, level: 60})) continue;
+        if (isUnique(card, raw) && gear.some(g => g.itemID === card.id)) continue;
+        // Best slot for the item, with the same two-hand and off-hand rules as slotUpgrades.
+        const gain = Math.max(-Infinity, ...itemSlotGains(card.id, raw, gear, weights).map(g => g.gain));
+        if (gain > 0.05) out.set(card.id, gain);
+    }
+    return out;
+}
+function lootCard(parent, {card, wish, gain}, zone) {
+    const el = element(parent, "a", "", "lib-card q-" + (card.quality ?? ""));
+    el.href = "#items/" + card.id;
+    if (!iconFor(el, card.id)) element(el, "span", "", "item-icon doll-placeholder").setAttribute("aria-hidden", "true");
+    const body = element(el, "span", "", "doll-text");
+    element(body, "span", card.name, "doll-name quality-" + (card.quality ?? ""));
+    const req = card.reqLvl ?? items.get(card.id)?.raw.reqLvl;
+    const route = card.routes.find(r => r.zone === zone) ?? card.routes[0];
+    element(body, "small", [card.slot, req ? "Level " + req : null, route?.category === "quest" ? "Quest reward" : null].filter(Boolean).join(" · "), "muted");
+    const marks = element(el, "span", "", "lib-marks");
+    if (current() && ["Target", "In progress", "Owned"].includes(wish))
+        element(marks, "span", {Target: "★ Want", "In progress": "★ Working", Owned: "✓ Have"}[wish], "chip " + (wish === "Owned" ? "evidence-confirmed_sim" : "evidence-stale"));
+    if (gain != null) element(marks, "span", pointsText(gain), "upgrade-chip gain");
+}
+function dungeonPage(target) {
+    const name = target ? decodeRoute(target) : "";
+    if (name) {
+        const d = pack.dungeons.find(x => x.name === name);
+        if (!d) { element(view, "p", "Dungeon not found."); return; }
+        const head = element(view, "div", "", "dungeon-head");
+        element(head, "h3", d.name);
+        const band = dungeonBand(d.name);
+        if (band) element(head, "span", `Levels ${band[0]}–${band[1]}`, "chip");
+        linkTo(head, "All dungeons", "dungeons").className = "source-link";
+        const loot = dungeonLoot(d);
+        const groups = new Map();
+        for (const entry of loot) {
+            // An item can drop from several bosses of the same dungeon: list it under each of them.
+            const routes = entry.card.routes.filter(r => r.zone === d.name);
+            const bosses = new Set((routes.length ? routes : [null]).map(route =>
+                route?.npc || route?.npcName || (route?.category === "quest" ? "Quests" : route?.name || "Other drops")));
+            for (const boss of bosses) {
+                if (!groups.has(boss)) groups.set(boss, []);
+                groups.get(boss).push(entry);
+            }
+        }
+        const score = e => (e.wish === "Target" || e.wish === "In progress" ? 1000 : 0) + (e.gain ?? 0);
+        const ordered = [...groups.entries()].sort((a, b) => Math.max(...b[1].map(score)) - Math.max(...a[1].map(score)) || a[0].localeCompare(b[0]));
+        const bosses = element(view, "div", "", "dungeon-bosses");
+        for (const [boss, entries] of ordered) {
+            const box = element(bosses, "article", "", "dungeon-boss");
+            element(box, "h4", boss);
+            const grid = element(box, "div", "", "lib-grid");
+            for (const e of entries.sort((a, b) => score(b) - score(a))) lootCard(grid, e, d.name);
+        }
+        if (!activeWeights()) element(view, "p", "Tip: with stat weights from Simulation, each item shows how many points it adds for you.", "fine-print");
+        return;
+    }
+    element(view, "p", "Researched loot by dungeon. Dungeons with items on your wishlist or upgrades for you come first.", "fine-print");
+    const grid = element(view, "div", "", "dungeon-grid");
+    const rows = pack.dungeons.map(d => {
+        const loot = dungeonLoot(d);
+        return {d, loot, band: dungeonBand(d.name), wants: loot.filter(e => e.wish === "Target" || e.wish === "In progress").length,
+            ups: loot.filter(e => e.gain != null).length};
+    }).sort((a, b) => b.wants - a.wants || b.ups - a.ups || (a.band?.[0] ?? 99) - (b.band?.[0] ?? 99));
+    for (const {d, loot, band, wants, ups} of rows) {
+        const card = element(grid, "a", "", "dungeon-card");
+        card.href = "#dungeons/" + encodeURIComponent(d.name);
+        const top = element(card, "span", "", "dungeon-card-top");
+        element(top, "strong", d.name);
+        if (band) element(top, "span", `${band[0]}–${band[1]}`, "chip");
+        const icons = element(card, "span", "", "dungeon-icons");
+        for (const e of loot.sort((a, b) => (b.card.quality ?? 0) - (a.card.quality ?? 0)).slice(0, 7)) {
+            const holder = element(icons, "span", "", "q-" + (e.card.quality ?? ""));
+            holder.title = e.card.name;
+            if (!iconFor(holder, e.card.id)) element(holder, "span", "", "item-icon doll-placeholder");
+        }
+        const foot = element(card, "span", "", "dungeon-card-foot");
+        element(foot, "span", `${loot.length} researched item${loot.length === 1 ? "" : "s"}`, "muted");
+        if (wants) element(foot, "span", `★ ${wants} on wishlist`, "chip evidence-stale");
+        if (ups) element(foot, "span", `↑ ${ups} upgrade${ups === 1 ? "" : "s"}`, "chip evidence-confirmed_sim");
+    }
 }
 function professionPage() {
     const cover=altsModel.coverage(snapshots), classes=altsModel.byClass(snapshots);
@@ -1186,28 +1274,36 @@ function canWear(raw, row) {
     if ([13,14].includes(raw.type) && row?.classFile !== "DRUID") return false;
     return true;
 }
+// Points an item adds in each slot it can go in, against what is worn there now.
+function itemSlotGains(id, raw, gear, weights) {
+    const score = statScore(itemStats(id), weights), out = [];
+    // Held-in-off-hand items (handType 3, e.g. Tome of Knowledge) belong in slot 17, not the main hand.
+    const slots = raw.type === 13 && raw.handType === 3 ? [17] : slotsFor(id);
+    const mainHand = gear.find(e => e.slot === 16), offHand = gear.find(e => e.slot === 17);
+    for (const slot of slots) {
+        const current = gear.find(e => e.slot === slot);
+        if (current?.itemID === id) continue;
+        // An off-hand item can't join a two-handed weapon; a two-hander also replaces the off-hand.
+        if (slot === 17 && items.get(mainHand?.itemID)?.raw.handType === 4) continue;
+        const alsoReplaced = slot === 16 && raw.handType === 4 && offHand ? wornScore({...offHand, enchantID: 0}, weights) : 0;
+        out.push({slot, gain: score - wornScore(current && {...current, enchantID: 0}, weights) - alsoReplaced});
+    }
+    return out;
+}
+function isUnique(card, raw) {
+    return Boolean(raw?.unique || card.unique || raw?.limitCategory || card.limitCategory);
+}
 function slotUpgrades(gear, weights, level, row = current()) {
     const worn = new Set(gear.map(e => e.itemID)), best = new Map();
     for (const card of pack.items) {
         const req = card.reqLvl ?? items.get(card.id)?.raw.reqLvl;
         // Unknown requirement: only safe to call "wearable now" at the level cap.
         const raw = items.get(card.id)?.raw;
-        const unique = Boolean(raw?.unique || card.unique || raw?.limitCategory || card.limitCategory);
+        const unique = isUnique(card, raw);
         // A unique item already worn can't go in a second slot; a non-unique one (a second ring) can.
         if (!raw || !canWear(raw, row) || (unique && worn.has(card.id)) || (req == null ? level < 60 : req > level)) continue;
-        const score = statScore(itemStats(card.id), weights);
-        // Held-in-off-hand items (handType 3, e.g. Tome of Knowledge) belong in slot 17, not the main hand.
-        const slots = raw.type === 13 && raw.handType === 3 ? [17] : slotsFor(card.id);
-        const mainHand = gear.find(e => e.slot === 16), offHand = gear.find(e => e.slot === 17);
-        for (const slot of slots) {
-            const current = gear.find(e => e.slot === slot);
-            if (current?.itemID === card.id) continue;
-            // An off-hand item can't join a two-handed weapon; a two-hander also replaces the off-hand.
-            if (slot === 17 && items.get(mainHand?.itemID)?.raw.handType === 4) continue;
-            const alsoReplaced = slot === 16 && raw.handType === 4 && offHand ? wornScore({...offHand, enchantID: 0}, weights) : 0;
-            const gain = score - wornScore(current && {...current, enchantID: 0}, weights) - alsoReplaced;
+        for (const {slot, gain} of itemSlotGains(card.id, raw, gear, weights))
             if (gain > 0.05 && gain > (best.get(slot)?.gain ?? 0)) best.set(slot, {id: card.id, gain});
-        }
     }
     return best;
 }
