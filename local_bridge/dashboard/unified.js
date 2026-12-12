@@ -1198,10 +1198,14 @@ function slotUpgrades(gear, weights, level, row = current()) {
         const score = statScore(itemStats(card.id), weights);
         // Held-in-off-hand items (handType 3, e.g. Tome of Knowledge) belong in slot 17, not the main hand.
         const slots = raw.type === 13 && raw.handType === 3 ? [17] : slotsFor(card.id);
+        const mainHand = gear.find(e => e.slot === 16), offHand = gear.find(e => e.slot === 17);
         for (const slot of slots) {
             const current = gear.find(e => e.slot === slot);
             if (current?.itemID === card.id) continue;
-            const gain = score - wornScore(current && {...current, enchantID: 0}, weights);
+            // An off-hand item can't join a two-handed weapon; a two-hander also replaces the off-hand.
+            if (slot === 17 && items.get(mainHand?.itemID)?.raw.handType === 4) continue;
+            const alsoReplaced = slot === 16 && raw.handType === 4 && offHand ? wornScore({...offHand, enchantID: 0}, weights) : 0;
+            const gain = score - wornScore(current && {...current, enchantID: 0}, weights) - alsoReplaced;
             if (gain > 0.05 && gain > (best.get(slot)?.gain ?? 0)) best.set(slot, {id: card.id, gain});
         }
     }
