@@ -308,7 +308,7 @@ function acquisition(parent,id,{observed}={}) {
     if(raw?.feral_combat_skill) element(tip,"p",`Equip: Increased Feral Combat +${raw.feral_combat_skill}.`,"tip-line tip-green");
     for(const effect of raw?.raw.itemEffects??[]) {
         const name=String(effect.buffName??"").replace(/\s*\(\d+\)$/,"");
-        element(tip,"p",`${effect.onUse?"Use":"Equip"}: ${name&&name!==title?name:"special effect (see the item database)"}`,"tip-line tip-green");
+        element(tip,"p",`${effect.onUse?"Use":effect.proc?"Chance on hit":"Equip"}: ${name&&name!==title?name:"special effect (see the item database)"}`,"tip-line tip-green");
     }
     if(card?.effect) element(tip,"p",card.effect,"tip-line tip-green");
     if (raw?.raw.setName) element(tip,"p",raw.raw.setName,"tip-line tip-set");
@@ -1136,10 +1136,14 @@ function slotUpgrades(gear, weights, level) {
     for (const card of pack.items) {
         const req = card.reqLvl ?? items.get(card.id)?.raw.reqLvl;
         // Unknown requirement: only safe to call "wearable now" at the level cap.
-        if (worn.has(card.id) || !items.get(card.id) || (req == null ? level < 60 : req > level)) continue;
+        const raw = items.get(card.id)?.raw;
+        const unique = Boolean(raw?.unique || card.unique || raw?.limitCategory || card.limitCategory);
+        // A unique item already worn can't go in a second slot; a non-unique one (a second ring) can.
+        if (!raw || (unique && worn.has(card.id)) || (req == null ? level < 60 : req > level)) continue;
         const score = statScore(itemStats(card.id), weights);
         for (const slot of slotsFor(card.id)) {
             const current = gear.find(e => e.slot === slot);
+            if (current?.itemID === card.id) continue;
             const gain = score - wornScore(current && {...current, enchantID: 0}, weights);
             if (gain > 0.05 && gain > (best.get(slot)?.gain ?? 0)) best.set(slot, {id: card.id, gain});
         }
