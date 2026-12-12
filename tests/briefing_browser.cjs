@@ -142,6 +142,7 @@ async function until(check,label) {
         await js("location.hash='#dungeons/Scholomance';true");await view("Instructor Malicia");
         assert(await js("Array.from(document.querySelectorAll('.dungeon-boss .lib-card')).filter(e=>e.href.endsWith('#items/14637')).length>1"),"An item from several bosses must be listed under each");
         assert(await js(`!slotUpgradesAll([{slot:11,itemID:6693},{slot:12,itemID:17713}], {w:Object.fromEntries(Array.from({length:40},(_,i)=>[String(i),1]))}, {classFile:"DRUID",level:60}).has(17713)`),"A worn unique item must not be suggested again");
+        assert(await js(`!slotUpgradesAll([{slot:16,itemID:1721},{slot:17,itemID:15931}], {w:{"0":1,"2":1,"3":1}}, {classFile:"DRUID",level:60}).has(18420)`),"A two-hander must also count the off-hand it replaces");
         await js("location.hash='#session';true");await view("Character Briefing");
         assert(await js("document.querySelectorAll('.brief-next .brief-next-card').length>=2"),"Briefing Up next cards missing");
         await js("location.hash='#items';true");await view("Item Library");

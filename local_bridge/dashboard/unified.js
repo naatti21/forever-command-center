@@ -540,9 +540,10 @@ function slotUpgradesAll(gear, weights, row) {
     for (const card of pack.items) {
         const raw = items.get(card.id)?.raw;
         if (!raw || !canWear(raw, {...row, level: 60})) continue;
-        if (raw.unique && gear.some(g => Number(g.itemID ?? g.id) === card.id)) continue;
-        const up = upgradeFor(card.id, weights, gear);
-        if (up && !up.same && up.gain > 0.05) out.set(card.id, up.gain);
+        if (isUnique(card, raw) && gear.some(g => g.itemID === card.id)) continue;
+        // Best slot for the item, with the same two-hand and off-hand rules as slotUpgrades.
+        const gain = Math.max(-Infinity, ...itemSlotGains(card.id, raw, gear, weights).map(g => g.gain));
+        if (gain > 0.05) out.set(card.id, gain);
     }
     return out;
 }
@@ -1273,28 +1274,36 @@ function canWear(raw, row) {
     if ([13,14].includes(raw.type) && row?.classFile !== "DRUID") return false;
     return true;
 }
+// Points an item adds in each slot it can go in, against what is worn there now.
+function itemSlotGains(id, raw, gear, weights) {
+    const score = statScore(itemStats(id), weights), out = [];
+    // Held-in-off-hand items (handType 3, e.g. Tome of Knowledge) belong in slot 17, not the main hand.
+    const slots = raw.type === 13 && raw.handType === 3 ? [17] : slotsFor(id);
+    const mainHand = gear.find(e => e.slot === 16), offHand = gear.find(e => e.slot === 17);
+    for (const slot of slots) {
+        const current = gear.find(e => e.slot === slot);
+        if (current?.itemID === id) continue;
+        // An off-hand item can't join a two-handed weapon; a two-hander also replaces the off-hand.
+        if (slot === 17 && items.get(mainHand?.itemID)?.raw.handType === 4) continue;
+        const alsoReplaced = slot === 16 && raw.handType === 4 && offHand ? wornScore({...offHand, enchantID: 0}, weights) : 0;
+        out.push({slot, gain: score - wornScore(current && {...current, enchantID: 0}, weights) - alsoReplaced});
+    }
+    return out;
+}
+function isUnique(card, raw) {
+    return Boolean(raw?.unique || card.unique || raw?.limitCategory || card.limitCategory);
+}
 function slotUpgrades(gear, weights, level, row = current()) {
     const worn = new Set(gear.map(e => e.itemID)), best = new Map();
     for (const card of pack.items) {
         const req = card.reqLvl ?? items.get(card.id)?.raw.reqLvl;
         // Unknown requirement: only safe to call "wearable now" at the level cap.
         const raw = items.get(card.id)?.raw;
-        const unique = Boolean(raw?.unique || card.unique || raw?.limitCategory || card.limitCategory);
+        const unique = isUnique(card, raw);
         // A unique item already worn can't go in a second slot; a non-unique one (a second ring) can.
         if (!raw || !canWear(raw, row) || (unique && worn.has(card.id)) || (req == null ? level < 60 : req > level)) continue;
-        const score = statScore(itemStats(card.id), weights);
-        // Held-in-off-hand items (handType 3, e.g. Tome of Knowledge) belong in slot 17, not the main hand.
-        const slots = raw.type === 13 && raw.handType === 3 ? [17] : slotsFor(card.id);
-        const mainHand = gear.find(e => e.slot === 16), offHand = gear.find(e => e.slot === 17);
-        for (const slot of slots) {
-            const current = gear.find(e => e.slot === slot);
-            if (current?.itemID === card.id) continue;
-            // An off-hand item can't join a two-handed weapon; a two-hander also replaces the off-hand.
-            if (slot === 17 && items.get(mainHand?.itemID)?.raw.handType === 4) continue;
-            const alsoReplaced = slot === 16 && raw.handType === 4 && offHand ? wornScore({...offHand, enchantID: 0}, weights) : 0;
-            const gain = score - wornScore(current && {...current, enchantID: 0}, weights) - alsoReplaced;
+        for (const {slot, gain} of itemSlotGains(card.id, raw, gear, weights))
             if (gain > 0.05 && gain > (best.get(slot)?.gain ?? 0)) best.set(slot, {id: card.id, gain});
-        }
     }
     return best;
 }
