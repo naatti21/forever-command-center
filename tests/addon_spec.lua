@@ -430,11 +430,16 @@ do
     tick()
     assert(reloads == 1, "no auto-sync outside a rest area")
     resting = true
+    local focus = {}
+    function GetCurrentKeyBoardFocus() return focus end
+    tick()
+    assert(reloads == 1, "no auto-sync while a text box has focus")
+    focus = nil
     tick()
     assert(reloads == 2, "auto-sync when AFK in a rest area with old data")
     tick()
     assert(reloads == 2, "a refused reload is not retried every minute")
-    GetTime, UnitIsAFK, InCombatLockdown, IsInInstance, ReloadUI, C_Timer = nil, nil, nil, nil, nil, nil
+    GetTime, UnitIsAFK, InCombatLockdown, IsInInstance, ReloadUI, C_Timer, GetCurrentKeyBoardFocus = nil, nil, nil, nil, nil, nil, nil
 end
 
 local toc = assert(io.open(ADDON_PATH .. ".toc"))

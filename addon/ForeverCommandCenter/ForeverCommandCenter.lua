@@ -288,7 +288,11 @@ function syncApi.autoSyncDue()
     if not value(UnitIsAFK, "player") or not value(IsResting) then return false end
     if value(UnitIsDeadOrGhost, "player") then return false end
     if value(IsInInstance) then return false end
-    if value(GetCurrentKeyBoardFocus) then return false end
+    -- The focus is a frame, which value() filters out, so test for it directly: typing blocks a reload.
+    if type(GetCurrentKeyBoardFocus)=="function" then
+        local ok, focus = pcall(GetCurrentKeyBoardFocus)
+        if not ok or focus ~= nil then return false end
+    end
     return true
 end
 local function autoSyncTick()
