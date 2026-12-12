@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 Every alt and profession at a glance, simulation for every class — 2026-12-12
+
+- Roster: how many of the nine classes and nine primary professions you have (and which are missing), total gold, and one row per character with level and XP, rested (↑ while it grows), professions, gold and when it was last seen. Click a name to open that character's briefing. Sort by level, rested, gold or last seen. On the phone each character is a card.
+- Professions: who holds each profession, at what skill, and the next step: train the next rank, the Legacy milestones at 150, 225 and 300 for crafting, or the cap. "Plan by class" shows each class's planned pair against what that character has learned, "Not learned" for a gap, and the classes you have no character for yet.
+- Simulation works for every DPS and tank spec, not only Feral: pick a class, a spec and build preset, and a fight (raid, dungeon, burst, or tank fights with threat and damage taken). Stat weights for each spec, and Equipment and the addon tooltip use the right spec's weights.
+
 ## 0.6.0 Talent trees for every class, the next pick in game, Legacy trees and research you can act on — 2026-12-12
 
 - Talents page: every class's three trees laid out like the game's talent window (rows, columns, points needed per row, prerequisite arrows, ranks). Your learned talents fill in from the addon. Edit a plan with +1/−1 or by clicking the tree, paste a talent string, or load a simulator result. The page lists the order to pick the remaining points, with levels, and flags a respec when your points sit where the plan has none. Works on the phone with one tree at a time.

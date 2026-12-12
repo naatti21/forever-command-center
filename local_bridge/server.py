@@ -18,6 +18,7 @@ _RESEARCH_FILES = frozenset(json.loads((_RESEARCH / "manifest.json").read_text()
 _ASSETS = {
     "/briefing-model.js": ("briefing-model.js", "text/javascript; charset=utf-8"),
     "/legacy-model.js": ("legacy-model.js", "text/javascript; charset=utf-8"),
+    "/alts-model.js": ("alts-model.js", "text/javascript; charset=utf-8"),
     "/briefing.js": ("briefing.js", "text/javascript; charset=utf-8"),
     "/flb-export.js": ("flb-export.js", "text/javascript; charset=utf-8"),
     "/anywhere.js": ("anywhere.js", "text/javascript; charset=utf-8"),

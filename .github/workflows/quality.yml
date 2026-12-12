@@ -30,4 +30,5 @@ jobs:
       - run: python tools/build_research_pack.py --check
       - run: node tests/test_briefing_model.cjs
       - run: node tests/test_legacy_model.cjs
+      - run: node tests/test_alts_model.cjs
       - run: node tests/test_talent_plan.cjs
