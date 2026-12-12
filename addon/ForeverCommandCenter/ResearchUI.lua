@@ -2,6 +2,8 @@ local _, ns = ...
 local window, content, tracker, minimap, search, searchLabel, heading, scroll, filter, horizon, scaleDown, scaleUp, back, close, goals
 local tab, selectedItem, selectedDungeon = "Overview", nil, nil
 local selectedLegacyChallenge
+-- The worn copy picked on the paperdoll (link with suffix, enchant), so its points match the doll.
+local selectedEntry
 local snapshot, controls, itemIndex, materialInput, indexedPack = nil, {}, {}, nil, nil
 local statusNames = {target="Target", owned="Owned", ignored="Skipped"}
 local slotNames = {"Head", "Neck", "Shoulders", "Shirt", "Chest", "Waist", "Legs", "Feet", "Wrists", "Hands",
@@ -19,6 +21,27 @@ local professionPlan = {
 }
 local function planText(plan)
     return plan[2] .. " · " .. plan[3] .. " · " .. plan[4] .. " + " .. plan[5] .. ". " .. plan[6]
+end
+-- The Research Pack (Cat/Bear findings, Mission 007) is Feral Druid data; other classes get their own
+-- numbers from Simulation in the desktop app (/fcc sim brings weights and the talent plan).
+local function currentClass()
+    local class = ns.playerClass and ns.playerClass()
+    if class then return class end
+    if type(UnitClass) == "function" then
+        local ok, _, file = pcall(UnitClass, "player")
+        if ok and type(file) == "string" then return file end
+    end
+    return snapshot and snapshot.classFile
+end
+function ns.feralResearch()
+    return currentClass() == "DRUID"
+end
+-- Minimap and window icon: the character's own class, a neutral book before the class is known.
+function ns.classIcon(class)
+    local names = {DRUID="Druid", HUNTER="Hunter", MAGE="Mage", PALADIN="Paladin", PRIEST="Priest", ROGUE="Rogue",
+        SHAMAN="Shaman", WARLOCK="Warlock", WARRIOR="Warrior"}
+    local name = names[class or ""]
+    return name and ("Interface\\Icons\\ClassIcon_" .. name) or "Interface\\Icons\\INV_Misc_Book_09"
 end
 local coverage, professionNames = {}, {}
 for _, plan in ipairs(professionPlan) do
@@ -227,6 +250,13 @@ local function indexItems(pack)
     return itemIndex
 end
 
+local function selectedPoints(p, id, link)
+    if not (p and p.simWeights) then return end
+    -- selectedEntry is set only by a paperdoll pick and cleared on every other selection change.
+    local entry = selectedEntry and selectedEntry.itemID == id and selectedEntry or {link=link}
+    return ns.itemPoints(entry, p.simWeights.w)
+end
+
 local function itemInfo(id)
     if not C_Item or not C_Item.GetItemInfo then return end
     local ok, name, link, quality, _, _, _, _, _, _, icon = pcall(C_Item.GetItemInfo, id)
@@ -265,7 +295,7 @@ local function evidence(pack, key)
 end
 
 local function matches(item, p, term)
-    local role = p and p.ui.role
+    local role = p and ns.feralResearch() and p.ui.role
     local phase = p and p.ui.horizon
     if role and not item.uses[role] then return false end
     if phase and item.horizon ~= phase then return false end
@@ -415,7 +445,7 @@ local function drawDoll(gear, weights, width, top, onPick)
                 if points then GameTooltip:AddLine("FCC · " .. string.format("%.1f", points) .. " points with your stat weights", THEME.gold[1], THEME.gold[2], THEME.gold[3]) end
                 GameTooltip:Show()
             end)
-            b:SetScript("OnClick", function() onPick(e.itemID) end)
+            b:SetScript("OnClick", function() onPick(e.itemID, e) end)
         else
             b.icon:SetTexture("Interface\\PaperDoll\\UI-Backpack-EmptySlot"); b.icon:SetAlpha(0.35)
             if b.SetBackdropBorderColor then b:SetBackdropBorderColor(0.22, 0.22, 0.25, 1) end
@@ -749,7 +779,7 @@ local function refresh()
 
     local function itemRow(item, prefix, link)
         row((prefix or "") .. item.name .. "  ·  " .. itemStatus(item.id), function()
-            selectedItem = item.id
+            selectedItem, selectedEntry = item.id, nil
             scroll:SetVerticalScroll(0)
             refresh()
         end, item.id, link)
@@ -765,8 +795,10 @@ local function refresh()
     local hasFilters=not selectedItem and (tab=="Gear" or tab=="Dungeons" or tab=="Research")
     search:SetShown(hasSearch)
     searchLabel:SetShown(hasSearch)
-    filter:SetShown(hasFilters)
+    filter:SetShown(hasFilters and ns.feralResearch())
     horizon:SetShown(hasFilters and hasSearch)
+    horizon:ClearAllPoints()
+    if ns.feralResearch() then horizon:SetPoint("LEFT", filter, "RIGHT", 3, 0) else horizon:SetPoint("LEFT", search, "RIGHT", 7, 0) end
     if not hasSearch then search:ClearFocus() end
     scroll:ClearAllPoints()
     scroll:SetPoint("TOPLEFT",12,(hasSearch or hasFilters) and -103 or -73)
@@ -789,6 +821,9 @@ local function refresh()
         for _, section in ipairs({"Talents", "Dungeons", "Crafting", "Targets", "Research", "Patch"}) do
             row(section, function() ns.showSection(section) end)
         end
+    elseif tab=="Patch" and not selectedItem and not ns.feralResearch() then
+        row("Patch findings here are Feral Druid simulations.")
+        row("For this class: Simulation in the FCC desktop app, then Copy for the addon and /fcc sim.")
     elseif tab=="Patch" and not selectedItem then
         local candidate=pack and pack.mission007Candidate
         if not candidate then row("Mission 007 candidate is not installed.")
@@ -802,14 +837,20 @@ local function refresh()
         if not item then
             local name, link = itemInfo(selectedItem)
             row((name or "Item #" .. selectedItem) .. " · UNKNOWN", nil, selectedItem, link)
+            local score = selectedPoints(p, selectedItem, link)
+            if score then row(string.format("%.1f points with your stat weights", score) .. (p.simWeights.context and " · " .. p.simWeights.context or "")) end
             row("Acquisition and research context unknown.")
         else
             row(item.name .. " (#" .. item.id .. ")", nil, item.id)
             row(item.keeper .. " · " .. itemStatus(item.id) .. " · " .. item.horizon)
             row(item.slot .. " · Required level " .. (item.reqLvl or "unknown") .. " · Binding " .. (item.binding or "unknown"))
-            for _, role in ipairs({"cat", "bear"}) do row(role:upper() .. " · " .. (item.uses[role] or "Unknown")) end
+            local feral = ns.feralResearch()
+            if feral then for _, role in ipairs({"cat", "bear"}) do row(role:upper() .. " · " .. (item.uses[role] or "Unknown")) end end
+            local _, itemLink = itemInfo(item.id)
+            local itemScore = selectedPoints(p, item.id, itemLink)
+            if itemScore then row(string.format("%.1f points with your stat weights", itemScore) .. (p.simWeights.context and " · " .. p.simWeights.context or "")) end
             if item.effect then row("Synergy · " .. item.effect) end
-            if item.finding then
+            if item.finding and feral then
                 local prefix = item.finding.role == "bear" and "Historical Bear · " or ""
                 row(prefix .. item.finding.context .. " · " .. evidence(pack, item.finding.evidence))
             end
@@ -832,11 +873,11 @@ local function refresh()
             local alternatives = {}
             for _, id in ipairs(item.alternatives) do alternatives[#alternatives + 1] = (index[id] and index[id].name or "Item #" .. id) end
             if #alternatives > 0 then row("Tested slot alternatives · " .. table.concat(alternatives, ", ")) end
-            for _, rank in ipairs(item.ranking) do
+            for _, rank in ipairs(feral and item.ranking or {}) do
                 local role = rank.role == "bear" and "Historical Bear" or rank.role:upper()
                 row(role .. " · " .. rank.context .. " · #" .. rank.rank .. " (" .. rank.metric .. ") · " .. evidence(pack, rank.evidence) .. " · enchant " .. rank.enchantID .. " · suffix " .. rank.suffixID)
             end
-            for _, trial in ipairs(item.relicTrials or {}) do
+            for _, trial in ipairs(feral and item.relicTrials or {}) do
                 row("Mission 006 · " .. trial.context .. " · " .. trial.apl .. " · " .. evidence(pack, trial.evidence))
             end
             row("Mission " .. item.mission .. " · " .. item.source)
@@ -846,7 +887,9 @@ local function refresh()
                 row("Mark: " .. statusNames[choice], function() p.items[selectedItem] = choice; refresh(); ns.updateTracker() end)
             end
             row("Clear personal status", function() p.items[selectedItem] = nil; refresh(); ns.updateTracker() end)
-            for _, tag in ipairs({"Cat target","Bear target","Shared target","Future synergy","Profession material","Wishlist"}) do
+            local tags = ns.feralResearch() and {"Cat target","Bear target","Shared target","Future synergy","Profession material","Wishlist"}
+                or {"Main spec target","Off spec target","Profession material","Wishlist"}
+            for _, tag in ipairs(tags) do
                 row((p.tags[selectedItem]==tag and "* " or "")..tag, function()
                     p.tags[selectedItem]=p.tags[selectedItem]~=tag and tag or nil
                     refresh()
@@ -857,8 +900,8 @@ local function refresh()
         if term == "" then
             local gear = snapshot and (snapshot.equipment or snapshot.lastKnownEquipment)
             if snapshot and not snapshot.equipment and gear then row("Previously observed equipment") end
-            cursor = cursor + drawDoll(gear, p and p.simWeights and p.simWeights.w, width - 50, cursor, function(id)
-                selectedItem = id; scroll:SetVerticalScroll(0); refresh()
+            cursor = cursor + drawDoll(gear, p and p.simWeights and p.simWeights.w, width - 50, cursor, function(id, entry)
+                selectedItem, selectedEntry = id, entry; scroll:SetVerticalScroll(0); refresh()
             end) + 6
             section("Research targets and alternatives")
         end
@@ -893,7 +936,7 @@ local function refresh()
                 row(ns.talentPlanSummary(status, state), function() ns.showSection("Talents") end)
             end
         end
-        if pack then row("|cff8a93a0Research Pack " .. (pack.mission007Candidate and pack.mission007Candidate.packVersion or pack.manifest.version) .. "|r") end
+        if pack and ns.feralResearch() then row("|cff8a93a0Research Pack " .. (pack.mission007Candidate and pack.mission007Candidate.packVersion or pack.manifest.version) .. "|r") end
         local shown=0
         for id, mark in pairs(p and p.items or {}) do
             if mark == "target" and shown<2 then
@@ -1093,8 +1136,26 @@ local function refresh()
         for _, profession in ipairs(professions or {}) do
             row(profession.name .. " · " .. profession.rank .. "/" .. profession.maxRank .. (snapshot.professions and "" or " · last known"))
         end
-        row("Idol of the Dream · Crafting readiness")
-        if p then
+        section("Account professions · observed")
+        local names = {}
+        for key, c in pairs(type(FCCDB) == "table" and type(FCCDB.characters) == "table" and FCCDB.characters or {}) do
+            if type(c) == "table" and type(c.name) == "string" then names[#names + 1] = key end
+        end
+        table.sort(names, function(a, b) return (FCCDB.characters[a].level or 0) > (FCCDB.characters[b].level or 0) end)
+        for _, key in ipairs(names) do
+            local c = FCCDB.characters[key]
+            local list = {}
+            for _, prof in ipairs(c.professions or c.lastKnownProfessions or {}) do
+                if type(prof) == "table" and prof.name then list[#list + 1] = prof.name .. " " .. (prof.rank or "?") .. "/" .. (prof.maxRank or "?") end
+            end
+            row(c.name .. " · " .. (c.className or c.classFile or "?") .. " " .. (c.level or "?") .. " · " .. (#list > 0 and table.concat(list, ", ") or "no professions seen yet"))
+        end
+        if #names == 0 then row("Log in on each character once; the addon records its professions.") end
+        if not ns.feralResearch() then
+            row("Idol of the Dream (Druid Leatherworking) is tracked on the Druid.")
+        end
+        if ns.feralResearch() then row("Idol of the Dream · Crafting readiness") end
+        if p and ns.feralResearch() then
             local checks = {
                 {"Hunterin Skinning varmistettu", "Hunter Skinning verified"},
                 {"Leatherworking-varasto riittää", "Leatherworking materials stocked"},
@@ -1107,7 +1168,7 @@ local function refresh()
                 row((p.readiness[key] and "[x] " or "[ ] ") .. label, function() p.readiness[key] = not p.readiness[key]; refresh() end)
             end
         end
-        local dream = index[220606]
+        local dream = ns.feralResearch() and index[220606]
         if dream then
             itemRow(dream)
             local names = {}
@@ -1144,6 +1205,10 @@ local function refresh()
         row("Herbs · Shaman, Rogue and Priest supply Shaman Alchemy.")
         row("Cloth · all character drops to Mage, Priest and Warlock.")
         row("Enchanting · Druid and Warlock. Send tradeable Dream reagents to Druid.")
+    elseif pack and not ns.feralResearch() then
+        row("Research findings are Feral Druid simulations, so none apply to this character.")
+        row("For this class: Simulation in the FCC desktop app gives stat weights and a talent plan. Copy for the addon, then /fcc sim: Gear shows points and Talents the next pick.")
+        if p and p.simWeights then row("Stat weights in use · " .. (p.simWeights.context or "simulation"), function() ns.showSection("Gear") end) end
     elseif pack then
         row("Level 60 results apply to the simulated build, gear, APL and encounter.")
         if pack.mission007Candidate and p and p.ui.role=="bear" then
@@ -1295,7 +1360,7 @@ local function createWindow()
     search:SetPoint("TOPLEFT", 64, -70)
     searchLabel = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     searchLabel:SetPoint("RIGHT", search, "LEFT", -7, 0); searchLabel:SetText("Search")
-    search:SetScript("OnTextChanged", function() selectedItem,selectedLegacyChallenge = nil,nil; scroll:SetVerticalScroll(0); refresh() end)
+    search:SetScript("OnTextChanged", function() selectedItem,selectedEntry,selectedLegacyChallenge = nil,nil,nil; scroll:SetVerticalScroll(0); refresh() end)
     search:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     filter = button(window, "Role", 100, "LEFT", search, "RIGHT", 7, 0, function()
         if not p then return end
@@ -1310,7 +1375,7 @@ local function createWindow()
         refresh()
     end)
     back = button(window, "Back", 64, "TOPRIGHT", window, "TOPRIGHT", -13, -39, function()
-        if selectedItem then selectedItem = nil else selectedDungeon,selectedLegacyChallenge = nil,nil end
+        if selectedItem then selectedItem, selectedEntry = nil, nil else selectedDungeon,selectedLegacyChallenge = nil,nil end
         scroll:SetVerticalScroll(0); refresh()
     end)
     tip(filter, "Role filter", "Click to switch: all roles, Cat, Bear.")
@@ -1339,7 +1404,7 @@ end
 
 function ns.showSection(section)
     createWindow()
-    tab,selectedItem,selectedDungeon,selectedLegacyChallenge=section,nil,nil,nil
+    tab,selectedItem,selectedEntry,selectedDungeon,selectedLegacyChallenge=section,nil,nil,nil,nil
     if section=="Dungeons" and type(GetInstanceInfo)=="function" then
         local ok,name,instanceType=pcall(GetInstanceInfo)
         name=safe(name);instanceType=safe(instanceType)
@@ -1366,7 +1431,7 @@ init:SetScript("OnEvent", function(self)
     if Minimap then
         minimap = CreateFrame("Button", "FCCResearchMinimapButton", Minimap)
         minimap:SetSize(27, 27); minimap:SetPoint("BOTTOMLEFT", Minimap, "BOTTOMLEFT", 7, 5)
-        minimap:SetNormalTexture("Interface\\Icons\\Ability_Druid_CatForm")
+        minimap:SetNormalTexture(ns.classIcon(currentClass()))
         minimap:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
         minimap:SetScript("OnClick", ns.toggle)
         tip(minimap, "Forever Command Center", "Click to open or close. /fcc help lists every command.")
@@ -1405,7 +1470,14 @@ if TooltipDataProcessor and Enum and Enum.TooltipDataType and TooltipDataProcess
         local item=indexItems(pack)[id]
         local mark=type(p)=="table" and type(p.items)=="table" and statusNames[p.items[id]]
         local tag=type(p)=="table" and type(p.tags)=="table" and p.tags[id]
-        if not item and not mark and not tag then return end
+        -- Points with the stat weights from /fcc sim, for any item with stats (every class).
+        local points
+        local weights=type(p)=="table" and type(p.simWeights)=="table" and p.simWeights.w
+        if weights and tooltip.GetItem then
+            local ok,_,link=pcall(tooltip.GetItem,tooltip)
+            if ok and type(link)=="string" then points=ns.itemPoints({link=link,enchantID=ns.itemVariants and (ns.itemVariants(link,id))},weights) end
+        end
+        if not item and not mark and not tag and not points then return end
         local previous=seenTooltips[tooltip]
         local lines=tooltip.NumLines and tooltip:NumLines()
         if previous and previous.id==id and lines and lines==previous.lines then return end
@@ -1414,17 +1486,22 @@ if TooltipDataProcessor and Enum and Enum.TooltipDataType and TooltipDataProcess
                 if seenTooltips[self] then seenTooltips[self].id=nil end
             end)
         end
-        local top="FCC · "..(item and item.keeper or "Personal plan")
-        tooltip:AddLine(top..(mark and " · "..mark or "")..(tag and " · "..tag or ""),0.76,0.87,0.60,true)
+        if item or mark or tag then
+            local top="FCC · "..(item and item.keeper or "Personal plan")
+            tooltip:AddLine(top..(mark and " · "..mark or "")..(tag and " · "..tag or ""),0.76,0.87,0.60,true)
+        end
+        if points then
+            tooltip:AddLine(string.format("FCC · %.1f points", points)..(p.simWeights.context and " · "..p.simWeights.context or ""),0.84,0.67,0.35,true)
+        end
         local detailed=type(p)=="table" and type(p.ui)=="table" and p.ui.tooltipDetail=="full"
         if item then
             if item.routes[1] then tooltip:AddLine(routeText(item.routes[1]),0.85,0.77,0.60,true) end
             if item.skill_to_equip then tooltip:AddLine(item.skill_to_equip,0.85,0.77,0.60,true) end
-            if detailed then
+            if detailed and item.effect then tooltip:AddLine(item.effect,0.85,0.77,0.60,true) end
+            if detailed and ns.feralResearch() then
                 for _,role in ipairs({"cat","bear"}) do
                     if item.uses[role] then tooltip:AddLine(role:upper().." · "..item.uses[role],0.86,0.86,0.82,true) end
                 end
-                if item.effect then tooltip:AddLine(item.effect,0.85,0.77,0.60,true) end
                 if item.finding then
                     local prefix = item.finding.role == "bear" and "Historical Bear · " or ""
                     tooltip:AddLine(prefix..item.finding.context.." · "..evidence(pack,item.finding.evidence).." · "..pack.manifest.version,0.85,0.77,0.60,true)

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0 The addon fits every class — 2026-12-13
+
+- The minimap button shows your character's class icon instead of Cat Form.
+- Item tooltips show points with your own stat weights on every class: after /fcc sim with a simulation from the desktop app (Mage Fire, Protection Warrior, any spec), hovering any item adds "FCC · 27.1 points · <the simulation>". Item details in the addon show the same.
+- Cat and Bear research (role filter, Cat/Bear rows, Mission findings, the Research Pack line on the Briefing) only appears on Druids. Other classes see where their own numbers come from: Simulation in the desktop app, then /fcc sim.
+- Crafting lists every character's observed professions (level, class, skill), so the whole account is visible from any alt. The Idol of the Dream checklist stays on the Druid. Item tags on other classes are Main spec / Off spec target instead of Cat / Bear target.
+
 ## 0.11.0 Clearer Patch Intelligence, Agent Exchange and Settings — 2026-12-12
 
 - Patch Intelligence starts with one answer: does the research match the game build you play (green), is your build newer (amber) or not seen yet. Below it, the latest research findings with a status tag each (Changed, Blocked, Preview only, Still valid) and a count per status, then earlier game changes with what FCC did about them (No change, Needs live check…). Long evidence lists and mission sources are folded away.
