@@ -170,7 +170,7 @@ def ensure_bridge(app, wow):
     if running is not None and running != expected and stop_owned_bridge():
         running = None
     if running is None:
-        environment = dict(os.environ, FCC_LAUNCHER=str(Path(__file__).resolve()))
+        environment = dict(os.environ, FCC_LAUNCHER_SCRIPT=str(Path(__file__).resolve()))
         with (RUNTIME / "bridge.log").open("wb") as output, (RUNTIME / "bridge-error.log").open("wb") as errors:
             process = subprocess.Popen(
                 bridge_arguments(wow),

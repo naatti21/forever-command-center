@@ -178,13 +178,29 @@ function refreshShell() {
     if(!("serviceWorker" in navigator)) return;
     navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{});
 }
+// Typing into a form (account plan, project, notes) marks the page as edited; then the new version waits
+// behind a "Reload" button instead of reloading under the user.
+let shellEdited=false;
 function watchShellUpdates() {
     if(!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) return;
-    let reloaded=false;
+    document.addEventListener("input",event=>{
+        if(event.target?.closest?.("form,textarea,input:not([type=search]),select,[contenteditable]")) shellEdited=true;
+    },true);
+    let handled=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{
-        if(reloaded) return;
-        reloaded=true;
-        location.reload();
+        if(handled) return;
+        handled=true;
+        if(!shellEdited) { location.reload(); return; }
+        const bar=document.createElement("div");
+        bar.className="shell-update";
+        bar.setAttribute("role","status");
+        bar.append("A new FCC version is ready. Save what you are editing, then ");
+        const button=document.createElement("button");
+        button.type="button";
+        button.textContent="Reload";
+        button.onclick=()=>location.reload();
+        bar.append(button);
+        document.body.append(bar);
     });
 }
 function renderSyncControls() {

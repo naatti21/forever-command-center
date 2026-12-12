@@ -88,13 +88,20 @@ if ($source -ne $app) {
         Copy-Item -LiteralPath (Join-Path $source $name) -Destination $app -Recurse -Force
     }
 }
+# The launcher lives outside the versioned app folders so the shortcut keeps working across updates;
+# it picks the app from Apps\current.json and installs new releases (tools\windows\FCC-Launcher.py).
+$launcher = Join-Path $base 'Launcher'
+New-Item -ItemType Directory -Force -Path $launcher | Out-Null
+foreach ($name in 'FCC-Launcher.py','FCC-Launch.cmd','FCC-Stop.cmd') {
+    Copy-Item -LiteralPath (Join-Path $app ('tools\windows\' + $name)) -Destination $launcher -Force
+}
 @'
 @echo off
 if not "%~1"=="" (
   call "%~dp0start-bridge.cmd" --open %*
   exit /b
 )
-powershell.exe -NoProfile -File "%~dp0tools\windows\Launch-FCC.ps1"
+call "%LOCALAPPDATA%\FCC\Launcher\FCC-Launch.cmd" alt
 '@ | Set-Content -LiteralPath (Join-Path $app 'start-fcc.cmd') -Encoding Ascii
 
 # Automatic updates: the updater and tools\windows\FCC-Launcher.py read these two files.
@@ -151,7 +158,7 @@ $ready = $false
 for ($i=0; $i -lt 24; $i++) {
     try {
         $response = Invoke-WebRequest -UseBasicParsing -Uri "$address/api/v1/sync" -TimeoutSec 2
-        if ($response.Headers['Server'] -like 'FCCBridge/0.4*' -and ($response.Content | ConvertFrom-Json).version -eq 1) {
+        if ($response.Headers['Server'] -like 'FCCBridge/*' -and ($response.Content | ConvertFrom-Json).version -eq 1) {
             $ready = $true
             break
         }

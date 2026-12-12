@@ -8,6 +8,7 @@ import sqlite3
 import subprocess
 import sys
 import threading
+import time
 import webbrowser
 import urllib.request
 from pathlib import Path
@@ -24,27 +25,44 @@ def _watch(store, interval, stop):
         store.refresh()
 
 
-def _auto_update(stop, first=120, interval=3 * 3600):
-    """Ask the desktop launcher to install a newer release; it restarts this bridge on the new version.
+def _addon_waiting(updater, wow_root):
+    """True when the addon is older than this app and WoW is closed, so the launcher can finish it now."""
+    if not wow_root:
+        return False
+    addon = Path(wow_root) / "Interface" / "AddOns" / "ForeverCommandCenter"
+    return addon.is_dir() and updater.addon_version(addon) != updater.own_version() and not updater.wow_running()
 
-    Only runs when the launcher started the bridge (FCC_LAUNCHER) and FCC_AUTO_UPDATE is not "0".
+
+def _auto_update(stop, wow_root=None, first=120, interval=3 * 3600, tick=600):
+    """Ask the desktop launcher to install a newer release, or to finish an addon update that waited for WoW
+    to close; the launcher restarts this bridge on the new version.
+
+    Only runs when the launcher started the bridge (FCC_LAUNCHER_SCRIPT) and FCC_AUTO_UPDATE is not "0".
+    GitHub is asked every `interval` seconds; the local addon check runs every `tick`.
     """
-    launcher = os.environ.get("FCC_LAUNCHER", "")
+    launcher = os.environ.get("FCC_LAUNCHER_SCRIPT", "")
     if os.environ.get("FCC_AUTO_UPDATE") == "0" or not launcher.endswith(".py") or not Path(launcher).is_file():
         return
     from . import updater
-    wait = first
+    wait, next_check = first, 0.0
     while not stop.wait(wait):
-        wait = interval
-        try:
-            latest = updater.latest_release()
-        except (OSError, ValueError):
-            continue
-        if updater.parse_version(latest["version"]) > (updater.parse_version(updater.own_version()) or (0, 0, 0)):
+        wait = tick
+        reason = None
+        if time.monotonic() >= next_check:
+            next_check = time.monotonic() + interval
+            try:
+                latest = updater.latest_release()
+                if updater.parse_version(latest["version"]) > (updater.parse_version(updater.own_version()) or (0, 0, 0)):
+                    reason = f"FCC {latest['version']} is available"
+            except (OSError, ValueError):
+                pass
+        if reason is None and _addon_waiting(updater, wow_root):
+            reason = "WoW is closed and the addon is older than the app"
+        if reason:
             flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
             subprocess.Popen([sys.executable, launcher, "update", "--no-browser"], stdin=subprocess.DEVNULL,
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=flags, close_fds=True)
-            print(f"FCC {latest['version']} is available; the launcher is installing it.", flush=True)
+            print(f"{reason}; the launcher is updating.", flush=True)
             return
 
 
@@ -113,7 +131,7 @@ def main(argv=None):
 
     stop = threading.Event()
     watcher = threading.Thread(target=_watch, args=(store, args.poll_interval, stop), daemon=True)
-    updates = threading.Thread(target=_auto_update, args=(stop,), daemon=True)
+    updates = threading.Thread(target=_auto_update, args=(stop, args.wow_root), daemon=True)
     with server:
         watcher.start()
         updates.start()

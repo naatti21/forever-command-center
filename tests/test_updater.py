@@ -186,7 +186,7 @@ class BridgeAutoUpdateTest(unittest.TestCase):
             launcher.write_text("")
             for latest, expected in (("0.0.1", 0), ("99.0.0", 1)):
                 stop = threading.Event()
-                with mock.patch.dict(os.environ, {"FCC_LAUNCHER": str(launcher), "FCC_AUTO_UPDATE": "1"}), \
+                with mock.patch.dict(os.environ, {"FCC_LAUNCHER_SCRIPT": str(launcher), "FCC_AUTO_UPDATE": "1"}), \
                         mock.patch.object(updater, "latest_release", return_value={"version": latest}), \
                         mock.patch.object(bridge.subprocess, "Popen") as popen, \
                         mock.patch.object(stop, "wait", side_effect=[False, True]), mock.patch("builtins.print"):
@@ -194,6 +194,19 @@ class BridgeAutoUpdateTest(unittest.TestCase):
                 self.assertEqual(popen.call_count, expected)
                 if expected:
                     self.assertEqual(popen.call_args.args[0][1:], [str(launcher), "update", "--no-browser"])
-            with mock.patch.dict(os.environ, {"FCC_LAUNCHER": ""}), mock.patch.object(updater, "latest_release") as latest:
+            # An addon that waited for WoW is finished once the game is closed, even with the app current.
+            wow = Path(tmp) / "_forever_"
+            (wow / "Interface" / "AddOns" / "ForeverCommandCenter").mkdir(parents=True)
+            (wow / "Interface" / "AddOns" / "ForeverCommandCenter" / "ForeverCommandCenter.toc").write_text("## Version: 0.0.1\n")
+            for running, expected in ((True, 0), (False, 1)):
+                stop = threading.Event()
+                with mock.patch.dict(os.environ, {"FCC_LAUNCHER_SCRIPT": str(launcher)}), \
+                        mock.patch.object(updater, "latest_release", return_value={"version": "0.0.1"}), \
+                        mock.patch.object(updater, "wow_running", return_value=running), \
+                        mock.patch.object(bridge.subprocess, "Popen") as popen, \
+                        mock.patch.object(stop, "wait", side_effect=[False, False, True]), mock.patch("builtins.print"):
+                    bridge._auto_update(stop, wow, first=0)
+                self.assertEqual(popen.call_count, expected)
+            with mock.patch.dict(os.environ, {"FCC_LAUNCHER_SCRIPT": ""}), mock.patch.object(updater, "latest_release") as latest:
                 bridge._auto_update(threading.Event(), first=0)
                 latest.assert_not_called()

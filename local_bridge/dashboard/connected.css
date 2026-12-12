@@ -403,3 +403,6 @@ button:disabled{opacity:.55;cursor:default}
   .tt-grid{--tt-row:3.9rem;--tt-gap:.85rem;column-gap:.4rem}.tt-cell{min-height:var(--tt-row)}.tt-tabs button{min-height:44px}}
 @media (max-width:370px){.tt-grid{column-gap:.3rem;padding-left:.9rem}.tt-name{font-size:.68rem}}
 .sim-row-tools{display:flex;flex-wrap:wrap;gap:.3rem}
+
+/* New app version waiting while the user edits a form. */
+.shell-update { position:fixed; left:50%; bottom:calc(4.6rem + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:50; display:flex; gap:.6rem; align-items:center; max-width:calc(100vw - 1.5rem); padding:.6rem .8rem; border:1px solid var(--border); border-radius:8px; background:var(--surface); box-shadow:0 6px 24px rgba(0,0,0,.4); font-size:.92rem; }
