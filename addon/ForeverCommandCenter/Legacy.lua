@@ -175,6 +175,36 @@ function ns.legacyDungeonSuggestions(snapshot)
     end
     return result
 end
+-- Criteria the game reports complete, out of all criteria (a complete challenge counts as all done).
+function ns.legacyProgress(challenge)
+    local criteria = type(challenge)=="table" and challenge.criteria or {}
+    local done = 0
+    for _,criterion in ipairs(criteria) do
+        if challenge.complete==true or criterion.complete==true then done = done + 1 end
+    end
+    return done, #criteria
+end
+-- One line: committed points per tree and the observed budget. Nil when nothing is known.
+function ns.legacyPointSummary(legacy)
+    if type(legacy)~="table" then return end
+    local trees, spent = {Adventure=0, Professions=0, Resourcefulness=0}, nil
+    if type(legacy.allocations)=="table" then
+        spent = 0
+        for _,row in ipairs(legacy.allocations) do
+            if type(row.rank)=="number" then
+                spent = spent + row.rank
+                if trees[row.tree] then trees[row.tree] = trees[row.tree] + row.rank end
+            end
+        end
+    end
+    local budget = legacy.pointBudget
+    if spent==nil and budget==nil then return end
+    local head = spent==nil and ("Legacy points · budget "..budget.." · allocation not observed")
+        or budget and ("Legacy points · "..spent.."/"..budget.." spent"..(budget>spent and (" · "..(budget-spent).." free") or ""))
+        or ("Legacy points · "..spent.." spent")
+    if spent==nil then return head end
+    return head.." · Adventure "..trees.Adventure.." · Professions "..trees.Professions.." · Resourcefulness "..trees.Resourcefulness
+end
 function ns.observeLegacy(at)
     if not number(at,1,9007199254740991) or type(C_Traits) ~= "table" then return end
     local ids = legacyConstants()

@@ -1,0 +1,236 @@
+{
+ "schemaVersion": 1,
+ "purpose": "Layout and rules of the three WoW Forever Legacy trees. Every rank costs 1 point; gate = points already spent in the same tree.",
+ "pointCap": 16,
+ "columns": 4,
+ "gates": [
+  0,
+  5,
+  10
+ ],
+ "sources": [
+  "https://theforeverlog.com/legacy-tree/",
+  "https://worldofwarcraft.blizzard.com/en-gb/news/24307383/get-to-know-the-world-of-warcraft-forever-legacy-system"
+ ],
+ "note": "Effects are tooltip summaries at the shown rank; the game tooltip is authoritative. Positions are FCC's layout, not the game's.",
+ "trees": [
+  {
+   "id": "adventure",
+   "name": "Adventure",
+   "gameTree": "Adventure",
+   "perks": [
+    {
+     "key": "well_rested",
+     "name": "Well Rested",
+     "maxRank": 5,
+     "gate": 0,
+     "col": 0,
+     "spellID": 1225478,
+     "effect": "Rested XP builds faster and the rested cap is higher (+20% each at rank 5)."
+    },
+    {
+     "key": "thrill_of_adventure",
+     "name": "Thrill of Adventure",
+     "maxRank": 5,
+     "gate": 0,
+     "col": 2,
+     "spellID": 1225472,
+     "effect": "Killing a non-trivial enemy restores health and mana over 10 sec (5% at rank 5). Not in dungeons, raids or battlegrounds."
+    },
+    {
+     "key": "talented",
+     "name": "Talented",
+     "maxRank": 5,
+     "gate": 5,
+     "col": 0,
+     "requires": {
+      "perk": "well_rested",
+      "rank": 5
+     },
+     "spellID": 1225474,
+     "effect": "Talent points start earlier (level 5 instead of 10 at rank 5). The 51-point total still applies."
+    },
+    {
+     "key": "high_alert",
+     "name": "High Alert",
+     "maxRank": 2,
+     "gate": 5,
+     "col": 1,
+     "effect": "Detect stealth as if you were higher level (2 levels at rank 2). Not in battlegrounds."
+    },
+    {
+     "key": "field_medicine",
+     "name": "Field Medicine",
+     "maxRank": 2,
+     "gate": 5,
+     "col": 2,
+     "effect": "Recently Bandaged is shorter (10 sec at rank 2). Not in dungeons, raids or battlegrounds."
+    },
+    {
+     "key": "field_guide",
+     "name": "Field Guide",
+     "maxRank": 3,
+     "gate": 5,
+     "col": 3,
+     "effect": "Camp feature cooldowns are shorter (25% at rank 3)."
+    },
+    {
+     "key": "frequent_flier",
+     "name": "Frequent Flier",
+     "maxRank": 1,
+     "gate": 10,
+     "col": 3,
+     "requires": {
+      "perk": "field_guide",
+      "rank": 3
+     },
+     "effect": "50% flight path discount and 20% faster flights."
+    }
+   ]
+  },
+  {
+   "id": "professions",
+   "name": "Professions",
+   "gameTree": "Professions",
+   "perks": [
+    {
+     "key": "working_overtime",
+     "name": "Working Overtime",
+     "maxRank": 5,
+     "gate": 0,
+     "col": 0,
+     "effect": "Higher tradeskill skill-up chance (+20% at rank 5)."
+    },
+    {
+     "key": "bountiful_harvest",
+     "name": "Bountiful Harvest",
+     "maxRank": 5,
+     "gate": 0,
+     "col": 2,
+     "spellID": 1225435,
+     "effect": "Mining, Herbalism and Skinning find Scarce materials more often (double at rank 5)."
+    },
+    {
+     "key": "bartering",
+     "name": "Bartering",
+     "maxRank": 2,
+     "gate": 5,
+     "col": 0,
+     "effect": "Vendor prices are lower (10% at rank 2)."
+    },
+    {
+     "key": "master_chef",
+     "name": "Master Chef",
+     "maxRank": 5,
+     "gate": 5,
+     "col": 1,
+     "effect": "Cooking can make an extra result (50% at rank 5)."
+    },
+    {
+     "key": "performance_bonus",
+     "name": "Performance Bonus",
+     "maxRank": 3,
+     "gate": 5,
+     "col": 2,
+     "requires": {
+      "perk": "bountiful_harvest",
+      "rank": 5
+     },
+     "effect": "Crate turn-ins can give double Merchant's Favor (15% at rank 3)."
+    },
+    {
+     "key": "luremaster",
+     "name": "Luremaster",
+     "maxRank": 2,
+     "gate": 5,
+     "col": 3,
+     "effect": "Fishing with a lure can catch an extra fish (50% at rank 2)."
+    },
+    {
+     "key": "dedicated_study",
+     "name": "Dedicated Study",
+     "maxRank": 1,
+     "gate": 10,
+     "col": 0,
+     "requires": {
+      "perk": "bartering",
+      "rank": 2
+     },
+     "effect": "Raises your lowest tradeskill by 1. At 300 in all, grants Elemental Essence instead."
+    }
+   ]
+  },
+  {
+   "id": "resourcefulness",
+   "name": "Resourcefulness",
+   "gameTree": "Resourcefulness",
+   "perks": [
+    {
+     "key": "gourmand",
+     "name": "Gourmand",
+     "maxRank": 3,
+     "gate": 0,
+     "col": 0,
+     "effect": "Food buffs last longer (double at rank 3)."
+    },
+    {
+     "key": "the_quick_and_the_dead",
+     "name": "The Quick and the Dead",
+     "maxRank": 2,
+     "gate": 0,
+     "col": 1,
+     "effect": "Faster while dead; helpful spells are free for 2 min after resurrecting (at rank 2)."
+    },
+    {
+     "key": "reinforce",
+     "name": "Reinforce",
+     "maxRank": 5,
+     "gate": 0,
+     "col": 3,
+     "effect": "Less durability loss on death (40% at rank 5)."
+    },
+    {
+     "key": "permanence",
+     "name": "Permanence",
+     "maxRank": 2,
+     "gate": 5,
+     "col": 0,
+     "requires": {
+      "perk": "gourmand",
+      "rank": 3
+     },
+     "effect": "Class buffs and camp rest benefits last longer (double at rank 2)."
+    },
+    {
+     "key": "diplomat",
+     "name": "Diplomat",
+     "maxRank": 5,
+     "gate": 5,
+     "col": 2,
+     "spellID": 1225485,
+     "effect": "Reputation gains are higher (+10% at rank 5)."
+    },
+    {
+     "key": "for_great_honor",
+     "name": "For Great Honor",
+     "maxRank": 5,
+     "gate": 5,
+     "col": 3,
+     "effect": "Honor gains are higher (+10% at rank 5)."
+    },
+    {
+     "key": "reagent_economy",
+     "name": "Reagent Economy",
+     "maxRank": 1,
+     "gate": 10,
+     "col": 1,
+     "requires": {
+      "perk": "the_quick_and_the_dead",
+      "rank": 2
+     },
+     "effect": "Class abilities no longer need vendor reagents."
+    }
+   ]
+  }
+ ]
+}

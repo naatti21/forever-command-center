@@ -791,13 +791,30 @@ local function refresh()
             local imported=native.challengeCapturedAt or native.capturedAt
             local stamp=type(date)=="function" and date("%m-%d %H:%M",imported)
             row("Account challenge import · "..(stamp or tostring(imported)))
-            if native.pointBudget then row("Spendable budget cap for this character · "..native.pointBudget) end
+            local points=ns.legacyPointSummary and ns.legacyPointSummary(native)
+            if points then row(points) end
             if selectedLegacyChallenge then
                 for _,challenge in ipairs(native.challenges) do
                     if challenge.id==selectedLegacyChallenge then
-                        row(mark(challenge.complete)..safeLabel(challenge.name).." · +"..challenge.points.." Legacy")
-                        for _,criterion in ipairs(challenge.criteria or {}) do
-                            row(mark(criterion.complete)..safeLabel(criterion.name or ("Criterion "..criterion.index)))
+                        local done,total=ns.legacyProgress(challenge)
+                        row(mark(challenge.complete)..safeLabel(challenge.name).." · "..done.."/"..total.." · +"..challenge.points.." Legacy")
+                        -- Missing criteria first, then unknown, then complete; dungeons show their planning band.
+                        local ordered={}
+                        for _,criterion in ipairs(challenge.criteria or {}) do ordered[#ordered+1]=criterion end
+                        local function weight(c) return c.complete==false and 0 or c.complete==true and 2 or 1 end
+                        table.sort(ordered,function(a,b)
+                            if weight(a)~=weight(b) then return weight(a)<weight(b) end
+                            return a.index<b.index
+                        end)
+                        for _,criterion in ipairs(ordered) do
+                            local text=mark(criterion.complete)..safeLabel(criterion.name or ("Criterion "..criterion.index))
+                            local dungeon=challenge.complete~=true and criterion.complete==false and ns.legacyDungeonFor(criterion)
+                            if dungeon then
+                                text=text.." · level "..dungeon.low.."–"..dungeon.high
+                                local level=snapshot.level
+                                if type(level)=="number" and level>=dungeon.low and level<=dungeon.high then text=text.." · |cff8dd3baIn range now|r" end
+                            end
+                            row(text)
                         end
                         break
                     end
@@ -821,17 +838,25 @@ local function refresh()
                     end
                     if match then matched[#matched+1]=challenge end
                 end
+                -- Unfinished first, closest to done first; Novice Spelunker stays on top while unfinished.
+                local function share(challenge)
+                    local done,total=ns.legacyProgress(challenge)
+                    return total>0 and done/total or 0
+                end
                 table.sort(matched,function(a,b)
                     local function order(challenge)
-                        if challenge.id==62031 or challenge.id==64016 then return 0 end
+                        if challenge.complete~=true and (challenge.id==62031 or challenge.id==64016) then return 0 end
                         return challenge.complete==false and 1 or challenge.complete==true and 3 or 2
                     end
                     if order(a)~=order(b) then return order(a)<order(b) end
+                    if share(a)~=share(b) then return share(a)>share(b) end
                     return a.name<b.name
                 end)
                 for i=1,math.min(#matched,18) do
                     local challenge=matched[i]
-                    row(mark(challenge.complete)..safeLabel(challenge.name).." · +"..challenge.points.." Legacy", function()
+                    local done,total=ns.legacyProgress(challenge)
+                    local count=total>0 and (" · "..done.."/"..total) or ""
+                    row(mark(challenge.complete)..safeLabel(challenge.name)..count.." · +"..challenge.points.." Legacy", function()
                         selectedLegacyChallenge=challenge.id;scroll:SetVerticalScroll(0);refresh()
                     end)
                 end
