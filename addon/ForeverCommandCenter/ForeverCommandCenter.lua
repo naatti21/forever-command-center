@@ -1,6 +1,6 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON, ns = ...
-local VERSION, SCHEMA = "0.8.0", 2
+local VERSION, SCHEMA = "0.8.1", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
@@ -250,6 +250,67 @@ local function init()
     end
     ready=true
 end
+-- WoW writes SavedVariables only on /reload, logout or exit, so the desktop and phone apps see game data
+-- from the last of those. Sync reloads the UI to write it now; auto-sync does so only while the player is
+-- away (AFK) in a rest area, out of combat and outside instances, at most once per AUTO_SYNC_AGE.
+-- Without the addon namespace (specs), these helpers still work through syncApi.
+local syncApi = ns or {}
+local AUTO_SYNC_AGE, SYNC_REMINDER_GAP = 30*60, 60*60
+local loadedAt = (type(GetTime)=="function" and GetTime()) or 0
+local lastReminder, autoSyncTried
+local function unsavedSeconds()
+    local now = value(GetTime)
+    return now and math.max(0, now-loadedAt) or 0
+end
+local function minutesText(seconds)
+    local m = math.floor(seconds/60+0.5)
+    return m < 90 and (m.." min") or (math.floor(m/60+0.5).." h")
+end
+local function syncBlocked()
+    if value(InCombatLockdown) then return "Sync waits until combat ends." end
+    if type(ReloadUI)~="function" then return "This client cannot reload the UI; log out to save." end
+end
+function syncApi.syncNow()
+    local blocked = syncBlocked()
+    if blocked then say(blocked); return false end
+    if ready and loggedIn then pcall(captureLegacy); pcall(snapshot, characterIdentity()) end
+    ReloadUI()
+    return true
+end
+function syncApi.syncStatus()
+    local age = unsavedSeconds()
+    local auto = not (type(FCCDB)=="table" and FCCDB.autoSync==false)
+    return age, auto, (age < 60 and "The apps have this session's data." or ("Apps show data from "..minutesText(age).." ago."))
+end
+function syncApi.autoSyncDue()
+    if not ready or not loggedIn or (type(FCCDB)=="table" and FCCDB.autoSync==false) then return false end
+    if unsavedSeconds() < AUTO_SYNC_AGE or syncBlocked() then return false end
+    if not value(UnitIsAFK, "player") or not value(IsResting) then return false end
+    if value(UnitIsDeadOrGhost, "player") then return false end
+    if value(IsInInstance) then return false end
+    if value(GetCurrentKeyBoardFocus) then return false end
+    return true
+end
+local function autoSyncTick()
+    -- A reload that worked restarts this file, so a second try in one session means the client refused it.
+    if not autoSyncTried and syncApi.autoSyncDue() then
+        autoSyncTried = true
+        say("Auto-sync: saving game data for the desktop and phone apps (/fcc autosync off to stop).")
+        syncApi.syncNow()
+        return
+    end
+    -- Entering town with old data: remind once an hour, never in combat.
+    local age = unsavedSeconds()
+    if ready and loggedIn and age >= SYNC_REMINDER_GAP and value(IsResting) and not syncBlocked()
+            and (not lastReminder or unsavedSeconds()-lastReminder >= SYNC_REMINDER_GAP) then
+        lastReminder = unsavedSeconds()
+        say("The desktop and phone apps show data from "..minutesText(age).." ago. /fcc sync saves it now (reloads the UI).")
+    end
+end
+do
+    local ticker = type(C_Timer)=="table" and C_Timer.NewTicker
+    if type(ticker)=="function" then pcall(ticker, 60, autoSyncTick) end
+end
 frame:RegisterEvent("ADDON_LOADED")
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("PLAYER_ENTERING_WORLD")
@@ -323,11 +384,21 @@ SlashCmdList.FCC=function(msg)
     if FCCAdvisor and FCCAdvisor.command(msg, identity) then return end
     if ns and ns.toggle and (msg == nil or (type(msg)=="string" and msg:match("^%s*$"))) then ns.toggle(); return end
     if type(msg)=="string" and msg:match("^%s*sim%s*$") and ns and ns.importSimBuild then ns.importSimBuild(); return end
+    if type(msg)=="string" and msg:match("^%s*sync%s*$") then syncApi.syncNow(); return end
+    local autoArg = type(msg)=="string" and msg:match("^%s*autosync%s*(%a*)%s*$")
+    if autoArg then
+        if autoArg=="off" then FCCDB.autoSync=false elseif autoArg=="on" then FCCDB.autoSync=nil end
+        local _, auto = syncApi.syncStatus()
+        say("Auto-sync is "..(auto and "on: the UI reloads to save data when you are AFK in a rest area and data is 30+ min old." or "off. /fcc sync saves data by hand."))
+        return
+    end
     if type(msg)=="string" and msg:match("^%s*help%s*$") then
         for _,line in ipairs({"FCC commands:",
             "/fcc · open or close the window (also the minimap button)",
             "/fcc legacy · missing Legacy challenges · /fcc import · paste a package from the app",
             "/fcc sim · paste a talent plan from the app's Talents or Simulation page (the talent window then marks the next talent)",
+            "/fcc sync · save game data for the desktop and phone apps now (reloads the UI)",
+            "/fcc autosync on|off · reload to save data when AFK in a rest area (default on)",
             "/fcc tooltips · item tooltip lines on or off · /fcc debug · capture details"}) do say(line) end
         return
     end
@@ -356,6 +427,6 @@ SlashCmdList.FCC=function(msg)
     else
         local count=0
         for _ in pairs(FCCDB.characters) do count=count+1 end
-        say("v"..VERSION.." | "..row.name.." L"..row.level.." | "..count.." characters. /reload to flush data.")
+        say("v"..VERSION.." | "..row.name.." L"..row.level.." | "..count.." characters. /fcc sync to save data for the apps.")
     end
 end

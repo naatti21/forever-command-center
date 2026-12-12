@@ -388,6 +388,55 @@ for _, unsupported in ipairs({
     assert(FCCDB == unsupported and FCCDB.characters == unchanged)
 end
 
+-- Sync to apps: /fcc sync reloads the UI so WoW writes SavedVariables; auto-sync only when AFK in a rest area.
+do
+    local clock, afk, combat, resting, reloads, tick = 1000, false, false, true, 0, nil
+    FCCDB = nil
+    firstName, surname = "Sync", "Tester"
+    function GetTime() return clock end
+    function UnitIsAFK() return afk end
+    function InCombatLockdown() return combat end
+    function IsResting() return resting end
+    function IsInInstance() return false end
+    function ReloadUI() reloads = reloads + 1 end
+    C_Timer = { After = function() end, NewTicker = function(_, callback) tick = callback end }
+    startAddon()
+    assert(type(tick) == "function", "auto-sync ticker registered")
+    contains(slash("help"), "/fcc sync")
+    combat = true
+    contains(slash("sync"), "waits until combat ends")
+    assert(reloads == 0)
+    combat = false
+    slash("sync")
+    assert(reloads == 1)
+    clock = 1000 + 29 * 60; afk = true
+    tick()
+    assert(reloads == 1, "no auto-sync before 30 minutes")
+    clock = 1000 + 31 * 60; afk = false
+    tick()
+    assert(reloads == 1, "no auto-sync while the player is active")
+    clock = 1000 + 61 * 60
+    local originalPrint, lines = print, {}
+    print = function(line) lines[#lines + 1] = line end
+    tick(); tick()
+    print = originalPrint
+    assert(#lines == 1 and lines[1]:find("61 min ago", 1, true), "one reminder in town: " .. table.concat(lines, "|"))
+    contains(slash("autosync off"), "Auto-sync is off")
+    afk = true
+    tick()
+    assert(reloads == 1, "auto-sync off is respected")
+    contains(slash("autosync on"), "Auto-sync is on")
+    resting = false
+    tick()
+    assert(reloads == 1, "no auto-sync outside a rest area")
+    resting = true
+    tick()
+    assert(reloads == 2, "auto-sync when AFK in a rest area with old data")
+    tick()
+    assert(reloads == 2, "a refused reload is not retried every minute")
+    GetTime, UnitIsAFK, InCombatLockdown, IsInInstance, ReloadUI, C_Timer = nil, nil, nil, nil, nil, nil
+end
+
 local toc = assert(io.open(ADDON_PATH .. ".toc"))
 local metadata = toc:read("*a")
 toc:close()
