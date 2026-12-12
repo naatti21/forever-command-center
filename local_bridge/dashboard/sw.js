@@ -1,8 +1,8 @@
 "use strict";
-const version="fcc-anywhere-0.6.0-b856874599f99930";
-const paths=["/","/connected","/connected.js","/connected.css","/simulation.js","/talent-plan.js","/talent-page.js","/talent-trees.json","/unified.js","/anywhere.js","/briefing-model.js","/briefing.js",
+const version="fcc-anywhere-0.6.0-8b8ee56f1948ab69";
+const paths=["/","/connected","/connected.js","/connected.css","/simulation.js","/talent-plan.js","/talent-page.js","/talent-trees.json","/unified.js","/anywhere.js","/briefing-model.js","/legacy-model.js","/briefing.js",
     "/legacy-planner","/legacy-planner.css","/legacy-planner.js","/flb-export.js","/manifest.webmanifest","/fcc-192.png","/fcc-512.png","/research/manifest.json","/research/research-pack.json",
-    "/research/mission-007/candidate.json","/research/legacy-dungeons.json","/item-icons.jpg","/item-icons.json","/gear-names.json"];
+    "/research/mission-007/candidate.json","/research/legacy-dungeons.json","/research/legacy-tree.json","/item-icons.jpg","/item-icons.json","/gear-names.json"];
 let allowed=new Set(paths);
 self.addEventListener("install",event=>event.waitUntil((async()=>{
     const cache=await caches.open(version);
