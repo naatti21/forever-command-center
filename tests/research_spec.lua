@@ -139,19 +139,19 @@ for _,width in ipairs({640, 1440}) do
     }}
     ns.updateSnapshot({name="Synthetic Mage",level=22,legacy={capturedAt=1700000000,challenges={challenge}}})
     click("Legacy")
-    assert(visible("Shadowfang Keep · suggested level 20–30"))
+    assert(visible("Shadowfang Keep · suggested level 20-30"))
     assert(not visible("Wailing Caverns · suggested"))
     assert(visible("[Missing] Novice Spelunker · 1/3 · +1 Legacy"), "challenge rows show criteria progress")
     click("[Missing] Novice Spelunker")
     assert(visible("[Missing] Novice Spelunker · 1/3"))
-    assert(visible("[Missing] Shadowfang Keep · level 20–30 · |cff8dd3baIn range now|r"), "missing dungeon shows its band")
+    assert(visible("[Missing] Shadowfang Keep · level 20-30 · |cff8dd3baIn range now|r"), "missing dungeon shows its band")
     assert(visible("[Missing] Shadowfang Keep") and visible("[Not observed] Wailing Caverns"))
     assert(visible("[Complete] The Deadmines"))
     ns.updateSnapshot({name="Vanu Naatti",level=27,legacy={capturedAt=1700000000,pointBudget=4,challenges={challenge},
         allocations={{tree="Adventure",nodeID=1,rank=2,name="Well Rested"},{tree="Professions",nodeID=2,rank=1}}}})
     ns.showSection("Legacy")
     assert(visible("Legacy points · 3/4 spent · 1 free · Adventure 2 · Professions 1 · Resourcefulness 0"))
-    assert(visible("Shadowfang Keep · suggested level 20–30"))
+    assert(visible("Shadowfang Keep · suggested level 20-30"))
     ns.updateSnapshot({name="Vanu Naatti",level=52,legacy={capturedAt=1700000000,challenges={challenge}}})
     ns.showSection("Legacy")
     assert(not visible("Shadowfang Keep · suggested"))
@@ -196,8 +196,24 @@ ns.updateSnapshot({name="Synthetic Druid",level=60,classFile="DRUID",talentStatu
 ns.showSection("Talents")
 assert(visible("Talent plan · Cat raid boss"))
 assert(visible("Next talent: Feral Swiftness 1/2 (Feral Combat)"))
-assert(visible("Point 6 (level 15)  ·  Feral Swiftness 0→1/2"))
-assert(visible("Points 7–10 (level 16)  ·  Furor 0→4/5")); assert(visible("Bite energy target · 35"))
+assert(visible("Point 6 (level 15)  ·  Feral Swiftness 0 > 1/2"))
+assert(visible("Points 7-10 (level 16)  ·  Furor 0 > 4/5")); assert(visible("Bite energy target · 35"))
+-- The tree: the next talent's tree is open, ranks are the plan's, "now" is what the character has.
+local function cell(name)
+    for _,f in ipairs(frames) do
+        if f.value==name and f.visible and f.parent and f.parent.visible and type(f.parent.glow)=="table" then return f.parent end
+    end
+end
+assert(visible("Feral Combat  10") and visible("Restoration  10") and visible("Balance  8"))
+local swift, ferocity, furor = assert(cell("Feral Swiftness")), assert(cell("Ferocity")), assert(cell("Furor"))
+assert(swift.glow:IsShown() and not ferocity.glow:IsShown(), "next talent is framed")
+equal(ferocity.rank.value, "5/5"); assert(not ferocity.now:IsShown())
+equal(furor.rank.value, "4/5"); equal(furor.now.value, "now 0")
+assert(visible("Gold frame: pick this next"))
+click("Restoration  10")
+assert(cell("Heart of the Wild") and not cell("Ferocity"), "tabs switch the tree")
+equal(cell("Naturalist").rank.value, "5/5")
+ns.showSection("Talents"); assert(cell("Heart of the Wild"), "the chosen tree stays open")
 equal(build.class,nil)
 assert(not ns.parseSimBuild("FCCSIM1;c=DEATHKNIGHT;t=05-5-5"))
 assert(not ns.parseSimBuild("FCCSIM1;c=MAGE;t=0000000000000000000000-5-5"))
@@ -214,6 +230,10 @@ fresh.gameBuild=ns.gameBuild(); assert(not ns.simBuildStale(fresh,2000))
 assert(ns.simBuildStale(fresh,1000+15*86400):find("15 days ago",1,true))
 FCCPersonalDB.simBuild=fresh; fresh.gameBuild="1.60.1.71000"
 ns.showSection("Talents"); assert(visible("Recommendation may be out of date"))
+FCCPersonalDB.simBuild=nil; ns.showSection("Talents")
+assert(visible("No talent plan yet") and visible("Your talents now"))
+equal(cell("Ferocity").rank.value, "5/5"); equal(cell("Furor").rank.value, "0/5"); assert(not cell("Furor").glow:IsShown())
+FCCPersonalDB.simBuild=fresh
 GetBuildInfo=realBuildInfo
 assert(loadfile(base .. "GearNames.lua"))("ForeverCommandCenter",ns)
 local bare=assert(ns.parseSimBuild("  050021-53200032123012125001-055\n"))
