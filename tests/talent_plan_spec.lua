@@ -131,6 +131,14 @@ events.scripts.OnEvent(events, "PLAYER_LEVEL_UP", 22)
 print = realPrint
 assert(lines[1] and lines[1]:find("Next talent: Furor 2/5", 1, true), lines[1])
 
+-- Talented (Legacy) gives points from level 5: announce then when the game reports unspent points.
+assert(ns.hasTalentPointsAt(10)); assert(not ns.hasTalentPointsAt(4)); assert(ns.hasTalentPointsAt(6))
+function UnitCharacterPoints() return 0 end
+assert(not ns.hasTalentPointsAt(6))
+function UnitCharacterPoints() return 1 end
+assert(ns.hasTalentPointsAt(6))
+UnitCharacterPoints = nil
+
 -- Combat: nothing is read; with snapshot rows they are used, without them nothing is guessed.
 function InCombatLockdown() return true end
 equal(ns.liveTalentRanks(druid), nil)

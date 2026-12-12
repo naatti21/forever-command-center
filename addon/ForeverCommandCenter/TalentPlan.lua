@@ -345,6 +345,15 @@ function ns.hookTalentFrame()
     if call(frame.IsVisible, frame) then ns.updateTalentHighlight(); startTicker() end
 end
 
+-- Points normally start at level 10; the Legacy perk Talented moves that down to level 5 at rank 5.
+-- Below 10 the game's unspent count decides when it can be read; otherwise level 5 is the earliest.
+function ns.hasTalentPointsAt(level)
+    if level >= 10 then return true end
+    if level < 5 then return false end
+    local unspent = plainNumber(call(_G.UnitCharacterPoints, "player")) or plainNumber(call(_G.GetUnspentTalentPoints))
+    return unspent == nil or unspent > 0
+end
+
 -- A chat line when a level brings a new point, so the plan is followed without opening anything.
 -- In combat the talents cannot be read, so the line waits for combat to end.
 local announceAfterCombat
@@ -370,7 +379,7 @@ if type(CreateFrame) == "function" then
             elseif event == "PLAYER_REGEN_ENABLED" then
                 if announceAfterCombat then ns.announceNextTalent() end
                 ns.updateTalentHighlight()
-            elseif event == "PLAYER_LEVEL_UP" and type(arg) == "number" and arg >= 10 then
+            elseif event == "PLAYER_LEVEL_UP" and type(arg) == "number" and ns.hasTalentPointsAt(arg) then
                 local after = type(C_Timer) == "table" and C_Timer.After
                 if type(after) == "function" then after(2, ns.announceNextTalent) else ns.announceNextTalent() end
             end

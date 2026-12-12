@@ -20,7 +20,8 @@ function talentPlanStore(cls) {
     if (row) {
         const key = identity(row);
         const live = () => state.profiles[key] ??= {items:{}, prices:{}, decisions:{}, role:"cat"};
-        return {get: () => state.profiles[key]?.talentPlans?.[cls],
+        // A plan saved on this device (before the first character or sync) shows until the profile has its own.
+        return {get: () => state.profiles[key]?.talentPlans?.[cls] ?? ui.talentPlans?.[cls],
             set: plan => {
                 const p = live(); p.talentPlans ??= {}; p.talentPlans[cls] = plan;
                 try { save(); } catch { ui.talentPlans ??= {}; ui.talentPlans[cls] = plan; persistUI(); }
