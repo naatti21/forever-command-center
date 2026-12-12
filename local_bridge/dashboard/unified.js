@@ -228,7 +228,7 @@ function equipmentPage() {
     }
     const inspector=element(center,"div","","doll-inspector");
     const weightsNow=activeWeights();
-    const upgrades=weightsNow&&gear?slotUpgrades(gear,weightsNow,row?.level??60):new Map();
+    const upgrades=weightsNow&&gear?slotUpgrades(gear,weightsNow,row?.level??60,row):new Map();
     let chosen;
     function inspect(worn,button,picked=true) {
         chosen?.setAttribute("aria-pressed","false");
@@ -1166,7 +1166,27 @@ function upgradeFor(id, weights, gear, suffixID) {
     return {gain: score - wornScore(replaced && {...replaced, enchantID: 0}, weights), score, replaced};
 }
 // Per slot, the researched item that would add the most points and that this character can wear now.
-function slotUpgrades(gear, weights, level) {
+// What a class may wear: game class ids (as in raw.classAllowlist) and the best armour type at a level.
+const CLASS_IDS = {WARRIOR:1,PALADIN:2,HUNTER:3,ROGUE:4,PRIEST:5,SHAMAN:7,MAGE:8,WARLOCK:9,DRUID:11};
+function maxArmorType(classFile, level) {
+    if (["MAGE","PRIEST","WARLOCK"].includes(classFile)) return 1;
+    if (["ROGUE","DRUID"].includes(classFile)) return 2;
+    if (["HUNTER","SHAMAN"].includes(classFile)) return level >= 40 ? 3 : 2;
+    if (["WARRIOR","PALADIN"].includes(classFile)) return level >= 40 ? 4 : 3;
+    return null;
+}
+function canWear(raw, row) {
+    const classId = CLASS_IDS[row?.classFile];
+    if (raw.classAllowlist?.length && (!classId || !raw.classAllowlist.includes(classId))) return false;
+    if (raw.armorType && [1,3,5,6,7,8,9,10].includes(raw.type)) {
+        const max = maxArmorType(row?.classFile, row?.level ?? 60);
+        if (max == null || raw.armorType > max) return false;
+    }
+    // Weapon proficiencies differ per class and are not modelled yet: only Druids get weapon suggestions.
+    if ([13,14].includes(raw.type) && row?.classFile !== "DRUID") return false;
+    return true;
+}
+function slotUpgrades(gear, weights, level, row = current()) {
     const worn = new Set(gear.map(e => e.itemID)), best = new Map();
     for (const card of pack.items) {
         const req = card.reqLvl ?? items.get(card.id)?.raw.reqLvl;
@@ -1174,7 +1194,7 @@ function slotUpgrades(gear, weights, level) {
         const raw = items.get(card.id)?.raw;
         const unique = Boolean(raw?.unique || card.unique || raw?.limitCategory || card.limitCategory);
         // A unique item already worn can't go in a second slot; a non-unique one (a second ring) can.
-        if (!raw || (unique && worn.has(card.id)) || (req == null ? level < 60 : req > level)) continue;
+        if (!raw || !canWear(raw, row) || (unique && worn.has(card.id)) || (req == null ? level < 60 : req > level)) continue;
         const score = statScore(itemStats(card.id), weights);
         for (const slot of slotsFor(card.id)) {
             const current = gear.find(e => e.slot === slot);

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased · Equipment and Item Library at a glance
+## 0.9.0 Equipment and Item Library at a glance — 2026-12-12
 
 - Item cards read like the in-game tooltip: name in quality colour, binding, slot and armour type, white stats, green enchant and equip effects, set name, required level (red if too high) and item level. Below it "How to get" lists each source once with a tag (Dungeon, Crafted, Quest…) and the materials, and "Your plan" sets the wishlist with one tap (Want, Working on it, Have it, Skip).
 - Equipment: with stat weights set, every slot shows its best researched upgrade you can wear now (↑ +points and the item), and the selected slot shows it on top of the item card.

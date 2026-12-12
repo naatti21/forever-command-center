@@ -127,6 +127,7 @@ async function until(check,label) {
         await js("location.hash='#equipment';true");await view("Idol of the Dream");
         assert(await js("document.querySelectorAll('.equipment-grid .doll-slot').length===19 && !!document.querySelector('.equipment-grid .item-icon')"));
         assert(await js("!!document.querySelector('.doll-inspector .item-tooltip') && document.querySelectorAll('.doll-inspector .segmented button').length===4"));
+        assert(await js(`[...slotUpgrades([], {w:{"3":1,"2":0.5}}, 60, {classFile:"MAGE",level:60}).values()].every(b=>{const r=items.get(b.id).raw;return !(r.armorType>1)&&!r.classAllowlist?.length;})`),"A Mage must not get leather or Druid-only upgrades");
         await js("location.hash='#talents';true");await view("Feral Combat");
         await view("Send to the addon");
         assert(await js("document.querySelectorAll('.tt-tree').length===3 && document.querySelectorAll('.tt-arrow').length>0"));

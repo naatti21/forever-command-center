@@ -1,5 +1,5 @@
 "use strict";
-const version="fcc-anywhere-0.8.0-e23ee1cd41a18fbf";
+const version="fcc-anywhere-0.9.0-85c194b73a7427df";
 const paths=["/","/connected","/connected.js","/connected.css","/simulation.js","/talent-plan.js","/talent-page.js","/talent-trees.json","/unified.js","/anywhere.js","/briefing-model.js","/legacy-model.js","/alts-model.js","/briefing.js",
     "/legacy-planner","/legacy-planner.css","/legacy-planner.js","/flb-export.js","/manifest.webmanifest","/fcc-192.png","/fcc-512.png","/research/manifest.json","/research/research-pack.json",
     "/research/mission-007/candidate.json","/research/legacy-dungeons.json","/research/legacy-tree.json","/item-icons.jpg","/item-icons.json","/gear-names.json"];
