@@ -49,7 +49,18 @@ function simCopy(parent, label, text) {
 
 function simUnit(metric) { return metric === "tps" ? "TPS" : "DPS"; }
 
-// Talent strings are Balance-Feral-Restoration rank digits in tree order.
+// Tank fights rank threat and also report damage taken.
+function simTank(job) { return job?.metric === "tps"; }
+
+// The talent trees of the class a job or preset belongs to (older results are all Druid).
+function simTrees(status, classFile) {
+    return status?.treesByClass?.[classFile || "DRUID"] ?? status?.trees;
+}
+
+// The key stat weights are stored under: the registry spec (Cat and Bear keep their old keys).
+function simWeightsKey(job) { return job?.specId || job?.spec; }
+
+// Talent strings are rank digits per tree in tree order, as in WoWSims (Druid: Balance-Feral-Restoration).
 function simDecode(trees, text) {
     const parts = String(text || "").split("-");
     return trees.map((tree, i) => tree.talents.map((_, j) => Number((parts[i] || "")[j] || 0)));
@@ -102,7 +113,7 @@ function simAddonPacket(trees, job, best) {
         "t=" + best.talents, "r=" + list.join(","), "th=" + th.join(","),
         ...(simEngineTag(job.engine) ? ["e=" + simEngineTag(job.engine)] : []),
         ...(job.finishedAt ? ["d=" + new Date(job.finishedAt * 1000).toISOString().slice(0, 10)] : []),
-        ...(simWeightsField(job.spec) ? ["w=" + simWeightsField(job.spec)] : [])].join(";");
+        ...(simWeightsField(simWeightsKey(job)) ? ["w=" + simWeightsField(simWeightsKey(job))] : [])].join(";");
 }
 
 // The character's stat weights for this role, as "index:weight,..." for the addon's Gear points.
@@ -136,7 +147,7 @@ function simAddonCta(parent, packet, what) {
 }
 
 function simAddonBlock(parent, status, job, best) {
-    simAddonCta(parent, simAddonPacket(status.trees, job, best), "The addon shows the build next to your learned talents (More → Talents), the start thresholds and, if you have stat weights, item points in Gear.");
+    simAddonCta(parent, simAddonPacket(simTrees(status, job.classFile), job, best), "The addon shows the build next to your learned talents (More → Talents), the start thresholds and, if you have stat weights, item points in Gear.");
 }
 
 function simEngineCard(parent, status) {
@@ -169,15 +180,32 @@ function simEngineCard(parent, status) {
     return status.engine.available;
 }
 
+// The preset a character starts on: their Druid role, else the first build of their class's first simulated spec.
+function simDefaultPreset(status, classFile, role) {
+    const reg = status.registry;
+    if (!reg) return role || "cat";
+    if (!classFile || classFile === "DRUID") return role === "bear" ? "bear" : "cat";
+    const order = ["ready", "upstream", "limited", "none"];
+    const specs = (reg.classes[classFile]?.specs || []).map(id => reg.specs[id]).filter(sp => sp.presets.length)
+        .sort((a, b) => order.indexOf(a.simulation) - order.indexOf(b.simulation));
+    return specs[0]?.presets[0] || "cat";
+}
+
 function simForm(parent, status, enabled) {
     const card = element(parent, "article", "", "settings-block");
     element(card, "h3", "2. What do you want to simulate?");
     const row = typeof current === "function" ? current() : null;
     const role = (row ? profile().role : ui.role) || "cat";
+    const reg = status.registry;
     const f = simState.form ??= {mode: "single", budget: "standard", iterations: 5000};
-    if (!f.context || !status.contexts.some(c => c.id === f.context)) f.context = status.contexts.find(c => c.spec === role)?.id;
+    if (f.character !== (row?.id ?? null)) { f.character = row?.id ?? null; f.preset = null; f.context = null; }
+    if (!f.preset || !status.defaults[f.preset]) f.preset = simDefaultPreset(status, row?.classFile, role);
+    const presetInfo = reg?.presets?.[f.preset] ?? {id: f.preset, classFile: "DRUID", spec: f.preset, label: f.preset};
+    const classFile = presetInfo.classFile;
+    const fights = status.contexts.filter(c => c.spec === f.preset);
+    if (!f.context || !fights.some(c => c.id === f.context)) f.context = fights[0]?.id;
     const ctx = status.contexts.find(c => c.id === f.context);
-    const spec = ctx?.spec || role;
+    const spec = ctx?.spec || f.preset;
     if (f.spec !== spec) { f.spec = spec; f.talents = status.defaults[spec].talents; f.compare = status.defaults[spec].talents; }
 
     const grid = element(card, "div", "", "sim-grid");
@@ -190,20 +218,32 @@ function simForm(parent, status, enabled) {
         if (help) element(box, "small", help, "muted");
         return input;
     };
+    if (reg) {
+        const classes = Object.entries(reg.classes).filter(([, c]) => c.specs.some(id => reg.specs[id].presets.length));
+        pick("Class", classes.map(([id, c]) => [id, c.name]), classFile, v => { f.preset = simDefaultPreset(status, v, v === "DRUID" ? role : null); },
+            row && row.classFile && row.classFile !== classFile ? `${row.name} is a ${reg.classes[row.classFile]?.name ?? row.classFile}.` : "");
+        const builds = classes.find(([id]) => id === classFile)[1].specs.flatMap(id => reg.specs[id].presets.map(p => [p, reg.presets[p].label, reg.specs[id]]));
+        const sp = reg.specs[presetInfo.spec];
+        pick("Spec and build", builds.map(([p, label]) => [p, label]), f.preset, v => { f.preset = v; },
+            sp?.simulation === "limited" ? "WoWSims models this spec with a thin preset. Treat results as a rough guide." :
+            f.preset === "cat" || f.preset === "bear" ? "FCC's researched Feral setup." : "The tested setup from WoWSims Forever: gear, talents, rotation, buffs.");
+    }
     pick("Goal", [["single", "Check one build"], ["compare", "Compare builds side by side"], ["optimize", "Find the best talents and start thresholds"], ["weights", "Stat weights for this gear"]],
         f.mode, v => { f.mode = v; if (v === "weights" && f.iterations < 5000) f.iterations = 20000; },
         {single: "Fast. One simulation of one talent build.", compare: "Ranks up to six builds on the same random seeds.", optimize: "Searches talents and APL thresholds together. Takes minutes.",
          weights: "How much each stat is worth on this gear and fight, ready for Pawn. Runs one simulation per stat."}[f.mode]);
-    pick("Fight", status.contexts.map(c => [c.id, c.label]), f.context, v => { f.context = v; }, "Cat fights rank DPS. Bear fights rank threat and keep damage taken in check.");
+    pick("Fight", fights.map(c => [c.id, c.label]), f.context, v => { f.context = v; },
+        simTank(ctx) ? "Tank fights rank threat and keep damage taken in check." : "DPS fights rank damage per second.");
     const equipment = row?.equipment ?? row?.lastKnownEquipment;
-    const gearOptions = [["reference", "Research reference gear"]];
-    const druid = row?.classFile === "DRUID";
-    if (druid && Array.isArray(equipment) && equipment.length) gearOptions.unshift(["observed", `${row.name}'s current gear`]);
+    const feral = spec === "cat" || spec === "bear";
+    const gearOptions = [["reference", feral ? "Research reference gear" : "Preset gear"]];
+    const sameClass = row?.classFile === classFile;
+    if (sameClass && Array.isArray(equipment) && equipment.length) gearOptions.unshift(["observed", `${row.name}'s current gear`]);
     if (!f.gearChosen || !gearOptions.some(([v]) => v === f.gear)) f.gear = gearOptions[0][0];
     pick("Gear", gearOptions, f.gear, v => { f.gear = v; f.gearChosen = true; },
         f.gear === "observed" ? "Read from the addon's last saved observation." :
-        row && !druid ? `${row.name} is not a Druid, so the research gear is used.` : "The gear used in Mission research.");
-    if (f.gear === "observed" && row?.level < 60) element(card, "p", `${row.name} is level ${row.level}. The simulator models a level 60 Druid with 51 talent points, so treat these numbers as a gear comparison, not as your current damage.`, "callout warn");
+        row && !sameClass ? `${row.name} plays another class, so the ${feral ? "research" : "preset"} gear is used.` : feral ? "The gear used in Mission research." : "The gear in the WoWSims preset.");
+    if (f.gear === "observed" && row?.level < 60) element(card, "p", `${row.name} is level ${row.level}. The simulator models a level 60 character with 51 talent points, so treat these numbers as a gear comparison, not as your current damage.`, "callout warn");
     if (f.mode === "weights") pick("Accuracy", [["5000", "Quick (5,000 per stat)"], ["20000", "Normal (20,000 per stat)"], ["50000", "Precise (50,000 per stat)"]],
         String([5000, 20000, 50000].includes(f.iterations) ? f.iterations : 20000), v => { f.iterations = Number(v); });
     if (f.mode === "single" && ![2000, 5000, 20000].includes(f.iterations)) f.iterations = 5000;
@@ -219,8 +259,9 @@ function simForm(parent, status, enabled) {
     input.value = f.mode === "compare" ? f.compare : f.talents;
     input.oninput = () => { if (f.mode === "compare") f.compare = input.value; else f.talents = input.value; };
     if (f.mode === "compare") input.rows = 4;
-    element(talentBox, "small", "Format: Balance-Feral-Restoration ranks, as in WoWSims, for example " + status.defaults[spec].talents, "muted");
-    const reset = element(card, "button", "Use the research build", "secondary");
+    const treeNames = (simTrees(status, classFile) || []).map(t => t.name).join("-");
+    element(talentBox, "small", `Format: ${treeNames || "tree"} ranks, as in WoWSims, for example ${status.defaults[spec].talents}`, "muted");
+    const reset = element(card, "button", feral ? "Use the research build" : "Use the preset build", "secondary");
     reset.type = "button";
     reset.onclick = () => { f.talents = status.defaults[spec].talents; f.compare = f.talents; simDraw(parent, status); };
 
@@ -269,7 +310,7 @@ function simResultCard(parent, job, heading, status) {
         for (const [name, value] of Object.entries(result.best.thresholds)) element(list, "li", `${name}: ${value}`);
         simCopy(best, "Copy talent string", result.best.talents);
         simShowInTalents(best, result.best.talents, job.contextLabel + " · best found", job.classFile);
-        const trees = status?.trees;
+        const trees = simTrees(status, job.classFile);
         if (trees && result.startingBuild) {
             const changes = simChanges(trees, result.best.talents, result.startingBuild.talents);
             element(best, "p", changes.length ? "Talent changes from the starting build: " + changes.map(c => `${c.delta > 0 ? "+" : ""}${c.delta} ${c.name} (${c.rank}/${c.max})`).join(", ")
@@ -280,7 +321,7 @@ function simResultCard(parent, job, heading, status) {
     }
     const table = element(card, "table", "", "sim-table");
     const head = element(element(table, "thead"), "tr");
-    for (const h of ["#", "Talents", unit, "vs best", ...(job.spec === "bear" ? ["DTPS"] : []), ""]) element(head, "th", h);
+    for (const h of ["#", "Talents", unit, "vs best", ...(simTank(job) ? ["DTPS"] : []), ""]) element(head, "th", h);
     const body = element(table, "tbody");
     (result.rows || []).forEach((r, i) => {
         const tr = element(body, "tr");
@@ -289,26 +330,28 @@ function simResultCard(parent, job, heading, status) {
         element(element(tr, "td"), "code", r.talents);
         element(tr, "td", `${simNumber.format(r.mean)} ± ${simNumber.format(r.meanCi95 ?? r.ci95)}`);
         element(tr, "td", i === 0 ? "best" : !r.diff ? "tie" : `${simNumber.format(r.diff)} ± ${simNumber.format(r.ci95)}`);
-        if (job.spec === "bear") element(tr, "td", r.dtps == null ? "–" : simNumber.format(r.dtps));
+        if (simTank(job)) element(tr, "td", r.dtps == null ? "–" : simNumber.format(r.dtps));
         const tools = element(tr, "td", "", "sim-row-tools");
         simCopy(tools, "Copy", r.talents);
         simShowInTalents(tools, r.talents, `${job.contextLabel} · #${i + 1}`, job.classFile);
     });
     element(card, "p", "± is the 95% interval. A difference smaller than its interval is a tie.", "fine-print");
-    if (status?.trees && result.rows?.length && !result.best) {
+    const jobTrees = simTrees(status, job.classFile);
+    if (jobTrees && result.rows?.length && !result.best) {
         simAddonBlock(card, status, job, result.rows[0]);
         const box = element(card, "details");
         element(box, "summary", "Show the talents of each build");
         const base = result.rows[0].talents;
         result.rows.forEach((r, i) => {
             element(box, "h4", `#${i + 1} ${r.talents}`);
-            simTalentTree(box, status.trees, r.talents, i ? base : null);
+            simTalentTree(box, jobTrees, r.talents, i ? base : null);
         });
     }
     if (result.missingThresholds?.length) element(card, "p", "This simulator version no longer has these APL thresholds, so they were skipped: " + result.missingThresholds.join(", "), "callout warn");
 }
 
-const SIM_STAT_INDEX = {strength: 0, agility: 1, stamina: 2, attackPower: 14, hit: 17, crit: 18, haste: 19, expertise: 21, defense: 22, dodge: 25, armor: 27, bonusArmor: 28};
+const SIM_STAT_INDEX = {strength: 0, agility: 1, stamina: 2, intellect: 3, healingPower: 4, spellDamage: 5, spellPen: 12, spirit: 13, attackPower: 14,
+    rangedAttackPower: 15, hit: 17, crit: 18, haste: 19, armorPen: 20, expertise: 21, defense: 22, block: 23, blockValue: 24, dodge: 25, parry: 26, armor: 27, bonusArmor: 28};
 
 // Stat weights feed the Equipment page and Item Library for the chosen character.
 function simUseWeights(card, job, result) {
@@ -320,9 +363,9 @@ function simUseWeights(card, job, result) {
         if (index != null && r.weight != null && Number.isFinite(r.weight)) w[String(index)] = Math.round(Math.max(-100, Math.min(100, r.weight)) * 1000) / 1000;
     }
     if (!Object.keys(w).length) return;
-    const p = profile(), saved = p.statWeights?.[job.spec];
+    const key = simWeightsKey(job), p = profile(), saved = p.statWeights?.[key];
     const entry = {w, at: job.finishedAt, label: `${job.contextLabel} · ${job.gear}`.slice(0, 120)};
-    const store = async () => { p.statWeights = {...(p.statWeights || {}), [job.spec]: entry}; await save(); };
+    const store = async () => { p.statWeights = {...(p.statWeights || {}), [key]: entry}; await save(); };
     const own = String(job.gear || "").endsWith("of " + row.name);
     if (saved?.at === job.finishedAt) { element(card, "p", `${row.name}'s Equipment page and Item Library use these weights.`, "callout ok"); return; }
     if (own && !(saved?.at > job.finishedAt)) {
@@ -336,7 +379,7 @@ function simUseWeights(card, job, result) {
 }
 
 function simWeightsResult(card, job, result) {
-    const unit = simUnit(job.metric), bear = job.spec === "bear";
+    const unit = simUnit(job.metric), bear = simTank(job);
     element(card, "p", `Build ${result.build?.talents ?? ""} · ${simNumber.format(result.base)} ${unit} at the start · ${simNumber.format(result.iterations)} iterations per stat`, "fine-print");
     const rows = [...(result.rows || [])].sort((a, b) => (b.weight ?? 0) - (a.weight ?? 0));
     const top = Math.max(...rows.map(r => r.weight ?? 0), 1);
@@ -353,8 +396,9 @@ function simWeightsResult(card, job, result) {
         element(tr, "td", `${r.perPoint.toFixed(3)} ± ${r.ci95.toFixed(3)}`);
         if (bear) element(tr, "td", r.survivalPerPoint == null ? "–" : `${r.survivalPerPoint.toFixed(3)} ± ${r.survivalCi95.toFixed(3)}`);
     }
-    element(card, "p", "Weight is the value of one point of the stat compared with one point of Agility. ± is the 95% interval: two stats closer than that are worth the same." +
-        (bear ? " For Bear, a negative damage-taken number is good: that stat makes you harder to kill." : ""), "fine-print");
+    const reference = (result.rows || []).find(r => r.key === (result.reference || "agility"))?.label ?? "Agility";
+    element(card, "p", `Weight is the value of one point of the stat compared with one point of ${reference}. ± is the 95% interval: two stats closer than that are worth the same.` +
+        (bear ? " For tanks, a negative damage-taken number is good: that stat makes you harder to kill." : ""), "fine-print");
     simUseWeights(card, job, result);
     const w = {};
     for (const r of result.rows || []) {
@@ -364,7 +408,7 @@ function simWeightsResult(card, job, result) {
     if (result.build?.talents && Object.keys(w).length) {
         simAddonCta(card, ["FCCSIM1", "ctx=" + (job.contextLabel || job.context).replace(/[,;:=]/g, " "), "m=" + unit + " " + simNumber.format(result.base).replace(/,/g, ""),
             "t=" + result.build.talents, ...(simEngineTag(job.engine) ? ["e=" + simEngineTag(job.engine)] : []),
-            ...(job.finishedAt ? ["d=" + new Date(job.finishedAt * 1000).toISOString().slice(0, 10)] : []), "w=" + simWeightsField(job.spec, w)].join(";"),
+            ...(job.finishedAt ? ["d=" + new Date(job.finishedAt * 1000).toISOString().slice(0, 10)] : []), "w=" + simWeightsField(simWeightsKey(job), w)].join(";"),
             "The Gear tab then shows points for every item with these weights.");
     }
     if (result.pawn) {

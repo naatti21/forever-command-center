@@ -42,16 +42,20 @@ function talentAddonPacket(cls, trees, ranks, label) {
     return ["FCCSIM1", "ctx=" + talentSafe(label || "Talent plan").slice(0, 80), "c=" + cls, "t=" + talentPlan.encode(ranks), "r=" + list.join(",")].join(";");
 }
 
-// Builds the desktop simulator already knows: its defaults and recent results (desktop only).
+// Builds the desktop simulator already knows for this class: its presets and recent results (desktop only).
 async function talentSimBuilds(cls) {
-    if (cls !== "DRUID" || location.protocol === "https:") return [];
+    if (location.protocol === "https:") return [];
     try {
         const response = await fetch("/api/v1/sim/status");
         if (!response.ok) return [];
         const status = await response.json();
+        const presets = status.registry?.presets ?? {};
         const out = [];
-        for (const [spec, d] of Object.entries(status.defaults || {})) if (d?.talents) out.push([`Simulator default · ${spec}`, d.talents]);
+        for (const [id, d] of Object.entries(status.defaults || {})) {
+            if (d?.talents && (presets[id]?.classFile ?? "DRUID") === cls) out.push([`Simulator preset · ${presets[id]?.label ?? id}`, d.talents]);
+        }
         for (const r of status.results || []) {
+            if ((r.classFile || "DRUID") !== cls) continue;
             const res = r.result || {};
             if (res.best?.talents) out.push([`${r.contextLabel} · best found`, res.best.talents]);
             (res.rows || []).slice(0, 6).forEach((row, i) => out.push([`${r.contextLabel} · #${i + 1} ${simUnit(r.metric)} ${simNumber.format(row.mean)}`, row.talents]));

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.0 Talent trees like the game, the next pick in game, and Legacy trees — 2026-12-12
+## 0.6.0 Talent trees for every class, the next pick in game, Legacy trees and research you can act on — 2026-12-12
 
 - Talents page: every class's three trees laid out like the game's talent window (rows, columns, points needed per row, prerequisite arrows, ranks). Your learned talents fill in from the addon. Edit a plan with +1/−1 or by clicking the tree, paste a talent string, or load a simulator result. The page lists the order to pick the remaining points, with levels, and flags a respec when your points sit where the plan has none. Works on the phone with one tree at a time.
 - Send to the addon: Copy for the addon, then /fcc sim in game. The game's talent window marks the next talent with a pulsing gold frame and a banner ("Next talent: Furor 2/5"), staged clicks included; each level up says the next pick in chat; More → Talents shows the order.
@@ -11,6 +11,10 @@
 - The challenge list has Unfinished / All / Complete filters, search, a progress bar per challenge and missing criteria first with the suggested level and the characters in range.
 - The Briefing's dungeon suggestions use the full dungeon catalog for every unfinished challenge.
 - Addon: the Legacy tab shows points per tree, progress (2/5) on every challenge, sorts by closest to done and lists missing criteria first with their level band and "In range now".
+- Research page redesigned: one bar per gear budget (best possible, within 95%, no T0.5, dungeon loot only…) with the simulated DPS/TPS and the gap to the best. Picking a bar shows that set as a gear grid with icons, quality colours and enchants, and a ✓ on every item you already wear.
+- New actions on the chosen set: Simulate with my gear (opens Simulation with the build filled in), Copy for the addon (/fcc sim) and Add missing items to the wishlist.
+- Idols show icons, the fight in plain words and a bar for the measured lead against the named rival idol instead of an item number. Findings are a compact list with an evidence tag (confirmed, screening, theory, review required). Data files and the FLB export moved under "Data files and exports".
+- Equipment shows the enchant name instead of "Enchant #id" when the catalogue knows it.
 
 ## 0.5.9 Where a character logged out — 2026-12-11
 

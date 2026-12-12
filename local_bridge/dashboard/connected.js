@@ -157,20 +157,6 @@ function bearMetrics(parent,m) {
     element(parent,"p",values.filter(([,v])=>typeof v==="number").map(([k,v])=>k+" "+fmt.format(v)).join(" · "));
     if (m.death_ci95) element(parent,"p","Simulated death probability "+fmt.format(m.death_probability*100)+" % · 95% interval "+m.death_ci95.map(x=>fmt.format(x*100)).join("–")+" %");
 }
-function relicCards(role, parent = view) {
-    element(parent,"h3","Idols · Mission 006");
-    element(parent,"p","Level 60 research contexts. Performance depends on gear, talents and encounter.");
-    for (const item of pack.items.filter(item=>item.finding?.role===role)) {
-        const card=element(parent,"article");
-        element(card,"h4",item.name+" · "+item.finding.context);
-        element(card,"p",item.uses[role]+" · "+pack.evidence[item.finding.evidence]);
-        const locations=item.routes.map(r=>[r.zone||r.zoneId,r.npc||r.npcName,r.name,r.spellId&&`Spell #${r.spellId}`].filter(Boolean).join(" · ")).filter(Boolean);
-        element(card,"p",locations.join(" / ")||"Acquisition source unknown");
-        for (const comparison of pack.relicComparisons.filter(r=>r.first===item.id && r.context===item.finding.context)) {
-            element(card,"p",`Δ ${fmt.format(comparison.delta)} ± ${fmt.format(comparison.ci95_half)} ${comparison.metric.toUpperCase()} versus item #${comparison.second}`);
-        }
-    }
-}
 function hybrid() {
     const key=Object.keys(paths.paths).find(k=>/mixed|hybrid/.test(k));
     return paths.paths[key] ?? [];

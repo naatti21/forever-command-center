@@ -302,13 +302,17 @@ local function quality(q)
     return 0.6, 0.6, 0.6
 end
 
--- Stat weights (Agility = 1) arrive with /fcc sim. Item stats come from the game, so random
+-- Stat weights (the spec's reference stat = 1) arrive with /fcc sim. Item stats come from the game, so random
 -- suffixes count; enchant stats come from the WoWSims database in GearNames.lua.
+-- Indices are the WoWSims proto Stat enum, as in local_bridge/simulation/weights.py.
 local STAT_INDEX = {ITEM_MOD_STRENGTH_SHORT=0, ITEM_MOD_AGILITY_SHORT=1, ITEM_MOD_STAMINA_SHORT=2, ITEM_MOD_INTELLECT_SHORT=3,
-    ITEM_MOD_SPIRIT_SHORT=13, ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_FERAL_ATTACK_POWER_SHORT=16,
+    ITEM_MOD_SPELL_HEALING_DONE_SHORT=4, ITEM_MOD_SPELL_DAMAGE_DONE_SHORT=5, ITEM_MOD_SPELL_POWER_SHORT=5,
+    ITEM_MOD_SPELL_PENETRATION_SHORT=12, ITEM_MOD_SPIRIT_SHORT=13, ITEM_MOD_ATTACK_POWER_SHORT=14,
+    ITEM_MOD_RANGED_ATTACK_POWER_SHORT=15, ITEM_MOD_FERAL_ATTACK_POWER_SHORT=16,
     ITEM_MOD_HIT_RATING_SHORT=17, ITEM_MOD_CRIT_RATING_SHORT=18, ITEM_MOD_HASTE_RATING_SHORT=19,
-    ITEM_MOD_EXPERTISE_RATING_SHORT=21, ITEM_MOD_DEFENSE_SKILL_RATING_SHORT=22, ITEM_MOD_DODGE_RATING_SHORT=25,
-    RESISTANCE0_NAME=27}
+    ITEM_MOD_ARMOR_PENETRATION_RATING_SHORT=20, ITEM_MOD_EXPERTISE_RATING_SHORT=21, ITEM_MOD_DEFENSE_SKILL_RATING_SHORT=22,
+    ITEM_MOD_BLOCK_RATING_SHORT=23, ITEM_MOD_BLOCK_VALUE_SHORT=24, ITEM_MOD_DODGE_RATING_SHORT=25,
+    ITEM_MOD_PARRY_RATING_SHORT=26, RESISTANCE0_NAME=27}
 local function itemStatsOf(link)
     local get = (C_Item and C_Item.GetItemStats) or GetItemStats
     if type(get) ~= "function" or type(link) ~= "string" then return end

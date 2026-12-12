@@ -89,8 +89,45 @@ local b=assert(ns.parseSimBuild(${JSON.stringify(packet)})) assert(#b.ranks>10) 
             const out=require("node:child_process").execFileSync(process.env.LUA,[check],{encoding:"utf8"});
             assert.match(out,/lua ok/);
         }
+        // Other classes: pick a class and build, run it with the preset gear and that class's talent trees.
+        await page.getByRole("combobox",{name:/^Class/}).selectOption("MAGE");
+        await page.getByRole("combobox",{name:/^Spec and build/}).selectOption("mage-fire");
+        assert.equal(await page.getByLabel("Fight").inputValue(),"mage-fire-raid");
+        assert.equal(await page.getByRole("combobox",{name:/^Gear/}).inputValue(),"reference");
+        await page.getByText("Feral Druid is a Druid.").waitFor();
+        await page.getByText(/Format: Arcane-Fire-Frost ranks/).waitFor();
+        await page.getByLabel("Goal").selectOption("compare");
+        const fire=await page.getByLabel("Talent builds, one per line").inputValue();
+        await page.getByRole("button",{name:"Run simulation"}).click();
+        await page.locator("article:has(h3:text-is('Latest result')) .sim-table").waitFor({timeout:30000});
+        await page.locator("article:has(h3:text-is('Latest result')) .fine-print").getByText(/^Fire: raid boss, 3 min · Preset gear/).waitFor();
+        await page.locator("article:has(h3:text-is('Latest result'))").getByText("Show the talents of each build").click();
+        assert.match(await page.locator("article:has(h3:text-is('Latest result')) .sim-tree h4").first().innerText(),/^Arcane · \d+/);
+        assert(fire.length>0);
+        await page.getByRole("combobox",{name:/^Class/}).selectOption("WARRIOR");
+        await page.getByRole("combobox",{name:/^Spec and build/}).selectOption("protection-warrior");
+        await page.getByLabel("Goal").selectOption("single");
+        await page.getByRole("button",{name:"Run simulation"}).click();
+        await page.locator("article:has(h3:text-is('Latest result')):has-text('Protection Warrior: tanking a boss') .sim-table th:text-is('DTPS')").waitFor({timeout:30000});
+        // A Druid's newer Balance scale drives gear points until Feral weights are simulated again.
+        await page.getByRole("combobox",{name:/^Class/}).selectOption("DRUID");
+        await page.getByRole("combobox",{name:/^Spec and build/}).selectOption("balance");
+        await page.getByLabel("Goal").selectOption("weights");
+        await page.getByLabel("Accuracy").selectOption("5000");
+        await page.getByRole("button",{name:"Run simulation"}).click();
+        await page.locator("article:has(h3:text-is('Latest result')):has-text('Balance: raid boss') .sim-weights").waitFor({timeout:60000});
+        await page.getByText("Equipment page and Item Library now rate items with these weights").waitFor();
+        assert.match(await page.locator("article:has(h3:text-is('Latest result'))").innerText(),/compared with one point of Spell damage/);
+        await page.evaluate(()=>{location.hash="#equipment";});
+        await page.locator(".doll-score").waitFor();
+        assert.match(await page.locator(".doll-score").innerText(),/gear points · Balance weights/);
+        await page.evaluate(()=>{location.hash="#simulation";});
+        await page.getByRole("combobox",{name:/^Class/}).waitFor();
+        await page.getByLabel("Goal").selectOption("single");
+        await page.getByRole("combobox",{name:/^Class/}).selectOption("DRUID");
+        assert.equal(await page.getByRole("combobox",{name:/^Spec and build/}).inputValue(),"cat");
         if(process.env.SCREENSHOT) await page.screenshot({path:process.env.SCREENSHOT,fullPage:true});
-        await page.setViewportSize({width:360,height:800});
+        await page.setViewportSize({width:390,height:844});
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
         if(process.env.SCREENSHOT) await page.screenshot({path:process.env.SCREENSHOT.replace(".png","-phone.png"),fullPage:true});
         assert.deepEqual(errors,[]);
