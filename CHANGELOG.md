@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased · Legacy trees and challenges
+
+- The Legacy page shows the three Legacy trees (Adventure, Professions, Resourcefulness) as trees: ranks as pips, the 5 and 10 point gates, prerequisite lines, and which perks can take a point now. Tap a perk for its effect and exactly what it still needs. Tree rules live in `research/legacy-tree.json` and are checked against the planner's rules.
+- Challenges at a glance: points spent and free, challenges complete and points still to earn, a "Next up" list of missing dungeons that someone on the roster can run now (every challenge, not only Novice Spelunker), and the challenges closest to done with what is missing.
+- The challenge list has Unfinished / All / Complete filters, search, a progress bar per challenge and missing criteria first with the suggested level and the characters in range.
+- The Briefing's dungeon suggestions use the full dungeon catalog for every unfinished challenge.
+- Addon: the Legacy tab shows points per tree, progress (2/5) on every challenge, sorts by closest to done and lists missing criteria first with their level band and "In range now".
+
 ## 0.5.9 Where a character logged out — 2026-12-11
 
 - Each character shows where it was last seen: in a rest area (an inn, a city or a sleeping bag), where rested keeps growing while offline (marked ↑ in the list, with hours to full), or outside one, where rested stays as it was. Outside a rest area the app no longer assumes any growth, so the number is exact instead of a lower bound.

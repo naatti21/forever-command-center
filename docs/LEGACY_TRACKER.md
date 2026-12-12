@@ -11,6 +11,15 @@ planned alts. The dungeon ranges are planning suggestions, not rules for
 earning criterion credit. A confirmed missing criterion uses the same level-band
 and ruleset checks for the main and all alts, with no character-specific exceptions.
 
+## Legacy trees
+
+The page draws the three trees from `research/legacy-tree.json` (perks, max ranks, 5/10 point gates, prerequisites
+and FCC's layout). `tests/test_legacy_tree.py` fails if it drifts from `local_bridge/legacy_optimizer.py`. Committed
+ranks come from the addon; a perk is matched by spell id first, then by name, and a perk FCC does not know is
+listed under the trees and still counts toward its tree's gate. States: can take a point (requirements met and a
+free point), partly ranked, maxed, locked (with the reasons), and requirements met when no point is free or the
+budget is unknown. The pure rules are in `local_bridge/dashboard/legacy-model.js` (`tests/test_legacy_model.cjs`).
+
 ## Dungeon suggestions
 
 Suggestions cover every unfinished challenge, not only Novice Spelunker. A criterion is suggested
