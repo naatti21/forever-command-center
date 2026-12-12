@@ -145,6 +145,13 @@ async function until(check,label) {
         assert(await js(`!slotUpgradesAll([{slot:16,itemID:1721},{slot:17,itemID:15931}], {w:{"0":1,"2":1,"3":1}}, {classFile:"DRUID",level:60}).has(18420)`),"A two-hander must also count the off-hand it replaces");
         await js("location.hash='#session';true");await view("Character Briefing");
         assert(await js("document.querySelectorAll('.brief-next .brief-next-card').length>=2"),"Briefing Up next cards missing");
+        await js("location.hash='#patch';true");await view("What the latest research changed");
+        assert(await js("!!document.querySelector('.patch-hero .patch-tile') && document.querySelectorAll('.patch-list li .chip').length>3 && document.querySelectorAll('.patch-decision').length>3"),"Patch Intelligence layout missing");
+        await js("location.hash='#settings';true");await view("Rested XP estimate");
+        assert(await js("document.querySelectorAll('.settings-card .form-grid input').length===3 && !!document.querySelector('.settings-card #sync-now')"),"Settings cards missing");
+        await js("location.hash='#exchange';true");await view("Ask an agent");
+        await js(`Array.from(document.querySelectorAll('button')).find(b=>b.textContent==="Agent Exchange JSON").click();true`);
+        await until(()=>js("document.querySelector('.exchange-output textarea').value.includes('AgentExchangePackage')"),"Agent Exchange package not shown");
         await js("location.hash='#items';true");await view("Item Library");
         await until(()=>js("document.querySelectorAll('.lib-grid .lib-card').length>0 && document.querySelectorAll('.lib-quick .chip-button').length>5"),"Item Library grid missing");
         await js(`Array.from(document.querySelectorAll('.lib-quick .chip-button')).find(e=>e.textContent==="Trinket").click();true`);

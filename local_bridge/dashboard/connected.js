@@ -191,39 +191,20 @@ function recommendations() {
 }
 async function integration() {
     const row=current(), prefs=profile();
-    const text=element(view,"textarea");
+    const card=(parent,title,intro)=>{const c=element(parent,"article","","settings-card");element(c,"h3",title);if(intro)element(c,"p",intro,"fine-print");return c;};
+    // The package box: every button below fills it; copy or download from here.
+    const out=card(view,"Package","Pick what to build below. The result appears here to copy, download or edit before importing.");
+    out.classList.add("exchange-output");
+    const text=element(out,"textarea");
     text.setAttribute("aria-label","Exchange package");
-    const display = (value) => { text.value=typeof value==="string"?value:JSON.stringify(value,null,2); };
-    const controls=element(view,"div");controls.className="controls";
-    action(controls,"Advisor package",()=>display(advisorPacket(row,recommendations())));
+    text.placeholder="Nothing built yet.";
+    const display = (value) => { text.value=typeof value==="string"?value:JSON.stringify(value,null,2); out.scrollIntoView?.({block:"nearest",behavior:"smooth"}); };
+    const controls=element(out,"div","","controls action-row");
     action(controls,"Copy",()=>navigator.clipboard.writeText(text.value));
-    action(controls,"Download text",()=>download("fcc-exchange.txt",text.value));
-    if(row) {
-        const role=select(view,"Role priority",[["cat","Cat"],["bear","Bear"]],v=>{prefs.role=v;save();});
-        role.value=prefs.role;
-        const material=element(element(view,"label","Item ID or material"),"input");
-        const price=element(element(view,"label","Manual price, copper"),"input"); price.type="number";price.min="0";
-        action(view,"Save price",()=>{
-            const key=material.value.trim(), value=Number(price.value);
-            if(!key||key.length>100||!price.value||!Number.isSafeInteger(value)||value<0) throw new Error("Enter a name and a whole number.");
-            prefs.prices={...prefs.prices,[key]:value};save();display(prefs.prices);
-        });
-        action(view,"Export Personal Plan JSON",()=>display(personalPlan(row,prefs)));
-        action(view,"Import Personal Plan",()=>{
-            const plan=validatePersonalPlan(parseImport(text.value),row);
-            const mapped={target:"Target",owned:"Owned",ignored:"Skip"};
-            for (const [id,mark] of Object.entries(plan.items)) prefs.items[id]=mapped[mark];
-            prefs.role=plan.role; role.value=prefs.role;
-            save(); display(plan);
-        });
-        action(view,"Addon targets package",()=>{
-            const marks={target:"t",owned:"o",ignored:"i"};
-            const entries=Object.entries(personalPlan(row,prefs).items);
-            if (!entries.length) throw new Error("Mark at least one target first.");
-            display("FCCPLAN1:"+entries.map(([id,mark])=>`${id}=${marks[mark]}`).join(","));
-        });
-    }
-    const question=element(element(view,"label","Question for the agent"),"textarea");
+    action(controls,"Download text",()=>download("fcc-exchange.txt",text.value)).className="secondary";
+    const grid=element(view,"div","","settings-grid");
+    const ask=card(grid,"Ask an agent","Build a package with this character, gear, goals and research to paste into ChatGPT, Claude or another agent. Paste its AgentAnalysis reply into the box above and import it.");
+    const question=element(element(ask,"label","Question for the agent"),"textarea");
     const packet=()=>({schemaVersion:1,kind:"AgentExchangePackage",characterId:row?.id??null,
         timestamp:new Date().toISOString(),gameBuild:row?.gameBuild??null,researchVersion:packLabel(),
         engineCommit:pack.manifest.engineCommit,referenceEngineCommit:manifest.engineCommit,source:"FCC Connected",dataFreshness:observation(row),
@@ -233,33 +214,68 @@ async function integration() {
             bearStatus:"historical_missions_005_006",relics:pack.relicComparisons,relicStatus:{cat:"tested_contexts",bear:"historical_mission_006"}},
         patchStatus:obsolete(row)?"build_mismatch":row?.gameBuild?"matching_build":"unknown",
         researchGaps:["Person-specific simulation pending","Bag and bank observations unavailable"],question:question.value.slice(0,2000)});
-    action(view,"Agent Exchange JSON",()=>display(packet()));
-    action(view,"Download Agent Exchange JSON",()=>download("fcc-agent-exchange.json",JSON.stringify(packet(),null,2)));
-    action(view,"Readable summary",()=>display([row?.name??"Unknown character",row?"Level "+row.level:"",
+    const askButtons=element(ask,"div","","action-row");
+    action(askButtons,"Agent Exchange JSON",()=>display(packet()));
+    action(askButtons,"Readable summary",()=>display([row?.name??"Unknown character",row?"Level "+row.level:"",
         "Build "+(row?.gameBuild??"unknown"),"Research "+manifest.researchVersion,
-        ...recommendations().map(r=>r.label+" · "+r.reason),question.value].join("\n")));
-    action(view,"SimulationRequest",()=>display({schemaVersion:1,kind:"SimulationRequest",status:"input_review_required",
+        ...recommendations().map(r=>r.label+" · "+r.reason),question.value].join("\n"))).className="secondary";
+    action(askButtons,"Advisor package",()=>display(advisorPacket(row,recommendations()))).className="secondary";
+    action(askButtons,"SimulationRequest",()=>display({schemaVersion:1,kind:"SimulationRequest",status:"input_review_required",
         characterId:row?.id??null,gameBuild:row?.gameBuild??null,engineCommit:manifest.engineCommit,
         source:"player_snapshot",researchVersion:manifest.researchVersion,timestamp:new Date().toISOString(),
         snapshot:row??null,role:prefs.role,referenceRun:gearing(prefs.role,research[prefs.role].reference_id)?.holdout.run,
-        missingInputs:["verified talents and active spec","variant/enchant normalization","encounter, buffs and APL"]}));
-    action(view,"Import agent analysis",()=>{
+        missingInputs:["verified talents and active spec","variant/enchant normalization","encounter, buffs and APL"]})).className="secondary";
+    action(askButtons,"Download Agent Exchange JSON",()=>download("fcc-agent-exchange.json",JSON.stringify(packet(),null,2))).className="secondary";
+    action(askButtons,"Import agent analysis",()=>{
         const value=parseImport(text.value);
         if(!row||value.kind!=="AgentAnalysis"||value.characterId!==row.id||typeof value.analysis!=="string"||
             !value.analysis.trim()||value.analysis.length>5000) throw new Error("AgentAnalysis does not match the character or schema.");
         prefs.agentAnalysis={analysis:value.analysis,confidence:"Estimate",receivedAt:new Date().toISOString()};
         save(); display(prefs.agentAnalysis);
-    });
-    if(prefs.agentAnalysis) details(view,"Saved agent analysis · Estimate",prefs.agentAnalysis);
-    action(view,"Download backup",()=>download("fcc-backup.json",JSON.stringify(state,null,2)));
-    action(view,"Import backup without overwriting",async()=>{
+    }).className="secondary";
+    if(prefs.agentAnalysis) details(ask,"Saved agent analysis · Estimate",prefs.agentAnalysis);
+    if(row) {
+        const plan=card(grid,"Wishlist and addon targets","Move this character's wishlist between devices or tools, or send it to the in-game addon (Targets → Import Personal Plan).");
+        const role=select(plan,"Role priority",[["cat","Cat"],["bear","Bear"]],v=>{prefs.role=v;save();});
+        role.value=prefs.role;
+        const planButtons=element(plan,"div","","action-row");
+        action(planButtons,"Addon targets package",()=>{
+            const marks={target:"t",owned:"o",ignored:"i"};
+            const entries=Object.entries(personalPlan(row,prefs).items);
+            if (!entries.length) throw new Error("Mark at least one target first.");
+            display("FCCPLAN1:"+entries.map(([id,mark])=>`${id}=${marks[mark]}`).join(","));
+        });
+        action(planButtons,"Export Personal Plan JSON",()=>display(personalPlan(row,prefs))).className="secondary";
+        action(planButtons,"Import Personal Plan",()=>{
+            const plan=validatePersonalPlan(parseImport(text.value),row);
+            const mapped={target:"Target",owned:"Owned",ignored:"Skip"};
+            for (const [id,mark] of Object.entries(plan.items)) prefs.items[id]=mapped[mark];
+            prefs.role=plan.role; role.value=prefs.role;
+            save(); display(plan);
+        }).className="secondary";
+        const prices=card(grid,"Material prices","Your own auction house prices, used when comparing crafted items.");
+        const form=element(prices,"div","","form-grid");
+        const material=element(element(form,"label","Item ID or material"),"input");
+        const price=element(element(form,"label","Manual price, copper"),"input"); price.type="number";price.min="0";
+        action(prices,"Save price",()=>{
+            const key=material.value.trim(), value=Number(price.value);
+            if(!key||key.length>100||!price.value||!Number.isSafeInteger(value)||value<0) throw new Error("Enter a name and a whole number.");
+            prefs.prices={...prefs.prices,[key]:value};save();display(prefs.prices);
+        }).className="secondary";
+    }
+    const backup=card(grid,"Backup","Everything FCC stores for you: goals, wishlists and history. Importing adds missing data and never overwrites.");
+    const backupButtons=element(backup,"div","","action-row");
+    action(backupButtons,"Download backup",()=>download("fcc-backup.json",JSON.stringify(state,null,2)));
+    action(backupButtons,"Import backup without overwriting",async()=>{
         const restored=validateBackup(parseImport(text.value));
         await anywhere.api("migrate-browser",{profiles:restored.profiles,history:[]});
         await anywhere.sync(); await render();
-    });
+    }).className="secondary";
     const formats=await get("/research/mission-004/export-samples.json");
+    const more=element(view,"details","","exchange-formats");
+    element(more,"summary","Export formats for other tools");
     for(const [key,label] of [["talent_paths","Leveling Codex and WoWSims"],["stat_weights","Sharpie Pawn · pre-BiS Cat"],["gear","Sharpie Laboratory"]])
-        details(view,label,formats[key]);
+        details(more,label,formats[key]);
 }
 
 function personalPlan(row,prefs) {
