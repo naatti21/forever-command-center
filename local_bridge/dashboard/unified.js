@@ -205,6 +205,8 @@ function equipmentPage() {
             element(c,"span","","item-icon doll-placeholder").setAttribute("aria-hidden","true");
             const text=element(c,"div","","doll-text");
             element(text,"h3",slot);element(text,"p",gear?"Empty":"Unknown");
+            const best=upgrades.get(slotID);
+            if(best) { const up=linkTo(text,"↑ "+pointsText(best.gain)+" · "+itemTitle(best.id),"items/"+best.id); up.className="doll-upgrade"; up.title="Best researched item you can wear now in this empty slot"; c.classList.add("doll-has-upgrade"); }
             continue;
         }
         const suffix=worn.suffixID?gearNames?.suffixes?.[worn.suffixID]:null;
@@ -272,7 +274,9 @@ function acquisitionRoutes(raw, card) {
         const source = Object.values(route.source ?? {})[0];
         const profession = source?.profession != null ? catalogue.profession?.[source.profession] : null;
         const text = [route.zone_name, route.npc_name, typeof source === "object" ? (source.name ?? source.otherName) : "", profession].filter(Boolean).join(" · ");
-        if (![...lines.values()].some(l => l.kind === route.category && (!text || l.text.includes(text) || text.includes(l.text)))) add(route.category, text);
+        const same = [...lines.values()].find(l => l.kind === route.category && (!text || l.text.includes(text) || text.includes(l.text)));
+        if (!same) add(route.category, text);
+        else if (text.length > same.text.length) same.text = text; // keep the richer description, e.g. "Razorfen Kraul · Trash"
     }
     return [...lines.values()];
 }
@@ -1130,7 +1134,9 @@ function upgradeFor(id, weights, gear, suffixID) {
 function slotUpgrades(gear, weights, level) {
     const worn = new Set(gear.map(e => e.itemID)), best = new Map();
     for (const card of pack.items) {
-        if (worn.has(card.id) || (card.reqLvl ?? items.get(card.id)?.raw.reqLvl ?? 1) > level || !items.get(card.id)) continue;
+        const req = card.reqLvl ?? items.get(card.id)?.raw.reqLvl;
+        // Unknown requirement: only safe to call "wearable now" at the level cap.
+        if (worn.has(card.id) || !items.get(card.id) || (req == null ? level < 60 : req > level)) continue;
         const score = statScore(itemStats(card.id), weights);
         for (const slot of slotsFor(card.id)) {
             const current = gear.find(e => e.slot === slot);

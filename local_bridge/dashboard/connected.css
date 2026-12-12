@@ -352,3 +352,4 @@ button:disabled{opacity:.55;cursor:default}
   .chip-button{min-height:36px}
   .segmented button{min-height:40px}
 }
+.equipment-grid article.doll-empty.doll-has-upgrade{opacity:1}.equipment-grid article.doll-has-upgrade .doll-upgrade{color:#82d85d}
