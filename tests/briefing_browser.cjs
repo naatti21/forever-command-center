@@ -126,10 +126,15 @@ async function until(check,label) {
         await send("Emulation.setDeviceMetricsOverride",{width:1280,height:800,deviceScaleFactor:1,mobile:false});
         await js("location.hash='#equipment';true");await view("Idol of the Dream");
         assert(await js("document.querySelectorAll('.equipment-grid .doll-slot').length===19 && !!document.querySelector('.equipment-grid .item-icon')"));
+        assert(await js("!!document.querySelector('.doll-inspector .item-tooltip') && document.querySelectorAll('.doll-inspector .segmented button').length===4"));
         await js("location.hash='#talents';true");await view("Feral Combat");
         await js("Array.from(document.querySelectorAll('.talent-tier button')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
         await view("encounter and legal talent swaps");
         await js("location.hash='#items';true");await view("Item Library");
+        await until(()=>js("document.querySelectorAll('.lib-grid .lib-card').length>0 && document.querySelectorAll('.lib-quick .chip-button').length>5"),"Item Library grid missing");
+        await js(`Array.from(document.querySelectorAll('.lib-quick .chip-button')).find(e=>e.textContent==="Trinket").click();true`);
+        assert(await js("Array.from(document.querySelectorAll('.lib-card small')).every(e=>e.textContent.startsWith('Trinket'))"));
+        await js(`Array.from(document.querySelectorAll('.lib-quick .chip-button')).find(e=>e.textContent==="All slots").click();true`);
         await js("location.hash='#research';true");await view("Best Cat setup by gear budget");
         assert(await js("document.querySelectorAll('.budget-row').length>=3 && !!document.querySelector('.research-gear .item-icon') && !/item #\\d/.test(document.querySelector('#view').innerText)"));
         await js(`Array.from(document.querySelectorAll('#view summary')).find(e=>e.textContent==="Data files and exports").click();true`);

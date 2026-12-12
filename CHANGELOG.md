@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Equipment and Item Library at a glance
+
+- Item cards read like the in-game tooltip: name in quality colour, binding, slot and armour type, white stats, green enchant and equip effects, set name, required level (red if too high) and item level. Below it "How to get" lists each source once with a tag (Dungeon, Crafted, Quest…) and the materials, and "Your plan" sets the wishlist with one tap (Want, Working on it, Have it, Skip).
+- Equipment: with stat weights set, every slot shows its best researched upgrade you can wear now (↑ +points and the item), and the selected slot shows it on top of the item card.
+- Item Library: quick slot and availability chips, a card grid with icons, slot, level and source, your wishlist marks and upgrade points, and "Show more" instead of a hard limit of 60.
+
 ## Unreleased · Research you can act on
 
 - Research page redesigned: one bar per gear budget (best possible, within 95%, no T0.5, dungeon loot only…) with the simulated DPS/TPS and the gap to the best. Picking a bar shows that set as a gear grid with icons, quality colours and enchants, and a ✓ on every item you already wear.

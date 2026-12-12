@@ -316,3 +316,39 @@ button:disabled{opacity:.55;cursor:default}
   .legacy-tile small { font-size:.7rem; line-height:1.2; }
   .legacy-challenge summary { grid-template-columns:1fr; }
 }
+/* Item card: game tooltip first, then how to get and your plan */
+.item-card{display:grid;gap:.7rem}
+.item-tooltip{border:1px solid #3d4b5e;border-radius:6px;background:linear-gradient(180deg,rgba(8,12,22,.92),rgba(12,18,30,.92));padding:.7rem .85rem;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.item-tooltip.q-2{border-color:rgba(30,255,0,.35)}.item-tooltip.q-3{border-color:rgba(0,112,221,.55)}.item-tooltip.q-4{border-color:rgba(163,53,238,.55)}.item-tooltip.q-5{border-color:rgba(255,128,0,.55)}
+.item-tooltip .item-label{margin-bottom:.35rem}
+.tip-line{margin:.05rem 0;color:var(--text);font-size:.92rem}
+.tip-split{display:flex;justify-content:space-between;gap:1rem}
+.tip-green{color:#3cdc3c}.tip-set{color:#ffd100}.tip-ilvl{color:#ffd100;font-size:.84rem}
+.tip-line.loss{color:#ff6b5b}
+.item-how h4,.item-plan h4{margin:0 0 .35rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.route-list{list-style:none;padding:0;margin:0 0 .3rem;display:grid;gap:.3rem}
+.route-list li{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.segmented{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.45rem}
+.segmented button{padding:.3rem .65rem;font-size:.86rem}
+.segmented button[aria-pressed=true]{background:rgba(214,170,90,.14)}
+.upgrade-callout{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;padding:.55rem .7rem;margin-bottom:.6rem;border:1px solid rgba(130,216,93,.45);border-radius:6px;background:rgba(130,216,93,.07)}
+.upgrade-callout .slot-name{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);flex-basis:100%}
+.doll-upgrade{display:block;color:#82d85d;font-size:.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+/* Item Library */
+.lib-search{display:grid;max-width:32rem;margin-bottom:.6rem}
+.lib-quick{display:grid;gap:.35rem;margin-bottom:.4rem}
+.chip-row{display:flex;gap:.3rem;overflow-x:auto;padding-bottom:.15rem;scrollbar-width:thin}
+.chip-button{flex:none;padding:.2rem .7rem;border-radius:999px;font-size:.82rem;min-height:0;background:rgba(0,0,0,.15)}
+.chip-button[aria-pressed=true]{background:rgba(214,170,90,.14)}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.4rem;margin:.4rem 0 .8rem}
+.lib-card{display:flex;align-items:center;gap:.6rem;min-height:3.4rem;padding:.35rem .55rem;border:1px solid var(--border);border-radius:6px;background:rgba(0,0,0,.18);text-decoration:none;color:var(--text)}
+.lib-card:hover{border-color:#786445;background:rgba(214,170,90,.08)}
+.lib-card .doll-text{flex:1;min-width:0}
+.lib-card small{display:block;font-size:.76rem}
+.lib-marks{display:flex;flex-direction:column;align-items:flex-end;gap:.2rem;flex:none}
+.lib-marks .upgrade-chip{margin-left:0}
+@media(max-width:850px){
+  .lib-grid{grid-template-columns:minmax(0,1fr)}
+  .chip-button{min-height:36px}
+  .segmented button{min-height:40px}
+}

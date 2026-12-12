@@ -176,12 +176,21 @@ function equipmentPage() {
         }
     }
     const inspector=element(center,"div","","doll-inspector");
+    const weightsNow=activeWeights();
+    const upgrades=weightsNow&&gear?slotUpgrades(gear,weightsNow,row?.level??60):new Map();
     let chosen;
     function inspect(worn,button,picked=true) {
         chosen?.setAttribute("aria-pressed","false");
         chosen=button;
         chosen.setAttribute("aria-pressed","true");
         inspector.replaceChildren();
+        const best=upgrades.get(worn.slot);
+        if(best) {
+            const box=element(inspector,"div","","upgrade-callout");
+            element(box,"span","Best researched upgrade","slot-name");
+            itemChip(box,best.id);
+            element(box,"strong",pointsText(best.gain)+" points","gain");
+        }
         acquisition(inspector,worn.itemID,{observed:worn});
         if(picked&&matchMedia("(max-width:850px)").matches) inspector.scrollIntoView({behavior:"smooth",block:"start"});
     }
@@ -212,6 +221,8 @@ function equipmentPage() {
         if(worn.enchantID) element(text,"small",gearNames?.enchants?.[worn.enchantID]??catalogue.enchants.find(e=>e.effectId===worn.enchantID)?.name??"Enchanted","doll-enchant").title="Enchant "+worn.enchantID;
         const weights=activeWeights();
         if(weights) element(button,"span",wornScore(worn,weights).toFixed(1),"doll-points").title="Points with your stat weights (1 = one Agility)";
+        const best=upgrades.get(slotID);
+        if(best) { const up=element(text,"small","↑ "+pointsText(best.gain)+" · "+itemTitle(best.id),"doll-upgrade"); up.title="Best researched upgrade you can wear now"; }
         if(!chosen) inspect(worn,button,false);
     }
     const p=profile(), saved=element(view,"details");
@@ -239,24 +250,67 @@ function equipmentPage() {
     if(target) compareCard(saved,p.role==="cat"?"Cat reference target":"Historical Bear reference · Missions 005–006",p.role,target);
     if(p.role==="bear") linkTo(saved,"Latest Bear simulations","research");
 }
+// ---- Item card --------------------------------------------------------------
+// Reads like the game tooltip first (name in quality colour, binding, slot and armour type, white stats,
+// green equip effects, required level), then "How to get" and "Your plan" with the wishlist as buttons.
+const ARMOR_TYPES = {1:"Cloth",2:"Leather",3:"Mail",4:"Plate"};
+const ROUTE_NAMES = {dungeon:"Dungeon",raid:"Raid",quest:"Quest",crafted:"Crafted",drop:"World drop",soldBy:"Vendor",horde:"Horde",
+    t0_5:"Tier 0.5 quest",dungeon_currency:"Dungeon currency",reputation:"Reputation",darkmoon:"Darkmoon Faire",pvp:"PvP",boe:"Auction house"};
+const WISH_STATES = [["Target","Want"],["In progress","Working on it"],["Owned","Have it"],["Skip","Skip"]];
+function statLine(key, n) {
+    const name = String(catalogue.stats[key] ?? key).replace(/([a-z])([A-Z])/g, "$1 $2").replace(" Rating", "");
+    return key === "27" || name === "Armor" ? `${n} Armor` : `${n > 0 ? "+" : ""}${n} ${name}`;
+}
+function acquisitionRoutes(raw, card) {
+    const lines = new Map();
+    const add = (kind, text, extra) => { const key = kind + "|" + text; if (!lines.has(key)) lines.set(key, {kind, text, extra}); };
+    for (const r of card?.routes ?? []) {
+        const profession = r.profession != null ? catalogue.profession?.[r.profession] : null;
+        add(r.category, [r.zone, r.npc || r.npcName, r.name, profession, r.currencyCount && `${r.currencyCount} currency`].filter(Boolean).join(" · "));
+    }
+    for (const route of raw?.routes ?? []) {
+        const source = Object.values(route.source ?? {})[0];
+        const profession = source?.profession != null ? catalogue.profession?.[source.profession] : null;
+        const text = [route.zone_name, route.npc_name, typeof source === "object" ? (source.name ?? source.otherName) : "", profession].filter(Boolean).join(" · ");
+        if (![...lines.values()].some(l => l.kind === route.category && (!text || l.text.includes(text) || text.includes(l.text)))) add(route.category, text);
+    }
+    return [...lines.values()];
+}
 function acquisition(parent,id,{observed}={}) {
     const raw=items.get(id), card=packItems().get(id);
-    const title=raw?.name??card?.name??"Item #"+id;
-    const section=element(parent,"article");
-    const heading=element(section,"div","","item-label");
+    const quality=raw?.raw.quality??card?.quality??"";
+    const title=observed?.link?.match(/\|h\[([^\]]+)\]\|h/)?.[1]??raw?.name??card?.name??"Item #"+id;
+    const section=element(parent,"article","","item-card");
+    const tip=element(section,"div","","item-tooltip q-"+quality);
+    const heading=element(tip,"div","","item-label");
     iconFor(heading,id);
-    element(heading,"h3",observed?.link?.match(/\|h\[([^\]]+)\]\|h/)?.[1]??title,"quality-"+(raw?.raw.quality??card?.quality??""));
-    const variant=observed?.suffixID?observed:(current()?.equipment??[]).find(e=>e.itemID===id&&e.suffixID);
-    const suffixKnown=variant&&gearNames?.suffixStats?.[variant.suffixID]&&raw?.raw.scalingOptions?.["0"]?.randPropPoints;
-    if (variant&&!suffixKnown) element(section,"p","An equipped variant is present. The suffix is unresolved, so base stats are withheld.");
+    element(heading,"h3",title,"quality-"+quality);
+    const binding=card?.binding??raw?.source_supplement?.binding;
+    if(binding) element(tip,"p",{BoE:"Binds when equipped",BoP:"Binds when picked up",BoU:"Binds when used"}[binding]??binding,"tip-line");
+    if((raw?.raw.unique||card?.unique)||(raw?.raw.limitCategory||card?.limitCategory)) element(tip,"p","Unique","tip-line");
+    const slotRow=element(tip,"p","","tip-line tip-split");
+    element(slotRow,"span",card?.slot??catalogue.item_types[raw?.raw.type]??"Unknown slot");
+    element(slotRow,"span",ARMOR_TYPES[raw?.raw.armorType]??"");
     const v=raw?.raw.scalingOptions?.["0"];
-    element(section,"p",`Item level ${v?.ilvl??"Unknown"} · Required level ${raw?.raw.reqLvl??card?.reqLvl??"Unknown"} · ${card?.slot??catalogue.item_types[raw?.raw.type]??"Unknown slot"}`);
-    if (raw?.source_supplement?.personal_acquisition_profession)
-        element(section,"p","Personal craft: "+raw.source_supplement.personal_acquisition_profession);
-    if(card?.recipeSource) element(section,"p",card.recipeSource);
-    if(card?.skill_to_craft!=null) element(section,"p","Craft skill: "+card.skill_to_craft);
-    if(card?.effect) element(section,"p",card.effect);
-    if(raw?.feral_combat_skill) element(section,"p",`Bonus Feral Combat Skill: ${raw.feral_combat_skill}`);
+    const variant=observed?.suffixID?observed:(current()?.equipment??[]).find(e=>e.itemID===id&&e.suffixID);
+    const suffixKnown=variant&&gearNames?.suffixStats?.[variant.suffixID]&&v?.randPropPoints;
+    if(v?.weaponDamageMin!=null) {
+        const w=element(tip,"p","","tip-line tip-split");
+        element(w,"span",`${v.weaponDamageMin} – ${v.weaponDamageMax} Damage`);element(w,"span",`Speed ${raw.raw.weaponSpeed??"?"}`);
+    }
+    if (variant&&!suffixKnown) element(tip,"p","An equipped variant is present. Its random suffix is unresolved, so stats are withheld.","tip-line muted");
+    else if (v) for(const [k,n] of Object.entries(variant?itemStats(id,variant.suffixID):(v.stats??{}))) element(tip,"p",statLine(k,n),"tip-line tip-stat");
+    if(observed?.enchantID) element(tip,"p",gearNames?.enchants?.[observed.enchantID]??catalogue.enchants.find(e=>e.effectId===observed.enchantID)?.name??"Enchanted","tip-line tip-green");
+    if(raw?.feral_combat_skill) element(tip,"p",`Equip: Increased Feral Combat +${raw.feral_combat_skill}.`,"tip-line tip-green");
+    for(const effect of raw?.raw.itemEffects??[]) {
+        const name=String(effect.buffName??"").replace(/\s*\(\d+\)$/,"");
+        element(tip,"p",`${effect.onUse?"Use":"Equip"}: ${name&&name!==title?name:"special effect (see the item database)"}`,"tip-line tip-green");
+    }
+    if(card?.effect) element(tip,"p",card.effect,"tip-line tip-green");
+    if (raw?.raw.setName) element(tip,"p",raw.raw.setName,"tip-line tip-set");
+    const req=raw?.raw.reqLvl??card?.reqLvl;
+    if(req) element(tip,"p","Requires Level "+req,"tip-line"+(current()&&current().level<req?" loss":""));
+    if(v?.ilvl) element(tip,"p","Item Level "+v.ilvl,"tip-line tip-ilvl");
     const weights=activeWeights(), gear=current()?.equipment??current()?.lastKnownEquipment;
     if(weights&&raw) {
         const worn=observed??null;
@@ -268,32 +322,46 @@ function acquisition(parent,id,{observed}={}) {
             box.append(" · ");
             element(box,"span",`${pointsText(up.gain)} vs ${up.replaced?itemTitle(up.replaced.itemID):"an empty slot"}`,up.gain>0.05?"gain":up.gain<-0.05?"loss":"muted");
         } else if(up?.same) box.append(" · equipped");
-        element(section,"small",weightsLabel(weights)+(raw.raw.scalingOptions?.["0"]?.weaponDamageMin!=null?" · weapon damage is not scored":""),"muted");
+        element(section,"small",weightsLabel(weights)+(v?.weaponDamageMin!=null?" · weapon damage is not scored":""),"muted");
     }
-    if (v&&(!variant||suffixKnown)) {
-        const shownStats=variant?itemStats(id,variant.suffixID):(v.stats??{});
-        element(section,"p",Object.entries(shownStats).map(([k,n])=>String(catalogue.stats[k]??k).replace(/([a-z])([A-Z])/g,"$1 $2")+" "+n).join(" · "));
-        if(v.weaponDamageMin!=null) element(section,"p",`Weapon ${v.weaponDamageMin}–${v.weaponDamageMax} · Speed ${raw.raw.weaponSpeed??"Unknown"}`);
+    const routes=acquisitionRoutes(raw,card);
+    const reagents=card?.reagents??raw?.source_supplement?.reagents??raw?.routes?.find(r=>r.reagents)?.reagents;
+    if(routes.length||reagents||raw?.pool==="unresolved") {
+        const how=element(section,"div","","item-how");
+        element(how,"h4","How to get");
+        if(raw?.pool==="unresolved") element(how,"p","Availability needs verification.","fine-print");
+        const ul=element(how,"ul","","route-list");
+        for(const r of routes) {
+            const li=element(ul,"li");
+            element(li,"span",ROUTE_NAMES[r.kind]??r.kind,"chip");
+            element(li,"span",r.text||"");
+        }
+        const personal=raw?.source_supplement?.personal_acquisition_profession;
+        if(personal) element(how,"p","Needs your own "+personal,"fine-print");
+        if(card?.recipeSource) element(how,"p","Recipe: "+card.recipeSource,"fine-print");
+        if(card?.skill_to_craft!=null) element(how,"p","Craft skill "+card.skill_to_craft,"fine-print");
+        if(reagents) element(how,"p","Materials: "+Object.entries(reagents).map(([k,n])=>n+" × "+k).join(", "),"fine-print");
     }
-    if(variant?.link) details(section,"Observed item link",variant.link);
-    if (raw?.raw.setName) element(section,"p","Set: "+raw.raw.setName);
-    if ((raw?.raw.unique||card?.unique)||(raw?.raw.limitCategory||card?.limitCategory)) element(section,"p","Unique or shared equip limit");
-    if(card?.binding||raw?.source_supplement?.binding) element(section,"p","Binding: "+(card?.binding??raw?.source_supplement.binding));
-    for(const effect of raw?.raw.itemEffects??[]) element(section,"p",[effect.buffName,effect.onUse?"On use":effect.proc?"Proc":"Equip"].filter(Boolean).join(" · "));
-    if(raw) itemRoutes(section,raw);
-    if(card) for(const r of card.routes) element(section,"p",[r.category,r.zone,r.npc,r.npcName,r.name,r.currencyCount&&`Currency ${r.currencyCount}`].filter(Boolean).join(" · "));
-    if(card?.reagents) element(section,"p","Materials: "+Object.entries(card.reagents).map(([k,v])=>v+" × "+k).join(", "));
+    const plan=element(section,"div","","item-plan");
     if(current()) {
-        const s=select(section,"Wishlist status",["Unknown","Target","Owned","In progress","Skip"].map(x=>[x,x]),v=>{profile().items[id]=v;save();});
-        s.value=profile().items[id]??"Unknown";
+        element(plan,"h4","Your plan");
+        const group=element(plan,"div","","segmented");
+        group.setAttribute("role","group");group.setAttribute("aria-label","Wishlist status");
+        const draw=()=>{for(const b of group.children) b.setAttribute("aria-pressed",String(b.dataset.state===(profile().items[id]??"")));};
+        for(const [state,label] of WISH_STATES) {
+            const b=element(group,"button",label);b.type="button";b.dataset.state=state;
+            b.onclick=async()=>{const p=profile();p.items[id]=p.items[id]===state?"Unknown":state;await save();draw();};
+        }
+        draw();
     }
-    element(section,"a","Forever item database").href="https://www.wowhead.com/forever/item="+id;
+    const db=element(plan,"a","Open in the Forever item database","source-link");db.href="https://www.wowhead.com/forever/item="+id;db.target="_blank";db.rel="noopener";
+    if(variant?.link) details(section,"Observed item link",variant.link);
     if(card?.ranking?.length) {
-        const box=element(section,"details");element(box,"summary","Contextual research · Bear results from Missions 005–006 are historical");
+        const box=element(section,"details");element(box,"summary","Research rankings for this item"+(profile().role==="bear"?" · Bear results from Missions 005–006 are historical":""));
         for (const r of card.ranking.slice(0,20)) researchEntry(box,r);
     }
     const latest=mission007?.bearRelicHighlights?.[id];
-    if(latest) element(section,"p","Mission 007 · "+latest);
+    if(latest) element(section,"p","Latest Bear simulation: "+latest,"fine-print");
 }
 function researchEntry(parent,row) {
     const article=element(parent,"article");
@@ -306,24 +374,44 @@ function researchEntry(parent,row) {
 }
 function itemLibrary(target) {
     if (/^[1-9]\d{0,9}$/.test(target??"")) { acquisition(view,Number(target));return; }
-    const text=element(element(view,"label","Item or acquisition source"),"input");
+    const text=element(element(view,"label","Item, boss, zone or source","lib-search"),"input");
+    text.type="search";text.placeholder="e.g. Devilsaur, Stratholme, Baron";
+    // Quick picks, as in the game's filters: slot and when you can use it. The dropdowns below stay for power use.
+    const quick=element(view,"div","","lib-quick");
+    const slotChips=element(quick,"div","","chip-row");slotChips.setAttribute("role","group");slotChips.setAttribute("aria-label","Slot");
+    const phaseChips=element(quick,"div","","chip-row");phaseChips.setAttribute("role","group");phaseChips.setAttribute("aria-label","Availability");
     const optionsBox=element(view,"details");
     element(optionsBox,"summary","Filters");
     const filters=element(optionsBox,"div","","controls");
     const level=element(element(filters,"label","Maximum required level"),"input");level.type="number";level.min="1";
     const results=element(view,"section");
     const options=(label,values)=>select(filters,label,[["","All"],...values.map(v=>[v,v])],run);
-    const slot=options("Slot",[...new Set(pack.items.map(i=>i.slot))].sort());
+    const slotOrder=["Head","Neck","Shoulder","Back","Chest","Wrist","Hands","Waist","Legs","Feet","Finger","Trinket","Weapon","Ranged","Relic"];
+    const slotValues=[...new Set(pack.items.map(i=>i.slot))].filter(x=>x&&!["Material"].includes(x)).sort((a,b)=>(slotOrder.indexOf(a)+99)%99-(slotOrder.indexOf(b)+99)%99||a.localeCompare(b));
+    const slot=options("Slot",slotValues);
+    const chipButtons=(host,control,values)=>{
+        const draw=()=>{for(const b of host.children) b.setAttribute("aria-pressed",String(b.dataset.value===control.value));};
+        for(const [value,label] of values) {
+            const b=element(host,"button",label,"chip-button");b.type="button";b.dataset.value=value;
+            b.onclick=()=>{control.value=control.value===value&&value?"":value;draw();run();};
+        }
+        control.addEventListener("change",draw);
+        return draw;
+    };
     const dungeon=options("Dungeon",pack.dungeons.map(d=>d.name));
     const route=options("Acquisition",[...new Set(pack.items.flatMap(i=>i.routes.map(r=>r.category)))].sort());
     const phase=options("Availability",["leveling","pre-raid","raid"]);
+    const drawSlots=chipButtons(slotChips,slot,[["","All slots"],...slotValues.map(v=>[v,v])]);
+    const drawPhase=chipButtons(phaseChips,phase,[["","Any time"],["leveling","Leveling"],["pre-raid","Pre-raid"],["raid","Raid"]]);
     const evidence=options("Research evidence",["Confirmed simulation","Screened"]);
     const role=options("Role",["cat","bear"]);
     const profession=element(element(filters,"label","Profession requirement"),"input");
     const sort=select(filters,"Sort",[["","Default"],["upgrade-now","Biggest upgrade I can wear now"],["upgrade","Biggest upgrade at any level"]],run);
     if(activeWeights()&&(current()?.equipment??current()?.lastKnownEquipment)) sort.value="upgrade-now";
     text.value=ui.itemFilter??"";
-    function run() {
+    let shown=60;
+    function run(reset=true) {
+        if(reset!==false) shown=60;
         ui.itemFilter=text.value;persistUI();
         const q=text.value.toLowerCase().trim();
         const craft=profession.value.toLowerCase().trim();
@@ -343,23 +431,31 @@ function itemLibrary(target) {
         if(sort.value==="upgrade-now") found.splice(0,found.length,...found.filter(i=>(i.reqLvl??items.get(i.id)?.raw.reqLvl??1)<=myLevel));
         if(sort.value.startsWith("upgrade")) found.sort((a,b)=>(upgrades.get(b.id)?.gain??-1e9)-(upgrades.get(a.id)?.gain??-1e9));
         results.replaceChildren();
-        element(results,"p",`${found.length} researched items · showing up to 60`+(weights&&gear?" · points from your stat weights":""));
-        for(const i of found.slice(0,60)) {
-            const row=element(results,"p","","item-label");
-            iconFor(row,i.id);
-            const text=element(row,"span");
-            linkTo(text,i.name,"items/"+i.id).className="quality-"+(i.quality??"");
-            text.append(" · "+i.slot+" · "+i.horizon);
+        drawSlots();drawPhase();
+        element(results,"p",`${found.length} researched items`+(found.length>shown?` · showing ${shown}`:"")+(weights&&gear?" · points from your stat weights":""),"fine-print");
+        const grid=element(results,"div","","lib-grid");
+        for(const i of found.slice(0,shown)) {
+            const cardEl=element(grid,"a","","lib-card q-"+(i.quality??""));
+            cardEl.href="#items/"+i.id;
+            if(!iconFor(cardEl,i.id)) element(cardEl,"span","","item-icon doll-placeholder").setAttribute("aria-hidden","true");
+            const body=element(cardEl,"span","","doll-text");
+            element(body,"span",i.name,"doll-name quality-"+(i.quality??""));
             const req=i.reqLvl??items.get(i.id)?.raw.reqLvl;
-            if(req&&req>myLevel) element(text,"small"," · Requires level "+req,"muted");
+            const where=i.routes[0];
+            element(body,"small",[i.slot,req?"Level "+req:null,where?(ROUTE_NAMES[where.category]??where.category)+(where.zone?" · "+where.zone:""):null].filter(Boolean).join(" · "),"muted");
+            const marks=element(cardEl,"span","","lib-marks");
+            const wish=profile().items?.[i.id];
+            if(current()&&["Target","In progress","Owned"].includes(wish)) element(marks,"span",{Target:"★ Want","In progress":"★ Working",Owned:"✓ Have"}[wish],"chip "+(wish==="Owned"?"evidence-confirmed_sim":"evidence-stale"));
+            if(req&&req>myLevel) element(marks,"span","Level "+req,"chip");
             if(upgrades.has(i.id)) {
                 const up=upgrades.get(i.id);
-                element(row,"span",up.same?"equipped":pointsText(up.gain),"upgrade-chip "+(up.same?"muted":up.gain>0.05?"gain":up.gain<-0.05?"loss":"muted"));
+                element(marks,"span",up.same?"equipped":pointsText(up.gain),"upgrade-chip "+(up.same?"muted":up.gain>0.05?"gain":up.gain<-0.05?"loss":"muted"));
             }
         }
+        if(found.length>shown) { const more=element(results,"button",`Show ${Math.min(60,found.length-shown)} more`,"secondary"); more.type="button"; more.onclick=()=>{shown+=60;run(false);}; }
         if (/^[1-9]\d{0,9}$/.test(q)&&!found.length&&items.has(Number(q))) linkTo(results,itemTitle(q),"items/"+q);
     }
-    for(const input of [text,level,profession]) input.oninput=run;
+    for(const input of [text,level,profession]) input.oninput=()=>run();
     run();
 }
 function dungeonPage(target) {
@@ -1029,6 +1125,20 @@ function upgradeFor(id, weights, gear, suffixID) {
     if (replaced?.itemID === Number(id)) return {gain: 0, replaced, same: true};
     const score = statScore(itemStats(id, suffixID), weights);
     return {gain: score - wornScore(replaced && {...replaced, enchantID: 0}, weights), score, replaced};
+}
+// Per slot, the researched item that would add the most points and that this character can wear now.
+function slotUpgrades(gear, weights, level) {
+    const worn = new Set(gear.map(e => e.itemID)), best = new Map();
+    for (const card of pack.items) {
+        if (worn.has(card.id) || (card.reqLvl ?? items.get(card.id)?.raw.reqLvl ?? 1) > level || !items.get(card.id)) continue;
+        const score = statScore(itemStats(card.id), weights);
+        for (const slot of slotsFor(card.id)) {
+            const current = gear.find(e => e.slot === slot);
+            const gain = score - wornScore(current && {...current, enchantID: 0}, weights);
+            if (gain > 0.05 && gain > (best.get(slot)?.gain ?? 0)) best.set(slot, {id: card.id, gain});
+        }
+    }
+    return best;
 }
 function weightsLabel(weights) {
     return `${weights.label ?? "Simulated stat weights"} · ${new Date(weights.at * 1000).toLocaleDateString("en")}`;
