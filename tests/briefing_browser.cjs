@@ -147,6 +147,8 @@ async function until(check,label) {
         assert(await js("document.querySelectorAll('.brief-next .brief-next-card').length>=2"),"Briefing Up next cards missing");
         await js("location.hash='#patch';true");await view("What the latest research changed");
         assert(await js("!!document.querySelector('.patch-hero .patch-tile') && document.querySelectorAll('.patch-list li .chip').length>3 && document.querySelectorAll('.patch-decision').length>3"),"Patch Intelligence layout missing");
+        await js("current().gameBuild='1.59.0.1';location.hash='#patch/older';true");await view("older than the research");
+        await js("current().gameBuild='1.99.0.1';location.hash='#patch';true");await view("newer than the research");
         await js("location.hash='#settings';true");await view("Rested XP estimate");
         assert(await js("document.querySelectorAll('.settings-card .form-grid input').length===3 && !!document.querySelector('.settings-card #sync-now')"),"Settings cards missing");
         await js("location.hash='#exchange';true");await view("Ask an agent");

@@ -930,11 +930,17 @@ function humanize(id) { const t = String(id).replaceAll("-", " ").replaceAll("_"
 async function patchPage() {
     const row = current(), observed = row?.gameBuild, locked = pack.manifest.gameBuild;
     const match = observed != null && observed === locked;
+    // Order builds like 1.60.1.71139 part by part; anything unparseable is just "different".
+    const parts = b => String(b).split(".").map(Number);
+    const order = observed == null || match || [observed, locked].some(b => parts(b).some(Number.isNaN)) ? 0
+        : (() => { const a = parts(observed), b = parts(locked); for (let i = 0; i < Math.max(a.length, b.length); i++) if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) > (b[i] ?? 0) ? 1 : -1; return 0; })();
     const hero = element(view, "article", "", "patch-hero " + (observed == null ? "patch-unknown" : match ? "patch-ok" : "patch-warn"));
     element(hero, "span", "Research and your game client", "brief-kicker");
-    element(hero, "h3", observed == null ? "Game build not seen yet" : match ? "Research matches your game build" : "Your game build is newer than the research");
+    element(hero, "h3", observed == null ? "Game build not seen yet" : match ? "Research matches your game build" : order > 0 ? "Your game build is newer than the research"
+        : order < 0 ? "Last seen game build is older than the research" : "Your game build differs from the research");
     element(hero, "p", observed == null ? "Log in or type /fcc sync so the addon reports the client build."
         : match ? "Simulation results were made for the build you play. Server hotfixes can still change live mechanics."
+        : order < 0 ? "This character's data is from an older client. Log in with it (or type /fcc sync) to refresh it."
         : "Results may still hold, but check the items marked “Changed” and “Needs live check” below.", "fine-print");
     const tiles = element(hero, "div", "", "patch-tiles");
     for (const [label, value] of [["Your build", observed ?? "Unknown"], ["Research build", locked], ["Research pack", pack.manifest.version], ["Last verified", pack.manifest.updatedAt]]) {
@@ -950,9 +956,9 @@ async function patchPage() {
         const n = findings.filter(f => f.status === key).length;
         if (n) { const c = statusChip(counts, status); c.textContent = `${status[0]} · ${n}`; }
     }
-    const order = ["CHANGED", "BLOCKED", "PREVIEW_ONLY", "STILL_VALID"];
+    const statusOrder = ["CHANGED", "BLOCKED", "PREVIEW_ONLY", "STILL_VALID"];
     const list = element(box, "ul", "", "patch-list");
-    for (const f of [...findings].sort((x, y) => order.indexOf(x.status) - order.indexOf(y.status))) {
+    for (const f of [...findings].sort((x, y) => statusOrder.indexOf(x.status) - statusOrder.indexOf(y.status))) {
         const li = element(list, "li");
         statusChip(li, FINDING_STATUS[f.status] ?? [humanize(f.status ?? "unknown"), "evidence-unknown"]);
         element(li, "span", f.display);
