@@ -97,6 +97,13 @@ if not "%~1"=="" (
 powershell.exe -NoProfile -File "%~dp0tools\windows\Launch-FCC.ps1"
 '@ | Set-Content -LiteralPath (Join-Path $app 'start-fcc.cmd') -Encoding Ascii
 
+# Automatic updates: the updater and tools\windows\FCC-Launcher.py read these two files.
+@{version=$version; app=('Anywhere-' + $version)} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $base 'Apps\current.json') -Encoding Ascii
+$launcherSettings = Join-Path $base 'launcher.json'
+if ($game -and !(Test-Path -LiteralPath $launcherSettings)) {
+    @{wowRoot=$game; autoUpdate=$true} | ConvertTo-Json | Set-Content -LiteralPath $launcherSettings -Encoding UTF8
+}
+
 $install = @{Apply=$true}
 if ($game) { $install.WowForever = $game }
 & (Join-Path $app 'tools\Install-FCC.ps1') @install

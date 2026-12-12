@@ -166,6 +166,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
                 raise ValueError
             payload=db.sync(after,generation)
             payload["bridge"]=self.server.store.payload(include_snapshot=False)
+            payload["appVersion"]=__version__
         elif parsed.path=="/api/v1/history" and not parsed.query:
             payload=db.observations(history=True)
         elif parsed.path=="/api/v1/retired-sessions" and not parsed.query and self._request_origin().startswith("http://"):

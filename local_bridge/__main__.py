@@ -5,6 +5,8 @@ import math
 import os
 import re
 import sqlite3
+import subprocess
+import sys
 import threading
 import webbrowser
 import urllib.request
@@ -20,6 +22,30 @@ from .simulation.service import SimulationService
 def _watch(store, interval, stop):
     while not stop.wait(interval):
         store.refresh()
+
+
+def _auto_update(stop, first=120, interval=3 * 3600):
+    """Ask the desktop launcher to install a newer release; it restarts this bridge on the new version.
+
+    Only runs when the launcher started the bridge (FCC_LAUNCHER) and FCC_AUTO_UPDATE is not "0".
+    """
+    launcher = os.environ.get("FCC_LAUNCHER", "")
+    if os.environ.get("FCC_AUTO_UPDATE") == "0" or not launcher.endswith(".py") or not Path(launcher).is_file():
+        return
+    from . import updater
+    wait = first
+    while not stop.wait(wait):
+        wait = interval
+        try:
+            latest = updater.latest_release()
+        except (OSError, ValueError):
+            continue
+        if updater.parse_version(latest["version"]) > (updater.parse_version(updater.own_version()) or (0, 0, 0)):
+            flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+            subprocess.Popen([sys.executable, launcher, "update", "--no-browser"], stdin=subprocess.DEVNULL,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=flags, close_fds=True)
+            print(f"FCC {latest['version']} is available; the launcher is installing it.", flush=True)
+            return
 
 
 def main(argv=None):
@@ -85,8 +111,10 @@ def main(argv=None):
 
     stop = threading.Event()
     watcher = threading.Thread(target=_watch, args=(store, args.poll_interval, stop), daemon=True)
+    updates = threading.Thread(target=_auto_update, args=(stop,), daemon=True)
     with server:
         watcher.start()
+        updates.start()
         print(f"FCC Local Data Bridge at http://127.0.0.1:{server.server_port}", flush=True)
         print(f"Connected dashboard at http://127.0.0.1:{server.server_port}/connected", flush=True)
         if args.open:

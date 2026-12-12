@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 Updates install themselves, on the PC and the phone — 2026-12-12
+
+- FCC updates itself: the desktop launcher installs each new release when it starts and checks again every few hours while it runs, then restarts on the new version. The in-game addon is updated at the same time; if WoW is open, it is updated the next time the game is closed and FCC starts or checks.
+- The phone app follows the PC: after the PC updates, the phone picks up the new version at its next sync and reloads once. The status line under the menu shows the version, for example "FCC 0.8.0", so you can see both are the same.
+- Downloads come only from FCC's own GitHub releases and are checked against the release's checksums before anything is replaced; old addon folders are kept in a backup.
+
 ## 0.7.0 Every alt and profession at a glance, simulation for every class — 2026-12-12
 
 - Roster: how many of the nine classes and nine primary professions you have (and which are missing), total gold, and one row per character with level and XP, rested (↑ while it grows), professions, gold and when it was last seen. Click a name to open that character's briefing. Sort by level, rested, gold or last seen. On the phone each character is a card.

@@ -127,6 +127,10 @@ class StoreTests(unittest.TestCase):
             finally:
                 client.close()
         self.assertEqual(call("/api/v1/sync",identity),200)
+        client=http.client.HTTPConnection(*server.server_address,timeout=4)
+        client.request("GET","/api/v1/sync",headers=identity)
+        self.assertEqual(json.loads(client.getresponse().read())["appVersion"],(Path(__file__).parents[1]/"VERSION").read_text().strip())
+        client.close()
         self.assertEqual(call("/api/v1/sync",{"Host":host}),403)
         self.assertEqual(call("/api/v1/sync",{**identity,"Tailscale-User-Login":"other@example.com"}),403)
         self.assertEqual(call("/api/v1/sync",{"X-Forwarded-Proto":"https"}),403)

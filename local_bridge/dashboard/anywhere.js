@@ -45,7 +45,8 @@ const anywhere = (() => {
         const blocked=data.queue.filter(x=>x.conflict).length;
         node.textContent=[online?"Online":"Offline",data.queue.length?data.queue.length+" pending":null,
             blocked?blocked+" conflict"+(blocked===1?"":"s"):null,
-            "Last synchronized "+(data.lastSync?new Date(data.lastSync).toLocaleString("en"):"unknown")].filter(Boolean).join(" · ");
+            "Last synchronized "+(data.lastSync?new Date(data.lastSync).toLocaleString("en"):"unknown"),
+            data.appVersion?"FCC "+data.appVersion:null].filter(Boolean).join(" · ");
     }
     async function api(path, body) {
         const response=await fetch("/api/v1/"+path,{cache:"no-store",signal:AbortSignal.timeout(6000),
@@ -97,11 +98,13 @@ const anywhere = (() => {
                 if((s.entities[key]?.revision??0)<=r.revision) s.entities[key]=r;
             }
             s.cursor=reply.cursor;s.generation=reply.generation;s.lastSync=reply.syncedAt;
+            if(typeof reply.appVersion==="string"&&/^\d+\.\d+\.\d+$/.test(reply.appVersion)) s.appVersion=reply.appVersion;
             if(s.snapshot && reply.bridge) {
                 const state=reply.bridge.status==="unavailable"&&s.snapshot.snapshot?.characters?.length?"stale":reply.bridge.status;
                 s.snapshot={...s.snapshot,...reply.bridge,status:state};
             }
         });
+        refreshShell();
         return reply.observationsChanged;
     }
     async function transmit() {
@@ -169,11 +172,28 @@ const anywhere = (() => {
         load:()=>update(()=>{}), online:()=>online};
 })();
 
+// The PC serves sw.js with no-store, so asking the worker to update after each sync picks up a new
+// release as soon as the PC runs it; the page then reloads once onto the new shell.
+function refreshShell() {
+    if(!("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{});
+}
+function watchShellUpdates() {
+    if(!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) return;
+    let reloaded=false;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{
+        if(reloaded) return;
+        reloaded=true;
+        location.reload();
+    });
+}
 function renderSyncControls() {
     const node=document.querySelector("#sync-now");
     node.onclick=async()=>{await anywhere.sync(); await refresh(); await render();};
     window.addEventListener("online",()=>node.click());
     window.addEventListener("offline",()=>node.click());
+    watchShellUpdates();
+    document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") refreshShell(); });
     if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{
         document.querySelector("#offline-install").textContent="Offline installation unavailable in this browser.";
     });
