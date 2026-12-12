@@ -158,7 +158,7 @@ def install_addons(app, wow_root, home, running=wow_running):
     """Replace the FCC addon folders with the app's copy. Returns "current", "installed" or "waiting-for-wow"."""
     addons = Path(wow_root) / "Interface" / "AddOns"
     if not addons.is_dir():
-        raise ValueError(f"{addons} was not found")
+        raise ValueError("Interface/AddOns was not found in the WoW folder")
     want = (app / "VERSION").read_text(encoding="utf-8").strip()
     if addon_version(addons / "ForeverCommandCenter") == want:
         return "current"
@@ -188,6 +188,16 @@ def install_addons(app, wow_root, home, running=wow_running):
     return "installed"
 
 
+def describe(error):
+    """A message for logs: our own ValueErrors carry no paths; OS errors keep only their type and reason,
+    never the file names Windows puts in str(error)."""
+    if isinstance(error, OSError):
+        return f"{type(error).__name__}: {error.strerror or 'operating system error'}"
+    if isinstance(error, ValueError):
+        return str(error)
+    return type(error).__name__
+
+
 def check(home, opener=urllib.request.urlopen):
     current, _ = installed(home)
     latest = latest_release(opener)
@@ -206,13 +216,13 @@ def apply(home, wow_root=None, opener=urllib.request.urlopen, running=wow_runnin
             folder = install_app(home, latest, opener)
             current, result["changed"] = latest["version"], True
     except (OSError, ValueError) as error:
-        result["error"] = f"Update check failed: {error}"
+        result["error"] = f"Update check failed: {describe(error)}"
     result["version"], result["app"] = current, str(folder) if folder else None
     if folder and wow_root:
         try:
             result["addon"] = install_addons(folder, wow_root, home, running)
         except (OSError, ValueError, RuntimeError) as error:
-            result["addon"] = f"failed: {error}"
+            result["addon"] = f"failed: {describe(error)}"
     return result
 
 
@@ -222,7 +232,9 @@ def private_free(result, home, wow_root=None):
         text = str(text)
         for path, label in ((wow_root, "<WoW folder>"), (home, "<FCC folder>"), (Path.home(), "~")):
             if path:
-                text = text.replace(str(path), label)
+                # Also the escaped form (C:\\Users\\...) that repr() puts in Windows error messages.
+                for form in {str(path), str(path).replace("\\", "\\\\"), repr(str(path))[1:-1]}:
+                    text = text.replace(form, label)
         return text
     return {key: clean(value) if isinstance(value, str) else value for key, value in result.items() if key != "app"}
 
@@ -236,7 +248,7 @@ def main(argv=None):
     try:
         result = check(args.home) if args.command == "check" else apply(args.home, args.wow_root)
     except (OSError, ValueError) as error:
-        result = {"error": str(error)}
+        result = {"error": describe(error)}
     print(json.dumps(private_free(result, args.home, args.wow_root)))
     return 1 if "error" in result and args.command == "check" else 0
 

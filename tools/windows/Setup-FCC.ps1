@@ -155,7 +155,8 @@ if (!(Confirm-Setup "Enable private HTTPS at https://$hostName for the login $lo
 @{host=$hostName; login=$login} | ConvertTo-Json | Set-Content -LiteralPath $privateConfig -Encoding Ascii
 Start-Process -FilePath (Join-Path $app 'start-fcc.cmd')
 $ready = $false
-for ($i=0; $i -lt 24; $i++) {
+# The launcher installs a newer release before it starts the bridge, which can take a few minutes.
+for ($i=0; $i -lt 600; $i++) {
     try {
         $response = Invoke-WebRequest -UseBasicParsing -Uri "$address/api/v1/sync" -TimeoutSec 2
         if ($response.Headers['Server'] -like 'FCCBridge/*' -and ($response.Content | ConvertFrom-Json).version -eq 1) {

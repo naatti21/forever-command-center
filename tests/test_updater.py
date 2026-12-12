@@ -162,6 +162,12 @@ class UpdaterTest(unittest.TestCase):
         self.assertEqual(clean["error"], "no space in <FCC folder>")
         self.assertNotIn(self.tmp.name, json.dumps(clean))
 
+    def test_os_errors_are_logged_without_file_names(self):
+        error = FileNotFoundError(2, "The system cannot find the file specified", "C:\\Users\\someone\\AppData\\x")
+        self.assertEqual(updater.describe(error), "FileNotFoundError: The system cannot find the file specified")
+        escaped = updater.private_free({"addon": "failed: 'C:\\\\Users\\\\someone\\\\FCC'"}, "C:\\Users\\someone\\FCC")
+        self.assertNotIn("someone", escaped["addon"])
+
     def test_check_reports_newer_release(self):
         self.assertEqual(updater.check(self.home, opener_for(archive())),
                          {"installed": "0.7.0", "latest": "9.1.0", "updateAvailable": True})

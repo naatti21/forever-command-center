@@ -124,6 +124,22 @@ def served_version():
         connection.close()
 
 
+def simulation_running():
+    """True while the running bridge has a simulation or engine install in progress (restarting would lose it)."""
+    connection = http.client.HTTPConnection(HOST, PORT, timeout=2)
+    try:
+        connection.request("GET", "/api/v1/sim/status")
+        response = connection.getresponse()
+        if response.status != 200:
+            return False
+        status = json.loads(response.read(32 * 1024 * 1024))
+        return (status.get("job") or {}).get("state") == "running" or (status.get("install") or {}).get("state") == "running"
+    except (OSError, ValueError, AttributeError, http.client.HTTPException):
+        return False
+    finally:
+        connection.close()
+
+
 def bridge_arguments(wow):
     # Research mode when no game data is found yet (app-only setup), without opening a browser.
     args = [sys.executable, "-m", "local_bridge", "--research-fallback"] + (["--wow-root", str(wow)] if wow else [])
@@ -165,9 +181,12 @@ def replace_launcher(app):
         shutil.copy2(shipped, mine)
 
 
-def ensure_bridge(app, wow):
+def ensure_bridge(app, wow, background=False):
     expected = (app / "VERSION").read_text(encoding="utf-8").strip()
     running = served_version()
+    if running is not None and running != expected and background and simulation_running():
+        # A background update never cuts a simulation short; the bridge asks again later.
+        return False
     if running is not None and running != expected and stop_owned_bridge():
         running = None
     if running is None:
@@ -194,6 +213,7 @@ def ensure_bridge(app, wow):
         raise RuntimeError(f"The bridge did not answer. See {RUNTIME / 'bridge-error.log'}.")
     if running != expected:
         raise RuntimeError("Another app version answers on port 8765. Close it from its own window and retry.")
+    return True
 
 
 def main():
@@ -215,7 +235,7 @@ def main():
                     return 0
                 wow = wow_root()
                 app = update(app_folder(), wow)
-                ensure_bridge(app, wow)
+                ensure_bridge(app, wow, background=args.mode == "update")
                 replace_launcher(app)
             finally:
                 lock.seek(0)

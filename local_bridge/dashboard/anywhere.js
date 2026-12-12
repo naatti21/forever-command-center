@@ -182,12 +182,15 @@ function refreshShell() {
 // behind a "Reload" button instead of reloading under the user.
 let shellEdited=false;
 function watchShellUpdates() {
-    if(!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) return;
+    if(!("serviceWorker" in navigator)) return;
+    // On a first visit the worker only takes control (no new version yet); count changes after that one.
+    let controlled=Boolean(navigator.serviceWorker.controller);
     document.addEventListener("input",event=>{
         if(event.target?.closest?.("form,textarea,input:not([type=search]),select,[contenteditable]")) shellEdited=true;
     },true);
     let handled=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{
+        if(!controlled) { controlled=true; return; }
         if(handled) return;
         handled=true;
         if(!shellEdited) { location.reload(); return; }
