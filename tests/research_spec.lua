@@ -266,4 +266,21 @@ FCCPersonalDB.simWeights={w=weighted.weights}
 ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",equipment={{slot=15,itemID=220606,link="L",enchantID=247}}})
 ns.showSection("Gear"); assert(visible("gear points · your stat weights"))
 ns.showSection("Overview"); assert(visible("Synthetic Druid"))
+-- Other classes: no Cat/Bear research, class icon, own stat weights in tooltips, observed account professions.
+equal(ns.classIcon("MAGE"),"Interface\\Icons\\ClassIcon_Mage"); equal(ns.classIcon(nil),"Interface\\Icons\\INV_Misc_Book_09")
+FCCDB.characters={a={name="Synthetic Mage",className="Mage",classFile="MAGE",level=15,professions={{name="Tailoring",rank=35,maxRank=75}}},
+    b={name="Synthetic Druid",className="Druid",classFile="DRUID",level=52}}
+ns.updateSnapshot({name="Synthetic Mage",level=15,classFile="MAGE",professions={{name="Tailoring",rank=35,maxRank=75}}})
+assert(not ns.feralResearch())
+ns.showSection("Research"); assert(visible("Research findings are Feral Druid simulations")); assert(not visible("Mission "))
+ns.showSection("Patch"); assert(visible("Patch findings here are Feral Druid simulations"))
+ns.showSection("Gear"); assert(not visible("Role: "), "no Cat/Bear filter for a Mage")
+ns.showSection("Crafting"); assert(visible("Synthetic Mage · Mage 15 · Tailoring 35/75")); assert(visible("Synthetic Druid · Druid 52 · no professions seen yet"))
+assert(visible("Idol of the Dream (Druid Leatherworking) is tracked on the Druid.")); assert(not visible("Crafting readiness"))
+FCCPersonalDB.simWeights={w=caster.weights,context="Mage Fire raid"}
+local mageTip={lines={},AddLine=function(self,line) self.lines[#self.lines+1]=line end,GetItem=function() return "Staff","C" end,NumLines=function(self) return #self.lines end}
+FCCDB.advisorTooltips=nil; callbacks[1](mageTip,{id=999001})
+equal(mageTip.lines[1],"FCC · 27.1 points · Mage Fire raid")
+ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID"})
+assert(ns.feralResearch())
 print("FCC Research Lua tests passed")
