@@ -31,7 +31,8 @@ _HEALER = ("healingPower", "intellect", "spirit", "crit", "haste")
 _TANK = ("stamina", "defense", "dodge", "parry", "block", "blockValue", "armor", "bonusArmor",
          "strength", "agility", "attackPower", "hit", "expertise")
 
-# id -> class, label, role (dps|tank|healer), WoWSims Player spec field, simulation, reference stat, weight keys
+# id -> class, label, role (dps|tank|healer), WoWSims Player spec field, simulation, reference stat, weight keys.
+# Tank weights rank threat, so their reference is the stat that makes the most threat (Stamina adds none).
 SPECS = {
     "balance": ("DRUID", "Balance", "dps", "balanceDruid", "limited", "spellDamage", _CASTER),
     "cat": ("DRUID", "Feral Cat", "dps", "feralCatDruid", "ready", "agility",
@@ -43,7 +44,7 @@ SPECS = {
                ("agility", "rangedAttackPower", "attackPower", "hit", "crit", "haste", "armorPen", "intellect")),
     "mage": ("MAGE", "Mage", "dps", "mage", "upstream", "spellDamage", _CASTER),
     "holy-paladin": ("PALADIN", "Holy", "healer", "holyPaladin", "none", "healingPower", _HEALER),
-    "protection-paladin": ("PALADIN", "Protection", "tank", "protectionPaladin", "upstream", "stamina",
+    "protection-paladin": ("PALADIN", "Protection", "tank", "protectionPaladin", "upstream", "spellDamage",
                            _TANK + ("spellDamage",)),
     "retribution": ("PALADIN", "Retribution", "dps", "retributionPaladin", "upstream", "strength", _MELEE_STR + ("spellDamage",)),
     "shadow": ("PRIEST", "Shadow", "dps", "dpsPriest", "limited", "spellDamage", _CASTER),
@@ -54,7 +55,7 @@ SPECS = {
     "restoration-shaman": ("SHAMAN", "Restoration", "healer", "restorationShaman", "none", "healingPower", _HEALER),
     "warlock": ("WARLOCK", "Warlock", "dps", "warlock", "upstream", "spellDamage", _CASTER),
     "dps-warrior": ("WARRIOR", "Arms / Fury", "dps", "dpsWarrior", "upstream", "strength", _MELEE_STR),
-    "protection-warrior": ("WARRIOR", "Protection", "tank", "protectionWarrior", "upstream", "stamina", _TANK),
+    "protection-warrior": ("WARRIOR", "Protection", "tank", "protectionWarrior", "upstream", "strength", _TANK),
 }
 
 SIMULATION_LEVELS = ("ready", "upstream", "limited", "none")

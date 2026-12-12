@@ -27,6 +27,11 @@ class ClassRegistryTest(unittest.TestCase):
         self.assertEqual(default_spec("DRUID"), "cat")
         self.assertEqual(default_spec(None), "cat")
 
+    def test_tank_weights_normalise_to_a_threat_stat(self):
+        self.assertEqual(REFERENCE["protection-warrior"], "strength")
+        self.assertEqual(REFERENCE["protection-paladin"], "spellDamage")
+        self.assertNotIn("stamina", {REFERENCE[k] for k, v in SPECS.items() if v[2] == "tank"})
+
     def test_default_spec_prefers_a_simulated_one(self):
         self.assertEqual(default_spec("PALADIN"), "protection-paladin")
         self.assertEqual(default_spec("PRIEST"), "shadow")
