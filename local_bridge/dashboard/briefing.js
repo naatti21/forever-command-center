@@ -165,8 +165,8 @@ function briefingNext(parent,row) {
     const card=(kicker,title,cls)=>{const c=element(strip,"article","","brief-next-card "+(cls??""));element(c,"span",kicker,"brief-kicker");if(title)element(c,"h3",title);return c;};
     const pick=async key=>{picker.value=key;await chooseCharacter();};
     // 1. Which character to play: the leveling character with the fullest rested pool.
-    const leveling=snapshots.filter(e=>e.level<60).map(e=>({e,r:briefRest(e)})).filter(x=>!x.r.reason)
-        .sort((a,b)=>b.r.fullness-a.r.fullness);
+    const below=snapshots.filter(e=>e.level<60).map(e=>({e,r:briefRest(e)}));
+    const leveling=below.filter(x=>!x.r.reason).sort((a,b)=>b.r.fullness-a.r.fullness);
     const play=leveling[0];
     if(play&&play.r.fullness>0) {
         const c=card("Play next","");
@@ -177,7 +177,9 @@ function briefingNext(parent,row) {
         h.title="Rested pool estimate";
     } else {
         const c=card("Play next","No rested bonus waiting");
-        element(c,"p",leveling.length?"Park leveling characters in an inn or city to build rested XP.":"Every character is at the level cap.","fine-print");
+        if(!below.length) element(c,"p","Every character is at the level cap.","fine-print");
+        else if(leveling.length) element(c,"p","Park leveling characters in an inn or city to build rested XP.","fine-print");
+        else element(c,"p","Rested XP can't be estimated yet. Log in with a leveling character and type /fcc sync.","fine-print");
     }
     // 2. Gear for the selected character: best researched upgrade with their stat weights.
     const gear=row.equipment??row.lastKnownEquipment, weights=activeWeights();
@@ -203,7 +205,9 @@ function briefingNext(parent,row) {
         element(who,"span",run.character.name,"class-"+String(run.character.classFile??"").toLowerCase());
         who.append(` · levels ${run.band.join("–")}`);
         element(c,"small",run.goals.slice(0,2).join(" · "),"fine-print");
-        linkTo(c,"Legacy challenges","legacy").className="source-link";
+        // The Legacy page follows the selected character's rule set, so select the suggested character first.
+        if(identity(run.character)!==identity(row)) action(c,"Select "+(run.character.firstName??run.character.name)+" · Legacy",async()=>{await pick(identity(run.character));location.hash="#legacy";}).className="secondary";
+        else linkTo(c,"Legacy challenges","legacy").className="source-link";
     } else {
         const c=card("Legacy dungeon","Nothing open for your levels");
         linkTo(c,"Legacy challenges","legacy").className="source-link";

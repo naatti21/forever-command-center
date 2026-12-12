@@ -540,6 +540,7 @@ function slotUpgradesAll(gear, weights, row) {
     for (const card of pack.items) {
         const raw = items.get(card.id)?.raw;
         if (!raw || !canWear(raw, {...row, level: 60})) continue;
+        if (raw.unique && gear.some(g => Number(g.itemID ?? g.id) === card.id)) continue;
         const up = upgradeFor(card.id, weights, gear);
         if (up && !up.same && up.gain > 0.05) out.set(card.id, up.gain);
     }
@@ -572,10 +573,14 @@ function dungeonPage(target) {
         const loot = dungeonLoot(d);
         const groups = new Map();
         for (const entry of loot) {
-            const route = entry.card.routes.find(r => r.zone === d.name);
-            const boss = route?.npc || route?.npcName || (route?.category === "quest" ? "Quests" : route?.name || "Other drops");
-            if (!groups.has(boss)) groups.set(boss, []);
-            groups.get(boss).push(entry);
+            // An item can drop from several bosses of the same dungeon: list it under each of them.
+            const routes = entry.card.routes.filter(r => r.zone === d.name);
+            const bosses = new Set((routes.length ? routes : [null]).map(route =>
+                route?.npc || route?.npcName || (route?.category === "quest" ? "Quests" : route?.name || "Other drops")));
+            for (const boss of bosses) {
+                if (!groups.has(boss)) groups.set(boss, []);
+                groups.get(boss).push(entry);
+            }
         }
         const score = e => (e.wish === "Target" || e.wish === "In progress" ? 1000 : 0) + (e.gain ?? 0);
         const ordered = [...groups.entries()].sort((a, b) => Math.max(...b[1].map(score)) - Math.max(...a[1].map(score)) || a[0].localeCompare(b[0]));

@@ -139,6 +139,9 @@ async function until(check,label) {
         assert(await js("document.querySelectorAll('.dungeon-grid .dungeon-card').length>=5 && !!document.querySelector('.dungeon-icons .item-icon')"),"Dungeon card grid missing");
         await js("location.hash='#dungeons/Stratholme';true");await view("Baron Rivendare");
         assert(await js("!!document.querySelector('.dungeon-boss .lib-card') && document.querySelector('.dungeon-head').innerText.includes('Levels')"),"Dungeon detail missing");
+        await js("location.hash='#dungeons/Scholomance';true");await view("Instructor Malicia");
+        assert(await js("Array.from(document.querySelectorAll('.dungeon-boss .lib-card')).filter(e=>e.href.endsWith('#items/14637')).length>1"),"An item from several bosses must be listed under each");
+        assert(await js(`!slotUpgradesAll([{slot:11,itemID:6693},{slot:12,itemID:17713}], {w:Object.fromEntries(Array.from({length:40},(_,i)=>[String(i),1]))}, {classFile:"DRUID",level:60}).has(17713)`),"A worn unique item must not be suggested again");
         await js("location.hash='#session';true");await view("Character Briefing");
         assert(await js("document.querySelectorAll('.brief-next .brief-next-card').length>=2"),"Briefing Up next cards missing");
         await js("location.hash='#items';true");await view("Item Library");
