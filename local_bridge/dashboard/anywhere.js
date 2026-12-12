@@ -45,7 +45,8 @@ const anywhere = (() => {
         const blocked=data.queue.filter(x=>x.conflict).length;
         node.textContent=[online?"Online":"Offline",data.queue.length?data.queue.length+" pending":null,
             blocked?blocked+" conflict"+(blocked===1?"":"s"):null,
-            "Last synchronized "+(data.lastSync?new Date(data.lastSync).toLocaleString("en"):"unknown")].filter(Boolean).join(" · ");
+            "Last synchronized "+(data.lastSync?new Date(data.lastSync).toLocaleString("en"):"unknown"),
+            data.appVersion?"FCC "+data.appVersion:null].filter(Boolean).join(" · ");
     }
     async function api(path, body) {
         const response=await fetch("/api/v1/"+path,{cache:"no-store",signal:AbortSignal.timeout(6000),
@@ -97,11 +98,13 @@ const anywhere = (() => {
                 if((s.entities[key]?.revision??0)<=r.revision) s.entities[key]=r;
             }
             s.cursor=reply.cursor;s.generation=reply.generation;s.lastSync=reply.syncedAt;
+            if(typeof reply.appVersion==="string"&&/^\d+\.\d+\.\d+$/.test(reply.appVersion)) s.appVersion=reply.appVersion;
             if(s.snapshot && reply.bridge) {
                 const state=reply.bridge.status==="unavailable"&&s.snapshot.snapshot?.characters?.length?"stale":reply.bridge.status;
                 s.snapshot={...s.snapshot,...reply.bridge,status:state};
             }
         });
+        refreshShell();
         return reply.observationsChanged;
     }
     async function transmit() {
@@ -169,11 +172,47 @@ const anywhere = (() => {
         load:()=>update(()=>{}), online:()=>online};
 })();
 
+// The PC serves sw.js with no-store, so asking the worker to update after each sync picks up a new
+// release as soon as the PC runs it; the page then reloads once onto the new shell.
+function refreshShell() {
+    if(!("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{});
+}
+// Typing into a form (account plan, project, notes) marks the page as edited; then the new version waits
+// behind a "Reload" button instead of reloading under the user.
+let shellEdited=false;
+function watchShellUpdates() {
+    if(!("serviceWorker" in navigator)) return;
+    // On a first visit the worker only takes control (no new version yet); count changes after that one.
+    let controlled=Boolean(navigator.serviceWorker.controller);
+    document.addEventListener("input",event=>{
+        if(event.target?.closest?.("form,textarea,input:not([type=search]),select,[contenteditable]")) shellEdited=true;
+    },true);
+    let handled=false;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{
+        if(!controlled) { controlled=true; return; }
+        if(handled) return;
+        handled=true;
+        if(!shellEdited) { location.reload(); return; }
+        const bar=document.createElement("div");
+        bar.className="shell-update";
+        bar.setAttribute("role","status");
+        bar.append("A new FCC version is ready. Save what you are editing, then ");
+        const button=document.createElement("button");
+        button.type="button";
+        button.textContent="Reload";
+        button.onclick=()=>location.reload();
+        bar.append(button);
+        document.body.append(bar);
+    });
+}
 function renderSyncControls() {
     const node=document.querySelector("#sync-now");
     node.onclick=async()=>{await anywhere.sync(); await refresh(); await render();};
     window.addEventListener("online",()=>node.click());
     window.addEventListener("offline",()=>node.click());
+    watchShellUpdates();
+    document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") refreshShell(); });
     if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{
         document.querySelector("#offline-install").textContent="Offline installation unavailable in this browser.";
     });
