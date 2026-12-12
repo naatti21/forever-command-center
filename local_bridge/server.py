@@ -18,6 +18,7 @@ _RESEARCH_FILES = frozenset(json.loads((_RESEARCH / "manifest.json").read_text()
 _ASSETS = {
     "/briefing-model.js": ("briefing-model.js", "text/javascript; charset=utf-8"),
     "/legacy-model.js": ("legacy-model.js", "text/javascript; charset=utf-8"),
+    "/alts-model.js": ("alts-model.js", "text/javascript; charset=utf-8"),
     "/briefing.js": ("briefing.js", "text/javascript; charset=utf-8"),
     "/flb-export.js": ("flb-export.js", "text/javascript; charset=utf-8"),
     "/anywhere.js": ("anywhere.js", "text/javascript; charset=utf-8"),
@@ -30,6 +31,9 @@ _ASSETS = {
     "/gear-names.json": ("gear-names.json", "application/json; charset=utf-8"),
     "/unified.js": ("unified.js", "text/javascript; charset=utf-8"),
     "/simulation.js": ("simulation.js", "text/javascript; charset=utf-8"),
+    "/talent-plan.js": ("talent-plan.js", "text/javascript; charset=utf-8"),
+    "/talent-page.js": ("talent-page.js", "text/javascript; charset=utf-8"),
+    "/talent-trees.json": ("talent-trees.json", "application/json; charset=utf-8"),
     "/connected": ("connected.html", "text/html; charset=utf-8"),
     "/connected.js": ("connected.js", "text/javascript; charset=utf-8"),
     "/connected.css": ("connected.css", "text/css; charset=utf-8"),
@@ -162,6 +166,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
                 raise ValueError
             payload=db.sync(after,generation)
             payload["bridge"]=self.server.store.payload(include_snapshot=False)
+            payload["appVersion"]=__version__
         elif parsed.path=="/api/v1/history" and not parsed.query:
             payload=db.observations(history=True)
         elif parsed.path=="/api/v1/retired-sessions" and not parsed.query and self._request_origin().startswith("http://"):

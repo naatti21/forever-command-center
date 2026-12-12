@@ -7,6 +7,10 @@
 3. Open the shortcut. Sign into each character and log out or use /reload so WoW flushes its SavedVariables. If discovery finds several accounts, use --saved-variables with the chosen account's SavedVariables\ForeverCommandCenter.lua.
 4. In the original v0.3 browser at its original origin, use Settings to download legacy data and migrate it into SQLite. Review the counts and compare saved targets, ownership and prices. Keep the original data. localhost and 127.0.0.1 are independent browser origins.
 
+## Automatic updates
+
+The desktop launcher (`tools/windows/FCC-Launcher.py`, run through `FCC-Launch.cmd alt`) installs every new GitHub release by itself: at each start, and every few hours while the bridge runs. It downloads `FCC-<version>.zip`, checks it against `SHA256SUMS.txt`, unpacks it to `%LOCALAPPDATA%\FCC\Apps\Anywhere-<version>`, points `Apps\current.json` at it, restarts the bridge on the new version and replaces the `ForeverCommandCenter` and `FCCResearchPack` addon folders (old ones go to `Backups\addons-<time>`). While WoW is running the addon waits for the next run. The phone loads the app from the PC, so it picks up the same version at its next sync and reloads once. Settings are in `%LOCALAPPDATA%\FCC\launcher.json`: `{"wowRoot": "<the _forever_ folder>", "autoUpdate": true}`; set `autoUpdate` to `false` to stop updates. The last run's result is in the launcher's `runtime\update.log`.
+
 ## Private phone access
 
 Install Tailscale on Windows and your phone and authorize both devices yourself. Verify the Windows machine's MagicDNS name and your login. Stop the existing Bridge and start FCC with these options, substituting your actual hostname and login.

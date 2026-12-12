@@ -128,8 +128,10 @@ async function until(check,label) {
         assert(await js("document.querySelectorAll('.equipment-grid .doll-slot').length===19 && !!document.querySelector('.equipment-grid .item-icon')"));
         assert(await js("!!document.querySelector('.doll-inspector .item-tooltip') && document.querySelectorAll('.doll-inspector .segmented button').length===4"));
         await js("location.hash='#talents';true");await view("Feral Combat");
-        await js("Array.from(document.querySelectorAll('.talent-tier button')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
-        await view("encounter and legal talent swaps");
+        await view("Send to the addon");
+        assert(await js("document.querySelectorAll('.tt-tree').length===3 && document.querySelectorAll('.tt-arrow').length>0"));
+        await js("Array.from(document.querySelectorAll('.tt-cell')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
+        await view("Needs 25 points in Feral Combat");
         await js("location.hash='#items';true");await view("Item Library");
         await until(()=>js("document.querySelectorAll('.lib-grid .lib-card').length>0 && document.querySelectorAll('.lib-quick .chip-button').length>5"),"Item Library grid missing");
         await js(`Array.from(document.querySelectorAll('.lib-quick .chip-button')).find(e=>e.textContent==="Trinket").click();true`);

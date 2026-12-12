@@ -292,3 +292,67 @@ class StatWeightsProfileTest(unittest.TestCase):
         for bad in ({"tank": {"w": {}, "at": 1}}, {"cat": {"w": {"99": 1}, "at": 1}}, {"cat": {"w": {"1": 1e9}, "at": 1}},
                     {"cat": {"w": {"1": float("nan")}, "at": 1}}, {"cat": {"w": {"1": 1}}}):
             self.assertFalse(valid_profile({**base, "statWeights": bad}), bad)
+
+
+class AllClassesTest(unittest.TestCase):
+    """Every preset in the class registry has a working base profile, fights and talent checks."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.service = SimulationService(Path(tmp.name), FAKE, launcher=(sys.executable,))
+
+    def wait(self):
+        for _ in range(600):
+            job = self.service.status()["job"]
+            if job["state"] != "running":
+                return job
+            time.sleep(0.05)
+        self.fail("job did not finish")
+
+    def test_every_preset_profile_matches_its_class_and_spec(self):
+        from local_bridge.classes import CLASSES, PRESETS, SPECS
+        from local_bridge.simulation.engine import load_profile
+        for preset_id, (spec_id, _) in PRESETS.items():
+            class_file, field = SPECS[spec_id][0], SPECS[spec_id][3]
+            player = load_profile(preset_id)["raid"]["parties"][0]["players"][0]
+            self.assertEqual(player["class"], "Class" + CLASSES[class_file]["name"], preset_id)
+            self.assertIn(field, player, preset_id)
+            trees = Trees.for_class(class_file)
+            build = trees.decode(player["talentsString"])
+            self.assertTrue(trees.legal(build, sum(build)), preset_id)
+            self.assertLessEqual(sum(build), 51, preset_id)
+
+    def test_status_lists_fights_and_trees_for_every_preset(self):
+        from local_bridge.classes import CLASSES, PRESETS
+        status = self.service.status()
+        ids = [c["id"] for c in status["contexts"]]
+        self.assertEqual(ids[:6], ["cat-raid", "cat-front", "cat-dungeon", "cat-burst", "bear-tank", "bear-long"])
+        for preset_id in PRESETS:
+            self.assertTrue(any(c["spec"] == preset_id for c in status["contexts"]), preset_id)
+            self.assertIn(preset_id, status["defaults"])
+        self.assertIn("mage-fire-raid", ids)
+        self.assertNotIn("mage-fire-front", ids)  # casters have no positional fight
+        self.assertIn("protection-warrior-tank", ids)
+        self.assertEqual(set(status["treesByClass"]), set(CLASSES))
+        self.assertEqual(status["registry"]["presets"]["mage-fire"]["classFile"], "MAGE")
+
+    def test_a_mage_job_runs_and_warrior_weights_name_the_class(self):
+        talents = self.service.status()["defaults"]["mage-fire"]["talents"]
+        self.service.start({"mode": "single", "context": "mage-fire-raid", "talents": [talents], "iterations": 500})
+        job = self.wait()
+        self.assertEqual(job["state"], "done", job)
+        self.assertEqual((job["classFile"], job["specId"]), ("MAGE", "mage"))
+        fury = self.service.status()["defaults"]["dps-warrior"]["talents"]
+        self.assertEqual(fury.count("-"), 1)  # WoWSims leaves out an empty last tree
+        self.service.start({"mode": "weights", "context": "dps-warrior-raid", "talents": [fury], "iterations": 500})
+        job = self.wait()
+        self.assertEqual(job["state"], "done", job)
+        self.assertEqual(job["result"]["reference"], "strength")
+        self.assertIn("Class=Warrior, Strength=1.00", job["result"]["pawn"])
+
+    def test_talents_are_checked_against_the_fight_class(self):
+        with self.assertRaisesRegex(ValueError, "Mage talent trees|not legal|maximum rank"):
+            self.service._check_talents("5" * 30 + "--", False, "MAGE")
+        self.assertEqual(self.service._check_talents("30303213002-050530045122100231", False, "WARRIOR"),
+                         "30303213002-050530045122100231-")

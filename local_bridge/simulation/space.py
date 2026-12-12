@@ -1,4 +1,4 @@
-"""Search space: legal Druid talent builds and APL start thresholds.
+"""Search space: legal talent builds (any class) and APL start thresholds.
 
 Config = (talents, thresholds). Gear is context, not part of a Config.
 Ported from the SimLoop prototype without third-party dependencies.
@@ -25,7 +25,12 @@ class Talent:
 
 
 class Trees:
-    """Upstream talent tree (ui/sim/talents/trees/druid.json) and legality rules."""
+    """Upstream talent trees (ui/sim/talents/trees/<class>.json) and legality rules."""
+
+    @classmethod
+    def for_class(cls, class_file: str) -> "Trees":
+        from ..classes import CLASSES
+        return cls(DATA / f"{CLASSES[class_file]['tree']}-talents.json")
 
     def __init__(self, path: Path = DATA / "druid-talents.json"):
         self.talents: list[Talent] = []
@@ -46,7 +51,13 @@ class Trees:
     # -- encoding ---------------------------------------------------------
     def decode(self, text: str) -> tuple[int, ...]:
         ranks: list[int] = []
-        for part, lo, hi in zip(text.split("-"), self.splits[:-1], self.splits[1:], strict=True):
+        parts = text.split("-")
+        if len(parts) > len(self.splits) - 1:
+            raise ValueError("Too many talent trees")
+        parts += [""] * (len(self.splits) - 1 - len(parts))  # WoWSims drops empty trailing trees
+        for part, lo, hi in zip(parts, self.splits[:-1], self.splits[1:], strict=True):
+            if len(part) > hi - lo:
+                raise ValueError("A talent tree has more digits than talents")
             ranks.extend(int(c) for c in part.ljust(hi - lo, "0"))
         return tuple(ranks)
 
@@ -111,7 +122,11 @@ class Threshold:
 
 
 def load_thresholds(spec: str) -> list[Threshold]:
-    return [Threshold(**row) for row in json.loads((PARAMS / f"{spec}.json").read_text())["thresholds"]]
+    """Optimizable APL thresholds of a preset; presets without a threshold file optimize talents only."""
+    path = PARAMS / f"{spec}.json"
+    if not path.is_file():
+        return []
+    return [Threshold(**row) for row in json.loads(path.read_text())["thresholds"]]
 
 
 @dataclass(frozen=True)

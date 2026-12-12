@@ -84,9 +84,16 @@ if (!(Test-Python)) {
 }
 New-Item -ItemType Directory -Force -Path $app | Out-Null
 if ($source -ne $app) {
-    foreach ($name in 'addon','dist','local_bridge','research','tools','README.md','MOBILE_SETUP.md','ADDON_USER_GUIDE.md','INSTALL-FCC.cmd','start-bridge.cmd','start-fcc.cmd') {
+    foreach ($name in 'VERSION','addon','dist','local_bridge','research','tools','README.md','MOBILE_SETUP.md','ADDON_USER_GUIDE.md','INSTALL-FCC.cmd','start-bridge.cmd','start-fcc.cmd') {
         Copy-Item -LiteralPath (Join-Path $source $name) -Destination $app -Recurse -Force
     }
+}
+# The launcher lives outside the versioned app folders so the shortcut keeps working across updates;
+# it picks the app from Apps\current.json and installs new releases (tools\windows\FCC-Launcher.py).
+$launcher = Join-Path $base 'Launcher'
+New-Item -ItemType Directory -Force -Path $launcher | Out-Null
+foreach ($name in 'FCC-Launcher.py','FCC-Launch.cmd','FCC-Stop.cmd') {
+    Copy-Item -LiteralPath (Join-Path $app ('tools\windows\' + $name)) -Destination $launcher -Force
 }
 @'
 @echo off
@@ -94,8 +101,24 @@ if not "%~1"=="" (
   call "%~dp0start-bridge.cmd" --open %*
   exit /b
 )
-powershell.exe -NoProfile -File "%~dp0tools\windows\Launch-FCC.ps1"
+call "%LOCALAPPDATA%\FCC\Launcher\FCC-Launch.cmd" alt
 '@ | Set-Content -LiteralPath (Join-Path $app 'start-fcc.cmd') -Encoding Ascii
+
+# Automatic updates: the updater and tools\windows\FCC-Launcher.py read these two files.
+@{version=$version; app=('Anywhere-' + $version)} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $base 'Apps\current.json') -Encoding Ascii
+$launcherSettings = Join-Path $base 'launcher.json'
+if ($game) {
+    # Keep other settings (autoUpdate) and take the folder chosen in this run.
+    $settings = [ordered]@{autoUpdate=$true}
+    if (Test-Path -LiteralPath $launcherSettings) {
+        try {
+            $old = Get-Content -LiteralPath $launcherSettings -Raw | ConvertFrom-Json
+            foreach ($property in $old.PSObject.Properties) { $settings[$property.Name] = $property.Value }
+        } catch { Write-Host 'launcher.json was unreadable; writing a new one.' }
+    }
+    $settings['wowRoot'] = $game
+    $settings | ConvertTo-Json | Set-Content -LiteralPath $launcherSettings -Encoding UTF8
+}
 
 $install = @{Apply=$true}
 if ($game) { $install.WowForever = $game }
@@ -141,10 +164,11 @@ if (!(Confirm-Setup "Enable private HTTPS at https://$hostName for the login $lo
 @{host=$hostName; login=$login} | ConvertTo-Json | Set-Content -LiteralPath $privateConfig -Encoding Ascii
 Start-Process -FilePath (Join-Path $app 'start-fcc.cmd')
 $ready = $false
-for ($i=0; $i -lt 24; $i++) {
+# The launcher installs a newer release before it starts the bridge, which can take a few minutes.
+for ($i=0; $i -lt 600; $i++) {
     try {
         $response = Invoke-WebRequest -UseBasicParsing -Uri "$address/api/v1/sync" -TimeoutSec 2
-        if ($response.Headers['Server'] -like 'FCCBridge/0.4*' -and ($response.Content | ConvertFrom-Json).version -eq 1) {
+        if ($response.Headers['Server'] -like 'FCCBridge/*' -and ($response.Content | ConvertFrom-Json).version -eq 1) {
             $ready = $true
             break
         }

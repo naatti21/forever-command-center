@@ -35,7 +35,7 @@ jobs:
       - if: steps.tag.outputs.skip != 'true'
         run: luac5.1 -p addon/ForeverCommandCenter/*.lua addon/FCCResearchPack/*.lua
       - if: steps.tag.outputs.skip != 'true'
-        run: lua5.1 tests/addon_spec.lua && lua5.1 tests/legacy_tracker_spec.lua && lua5.1 tests/research_spec.lua
+        run: lua5.1 tests/addon_spec.lua && lua5.1 tests/legacy_tracker_spec.lua && lua5.1 tests/research_spec.lua && lua5.1 tests/talent_plan_spec.lua
       - if: steps.tag.outputs.skip != 'true'
         run: python -m unittest discover -s tests -p "test_*.py"
       - if: steps.tag.outputs.skip != 'true'

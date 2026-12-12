@@ -111,6 +111,8 @@ for _,width in ipairs({640, 1440}) do
     FCCDB={schemaVersion=2,characters={}}
     FCCPersonalDB=nil
     assert(loadfile(base .. "ResearchUI.lua"))("ForeverCommandCenter",ns)
+    assert(loadfile(base .. "TalentTrees.lua"))("ForeverCommandCenter",ns)
+    assert(loadfile(base .. "TalentPlan.lua"))("ForeverCommandCenter",ns)
     assert(ns.parsePersonalPlan("FCCPLAN1:220606=t,23198=o")[23198]=="owned")
     assert(not ns.parsePersonalPlan("FCCPLAN1:1=t,1=i"))
     assert(not ns.parsePersonalPlan("FCCPLAN1:2147483648=t"))
@@ -137,19 +139,19 @@ for _,width in ipairs({640, 1440}) do
     }}
     ns.updateSnapshot({name="Synthetic Mage",level=22,legacy={capturedAt=1700000000,challenges={challenge}}})
     click("Legacy")
-    assert(visible("Shadowfang Keep · suggested level 20–30"))
+    assert(visible("Shadowfang Keep · suggested level 20-30"))
     assert(not visible("Wailing Caverns · suggested"))
     assert(visible("[Missing] Novice Spelunker · 1/3 · +1 Legacy"), "challenge rows show criteria progress")
     click("[Missing] Novice Spelunker")
     assert(visible("[Missing] Novice Spelunker · 1/3"))
-    assert(visible("[Missing] Shadowfang Keep · level 20–30 · |cff8dd3baIn range now|r"), "missing dungeon shows its band")
+    assert(visible("[Missing] Shadowfang Keep · level 20-30 · |cff8dd3baIn range now|r"), "missing dungeon shows its band")
     assert(visible("[Missing] Shadowfang Keep") and visible("[Not observed] Wailing Caverns"))
     assert(visible("[Complete] The Deadmines"))
     ns.updateSnapshot({name="Vanu Naatti",level=27,legacy={capturedAt=1700000000,pointBudget=4,challenges={challenge},
         allocations={{tree="Adventure",nodeID=1,rank=2,name="Well Rested"},{tree="Professions",nodeID=2,rank=1}}}})
     ns.showSection("Legacy")
     assert(visible("Legacy points · 3/4 spent · 1 free · Adventure 2 · Professions 1 · Resourcefulness 0"))
-    assert(visible("Shadowfang Keep · suggested level 20–30"))
+    assert(visible("Shadowfang Keep · suggested level 20-30"))
     ns.updateSnapshot({name="Vanu Naatti",level=52,legacy={capturedAt=1700000000,challenges={challenge}}})
     ns.showSection("Legacy")
     assert(not visible("Shadowfang Keep · suggested"))
@@ -192,9 +194,31 @@ assert(not ns.parseSimBuild("FCCPLAN1:1=t"))
 FCCPersonalDB.simBuild=build
 ns.updateSnapshot({name="Synthetic Druid",level=60,classFile="DRUID",talentStatus="ok",talents={{spellID=16934,rank=5,name="Ferocity"}}})
 ns.showSection("Talents")
-assert(visible("Simulated build · Cat raid boss"))
-assert(visible("[✓] Ferocity · 5")); assert(visible("[ ] Feral Aggression · 2"))
-assert(visible("2 points still to place")); assert(visible("Bite energy target · 35"))
+assert(visible("Talent plan · Cat raid boss"))
+assert(visible("Next talent: Feral Swiftness 1/2 (Feral Combat)"))
+assert(visible("Point 6 (level 15)  ·  Feral Swiftness 0 > 1/2"))
+assert(visible("Points 7-10 (level 16)  ·  Furor 0 > 4/5")); assert(visible("Bite energy target · 35"))
+-- The tree: the next talent's tree is open, ranks are the plan's, "now" is what the character has.
+local function cell(name)
+    for _,f in ipairs(frames) do
+        if f.value==name and f.visible and f.parent and f.parent.visible and type(f.parent.glow)=="table" then return f.parent end
+    end
+end
+assert(visible("Feral Combat  10") and visible("Restoration  10") and visible("Balance  8"))
+local swift, ferocity, furor = assert(cell("Feral Swiftness")), assert(cell("Ferocity")), assert(cell("Furor"))
+assert(swift.glow:IsShown() and not ferocity.glow:IsShown(), "next talent is framed")
+equal(ferocity.rank.value, "5/5"); assert(not ferocity.now:IsShown())
+equal(furor.rank.value, "4/5"); equal(furor.now.value, "now 0")
+assert(visible("Gold frame: pick this next"))
+click("Restoration  10")
+assert(cell("Heart of the Wild") and not cell("Ferocity"), "tabs switch the tree")
+equal(cell("Naturalist").rank.value, "5/5")
+ns.showSection("Talents"); assert(cell("Heart of the Wild"), "the chosen tree stays open")
+equal(build.class,nil)
+assert(not ns.parseSimBuild("FCCSIM1;c=DEATHKNIGHT;t=05-5-5"))
+assert(not ns.parseSimBuild("FCCSIM1;c=MAGE;t=0000000000000000000000-5-5"))
+local mage=assert(ns.parseSimBuild("FCCSIM1;ctx=Talent plan;c=MAGE;t=23-5-05"))
+equal(mage.class,"MAGE"); equal(#mage.ranks,4); equal(mage.ranks[1].name,"Wand Specialization")
 local fresh=assert(ns.parseSimBuild(packet..";e=v1.0.35;d=2026-12-10"))
 equal(fresh.engine,"v1.0.35"); equal(fresh.simulatedOn,"2026-12-10")
 assert(not ns.parseSimBuild(packet..";e=v1|bad").engine)
@@ -206,11 +230,24 @@ fresh.gameBuild=ns.gameBuild(); assert(not ns.simBuildStale(fresh,2000))
 assert(ns.simBuildStale(fresh,1000+15*86400):find("15 days ago",1,true))
 FCCPersonalDB.simBuild=fresh; fresh.gameBuild="1.60.1.71000"
 ns.showSection("Talents"); assert(visible("Recommendation may be out of date"))
+FCCPersonalDB.simBuild=nil; ns.showSection("Talents")
+assert(visible("No talent plan yet") and visible("Your talents now"))
+equal(cell("Ferocity").rank.value, "5/5"); equal(cell("Furor").rank.value, "0/5"); assert(not cell("Furor").glow:IsShown())
+FCCPersonalDB.simBuild=fresh
+-- Points off the plan: respec first, so the tree frames no next pick.
+FCCPersonalDB.simBuild=assert(ns.parseSimBuild("FCCSIM1;ctx=Respec;c=DRUID;t=-05")); ns.showSection("Talents")
+assert(visible("Respec needed: Ferocity has 5, the plan has 0.")); assert(visible("Red frame: more points than the plan"))
+assert(cell("Furor") and not cell("Furor").glow:IsShown() and not cell("Ferocity").glow:IsShown())
+FCCPersonalDB.simBuild=fresh
+-- Readiness ticks saved under the original key (with an en dash) still show as done.
+FCCPersonalDB.readiness={["Enchanting 1–300 -kustannus arvioitu"]=true}
+ns.showSection("Crafting"); assert(visible("[x] Enchanting 1-300 cost estimated"))
 GetBuildInfo=realBuildInfo
 assert(loadfile(base .. "GearNames.lua"))("ForeverCommandCenter",ns)
 local bare=assert(ns.parseSimBuild("  050021-53200032123012125001-055\n"))
 equal(bare.ranks[1].name,"Genesis"); equal(bare.talents,"050021-53200032123012125001-055")
 assert(ns.parseSimBuild("/fcc sim FCCSIM1;t=050021-541-055"))
+local short=assert(ns.parseSimBuild("FCCSIM1;ctx=New plan;c=DRUID;t=-5;r=16934:5:Ferocity")); equal(short.talents,"-5")
 assert(not ns.parseSimBuild("050021-9-055")); assert(not ns.parseSimBuild("( Pawn: v1: \"x\": Agility=1 )"))
 local weighted=assert(ns.parseSimBuild("FCCSIM1;ctx=Cat raid;m=DPS 900;t=050021-541-055;w=1:1,0:0.887,18:0.791,28:-0.5"))
 equal(weighted.weights[1],1); equal(weighted.weights[18],0.791); equal(weighted.weights[28],-0.5); equal(#weighted.ranks,0)
@@ -221,6 +258,9 @@ C_Item={GetItemStats=function(link) if link=="L" then return {ITEM_MOD_AGILITY_S
 assert(loadfile(base .. "GearNames.lua"))("ForeverCommandCenter",ns)
 local pts=ns.itemPoints({link="L",enchantID=247},weighted.weights)
 assert(math.abs(pts-(4+7.91+3))<1e-9, pts)
+C_Item.GetItemStats=function() return {ITEM_MOD_SPELL_POWER_SHORT=20,ITEM_MOD_INTELLECT_SHORT=10,ITEM_MOD_BLOCK_VALUE_SHORT=5,ITEM_MOD_RANGED_ATTACK_POWER_SHORT=8} end
+local caster=assert(ns.parseSimBuild("FCCSIM1;t=05-5-5;w=5:1,3:0.5,24:0.1,15:0.2"))
+assert(math.abs(ns.itemPoints({link="C"},caster.weights)-(20+5+0.5+1.6))<1e-9)
 equal(ns.enchantName(8481),"Medium Armor Kit"); equal(ns.enchantName(1),"Enchant #1")
 FCCPersonalDB.simWeights={w=weighted.weights}
 ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",equipment={{slot=15,itemID=220606,link="L",enchantID=247}}})

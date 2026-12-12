@@ -6,20 +6,39 @@
 - Equipment: with stat weights set, every slot shows its best researched upgrade you can wear now (↑ +points and the item), and the selected slot shows it on top of the item card.
 - Item Library: quick slot and availability chips, a card grid with icons, slot, level and source, your wishlist marks and upgrade points, and "Show more" instead of a hard limit of 60.
 
-## Unreleased · Research you can act on
+## 0.8.0 Updates install themselves, on the PC and the phone — 2026-12-12
 
-- Research page redesigned: one bar per gear budget (best possible, within 95%, no T0.5, dungeon loot only…) with the simulated DPS/TPS and the gap to the best. Picking a bar shows that set as a gear grid with icons, quality colours and enchants, and a ✓ on every item you already wear.
-- New actions on the chosen set: Simulate with my gear (opens Simulation with the build filled in), Copy for the addon (/fcc sim) and Add missing items to the wishlist.
-- Idols show icons, the fight in plain words and a bar for the measured lead against the named rival idol instead of an item number. Findings are a compact list with an evidence tag (confirmed, screening, theory, review required). Data files and the FLB export moved under "Data files and exports".
-- Equipment shows the enchant name instead of "Enchant #id" when the catalogue knows it.
+- FCC updates itself: the desktop launcher installs each new release when it starts and checks again every few hours while it runs, then restarts on the new version. The in-game addon is updated at the same time; if WoW is open, it is updated the next time the game is closed and FCC starts or checks.
+- The phone app follows the PC: after the PC updates, the phone picks up the new version at its next sync and reloads once. The status line under the menu shows the version, for example "FCC 0.8.0", so you can see both are the same.
+- Downloads come only from FCC's own GitHub releases and are checked against the release's checksums before anything is replaced; old addon folders are kept in a backup.
 
-## Unreleased · Legacy trees and challenges
+## 0.7.1 The addon's Talents view as a talent tree — 2026-12-12
 
+- Addon, More > Talents: the class's talent trees drawn like the game's window, one tree at a time behind tabs (with the points in each tree): the game's own spell icons, the plan's rank on every talent ("4/5"), "now 0" where your rank differs, prerequisite lines, locked talents greyed out, and the next pick in a pulsing gold frame. Hover a talent for the game's tooltip plus the plan rank and what it still needs. Without a plan it shows the talents you have now.
+- The old plain list of learned talents and the Druid research leveling list are gone from that tab; the pick order stays below the tree.
+- Addon text no longer uses characters the game font cannot draw (arrows, minus and check marks showed as boxes). A test now checks every addon file for them.
+
+## 0.7.0 Every alt and profession at a glance, simulation for every class — 2026-12-12
+
+- Roster: how many of the nine classes and nine primary professions you have (and which are missing), total gold, and one row per character with level and XP, rested (↑ while it grows), professions, gold and when it was last seen. Click a name to open that character's briefing. Sort by level, rested, gold or last seen. On the phone each character is a card.
+- Professions: who holds each profession, at what skill, and the next step: train the next rank, the Legacy milestones at 150, 225 and 300 for crafting, or the cap. "Plan by class" shows each class's planned pair against what that character has learned, "Not learned" for a gap, and the classes you have no character for yet.
+- Simulation works for every DPS and tank spec, not only Feral: pick a class, a spec and build preset, and a fight (raid, dungeon, burst, or tank fights with threat and damage taken). Stat weights for each spec, and Equipment and the addon tooltip use the right spec's weights.
+
+## 0.6.0 Talent trees for every class, the next pick in game, Legacy trees and research you can act on — 2026-12-12
+
+- Talents page: every class's three trees laid out like the game's talent window (rows, columns, points needed per row, prerequisite arrows, ranks). Your learned talents fill in from the addon. Edit a plan with +1/−1 or by clicking the tree, paste a talent string, or load a simulator result. The page lists the order to pick the remaining points, with levels, and flags a respec when your points sit where the plan has none. Works on the phone with one tree at a time.
+- Send to the addon: Copy for the addon, then /fcc sim in game. The game's talent window marks the next talent with a pulsing gold frame and a banner ("Next talent: Furor 2/5"), staged clicks included; each level up says the next pick in chat; More → Talents shows the order.
+- Simulation results have Show in Talents next to each build, and the addon text now says which class the build is for.
+- Talent data for all nine classes comes from WoWSims Forever (tools/build_talent_trees.py).
 - The Legacy page shows the three Legacy trees (Adventure, Professions, Resourcefulness) as trees: ranks as pips, the 5 and 10 point gates, prerequisite lines, and which perks can take a point now. Tap a perk for its effect and exactly what it still needs. Tree rules live in `research/legacy-tree.json` and are checked against the planner's rules.
 - Challenges at a glance: points spent and free, challenges complete and points still to earn, a "Next up" list of missing dungeons that someone on the roster can run now (every challenge, not only Novice Spelunker), and the challenges closest to done with what is missing.
 - The challenge list has Unfinished / All / Complete filters, search, a progress bar per challenge and missing criteria first with the suggested level and the characters in range.
 - The Briefing's dungeon suggestions use the full dungeon catalog for every unfinished challenge.
 - Addon: the Legacy tab shows points per tree, progress (2/5) on every challenge, sorts by closest to done and lists missing criteria first with their level band and "In range now".
+- Research page redesigned: one bar per gear budget (best possible, within 95%, no T0.5, dungeon loot only…) with the simulated DPS/TPS and the gap to the best. Picking a bar shows that set as a gear grid with icons, quality colours and enchants, and a ✓ on every item you already wear.
+- New actions on the chosen set: Simulate with my gear (opens Simulation with the build filled in), Copy for the addon (/fcc sim) and Add missing items to the wishlist.
+- Idols show icons, the fight in plain words and a bar for the measured lead against the named rival idol instead of an item number. Findings are a compact list with an evidence tag (confirmed, screening, theory, review required). Data files and the FLB export moved under "Data files and exports".
+- Equipment shows the enchant name instead of "Enchant #id" when the catalogue knows it.
 
 ## 0.5.9 Where a character logged out — 2026-12-11
 

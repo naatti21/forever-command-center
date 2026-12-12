@@ -20,6 +20,7 @@ from pathlib import Path
 from statistics import fmean, stdev
 from uuid import uuid4
 
+from ..classes import CLASSES, PRESETS, SPECS, fights, registry
 from .engine import Cancelled, WowsimsEngine, equipment_from_observation, load_profile
 from .optimize import BUDGETS, optimize
 from .race import race
@@ -30,23 +31,11 @@ RELEASES = "https://github.com/wowsims/forever/releases/latest/download/"
 LATEST_RELEASE = "https://api.github.com/repos/wowsims/forever/releases/latest"
 WATCH_ISSUES = "https://api.github.com/repos/naatti21/forever-command-center/issues?labels=sim-watch&state=open&per_page=1"
 FRESHNESS_EVERY = 6 * 3600
-CONTEXTS = [
-    {"id": "cat-raid", "spec": "cat", "metric": "dps", "duration": 180, "front": False,
-     "label": "Cat: raid boss from behind, 3 min"},
-    {"id": "cat-front", "spec": "cat", "metric": "dps", "duration": 180, "front": True,
-     "label": "Cat: boss facing you, 3 min"},
-    {"id": "cat-dungeon", "spec": "cat", "metric": "dps", "duration": 60, "front": False,
-     "label": "Cat: dungeon boss, 1 min"},
-    {"id": "cat-burst", "spec": "cat", "metric": "dps", "duration": 15, "front": False,
-     "label": "Cat: short burst, 15 s"},
-    {"id": "bear-tank", "spec": "bear", "metric": "tps", "duration": 60, "survival": "dtps",
-     "label": "Bear: tanking a boss, 1 min"},
-    {"id": "bear-long", "spec": "bear", "metric": "tps", "duration": 180, "survival": "dtps",
-     "label": "Bear: long boss tank, 3 min"},
-]
+# Every preset's fights, Cat and Bear first ("cat-raid", "bear-tank", ... as before).
+CONTEXTS = [fight for preset_id in PRESETS for fight in fights(preset_id)]
 _CONTEXTS = {c["id"]: c for c in CONTEXTS}
 MODES = ("single", "compare", "optimize", "weights")
-_TALENTS = re.compile(r"[0-5]{0,30}-[0-5]{0,30}-[0-5]{0,30}")
+_TALENTS = re.compile(r"[0-5]{0,30}(-[0-5]{0,30}){0,2}")
 
 
 def _asset_name() -> str:
@@ -72,9 +61,13 @@ def _profile_thresholds(spec: str) -> tuple[tuple[str, float], ...]:
     return tuple(sorted(values.items()))
 
 
-def _weight_keys(spec: str):
+def _weight_keys(spec_id: str):
     from .weights import BY_SPEC
-    return BY_SPEC[spec]
+    return BY_SPEC[spec_id]
+
+
+def _class_of(preset_id: str) -> str:
+    return SPECS[PRESETS[preset_id][0]][0]
 
 
 def _describe(config: Config, spec: str) -> dict:
@@ -89,7 +82,7 @@ class SimulationService:
         self.launcher = list(launcher)  # tests run a Python stand-in for wowsimcli
         self.results_dir = self.data_dir / "results"
         self.cli_override = Path(cli) if cli else None
-        self.trees = Trees()
+        self._trees: dict[str, Trees] = {}
         self._lock = threading.Lock()
         self._job: dict | None = None
         self._cancel = threading.Event()
@@ -98,6 +91,11 @@ class SimulationService:
         self.check_updates = check_updates  # the desktop bridge asks GitHub; tests stay offline
         self._freshness: dict = {}
         self._freshness_at = 0.0
+
+    def trees(self, class_file: str = "DRUID") -> Trees:
+        if class_file not in self._trees:
+            self._trees[class_file] = Trees.for_class(class_file)
+        return self._trees[class_file]
 
     # -- engine ----------------------------------------------------------
     def engine_path(self) -> Path | None:
@@ -196,23 +194,28 @@ class SimulationService:
 
     # -- jobs ------------------------------------------------------------
     def status(self) -> dict:
-        defaults = {spec: {"talents": load_profile(spec)["raid"]["parties"][0]["players"][0]["talentsString"],
-                           "thresholds": [t.__dict__ for t in load_thresholds(spec)]} for spec in ("cat", "bear")}
+        if not hasattr(self, "_defaults"):
+            self._defaults = {p: {"talents": load_profile(p)["raid"]["parties"][0]["players"][0]["talentsString"],
+                                  "thresholds": [t.__dict__ for t in load_thresholds(p)]} for p in PRESETS}
+        defaults = self._defaults
         job = None
         if self._job:
             job = {k: v for k, v in self._job.items() if k not in ("thread",)}
         return {"engine": self.engine_info(), "install": dict(self._install), "contexts": CONTEXTS, "trees": self.tree_view(),
-                "defaults": defaults, "budgets": list(BUDGETS), "job": job, "results": self.results(),
+                "treesByClass": {c: self.tree_view(c) for c in CLASSES},
+                "defaults": defaults, "registry": registry(), "budgets": list(BUDGETS), "job": job, "results": self.results(),
                 "freshness": self.freshness()}
 
-    def tree_view(self) -> list[dict]:
+    def tree_view(self, class_file: str = "DRUID") -> list[dict]:
         """Talent tree layout for the dashboard, in talent-string order."""
-        if not hasattr(self, "_trees_view"):
-            raw = json.loads((Path(__file__).resolve().parent / "data" / "druid-talents.json").read_text(encoding="utf-8"))
-            self._trees_view = [{"name": tree["name"], "talents": [
+        views = self.__dict__.setdefault("_trees_view", {})
+        if class_file not in views:
+            name = CLASSES[class_file]["tree"]
+            raw = json.loads((Path(__file__).resolve().parent / "data" / f"{name}-talents.json").read_text(encoding="utf-8"))
+            views[class_file] = [{"name": tree["name"], "talents": [
                 {"key": t["fieldName"], "name": t["fancyName"], "row": t["location"]["rowIdx"], "col": t["location"]["colIdx"],
                  "max": t["maxPoints"], "spellId": t.get("spellId")} for t in tree["talents"]]} for tree in raw]
-        return self._trees_view
+        return views[class_file]
 
     def results(self, limit=12) -> list[dict]:
         if not self.results_dir.is_dir():
@@ -225,17 +228,21 @@ class SimulationService:
                 continue
         return rows
 
-    def _check_talents(self, text, full: bool) -> str:
+    def _check_talents(self, text, full: bool, class_file: str = "DRUID") -> str:
         if not isinstance(text, str) or not _TALENTS.fullmatch(text):
             raise ValueError("Talents must look like 050021-532000321230121-055")
-        build = self.trees.decode(text)
-        if any(r > t.max_rank for r, t in zip(build, self.trees.talents)):
+        trees = self.trees(class_file)
+        try:
+            build = trees.decode(text)
+        except ValueError:
+            raise ValueError(f"The talent build does not fit the {CLASSES[class_file]['name']} talent trees") from None
+        if any(r > t.max_rank for r, t in zip(build, trees.talents)):
             raise ValueError("A talent has more points than its maximum rank")
-        if full and not self.trees.legal(build):
+        if full and not trees.legal(build):
             raise ValueError("Optimization starts from a legal 51-point build")
-        if not full and (sum(build) > 51 or not self.trees.legal(build, sum(build))):
+        if not full and (sum(build) > 51 or not trees.legal(build, sum(build))):
             raise ValueError("The talent build is not legal")
-        return self.trees.encode(build)
+        return trees.encode(build)
 
     def start(self, body: dict) -> dict:
         if not isinstance(body, dict) or set(body) - {"mode", "context", "talents", "iterations", "budget", "gear"}:
@@ -249,7 +256,8 @@ class SimulationService:
         talents = body.get("talents")
         if not isinstance(talents, list) or not 1 <= len(talents) <= (6 if mode == "compare" else 1):
             raise ValueError("Choose talent builds")
-        talents = list(dict.fromkeys(self._check_talents(t, mode == "optimize") for t in talents))
+        class_file = _class_of(context["spec"])
+        talents = list(dict.fromkeys(self._check_talents(t, mode == "optimize", class_file) for t in talents))
         iterations = body.get("iterations", 5000)
         if not isinstance(iterations, int) or not 500 <= iterations <= 50000:
             raise ValueError("Iterations must be between 500 and 50000")
@@ -259,7 +267,7 @@ class SimulationService:
         gear = body.get("gear") or {"source": "reference"}
         if not isinstance(gear, dict) or gear.get("source") not in ("reference", "observed"):
             raise ValueError("Unknown gear source")
-        gear_label = "Research reference gear"
+        gear_label = "Research reference gear" if context["spec"] in ("cat", "bear") else "Preset gear"
         engine_gear = {}
         if gear["source"] == "observed":
             items = gear.get("equipment")
@@ -278,11 +286,12 @@ class SimulationService:
                 raise RuntimeError("Wait for the simulator install to finish")
             self._cancel = threading.Event()
             job = {"id": uuid4().hex[:12], "state": "running", "mode": mode, "context": context["id"],
-                   "contextLabel": context["label"], "spec": context["spec"], "metric": context["metric"],
+                   "contextLabel": context["label"], "spec": context["spec"], "specId": context["specId"],
+                   "classFile": class_file, "metric": context["metric"],
                    "gear": gear_label, "engine": info.get("version"), "startedAt": int(time.time()),
                    "progress": {"iterations": 0, "total": None, "stage": "Starting"}, "log": []}
             self._job = job
-        args = (job, context, talents, iterations, BUDGETS[budget], engine_gear, Path(info["path"]))
+        args = (job, context, talents, iterations, BUDGETS[budget], engine_gear, Path(info["path"]), class_file)
         threading.Thread(target=self._run, args=args, daemon=True).start()
         return {k: v for k, v in job.items()}
 
@@ -290,7 +299,7 @@ class SimulationService:
         self._cancel.set()
         return {"cancelling": bool(self._job and self._job["state"] == "running")}
 
-    def _run(self, job, context, talents, iterations, budget, gear, cli):
+    def _run(self, job, context, talents, iterations, budget, gear, cli, class_file="DRUID"):
         spec, metric = context["spec"], context["metric"]
         thresholds = load_thresholds(spec)
         progress = job["progress"]
@@ -318,14 +327,14 @@ class SimulationService:
                 rows[0]["meanCi95"] = rows[0]["ci95"]
                 summary = {"rows": rows}
             elif job["mode"] == "weights":
-                stats = len(_weight_keys(spec)) + 1
+                stats = len(_weight_keys(context["specId"])) + 1
                 progress["total"] = iterations * stats
                 log("Weighing stats on shared seeds")
                 config = Config(talents[0], start)
                 weights = stat_weights(engine, context, config, gear, iterations=iterations, block=min(iterations, 5000), log=log)
-                name = f"FCC {spec.title()} {context['id'].split('-', 1)[-1]}"
+                name = f"FCC {PRESETS[spec][1]} {context['id'].rsplit('-', 1)[-1]}"
                 summary = {**weights, "build": _describe(config, spec), "pawnName": name,
-                           "pawn": pawn_string(name, weights["rows"])}
+                           "pawn": pawn_string(name, weights["rows"], context["specId"])}
             elif job["mode"] == "compare":
                 progress["total"] = 20000 * len(talents)
                 log(f"Comparing {len(talents)} builds on shared seeds")
@@ -334,7 +343,7 @@ class SimulationService:
                 summary = {"rows": [self._race_row(r, spec) for r in result.ranking]}
             else:
                 log("Starting the search")
-                result = optimize(engine, context, [Config(talents[0], start)], gear, self.trees, thresholds,
+                result = optimize(engine, context, [Config(talents[0], start)], gear, self.trees(class_file), thresholds,
                                   metric=metric, budget=budget, log=log, **race_kw)
                 summary = {"rows": [self._race_row(r, spec) for r in result["holdout"]],
                            "best": _describe(result["best"], spec),

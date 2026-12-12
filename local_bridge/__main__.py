@@ -5,7 +5,10 @@ import math
 import os
 import re
 import sqlite3
+import subprocess
+import sys
 import threading
+import time
 import webbrowser
 import urllib.request
 from pathlib import Path
@@ -22,6 +25,51 @@ def _watch(store, interval, stop):
         store.refresh()
 
 
+def _addon_waiting(updater, wow_root):
+    """True when the addon is older than this app and WoW is closed, so the launcher can finish it now."""
+    if not wow_root:
+        return False
+    addon = Path(wow_root) / "Interface" / "AddOns" / "ForeverCommandCenter"
+    return addon.is_dir() and updater.addon_version(addon) != updater.own_version() and not updater.wow_running()
+
+
+def _auto_update(stop, wow_root=None, first=120, interval=3 * 3600, tick=600):
+    """Ask the desktop launcher to install a newer release, or to finish an addon update that waited for WoW
+    to close; the launcher restarts this bridge on the new version.
+
+    Only runs when the launcher started the bridge (FCC_LAUNCHER_SCRIPT) and FCC_AUTO_UPDATE is not "0".
+    GitHub is asked every `interval` seconds; the local addon check runs every `tick`.
+    """
+    launcher = os.environ.get("FCC_LAUNCHER_SCRIPT", "")
+    if os.environ.get("FCC_AUTO_UPDATE") == "0" or not launcher.endswith(".py") or not Path(launcher).is_file():
+        return
+    from . import updater
+    wait, next_check, quiet_until = first, 0.0, 0.0
+    while not stop.wait(wait):
+        wait = tick
+        reason = None
+        if time.monotonic() < quiet_until:
+            continue
+        if time.monotonic() >= next_check:
+            next_check = time.monotonic() + interval
+            try:
+                latest = updater.latest_release()
+                if updater.parse_version(latest["version"]) > (updater.parse_version(updater.own_version()) or (0, 0, 0)):
+                    reason = f"FCC {latest['version']} is available"
+            except (OSError, ValueError):
+                pass
+        if reason is None and _addon_waiting(updater, wow_root):
+            reason = "WoW is closed and the addon is older than the app"
+        if reason:
+            flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+            subprocess.Popen([sys.executable, launcher, "update", "--no-browser"], stdin=subprocess.DEVNULL,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=flags, close_fds=True)
+            print(f"{reason}; the launcher is updating.", flush=True)
+            # Keep watching: an addon-only update keeps this bridge running, and a failed download leaves
+            # it in place too. Wait an hour before asking again so a failing update does not loop.
+            quiet_until = time.monotonic() + 3600
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Serve Forever Command Center snapshots on this PC.")
     source = parser.add_mutually_exclusive_group()
@@ -31,6 +79,8 @@ def main(argv=None):
     parser.add_argument("--poll-interval", type=float, default=1.0, help="file polling interval in seconds")
     parser.add_argument("--research-only", action="store_true", help="start without a game account")
     parser.add_argument("--open", action="store_true", help="open the Connected dashboard")
+    parser.add_argument("--research-fallback", action="store_true",
+                        help="start in research mode when no game account is found (used by the desktop launcher)")
     default_db = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / ("FCC" if os.name == "nt" else ".fcc") / "anywhere.sqlite3"
     parser.add_argument("--database", type=Path, default=default_db)
     parser.add_argument("--wowsimcli", type=Path, help="use this wowsimcli executable for desktop simulations")
@@ -50,7 +100,7 @@ def main(argv=None):
         else:
             path = discover_saved_variables(explicit_path=args.saved_variables, wow_root=args.wow_root)
     except DiscoveryError as error:
-        if not args.open or args.saved_variables or args.wow_root:
+        if not args.research_fallback and (not args.open or args.saved_variables or args.wow_root):
             parser.error(str(error))
         path = Path.home() / ".fcc" / "research-mode-no-snapshot"
         print("Game account not selected. Starting research mode. Use --wow-root or --saved-variables to connect observations.", flush=True)
@@ -85,8 +135,10 @@ def main(argv=None):
 
     stop = threading.Event()
     watcher = threading.Thread(target=_watch, args=(store, args.poll_interval, stop), daemon=True)
+    updates = threading.Thread(target=_auto_update, args=(stop, args.wow_root), daemon=True)
     with server:
         watcher.start()
+        updates.start()
         print(f"FCC Local Data Bridge at http://127.0.0.1:{server.server_port}", flush=True)
         print(f"Connected dashboard at http://127.0.0.1:{server.server_port}/connected", flush=True)
         if args.open:
