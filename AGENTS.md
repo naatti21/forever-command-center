@@ -7,7 +7,7 @@ Claude-specific notes are in `CLAUDE.md`; security review rules are in `SECURITY
 
 The owner is Teemu (`naatti21`). Agents collaborate through GitHub pull requests so that he does not have to relay messages.
 
-1. **Author** (usually Claude) works on a branch (`claude/...`, `codex/...`), opens a pull request against `main` and describes what changed, why, how it was tested and which surfaces were checked.
+1. **Author** (usually Claude; Codex for graphics) works on a branch (`claude/...`, `codex/...`), opens a pull request against `main` and describes what changed, why, how it was tested and which surfaces were checked.
 2. **Reviewer** (usually Codex) reviews the pull request automatically using the guidelines below.
 3. The author answers every review comment: fixes it and pushes, or replies once with the reason it should stay as it is. The reviewer re-reviews new pushes.
 4. **Teemu approves and merges.** No agent merges a pull request, pushes straight to `main`, creates tags or releases, or deletes branches without Teemu's explicit approval in that pull request or thread.
@@ -15,6 +15,21 @@ The owner is Teemu (`naatti21`). Agents collaborate through GitHub pull requests
 If the author and reviewer disagree after one round, leave the thread open and let Teemu decide. Do not loop.
 
 Teemu writes Finnish. Write pull request descriptions and review comments in Finnish. App and addon UI text, code, code comments and commit messages stay in English.
+
+## Who does what
+
+Use each tool for what it is best at:
+
+- **Codex / ChatGPT: images and graphics, and review.** App and addon icons, illustrations, empty-state art, UI mockups and visual explorations before a UI change. Codex also reviews every pull request (see Review guidelines).
+- **Claude: implementation.** Code, tests, pull requests, fixing review comments, release notes, and checking each change on the addon, desktop and phone surfaces with screenshots.
+- Either agent may do the other's work when asked; the review rule still applies (the author never reviews its own pull request).
+
+Generated assets go in a pull request like any other change, with the prompt or source noted in the description:
+
+- Desktop and phone app images: `local_bridge/dashboard/` (PNG or SVG; app icons are `fcc-192.png` and `fcc-512.png`). Run `python tools/build_anywhere.py` afterwards so `sw.js` caches them and `dist/` is rebuilt.
+- In-game addon textures: `addon/ForeverCommandCenter/Media/`, as TGA (or BLP) with power-of-two sizes, since the WoW client cannot load PNG or SVG.
+- Mockups and visual explorations that are not shipped: `docs/design/`.
+- Keep images small (icons under 50 KB, illustrations under 300 KB). No Blizzard art or other copyrighted game assets.
 
 ## Repository map
 
