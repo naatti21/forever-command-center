@@ -113,6 +113,25 @@ class UpdaterTest(unittest.TestCase):
         later = updater.apply(self.home, self.wow, opener_for(archive()), running=lambda: False)
         self.assertEqual(later["addon"], "installed")
 
+    def test_failed_backup_move_restores_moved_addons(self):
+        from unittest import mock
+        pack = self.wow / "Interface" / "AddOns" / "FCCResearchPack"
+        pack.mkdir()
+        (pack / "FCCResearchPack.toc").write_text("## Title: Pack\n")
+        app = updater.install_app(self.home, updater.latest_release(opener_for(archive())), opener_for(archive()))
+        real_move = updater.shutil.move
+
+        def move(source, target):
+            if source.endswith("FCCResearchPack") and "Backups" in target:
+                raise PermissionError("locked")
+            return real_move(source, target)
+        with mock.patch.object(updater.shutil, "move", side_effect=move), self.assertRaises(PermissionError):
+            updater.install_addons(app, self.wow, self.home, running=lambda: False)
+        addon = self.wow / "Interface" / "AddOns" / "ForeverCommandCenter"
+        self.assertEqual(updater.addon_version(addon), "0.7.0")
+        self.assertTrue((addon / "Stale.lua").is_file())
+        self.assertTrue((pack / "FCCResearchPack.toc").is_file())
+
     def test_checksum_mismatch_keeps_current_app(self):
         result = updater.apply(self.home, None, opener_for(archive(), sums="0" * 64 + "  FCC-9.1.0.zip\n"))
         self.assertIn("SHA256", result["error"])
@@ -144,6 +163,19 @@ if __name__ == "__main__":
 
 
 class BridgeAutoUpdateTest(unittest.TestCase):
+    def test_research_fallback_without_game_data(self):
+        from unittest import mock
+        from local_bridge import __main__ as bridge
+        import contextlib
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(bridge, "make_server", side_effect=OSError("stop here")), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as stopped:
+                bridge.main(["--research-fallback", "--wow-root", tmp, "--database", str(Path(tmp) / "db.sqlite3"), "--port", "0"])
+        self.assertEqual(stopped.exception.code, 2)
+        self.assertIn("Starting research mode", out.getvalue())
+
+
     def test_bridge_asks_launcher_only_for_newer_release(self):
         import os
         import threading
@@ -157,7 +189,7 @@ class BridgeAutoUpdateTest(unittest.TestCase):
                 with mock.patch.dict(os.environ, {"FCC_LAUNCHER": str(launcher), "FCC_AUTO_UPDATE": "1"}), \
                         mock.patch.object(updater, "latest_release", return_value={"version": latest}), \
                         mock.patch.object(bridge.subprocess, "Popen") as popen, \
-                        mock.patch.object(stop, "wait", side_effect=[False, True]):
+                        mock.patch.object(stop, "wait", side_effect=[False, True]), mock.patch("builtins.print"):
                     bridge._auto_update(stop, first=0)
                 self.assertEqual(popen.call_count, expected)
                 if expected:

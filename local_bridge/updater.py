@@ -166,18 +166,23 @@ def install_addons(app, wow_root, home, running=wow_running):
         return "waiting-for-wow"
     backup = home / "Backups" / time.strftime("addons-%Y%m%d-%H%M%S")
     backup.mkdir(parents=True, exist_ok=True)
-    for name in ADDONS:
-        if (addons / name).exists():
-            shutil.move(str(addons / name), str(backup / name))
+    moved, copied = [], []
     try:
+        for name in ADDONS:
+            if (addons / name).exists():
+                shutil.move(str(addons / name), str(backup / name))
+                moved.append(name)
         if running():
             raise RuntimeError("WoW opened during the addon update")
         for name in ADDONS:
+            copied.append(name)
             shutil.copytree(app / "addon" / name, addons / name)
     except Exception:
-        for name in ADDONS:
+        # Put back exactly what was moved; folders this run never touched stay as they are.
+        for name in copied:
             shutil.rmtree(addons / name, ignore_errors=True)
-            if (backup / name).exists():
+        for name in moved:
+            if not (addons / name).exists():
                 shutil.move(str(backup / name), str(addons / name))
         raise
     return "installed"

@@ -84,7 +84,7 @@ if (!(Test-Python)) {
 }
 New-Item -ItemType Directory -Force -Path $app | Out-Null
 if ($source -ne $app) {
-    foreach ($name in 'addon','dist','local_bridge','research','tools','README.md','MOBILE_SETUP.md','ADDON_USER_GUIDE.md','INSTALL-FCC.cmd','start-bridge.cmd','start-fcc.cmd') {
+    foreach ($name in 'VERSION','addon','dist','local_bridge','research','tools','README.md','MOBILE_SETUP.md','ADDON_USER_GUIDE.md','INSTALL-FCC.cmd','start-bridge.cmd','start-fcc.cmd') {
         Copy-Item -LiteralPath (Join-Path $source $name) -Destination $app -Recurse -Force
     }
 }

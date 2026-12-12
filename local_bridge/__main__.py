@@ -57,6 +57,8 @@ def main(argv=None):
     parser.add_argument("--poll-interval", type=float, default=1.0, help="file polling interval in seconds")
     parser.add_argument("--research-only", action="store_true", help="start without a game account")
     parser.add_argument("--open", action="store_true", help="open the Connected dashboard")
+    parser.add_argument("--research-fallback", action="store_true",
+                        help="start in research mode when no game account is found (used by the desktop launcher)")
     default_db = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / ("FCC" if os.name == "nt" else ".fcc") / "anywhere.sqlite3"
     parser.add_argument("--database", type=Path, default=default_db)
     parser.add_argument("--wowsimcli", type=Path, help="use this wowsimcli executable for desktop simulations")
@@ -76,7 +78,7 @@ def main(argv=None):
         else:
             path = discover_saved_variables(explicit_path=args.saved_variables, wow_root=args.wow_root)
     except DiscoveryError as error:
-        if not args.open or args.saved_variables or args.wow_root:
+        if not args.research_fallback and (not args.open or args.saved_variables or args.wow_root):
             parser.error(str(error))
         path = Path.home() / ".fcc" / "research-mode-no-snapshot"
         print("Game account not selected. Starting research mode. Use --wow-root or --saved-variables to connect observations.", flush=True)

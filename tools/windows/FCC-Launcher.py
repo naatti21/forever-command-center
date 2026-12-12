@@ -109,13 +109,15 @@ def stop_owned_bridge():
     return stopped
 
 
-def served_asset():
+def served_version():
+    """The release the running bridge reports in its Server header (FCCBridge/<version>), or None."""
     connection = http.client.HTTPConnection(HOST, PORT, timeout=1)
     try:
-        connection.request("GET", "/connected.js")
+        connection.request("GET", "/health")
         response = connection.getresponse()
-        if response.status == 200:
-            return response.read(2 * 1024 * 1024)
+        response.read(64 * 1024)
+        server = response.getheader("Server", "")
+        return server.split()[0].removeprefix("FCCBridge/") if server.startswith("FCCBridge/") else ""
     except (OSError, http.client.HTTPException):
         return None
     finally:
@@ -123,7 +125,8 @@ def served_asset():
 
 
 def bridge_arguments(wow):
-    args = [sys.executable, "-m", "local_bridge"] + (["--wow-root", str(wow)] if wow else [])
+    # Research mode when no game data is found yet (app-only setup), without opening a browser.
+    args = [sys.executable, "-m", "local_bridge", "--research-fallback"] + (["--wow-root", str(wow)] if wow else [])
     if not PRIVATE_CONFIG.is_file():
         return args
     config = json.loads(PRIVATE_CONFIG.read_text(encoding="utf-8-sig"))
@@ -162,11 +165,11 @@ def replace_launcher(app):
 
 
 def ensure_bridge(app, wow):
-    expected = (app / "local_bridge" / "dashboard" / "connected.js").read_bytes()
-    asset = served_asset()
-    if asset is not None and asset != expected and stop_owned_bridge():
-        asset = None
-    if asset is None:
+    expected = (app / "VERSION").read_text(encoding="utf-8").strip()
+    running = served_version()
+    if running is not None and running != expected and stop_owned_bridge():
+        running = None
+    if running is None:
         environment = dict(os.environ, FCC_LAUNCHER=str(Path(__file__).resolve()))
         with (RUNTIME / "bridge.log").open("wb") as output, (RUNTIME / "bridge-error.log").open("wb") as errors:
             process = subprocess.Popen(
@@ -183,12 +186,12 @@ def ensure_bridge(app, wow):
         deadline = time.monotonic() + 8
         while time.monotonic() < deadline and process.poll() is None:
             time.sleep(0.15)
-            asset = served_asset()
-            if asset is not None:
+            running = served_version()
+            if running is not None:
                 break
-    if asset is None:
+    if running is None:
         raise RuntimeError(f"The bridge did not answer. See {RUNTIME / 'bridge-error.log'}.")
-    if asset != expected:
+    if running != expected:
         raise RuntimeError("Another app version answers on port 8765. Close it from its own window and retry.")
 
 
