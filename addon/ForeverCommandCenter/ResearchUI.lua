@@ -68,23 +68,28 @@ function ns.parsePersonalPlan(text)
     return mapped
 end
 
--- FCCSIM1;ctx=...;m=DPS 491.6;t=<talents>;r=spell:rank:Name,...;th=Name=Value,...;e=<engine>;d=<YYYY-MM-DD>;w=<stat index>:<weight>,...
--- Produced by the desktop Simulation page. Parsed strictly; nothing is executed.
--- A bare talent string (Copy talents in the app) becomes a build too, using the tree order in GearNames.lua.
-local function talentsOnly(talents)
-    if not ns.druidTalents then return end
-    local parts, ranks = {}, {}
-    for part in (talents .. "-"):gmatch("([0-5]*)%-") do parts[#parts + 1] = part end
-    if #parts ~= 3 then return end
-    for i, tree in ipairs(ns.druidTalents) do
-        if #parts[i] > #tree then return end
-        for j = 1, #parts[i] do
-            local rank, talent = tonumber(parts[i]:sub(j, j)), tree[j]
-            if rank > talent[3] then return end
-            if rank > 0 then ranks[#ranks + 1] = {spellID=talent[1], rank=rank, name=talent[2]} end
+-- FCCSIM1;ctx=...;c=<CLASS>;m=DPS 491.6;t=<talents>;r=spell:rank:Name,...;th=Name=Value,...;e=<engine>;d=<YYYY-MM-DD>;w=<stat index>:<weight>,...
+-- Produced by the app's Simulation and Talents pages. Parsed strictly; nothing is executed.
+-- c= is the game class file (DRUID, MAGE, ...); without it the build is Druid (older app versions).
+-- A bare talent string (Copy talent string in the app) becomes a build for the player's own class.
+local function talentRanks(class, talents)
+    local trees = ns.classTrees and ns.classTrees(class)
+    local ranks = trees and ns.talentPlanDecode(trees, talents)
+    if not ranks then return end
+    local out = {}
+    for i, tree in ipairs(trees) do
+        for j, talent in ipairs(tree.talents) do
+            if ranks[i][j] > 0 then out[#out + 1] = {spellID=talent[1], rank=ranks[i][j], name=talent[2]} end
         end
     end
-    return {talents=talents, context="Talent string from the FCC app", metric="", ranks=ranks, thresholds={}}
+    return out
+end
+
+local function talentsOnly(talents)
+    local class = (ns.playerClass and ns.playerClass()) or "DRUID"
+    local ranks = talentRanks(class, talents)
+    if not ranks then return end
+    return {talents=talents, class=class, context="Talent string from the FCC app", metric="", ranks=ranks, thresholds={}}
 end
 
 function ns.parseSimBuild(text)
@@ -98,9 +103,11 @@ function ns.parseSimBuild(text)
         if not key or fields[key] then return end
         fields[key] = value
     end
+    if fields.c and not (ns.talentTrees and ns.talentTrees[fields.c]) then return end
     local talents = fields.t
     if not talents or not talents:match("^[0-5]*%-[0-5]*%-[0-5]*$") or #talents > 80 then return end
-    local build = {talents=talents, context=(fields.ctx or ""):sub(1, 80), metric=(fields.m or ""):sub(1, 40), ranks={}, thresholds={}}
+    local build = {talents=talents, class=fields.c, context=(fields.ctx or ""):sub(1, 80), metric=(fields.m or ""):sub(1, 40), ranks={}, thresholds={}}
+    if ns.talentTrees and not talentRanks(fields.c or "DRUID", talents) then return end
     if fields.e and fields.e:match("^[%w%.%-]+$") and #fields.e <= 40 then build.engine = fields.e end
     if fields.d and fields.d:match("^%d%d%d%d%-%d%d%-%d%d$") then build.simulatedOn = fields.d end
     if fields.w and fields.w ~= "" then
@@ -122,6 +129,8 @@ function ns.parseSimBuild(text)
             build.ranks[#build.ranks + 1] = {spellID=tonumber(spell), rank=tonumber(rank), name=name}
         end
     end
+    -- A plan from the Talents page carries only t=; its ranks come from the class's trees.
+    if #build.ranks == 0 and not build.weights then build.ranks = talentRanks(fields.c or "DRUID", talents) or {} end
     for entry in ((fields.th or "") .. ","):gmatch("(.-),") do
         if entry ~= "" then
             local name, value = entry:match("^([%w %(%)%-]+)=([%d%.]+[s%%]?)$")
@@ -140,7 +149,8 @@ end
 
 -- Why a saved simulated build may no longer match the game, or nil while it is fresh.
 function ns.simBuildStale(build, now)
-    if type(build) ~= "table" then return end
+    -- A plain talent plan (no simulated number) does not age with the game build.
+    if type(build) ~= "table" or build.metric == "" then return end
     local current = ns.gameBuild()
     if build.gameBuild and current and build.gameBuild ~= current then
         return "The game updated since this build was simulated (" .. build.gameBuild .. " → " .. current .. ")."
@@ -154,7 +164,7 @@ end
 function ns.importSimBuild()
     if not StaticPopupDialogs or not StaticPopup_Show or not personal() then return end
     StaticPopupDialogs.FCC_SIM_BUILD = {
-        text="Paste the text from the FCC app (simulation result → Copy for the addon) with Ctrl+V.",
+        text="Paste the text from the FCC app (Talents or Simulation → Copy for the addon) with Ctrl+V.",
         button1="Import", button2="Cancel", hasEditBox=true, maxLetters=4096, timeout=0, hideOnEscape=true,
         OnShow=function(dialog)
             -- Long builds must not be cut at the default 255 letters.
@@ -179,8 +189,9 @@ function ns.importSimBuild()
             end
             if #build.ranks > 0 or not build.weights then
                 p.simBuild = build
-                print("FCC: Simulated build saved. Open More → Talents to compare it with your talents." .. (build.weights and " Stat weights saved too: Gear shows points." or ""))
+                print("FCC: Talent plan saved. The game's talent window now marks the next talent; More → Talents shows the order." .. (build.weights and " Stat weights saved too: Gear shows points." or ""))
                 if ns.showSection then ns.showSection("Talents") end
+                if ns.updateTalentHighlight then ns.updateTalentHighlight() end
             else
                 print("FCC: Stat weights saved. The Gear tab now shows points for each item.")
                 if ns.showSection then ns.showSection("Gear") end
@@ -681,8 +692,12 @@ local function refresh()
             end
         end
         if p and p.simBuild then
-            section("Simulated build")
+            section("Talent plan")
             row(p.simBuild.context .. (p.simBuild.metric ~= "" and " · " .. p.simBuild.metric or ""), function() ns.showSection("Talents") end)
+            local status, state = ns.talentPlanState(p.simBuild, snapshot and snapshot.talents)
+            if status ~= "ok" or state.next or #state.plan.offPlan > 0 then
+                row(ns.talentPlanSummary(status, state), function() ns.showSection("Talents") end)
+            end
         end
         if pack then row("|cff8a93a0Research Pack " .. (pack.mission007Candidate and pack.mission007Candidate.packVersion or pack.manifest.version) .. "|r") end
         local shown=0
@@ -704,35 +719,36 @@ local function refresh()
     elseif tab == "Talents" then
         local sim = p and type(p.simBuild) == "table" and p.simBuild
         if sim then
-            local learned = {}
-            for _, talent in ipairs(snapshot and snapshot.talents or {}) do
-                learned[talent.spellID] = math.max(learned[talent.spellID] or 0, talent.rank)
-            end
-            row("Simulated build · " .. sim.context .. (sim.metric ~= "" and " · " .. sim.metric or ""))
+            row("Talent plan · " .. sim.context .. (sim.metric ~= "" and " · " .. sim.metric or ""))
             local stale = ns.simBuildStale(sim)
-            if stale then
+            if stale and sim.metric ~= "" then
                 row("|cffff9933Recommendation may be out of date.|r " .. stale)
                 row("Run the simulation again in the FCC app, then /fcc sim.", ns.importSimBuild)
             elseif sim.simulatedOn or sim.engine then
                 row("Simulated " .. (sim.simulatedOn or "") .. (sim.engine and " · wowsimcli " .. sim.engine or ""))
             end
             row(sim.talents)
-            local missing = 0
-            for _, t in ipairs(sim.ranks or {}) do
-                local have = learned[t.spellID] or 0
-                if have < t.rank then missing = missing + (t.rank - have) end
-                local mark = have >= t.rank and "[✓] " or (have > 0 and "[" .. have .. "] " or "[ ] ")
-                row(mark .. t.name .. " · " .. t.rank)
+            local status, state = ns.talentPlanState(sim, snapshot and snapshot.talents)
+            row("|cffffd100" .. ns.talentPlanSummary(status, state) .. "|r")
+            if status == "ok" then
+                if state.next then row("The game's talent window marks it with a gold frame (FCC next).") end
+                local groups = ns.talentPlanGroups(state.trees, state.plan)
+                if #groups > 0 then section("Pick order from your talents now") end
+                for k, g in ipairs(groups) do
+                    if k > 12 then row("… " .. (#groups - 12) .. " more steps"); break end
+                    local points = g.firstPoint == g.lastPoint and "Point " .. g.firstPoint or "Points " .. g.firstPoint .. "–" .. g.lastPoint
+                    row(points .. " (level " .. (g.firstPoint + 9) .. ")  ·  " .. g.name .. " " .. g.from .. "→" .. g.to .. "/" .. g.max)
+                end
             end
-            row(missing == 0 and "You have every point of this build." or missing .. " points still to place. [n] shows your current rank.")
             if #(sim.thresholds or {}) > 0 then
-                row("Start thresholds for the rotation")
+                section("Start thresholds for the rotation")
                 for _, th in ipairs(sim.thresholds) do row(th.name .. " · " .. th.value) end
             end
-            row("Import a new simulated build", ns.importSimBuild)
-            row("Remove the simulated build", function() p.simBuild = nil; refresh() end)
+            row("Import a new build", ns.importSimBuild)
+            row("Remove the talent plan", function() p.simBuild = nil; refresh(); if ns.updateTalentHighlight then ns.updateTalentHighlight() end end)
         else
-            row("Import a simulated build from the FCC app", ns.importSimBuild)
+            row("No talent plan yet. In the FCC app open Talents, pick a build and press Copy for the addon.")
+            row("Import a build from the FCC app", ns.importSimBuild)
         end
         row("Observed learned talents")
         if not snapshot or not snapshot.talents then row("Unknown · " .. (snapshot and snapshot.talentStatus or "no snapshot")) end

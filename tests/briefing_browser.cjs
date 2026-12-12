@@ -127,8 +127,10 @@ async function until(check,label) {
         await js("location.hash='#equipment';true");await view("Idol of the Dream");
         assert(await js("document.querySelectorAll('.equipment-grid .doll-slot').length===19 && !!document.querySelector('.equipment-grid .item-icon')"));
         await js("location.hash='#talents';true");await view("Feral Combat");
-        await js("Array.from(document.querySelectorAll('.talent-tier button')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
-        await view("encounter and legal talent swaps");
+        await view("Send to the addon");
+        assert(await js("document.querySelectorAll('.tt-tree').length===3 && document.querySelectorAll('.tt-arrow').length>0"));
+        await js("Array.from(document.querySelectorAll('.tt-cell')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
+        await view("Needs 25 points in Feral Combat");
         await js("location.hash='#items';true");await view("Item Library");
         await js("location.hash='#research';true");await view("Export Cat research weights for FLB");
         await js(`Array.from(document.querySelectorAll('#view summary')).find(e=>e.textContent==="Export Cat research weights for FLB").click();true`);

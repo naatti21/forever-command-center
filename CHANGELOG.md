@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 Talent trees like the game, and the next pick in game — 2026-12-12
+
+- Talents page: every class's three trees laid out like the game's talent window (rows, columns, points needed per row, prerequisite arrows, ranks). Your learned talents fill in from the addon. Edit a plan with +1/−1 or by clicking the tree, paste a talent string, or load a simulator result. The page lists the order to pick the remaining points, with levels, and flags a respec when your points sit where the plan has none. Works on the phone with one tree at a time.
+- Send to the addon: Copy for the addon, then /fcc sim in game. The game's talent window marks the next talent with a pulsing gold frame and a banner ("Next talent: Furor 2/5"), staged clicks included; each level up says the next pick in chat; More → Talents shows the order.
+- Simulation results have Show in Talents next to each build, and the addon text now says which class the build is for.
+- Talent data for all nine classes comes from WoWSims Forever (tools/build_talent_trees.py).
+
 ## 0.5.9 Where a character logged out — 2026-12-11
 
 - Each character shows where it was last seen: in a rest area (an inn, a city or a sleeping bag), where rested keeps growing while offline (marked ↑ in the list, with hours to full), or outside one, where rested stays as it was. Outside a rest area the app no longer assumes any growth, so the number is exact instead of a lower bound.
