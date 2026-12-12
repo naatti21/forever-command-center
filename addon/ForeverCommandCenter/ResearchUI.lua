@@ -252,6 +252,7 @@ end
 
 local function selectedPoints(p, id, link)
     if not (p and p.simWeights) then return end
+    -- selectedEntry is set only by a paperdoll pick and cleared on every other selection change.
     local entry = selectedEntry and selectedEntry.itemID == id and selectedEntry or {link=link}
     return ns.itemPoints(entry, p.simWeights.w)
 end
@@ -778,7 +779,7 @@ local function refresh()
 
     local function itemRow(item, prefix, link)
         row((prefix or "") .. item.name .. "  ·  " .. itemStatus(item.id), function()
-            selectedItem = item.id
+            selectedItem, selectedEntry = item.id, nil
             scroll:SetVerticalScroll(0)
             refresh()
         end, item.id, link)
@@ -1359,7 +1360,7 @@ local function createWindow()
     search:SetPoint("TOPLEFT", 64, -70)
     searchLabel = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     searchLabel:SetPoint("RIGHT", search, "LEFT", -7, 0); searchLabel:SetText("Search")
-    search:SetScript("OnTextChanged", function() selectedItem,selectedLegacyChallenge = nil,nil; scroll:SetVerticalScroll(0); refresh() end)
+    search:SetScript("OnTextChanged", function() selectedItem,selectedEntry,selectedLegacyChallenge = nil,nil,nil; scroll:SetVerticalScroll(0); refresh() end)
     search:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     filter = button(window, "Role", 100, "LEFT", search, "RIGHT", 7, 0, function()
         if not p then return end
@@ -1374,7 +1375,7 @@ local function createWindow()
         refresh()
     end)
     back = button(window, "Back", 64, "TOPRIGHT", window, "TOPRIGHT", -13, -39, function()
-        if selectedItem then selectedItem = nil else selectedDungeon,selectedLegacyChallenge = nil,nil end
+        if selectedItem then selectedItem, selectedEntry = nil, nil else selectedDungeon,selectedLegacyChallenge = nil,nil end
         scroll:SetVerticalScroll(0); refresh()
     end)
     tip(filter, "Role filter", "Click to switch: all roles, Cat, Bear.")
@@ -1403,7 +1404,7 @@ end
 
 function ns.showSection(section)
     createWindow()
-    tab,selectedItem,selectedDungeon,selectedLegacyChallenge=section,nil,nil,nil
+    tab,selectedItem,selectedEntry,selectedDungeon,selectedLegacyChallenge=section,nil,nil,nil,nil
     if section=="Dungeons" and type(GetInstanceInfo)=="function" then
         local ok,name,instanceType=pcall(GetInstanceInfo)
         name=safe(name);instanceType=safe(instanceType)
