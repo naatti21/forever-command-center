@@ -27,8 +27,11 @@ const talentPlan = (() => {
         return ranks;
     }
 
-    // "050022--055" style; trailing empty trees are dropped, so an empty plan is "".
-    function encode(ranks) { return ranks.map(tree => tree.join("").replace(/0+$/, "")).join("-").replace(/-+$/, ""); }
+    // "050022--055" style with every tree's segment, as the addon and WoWSims expect; an empty plan is "".
+    function encode(ranks) {
+        const text = ranks.map(tree => tree.join("").replace(/0+$/, "")).join("-");
+        return /^-*$/.test(text) ? "" : text;
+    }
 
     const spent = tree => tree.reduce((a, b) => a + b, 0);
     const total = ranks => ranks.reduce((a, t) => a + spent(t), 0);

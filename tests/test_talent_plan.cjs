@@ -26,6 +26,9 @@ assert.equal(tp.decode(druid, "9-9-9"), null);
 assert.equal(tp.decode(druid, "0500220000000000000-5-5"), null, "too many talents for Balance");
 assert.equal(tp.decode(druid, "1-1-1-1"), null);
 assert.deepEqual(tp.decode(druid, ""), tp.empty(druid));
+const feroOnly = tp.empty(druid); feroOnly[1][0] = 5;
+assert.equal(tp.encode(feroOnly), "-5-", "every tree keeps its segment for the addon");
+assert.equal(tp.encode(tp.empty(druid)), "");
 
 // Buying follows the game's rules: 5 points per row in the tree, prerequisites maxed, 51 points.
 const e = tp.empty(druid);

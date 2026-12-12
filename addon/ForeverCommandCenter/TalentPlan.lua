@@ -173,7 +173,9 @@ function ns.liveTalentRanks(trees)
 end
 
 -- The saved plan for this character, checked against the player's class.
--- Returns status ("none", "class", "invalid", "ok"), and for "ok" a table with the plan details.
+-- Returns status ("none", "class", "invalid", "unread", "ok"), and for "ok" a table with the plan details.
+-- "unread": the game's talents cannot be read now (combat) and no observed ranks were given, so
+-- nothing is recommended rather than guessing from an empty tree.
 function ns.talentPlanState(build, rows)
     build = build or (FCCPersonalDB and FCCPersonalDB.simBuild)
     if type(build) ~= "table" or type(build.talents) ~= "string" then return "none" end
@@ -184,7 +186,10 @@ function ns.talentPlanState(build, rows)
     local want = trees and ns.talentPlanDecode(trees, build.talents)
     if not want then return "invalid" end
     local have, nodes = ns.liveTalentRanks(trees)
-    if not have then have = ns.talentRanksFromRows(trees, rows) end
+    if not have then
+        if type(rows) ~= "table" then return "unread" end
+        have = ns.talentRanksFromRows(trees, rows)
+    end
     local plan = ns.talentPlanOrder(trees, want, have)
     local nextStep = plan.steps[1]
     local state = {trees=trees, want=want, have=have, nodes=nodes or {}, plan=plan, class=planClass}
@@ -215,6 +220,7 @@ function ns.talentPlanSummary(status, state)
     if status == "none" then return "No talent plan. In the FCC app, open Talents and press Copy for the addon, then /fcc sim." end
     if status == "class" then return "The talent plan is for " .. state.planClass:lower() .. ", this character is " .. state.class:lower() .. "." end
     if status == "invalid" then return "The talent plan does not fit this class's talent trees." end
+    if status == "unread" then return "Talents cannot be read right now (in combat). The next pick shows after combat." end
     local off = state.plan.offPlan[1]
     if off then
         local t = state.trees[off.tree].talents[off.index]
@@ -340,8 +346,12 @@ function ns.hookTalentFrame()
 end
 
 -- A chat line when a level brings a new point, so the plan is followed without opening anything.
+-- In combat the talents cannot be read, so the line waits for combat to end.
+local announceAfterCombat
 function ns.announceNextTalent()
     local status, state = ns.talentPlanState()
+    if status == "unread" then announceAfterCombat = true; return end
+    announceAfterCombat = nil
     if status == "ok" and (state.next or #state.plan.offPlan > 0) then
         print("|cffd6aa5aFCC:|r " .. ns.talentPlanSummary(status, state))
     end
@@ -353,9 +363,13 @@ if type(CreateFrame) == "function" then
         pcall(events.RegisterEvent, events, "ADDON_LOADED")
         pcall(events.RegisterEvent, events, "PLAYER_LOGIN")
         pcall(events.RegisterEvent, events, "PLAYER_LEVEL_UP")
+        pcall(events.RegisterEvent, events, "PLAYER_REGEN_ENABLED")
         events:SetScript("OnEvent", function(_, event, arg)
             if event == "ADDON_LOADED" and arg == "Blizzard_PlayerSpells" then ns.hookTalentFrame()
             elseif event == "PLAYER_LOGIN" then ns.hookTalentFrame()
+            elseif event == "PLAYER_REGEN_ENABLED" then
+                if announceAfterCombat then ns.announceNextTalent() end
+                ns.updateTalentHighlight()
             elseif event == "PLAYER_LEVEL_UP" and type(arg) == "number" and arg >= 10 then
                 local after = type(C_Timer) == "table" and C_Timer.After
                 if type(after) == "function" then after(2, ns.announceNextTalent) else ns.announceNextTalent() end

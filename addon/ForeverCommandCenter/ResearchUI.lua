@@ -105,7 +105,8 @@ function ns.parseSimBuild(text)
     end
     if fields.c and not (ns.talentTrees and ns.talentTrees[fields.c]) then return end
     local talents = fields.t
-    if not talents or not talents:match("^[0-5]*%-[0-5]*%-[0-5]*$") or #talents > 80 then return end
+    -- Older app builds could drop trailing empty trees ("-5"), so one to three segments are accepted.
+    if not talents or not talents:match("^[0-5]*%-?[0-5]*%-?[0-5]*$") or #talents > 80 then return end
     local build = {talents=talents, class=fields.c, context=(fields.ctx or ""):sub(1, 80), metric=(fields.m or ""):sub(1, 40), ranks={}, thresholds={}}
     if ns.talentTrees and not talentRanks(fields.c or "DRUID", talents) then return end
     if fields.e and fields.e:match("^[%w%.%-]+$") and #fields.e <= 40 then build.engine = fields.e end

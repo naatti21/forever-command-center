@@ -131,9 +131,20 @@ events.scripts.OnEvent(events, "PLAYER_LEVEL_UP", 22)
 print = realPrint
 assert(lines[1] and lines[1]:find("Next talent: Furor 2/5", 1, true), lines[1])
 
--- Combat: nothing is read, the snapshot rows are used instead.
+-- Combat: nothing is read; with snapshot rows they are used, without them nothing is guessed.
 function InCombatLockdown() return true end
 equal(ns.liveTalentRanks(druid), nil)
+status, state = ns.talentPlanState()
+equal(status, "unread"); assert(ns.talentPlanSummary(status, state):find("in combat", 1, true))
+lines = {}
+print = function(s) lines[#lines + 1] = s end
+events.scripts.OnEvent(events, "PLAYER_LEVEL_UP", 23)
+equal(#lines, 0)
+function InCombatLockdown() return false end
+events.scripts.OnEvent(events, "PLAYER_REGEN_ENABLED")
+print = realPrint
+assert(lines[1] and lines[1]:find("Next talent: Furor 2/5", 1, true), tostring(lines[1]))
+function InCombatLockdown() return true end
 status, state = ns.talentPlanState(nil, {{spellID=16934, rank=5}})
 equal(state.next.name, "Feral Swiftness"); equal(state.next.rank, 1); equal(state.next.nodeID, nil)
 print("FCC talent plan Lua tests passed")

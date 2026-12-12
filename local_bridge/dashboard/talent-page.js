@@ -14,14 +14,18 @@ async function talentTreesData() {
 
 // Plans are kept per character and class in the shared profile, or on this device when there is
 // no character or the first sync has not happened yet.
+// The profile object is looked up on every call: a background sync replaces it with a fresh copy.
 function talentPlanStore(cls) {
     const row = current();
-    try {
-        if (row) {
-            const p = profile();
-            return {get: () => p.talentPlans?.[cls], set: plan => { p.talentPlans ??= {}; p.talentPlans[cls] = plan; save(); }};
-        }
-    } catch { /* fall through to the device copy */ }
+    if (row) {
+        const key = identity(row);
+        const live = () => state.profiles[key] ??= {items:{}, prices:{}, decisions:{}, role:"cat"};
+        return {get: () => state.profiles[key]?.talentPlans?.[cls],
+            set: plan => {
+                const p = live(); p.talentPlans ??= {}; p.talentPlans[cls] = plan;
+                try { save(); } catch { ui.talentPlans ??= {}; ui.talentPlans[cls] = plan; persistUI(); }
+            }};
+    }
     ui.talentPlans ??= {};
     return {get: () => ui.talentPlans[cls], set: plan => { ui.talentPlans[cls] = plan; persistUI(); }};
 }
@@ -121,8 +125,8 @@ async function talentPage(target) {
     }
     function change(i, j, delta) {
         const next = plan.map(t => t.slice());
-        if (delta > 0 && !talentPlan.canBuy(trees, plan, i, j)) return;
-        if (delta < 0 && !talentPlan.canRefund(trees, plan, i, j)) return;
+        // A refused change still redraws, so a click on a maxed or locked talent selects it.
+        if ((delta > 0 && !talentPlan.canBuy(trees, plan, i, j)) || (delta < 0 && !talentPlan.canRefund(trees, plan, i, j))) { draw(); return; }
         next[i][j] += delta;
         setPlan(next, label === "My talents" ? "Edited plan" : label);
     }
