@@ -44,4 +44,15 @@ const measuredOnly=next([{...main,legacy:undefined,restedXP:150}],{
 },20).primary;
 assert.equal(measuredOnly.fit,"Duration unknown");
 assert.deepEqual(measuredOnly.goals,["Last measured rested pool: 150 XP"]);
+// With the shared catalog every unfinished challenge counts, aliases resolve to the catalog name,
+// and evidence is keyed by that name.
+const briefing=require("../local_bridge/dashboard/briefing-model.js");
+const legacy=require("../local_bridge/dashboard/legacy-model.js");
+briefing.useDungeonCatalog(legacy.dungeonCatalog(JSON.parse(require("node:fs").readFileSync(__dirname+"/../research/legacy-dungeons.json","utf8"))));
+assert(briefing.dungeons().some(d=>d.name==="Gnomeregan"));
+const adept=row("adept",30,[{id:5,name:"Adept Spelunker",points:1,complete:false,criteria:[{index:1,name:"Stormwind Stockade",complete:false},{index:2,name:"Gnomeregan",complete:true}]}]);
+const options=briefing.dungeonOptions([adept],()=>({}),()=>undefined,()=>({dungeons:{"The Stockade":{access:"unavailable"}}}));
+assert.deepEqual(options,[],"evidence under the catalog name marks the alias criterion unavailable");
+const open=briefing.dungeonOptions([adept],()=>({}),()=>undefined,()=>({dungeons:{"The Stockade":{minutes:[30,40]}}}));
+assert.deepEqual(open.map(x=>[x.title,x.duration]),[["The Stockade",[30,40]]]);
 console.log("Briefing model passed: cross-character and ruleset sharing, unknown and complete criteria, overlapping loot and quest evidence, 20/40/60 comparisons.");

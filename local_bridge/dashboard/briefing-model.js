@@ -15,9 +15,14 @@ const briefingModel = (() => {
     const unique = values => [...new Set(values)];
     // Without the shared catalog (research/legacy-dungeons.json) only the built-in bands are known.
     let findDungeon = criterion => bands.has(criterion.name) ? {name:criterion.name, low:bands.get(criterion.name)[0], high:bands.get(criterion.name)[1]} : undefined;
+    let dungeonList = () => [...bands.keys()].map(name => ({name, aliases:[]}));
     function useDungeonCatalog(catalog) {
-        if (typeof catalog?.find === "function") findDungeon = criterion => catalog.find(criterion);
+        if (typeof catalog?.find !== "function") return;
+        findDungeon = criterion => catalog.find(criterion);
+        dungeonList = () => catalog.rows.map(row => ({name:row.name, aliases:row.aliases ?? []}));
     }
+    // Dungeons the Briefing can suggest, by canonical name; evidence is keyed by these names.
+    const dungeons = () => dungeonList();
 
     function wellRestedRank(row) {
         const allocations = row.legacy?.allocations;
@@ -64,13 +69,13 @@ const briefingModel = (() => {
                 for (const [id,mark] of Object.entries(char.items ?? {})) {
                     const card = itemLookup(Number(id));
                     if (goalMarks.has(mark) && card && (card.requiredLevel == null || card.requiredLevel <= row.level)
-                        && card.routes.some(route => route.zone === criterion.name)) itemGoals.push(card.name);
+                        && card.routes.some(route => route.zone === criterion.name || route.zone === dungeon.name)) itemGoals.push(card.name);
                 }
                 const questIDs = new Set((row.quests ?? []).filter(quest => quest.ready).map(quest => quest.id));
-                const readyQuests = (timing.dungeons?.[criterion.name]?.quests ?? []).filter(q => questIDs.has(q.id)).map(q => q.name);
-                const run = timing.dungeons?.[criterion.name];
+                const readyQuests = (timing.dungeons?.[dungeon.name]?.quests ?? []).filter(q => questIDs.has(q.id)).map(q => q.name);
+                const run = timing.dungeons?.[dungeon.name];
                 if (run?.access === "unavailable") return [];
-                return [{kind:"dungeon",title:criterion.name,character:row,band,
+                return [{kind:"dungeon",title:dungeon.name,character:row,band,
                     criterion:`${scope(row)}/${criterion.key}`,observedAt:criterion.observedAt,
                     goals:[`Missing ${group.name} criterion`,...unique(itemGoals).map(name=>`Loot target: ${name}`),...unique(readyQuests).map(name=>`Quest ready: ${name}`)],
                     duration:run?.minutes, unknown:[...(run?.access==="confirmed"?[]:["Instance entry and group availability"]),
@@ -122,7 +127,7 @@ const briefingModel = (() => {
         const alternative = options.slice(1).find(x=>!primary?.criterion || x.criterion!==primary.criterion) ?? options[1];
         return {primary,alternative,candidates:options};
     }
-    return {bands, challenges, dungeonOptions, next, wellRestedRank, useDungeonCatalog};
+    return {bands, challenges, dungeonOptions, next, wellRestedRank, useDungeonCatalog, dungeons};
 })();
 
 if (typeof module !== "undefined") module.exports = briefingModel;

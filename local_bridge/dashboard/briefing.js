@@ -22,9 +22,10 @@ function opportunity(id) {
 }
 function briefEvidence(row) {
     const shared=briefingProfile(row).comparison??{}, dungeons={};
-    for (const name of briefingModel.bands.keys()) {
+    for (const {name,aliases} of briefingModel.dungeons()) {
         const known=shared.dungeons?.[name];
-        dungeons[name]={...known,quests:[...(questsByDungeon.get(name)?.values()??[])]};
+        const quests=new Map([name,...aliases].flatMap(zone=>[...(questsByDungeon.get(zone)?.entries()??[])]));
+        dungeons[name]={...known,quests:[...quests.values()]};
     }
     const crafting=shared.crafting??knownCraftingMilestone(row);
     return {...shared,dungeons,crafting};
@@ -246,7 +247,7 @@ function comparisonSettings(parent,row) {
         return [low,high];
     };
     const xp=field("Observed kill XP per hour or range",saved.killXPPerHour?.join("–"));
-    const dungeon=select(box,"Dungeon for observed timing",[...briefingModel.bands.keys()].map(name=>[name,name]),fillDungeon);
+    const dungeon=select(box,"Dungeon for observed timing",briefingModel.dungeons().map(({name})=>[name,name]),fillDungeon);
     const run=field("Run minutes or range");
     const route=select(box,"Entry and queue evidence",[["unknown","Entry and queue unknown"],["entry","Entry confirmed; queue/travel excluded"],
         ["all","Entry confirmed; queue/travel included"],["unavailable","Unavailable"]],()=>{});

@@ -23,6 +23,10 @@ assert.equal(node(state,"frequent_flier").state, "locked", "needs 10 in Adventur
 assert.equal(node(state,"bartering").state, "locked", "Professions has only 1 point");
 assert.equal(state.trees.find(t=>t.id==="adventure").spent, 5);
 
+// A known budget without observed allocations may already be spent: nothing is "available".
+state = model.trees(tree, undefined, 8);
+assert.equal(state.free, null); assert.equal(node(state,"well_rested").state, "open");
+
 // No free points: requirements met but nothing to spend.
 state = model.trees(tree, [{tree:"Adventure",nodeID:1,rank:5,name:"Well Rested"}], 5);
 assert.equal(node(state,"talented").state, "open");

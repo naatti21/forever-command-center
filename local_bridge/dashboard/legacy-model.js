@@ -36,7 +36,8 @@ const legacyModel = (() => {
         const {ranks, unknown} = matchAllocations(catalog, allocations);
         const spent = Object.values(ranks).reduce((a,b)=>a+b,0) + unknown.reduce((a,row)=>a+row.rank,0);
         const knownBudget = count(budget) ? budget : null;
-        const free = knownBudget == null ? null : Math.max(0,knownBudget-spent);
+        // Without observed allocations the budget may already be spent, so no point counts as free.
+        const free = !observed || knownBudget == null ? null : Math.max(0,knownBudget-spent);
         const result = (catalog?.trees ?? []).map(tree => {
             const treeSpent = tree.perks.reduce((sum,perk)=>sum+(ranks[perk.key] ?? 0),0)
                 + unknown.filter(row=>slug(row.tree)===tree.id).reduce((a,row)=>a+row.rank,0);
