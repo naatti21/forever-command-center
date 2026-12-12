@@ -135,6 +135,12 @@ async function until(check,label) {
         assert(await js("document.querySelectorAll('.tt-tree').length===3 && document.querySelectorAll('.tt-arrow').length>0"));
         await js("Array.from(document.querySelectorAll('.tt-cell')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
         await view("Needs 25 points in Feral Combat");
+        await js("location.hash='#dungeons';true");await view("researched item");
+        assert(await js("document.querySelectorAll('.dungeon-grid .dungeon-card').length>=5 && !!document.querySelector('.dungeon-icons .item-icon')"),"Dungeon card grid missing");
+        await js("location.hash='#dungeons/Stratholme';true");await view("Baron Rivendare");
+        assert(await js("!!document.querySelector('.dungeon-boss .lib-card') && document.querySelector('.dungeon-head').innerText.includes('Levels')"),"Dungeon detail missing");
+        await js("location.hash='#session';true");await view("Character Briefing");
+        assert(await js("document.querySelectorAll('.brief-next .brief-next-card').length>=2"),"Briefing Up next cards missing");
         await js("location.hash='#items';true");await view("Item Library");
         await until(()=>js("document.querySelectorAll('.lib-grid .lib-card').length>0 && document.querySelectorAll('.lib-quick .chip-button').length>5"),"Item Library grid missing");
         await js(`Array.from(document.querySelectorAll('.lib-quick .chip-button')).find(e=>e.textContent==="Trinket").click();true`);
