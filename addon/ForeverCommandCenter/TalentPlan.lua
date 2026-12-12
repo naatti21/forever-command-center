@@ -72,6 +72,9 @@ local function canBuy(trees, ranks, i, j)
     return t[PRE] == 0 or ranks[i][t[PRE]] == trees[i].talents[t[PRE]][MAX]
 end
 
+ns.talentCanBuy = canBuy
+ns.talentSpent = spent
+
 -- Same rule as talentPlan.order in the app: the tree with the most planned points first; inside it a
 -- started talent first, then the deepest talent that can be bought now, then left to right.
 function ns.talentPlanOrder(trees, want, have)
@@ -170,6 +173,13 @@ function ns.liveTalentRanks(trees)
     end
     if found == 0 then return end
     return ranks, nodes
+end
+
+-- The player's talents now: live from the game, else the last observed ranks, else nil.
+function ns.talentRanksNow(trees, rows)
+    local live = ns.liveTalentRanks(trees)
+    if live then return live end
+    if type(rows) == "table" then return ns.talentRanksFromRows(trees, rows) end
 end
 
 -- The saved plan for this character, checked against the player's class.
