@@ -122,22 +122,73 @@ function showProfessions(parent,row) {
         if (p.maxRank>0 && p.rank<=p.maxRank) progress(parent,p.name+" skill",p.rank,p.maxRank);
     }
 }
+// The planned professions of a class: the account plan if saved, else the reviewed default.
+function classPlan(classFile) {
+    const saved=typeof anywhere!=="undefined"?anywhere.get("account","personal")?.value?.professions?.[classFile]:null;
+    return saved||reviewedNames[classFile]?.[1]||"";
+}
+function openBriefing(row) { picker.value=identity(row); chooseCharacter(); location.hash="#command"; }
+function professionChips(parent,row) {
+    const {list,stale}=altsModel.professions(row);
+    const box=element(parent,"div","","alt-profs");
+    if(!list.length) { element(box,"span","No professions observed","muted"); return; }
+    for(const p of list) {
+        const step=altsModel.nextStep(p);
+        const chip=element(box,"span","","alt-prof"+(step.kind==="train"?" train":"")+(stale?" stale":""));
+        chip.title=`${p.name} ${p.rank}/${p.maxRank} · ${step.text}`+(stale?" · previously observed":"");
+        element(chip,"b",p.name);
+        element(chip,"span",`${p.rank}/${p.maxRank}`);
+        if(step.kind==="train") element(chip,"em","Train");
+    }
+}
 function rosterPage() {
-    const grid=element(view,"div");grid.className="cards";
-    const renderCards=mode=>{
-        ui.rosterSort=mode;persistUI();
-        const priority = row => mode==="level"?row.level:mode==="rested"?(briefRest(row, Date.now()/1000).fullness??-1):
-            mode==="profession"?(Math.max(-1,...(row.professions??[]).map(p=>p.rank))):row.capturedAt??0;
-        const ranked=[...snapshots].sort((a,b)=>
-            Number(b.name===preferredMain)-Number(a.name===preferredMain)||priority(b)-priority(a)||a.name.localeCompare(b.name));
-        grid.replaceChildren();
-        for (const row of ranked) characterCard(grid,row);
-        if (!ranked.length) element(grid,"p","No character observations. Save a snapshot with /reload or log out in Forever.");
-    };
-    const mode=select(view,"Sort roster",[["rested","Estimated rested fullness"],["level","Level"],["recent","Last observed"],["profession","Profession skill"]],renderCards);
+    const now=Date.now()/1000, sum=altsModel.summary(snapshots), cover=altsModel.coverage(snapshots);
+    const tiles=element(view,"div","","legacy-tiles alt-tiles");
+    const tile=(label,value,note)=>{const box=element(tiles,"div","","legacy-tile");element(box,"span",label);element(box,"strong",value);if(note) element(box,"small",note);};
+    tile("Classes",`${sum.classes} / 9`,sum.missingClasses.length?"Missing: "+sum.missingClasses.join(", "):"Every class has a character");
+    tile("Gold",sum.gold==null?"Unknown":altsModel.gold(sum.gold),`${sum.characters} character${sum.characters===1?"":"s"}`);
+    tile("Professions",`${cover.covered} / 9`,cover.missing.length?"Missing: "+cover.missing.join(", "):"All primary professions covered");
+
+    const mode=select(view,"Sort roster",[["rested","Estimated rested fullness"],["level","Level"],["recent","Last observed"],["profession","Profession skill"]],v=>{ui.rosterSort=v;persistUI();render();});
     mode.value=ui.rosterSort??"recent";
-    view.insertBefore(mode.parentNode,grid);renderCards(mode.value||"recent");
-    element(view,"p","Rested estimates use a historical rate model and require an observed Well Rested rank. Measured XP remains available independently.").className="muted";
+    mode.parentNode.className="alt-sort";
+    const priority=row=>mode.value==="level"?row.level:mode.value==="rested"?(briefRest(row,now).fullness??-1):
+        mode.value==="profession"?Math.max(-1,...altsModel.professions(row).list.map(p=>p.rank)):row.capturedAt??0;
+    const ranked=[...snapshots].sort((a,b)=>Number(b.name===preferredMain)-Number(a.name===preferredMain)||priority(b)-priority(a)||a.name.localeCompare(b.name));
+    if(!ranked.length) { element(view,"p","No character observations. Save a snapshot with /reload or log out in Forever."); return; }
+
+    const table=element(view,"table","","alt-table");
+    const head=element(element(table,"thead"),"tr");
+    for(const h of ["Character","Level","Rested","Professions","Gold","Seen"]) element(head,"th",h);
+    const body=element(table,"tbody");
+    for(const row of ranked) {
+        const tr=element(body,"tr");
+        const who=element(tr,"td","","alt-who");
+        const name=element(who,"button","","alt-name");
+        element(name,"span",row.name,"class-"+String(row.classFile??"").toLowerCase());
+        name.type="button"; name.title="Open "+row.name+"'s briefing"; name.onclick=()=>openBriefing(row);
+        element(who,"small",[row.raceName,row.className??row.classFile,row.name===preferredMain?"Main":null].filter(Boolean).join(" · "),"muted");
+        const lvl=element(tr,"td","","alt-level"); lvl.dataset.label="Level";
+        element(lvl,"strong",valid(row.level)?String(row.level):"?");
+        const validXP=valid(row.xp)&&valid(row.xpMax)&&row.xpMax>0&&row.xp<row.xpMax;
+        if(validXP) { progress(lvl,"Level progress",row.xp,row.xpMax); element(lvl,"small",Math.floor(100*row.xp/row.xpMax)+"%","muted"); }
+        else if(row.level>=60) element(lvl,"small","Max level","muted");
+        const rest=element(tr,"td","","alt-rest"); rest.dataset.label="Rested";
+        const r=briefRest(row,now);
+        if(r.reason) element(rest,"small",row.level>=60?"–":"Unknown","muted");
+        else {
+            progress(rest,"Estimated rested pool fullness",r.fullness,1);
+            element(rest,"small",`${r.assumed?"≥ ":""}${Math.round(r.fullness*100)}%${r.growing?" ↑":""}`,"muted");
+        }
+        const profs=element(tr,"td"); profs.dataset.label="Professions"; professionChips(profs,row);
+        const gold=element(tr,"td",altsModel.gold(row.goldCopper),"alt-gold"); gold.dataset.label="Gold";
+        const seen=element(tr,"td",altsModel.ago(row.capturedAt,now),"alt-seen"); seen.dataset.label="Seen"; seen.title=shownTime(row.capturedAt);
+    }
+    element(view,"p","Rested shows the estimated pool fullness; ↑ means it is still growing. Train means the skill has reached the cap of the current trainer rank.","fine-print");
+    const more=element(view,"details","","alt-details");
+    element(more,"summary","Detailed cards: XP, rested estimate and observation history");
+    const grid=element(more,"div","","cards");
+    for(const row of ranked) characterCard(grid,row);
 }
 function linkTo(parent,label,hash) {
     const a=element(parent,"a",label);a.href="#"+hash;return a;
@@ -441,18 +492,47 @@ function talentPage() {
     }
 }
 function professionPage() {
-    sharedProjects(view);
-    const grid=element(view,"div");grid.className="cards";
-    for(const [classID,[name,plan,note]] of Object.entries(reviewedNames)) {
-        const card=element(grid,"article");
-        element(card,"h3",name,"class-"+classID.toLowerCase());
-        element(card,"p",plan+" · "+note);
-        const observed=snapshots.find(r=>r.name===name);
-        if(observed) { element(card,"p",["Level "+observed.level,observed.raceName,shownTime(observed.capturedAt)].filter(Boolean).join(" · "));showProfessions(card,observed); }
-        else element(card,"p","No matching live snapshot.");
+    const cover=altsModel.coverage(snapshots), classes=altsModel.byClass(snapshots);
+    // Account coverage: every primary profession, who has it and what to do next.
+    const box=element(view,"article","","alt-coverage");
+    element(box,"h3",`Account coverage · ${cover.covered} / 9 primary professions`);
+    const list=element(box,"div","","alt-cover-grid");
+    for(const prof of cover.list.filter(p=>p.primary||p.holders.length)) {
+        const cell=element(list,"div","","alt-cover"+(prof.holders.length?"":" missing"));
+        element(cell,"b",prof.name);
+        element(cell,"small",prof.crafting?"Crafting":"Gathering","muted");
+        if(!prof.holders.length) { element(cell,"span","Nobody yet","muted"); continue; }
+        for(const h of prof.holders) {
+            const line=element(cell,"div","","alt-cover-line");
+            element(line,"span",h.row.firstName??h.row.name,"class-"+String(h.row.classFile??"").toLowerCase());
+            element(line,"span",`${h.rank}/${h.maxRank}`);
+            const step=altsModel.nextStep(h);
+            element(line,"small",step.text,step.kind==="train"?"alt-train":"muted");
+        }
     }
-    element(view,"p","Planned coverage: 9/9 primary professions. Tailoring and Herbalism ×3; Mining, Skinning, Enchanting, Engineering and Blacksmithing ×2; Leatherworking and Alchemy ×1.");
-    element(view,"p","Leather and hides: Hunter → Druid. Ore and stone: Hunter and Warrior → Engineering and Blacksmithing. Herbs: Shaman, Rogue and Priest → Shaman. Cloth: Mage, Priest and Warlock. Enchanting materials: Druid and Warlock.");
+    // Each class's plan against the newest character of that class.
+    element(view,"h3","Plan by class");
+    const grid=element(view,"div","","cards");
+    for(const classFile of altsModel.CLASSES) {
+        const plan=classPlan(classFile), row=classes[classFile];
+        const card=element(grid,"article");
+        element(card,"h3",altsModel.CLASS_NAMES[classFile]+(row?" · "+row.name:""),"class-"+classFile.toLowerCase());
+        if(!row) { element(card,"p",`No character yet. Plan: ${plan||"none"}.`,"muted"); if(reviewedNames[classFile]?.[2]) element(card,"small",reviewedNames[classFile][2],"muted"); continue; }
+        element(card,"p",["Level "+row.level,row.raceName,"seen "+altsModel.ago(row.capturedAt,Date.now()/1000)].filter(Boolean).join(" · "),"muted");
+        const status=altsModel.planStatus(plan,row);
+        for(const p of [...status.rows,...status.extra]) {
+            const line=element(card,"div","","alt-plan "+p.state);
+            element(line,"span",p.name+(p.state==="unplanned"?" (not in plan)":""));
+            if(p.state==="missing") { element(line,"strong","Not learned"); continue; }
+            element(line,"strong",`${p.rank}/${p.maxRank}`);
+            progress(card,p.name+" skill",p.rank,p.maxRank||1);
+            element(card,"small",altsModel.nextStep(p).text,"muted");
+        }
+        if(!status.rows.length&&!status.extra.length) element(card,"p","No plan and no professions observed.","muted");
+        if(altsModel.professions(row).stale) element(card,"small","Skills previously observed "+shownTime(row.lastKnownProfessionsAt),"muted");
+    }
+    element(view,"p","Change a class's plan in Settings → Optional account plan. Leather and hides: Hunter → Druid. Ore and stone: Hunter and Warrior → Engineering and Blacksmithing. Herbs: Shaman, Rogue and Priest. Cloth: Mage, Priest and Warlock. Enchanting materials: Druid and Warlock.","fine-print");
+    sharedProjects(view);
     const dream=packItems().get(220606);
     const project=element(view,"article");element(project,"h3","Idol of the Dream project");
     linkTo(project,dream.name,"items/220606");
