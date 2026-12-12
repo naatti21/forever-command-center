@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 Equipment and Item Library at a glance — 2026-12-12
+
+- Item cards read like the in-game tooltip: name in quality colour, binding, slot and armour type, white stats, green enchant and equip effects, set name, required level (red if too high) and item level. Below it "How to get" lists each source once with a tag (Dungeon, Crafted, Quest…) and the materials, and "Your plan" sets the wishlist with one tap (Want, Working on it, Have it, Skip).
+- Equipment: with stat weights set, every slot shows its best researched upgrade you can wear now (↑ +points and the item), and the selected slot shows it on top of the item card.
+- Item Library: quick slot and availability chips, a card grid with icons, slot, level and source, your wishlist marks and upgrade points, and "Show more" instead of a hard limit of 60.
+
 ## 0.8.1 Fresher game data on the desktop and phone — 2026-12-12
 
 - Why data looked hours old: WoW writes the addon's data to disk only on /reload, logout or exit. The desktop app reads that file within a second and the phone syncs with the PC every 20 seconds, so both could only show what the game had last written.
