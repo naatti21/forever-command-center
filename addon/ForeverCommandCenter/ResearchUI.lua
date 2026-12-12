@@ -1241,7 +1241,7 @@ local function createWindow()
     local x, y = tonumber(ui.x) or 0, tonumber(ui.y) or 0
     window:SetPoint("CENTER", UIParent, "CENTER", x, y)
     local drag = CreateFrame("Frame", nil, window)
-    drag:SetPoint("TOPLEFT", 5, -4); drag:SetPoint("TOPRIGHT", window, "TOPRIGHT", -110, -4); drag:SetHeight(34)
+    drag:SetPoint("TOPLEFT", 5, -4); drag:SetPoint("TOPRIGHT", window, "TOPRIGHT", -160, -4); drag:SetHeight(34)
     drag:EnableMouse(true); drag:RegisterForDrag("LeftButton")
     drag:SetScript("OnDragStart", function() window:StartMoving() end)
     drag:SetScript("OnDragStop", function()
@@ -1264,6 +1264,21 @@ local function createWindow()
     end
     scaleUp = button(window, "+", 26, "RIGHT", close, "LEFT", -4, 0, function() changeScale(0.1) end)
     scaleDown = button(window, "-", 26, "RIGHT", scaleUp, "LEFT", -4, 0, function() changeScale(-0.1) end)
+    local sync = button(window, "Sync", 44, "RIGHT", scaleDown, "LEFT", -4, 0, function()
+        if ns.syncNow then ns.syncNow() end
+    end)
+    sync:SetScript("OnEnter", function(self)
+        if not GameTooltip then return end
+        GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+        GameTooltip:SetText("Sync to apps", 1, 0.82, 0)
+        local _, auto, text = 0, true, "WoW saves game data on /reload or logout."
+        if ns.syncStatus then _, auto, text = ns.syncStatus() end
+        GameTooltip:AddLine(text, 0.85, 0.85, 0.85, true)
+        GameTooltip:AddLine("Click to save now; the UI reloads.", 0.85, 0.85, 0.85, true)
+        GameTooltip:AddLine(auto and "Auto-sync: on when AFK in a rest area." or "Auto-sync: off (/fcc autosync on).", 0.6, 0.6, 0.6, true)
+        GameTooltip:Show()
+    end)
+    sync:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
     tip(scaleUp, "Larger window", "Your size is remembered.")
     tip(scaleDown, "Smaller window", "Your size is remembered.")
     local tabHelp = {Overview="Your character at a glance and what to do next.", Gear="Your equipment and researched upgrades.",
