@@ -96,7 +96,7 @@ def installed(home):
     return (".".join(map(str, best[0])), best[1]) if best else (None, None)
 
 
-SAFE_PART = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.+ -]{0,127}")
+SAFE_PART = re.compile(r"[A-Za-z0-9_.][A-Za-z0-9_.+ -]{0,127}")
 
 
 def _safe_extract(archive, prefix, target):

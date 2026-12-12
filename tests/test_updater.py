@@ -151,6 +151,13 @@ class UpdaterTest(unittest.TestCase):
             self.assertIn("Unexpected archive entry", result.get("error", ""), name)
             self.assertEqual(result["version"], "0.7.0")
 
+    def test_every_released_file_name_is_accepted(self):
+        import subprocess
+        files = subprocess.check_output(["git", "-C", str(Path(__file__).parents[1]), "ls-files", "-z"]).decode().split("\0")
+        bad = [f for f in files if f and not f.startswith(("dist/", ".github/", "tests/"))
+               and not all(updater.SAFE_PART.fullmatch(p) and p not in (".", "..") for p in f.split("/"))]
+        self.assertEqual(bad, [], "the updater would refuse a release containing these files")
+
     def test_rejects_foreign_download_urls(self):
         foreign = [{"name": "FCC-9.1.0.zip", "browser_download_url": "https://example.com/FCC-9.1.0.zip"},
                    {"name": "SHA256SUMS.txt", "browser_download_url": TAG + "SHA256SUMS.txt"}]
