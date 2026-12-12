@@ -381,65 +381,6 @@ function dungeonPage(target) {
     }
     if(!list.length) element(view,"p","Dungeon not found.");
 }
-function talentPage() {
-    const row=current();
-    const observed=row?.talentStatus==="ok"&&Array.isArray(row.talents)?row.talents:null;
-    if (!observed) element(view,"p","Learned talent ranks are unknown.");
-    else {
-        const sum=observed.reduce((n,x)=>n+x.rank,0);
-        element(view,"p",`Observed learned ranks: ${sum} across ${observed.length} nodes. Spent and available points are unverified.`);
-    }
-    const talents=workingAssets.get("talents");
-    if (row && row.classFile!=="DRUID") { element(view,"p","The research tree covers Druid.");return; }
-    const planned=hybrid().filter(t=>t.character_level<=(row?.level??0));
-    const trees=[...new Set(talents.map(t=>t.tree))];
-    const selector=select(view,"Talent tree",trees.map(tree=>[tree,tree]),draw);
-    selector.value=trees.includes(ui.talentTree)?ui.talentTree:"Feral Combat";
-    const layout=element(view,"div","","talent-layout");
-    const treePanel=element(layout,"article","","talent-tree");
-    const detail=element(layout,"article");
-    detail.setAttribute("aria-label","Talent details");
-    const learned=node=>observed?.find(t=>t.spellID===node.spell_id||t.name===node.name);
-    function draw(tree) {
-        ui.talentTree=tree;persistUI();
-        treePanel.replaceChildren();detail.replaceChildren();
-        element(treePanel,"h3",tree);
-        const nodes=talents.filter(t=>t.tree===tree);
-        let selectedButton;
-        const inspect=(node,button)=>{
-            selectedButton?.setAttribute("aria-pressed","false");
-            selectedButton=button;button.setAttribute("aria-pressed","true");
-            detail.replaceChildren();
-            element(detail,"h3",node.name);
-            const actual=learned(node), goal=planned.filter(t=>t.talent_id===node.spell_id).at(-1)?.rank;
-            element(detail,"p",`Tier ${node.tier} · ${actual?`Observed rank ${actual.rank}/${node.max_rank}`:"Rank unknown"}`);
-            if(goal) element(detail,"p","Hybrid leveling path at this level · Rank "+goal);
-            const tooltip=String(node.game_tooltip??"").replace(/\$[^\s,.]+/g,"[rank-scaled]");
-            if(tooltip) element(detail,"p",tooltip);
-            if(node.prerequisite) element(detail,"p","Prerequisite · "+(talents.find(t=>t.key===node.prerequisite)?.name??node.prerequisite));
-            if(node.name==="Natural Reaction"||node.name==="Rend and Tear") {
-                element(detail,"p","Mission 007 · The tested avoidance and rage trade-off depended on encounter and legal talent swaps.");
-                linkTo(detail,"See role and encounter evidence","research");
-            }
-        };
-        for(const tier of [...new Set(nodes.map(node=>node.tier))]) {
-            const line=element(treePanel,"div","","talent-tier");
-            line.setAttribute("aria-label","Tier "+tier);
-            for(const node of nodes.filter(candidate=>candidate.tier===tier)) {
-                const button=action(line,node.name,()=>inspect(node,button));
-                const actual=learned(node);
-                button.setAttribute("aria-pressed","false");
-                element(button,"small",actual?`${actual.rank}/${node.max_rank}`:"Rank unknown");
-                if(!selectedButton) inspect(node,button);
-            }
-        }
-    }
-    draw(selector.value||trees[0]);
-    for(const [key,title] of [["mixed","Feral hybrid leveling"],["cat-endgame","Cat endgame"],["bear-endgame","Bear endgame"]]) {
-        const box=element(view,"details");element(box,"summary",title);
-        for (const t of paths.paths[key]??[]) element(box,"p",`Level ${t.character_level} · ${t.name} · rank ${t.rank}`);
-    }
-}
 function professionPage() {
     sharedProjects(view);
     const grid=element(view,"div");grid.className="cards";

@@ -1,6 +1,6 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON, ns = ...
-local VERSION, SCHEMA = "0.5.9", 2
+local VERSION, SCHEMA = "0.6.0", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
@@ -327,7 +327,7 @@ SlashCmdList.FCC=function(msg)
         for _,line in ipairs({"FCC commands:",
             "/fcc · open or close the window (also the minimap button)",
             "/fcc legacy · missing Legacy challenges · /fcc import · paste a package from the app",
-            "/fcc sim · paste a simulated build from the app's Simulation page",
+            "/fcc sim · paste a talent plan from the app's Talents or Simulation page (the talent window then marks the next talent)",
             "/fcc tooltips · item tooltip lines on or off · /fcc debug · capture details"}) do say(line) end
         return
     end
