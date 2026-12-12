@@ -165,6 +165,7 @@ progress { display:block; width:100%; height:.4rem; accent-color:var(--gold); }
 .sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem 1rem;margin:.4rem 0 .9rem}
 .sim-grid small,.sim-talents small{font-size:.8rem}
 .sim-grid select{width:100%}
+.sim-grid>label{align-content:start}
 .sim-talents{display:grid;width:100%;margin-bottom:.6rem}
 .sim-talents input,.sim-talents textarea{font-family:ui-monospace,Consolas,monospace;width:100%}
 .sim-page .settings-block>button{margin:.3rem .4rem .3rem 0}

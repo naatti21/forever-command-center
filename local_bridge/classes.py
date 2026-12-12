@@ -59,11 +59,48 @@ SPECS = {
 
 SIMULATION_LEVELS = ("ready", "upstream", "limited", "none")
 
+# Simulation presets: one base request each in simulation/profiles/<id>.json.
+# id -> (spec id, short label). Cat and Bear are FCC's research profiles; the rest come from
+# the WoWSims Forever test suites via tools/build_sim_profiles.py.
+PRESETS = {
+    "cat": ("cat", "Cat"),
+    "bear": ("bear", "Bear"),
+    "balance": ("balance", "Balance"),
+    "hunter": ("hunter", "Hunter weave"),
+    "hunter-turret": ("hunter", "Hunter turret"),
+    "mage-arcane": ("mage", "Arcane"),
+    "mage-fire": ("mage", "Fire"),
+    "mage-frost": ("mage", "Frost"),
+    "mage-ffb": ("mage", "Frostfire"),
+    "protection-paladin": ("protection-paladin", "Protection Paladin"),
+    "retribution": ("retribution", "Retribution"),
+    "retribution-shock": ("retribution", "Holy Shock Retribution"),
+    "shadow": ("shadow", "Shadow"),
+    "rogue": ("rogue", "Rogue"),
+    "elemental": ("elemental", "Elemental"),
+    "enhancement": ("enhancement", "Enhancement"),
+    "warlock-affliction": ("warlock", "Affliction"),
+    "warlock-wrack": ("warlock", "Affliction (Wrack)"),
+    "warlock-destruction": ("warlock", "Destruction"),
+    "warlock-demo-fire": ("warlock", "Demonology Fire Brand"),
+    "warlock-demo-shadow": ("warlock", "Demonology Shadow Brand"),
+    "dps-warrior": ("dps-warrior", "Fury"),
+    "protection-warrior": ("protection-warrior", "Protection Warrior"),
+}
+# Specs whose position behind or in front of the boss changes the result.
+MELEE = frozenset({"cat", "rogue", "dps-warrior", "retribution", "enhancement"})
+
 
 def spec(spec_id: str) -> dict:
     cls, label, role, field, simulation, reference, keys = SPECS[spec_id]
     return {"id": spec_id, "classFile": cls, "className": CLASSES[cls]["name"], "label": label, "role": role,
-            "wowsimsField": field, "simulation": simulation, "reference": reference, "weightKeys": list(keys)}
+            "wowsimsField": field, "simulation": simulation, "reference": reference, "weightKeys": list(keys),
+            "presets": [k for k, v in PRESETS.items() if v[0] == spec_id]}
+
+
+def preset(preset_id: str) -> dict:
+    spec_id, label = PRESETS[preset_id]
+    return {"id": preset_id, "spec": spec_id, "classFile": SPECS[spec_id][0], "label": label}
 
 
 def specs_for(class_file: str) -> list[dict]:
@@ -77,7 +114,30 @@ def default_spec(class_file: str | None) -> str:
     return min(rows, key=lambda r: order[r["simulation"]])["id"]
 
 
+def fights(preset_id: str) -> list[dict]:
+    """Simulated fights for a preset. Ids stay "cat-raid", "bear-tank" etc. for the Feral presets."""
+    spec_id, label = PRESETS[preset_id]
+    common = {"spec": preset_id, "specId": spec_id}
+    if SPECS[spec_id][2] == "tank":
+        return [{"id": f"{preset_id}-tank", **common, "metric": "tps", "duration": 60, "survival": "dtps",
+                 "label": f"{label}: tanking a boss, 1 min"},
+                {"id": f"{preset_id}-long", **common, "metric": "tps", "duration": 180, "survival": "dtps",
+                 "label": f"{label}: long boss tank, 3 min"}]
+    melee = spec_id in MELEE
+    behind = {"front": False} if melee else {}
+    rows = [{"id": f"{preset_id}-raid", **common, "metric": "dps", "duration": 180, **behind,
+             "label": f"{label}: raid boss{' from behind' if melee else ''}, 3 min"}]
+    if melee:
+        rows.append({"id": f"{preset_id}-front", **common, "metric": "dps", "duration": 180, "front": True,
+                     "label": f"{label}: boss facing you, 3 min"})
+    rows.append({"id": f"{preset_id}-dungeon", **common, "metric": "dps", "duration": 60, **behind,
+                 "label": f"{label}: dungeon boss, 1 min"})
+    rows.append({"id": f"{preset_id}-burst", **common, "metric": "dps", "duration": 15, **behind,
+                 "label": f"{label}: short burst, 15 s"})
+    return rows
+
+
 def registry() -> dict:
     """JSON view for the dashboard: {"classes": {...}, "specs": {...}}."""
     return {"classes": {k: {**v, "specs": [s["id"] for s in specs_for(k)]} for k, v in CLASSES.items()},
-            "specs": {k: spec(k) for k in SPECS}}
+            "specs": {k: spec(k) for k in SPECS}, "presets": {k: preset(k) for k in PRESETS}}

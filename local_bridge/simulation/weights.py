@@ -56,7 +56,8 @@ def stat_weights(engine, context, config, gear, *, iterations=20000, block=5000,
     Bear contexts also report how damage taken (dtps) moves per point.
     """
     metric = context["metric"]
-    keys = BY_SPEC[context["spec"]]
+    spec_id = context.get("specId", context["spec"])
+    keys = BY_SPEC[spec_id]
     blocks = max(1, math.ceil(iterations / block))
 
     def series(extra, label):
@@ -82,7 +83,7 @@ def stat_weights(engine, context, config, gear, *, iterations=20000, block=5000,
             row["survivalPerPoint"] = sd / amount
             row["survivalCi95"] = 1.96 * sse / amount
         rows.append(row)
-    reference = REFERENCE[context["spec"]]
+    reference = REFERENCE[spec_id]
     ref = next((r["perPoint"] for r in rows if r["key"] == reference), 0.0)
     for row in rows:
         row["weight"] = row["perPoint"] / ref if ref > 0 else None

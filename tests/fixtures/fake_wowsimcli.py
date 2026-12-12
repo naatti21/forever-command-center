@@ -12,7 +12,7 @@ player = request["raid"]["parties"][0]["players"][0]
 if player["talentsString"].startswith("9"):
     print("bad talents", file=sys.stderr)
     raise SystemExit(3)
-variables = {v["name"]: v["value"].get("const", {}).get("val") for v in player["rotation"]["valueVariables"]}
+variables = {v["name"]: v["value"].get("const", {}).get("val") for v in player.get("rotation", {}).get("valueVariables", [])}
 energy = float(str(variables.get("Shifting Power energy ceiling", "53")).rstrip("s%"))
 base = 800 + 3 * player["talentsString"].count("5") - 0.1 * (energy - 60) ** 2
 bonus = (player.get("bonusStats") or {}).get("stats") or [0] * 40

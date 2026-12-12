@@ -1,0 +1,26 @@
+{
+ "wowsims": "d52dd5a",
+ "presets": {
+  "balance": "sim/druid/balance TestBalance",
+  "hunter": "sim/hunter TestHunter",
+  "hunter-turret": "sim/hunter TestHunterPets",
+  "mage-arcane": "sim/mage TestArcane",
+  "mage-fire": "sim/mage TestFire",
+  "mage-frost": "sim/mage TestFrost",
+  "mage-ffb": "sim/mage TestFFB",
+  "protection-paladin": "sim/paladin/protection TestProtection",
+  "retribution": "sim/paladin/retribution TestRetribution",
+  "retribution-shock": "sim/paladin/retribution TestRetribution",
+  "shadow": "sim/priest TestShadowPriest",
+  "rogue": "sim/rogue TestRogue",
+  "elemental": "sim/shaman/elemental TestElemental",
+  "enhancement": "sim/shaman/enhancement TestEnhancement",
+  "warlock-affliction": "sim/warlock TestAffliction",
+  "warlock-wrack": "sim/warlock TestAfflictionWrack",
+  "warlock-destruction": "sim/warlock TestDestruction",
+  "warlock-demo-fire": "sim/warlock TestDemonologyFireBrand",
+  "warlock-demo-shadow": "sim/warlock TestDemonologyShadowBrand",
+  "dps-warrior": "sim/warrior/dps TestDpsWarrior",
+  "protection-warrior": "sim/warrior/protection TestProtectionWarrior"
+ }
+}

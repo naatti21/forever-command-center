@@ -168,7 +168,7 @@ function equipmentPage() {
             const total=gear.reduce((sum,worn)=>sum+wornScore(worn,weights),0);
             const score=element(head,"p","","doll-score");
             element(score,"strong",total.toFixed(0));
-            score.append(` gear points · ${profile().role==="bear"?"Bear":"Cat"} weights`);
+            score.append(` gear points · ${weightsName()} weights`);
             element(head,"small",weightsLabel(weights),"muted");
         } else if(gear) {
             const hint=element(head,"p","Rate this gear with your own stat weights: ","fine-print");
@@ -691,11 +691,21 @@ function startUnified() {
 }
 
 // ---- Stat weights in gear comparison -------------------------------------
-// Weights come from the Simulation page (per character and role, Agility = 1).
+// Weights come from the Simulation page (per character and spec, reference stat = 1).
+// Druids use their Cat or Bear role; other classes use their newest simulated spec.
 // An item's worth is the sum of weight × stat over its base stats, random suffix and enchant.
 const ITEM_TYPE_SLOTS = {1:[1],2:[2],3:[3],4:[15],5:[5],6:[9],7:[10],8:[6],9:[7],10:[8],11:[11,12],12:[13,14],13:[16],14:[18]};
+function weightsKey() {
+    const row = typeof current === "function" ? current() : null, saved = profile().statWeights || {};
+    if (!row?.classFile || row.classFile === "DRUID") return profile().role;
+    return Object.keys(saved).filter(k => k !== "cat" && k !== "bear").sort((a, b) => (saved[b].at ?? 0) - (saved[a].at ?? 0))[0];
+}
+function weightsName() {
+    const key = weightsKey();
+    return key === "bear" ? "Bear" : key === "cat" ? "Cat" : "Simulated";
+}
 function activeWeights(role) {
-    const w = profile().statWeights?.[role ?? profile().role];
+    const w = profile().statWeights?.[role ?? weightsKey()];
     return w && w.w && Object.keys(w.w).length ? w : null;
 }
 function itemStats(id, suffixID, enchantID) {
