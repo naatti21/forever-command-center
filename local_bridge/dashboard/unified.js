@@ -478,6 +478,11 @@ const CONTEXT_NAMES = {"raid-rear-180":"Raid boss · behind · 3 min","raid-fron
 const contextName = key => CONTEXT_NAMES[key] ?? String(key ?? "").replaceAll("-"," ");
 const WOWSIMS_SLOTS = ["Head","Neck","Shoulders","Back","Chest","Wrists","Hands","Waist","Legs","Feet",
     "Ring 1","Ring 2","Trinket 1","Trinket 2","Main hand","Off hand","Ranged / Relic"];
+// Worn check that respects random suffixes: "of the Bear" is not the same item as "of the Monkey".
+function wornMatcher() {
+    const worn = current()?.equipment ?? current()?.lastKnownEquipment ?? [];
+    return entry => worn.some(w => w.itemID === entry.id && (!entry.randomSuffix || w.suffixID === entry.randomSuffix));
+}
 const itemQuality = id => items.get(Number(id))?.raw.quality ?? packItems().get(Number(id))?.quality ?? "";
 function evidenceChip(parent, key) {
     return element(parent, "span", evidenceName(key), "chip evidence-" + String(key ?? "unknown").replace(/[^a-z_]/g, ""));
@@ -515,10 +520,9 @@ function researchBuildActions(parent, role, row) {
     sim.onclick = () => researchSimulate(role, row.talents);
     const addon = simCopy(bar, "Copy for the addon", row.talents);
     addon.title = "In game: /fcc sim, paste with Ctrl+V, Import";
-    const gear = row.gear.items.filter(e => e.id).map(e => e.id);
     if (current()) {
-        const worn = new Set((current().equipment ?? current().lastKnownEquipment ?? []).map(e => e.itemID));
-        const missing = gear.filter(id => !worn.has(id));
+        const wears = wornMatcher();
+        const missing = [...new Set(row.gear.items.filter(e => e.id && !wears(e)).map(e => e.id))];
         const wish = action(bar, missing.length ? `Add ${missing.length} missing to wishlist` : "All items worn", async () => {
             const p = profile();
             for (const id of missing) if (!["Owned", "Skip"].includes(p.items[id])) p.items[id] = "Target";
@@ -532,7 +536,7 @@ function researchBuildActions(parent, role, row) {
 }
 function researchGearGrid(parent, row) {
     const grid = element(parent, "div", "", "research-gear");
-    const worn = new Set((current()?.equipment ?? current()?.lastKnownEquipment ?? []).map(e => e.itemID));
+    const wears = wornMatcher();
     let have = 0;
     row.gear.items.forEach((entry, i) => {
         if (!entry.id) return;
@@ -545,7 +549,7 @@ function researchGearGrid(parent, row) {
         element(text, "small", WOWSIMS_SLOTS[i] ?? "", "slot-name");
         element(text, "span", itemTitle(entry.id) + (entry.randomSuffix ? " " + (gearNames?.suffixes?.[entry.randomSuffix] ?? "") : ""), "doll-name quality-" + itemQuality(entry.id));
         if (enchant) element(text, "small", enchant.name, "doll-enchant");
-        if (worn.has(entry.id)) { have++; element(cell, "span", "✓", "worn-mark").title = "You wear this"; }
+        if (wears(entry)) { have++; element(cell, "span", "✓", "worn-mark").title = "You wear this"; }
     });
     return have;
 }
@@ -554,7 +558,12 @@ function researchHero(parent, role) {
     const unit = role === "cat" ? "DPS" : "TPS";
     const top = loadouts[0]?.value ?? 1;
     const card = element(parent, "article", "", "research-hero");
-    element(card, "h3", role === "cat" ? "Best Cat setup by gear budget" : "Best Bear setup by gear budget");
+    const head0 = element(card, "div", "", "idol-head");
+    element(head0, "h3", role === "cat" ? "Best Cat setup by gear budget" : "Older Bear setups by gear budget · Missions 005–006");
+    if (role === "bear") {
+        element(head0, "span", "Historical", "chip evidence-stale");
+        element(card, "p", "Mission 007 changed Bear threat and relic results. Treat these sets as a starting point and check them with a fresh simulation before buying or respeccing.", "callout warn");
+    }
     element(card, "p", `${contextName(research[role].context)} · simulated ${unit} · pick a row to see its gear`, "fine-print");
     const chart = element(card, "div", "", "budget-chart");
     chart.setAttribute("role", "radiogroup");
@@ -600,8 +609,11 @@ function researchIdols(parent, role) {
     const rows = pack.items.filter(item => item.finding?.role === role);
     if (!rows.length) return;
     const box = element(parent, "article", "", "research-idols");
-    element(box, "h3", "Idols");
-    element(box, "p", "Level 60 simulations. The bar shows how far ahead each idol was in its fight.", "fine-print");
+    const top = element(box, "div", "", "idol-head");
+    element(top, "h3", role === "bear" ? "Idols · Mission 006" : "Idols");
+    if (role === "bear") element(top, "span", "Historical", "chip evidence-stale");
+    element(box, "p", role === "bear" ? "Older level 60 simulations. For current Bear relic results see Latest Bear simulations above." :
+        "Level 60 simulations. The bar shows how far ahead each idol was in its fight.", "fine-print");
     const comparisons = pack.relicComparisons.filter(c => rows.some(r => r.id === c.first));
     const widest = Math.max(1, ...comparisons.map(c => Math.abs(c.delta) + c.ci95_half));
     for (const item of rows) {

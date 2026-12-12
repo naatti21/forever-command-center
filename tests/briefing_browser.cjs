@@ -138,7 +138,7 @@ async function until(check,label) {
         await js(`Array.from(document.querySelectorAll('#view button')).find(e=>e.textContent==="Generate export").click();true`);
         await until(()=>js(`document.querySelector('#view textarea')?.value.includes('ExpertiseRating=0.47342114')`),"FLB export missing");
         await js(`const role=document.querySelector('#role');role.value='bear';role.dispatchEvent(new Event('change'));true`);
-        await view("Latest Bear simulations");await view("Best Bear setup by gear budget");
+        await view("Latest Bear simulations");await view("Older Bear setups by gear budget");
         const bearTalents=await js("document.querySelector('.talent-line code').textContent");
         await js(`Array.from(document.querySelectorAll('#view button')).find(e=>e.textContent==="Simulate with my gear").click();true`);
         await until(()=>js(`location.hash==='#simulation' && document.querySelector('.sim-talents input')?.value===${JSON.stringify(bearTalents)}`),"Research build did not reach Simulation");
