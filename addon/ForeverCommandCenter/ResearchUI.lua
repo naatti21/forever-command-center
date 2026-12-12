@@ -154,7 +154,7 @@ function ns.simBuildStale(build, now)
     if type(build) ~= "table" or build.metric == "" then return end
     local current = ns.gameBuild()
     if build.gameBuild and current and build.gameBuild ~= current then
-        return "The game updated since this build was simulated (" .. build.gameBuild .. " → " .. current .. ")."
+        return "The game updated since this build was simulated (" .. build.gameBuild .. " to " .. current .. ")."
     end
     now = now or (type(time) == "function" and time())
     if now and build.importedAt and now - build.importedAt > 14 * 86400 then
@@ -165,7 +165,7 @@ end
 function ns.importSimBuild()
     if not StaticPopupDialogs or not StaticPopup_Show or not personal() then return end
     StaticPopupDialogs.FCC_SIM_BUILD = {
-        text="Paste the text from the FCC app (Talents or Simulation → Copy for the addon) with Ctrl+V.",
+        text="Paste the text from the FCC app (Talents or Simulation > Copy for the addon) with Ctrl+V.",
         button1="Import", button2="Cancel", hasEditBox=true, maxLetters=4096, timeout=0, hideOnEscape=true,
         OnShow=function(dialog)
             -- Long builds must not be cut at the default 255 letters.
@@ -190,7 +190,7 @@ function ns.importSimBuild()
             end
             if #build.ranks > 0 or not build.weights then
                 p.simBuild = build
-                print("FCC: Talent plan saved. The game's talent window now marks the next talent; More → Talents shows the order." .. (build.weights and " Stat weights saved too: Gear shows points." or ""))
+                print("FCC: Talent plan saved. The game's talent window now marks the next talent; More > Talents shows the order." .. (build.weights and " Stat weights saved too: Gear shows points." or ""))
                 if ns.showSection then ns.showSection("Talents") end
                 if ns.updateTalentHighlight then ns.updateTalentHighlight() end
             else
@@ -488,12 +488,201 @@ local function drawBriefCard(width, top)
     return 62
 end
 
+-- Talent tree like the game's window: one tree at a time behind tabs, icons from the game,
+-- the plan's rank on each talent and the next pick framed in gold. Matches the app's Talents page.
+local talentBoard, talentTreeKey, talentTreeIndex
+local TT = {open={0.36, 0.44, 0.54, 1}, some={0.33, 0.8, 0.55, 1}, max={0.84, 0.67, 0.35, 1},
+    locked={0.16, 0.21, 0.29, 1}, next={1, 0.82, 0.29, 1}, over={0.9, 0.3, 0.25, 1}}
+local function spellIcon(id)
+    local icon
+    for _, fn in ipairs({C_Spell and C_Spell.GetSpellTexture or false, GetSpellTexture or false}) do
+        if not icon and type(fn) == "function" then
+            local ok, value = pcall(fn, id)
+            if ok and not (type(issecretvalue) == "function" and issecretvalue(value))
+                and (type(value) == "number" or type(value) == "string") then icon = value end
+        end
+    end
+    return icon or "Interface\\Icons\\INV_Misc_QuestionMark"
+end
+local function edgeBox(frame, size, color)
+    local edges = {}
+    for k, side in ipairs({"TOP", "BOTTOM", "LEFT", "RIGHT"}) do
+        local t = frame:CreateTexture(nil, "OVERLAY")
+        t:SetColorTexture(unpack(color))
+        if k <= 2 then
+            t:SetPoint(side .. "LEFT", frame, side .. "LEFT", 0, 0); t:SetPoint(side .. "RIGHT", frame, side .. "RIGHT", 0, 0); t:SetHeight(size)
+        else
+            t:SetPoint("TOP" .. side, frame, "TOP" .. side, 0, 0); t:SetPoint("BOTTOM" .. side, frame, "BOTTOM" .. side, 0, 0); t:SetWidth(size)
+        end
+        edges[k] = t
+    end
+    return edges
+end
+local function talentCell(parent)
+    local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
+    b:SetSize(36, 36)
+    flat(b, {0.02, 0.03, 0.05, 1}, TT.locked)
+    b.icon = b:CreateTexture(nil, "ARTWORK")
+    b.icon:SetPoint("TOPLEFT", 2, -2); b.icon:SetPoint("BOTTOMRIGHT", -2, 2)
+    b.rank = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    b.rank:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", 6, -5)
+    b.rankBg = b:CreateTexture(nil, "ARTWORK", nil, 7)
+    b.rankBg:SetColorTexture(0, 0, 0, 0.88)
+    b.rankBg:SetPoint("TOPLEFT", b.rank, "TOPLEFT", -2, 1); b.rankBg:SetPoint("BOTTOMRIGHT", b.rank, "BOTTOMRIGHT", 2, -1)
+    b.now = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    b.now:SetPoint("TOPLEFT", b, "TOPLEFT", -6, 5)
+    b.nowBg = b:CreateTexture(nil, "ARTWORK", nil, 7)
+    b.nowBg:SetColorTexture(0, 0, 0, 0.88)
+    b.nowBg:SetPoint("TOPLEFT", b.now, "TOPLEFT", -2, 1); b.nowBg:SetPoint("BOTTOMRIGHT", b.now, "BOTTOMRIGHT", 2, -1)
+    b.name = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    b.name:SetPoint("TOP", b, "BOTTOM", 0, -5)
+    b.name:SetJustifyH("CENTER")
+    if b.name.SetMaxLines then b.name:SetMaxLines(2) end
+    b.glow = CreateFrame("Frame", nil, b)
+    b.glow:SetPoint("TOPLEFT", b, "TOPLEFT", -4, 4); b.glow:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", 4, -4)
+    edgeBox(b.glow, 3, TT.next)
+    local anim = b.glow.CreateAnimationGroup and b.glow:CreateAnimationGroup()
+    if type(anim) == "table" then
+        anim:SetLooping("BOUNCE")
+        local fade = anim:CreateAnimation("Alpha")
+        if type(fade) == "table" then fade:SetFromAlpha(1); fade:SetToAlpha(0.35); fade:SetDuration(0.8) end
+        b.glowAnim = anim
+    end
+    b:SetHighlightTexture(WHITE)
+    local hl = b.GetHighlightTexture and b:GetHighlightTexture()
+    if hl and hl.SetVertexColor then hl:SetVertexColor(1, 1, 1, 0.15) end
+    return b
+end
+local function talentTab(parent)
+    local b = CreateFrame("Button", nil, parent)
+    b:SetHeight(28)
+    b.text = b:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    b.text:SetPoint("CENTER", 0, 1)
+    b.line = b:CreateTexture(nil, "BORDER")
+    b.line:SetPoint("BOTTOMLEFT", 4, 0); b.line:SetPoint("BOTTOMRIGHT", -4, 0); b.line:SetHeight(2)
+    b.line:SetColorTexture(THEME.gold[1], THEME.gold[2], THEME.gold[3], 1)
+    b:SetHighlightTexture(WHITE)
+    local hl = b.GetHighlightTexture and b:GetHighlightTexture()
+    if hl and hl.SetVertexColor then hl:SetVertexColor(1, 1, 1, 0.06) end
+    return b
+end
+local function buildTalentBoard()
+    talentBoard = CreateFrame("Frame", nil, content, "BackdropTemplate")
+    flat(talentBoard, {0.05, 0.07, 0.11, 0.9}, {1, 1, 1, 0.08})
+    talentBoard.cells, talentBoard.lines, talentBoard.tabs = {}, {}, {}
+end
+
+-- view = {trees, want (plan or current ranks), have (current ranks or nil), next (tree, index) or nil, tree}
+-- Draws the board at `top` and returns its height. onTab(i) switches the shown tree.
+local function drawTalentBoard(view, width, top, onTab)
+    if not talentBoard then buildTalentBoard() end
+    local board, trees, want, have = talentBoard, view.trees, view.want, view.have
+    local i = view.tree
+    local tree = trees[i]
+    for _, c in ipairs(board.cells) do c:Hide() end
+    for _, l in ipairs(board.lines) do l:Hide() end
+    for _, t in ipairs(board.tabs) do t:Hide() end
+    local tabW = width / #trees
+    for k, tr in ipairs(trees) do
+        local b = board.tabs[k] or talentTab(board)
+        board.tabs[k] = b
+        b:ClearAllPoints(); b:SetPoint("TOPLEFT", board, "TOPLEFT", (k - 1) * tabW, -4); b:SetWidth(tabW)
+        local points = ns.talentSpent(want[k])
+        b.text:SetFontObject(tabW < 150 and "GameFontNormalSmall" or "GameFontNormal")
+        b.text:SetText(tr.name .. "  " .. points)
+        if k == i then b.text:SetTextColor(THEME.gold[1], THEME.gold[2], THEME.gold[3]) else b.text:SetTextColor(unpack(THEME.muted)) end
+        b.line:SetShown(k == i)
+        b:SetScript("OnClick", function() onTab(k) end)
+        b:Show()
+    end
+    local rows, cols = 0, 4
+    for _, t in ipairs(tree.talents) do rows = math.max(rows, t[4] + 1) end
+    local gridW = math.min(width - 8, 440)
+    local colW, pitch, left, gridTop = gridW / cols, 74, (width - gridW) / 2, 48
+    local function cellXY(t) return left + t[5] * colW + (colW - 36) / 2, -(gridTop + t[4] * pitch) end
+    local spentHere = ns.talentSpent(want[i])
+    local used = 0
+    local function line(x, y, w, h, lit)
+        used = used + 1
+        local l = board.lines[used] or board:CreateTexture(nil, "BACKGROUND", nil, 2)
+        board.lines[used] = l
+        l:ClearAllPoints(); l:SetPoint("TOPLEFT", board, "TOPLEFT", x, y); l:SetSize(w, h)
+        if lit then l:SetColorTexture(TT.max[1], TT.max[2], TT.max[3], 0.9) else l:SetColorTexture(0.3, 0.36, 0.45, 0.8) end
+        l:Show()
+    end
+    for _, t in ipairs(tree.talents) do
+        if t[7] > 0 then
+            local p = tree.talents[t[7]]
+            local px, py = cellXY(p)
+            local tx, ty = cellXY(t)
+            local lit = want[i][t[7]] == p[3]
+            if p[4] == t[4] then
+                line(math.min(px, tx) + 36, py - 16, math.abs(tx - px) - 36, 4, lit)
+            else
+                -- From below the prerequisite's name down to the talent, so the line never crosses text.
+                line(tx + 16, py - 66, 4, py - 66 - ty, lit)
+            end
+        end
+    end
+    for j, t in ipairs(tree.talents) do
+        local b = board.cells[j] or talentCell(board)
+        board.cells[j] = b
+        local x, y = cellXY(t)
+        b:ClearAllPoints(); b:SetPoint("TOPLEFT", board, "TOPLEFT", x, y)
+        b.name:SetWidth(colW - 6)
+        local r, h = want[i][j], have and have[i][j]
+        local open = r > 0 or ns.talentCanBuy(trees, want, i, j)
+        local isNext = (view.next and view.next.tree == i and view.next.index == j) and true or false
+        local state = r == t[3] and "max" or r > 0 and "some" or open and "open" or "locked"
+        b.icon:SetTexture(spellIcon(t[1]))
+        b.icon:SetDesaturated(state == "locked" or state == "open")
+        b.icon:SetAlpha(state == "locked" and 0.4 or state == "open" and 0.75 or 1)
+        local edge = (h and h > r) and TT.over or isNext and TT.next or TT[state]
+        if b.SetBackdropBorderColor then b:SetBackdropBorderColor(unpack(edge)) end
+        b.rank:SetText(r .. "/" .. t[3])
+        local rc = TT[state == "locked" and "open" or state]
+        b.rank:SetTextColor(rc[1], rc[2], rc[3])
+        local showNow = h ~= nil and h ~= r
+        b.now:SetText(showNow and ("now " .. h) or ""); b.now:SetShown(showNow); b.nowBg:SetShown(showNow)
+        b.name:SetText(t[2])
+        if isNext then b.name:SetTextColor(TT.next[1], TT.next[2], TT.next[3])
+        elseif state == "locked" then b.name:SetTextColor(0.5, 0.55, 0.62)
+        else b.name:SetTextColor(unpack(THEME.text)) end
+        b.glow:SetShown(isNext)
+        if type(b.glowAnim) == "table" then if isNext then b.glowAnim:Play() else b.glowAnim:Stop() end end
+        b:SetScript("OnEnter", function(self)
+            if not GameTooltip then return end
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            local ok = type(GameTooltip.SetSpellByID) == "function" and pcall(GameTooltip.SetSpellByID, GameTooltip, t[1])
+            if not ok then GameTooltip:SetText(t[2], 1, 1, 1) end
+            GameTooltip:AddLine((view.planned and "FCC plan " or "Rank ") .. r .. "/" .. t[3] .. (showNow and ("  ·  you have " .. h) or ""),
+                THEME.gold[1], THEME.gold[2], THEME.gold[3])
+            if isNext then GameTooltip:AddLine("Next talent to pick", TT.next[1], TT.next[2], TT.next[3]) end
+            if state == "locked" then
+                if spentHere < 5 * t[4] then
+                    GameTooltip:AddLine("Needs " .. 5 * t[4] .. " points in " .. tree.name, 0.7, 0.72, 0.76)
+                elseif t[7] > 0 then
+                    GameTooltip:AddLine("Needs " .. tree.talents[t[7]][2] .. " at full rank", 0.7, 0.72, 0.76)
+                end
+            end
+            GameTooltip:Show()
+        end)
+        b:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+        b:Show()
+    end
+    local height = gridTop + rows * pitch + 2
+    board:ClearAllPoints(); board:SetPoint("TOPLEFT", content, "TOPLEFT", 2, -top); board:SetSize(width, height)
+    board:Show()
+    return height
+end
+
 local function refresh()
     if not window or not window:IsShown() then return end
     for _, c in ipairs(controls) do c:Hide() end
     if materialInput then materialInput:Hide() end
     if doll then doll:Hide() end
     if briefCard then briefCard:Hide() end
+    if talentBoard then talentBoard:Hide() end
     local p, pack = personal(), research()
     local index = indexItems(pack)
     local cursor, used = 0, 0
@@ -658,7 +847,7 @@ local function refresh()
             end
             row("Clear personal status", function() p.items[selectedItem] = nil; refresh(); ns.updateTracker() end)
             for _, tag in ipairs({"Cat target","Bear target","Shared target","Future synergy","Profession material","Wishlist"}) do
-                row((p.tags[selectedItem]==tag and "✓ " or "")..tag, function()
+                row((p.tags[selectedItem]==tag and "* " or "")..tag, function()
                     p.tags[selectedItem]=p.tags[selectedItem]~=tag and tag or nil
                     refresh()
                 end)
@@ -681,14 +870,14 @@ local function refresh()
     elseif tab == "Overview" then
         cursor = cursor + drawBriefCard(width - 50, cursor) + 6
         if p and ns.simBuildStale(p.simBuild) then
-            row("|cffff9933Simulated build may be out of date.|r Open More → Talents.", function() if ns.showSection then ns.showSection("Talents") end end)
+            row("|cffff9933Simulated build may be out of date.|r Open More > Talents.", function() if ns.showSection then ns.showSection("Talents") end end)
         end
         if snapshot then
             local suggested=ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot) or {}
             if suggested[1] then
                 local d=suggested[1]
                 section("Next step")
-                row(d.name.." · missing Legacy criterion · suggested level "..d.low.."–"..d.high..". Check entry separately.", function() ns.showSection("Legacy") end)
+                row(d.name.." · missing Legacy criterion · suggested level "..d.low.."-"..d.high..". Check entry separately.", function() ns.showSection("Legacy") end)
             end
             for _, pSkill in ipairs(snapshot.professions or {}) do
                 if pSkill.rank == pSkill.maxRank and pSkill.maxRank < 300 then
@@ -723,63 +912,71 @@ local function refresh()
         row("Import Personal Plan", importPlan)
     elseif tab == "Talents" then
         local sim = p and type(p.simBuild) == "table" and p.simBuild
+        local rowsSeen = snapshot and snapshot.talents
+        local status, state = "none", nil
+        if sim then status, state = ns.talentPlanState(sim, rowsSeen) end
+        -- The tree: the plan when it fits this character, otherwise the talents you have now.
+        local view
+        if status == "ok" then
+            -- A respec comes first: like the game window's highlight, no next pick while points sit off the plan.
+            local nextPick = #state.plan.offPlan == 0 and state.next or nil
+            view = {trees=state.trees, want=state.want, have=state.have, next=nextPick, planned=true, key=state.class .. sim.talents}
+        else
+            local class = ns.playerClass() or (snapshot and snapshot.classFile)
+            local trees = ns.classTrees(class)
+            local now = trees and ns.talentRanksNow(trees, rowsSeen)
+            if now then view = {trees=trees, want=now, key=class} end
+        end
         if sim then
             row("Talent plan · " .. sim.context .. (sim.metric ~= "" and " · " .. sim.metric or ""))
             local stale = ns.simBuildStale(sim)
             if stale and sim.metric ~= "" then
                 row("|cffff9933Recommendation may be out of date.|r " .. stale)
                 row("Run the simulation again in the FCC app, then /fcc sim.", ns.importSimBuild)
-            elseif sim.simulatedOn or sim.engine then
-                row("Simulated " .. (sim.simulatedOn or "") .. (sim.engine and " · wowsimcli " .. sim.engine or ""))
             end
-            row(sim.talents)
-            local status, state = ns.talentPlanState(sim, snapshot and snapshot.talents)
             row("|cffffd100" .. ns.talentPlanSummary(status, state) .. "|r")
-            if status == "ok" then
-                if state.next then row("The game's talent window marks it with a gold frame (FCC next).") end
-                local groups = ns.talentPlanGroups(state.trees, state.plan)
-                if #groups > 0 then section("Pick order from your talents now") end
-                for k, g in ipairs(groups) do
-                    if k > 12 then row("… " .. (#groups - 12) .. " more steps"); break end
-                    local points = g.firstPoint == g.lastPoint and "Point " .. g.firstPoint or "Points " .. g.firstPoint .. "–" .. g.lastPoint
-                    row(points .. " (level " .. (g.firstPoint + 9) .. ")  ·  " .. g.name .. " " .. g.from .. "→" .. g.to .. "/" .. g.max)
+        else
+            row("No talent plan yet. In the FCC app open Talents, pick a build and press Copy for the addon.")
+        end
+        if view then
+            if talentTreeKey ~= view.key then
+                talentTreeKey = view.key
+                local best, most = 1, -1
+                for k, t in ipairs(view.want) do
+                    local n = ns.talentSpent(t)
+                    if n > most then best, most = k, n end
                 end
+                talentTreeIndex = view.next and view.next.tree or best
             end
+            view.tree = math.min(talentTreeIndex or 1, #view.trees)
+            cursor = cursor + drawTalentBoard(view, width - 50, cursor, function(k) talentTreeIndex = k; refresh() end) + 4
+            row("|cff8a93a0" .. (view.planned and #state.plan.offPlan > 0 and "Numbers are the plan's ranks; \"now\" is what you have. Red frame: more points than the plan, respec first."
+                or view.planned and "Numbers are the plan's ranks; \"now\" is what you have. Gold frame: pick this next. The game's talent window shows the same frame."
+                or "Your talents now. Hover a talent for its tooltip.") .. "|r")
+        elseif not rowsSeen then
+            row("Talents not observed yet · " .. (snapshot and snapshot.talentStatus or "no snapshot"))
+        end
+        if status == "ok" then
+            local groups = ns.talentPlanGroups(state.trees, state.plan)
+            if #groups > 0 then section("Pick order from your talents now") end
+            for k, g in ipairs(groups) do
+                if k > 12 then row("... " .. (#groups - 12) .. " more steps"); break end
+                local points = g.firstPoint == g.lastPoint and "Point " .. g.firstPoint or "Points " .. g.firstPoint .. "-" .. g.lastPoint
+                row(points .. " (level " .. (g.firstPoint + 9) .. ")  ·  " .. g.name .. " " .. g.from .. " > " .. g.to .. "/" .. g.max)
+            end
+        end
+        if sim then
             if #(sim.thresholds or {}) > 0 then
                 section("Start thresholds for the rotation")
                 for _, th in ipairs(sim.thresholds) do row(th.name .. " · " .. th.value) end
             end
+            if sim.simulatedOn or sim.engine then
+                row("|cff8a93a0Simulated " .. (sim.simulatedOn or "") .. (sim.engine and " · wowsimcli " .. sim.engine or "") .. "|r")
+            end
             row("Import a new build", ns.importSimBuild)
             row("Remove the talent plan", function() p.simBuild = nil; refresh(); if ns.updateTalentHighlight then ns.updateTalentHighlight() end end)
         else
-            row("No talent plan yet. In the FCC app open Talents, pick a build and press Copy for the addon.")
             row("Import a build from the FCC app", ns.importSimBuild)
-        end
-        row("Observed learned talents")
-        if not snapshot or not snapshot.talents then row("Unknown · " .. (snapshot and snapshot.talentStatus or "no snapshot")) end
-        if snapshot and snapshot.talents and #snapshot.talents == 0 then row("The game API reported zero learned nodes.") end
-        local current = {}
-        for _, talent in ipairs(snapshot and snapshot.talents or {}) do
-            row((talent.name or "Spell #" .. talent.spellID) .. " · " .. talent.rank)
-            current[talent.spellID] = math.max(current[talent.spellID] or 0, talent.rank)
-        end
-        if pack and (not snapshot or snapshot.classFile == "DRUID") then
-            local level = snapshot and snapshot.level or 0
-            local key = level < 60 and "mixed" or (p and p.ui.role == "bear" and "bear-endgame" or "cat-endgame")
-            row(level < 60 and "Feral hybrid leveling · one build" or "Level 60 · " .. key)
-            if key=="bear-endgame" and pack.mission007Candidate then
-                row("Mission 007 · Natural Reaction trades avoidance against encounter-dependent rage and threat.")
-            end
-            local latest = {}
-            for _, step in ipairs(pack.talentPaths[key] or {}) do
-                if step.character_level <= level then latest[step.talent_id] = step end
-            end
-            for _, step in ipairs(pack.talentPaths[key] or {}) do
-                if latest[step.talent_id] == step or (step.character_level > level and step.character_level <= math.max(level + 4, 13)) then
-                    local known = current[step.talent_id]
-                    row("L" .. step.character_level .. " · " .. step.name .. " → " .. step.rank .. (known and " · observed " .. known or ""))
-                end
-            end
         end
     elseif tab == "Dungeons" then
         for _, dungeon in ipairs(pack and pack.dungeons or {}) do
@@ -807,7 +1004,7 @@ local function refresh()
             return (tostring(text):gsub("|","||"))
         end
         if not native or not native.challenges then
-            row("Legacy challenge progress not observed. Check Y → Legacy Challenges, then /fcc legacy to refresh.")
+            row("Legacy challenge progress not observed. Check Y > Legacy Challenges, then /fcc legacy to refresh.")
         else
             local imported=native.challengeCapturedAt or native.capturedAt
             local stamp=type(date)=="function" and date("%m-%d %H:%M",imported)
@@ -831,7 +1028,7 @@ local function refresh()
                             local text=mark(criterion.complete)..safeLabel(criterion.name or ("Criterion "..criterion.index))
                             local dungeon=challenge.complete~=true and criterion.complete==false and ns.legacyDungeonFor(criterion)
                             if dungeon then
-                                text=text.." · level "..dungeon.low.."–"..dungeon.high
+                                text=text.." · level "..dungeon.low.."-"..dungeon.high
                                 local level=snapshot.level
                                 if type(level)=="number" and level>=dungeon.low and level<=dungeon.high then text=text.." · |cff8dd3baIn range now|r" end
                             end
@@ -846,7 +1043,7 @@ local function refresh()
                     local candidates=ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot) or {}
                     if #candidates==0 then row("No confirmed missing, level-appropriate criterion in the current planning catalog.") end
                     for _,dungeon in ipairs(candidates) do
-                        row(safeLabel(dungeon.name).." · suggested level "..dungeon.low.."–"..dungeon.high..
+                        row(safeLabel(dungeon.name).." · suggested level "..dungeon.low.."-"..dungeon.high..
                             " · missing from "..safeLabel(dungeon.challenge))
                     end
                     row("Select a challenge to inspect criteria. Search by challenge, category or dungeon.")
@@ -901,12 +1098,13 @@ local function refresh()
             local checks = {
                 {"Hunterin Skinning varmistettu", "Hunter Skinning verified"},
                 {"Leatherworking-varasto riittää", "Leatherworking materials stocked"},
-                {"Enchanting 1–300 -kustannus arvioitu", "Enchanting 1–300 cost estimated"},
+                -- Saved key keeps its original en dash (written as bytes) so earlier ticks still match.
+                {"Enchanting 1\226\128\147300 -kustannus arvioitu", "Enchanting 1-300 cost estimated"},
                 {"Resepti, maine ja sitoutuminen varmistettu", "Recipe, reputation and binding verified"},
             }
             for _, check in ipairs(checks) do
                 local key, label = check[1], check[2]
-                row((p.readiness[key] and "[✓] " or "[ ] ") .. label, function() p.readiness[key] = not p.readiness[key]; refresh() end)
+                row((p.readiness[key] and "[x] " or "[ ] ") .. label, function() p.readiness[key] = not p.readiness[key]; refresh() end)
             end
         end
         local dream = index[220606]
@@ -1065,7 +1263,7 @@ local function createWindow()
         if p then ui.scale = nextScale end
     end
     scaleUp = button(window, "+", 26, "RIGHT", close, "LEFT", -4, 0, function() changeScale(0.1) end)
-    scaleDown = button(window, "−", 26, "RIGHT", scaleUp, "LEFT", -4, 0, function() changeScale(-0.1) end)
+    scaleDown = button(window, "-", 26, "RIGHT", scaleUp, "LEFT", -4, 0, function() changeScale(-0.1) end)
     tip(scaleUp, "Larger window", "Your size is remembered.")
     tip(scaleDown, "Smaller window", "Your size is remembered.")
     local tabHelp = {Overview="Your character at a glance and what to do next.", Gear="Your equipment and researched upgrades.",

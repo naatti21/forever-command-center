@@ -6,6 +6,12 @@
 - The phone app follows the PC: after the PC updates, the phone picks up the new version at its next sync and reloads once. The status line under the menu shows the version, for example "FCC 0.8.0", so you can see both are the same.
 - Downloads come only from FCC's own GitHub releases and are checked against the release's checksums before anything is replaced; old addon folders are kept in a backup.
 
+## 0.7.1 The addon's Talents view as a talent tree — 2026-12-12
+
+- Addon, More > Talents: the class's talent trees drawn like the game's window, one tree at a time behind tabs (with the points in each tree): the game's own spell icons, the plan's rank on every talent ("4/5"), "now 0" where your rank differs, prerequisite lines, locked talents greyed out, and the next pick in a pulsing gold frame. Hover a talent for the game's tooltip plus the plan rank and what it still needs. Without a plan it shows the talents you have now.
+- The old plain list of learned talents and the Druid research leveling list are gone from that tab; the pick order stays below the tree.
+- Addon text no longer uses characters the game font cannot draw (arrows, minus and check marks showed as boxes). A test now checks every addon file for them.
+
 ## 0.7.0 Every alt and profession at a glance, simulation for every class — 2026-12-12
 
 - Roster: how many of the nine classes and nine primary professions you have (and which are missing), total gold, and one row per character with level and XP, rested (↑ while it grows), professions, gold and when it was last seen. Click a name to open that character's briefing. Sort by level, rested, gold or last seen. On the phone each character is a card.

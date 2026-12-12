@@ -183,7 +183,13 @@ def build():
             "talentPaths": paths, "relicComparisons": comparisons, "findings": findings}
 
 
+# The game's font has no glyph for these; it draws a box instead.
+FONT_SAFE = str.maketrans({"\u2212": "-", "\u2192": "->", "\u2713": "x"})
+
+
 def lua(value):
+    if isinstance(value, str):
+        value = value.translate(FONT_SAFE)
     if isinstance(value, dict):
         return "{" + ",".join(f"[{lua(key)}]={lua(val)}" for key, val in sorted(value.items()) if val is not None) + "}"
     if isinstance(value, list):
