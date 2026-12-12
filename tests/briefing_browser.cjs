@@ -130,13 +130,18 @@ async function until(check,label) {
         await js("Array.from(document.querySelectorAll('.talent-tier button')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
         await view("encounter and legal talent swaps");
         await js("location.hash='#items';true");await view("Item Library");
-        await js("location.hash='#research';true");await view("Export Cat research weights for FLB");
+        await js("location.hash='#research';true");await view("Best Cat setup by gear budget");
+        assert(await js("document.querySelectorAll('.budget-row').length>=3 && !!document.querySelector('.research-gear .item-icon') && !/item #\\d/.test(document.querySelector('#view').innerText)"));
+        await js(`Array.from(document.querySelectorAll('#view summary')).find(e=>e.textContent==="Data files and exports").click();true`);
+        await view("Export Cat research weights for FLB");
         await js(`Array.from(document.querySelectorAll('#view summary')).find(e=>e.textContent==="Export Cat research weights for FLB").click();true`);
         await js(`Array.from(document.querySelectorAll('#view button')).find(e=>e.textContent==="Generate export").click();true`);
         await until(()=>js(`document.querySelector('#view textarea')?.value.includes('ExpertiseRating=0.47342114')`),"FLB export missing");
         await js(`const role=document.querySelector('#role');role.value='bear';role.dispatchEvent(new Event('change'));true`);
-        await view("Mission 007 · Bear simulations");
-        assert(await js(`Array.from(document.querySelectorAll('#view summary')).find(e=>e.textContent.includes('Historical Bear comparisons')).parentElement.open===false`));
+        await view("Latest Bear simulations");await view("Older Bear setups by gear budget");
+        const bearTalents=await js("document.querySelector('.talent-line code').textContent");
+        await js(`Array.from(document.querySelectorAll('#view button')).find(e=>e.textContent==="Simulate with my gear").click();true`);
+        await until(()=>js(`location.hash==='#simulation' && document.querySelector('.sim-talents input')?.value===${JSON.stringify(bearTalents)}`),"Research build did not reach Simulation");
         assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
         console.log("Chromium passed: desktop/mobile, PWA update with old tab open, offline reload, native-style missing/completed fixture and no session navigation.");
     } finally {wire?.close();launch.kill();python.kill();}
