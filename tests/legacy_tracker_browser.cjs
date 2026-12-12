@@ -32,20 +32,28 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
             once(bridge,"exit").then(([code])=>{throw new Error("Bridge failed: "+code);})]);
         const url=line.match(/http:\/\/127\.0\.0\.1:\d+/)[0];
         browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||"/usr/bin/chromium",args:["--no-sandbox"]});
-        for (const width of [320,1200]) {
+        for (const width of [320,390,1200]) {
             const context=await browser.newContext({viewport:{width,height:800}});
             const page=await context.newPage();
             const errors=[];page.on("pageerror",error=>errors.push(error.message));
             await page.goto(url+"/#legacy");
-            const sfk=page.getByRole("listitem").filter({hasText:"Shadowfang Keep"});
+            const sfk=page.locator(".legacy-challenges").getByRole("listitem").filter({hasText:"Shadowfang Keep"});
             await sfk.getByText(/Vesi Kirnu L22/).waitFor();
             assert.match(await sfk.textContent(),/Missing.*20–30/);
             assert.match(await sfk.textContent(),/Vanu Naatti L27/);
             assert.doesNotMatch(await sfk.textContent(),/Hard Only|Unse En/);
-            const wc=page.getByRole("listitem").filter({hasText:"Wailing Caverns"});
+            const wc=page.locator(".legacy-challenges").getByRole("listitem").filter({hasText:"Wailing Caverns"});
             assert.match(await wc.textContent(),/Unknown/);
             assert.doesNotMatch(await wc.textContent(),/In range|Suggested level/);
-            await page.getByText(/Well Rested 1/).waitFor();
+            await page.getByRole("button",{name:/^Well Rested, rank 1 of 5/}).waitFor();
+            assert.equal(await page.locator(".legacy-tree").count(),3);
+            assert.match(await page.locator(".legacy-tiles").textContent(),/1 \/ 3.*2 free to spend/);
+            assert.match(await page.locator(".legacy-next").textContent(),/Shadowfang Keep.*Vanu Naatti L27.*Vesi Kirnu L22/);
+            await page.getByRole("button",{name:/^Talented/}).click();
+            assert.match(await page.locator(".legacy-node-detail").textContent(),/Locked: Spend 4 more in Adventure · Needs Well Rested 5/);
+            await page.getByRole("button",{name:/^Talented/}).evaluate(node=>node.closest("article").contains(document.querySelector(".legacy-node-detail"))||
+                getComputedStyle(document.querySelector(".legacy-tree-grid")).gridTemplateColumns.split(" ").length>1)
+                .then(ok=>assert(ok,"phone details follow the tapped tree"));
             await page.getByText(/Last challenge import:/).waitFor();
             const optimizer=await page.getByRole("link",{name:"Compare Legacy ranks"}).getAttribute("href");
             assert.match(optimizer,/level=27&points=3.*rank_well_rested=1/);

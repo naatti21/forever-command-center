@@ -618,6 +618,7 @@ const perkKey = row => ({1225478:"well_rested",1225472:"thrill_of_adventure",122
     ?? row.name?.toLowerCase().replace(/[^a-z]+/g,"_").replace(/^_|_$/g,"");
 function legacyPage() {
     const selected=current(), ledger=briefingModel.challenges(snapshots,selected), planner=new URLSearchParams();
+    const treeCatalog=workingAssets.get("legacyTree"), dungeons=legacyModel.dungeonCatalog(workingAssets.get("legacyDungeons"),ui.legacyBands??{});
     if (selected?.level) planner.set("level",selected.level);
     const ranks=selected?.legacy?.allocations;
     const pointBudget=selected?.legacy?.pointBudget;
@@ -627,37 +628,163 @@ function legacyPage() {
         planner.set("points",pointBudget);planner.set("observed","1");
         for(const row of ranks) planner.set("rank_"+perkKey(row),row.rank);
     }
-    const intro=element(view,"article");
-    element(intro,"h3","Account challenges");
-    element(intro,"p",ledger.observedAt?"Last challenge import: "+shownTime(ledger.observedAt):"Challenge import unknown. Save a game observation with /reload.");
-    if(typeof selected?.legacy?.hardcore!=="boolean") element(intro,"p","Ruleset unknown. The ledger uses this character’s own import.");
-    if(status?.status!=="ready") element(intro,"p","Saved data may not include recent game changes.");
-    element(intro,"a","Compare Legacy ranks").href="/legacy-planner"+(planner.size?"#"+planner:"");
-    const allocations=element(view,"article");
-    element(allocations,"h3",selected?selected.name+" · Committed ranks":"Committed ranks");
-    if(!Array.isArray(ranks)) element(allocations,"p","Allocation unknown.");
-    else {
-        element(allocations,"p",`Observed ${shownTime(selected.legacy.allocationCapturedAt??selected.legacy.capturedAt)}`);
-        const spent=ranks.reduce((sum,row)=>sum+row.rank,0);
-        element(allocations,"p",`${spent} committed${Number.isInteger(pointBudget)?` · ${Math.max(0,pointBudget-spent)} available`:" · budget unknown"}`);
-        const list=element(allocations,"ul");
-        for(const row of ranks) element(list,"li",`${row.name??"Node #"+row.nodeID} ${row.rank} · ${row.tree}`);
-    }
-    const eligible=briefingModel.dungeonOptions(snapshots,briefingProfile,opportunity,briefEvidence);
-    for (const challenge of ledger.rows) {
-        const card=element(view,"details");card.open=challenge.key==="novice-spelunker";
-        element(card,"summary",`${challenge.name} · ${legacyStatus(challenge.complete)} · ${challenge.points} account point(s)`);
-        const ul=element(card,"ul");
-        for(const criterion of challenge.criteria) {
-            const name=criterion.name??`Criterion ${criterion.index}`;
-            const line=element(ul,"li",`${name} · ${legacyStatus(criterion.complete)}`);
-            if(challenge.key!=="novice-spelunker"||challenge.complete===true||criterion.complete!==false) continue;
-            const band=briefingModel.bands.get(name);if(!band) continue;
-            const candidates=eligible.filter(x=>x.criterion.endsWith("/"+criterion.key)&&
-                (typeof selected?.legacy?.hardcore==="boolean"?x.character.legacy?.hardcore===selected.legacy.hardcore:x.character.id===selected?.id));
-            element(line,"p",`Suggested level ${band.join("–")} · ${candidates.length?candidates.map(x=>x.character.name+" L"+x.character.level).join(" · "):"No observed character in range"}. Check actual entry and group access separately.`);
+    const tree=legacyModel.trees(treeCatalog,ranks,pointBudget);
+    const summary=legacyModel.overview(ledger.rows,dungeons);
+    const page=element(view,"div","","legacy-page");
+
+    // Summary tiles: points, challenges, points still to earn.
+    const tiles=element(page,"div","","legacy-tiles");
+    const tile=(label,value,note)=>{const box=element(tiles,"div","","legacy-tile");element(box,"span",label);element(box,"strong",value);if(note) element(box,"small",note);};
+    tile("Legacy points",tree.spent==null?"Unknown":tree.budget==null?`${tree.spent} spent`:`${tree.spent} / ${tree.budget}`,
+        tree.free?`${tree.free} free to spend`:tree.spent==null?"Log in and /reload":tree.budget==null?"Budget not observed":"All points spent");
+    tile("Challenges",summary.total?`${summary.complete} / ${summary.total}`:"Unknown",summary.total?"complete":"Import not observed");
+    tile("Points to earn",summary.total?String(summary.pointsOpen):"Unknown",summary.total?"from unfinished challenges":"");
+
+    const intro=element(page,"p","","legacy-meta");
+    intro.append(ledger.observedAt?"Last challenge import: "+shownTime(ledger.observedAt):"Challenge import unknown. Save a game observation with /reload.");
+    if(typeof selected?.legacy?.hardcore!=="boolean") intro.append(" · Ruleset unknown. The ledger uses this character’s own import.");
+    if(status?.status!=="ready") intro.append(" · Saved data may not include recent game changes.");
+
+    // Next up: missing dungeons someone on the roster can run now, and the challenges closest to done.
+    const sameRules=row=>typeof selected?.legacy?.hardcore==="boolean"?row.legacy?.hardcore===selected.legacy.hardcore:row.id===selected?.id;
+    const inBand=d=>snapshots.filter(row=>sameRules(row)&&Number.isInteger(row.level)&&row.level>=d.low&&row.level<=d.high);
+    const open=legacyModel.openDungeons(ledger.rows,dungeons);
+    const next=element(page,"article","","legacy-next");
+    element(next,"h3","Next up");
+    const runnable=open.filter(d=>inBand(d).length);
+    if(runnable.length) {
+        const list=element(next,"ul","","legacy-run");
+        for(const d of runnable) {
+            const item=element(list,"li");element(item,"strong",d.name);
+            item.append(` · level ${d.low}–${d.high} · `+inBand(d).map(row=>row.name+" L"+row.level).join(", "));
+            element(item,"small"," · for "+d.challenges.join(", "));
+        }
+    } else element(next,"p",open.length?"No character is in range of a missing dungeon right now.":ledger.rows.length?"No confirmed missing dungeon criterion in this import.":"Dungeon suggestions appear after a challenge import.");
+    const later=open.filter(d=>!inBand(d).length);
+    if(later.length) element(next,"p","Later: "+later.map(d=>`${d.name} (${d.low}–${d.high})`).join(" · "),"muted");
+    if(summary.closest.length) {
+        element(next,"h4","Closest to done");
+        for(const row of summary.closest.slice(0,3)) {
+            const line=element(next,"div","","legacy-close");
+            const head=element(line,"div");element(head,"strong",row.name);head.append(` · ${row.progress.done}/${row.progress.total} · +${row.points}`);
+            const bar=element(line,"progress");bar.max=row.progress.total;bar.value=row.progress.done;
+            const missing=(row.criteria??[]).filter(c=>c.complete===false).map(c=>c.name??"Criterion "+c.index);
+            if(missing.length) element(line,"small","Missing: "+missing.slice(0,4).join(", ")+(missing.length>4?` +${missing.length-4} more`:""));
         }
     }
+    element(next,"p","Only criteria the game reports as missing are suggested. Levels are each character's last save; check entry and group access in game.","fine-print");
+
+    // The three Legacy trees.
+    const trees=element(page,"section","","legacy-trees");
+    const head=element(trees,"div","","legacy-section-head");
+    element(head,"h3",selected?selected.name+" · Legacy trees":"Legacy trees");
+    element(head,"a","Compare Legacy ranks").href="/legacy-planner"+(planner.size?"#"+planner:"");
+    if(!treeCatalog) element(trees,"p","Legacy tree data unavailable.");
+    else {
+        element(trees,"p",Array.isArray(ranks)?`Committed ranks observed ${shownTime(selected.legacy.allocationCapturedAt??selected.legacy.capturedAt)}. Staged changes are not shown.`
+            :"Allocation unknown. Open the Legacy tree in game, then /reload. Requirements below assume no points.","muted");
+        const grid=element(trees,"div","","legacy-tree-grid");
+        const detail=element(trees,"div","","legacy-node-detail");detail.setAttribute("role","status");
+        // On one-column (phone) layouts the details follow the tree that was tapped.
+        const place=card=>{
+            const single=getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length===1;
+            if(single) card.append(detail); else grid.after(detail);
+        };
+        const show=node=>{
+            detail.replaceChildren();
+            element(detail,"strong",`${node.name} · ${node.rank}/${node.maxRank}`);
+            element(detail,"p",node.effect);
+            const needs=[node.gate?`${node.gate} points in ${tree.trees.find(t=>t.id===node.tree).name}`:"",
+                node.requires?`${treeCatalog.trees.flatMap(t=>t.perks).find(p=>p.key===node.requires.perk).name} ${node.requires.rank}`:""].filter(Boolean);
+            element(detail,"small",(needs.length?"Requires "+needs.join(" and "):"No requirements")+" · "+(node.state==="locked"?"Locked: ":"")+stateText(node));
+            ui.legacyNode=node.key;persistUI();
+        };
+        let chosen;
+        for(const t of tree.trees) {
+            const card=element(grid,"article","","legacy-tree");
+            const title=element(card,"header");element(title,"h4",t.name);element(title,"span",`${t.spent} spent`,"legacy-tree-spent");
+            const board=element(card,"div","","legacy-board");
+            for(const [row,gate] of treeCatalog.gates.entries()) {
+                const label=element(board,"div",gate?`${gate}+`:"","legacy-gate");label.style.gridRow=String(row+1);
+                if(gate) label.title=`Needs ${gate} points spent in ${t.name}`;
+                label.classList.toggle("met",t.spent>=gate);
+            }
+            for(const node of t.nodes) {
+                const b=element(board,"button","",`legacy-node ${node.state}`);b.type="button";
+                b.style.gridRow=String(node.row+1);b.style.gridColumn=String(node.col+2);
+                element(b,"span",node.name,"legacy-node-name");
+                const pips=element(b,"span","","legacy-pips");pips.setAttribute("aria-hidden","true");
+                for(let i=0;i<node.maxRank;i++) element(pips,"i","",i<node.rank?"on":"");
+                element(b,"span",`${node.rank}/${node.maxRank}`,"legacy-rank");
+                b.setAttribute("aria-label",`${node.name}, rank ${node.rank} of ${node.maxRank}, ${stateText(node)}`);
+                if(node.requires) {b.dataset.requires=node.requires.perk;b.classList.toggle("linked",(tree.ranks[node.requires.perk]??0)>=node.requires.rank);}
+                b.onclick=()=>{grid.querySelectorAll(".legacy-node.selected").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");place(card);show(node);};
+                if(node.key===ui.legacyNode) chosen=[b,node,card];
+            }
+        }
+        if(chosen) {chosen[0].classList.add("selected");place(chosen[2]);show(chosen[1]);}
+        else element(detail,"small","Select a perk to see its effect and requirements.");
+        const legend=element(trees,"p","","legacy-legend");
+        for(const [state,text] of [["available","Can take a point"],["partial","Partly ranked"],["maxed","Maxed"],["locked","Locked"]]) element(legend,"span",text,"legacy-key "+state);
+        for(const row of tree.unknown) element(trees,"p",`${row.name??"Node #"+row.nodeID} ${row.rank} · ${row.tree} · not in FCC's tree data yet`,"muted");
+    }
+    function stateText(node) {
+        return node.state==="maxed"?"Maxed":node.state==="locked"?node.reasons.join(" · "):node.state==="available"?"Can take a point now"
+            :node.state==="partial"?(tree.free>0?"Can take another point":"Partly ranked"):"Requirements met"+(tree.free===0?" · no free points":"");
+    }
+
+    // Challenges: filter, search, progress per challenge and the missing criteria with dungeon bands.
+    const box=element(page,"section","","legacy-challenges");
+    element(box,"h3","Account challenges");
+    if(!ledger.rows.length) {element(box,"p","Challenge list not observed. Open Y → Legacy Challenges in game, then /reload.");return;}
+    const tools=element(box,"div","","legacy-filter");
+    const filter=ui.legacyFilter??"open";
+    for(const [key,label] of [["open","Unfinished"],["all","All"],["done","Complete"]]) {
+        const b=element(tools,"button",label);b.type="button";b.setAttribute("aria-pressed",String(filter===key));
+        b.onclick=()=>{ui.legacyFilter=key;persistUI();render();};
+    }
+    const search=element(element(tools,"label","Find"),"input");search.type="search";search.placeholder="Challenge, category or dungeon";search.value=ui.legacySearch??"";
+    const listHost=element(box,"div");
+    const draw=()=>{
+        listHost.replaceChildren();
+        const term=search.value.trim().toLowerCase();
+        const rows=summary.rows.filter(row=>filter==="all"||(filter==="done")===(row.complete===true))
+            .filter(row=>!term||[row.name,row.category,...(row.criteria??[]).map(c=>c.name)].some(x=>x?.toLowerCase().includes(term)));
+        const groups=new Map();
+        for(const row of rows) {const k=row.key==="novice-spelunker"?"Dungeons":row.category??"Other";if(!groups.has(k)) groups.set(k,[]);groups.get(k).push(row);}
+        for(const [category,items] of [...groups].sort((a,b)=>Number(b[0]==="Dungeons")-Number(a[0]==="Dungeons")||a[0].localeCompare(b[0]))) {
+            element(listHost,"h4",`${category} · ${items.filter(r=>r.complete===true).length}/${items.length}`,"legacy-category");
+            items.sort((a,b)=>Number(a.complete===true)-Number(b.complete===true)||b.progress.ratio-a.progress.ratio||a.name.localeCompare(b.name));
+            for(const challenge of items) {
+                const card=element(listHost,"details","","legacy-challenge "+(challenge.complete===true?"done":challenge.complete===false?"missing":"unknown"));
+                card.open=(ui.legacyOpenChallenges??[]).includes(challenge.key)||(challenge.key==="novice-spelunker"&&challenge.complete!==true&&!ui.legacyOpenChallenges);
+                card.ontoggle=()=>{const s=new Set(ui.legacyOpenChallenges??[]);card.open?s.add(challenge.key):s.delete(challenge.key);ui.legacyOpenChallenges=[...s];persistUI();};
+                const sum=element(card,"summary");
+                element(sum,"span",challenge.name,"legacy-challenge-name");
+                const p=challenge.progress;
+                const label=challenge.complete===false&&p.done>0?"In progress":challenge.complete===false&&p.total?"Not started":legacyStatus(challenge.complete);
+                element(sum,"span",`${label}${p.total?` · ${p.done}/${p.total}`:""} · +${challenge.points} point${challenge.points===1?"":"s"}`,"legacy-challenge-state");
+                if(p.total) {const bar=element(sum,"progress");bar.max=p.total;bar.value=p.done;}
+                const ul=element(card,"ul","","legacy-criteria");
+                const ordered=[...(challenge.criteria??[])].sort((a,b)=>rank(a)-rank(b));
+                function rank(c){return c.complete===false?0:c.complete===true?2:1;}
+                for(const criterion of ordered) {
+                    const dungeon=dungeons.find(criterion);
+                    const name=dungeon?.assetIDs?.includes(criterion.assetID)?dungeon.name:criterion.name??dungeon?.name??`Criterion ${criterion.index}`;
+                    const line=element(ul,"li","",criterion.complete===true?"done":criterion.complete===false?"missing":"unknown");
+                    element(line,"span",name);element(line,"span"," · "+legacyStatus(criterion.complete),"legacy-criterion-state");
+                    if(challenge.complete===true||criterion.complete!==false||!dungeon) continue;
+                    const who=inBand(dungeon);
+                    element(line,"small",`Suggested level ${dungeon.low}–${dungeon.high}${dungeon.source==="classic"?" (Classic range, unverified)":""} · `+
+                        (who.length?who.map(row=>row.name+" L"+row.level).join(" · "):"No observed character in range"));
+                }
+                if(!ordered.length) element(ul,"li","Criteria not observed.","unknown");
+            }
+        }
+        if(!rows.length) element(listHost,"p",term?"No challenge matches the search.":filter==="done"?"No completed challenge in this import.":"Every observed challenge is complete.");
+    };
+    search.oninput=()=>{ui.legacySearch=search.value;persistUI();draw();};
+    draw();
 }
 
 function decodeRoute(fragment) {try{return decodeURIComponent(fragment)}catch{return fragment}}
