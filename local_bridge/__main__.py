@@ -44,10 +44,12 @@ def _auto_update(stop, wow_root=None, first=120, interval=3 * 3600, tick=600):
     if os.environ.get("FCC_AUTO_UPDATE") == "0" or not launcher.endswith(".py") or not Path(launcher).is_file():
         return
     from . import updater
-    wait, next_check = first, 0.0
+    wait, next_check, quiet_until = first, 0.0, 0.0
     while not stop.wait(wait):
         wait = tick
         reason = None
+        if time.monotonic() < quiet_until:
+            continue
         if time.monotonic() >= next_check:
             next_check = time.monotonic() + interval
             try:
@@ -63,7 +65,9 @@ def _auto_update(stop, wow_root=None, first=120, interval=3 * 3600, tick=600):
             subprocess.Popen([sys.executable, launcher, "update", "--no-browser"], stdin=subprocess.DEVNULL,
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=flags, close_fds=True)
             print(f"{reason}; the launcher is updating.", flush=True)
-            return
+            # Keep watching: an addon-only update keeps this bridge running, and a failed download leaves
+            # it in place too. Wait an hour before asking again so a failing update does not loop.
+            quiet_until = time.monotonic() + 3600
 
 
 def main(argv=None):

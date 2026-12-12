@@ -216,6 +216,17 @@ def apply(home, wow_root=None, opener=urllib.request.urlopen, running=wow_runnin
     return result
 
 
+def private_free(result, home, wow_root=None):
+    """The result without local paths (SECURITY.md: no local paths in logs): only versions and states."""
+    def clean(text):
+        text = str(text)
+        for path, label in ((wow_root, "<WoW folder>"), (home, "<FCC folder>"), (Path.home(), "~")):
+            if path:
+                text = text.replace(str(path), label)
+        return text
+    return {key: clean(value) if isinstance(value, str) else value for key, value in result.items() if key != "app"}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Update the installed FCC app and addon from GitHub releases.")
     parser.add_argument("command", choices=("check", "apply"))
@@ -226,7 +237,7 @@ def main(argv=None):
         result = check(args.home) if args.command == "check" else apply(args.home, args.wow_root)
     except (OSError, ValueError) as error:
         result = {"error": str(error)}
-    print(json.dumps(result))
+    print(json.dumps(private_free(result, args.home, args.wow_root)))
     return 1 if "error" in result and args.command == "check" else 0
 
 

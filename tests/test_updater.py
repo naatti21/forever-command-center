@@ -153,6 +153,15 @@ class UpdaterTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             updater._get("https://example.com/x", opener_for(b""), 10)
 
+    def test_output_has_no_local_paths(self):
+        result = {"changed": True, "version": "9.1.0", "app": str(self.home / "Apps" / "Anywhere-9.1.0"),
+                  "addon": f"failed: {self.wow / 'Interface'} locked", "error": f"no space in {self.home}"}
+        clean = updater.private_free(result, self.home, self.wow)
+        self.assertNotIn("app", clean)
+        self.assertEqual(clean["addon"], "failed: <WoW folder>/Interface locked".replace("/", __import__("os").sep))
+        self.assertEqual(clean["error"], "no space in <FCC folder>")
+        self.assertNotIn(self.tmp.name, json.dumps(clean))
+
     def test_check_reports_newer_release(self):
         self.assertEqual(updater.check(self.home, opener_for(archive())),
                          {"installed": "0.7.0", "latest": "9.1.0", "updateAvailable": True})

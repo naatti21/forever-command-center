@@ -149,9 +149,10 @@ def update(app, wow):
     try:
         done = subprocess.run(command, cwd=app, capture_output=True, text=True, timeout=300,
                               creationflags=subprocess.CREATE_NO_WINDOW)
-        (RUNTIME / "update.log").write_text(done.stdout + done.stderr, encoding="utf-8")
+        (RUNTIME / "update.log").write_text(done.stdout or f"Updater exited with code {done.returncode}\n", encoding="utf-8")
     except (OSError, subprocess.TimeoutExpired) as error:
-        (RUNTIME / "update.log").write_text(f"Update did not finish: {error}\n", encoding="utf-8")
+        # No paths in the log (SECURITY.md); the updater's own output is already path-free.
+        (RUNTIME / "update.log").write_text(f"Update did not finish: {type(error).__name__}\n", encoding="utf-8")
     return app_folder()
 
 
