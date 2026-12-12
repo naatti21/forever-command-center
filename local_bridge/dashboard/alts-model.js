@@ -19,8 +19,12 @@ const altsModel = (() => {
     function professions(row) {
         const live = Array.isArray(row?.professions) && row.professions.length ? row.professions : null;
         const list = live ?? (Array.isArray(row?.lastKnownProfessions) ? row.lastKnownProfessions : []);
-        return {list: list.filter(p => typeof p?.name === "string" && whole(p.rank) && whole(p.maxRank)),
-            stale: !live && list.length > 0, at: live ? row.capturedAt : row?.lastKnownProfessionsAt};
+        const clean = list.filter(p => typeof p?.name === "string" && whole(p.rank) && whole(p.maxRank));
+        // An empty list only means "nothing learned" when the game answered; pending, unavailable or
+        // incomplete reads leave it open.
+        const answered = row?.professionStatus === undefined ? Array.isArray(row?.professions) : row.professionStatus === "ok";
+        return {list: clean, stale: !live && list.length > 0, known: clean.length > 0 || answered,
+            at: live ? row.capturedAt : row?.lastKnownProfessionsAt};
     }
 
     // What to do next in one profession: train when the cap is reached, else the next Legacy milestone or cap.
@@ -42,9 +46,9 @@ const altsModel = (() => {
 
     // Plan of one class against the newest character of that class.
     function planStatus(plan, row) {
-        const learned = professions(row).list;
+        const {list: learned, known} = professions(row);
         const byName = new Map(learned.map(p => [p.name, p]));
-        const rows = planNames(plan).map(name => byName.has(name) ? {name, state:"learned", ...byName.get(name)} : {name, state:"missing"});
+        const rows = planNames(plan).map(name => byName.has(name) ? {name, state:"learned", ...byName.get(name)} : {name, state: known ? "missing" : "unknown"});
         const extra = learned.filter(p => !planNames(plan).includes(p.name)).map(p => ({...p, state:"unplanned"}));
         return {rows, extra, complete: rows.length > 0 && rows.every(r => r.state === "learned")};
     }

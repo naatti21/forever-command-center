@@ -90,7 +90,7 @@ def equipment(value):
 
 
 def valid_profile(value):
-    return (shape(value, ("role","items","prices","decisions"), ("materials","savedEquipment","agentAnalysis","equipmentSets","comparison","statWeights"))
+    return (shape(value, ("role","items","prices","decisions"), ("materials","savedEquipment","agentAnalysis","equipmentSets","comparison","statWeights","talentPlans"))
             and value["role"] in ("cat","bear")  # Druid research role; other specs use statWeights keys
             and mapping(value["items"], lambda k,v: item_id(k) and v in ("Unknown","Owned","Equipped","Target","In progress","Skip"))
             and mapping(value["prices"], lambda k,v: integer(v))
@@ -100,8 +100,20 @@ def valid_profile(value):
             and mapping(value.get("equipmentSets",{}),lambda k,v:text(k,100) and equipment(v),12)
             and valid_comparison(value.get("comparison",{}))
             and valid_stat_weights(value.get("statWeights",{}))
+            and valid_talent_plans(value.get("talentPlans",{}))
             and ("agentAnalysis" not in value or (shape(value["agentAnalysis"], ("analysis",), ("confidence","receivedAt"))
                  and all(text(v, 20000 if k == "analysis" else 80, True) for k,v in value["agentAnalysis"].items()))))
+
+
+TALENT_CLASSES = ("DRUID","HUNTER","MAGE","PALADIN","PRIEST","ROGUE","SHAMAN","WARLOCK","WARRIOR")
+TALENT_STRING = re.compile(r"[0-5]{0,30}(-[0-5]{0,30}){0,2}\Z")
+
+
+def valid_talent_plans(value):
+    """{"<CLASS>": {"talents": "050022-5220...-055", "label": text, "savedAt": unix time}} from the Talents page."""
+    return mapping(value, lambda k, v: k in TALENT_CLASSES and shape(v, ("talents",), ("label", "savedAt"))
+                   and isinstance(v["talents"], str) and bool(TALENT_STRING.match(v["talents"]))
+                   and text(v.get("label", ""), 120, True) and ("savedAt" not in v or integer(v["savedAt"])), 9)
 
 
 def valid_stat_weights(value):

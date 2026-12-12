@@ -15,6 +15,7 @@ jobs:
       - run: lua5.1 tests/addon_spec.lua
       - run: lua5.1 tests/legacy_tracker_spec.lua
       - run: lua5.1 tests/research_spec.lua
+      - run: lua5.1 tests/talent_plan_spec.lua
   bridge:
     strategy:
       matrix:
@@ -30,3 +31,4 @@ jobs:
       - run: node tests/test_briefing_model.cjs
       - run: node tests/test_legacy_model.cjs
       - run: node tests/test_alts_model.cjs
+      - run: node tests/test_talent_plan.cjs

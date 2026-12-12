@@ -23,6 +23,14 @@ assert.equal(plan.complete, true);
 const partial = m.planStatus("Herbalism + Alchemy", {professions:[{name:"Alchemy", rank:62, maxRank:75}, {name:"Fishing", rank:10, maxRank:75}]});
 assert.deepEqual(partial.rows.map(r => r.state), ["missing", "learned"]);
 assert.deepEqual(partial.extra.map(r => r.name), ["Fishing"]);
+// No answer from the game yet: an empty list is not "not learned".
+for (const status of ["pending", "unavailable", "incomplete"]) {
+    const open = m.planStatus("Herbalism + Alchemy", {professionStatus:status});
+    assert.deepEqual(open.rows.map(r => r.state), ["unknown", "unknown"]);
+    assert.equal(m.professions({professionStatus:status}).known, false);
+}
+assert.deepEqual(m.planStatus("Mining", {professionStatus:"ok", professions:[]}).rows.map(r => r.state), ["missing"]);
+assert.deepEqual(m.planStatus("Mining", {professionStatus:"pending", lastKnownProfessions:[{name:"Mining", rank:5, maxRank:75}]}).rows.map(r => r.state), ["learned"]);
 assert.equal(partial.complete, false);
 assert.deepEqual(m.planNames(" Tailoring+Engineering "), ["Tailoring", "Engineering"]);
 
