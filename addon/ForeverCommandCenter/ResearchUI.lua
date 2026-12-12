@@ -828,6 +828,8 @@ local function refresh()
         if not item then
             local name, link = itemInfo(selectedItem)
             row((name or "Item #" .. selectedItem) .. " · UNKNOWN", nil, selectedItem, link)
+            local score = p and p.simWeights and ns.itemPoints({link=link}, p.simWeights.w)
+            if score then row(string.format("%.1f points with your stat weights", score) .. (p.simWeights.context and " · " .. p.simWeights.context or "")) end
             row("Acquisition and research context unknown.")
         else
             row(item.name .. " (#" .. item.id .. ")", nil, item.id)
