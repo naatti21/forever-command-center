@@ -2,6 +2,8 @@ local _, ns = ...
 local window, content, tracker, minimap, search, searchLabel, heading, scroll, filter, horizon, scaleDown, scaleUp, back, close, goals
 local tab, selectedItem, selectedDungeon = "Overview", nil, nil
 local selectedLegacyChallenge
+-- The worn copy picked on the paperdoll (link with suffix, enchant), so its points match the doll.
+local selectedEntry
 local snapshot, controls, itemIndex, materialInput, indexedPack = nil, {}, {}, nil, nil
 local statusNames = {target="Target", owned="Owned", ignored="Skipped"}
 local slotNames = {"Head", "Neck", "Shoulders", "Shirt", "Chest", "Waist", "Legs", "Feet", "Wrists", "Hands",
@@ -248,6 +250,12 @@ local function indexItems(pack)
     return itemIndex
 end
 
+local function selectedPoints(p, id, link)
+    if not (p and p.simWeights) then return end
+    local entry = selectedEntry and selectedEntry.itemID == id and selectedEntry or {link=link}
+    return ns.itemPoints(entry, p.simWeights.w)
+end
+
 local function itemInfo(id)
     if not C_Item or not C_Item.GetItemInfo then return end
     local ok, name, link, quality, _, _, _, _, _, _, icon = pcall(C_Item.GetItemInfo, id)
@@ -436,7 +444,7 @@ local function drawDoll(gear, weights, width, top, onPick)
                 if points then GameTooltip:AddLine("FCC · " .. string.format("%.1f", points) .. " points with your stat weights", THEME.gold[1], THEME.gold[2], THEME.gold[3]) end
                 GameTooltip:Show()
             end)
-            b:SetScript("OnClick", function() onPick(e.itemID) end)
+            b:SetScript("OnClick", function() onPick(e.itemID, e) end)
         else
             b.icon:SetTexture("Interface\\PaperDoll\\UI-Backpack-EmptySlot"); b.icon:SetAlpha(0.35)
             if b.SetBackdropBorderColor then b:SetBackdropBorderColor(0.22, 0.22, 0.25, 1) end
@@ -828,7 +836,7 @@ local function refresh()
         if not item then
             local name, link = itemInfo(selectedItem)
             row((name or "Item #" .. selectedItem) .. " · UNKNOWN", nil, selectedItem, link)
-            local score = p and p.simWeights and ns.itemPoints({link=link}, p.simWeights.w)
+            local score = selectedPoints(p, selectedItem, link)
             if score then row(string.format("%.1f points with your stat weights", score) .. (p.simWeights.context and " · " .. p.simWeights.context or "")) end
             row("Acquisition and research context unknown.")
         else
@@ -838,7 +846,7 @@ local function refresh()
             local feral = ns.feralResearch()
             if feral then for _, role in ipairs({"cat", "bear"}) do row(role:upper() .. " · " .. (item.uses[role] or "Unknown")) end end
             local _, itemLink = itemInfo(item.id)
-            local itemScore = p and p.simWeights and ns.itemPoints({link=itemLink}, p.simWeights.w)
+            local itemScore = selectedPoints(p, item.id, itemLink)
             if itemScore then row(string.format("%.1f points with your stat weights", itemScore) .. (p.simWeights.context and " · " .. p.simWeights.context or "")) end
             if item.effect then row("Synergy · " .. item.effect) end
             if item.finding and feral then
@@ -891,8 +899,8 @@ local function refresh()
         if term == "" then
             local gear = snapshot and (snapshot.equipment or snapshot.lastKnownEquipment)
             if snapshot and not snapshot.equipment and gear then row("Previously observed equipment") end
-            cursor = cursor + drawDoll(gear, p and p.simWeights and p.simWeights.w, width - 50, cursor, function(id)
-                selectedItem = id; scroll:SetVerticalScroll(0); refresh()
+            cursor = cursor + drawDoll(gear, p and p.simWeights and p.simWeights.w, width - 50, cursor, function(id, entry)
+                selectedItem, selectedEntry = id, entry; scroll:SetVerticalScroll(0); refresh()
             end) + 6
             section("Research targets and alternatives")
         end
