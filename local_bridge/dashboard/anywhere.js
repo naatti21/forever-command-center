@@ -1,6 +1,6 @@
 "use strict";
 
-// Game data older than this gets a hint: type /fcc sync in WoW (or go AFK in town) to save it.
+// Game data older than this gets a hint: click Sync in the FCC window in WoW (or go AFK in town) to save it.
 const GAME_DATA_STALE=30*60;
 function agoText(epoch, now=Date.now()/1000) {
     const s=Math.max(0,now-epoch);
@@ -11,7 +11,7 @@ function agoText(epoch, now=Date.now()/1000) {
 }
 const anywhere = (() => {
     const initial = () => ({generation:null,cursor:0,entities:{},queue:[],snapshot:null,lastSync:null});
-    let data=initial(), opening, syncing, online=false;
+    let data=initial(), opening, syncing, online=false, tried=false;
     const entityKey=(kind,key)=>JSON.stringify([kind,key]);
     const uuid=()=>crypto.randomUUID();
     function database() {
@@ -79,10 +79,15 @@ const anywhere = (() => {
         }));
         node.title=(captured!=null?"Game data saved "+new Date(captured*1000).toLocaleString("en")+". ":"")
             +(Number.isFinite(synced)?"Last synchronized with the PC "+new Date(synced*1000).toLocaleString("en")+". ":"")
-            +"WoW saves game data on /reload, logout, or /fcc sync; the addon also saves it when you are AFK in town.";
-        node.closest(".sync-banner")?.classList.toggle("stale",stale);
+            +"WoW saves game data on /reload, logout, or the Sync button in the FCC window; the addon also saves it when you are AFK in town.";
+        // Offline only counts after a sync was tried, so the first paint does not flash a warning.
+        const unreachable=tried&&!online;
+        node.closest(".sync-banner")?.classList.toggle("stale",stale||unreachable);
         const hint=document.querySelector("#game-data-hint");
-        if(hint) hint.hidden=!stale;
+        if(hint) {
+            hint.textContent=unreachable?"Can't reach your PC. Is it on, with FCC running?":"Click Sync in the FCC window in WoW for newer data.";
+            hint.hidden=!(stale||unreachable);
+        }
     }
     async function api(path, body) {
         const response=await fetch("/api/v1/"+path,{cache:"no-store",signal:AbortSignal.timeout(6000),
@@ -196,6 +201,7 @@ const anywhere = (() => {
                 online=true;
             } catch { online=false; }
             finally {
+                tried=true;
                 displayStatus();
                 if(typeof applySharedProfiles==="function") applySharedProfiles();
             }

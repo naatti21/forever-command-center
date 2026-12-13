@@ -938,9 +938,9 @@ async function patchPage() {
     element(hero, "span", "Research and your game client", "brief-kicker");
     element(hero, "h3", observed == null ? "Game build not seen yet" : match ? "Research matches your game build" : order > 0 ? "Your game build is newer than the research"
         : order < 0 ? "Last seen game build is older than the research" : "Your game build differs from the research");
-    element(hero, "p", observed == null ? "Log in or type /fcc sync so the addon reports the client build."
+    element(hero, "p", observed == null ? "Log in or click Sync in the FCC window so the addon reports the client build."
         : match ? "Simulation results were made for the build you play. Server hotfixes can still change live mechanics."
-        : order < 0 ? "This character's data is from an older client. Log in with it (or type /fcc sync) to refresh it."
+        : order < 0 ? "This character's data is from an older client. Log in with it (or click Sync in the FCC window) to refresh it."
         : "Results may still hold, but check the items marked “Changed” and “Needs live check” below.", "fine-print");
     const tiles = element(hero, "div", "", "patch-tiles");
     for (const [label, value] of [["Your build", observed ?? "Unknown"], ["Research build", locked], ["Research pack", pack.manifest.version], ["Last verified", pack.manifest.updatedAt]]) {
