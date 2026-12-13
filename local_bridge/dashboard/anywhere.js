@@ -135,6 +135,10 @@ const anywhere = (() => {
             }
             s.cursor=reply.cursor;s.generation=reply.generation;s.lastSync=reply.syncedAt;
             if(typeof reply.appVersion==="string"&&/^\d+\.\d+\.\d+$/.test(reply.appVersion)) s.appVersion=reply.appVersion;
+            // Remember that the characters must be fetched until a fetch succeeds: the cursor has already
+            // moved past this change, so a failed or timed-out fetch would otherwise never be retried.
+            if(reply.observationsChanged) s.snapshotDue=true;
+            if(s.snapshot && reply.bridge && reply.bridge.sourceModifiedAt!==s.snapshot.sourceModifiedAt) s.snapshotDue=true;
             if(s.snapshot && reply.bridge) {
                 const state=reply.bridge.status==="unavailable"&&s.snapshot.snapshot?.characters?.length?"stale":reply.bridge.status;
                 s.snapshot={...s.snapshot,...reply.bridge,status:state};
@@ -174,10 +178,11 @@ const anywhere = (() => {
         }
     }
     async function getSnapshot() {
-        const response=await fetch("/api/snapshot",{cache:"no-store",signal:AbortSignal.timeout(6000)});
+        // Every character with gear, talents and Legacy: allow a slow phone connection more time than a sync.
+        const response=await fetch("/api/snapshot",{cache:"no-store",signal:AbortSignal.timeout(20000)});
         if(!response.ok && response.status!==503) throw new Error("Observations unavailable.");
         const payload=await response.json();
-        await update(s=>{s.snapshot=payload;});
+        await update(s=>{s.snapshot=payload;s.snapshotDue=false;});
     }
     function sync() {
         if(syncing) return syncing;
@@ -187,7 +192,7 @@ const anywhere = (() => {
                 const changed=await pull();
                 await transmit();
                 const changedDuringWrite=await pull();
-                if(changed||changedDuringWrite||!data.snapshot||data.snapshot.status!=="ready") await getSnapshot();
+                if(changed||changedDuringWrite||data.snapshotDue||!data.snapshot||data.snapshot.status!=="ready") await getSnapshot();
                 online=true;
             } catch { online=false; }
             finally {

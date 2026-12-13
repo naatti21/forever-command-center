@@ -118,8 +118,13 @@ async function until(check,label) {
         await send("Network.emulateNetworkConditions",{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
         await send("Page.reload");await view("Shadowfang Keep");
         await send("Network.emulateNetworkConditions",{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+        // The character fetch fails once after the game file changed (slow phone link): the next sync must retry it.
+        await send("Network.setBlockedURLs",{urls:["*/api/snapshot"]});
         await writeFile(save,fixture(true));
         await pause(500);
+        await js("anywhere.sync().then(()=>true)");
+        assert(await js("!document.querySelector('.brief-legacy')?.innerText.includes('Complete')"));
+        await send("Network.setBlockedURLs",{urls:[]});
         await js("document.querySelector('#sync-now').click();true");
         await until(()=>js("document.querySelector('.brief-legacy')?.innerText.includes('Complete')"),"Completed criterion was not imported");
         assert(await js("!document.querySelector('#view').innerText.includes('Shadowfang Keep · missing account criterion')"));
