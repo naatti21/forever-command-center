@@ -33,6 +33,17 @@ Generated assets go in a pull request like any other change, with the prompt or 
 - Mockups and visual explorations that are not shipped: `docs/design/`.
 - Keep images small (icons under 50 KB, illustrations under 300 KB). No Blizzard art or other copyrighted game assets.
 
+## Codex skills and tools
+
+Repository skills for Codex are in `.agents/skills/` (Codex reads them by itself; in the CLI or app they can also be called with `$<name>`):
+
+- `pr-review`: how to review a pull request here, which checks to run, P1/P2, GitHub suggestion blocks and the `needs-game-test` label.
+- `ui-mockup`: sketch or screenshot to a clickable HTML mockup of the desktop, 390 px phone and addon views, in `docs/design/<topic>/`, before Claude implements a larger UI change.
+- `video-bug-report`: Teemu's screen recording (phone, desktop or game) to a GitHub issue with steps to reproduce.
+- `long-data-task`: long delegated data work (for example talent data for every class, dungeon level ranges) run in Codex persistent mode, with a source and a Confirmed / Classic reference / Unknown status for every value.
+
+The label `needs-game-test` marks pull requests and issues that CI cannot prove and Teemu must check in the WoW client; the author lists exactly what to check.
+
 ## Repository map
 
 - `addon/ForeverCommandCenter/`: the in-game WoW addon (Lua 5.1, WoW Forever client). `addon/FCCResearchPack/`: generated research data for the addon.
