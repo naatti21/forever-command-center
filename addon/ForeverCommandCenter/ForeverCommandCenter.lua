@@ -1,6 +1,6 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON, ns = ...
-local VERSION, SCHEMA = "0.12.1", 2
+local VERSION, SCHEMA = "0.12.2", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
@@ -308,7 +308,7 @@ local function autoSyncTick()
     if ready and loggedIn and age >= SYNC_REMINDER_GAP and value(IsResting) and not syncBlocked()
             and (not lastReminder or unsavedSeconds()-lastReminder >= SYNC_REMINDER_GAP) then
         lastReminder = unsavedSeconds()
-        say("The desktop and phone apps show data from "..minutesText(age).." ago. /fcc sync saves it now (reloads the UI).")
+        say("The desktop and phone apps show data from "..minutesText(age).." ago. Click Sync in the FCC window (minimap button) to save it now; the UI reloads.")
     end
 end
 do
@@ -393,7 +393,7 @@ SlashCmdList.FCC=function(msg)
     if autoArg then
         if autoArg=="off" then FCCDB.autoSync=false elseif autoArg=="on" then FCCDB.autoSync=nil end
         local _, auto = syncApi.syncStatus()
-        say("Auto-sync is "..(auto and "on: the UI reloads to save data when you are AFK in a rest area and data is 30+ min old." or "off. /fcc sync saves data by hand."))
+        say("Auto-sync is "..(auto and "on: the UI reloads to save data when you are AFK in a rest area and data is 30+ min old." or "off. The Sync button in the FCC window saves data by hand."))
         return
     end
     if type(msg)=="string" and msg:match("^%s*help%s*$") then
@@ -431,6 +431,6 @@ SlashCmdList.FCC=function(msg)
     else
         local count=0
         for _ in pairs(FCCDB.characters) do count=count+1 end
-        say("v"..VERSION.." | "..row.name.." L"..row.level.." | "..count.." characters. /fcc sync to save data for the apps.")
+        say("v"..VERSION.." | "..row.name.." L"..row.level.." | "..count.." characters. Click Sync in the FCC window to save data for the apps.")
     end
 end

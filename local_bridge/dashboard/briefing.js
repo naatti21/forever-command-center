@@ -179,7 +179,7 @@ function briefingNext(parent,row) {
         const c=card("Play next","No rested bonus waiting");
         if(!below.length) element(c,"p","Every character is at the level cap.","fine-print");
         else if(leveling.length) element(c,"p","Park leveling characters in an inn or city to build rested XP.","fine-print");
-        else element(c,"p","Rested XP can't be estimated yet. Log in with a leveling character and type /fcc sync.","fine-print");
+        else element(c,"p","Rested XP can't be estimated yet. Log in with a leveling character and click Sync in the FCC window.","fine-print");
     }
     // 2. Gear for the selected character: best researched upgrade with their stat weights.
     const gear=row.equipment??row.lastKnownEquipment, weights=activeWeights();
