@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.1 The phone no longer gets stuck on old character data — 2026-12-13
+
+- Fixed: when the phone's download of the character data failed or timed out once (a slow mobile connection), the app never tried it again until the game wrote new data, so the phone could keep showing hours-old characters while the status line said it had just synced. The app now keeps retrying at every sync until the download succeeds, and also re-downloads whenever the PC sees the game file change. The download may take up to 20 seconds instead of 6.
+
 ## 0.12.0 The addon fits every class — 2026-12-13
 
 - The minimap button shows your character's class icon instead of Cat Form.
