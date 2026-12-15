@@ -55,4 +55,8 @@ const options=briefing.dungeonOptions([adept],()=>({}),()=>undefined,()=>({dunge
 assert.deepEqual(options,[],"evidence under the catalog name marks the alias criterion unavailable");
 const open=briefing.dungeonOptions([adept],()=>({}),()=>undefined,()=>({dungeons:{"The Stockade":{minutes:[30,40]}}}));
 assert.deepEqual(open.map(x=>[x.title,x.duration]),[["The Stockade",[30,40]]]);
+const shared = [adept, row("lower",24), row("upper",32), row("early",23), row("late",33), row("unknown",null), hc];
+assert.deepEqual(names(shared),["adept","lower","upper"]);
+const done = row("done",28,[{...adept.legacy.challenges[0],criteria:[{index:1,name:"The Stockade",complete:true}]}]);
+assert.deepEqual(names([...shared,done]),[],"a completed alias applies across characters on the same ruleset");
 console.log("Briefing model passed: cross-character and ruleset sharing, unknown and complete criteria, overlapping loot and quest evidence, 20/40/60 comparisons.");

@@ -138,7 +138,7 @@
                 `Quoted cost: ${fmt(p.quoted_gold)} gold · ${p.net_gold!=null?fmt(p.net_gold)+" net gold":fmt(p.gold_per_unit_gain)+" gold per unit gained"}.`));
         }
         if (data.next_rank) pick.append(el("p",`Best immediate rank: ${names[data.next_rank.perk]} ${data.next_rank.rank}.`));
-        else pick.append(el("p","No legal one-point change has a measured positive gain in this scenario."));
+        else pick.append(el("p","No immediate gain supported by these inputs."));
         for (const r of data.next_ranks??[]) {
             const outcome=r.runs_saved!=null?`${r.runs_saved} additional runs saved`:r.delta===0?"no measurable change":amount(data,r.delta);
             pick.append(el("p",`${names[r.perk]} ${r.rank} · ${outcome}`));
@@ -151,7 +151,12 @@
         if (data.mode === "leveling" && data.details) {
             pick.append(el("p","Rested pool before play: "+fmt(data.details.rested_pool_xp)+" XP · "+
                 fmt(data.details.extra_rested_xp_used)+" extra XP used in the session."));
-            if (data.point_budget === 1 && data.current?.spent === 0 && data.inputs.qualifying_killing_blows
+            const kills = data.details.qualifying_killing_blows;
+            pick.append(el("p", "Eligible outdoor kills: " + fmt(kills) + " · " +
+                (kills && data.inputs.measured_minutes_saved_per_thrill_rank == null
+                    ? "Recovery time not measured. No time credit."
+                    : fmt(data.details.thrill_minutes_saved_measured_model) + " recovery minutes credited.")));
+            if (data.point_budget === 1 && data.current?.spent === 0 && kills
                 && data.inputs.measured_minutes_saved_per_thrill_rank === null) {
                 const firstRest = data.alternatives.find(row => row.allocation.well_rested === 1)?.details?.rested_minutes_saved
                     ?? (data.recommended.well_rested === 1 ? data.details.rested_minutes_saved : null);
@@ -165,6 +170,7 @@
         }
         if (data.metric === "minutes_saved" && "remaining_reputation" in (data.inputs || {})) {
             const {actions_without_perk,actions_with_perk} = data.details;
+            pick.append(el("p", fmt(data.details.reputation_per_action_used) + " reputation per run · payout " + data.details.payout_evidence + "."));
             pick.append(el("p",fmt(actions_without_perk)+" → "+fmt(actions_with_perk)+" runs in this scenario."));
         }
         const compare = el("section");

@@ -70,9 +70,19 @@ function restedEstimate(row, now = Date.now()/1000, model = ui.rested ?? {}) {
     const xp=growing ? Math.min(cap, measured+(now-at)/3600*rate*row.xpMax) : measured;
     const estimate = {xp, fullness:xp/cap, fraction:xp/row.xpMax, resting, growing: growing && xp<cap,
         hours:growing ? (cap-xp)/(rate*row.xpMax) : null};
-    if (missing) estimate.fromEmpty = true;
+    if (missing) {
+        if (xp < 1) return {reason:"Rested XP was not reported. Click Sync in WoW to check again"};
+        estimate.assumed = estimate.fromEmpty = true;
+    }
     if (typeof resting!=="boolean") estimate.assumed = true;
     return estimate;
+}
+function restLabel(r) {
+    if (r.reason) return "Not reported";
+    const percent = r.fullness * 100;
+    if (r.fromEmpty && percent < 1) return "Resting · unmeasured";
+    const value = percent > 0 && percent < 1 ? "<1" : Math.floor(percent);
+    return (r.assumed && percent >= 1 ? "≥ " : "") + value + "% rested" + (r.growing ? " ↑" : "");
 }
 function shownTime(epoch) {
     if (!valid(epoch) || epoch===0) return "Unknown";
@@ -175,10 +185,10 @@ function rosterPage() {
         else if(row.level>=60) element(lvl,"small","Max level","muted");
         const rest=element(tr,"td","","alt-rest"); rest.dataset.label="Rested";
         const r=briefRest(row,now);
-        if(r.reason) element(rest,"small",row.level>=60?"–":"Unknown","muted");
+        if(r.reason) element(rest,"small",row.level>=60?"–":"Not reported","muted");
         else {
             progress(rest,"Estimated rested pool fullness",r.fullness,1);
-            element(rest,"small",`${r.assumed?"≥ ":""}${Math.round(r.fullness*100)}%${r.growing?" ↑":""}`,"muted");
+            element(rest,"small",restLabel(r),"muted");
         }
         const profs=element(tr,"td"); profs.dataset.label="Professions"; professionChips(profs,row);
         const gold=element(tr,"td",altsModel.gold(row.goldCopper),"alt-gold"); gold.dataset.label="Gold";

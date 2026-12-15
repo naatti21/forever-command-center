@@ -200,7 +200,7 @@ def _score(mode, build, x):
         bonus = min(pool, x["base_kill_xp"])
         no_perk_rested_xp = min(XP * 1.5, x["initial_rested_xp"] + x["rest_hours"] * XP * 0.05 / 8)
         no_perk_bonus = min(no_perk_rested_xp, x["base_kill_xp"]) if level < 60 else 0
-        qualifying = x["qualifying_killing_blows"] if x["activity"]!="dungeon" else 0
+        qualifying = x["qualifying_killing_blows"] if level < 60 and x["activity"] != "dungeon" else 0
         # Observed time saved is input for this scenario, not inferred from spell proc/overheal rules.
         thrill_minutes = thrill * (x["measured_minutes_saved_per_thrill_rank"] or 0) if qualifying else 0
         talent_points_ahead = min(51, max(0, level - 9 + talented)) - min(51, max(0, level - 9))
@@ -225,13 +225,15 @@ def _score(mode, build, x):
         per_action_base = Decimal(str(payouts.get("0",x["reputation_per_action"])))
         remaining = Decimal(str(x["remaining_reputation"]))
         per_action = Decimal(str(payouts[str(rank)])) if str(rank) in payouts else per_action_base*(Decimal(1)+Decimal("0.02")*rank)
-        if str(rank) not in payouts and x["payout_rounding"]!="unverified":
+        unrounded = per_action
+        if rank and str(rank) not in payouts and x["payout_rounding"]!="unverified":
             rounding=ROUND_FLOOR if x["payout_rounding"]=="floor" else ROUND_HALF_UP
             per_action=max(Decimal(1),per_action.quantize(Decimal(1),rounding=rounding))
         without = ceil(remaining / per_action_base)
         actions = ceil(remaining / per_action)
         return (without - actions) * x["minutes_per_action"], {
-            "reputation_per_action_unrounded": float(per_action),
+            "reputation_per_action_unrounded": float(unrounded),
+            "reputation_per_action_used": float(per_action),
             "payout_evidence": "observed" if str(rank) in payouts else x["payout_rounding"],
             "actions_without_perk": without,
             "actions_with_perk": actions,
@@ -323,7 +325,8 @@ def simulate(mode, inputs=None, *, point_budget=1, current=None, allow_respec=Fa
                 option["runs_saved"]=current_result["details"]["actions_with_perk"]-detail["actions_with_perk"]
             if perk=="well_rested":
                 option["extra_kill_xp_used"]=detail["rested_bonus_xp_used"]-current_result["details"]["rested_bonus_xp_used"]
-                option["thrill_break_even_minutes"]=detail["rested_minutes_saved"]-current_result["details"]["rested_minutes_saved"]
+                if detail["qualifying_killing_blows"]:
+                    option["thrill_break_even_minutes"]=detail["rested_minutes_saved"]-current_result["details"]["rested_minutes_saved"]
             next_ranks.append(option)
     next_ranks.sort(key=lambda r:(r["delta"] is None,-(r["delta"] or 0)))
     best_next=next((r for r in next_ranks if r["delta"] is not None and r["delta"]>0),None)
@@ -346,7 +349,11 @@ def simulate(mode, inputs=None, *, point_budget=1, current=None, allow_respec=Fa
         warnings.append("Omitted inputs use illustrative defaults, not observations of your character.")
     if mode == "leveling":
         warnings.append("Single-level session estimate. Rested applies to kill XP only, at 2× total; quest XP never uses the pool.")
-        if x["qualifying_killing_blows"] and x["measured_minutes_saved_per_thrill_rank"] is None:
+        if x["character_level"] == 60:
+            warnings.append("Level cap reached. No leveling time is credited. Compare a reputation or profession goal instead.")
+        elif x["activity"] == "dungeon":
+            warnings.append("Dungeon kills can use rested XP. Outdoor recovery is excluded.")
+        elif x["qualifying_killing_blows"] and x["measured_minutes_saved_per_thrill_rank"] is None:
             warnings.append("Thrill restores health/mana over 10 sec per eligible outdoor killing blow. Unmeasured downtime savings are excluded.")
         if x["character_level"] < 60 and x["measured_minutes_saved_per_talented_rank"] is None:
             warnings.append("Earlier talent unlocks are shown but unmeasured speed gains are excluded; Talented does not raise the 51-point cap.")

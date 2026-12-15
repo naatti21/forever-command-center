@@ -19,6 +19,19 @@ class LegacyOptimizerTest(unittest.TestCase):
         self.assertEqual(full["recommended"], {"well_rested": 5})
         self.assertAlmostEqual(full["details"]["rested_bonus_xp_used"], 18_000)
 
+    def test_cap_and_dungeon_do_not_sell_outdoor_recovery(self):
+        for inputs in [{"character_level": 60}, {"activity": "dungeon"}]:
+            result = simulate("leveling", {**inputs, "measured_minutes_saved_per_thrill_rank": 45}, point_budget=1)
+            self.assertNotIn("thrill_of_adventure", result["recommended"])
+            self.assertEqual(result["details"]["thrill_minutes_saved_measured_model"], 0)
+            self.assertTrue(all("thrill_break_even_minutes" not in x for x in result["next_ranks"]))
+
+    def test_reputation_distinguishes_raw_and_paid_values(self):
+        result = simulate("reputation", {"remaining_reputation": 10200, "reputation_per_action": 101,
+                          "payout_rounding": "floor"}, point_budget=6)
+        self.assertAlmostEqual(result["details"]["reputation_per_action_unrounded"], 103.02)
+        self.assertEqual(result["details"]["reputation_per_action_used"], 103)
+
     def test_rest_already_sufficient_for_kills(self):
         inputs = {"initial_rested_xp": 8_000, "base_kill_xp": 800}
         result = simulate("leveling", inputs, point_budget=1)
