@@ -106,6 +106,24 @@ local function professions()
     end
     return result,"ok"
 end
+-- Achievements and allocations can become available on different frames after a reload.
+-- Retain each dated observation only for this character and a confirmed matching ruleset.
+-- Keep it separate from the live response so startup retries still request missing data.
+local function mergedLegacy(previous)
+    local old = type(previous) == "table" and previous.legacy
+    local live = legacyObservation
+    if not live then return old or nil end
+    if type(old) ~= "table" or type(live.hardcore) ~= "boolean" or live.hardcore ~= old.hardcore then return live end
+    local result = {}
+    for key, v in pairs(live) do result[key] = v end
+    if not result.challenges and old.challenges then
+        result.challenges, result.challengeCapturedAt = old.challenges, old.challengeCapturedAt or old.capturedAt
+    end
+    if not result.allocations and old.allocations then
+        result.allocations, result.allocationCapturedAt = old.allocations, old.allocationCapturedAt or old.capturedAt
+    end
+    return result
+end
 local function snapshot(identity)
     if not ready or not loggedIn then return false,"not ready" end
     if not identity then return false,"identity unavailable" end
@@ -134,7 +152,7 @@ local function snapshot(identity)
     local previousRow = FCCDB.characters[identity.key]
     if level < 60 and row.xpMax == 0 then
         if type(previousRow) == "table" then
-            if legacyObservation then previousRow.legacy = legacyObservation end
+            previousRow.legacy = mergedLegacy(previousRow)
             return false, "logging out"
         end
         row.xp, row.xpMax = nil, nil
@@ -192,10 +210,9 @@ local function snapshot(identity)
             row.lastKnownProfessionsAt=previous.lastKnownProfessionsAt
         end
     end
-    row.legacy = legacyObservation
+    row.legacy = mergedLegacy(previous)
     if questRows==nil and ns and ns.readQuests then questRows=ns.readQuests() end
     row.quests=questRows
-    if row.legacy == nil and type(previous)=="table" then row.legacy = previous.legacy end
     FCCDB.characters[identity.key]=row
     if ns and ns.updateSnapshot then ns.updateSnapshot(row) end
     if FCCAdvisor then FCCAdvisor.setCharacter(identity) end
@@ -204,21 +221,16 @@ end
 local function captureLegacy()
     if ns and ns.observeLegacy then
         local ok,obs = pcall(ns.observeLegacy,value(time))
-        if ok and obs then
-            local old = legacyObservation
-            if old and old.hardcore == obs.hardcore then
-                if not obs.challenges then obs.challenges,obs.challengeCapturedAt=old.challenges,old.challengeCapturedAt end
-                if not obs.allocations then obs.allocations,obs.allocationCapturedAt=old.allocations,old.allocationCapturedAt end
-            end
-            legacyObservation = obs
-        end
+        if ok and obs then legacyObservation = obs end
     end
 end
 local function captureStartup()
     if talentStatus == "unavailable" or talentStatus == "incomplete" then talentStatus = nil end
-    if not legacyObservation or not legacyObservation.challenges then captureLegacy() end
+    local pending = ns and ns.observeLegacy
+    if pending and (not legacyObservation or not legacyObservation.challenges or not legacyObservation.allocations) then captureLegacy() end
     local ok,row = snapshot(characterIdentity())
-    return ok and row.professionStatus=="ok" and row.restedXP~=nil and (not (ns and ns.observeLegacy) or legacyObservation~=nil)
+    return ok and row.professionStatus=="ok" and (row.level>=60 or row.restedXP~=nil)
+        and (not pending or (legacyObservation and legacyObservation.challenges and legacyObservation.allocations))
 end
 local function retryStartup(generation, attempt)
     if generation~=loginGeneration or not ready or not loggedIn then return end
@@ -350,7 +362,7 @@ frame:SetScript("OnEvent",function(_,event,arg)
             local identity = characterIdentity()
             local previous = identity and FCCDB.characters[identity.key]
             if type(previous)=="table" then
-                if legacyObservation then previous.legacy = legacyObservation end
+                previous.legacy = mergedLegacy(previous)
                 -- At logout, some APIs have already cleared gear and measured XP.
                 local level = numeric(value(UnitLevel, "player"))
                 -- A new level cannot be combined with the previous level's XP pool.

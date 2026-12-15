@@ -447,6 +447,28 @@ do
     GetTime, UnitIsAFK, InCombatLockdown, IsInInstance, ReloadUI, C_Timer, GetCurrentKeyBoardFocus = nil, nil, nil, nil, nil, nil, nil
 end
 
+-- SavedVariables survive reload even if only one Legacy API is ready.
+do
+    local observed
+    local api = {
+        observeLegacy=function() return observed end, itemID=function() end,
+        itemVariants=function() end, readTalents=function() return {}, "ok" end,
+    }
+    local function login(obs)
+        observed = obs
+        assert(loadfile(ADDON_PATH .. ".lua"))(ADDON, api)
+        event("ADDON_LOADED", ADDON)
+        event("PLAYER_LOGIN")
+        return FCCDB.characters[characterKey("Sync", "Tester")].legacy
+    end
+    login({hardcore=false, capturedAt=1, challenges={{id=1, complete=false}}})
+    local second = login({hardcore=false, capturedAt=2, allocations={{rank=2}}})
+    assert(second.challenges[1].complete==false and second.challengeCapturedAt==1)
+    local third = login({hardcore=false, capturedAt=3, challenges={{id=1, complete=true}}})
+    assert(third.challenges[1].complete and third.allocations[1].rank==2 and third.allocationCapturedAt==2)
+    assert(not login({hardcore=true,capturedAt=4,allocations={}}).challenges)
+    assert(not login({capturedAt=5,challenges={}}).allocations)
+end
 local toc = assert(io.open(ADDON_PATH .. ".toc"))
 local metadata = toc:read("*a")
 toc:close()
