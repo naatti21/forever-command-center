@@ -1,6 +1,6 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON, ns = ...
-local VERSION, SCHEMA = "0.12.2", 2
+local VERSION, SCHEMA = "0.12.3", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
@@ -97,7 +97,8 @@ local function professions()
         if i==2 then p=p2 end
         if p ~= nil then
             local success,name,_,rank,maxRank,_,_,skillID = read(GetProfessionInfo,p)
-            if not success or type(name) ~= "string" or not numeric(rank) or not numeric(maxRank) then
+            if not success or type(name) ~= "string" or name == "" or not numeric(rank) or not numeric(maxRank)
+                    or maxRank < 1 or rank > maxRank then
                 return nil,"incomplete"
             end
             result[#result+1] = {name=name,rank=rank,maxRank=maxRank,skillLineID=numeric(skillID)}
@@ -273,14 +274,20 @@ end
 function syncApi.syncNow()
     local blocked = syncBlocked()
     if blocked then say(blocked); return false end
-    if ready and loggedIn then pcall(captureLegacy); pcall(snapshot, characterIdentity()) end
+    if not ready or not loggedIn then say("Character data is not ready. Try Sync again in a moment."); return false end
+    pcall(captureLegacy)
+    local ok, captured = pcall(snapshot, characterIdentity())
+    if not ok or not captured then
+        say("Could not read your character. Previous save kept. Try Sync again.")
+        return false
+    end
     ReloadUI()
     return true
 end
 function syncApi.syncStatus()
     local age = unsavedSeconds()
     local auto = not (type(FCCDB)=="table" and FCCDB.autoSync==false)
-    return age, auto, (age < 60 and "The apps have this session's data." or ("Apps show data from "..minutesText(age).." ago."))
+    return age, auto, ("UI loaded "..minutesText(age).." ago. Check the last sync in the app.")
 end
 function syncApi.autoSyncDue()
     if not ready or not loggedIn or (type(FCCDB)=="table" and FCCDB.autoSync==false) then return false end
@@ -308,7 +315,7 @@ local function autoSyncTick()
     if ready and loggedIn and age >= SYNC_REMINDER_GAP and value(IsResting) and not syncBlocked()
             and (not lastReminder or unsavedSeconds()-lastReminder >= SYNC_REMINDER_GAP) then
         lastReminder = unsavedSeconds()
-        say("The desktop and phone apps show data from "..minutesText(age).." ago. Click Sync in the FCC window (minimap button) to save it now; the UI reloads.")
+        say("UI loaded "..minutesText(age).." ago. Click Sync in the FCC window (minimap button) to save it now; the UI reloads.")
     end
 end
 do

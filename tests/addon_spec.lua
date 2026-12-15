@@ -407,6 +407,11 @@ do
     contains(slash("sync"), "waits until combat ends")
     assert(reloads == 0)
     combat = false
+    local levelFn = UnitLevel
+    UnitLevel = function() return nil end
+    contains(slash("sync"), "Previous save kept")
+    assert(reloads == 0)
+    UnitLevel = levelFn
     slash("sync")
     assert(reloads == 1)
     clock = 1000 + 29 * 60; afk = true

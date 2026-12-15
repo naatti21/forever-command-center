@@ -69,9 +69,9 @@ async function until(check,label) {
         assert(await js("document.querySelector('#view h2').getBoundingClientRect().top<140"));
         assert(await js("!document.querySelector('nav a[href=\"#session\"]')"));
         assert(await js("document.documentElement.scrollWidth<=innerWidth"));
-        // Logged out with rested used up: the game saves no rested value, the phone shows a lower bound.
+        // A missing measurement outside an inn is not proof of an empty pool.
         const spent=await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Spent Druid'))?.textContent");
-        assert(/\D0% rested$/.test(spent), "Spent rested label: "+spent);
+        assert(/Not reported$/.test(spent) && !spent.includes("0% rested"), "Spent rested label: "+spent);
         // Logged out in a rest area (inn, city or sleeping bag): the pool grows while offline.
         const parked=await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Main Druid'))?.textContent");
         assert(/% rested ↑$/.test(parked), "Resting rested label: "+parked);
@@ -119,12 +119,30 @@ async function until(check,label) {
         await send("Page.reload");await view("Shadowfang Keep");
         await send("Network.emulateNetworkConditions",{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
         // The character fetch fails once after the game file changed (slow phone link): the next sync must retry it.
+        await js("anywhere.sync().then(()=>true)");
+        const lastGood=await js("anywhere.lastSync()");
         await send("Network.setBlockedURLs",{urls:["*/api/snapshot"]});
         await writeFile(save,fixture(true));
         await pause(500);
         await js("anywhere.sync().then(()=>true)");
         assert(await js("!document.querySelector('.brief-legacy')?.innerText.includes('Complete')"));
+        assert.equal(await js("anywhere.lastSync()"),lastGood,"partial sync advanced success time");
+        assert(await js("anywhere.online() && snapshots.length===4 && document.querySelector('#game-data-hint').textContent.includes('character refresh failed')"));
         await send("Network.setBlockedURLs",{urls:[]});
+        // A responding PC can still have no usable file. Keep the offline copy through every retry.
+        assert(await js(`(async()=>{
+            const original=window.fetch, shell=document.documentElement.dataset.fccVersion;
+            try {
+                document.documentElement.dataset.fccVersion="0.0.1";
+                for(const [status,payload] of [[503,{}],[200,{status:"ready",snapshot:{characters:[]}}],
+                        [200,{status:"ready",snapshot:{characters:[{}]}}]]) {
+                    window.fetch=(url,options)=>url==="/api/snapshot"?Promise.resolve(Response.json(payload,{status})):original(url,options);
+                    if(await anywhere.sync() || anywhere.snapshot().snapshot.characters.length!==4) return false;
+                }
+                return document.querySelector("#game-data-hint").textContent.includes("Versions differ");
+            } finally {window.fetch=original;document.documentElement.dataset.fccVersion=shell;}
+        })()`));
+        assert.equal(await js("anywhere.lastSync()"),lastGood);
         await js("document.querySelector('#sync-now').click();true");
         await until(()=>js("document.querySelector('.brief-legacy')?.innerText.includes('Complete')"),"Completed criterion was not imported");
         assert(await js("!document.querySelector('#view').innerText.includes('Shadowfang Keep · missing account criterion')"));

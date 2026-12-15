@@ -11,7 +11,7 @@ function agoText(epoch, now=Date.now()/1000) {
 }
 const anywhere = (() => {
     const initial = () => ({generation:null,cursor:0,entities:{},queue:[],snapshot:null,lastSync:null});
-    let data=initial(), opening, syncing, online=false, tried=false;
+    let data=initial(), opening, syncing, online=false, tried=false, syncIssue="";
     const entityKey=(kind,key)=>JSON.stringify([kind,key]);
     const uuid=()=>crypto.randomUUID();
     function database() {
@@ -61,14 +61,16 @@ const anywhere = (() => {
         const blocked=data.queue.filter(x=>x.conflict).length;
         const now=Date.now()/1000, captured=gameDataAt();
         const synced=data.lastSync?Date.parse(data.lastSync)/1000:null;
-        const stale=captured!=null&&now-captured>=GAME_DATA_STALE;
+        const stale=data.snapshot?.status==="stale" || (captured!=null && now-captured>=GAME_DATA_STALE);
+        const shell=document.documentElement.dataset.fccVersion;
+        const mismatch=shell && data.appVersion && shell!==data.appVersion;
         // Each part is its own span so the narrow phone header can drop "Online" (only "Offline" matters there).
-        const parts=[[online?"Online":"Offline",online?"status-online":null],
+        const parts=[[!tried?"Connecting…":online?"Online":"Offline",online?"status-online":null],
             [data.queue.length?data.queue.length+" pending":null],
             [blocked?blocked+" conflict"+(blocked===1?"":"s"):null],
             [captured!=null?"Game data "+agoText(captured,now):null],
             ["Synced "+(Number.isFinite(synced)?agoText(synced,now):"never")],
-            [data.appVersion?"FCC "+data.appVersion:null]].filter(([text])=>text);
+            [mismatch?"App "+shell+" · PC "+data.appVersion:"FCC "+shell]].filter(([text])=>text);
         node.replaceChildren(...parts.map(([text,cls],index)=>{
             const span=document.createElement("span");
             // The hidden "Online" carries its own separator, so the phone line starts cleanly.
@@ -81,12 +83,14 @@ const anywhere = (() => {
             +(Number.isFinite(synced)?"Last synchronized with the PC "+new Date(synced*1000).toLocaleString("en")+". ":"")
             +"WoW saves game data on /reload, logout, or the Sync button in the FCC window; the addon also saves it when you are AFK in town.";
         // Offline only counts after a sync was tried, so the first paint does not flash a warning.
-        const unreachable=tried&&!online;
-        node.closest(".sync-banner")?.classList.toggle("stale",stale||unreachable);
+        const unreachable=tried&&!online&&!syncIssue;
+        node.closest(".sync-banner")?.classList.toggle("stale",Boolean(stale||unreachable||syncIssue||mismatch));
         const hint=document.querySelector("#game-data-hint");
         if(hint) {
-            hint.textContent=unreachable?"Can't reach your PC. Is it on, with FCC running?":"Click Sync in the FCC window in WoW for newer data.";
-            hint.hidden=!(stale||unreachable);
+            const advice=unreachable?"Can't reach your PC. Is it on, with FCC running?"
+                : syncIssue || (stale?"Click Sync in the FCC window in WoW for newer data.":"");
+            hint.textContent=[advice,mismatch?"Versions differ. Save edits and reload when connected.":""].filter(Boolean).join(" ");
+            hint.hidden=!hint.textContent;
         }
     }
     async function api(path, body) {
@@ -155,7 +159,7 @@ const anywhere = (() => {
                 const key=entityKey(r.kind,r.key);
                 if((s.entities[key]?.revision??0)<=r.revision) s.entities[key]=r;
             }
-            s.cursor=reply.cursor;s.generation=reply.generation;s.lastSync=reply.syncedAt;
+            s.cursor=reply.cursor;s.generation=reply.generation;
             if(typeof reply.appVersion==="string"&&/^\d+\.\d+\.\d+$/.test(reply.appVersion)) s.appVersion=reply.appVersion;
             // Remember that the characters must be fetched until a fetch succeeds: the cursor has already
             // moved past this change, so a failed or timed-out fetch would otherwise never be retried.
@@ -163,11 +167,12 @@ const anywhere = (() => {
             if(s.snapshot && reply.bridge && reply.bridge.sourceModifiedAt!==s.snapshot.sourceModifiedAt) s.snapshotDue=true;
             if(s.snapshot && reply.bridge) {
                 const state=reply.bridge.status==="unavailable"&&s.snapshot.snapshot?.characters?.length?"stale":reply.bridge.status;
-                s.snapshot={...s.snapshot,...reply.bridge,status:state};
+                // Do not attribute a new file timestamp to yesterday's cached characters.
+                if (!s.snapshotDue) s.snapshot={...s.snapshot,...reply.bridge,status:state};
             }
         });
         refreshShell();
-        return reply.observationsChanged;
+        return reply;
     }
     async function transmit() {
         const attempted=new Set();
@@ -202,27 +207,48 @@ const anywhere = (() => {
     async function getSnapshot() {
         // Every character with gear, talents and Legacy: allow a slow phone connection more time than a sync.
         const response=await fetch("/api/snapshot",{cache:"no-store",signal:AbortSignal.timeout(20000)});
-        if(!response.ok && response.status!==503) throw new Error("Observations unavailable.");
+        if(!response.ok) throw new Error("Observations unavailable.");
         const payload=await response.json();
-        await update(s=>{s.snapshot=payload;s.snapshotDue=false;});
+        const rows=payload.snapshot?.characters;
+        if(!["ready","stale"].includes(payload.status) || !Array.isArray(rows) ||
+            !rows.every(row=>typeof row?.id==="string" && typeof row.name==="string" && Number.isInteger(row.level)))
+            throw new Error("Invalid character data.");
+        await update(s=>{
+            if(!rows.length && s.snapshot?.snapshot?.characters?.length)
+                throw new Error("Empty character data.");
+            s.snapshot=payload;
+            s.snapshotDue=false;
+        });
     }
     function sync() {
         if(syncing) return syncing;
         syncing=(async()=>{
+            let stage="storage";
             try {
                 await update(()=>{});
-                const changed=await pull();
+                stage="pc";
+                await pull();
                 await transmit();
-                const changedDuringWrite=await pull();
-                if(changed||changedDuringWrite||data.snapshotDue||!data.snapshot||data.snapshot.status!=="ready") await getSnapshot();
+                const reply=await pull();
                 online=true;
-            } catch { online=false; }
+                stage="characters";
+                if(data.snapshotDue||!data.snapshot||data.snapshot.status!=="ready") await getSnapshot();
+                stage="storage";
+                // A successful plan pull alone says nothing about the character download.
+                await update(s=>{s.lastSync=reply.syncedAt;});
+                syncIssue="";
+            } catch(error) {
+                online=stage!=="pc" || Boolean(error.status);
+                syncIssue=stage==="characters"?"PC connected · character refresh failed. Retry Sync."
+                    :stage==="storage"?"Local storage failed. Check free space and retry."
+                    :online?"PC responded but sync failed. Check access and retry.":"";
+            }
             finally {
                 tried=true;
                 displayStatus();
                 if(typeof applySharedProfiles==="function") applySharedProfiles();
             }
-            return online;
+            return online && !syncIssue;
         })().finally(()=>{syncing=null;});
         return syncing;
     }

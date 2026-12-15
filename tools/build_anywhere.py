@@ -22,6 +22,9 @@ def pack(name, source):
 
 def refresh_cache_version():
     dashboard=ROOT/"local_bridge/dashboard"
+    shell=dashboard/"connected.html"
+    html=shell.read_text(encoding="utf-8")
+    shell.write_text(re.sub(r'data-fcc-version="[^"]+"', f'data-fcc-version="{VERSION}"', html, count=1), encoding="utf-8")
     research=ROOT/"research"
     manifest=json.loads((research/"manifest.json").read_text(encoding="utf-8"))
     paths=[dashboard/name for name in ("connected.html","connected.css","connected.js","simulation.js","talent-plan.js","talent-page.js","talent-trees.json","unified.js","anywhere.js","briefing-model.js","legacy-model.js","alts-model.js","briefing.js",
