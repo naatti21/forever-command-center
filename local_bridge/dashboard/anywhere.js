@@ -126,6 +126,23 @@ const anywhere = (() => {
         });
         if(navigator.onLine) void sync();
     }
+    // Activating a scale is a deliberate online change. Do not replace a good local scale
+    // with an optimistic draft if the PC rejects the profile or its revision has changed.
+    async function confirmProfile(key, value, previous) {
+        if (!online || !data.generation || get("profile", key)?.draft)
+            throw new Error("Sync this profile with the PC before applying weights.");
+        const generation = data.generation;
+        const confirmed = await api("operations", {operationId:uuid(), generation, kind:"profile", key,
+            baseRevision:previous?.revision ?? 0, value});
+        await update(s => {
+            const id = entityKey("profile", key);
+            if (s.generation !== generation || (s.entities[id]?.revision ?? 0) > confirmed.revision ||
+                s.queue.some(q => q.op.kind === "profile" && q.op.key === key))
+                throw new Error("The profile changed during save. Sync to review the current weights.");
+            s.entities[id] = confirmed;
+        });
+        applySharedProfiles();
+    }
     async function pull() {
         const reply=await api("sync?after="+data.cursor+"&generation="+encodeURIComponent(data.generation??""));
         await update(s=>{
@@ -213,7 +230,7 @@ const anywhere = (() => {
         await update(s=>{s.queue=s.queue.filter(q=>q.op.kind!==kind||q.op.key!==key);});
         if(typeof applySharedProfiles==="function") applySharedProfiles();
     }
-    return {get,values,enqueue,sync,api,discard, pending:()=>data.queue, generation:()=>data.generation,
+    return {get,values,enqueue,sync,api,discard,confirmProfile, pending:()=>data.queue, generation:()=>data.generation,
         archivedSessions:()=>data.retiredSessions,
         lastSync:()=>data.lastSync, snapshot:()=>data.snapshot && {...data.snapshot,...(online?{}:{status:"offline"})},
         load:()=>update(()=>{}), online:()=>online, displayStatus, appVersion:()=>data.appVersion??null};

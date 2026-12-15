@@ -191,10 +191,14 @@ function briefingNext(parent,row) {
             itemChip(line,ups[0].id);
             element(line,"strong",pointsText(ups[0].gain),"gain");
             linkTo(c,"Open Equipment","equipment").className="source-link";
-        } else element(c,"p","Your gear is at least as good as everything researched for your level.","fine-print");
+        } else element(c,"p","No gain found among scored items for this build.","fine-print");
+    } else if (row.level < 60 && gear) {
+        const c=card("Leveling · "+row.firstName,"Equipment");
+        element(c,"p","Check stats and sources. Level 60 scores are off.","fine-print");
+        linkTo(c,"Inspect gear","equipment").className="source-link";
     } else {
         const c=card("Gear · "+row.firstName,"Rate your gear");
-        element(c,"p",gear?"Run stat weights once to see which slots to upgrade first.":"Log in with this character so the addon can read its gear.","fine-print");
+        element(c,"p",gear?"Apply weights for this character and spec to compare slots.":"Log in with this character so the addon can read its gear.","fine-print");
         if(gear) linkTo(c,"Simulation → Stat weights","simulation").className="source-link";
     }
     // 3. Legacy: the next dungeon that finishes an account challenge, for whichever character fits.

@@ -37,6 +37,19 @@ class StoreTests(unittest.TestCase):
         return dict(operationId=op,generation=self.generation,kind=kind,key=key,baseRevision=base,
                     value=profile() if value is None else value)
 
+    def test_weight_scope_matches_profile_class_spec_and_simulated_level(self):
+        from local_bridge.anywhere_db import valid_entity
+        entry = {"at": 123, "w": {"1": 1}}
+        data = {**profile(), "statWeights": {"cat": entry}}
+        self.assertTrue(valid_entity("profile", PROFILE, data))  # Existing unscoped profile.
+        scope = dict(character=CHAR, spec="cat", level=60, classFile="DRUID", job="fixture")
+        entry["scope"] = scope
+        self.assertTrue(valid_entity("profile", PROFILE, data))
+        for change in (dict(level=25), dict(classFile="MAGE"), dict(spec="bear"),
+                       dict(character=CHAR.replace("Test", "Else"))):
+            entry["scope"] = {**scope, **change}
+            self.assertFalse(valid_entity("profile", PROFILE, data))
+
     def test_persistence_incremental_and_idempotency(self):
         first=self.db.mutate(self.op())
         self.assertEqual(self.db.mutate(self.op()),first)

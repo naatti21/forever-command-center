@@ -57,9 +57,6 @@ function simTrees(status, classFile) {
     return status?.treesByClass?.[classFile || "DRUID"] ?? status?.trees;
 }
 
-// The key stat weights are stored under: the registry spec (Cat and Bear keep their old keys).
-function simWeightsKey(job) { return job?.specId || job?.spec; }
-
 // Talent strings are rank digits per tree in tree order, as in WoWSims (Druid: Balance-Feral-Restoration).
 function simDecode(trees, text) {
     const parts = String(text || "").split("-");
@@ -113,13 +110,15 @@ function simAddonPacket(trees, job, best) {
         "t=" + best.talents, "r=" + list.join(","), "th=" + th.join(","),
         ...(simEngineTag(job.engine) ? ["e=" + simEngineTag(job.engine)] : []),
         ...(job.finishedAt ? ["d=" + new Date(job.finishedAt * 1000).toISOString().slice(0, 10)] : []),
-        ...(simWeightsField(simWeightsKey(job)) ? ["w=" + simWeightsField(simWeightsKey(job))] : [])].join(";");
+    ].join(";");
 }
 
-// The character's stat weights for this role, as "index:weight,..." for the addon's Gear points.
-function simWeightsField(spec, weights) {
-    const w = weights ?? (typeof profile === "function" && typeof current === "function" && current() ? profile().statWeights?.[spec]?.w : null);
-    return w ? Object.entries(w).map(([k, v]) => `${k}:${Number(v).toFixed(3)}`).join(",") : "";
+// Only the approved scale carries points. A talent plan alone must never replace them.
+function simWeightFields(job, weights) {
+    // Character keys contain UTF-8 names and realm separators. Hex keeps the packet unambiguous.
+    const owner = Array.from(new TextEncoder().encode(current().id), b => b.toString(16).padStart(2, "0")).join("");
+    return ["c=" + job.classFile, "spec=" + job.specId, "level=60", "owner=" + owner,
+        "w=" + Object.entries(weights).map(([k, v]) => k + ":" + v.toFixed(3)).join(",")];
 }
 
 // Opens the build on the Talents page as the character's plan (tree, pick order, addon text).
@@ -273,7 +272,7 @@ function simForm(parent, status, enabled) {
         run.disabled = true;
         const talents = f.mode === "compare" ? f.compare.split(/\s+/).filter(Boolean) : [f.talents.trim()];
         const body = {mode: f.mode, context: f.context, talents, iterations: f.iterations, budget: f.budget,
-            gear: f.gear === "observed" ? {source: "observed", character: row?.name, equipment: equipment.map(({slot, itemID, enchantID, suffixID}) => ({slot, itemID, enchantID, suffixID}))} : {source: "reference"}};
+            gear: f.gear === "observed" ? {source: "observed", character: row?.name, characterId: row.id, level: row.level, equipment: equipment.map(({slot, itemID, enchantID, suffixID}) => ({slot, itemID, enchantID, suffixID}))} : {source: "reference"}};
         try { await simApi("start", body); simSchedule(parent, 100); }
         catch (error) { run.disabled = false; element(card, "p", error.message, "callout warn"); }
     };
@@ -297,12 +296,13 @@ function simResultCard(parent, job, heading, status) {
     element(card, "h3", heading);
     element(card, "p", [job.contextLabel, job.gear, "wowsimcli " + job.engine, new Date(job.finishedAt * 1000).toLocaleString("en")].join(" · "), "fine-print");
     if (job.state === "failed") { element(card, "p", job.error, "callout warn"); return; }
+    if (/test|fake/i.test(job.engine)) element(card, "p", "Test engine · synthetic results for UI checks only.", "callout warn");
     const stale = simStale(job, status);
     if (stale) element(card, "p", "Out of date · " + stale + " Run this fight again before you follow it.", "callout warn sim-stale");
     if (job.state === "cancelled") { element(card, "p", "Stopped before it finished."); return; }
     const result = job.result || {};
     const unit = simUnit(job.metric);
-    if (job.mode === "weights") { simWeightsResult(card, job, result); return; }
+    if (job.mode === "weights") { simWeightsResult(card, job, result, stale); return; }
     if (result.best) {
         const best = element(card, "div", "", "callout ok");
         element(best, "strong", "Best found: " + result.best.talents);
@@ -353,32 +353,59 @@ function simResultCard(parent, job, heading, status) {
 const SIM_STAT_INDEX = {strength: 0, agility: 1, stamina: 2, intellect: 3, healingPower: 4, spellDamage: 5, spellPen: 12, spirit: 13, attackPower: 14,
     rangedAttackPower: 15, hit: 17, crit: 18, haste: 19, armorPen: 20, expertise: 21, defense: 22, block: 23, blockValue: 24, dodge: 25, parry: 26, armor: 27, bonusArmor: 28};
 
-// Stat weights feed the Equipment page and Item Library for the chosen character.
-function simUseWeights(card, job, result) {
-    const row = typeof current === "function" ? current() : null;
-    if (!row || typeof profile !== "function") return;
-    const w = {};
-    for (const r of result.rows || []) {
-        const index = r.index ?? SIM_STAT_INDEX[r.key];
-        if (index != null && r.weight != null && Number.isFinite(r.weight)) w[String(index)] = Math.round(Math.max(-100, Math.min(100, r.weight)) * 1000) / 1000;
-    }
-    if (!Object.keys(w).length) return;
-    const key = simWeightsKey(job), p = profile(), saved = p.statWeights?.[key];
-    const entry = {w, at: job.finishedAt, label: `${job.contextLabel} · ${job.gear}`.slice(0, 120)};
-    const store = async () => { p.statWeights = {...(p.statWeights || {}), [key]: entry}; await save(); };
-    const own = String(job.gear || "").endsWith("of " + row.name);
-    if (saved?.at === job.finishedAt) { element(card, "p", `${row.name}'s Equipment page and Item Library use these weights.`, "callout ok"); return; }
-    if (own && !(saved?.at > job.finishedAt)) {
-        store().catch(() => {});
-        element(card, "p", `${row.name}'s Equipment page and Item Library now rate items with these weights.`, "callout ok");
-        return;
-    }
-    const b = element(card, "button", `Use for ${row.name}'s gear comparison`, "secondary");
-    b.type = "button";
-    b.onclick = async () => { b.disabled = true; try { await store(); b.textContent = "In use"; } catch (error) { b.disabled = false; element(card, "p", error.message, "callout warn"); } };
+function simWeightReason(job, row, stale) {
+    if (stale) return "Run the simulation again with the current engine.";
+    if (!row || row.level !== 60) return "Level 60 model only. Leveling gear will not be scored.";
+    if (job.modelLevel !== 60 || !job.id || !job.specId || !["observed", "reference"].includes(job.gearSource))
+        return "Older result without a verified level or spec. Run it again.";
+    if (job.classFile !== row.classFile) return "Select a character of the simulated class.";
+    if (job.gearSource === "observed" && (job.characterId !== row.id || job.observedLevel !== row.level))
+        return "These items came from another character or level. Run again with this character’s gear.";
+    if (["cat", "bear"].includes(job.specId) && profile().role !== job.specId)
+        return "Choose the matching Cat or Bear role in Equipment first.";
+    return "";
 }
 
-function simWeightsResult(card, job, result) {
+function simUseWeights(card, job, w, stale) {
+    const row = current(), reason = simWeightReason(job, row, stale);
+    if (reason || !Object.keys(w).length) {
+        element(card, "p", reason || "No usable weights in this result.", "callout warn");
+        return false;
+    }
+    const spec = job.specId, key = identity(row);
+    if (activeWeights(spec)?.scope.job === job.id) {
+        element(card, "p", row.name + " · Level 60 · " + weightsName() + " weights in use for Equipment and Item Library.", "callout ok");
+        return true;
+    }
+    const entry = {w, at:job.finishedAt, label:(job.contextLabel + " · " + job.gear).slice(0,120),
+        scope:{character:row.id, classFile:row.classFile, level:60, spec, job:job.id}};
+    const b = element(card, "button", "Apply " + spec + " weights to " + row.name + " · Level 60", "secondary");
+    b.type = "button";
+    const note = element(card, "p", "Replaces this spec’s comparison weights on the PC and synced devices.", "fine-print");
+    note.setAttribute("role", "status");
+    b.onclick = async () => {
+        b.disabled = true;
+        try {
+            await saveSequence;
+            if (current()?.id !== row.id || simWeightReason(job, current(), stale)) throw new Error("Selection changed. Reopen this result.");
+            const before = profile(), base = sharedBases.get(key);
+            if (base && JSON.stringify(before) !== JSON.stringify(base.value)) throw new Error("Sync other edits first.");
+            const next = {...before, statWeights:{...before.statWeights, [spec]:entry}};
+            if (["cat", "bear"].includes(spec)) delete next.gearSpec;
+            else next.gearSpec = spec;
+            await anywhere.confirmProfile(key, next, base);
+            if (activeWeights(spec)?.scope.job !== job.id) throw new Error("Sync to verify which weights are active.");
+            await render();
+        } catch (error) {
+            b.disabled = false;
+            note.className = "callout warn";
+            note.textContent = "Could not confirm weights. " + error.message;
+        }
+    };
+    return false;
+}
+
+function simWeightsResult(card, job, result, stale) {
     const unit = simUnit(job.metric), bear = simTank(job);
     element(card, "p", `Build ${result.build?.talents ?? ""} · ${simNumber.format(result.base)} ${unit} at the start · ${simNumber.format(result.iterations)} iterations per stat`, "fine-print");
     const rows = [...(result.rows || [])].sort((a, b) => (b.weight ?? 0) - (a.weight ?? 0));
@@ -397,18 +424,18 @@ function simWeightsResult(card, job, result) {
         if (bear) element(tr, "td", r.survivalPerPoint == null ? "–" : `${r.survivalPerPoint.toFixed(3)} ± ${r.survivalCi95.toFixed(3)}`);
     }
     const reference = (result.rows || []).find(r => r.key === (result.reference || "agility"))?.label ?? "Agility";
-    element(card, "p", `Weight is the value of one point of the stat compared with one point of ${reference}. ± is the 95% interval: two stats closer than that are worth the same.` +
+    element(card, "p", `Level 60 estimate for this build and encounter. Weight is the value of one point of the stat compared with one point of ${reference}. ± is the 95% interval: two stats closer than that are worth the same.` +
         (bear ? " For tanks, a negative damage-taken number is good: that stat makes you harder to kill." : ""), "fine-print");
-    simUseWeights(card, job, result);
     const w = {};
     for (const r of result.rows || []) {
         const index = r.index ?? SIM_STAT_INDEX[r.key];
-        if (index != null && r.weight != null && Number.isFinite(r.weight)) w[index] = Math.max(-100, Math.min(100, r.weight));
+        if (index != null && r.weight != null && Number.isFinite(r.weight)) w[index] = Math.round(Math.max(-100, Math.min(100, r.weight)) * 1000) / 1000;
     }
-    if (result.build?.talents && Object.keys(w).length) {
+    const approved = simUseWeights(card, job, w, stale);
+    if (result.build?.talents && approved) {
         simAddonCta(card, ["FCCSIM1", "ctx=" + (job.contextLabel || job.context).replace(/[,;:=]/g, " "), "m=" + unit + " " + simNumber.format(result.base).replace(/,/g, ""),
             "t=" + result.build.talents, ...(simEngineTag(job.engine) ? ["e=" + simEngineTag(job.engine)] : []),
-            ...(job.finishedAt ? ["d=" + new Date(job.finishedAt * 1000).toISOString().slice(0, 10)] : []), "w=" + simWeightsField(simWeightsKey(job), w)].join(";"),
+            ...(job.finishedAt ? ["d=" + new Date(job.finishedAt * 1000).toISOString().slice(0, 10)] : []), ...simWeightFields(job, w)].join(";"),
             "The Gear tab then shows points for every item with these weights.");
     }
     if (result.pawn) {

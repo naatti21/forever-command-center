@@ -115,6 +115,22 @@ local function talentsOnly(talents)
     return {talents=talents, class=class, context="Talent string from the FCC app", metric="", ranks=ranks, thresholds={}}
 end
 
+-- Only a deliberately applied level-60 scale can reach Gear, item details or tooltips.
+-- Keep earlier unscoped imports on disk, but never guess their owner or specialization.
+local function matchingWeights(scale, role)
+    if type(scale) ~= "table" or type(scale.w) ~= "table" or not snapshot or snapshot.level ~= 60
+        or scale.level ~= 60 or not scale.class or scale.class ~= snapshot.classFile
+        or not scale.spec or not snapshot.firstName or not snapshot.surname then return end
+    if scale.class == "DRUID" and role and role ~= scale.spec then return end
+    local id = "name:" .. #snapshot.firstName .. ":" .. snapshot.firstName .. snapshot.surname
+    if snapshot.realm then id = "realm:" .. #snapshot.realm .. ":" .. snapshot.realm .. id end
+    local owner = id:gsub(".", function(c) return string.format("%02x", string.byte(c)) end)
+    if scale.owner == owner then return scale.w end
+end
+local function activeWeights(p)
+    if type(p) == "table" then return matchingWeights(p.simWeights, p.ui and p.ui.role) end
+end
+
 function ns.parseSimBuild(text)
     if type(text) ~= "string" then return end
     text = text:gsub("^%s+", ""):gsub("%s+$", ""):gsub("^/fcc sim%s+", "")
@@ -144,7 +160,10 @@ function ns.parseSimBuild(text)
                 weights[index], count = value, count + 1
             end
         end
+        if count == 0 then return end
         build.weights = weights
+        build.scale = {w=weights, class=fields.c, level=tonumber(fields.level), spec=fields.spec,
+            owner=fields.owner, context=build.context}
     end
     for entry in ((fields.r or "") .. ","):gmatch("(.-),") do
         if entry ~= "" then
@@ -209,7 +228,12 @@ function ns.importSimBuild()
             build.importedAt = type(time) == "function" and time() or nil
             build.gameBuild = ns.gameBuild()
             if build.weights then
-                p.simWeights = {w=build.weights, context=build.context, importedAt=build.importedAt, gameBuild=build.gameBuild}
+                if not matchingWeights(build.scale, p.ui.role) then
+                    print("FCC: Weights unchanged. Apply and copy weights for this level 60 character and selected role.")
+                    return
+                end
+                build.scale.importedAt, build.scale.gameBuild = build.importedAt, build.gameBuild
+                p.simWeights = build.scale
             end
             if #build.ranks > 0 or not build.weights then
                 p.simBuild = build
@@ -251,7 +275,7 @@ local function indexItems(pack)
 end
 
 local function selectedPoints(p, id, link)
-    if not (p and p.simWeights) then return end
+    if not activeWeights(p) then return end
     -- selectedEntry is set only by a paperdoll pick and cleared on every other selection change.
     local entry = selectedEntry and selectedEntry.itemID == id and selectedEntry or {link=link}
     return ns.itemPoints(entry, p.simWeights.w)
@@ -900,7 +924,7 @@ local function refresh()
         if term == "" then
             local gear = snapshot and (snapshot.equipment or snapshot.lastKnownEquipment)
             if snapshot and not snapshot.equipment and gear then row("Previously observed equipment") end
-            cursor = cursor + drawDoll(gear, p and p.simWeights and p.simWeights.w, width - 50, cursor, function(id, entry)
+            cursor = cursor + drawDoll(gear, activeWeights(p), width - 50, cursor, function(id, entry)
                 selectedItem, selectedEntry = id, entry; scroll:SetVerticalScroll(0); refresh()
             end) + 6
             section("Research targets and alternatives")
@@ -1208,7 +1232,7 @@ local function refresh()
     elseif pack and not ns.feralResearch() then
         row("Research findings are Feral Druid simulations, so none apply to this character.")
         row("For this class: Simulation in the FCC desktop app gives stat weights and a talent plan. Copy for the addon, then /fcc sim: Gear shows points and Talents the next pick.")
-        if p and p.simWeights then row("Stat weights in use · " .. (p.simWeights.context or "simulation"), function() ns.showSection("Gear") end) end
+        if activeWeights(p) then row("Stat weights in use · " .. (p.simWeights.context or "simulation"), function() ns.showSection("Gear") end) end
     elseif pack then
         row("Level 60 results apply to the simulated build, gear, APL and encounter.")
         if pack.mission007Candidate and p and p.ui.role=="bear" then
@@ -1472,7 +1496,7 @@ if TooltipDataProcessor and Enum and Enum.TooltipDataType and TooltipDataProcess
         local tag=type(p)=="table" and type(p.tags)=="table" and p.tags[id]
         -- Points with the stat weights from /fcc sim, for any item with stats (every class).
         local points
-        local weights=type(p)=="table" and type(p.simWeights)=="table" and p.simWeights.w
+        local weights=activeWeights(p)
         if weights and tooltip.GetItem then
             local ok,_,link=pcall(tooltip.GetItem,tooltip)
             if ok and type(link)=="string" then points=ns.itemPoints({link=link,enchantID=ns.itemVariants and (ns.itemVariants(link,id))},weights) end

@@ -269,7 +269,12 @@ class SimulationService:
             raise ValueError("Unknown gear source")
         gear_label = "Research reference gear" if context["spec"] in ("cat", "bear") else "Preset gear"
         engine_gear = {}
+        gear_owner = {}
         if gear["source"] == "observed":
+            # Never infer the character (or realm) from the human-readable gear label.
+            owner, level = gear.get("characterId"), gear.get("level")
+            if isinstance(owner, str) and 0 < len(owner) <= 400 and type(level) is int and 1 <= level <= 60:
+                gear_owner = {"characterId": owner, "observedLevel": level}
             items = gear.get("equipment")
             if not isinstance(items, list) or len(items) > 19 or not all(isinstance(i, dict) for i in items):
                 raise ValueError("Observed equipment is missing")
@@ -288,7 +293,8 @@ class SimulationService:
             job = {"id": uuid4().hex[:12], "state": "running", "mode": mode, "context": context["id"],
                    "contextLabel": context["label"], "spec": context["spec"], "specId": context["specId"],
                    "classFile": class_file, "metric": context["metric"],
-                   "gear": gear_label, "engine": info.get("version"), "startedAt": int(time.time()),
+                   "gear": gear_label, "gearSource": gear["source"], "modelLevel": 60, **gear_owner,
+                   "engine": info.get("version"), "startedAt": int(time.time()),
                    "progress": {"iterations": 0, "total": None, "stage": "Starting"}, "log": []}
             self._job = job
         args = (job, context, talents, iterations, BUDGETS[budget], engine_gear, Path(info["path"]), class_file)

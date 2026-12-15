@@ -221,6 +221,16 @@ function equipmentPage() {
             element(score,"strong",total.toFixed(0));
             score.append(` gear points · ${weightsName()} weights`);
             element(head,"small",weightsLabel(weights),"muted");
+            if (profile().gearSpec && row.classFile === "DRUID") {
+                action(head, "Return to " + profile().role + " comparisons", async () => {
+                    const next = {...profile()};
+                    delete next.gearSpec;
+                    await anywhere.confirmProfile(identity(row), next, sharedBases.get(identity(row)));
+                    await render();
+                });
+            }
+        } else if(gear && row.level !== 60) {
+            element(head,"small","Leveling · inspect stats and sources. Level 60 scores are off.","muted");
         } else if(gear) {
             const hint=element(head,"p","Rate this gear with your own stat weights: ","fine-print");
             linkTo(hint,"Simulation → Stat weights","simulation");
@@ -273,7 +283,7 @@ function equipmentPage() {
         element(text,"span",label,"doll-name quality-"+quality);
         if(worn.enchantID) element(text,"small",gearNames?.enchants?.[worn.enchantID]??catalogue.enchants.find(e=>e.effectId===worn.enchantID)?.name??"Enchanted","doll-enchant").title="Enchant "+worn.enchantID;
         const weights=activeWeights();
-        if(weights) element(button,"span",wornScore(worn,weights).toFixed(1),"doll-points").title="Points with your stat weights (1 = one Agility)";
+        if(weights) element(button,"span",wornScore(worn,weights).toFixed(1),"doll-points").title="Estimated points with the selected spec’s reference stat";
         const best=upgrades.get(slotID);
         if(best) { const up=element(text,"small","↑ "+pointsText(best.gain)+" · "+itemTitle(best.id),"doll-upgrade"); up.title="Best researched upgrade you can wear now"; }
         if(!chosen) inspect(worn,button,false);
@@ -299,9 +309,9 @@ function equipmentPage() {
         });
         for(const [key,set] of Object.entries(p.equipmentSets??{})) details(saved,key+" · saved equipment",set);
     }
-    const target=gearing(p.role,research[p.role].reference_id);
+    const target=row?.level===60 && row.classFile==="DRUID" && !p.gearSpec && gearing(p.role,research[p.role].reference_id);
     if(target) compareCard(saved,p.role==="cat"?"Cat reference target":"Historical Bear reference · Missions 005–006",p.role,target);
-    if(p.role==="bear") linkTo(saved,"Latest Bear simulations","research");
+    if(target && p.role==="bear") linkTo(saved,"Latest Bear simulations","research");
 }
 // ---- Item card --------------------------------------------------------------
 // Reads like the game tooltip first (name in quality colour, binding, slot and armour type, white stats,
@@ -592,7 +602,9 @@ function dungeonPage(target) {
             const grid = element(box, "div", "", "lib-grid");
             for (const e of entries.sort((a, b) => score(b) - score(a))) lootCard(grid, e, d.name);
         }
-        if (!activeWeights()) element(view, "p", "Tip: with stat weights from Simulation, each item shows how many points it adds for you.", "fine-print");
+        if (!activeWeights()) element(view, "p", current()?.level === 60
+            ? "Apply matching weights in Simulation to compare items."
+            : "Leveling · compare requirements and sources. Level 60 scores are off.", "fine-print");
         return;
     }
     element(view, "p", "Researched loot by dungeon. Dungeons with items on your wishlist or upgrades for you come first.", "fine-print");
@@ -1258,7 +1270,7 @@ function startUnified() {
     extra.addEventListener("click",event=>{if(event.target.closest("a")) extra.parentElement.open=false;});
     document.querySelector(".skip-link").onclick=event=>{event.preventDefault();view.focus();};
     picker.onchange=chooseCharacter;
-    document.querySelector("#role").onchange=e=>{ if(current()){profile().role=e.target.value;save();} else {ui.role=e.target.value;persistUI();} render(); };
+    document.querySelector("#role").onchange=e=>{ if(current()){profile().role=e.target.value;delete profile().gearSpec;save();} else {ui.role=e.target.value;persistUI();} render(); };
     const q=document.querySelector("#query");q.value=ui.query??"";
     q.oninput=()=>{ui.query=q.value;persistUI();if(location.hash==="#search")render();};
     document.querySelector("#global-search").onsubmit=e=>{e.preventDefault();if(location.hash==="#search")render();else location.hash="#search";};
@@ -1270,24 +1282,23 @@ function startUnified() {
 
 // ---- Stat weights in gear comparison -------------------------------------
 // Weights come from the Simulation page (per character and spec, reference stat = 1).
-// Druids use their Cat or Bear role unless a newer non-Feral scale (Balance) was saved;
-// other classes use their newest simulated spec.
+// A spec is selected explicitly. Recency never changes a character's comparison role.
 // An item's worth is the sum of weight × stat over its base stats, random suffix and enchant.
 const ITEM_TYPE_SLOTS = {1:[1],2:[2],3:[3],4:[15],5:[5],6:[9],7:[10],8:[6],9:[7],10:[8],11:[11,12],12:[13,14],13:[16],14:[18]};
 function weightsKey() {
-    const row = typeof current === "function" ? current() : null, saved = profile().statWeights || {};
-    const druid = !row?.classFile || row.classFile === "DRUID";
-    const keys = Object.keys(saved).filter(k => k !== "cat" && k !== "bear");
-    if (druid) keys.push(profile().role);
-    return keys.sort((a, b) => (saved[b]?.at ?? 0) - (saved[a]?.at ?? 0))[0] ?? (druid ? profile().role : undefined);
+    const p = profile();
+    return p.gearSpec ?? (current()?.classFile === "DRUID" ? p.role : undefined);
 }
 function weightsName() {
     const key = weightsKey();
-    return key === "bear" ? "Bear" : key === "cat" ? "Cat" : key === "balance" ? "Balance" : "Simulated";
+    return key ? key[0].toUpperCase() + key.slice(1) : "Simulated";
 }
-function activeWeights(role) {
-    const w = profile().statWeights?.[role ?? weightsKey()];
-    return w && w.w && Object.keys(w.w).length ? w : null;
+function activeWeights(spec = weightsKey()) {
+    const row = current(), entry = profile().statWeights?.[spec], scope = entry?.scope;
+    if (!scope || !row || !scope.job || spec !== weightsKey() || scope.spec !== spec ||
+        scope.character !== row.id || scope.classFile !== row.classFile ||
+        scope.level !== 60 || row.level !== scope.level || !Object.keys(entry.w ?? {}).length) return null;
+    return entry;
 }
 function itemStats(id, suffixID, enchantID) {
     const v = items.get(Number(id))?.raw.scalingOptions?.["0"];
