@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.3 Character-specific comparisons and reliable sync — pending review
+
+- Opening a simulation leaves gear ratings alone. Apply weights on the PC for the matching level 60 character and spec. Earlier weights without a character and level stay saved but inactive. A rejected save keeps the previous scale. Leveling characters can inspect stats and sources without endgame scores.
+- On a phone, see characters, observation ages and rested estimates first. Tap Equipment for the slot grid. Use Sync in the addon to save game data, and More → Import from app to paste an approved build.
+- The app keeps the last good character download on a failed refresh. It distinguishes old game data, unreachable PC, refresh errors and different PC and app versions.
+- Missing rested measurements are labeled. Legacy suggestions use the dungeon catalog, missing criteria and level windows. Partial game reads retain earlier dated challenges on the same ruleset. Outdoor recovery no longer adds leveling time savings at the cap.
+
 ## 0.12.2 Clearer sync hints on the phone — 2026-12-13
 
 - When the phone or browser cannot reach the PC, the status line turns amber and says "Can't reach your PC. Is it on, with FCC running?" instead of only "Offline".
