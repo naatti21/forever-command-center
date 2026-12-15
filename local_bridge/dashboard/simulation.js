@@ -137,7 +137,7 @@ function simAddonCta(parent, packet, what) {
     const box = element(parent, "div", "", "sim-addon");
     const b = simCopy(box, "Copy for the addon", packet);
     b.className = "primary";
-    element(box, "span", `Then in game: type /fcc sim, press Enter, paste with Ctrl+V and press Import. ${what}`, "fine-print");
+    element(box, "span", `In game, open FCC → More → Import from app. Paste with Ctrl+V and press Import. ${what}`, "fine-print");
     const more = element(box, "details");
     element(more, "summary", "Show the text");
     const text = element(more, "textarea");
@@ -436,7 +436,7 @@ function simWeightsResult(card, job, result, stale) {
         simAddonCta(card, ["FCCSIM1", "ctx=" + (job.contextLabel || job.context).replace(/[,;:=]/g, " "), "m=" + unit + " " + simNumber.format(result.base).replace(/,/g, ""),
             "t=" + result.build.talents, ...(simEngineTag(job.engine) ? ["e=" + simEngineTag(job.engine)] : []),
             ...(job.finishedAt ? ["d=" + new Date(job.finishedAt * 1000).toISOString().slice(0, 10)] : []), ...simWeightFields(job, w)].join(";"),
-            "The Gear tab then shows points for every item with these weights.");
+            "Choose the matching role in Gear for Cat or Bear. Gear shows points for items with known stats.");
     }
     if (result.pawn) {
         const box = element(card, "details", "", "sim-addon");

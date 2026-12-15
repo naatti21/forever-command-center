@@ -69,11 +69,16 @@ async function until(check,label) {
         assert(await js("document.querySelector('#view h2').getBoundingClientRect().top<140"));
         assert(await js("!document.querySelector('nav a[href=\"#session\"]')"));
         assert(await js("document.documentElement.scrollWidth<=innerWidth"));
+        for (const width of [360,390]) {
+            await send("Emulation.setDeviceMetricsOverride",{width,height:800,deviceScaleFactor:1,mobile:false});
+            assert(await js("document.documentElement.scrollWidth<=innerWidth && document.querySelectorAll('.brief-row').length===4 && document.querySelector('.brief-roster').getBoundingClientRect().bottom<document.querySelector('#tabs').getBoundingClientRect().top"));
+            assert(await js(`document.querySelector('#primary-links [href="#equipment"]').getBoundingClientRect().height>=44`));
+        }
         // A missing measurement outside an inn is not proof of an empty pool.
-        const spent=await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Spent Druid'))?.textContent");
-        assert(/Not reported$/.test(spent) && !spent.includes("0% rested"), "Spent rested label: "+spent);
+        const spent=await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Spent Druid'))?.querySelector('.brief-rest-label').textContent");
+        assert(/^Rested not reported$/.test(spent) && !spent.includes("0% rested"), "Spent rested label: "+spent);
         // Logged out in a rest area (inn, city or sleeping bag): the pool grows while offline.
-        const parked=await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Main Druid'))?.textContent");
+        const parked=await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Main Druid'))?.querySelector('.brief-rest-label').textContent");
         assert(/% rested ↑$/.test(parked), "Resting rested label: "+parked);
         assert(await js("getComputedStyle(document.querySelector('#tabs')).position==='fixed'"));
         assert(await js("!document.querySelector('.brief-row[open]')"));

@@ -172,8 +172,8 @@ function briefingNext(parent,row) {
     if(play&&play.r.fullness>0) {
         const c=card("Play next","");
         const h=element(c,"h3",play.e.name,"class-"+String(play.e.classFile??"").toLowerCase());
-        element(c,"p",`Level ${play.e.level} ${play.e.className??play.e.classFile??""} · ${restLabel(play.r)}`);
-        element(c,"small","Fullest estimated pool among measured leveling characters.","fine-print");
+        element(c,"p",`Level ${play.e.level} ${play.e.className??altsModel.CLASS_NAMES[play.e.classFile]??play.e.classFile??""} · ${restLabel(play.r)}`);
+        element(c,"small","Highest estimated rested percentage.","fine-print");
         if(identity(play.e)!==identity(row)) action(c,"Select "+play.e.firstName,()=>pick(identity(play.e))).className="secondary";
         h.title="Rested pool estimate";
     } else {
@@ -194,7 +194,7 @@ function briefingNext(parent,row) {
             linkTo(c,"Open Equipment","equipment").className="source-link";
         } else element(c,"p","No gain found among scored items for this build.","fine-print");
     } else if (row.level < 60 && gear) {
-        const c=card("Leveling · "+row.firstName,"Equipment");
+        const c=card("Leveling · "+row.firstName,"Equipment","brief-leveling");
         element(c,"p","Check stats and sources. Level 60 scores are off.","fine-print");
         linkTo(c,"Inspect gear","equipment").className="source-link";
     } else {
@@ -208,11 +208,13 @@ function briefingNext(parent,row) {
             (a.band[1]-a.character.level)-(b.band[1]-b.character.level) ||
             Number(b.character.id===row.id)-Number(a.character.id===row.id))[0];
     if(run) {
-        const c=card("Legacy dungeon",run.title);
+        const c=card("Legacy dungeon",run.title,"brief-run");
         const who=element(c,"p","");
         element(who,"span",run.character.name,"class-"+String(run.character.classFile??"").toLowerCase());
         who.append(` · levels ${run.band.join("–")}`);
         element(c,"small",run.goals.slice(0,2).join(" · "),"fine-print");
+        const remaining=run.band[1]-run.character.level;
+        if (remaining<=2) element(c,"small",remaining===0?"Last suggested level":`${remaining} more level${remaining===1?"":"s"} in range`,"fine-print");
         // The Legacy page follows the selected character's rule set, so select the suggested character first.
         if(identity(run.character)!==identity(row)) action(c,"Select "+(run.character.firstName??run.character.name)+" · Legacy",async()=>{await pick(identity(run.character));location.hash="#legacy";}).className="secondary";
         else linkTo(c,"Legacy challenges","legacy").className="source-link";
@@ -224,10 +226,9 @@ function briefingNext(parent,row) {
 function characterBriefing() {
     const row=current();
     if(!row){element(view,"p","No character data yet. In WoW, open FCC and click Sync. Keep the PC bridge running.");return;}
-    briefingNext(view,row);
     const grid=element(view,"div","","brief-grid");
     const roster=element(grid,"article","","brief-roster");
-    element(roster,"h3","Characters");
+    element(roster,"h3","Characters · "+snapshots.length);
     const ordered=[...snapshots].sort((a,b)=>Number(b.name===preferredMain)-Number(a.name===preferredMain)||a.name.localeCompare(b.name));
     const rests=new Map(ordered.map(entry=>[entry.id,briefRest(entry)]));
     const dungeon=briefingModel.dungeonOptions(snapshots,briefingProfile,opportunity,briefEvidence).find(option=>option.character.id===row.id);
@@ -242,8 +243,11 @@ function characterBriefing() {
         element(title,"strong",entry.name,"class-"+String(entry.classFile??"").toLowerCase());
         const xp=valid(entry.xp)&&valid(entry.xpMax)&&entry.xpMax>0&&entry.xp<entry.xpMax
             ? ` · ${Math.floor(entry.xp/entry.xpMax*100)}% XP` : "";
-        element(title,"small",`Level ${entry.level} · ${entry.className??entry.classFile??"Unknown class"}${xp}`);
-        element(summary,"span",entry.level>=60?"Max level":restLabel(rested),"brief-rest-label");
+        element(title,"small",`Level ${entry.level} · ${entry.className??altsModel.CLASS_NAMES[entry.classFile]??entry.classFile??"Unknown class"}${xp}`);
+        const status=element(summary,"span","","brief-status");
+        element(status,"span",entry.level>=60?"Max level":restLabel(rested),"brief-rest-label");
+        if (valid(entry.capturedAt) && entry.capturedAt > 0 && entry.capturedAt <= Date.now()/1000)
+            element(status,"small",agoText(entry.capturedAt));
         summary.onclick=async event=>{
             if(active) {
                 if(!matchMedia("(max-width:850px)").matches) event.preventDefault();
@@ -263,6 +267,7 @@ function characterBriefing() {
             element(facts,"h4","Notable observations");briefingNotes(facts,entry,dungeon);
         }
     }
+    briefingNext(grid,row);
     const facts=element(grid,"article","","brief-desktop-details");
     const heading=element(facts,"h3");
     element(heading,"span",row.level,"level-tag");

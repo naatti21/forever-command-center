@@ -168,7 +168,7 @@ function recommendations() {
         const step=hybrid().find(r=>r.character_level>row.level);
         return step ? [{id:"level-"+step.order,type:"talent",label:step.name+" "+step.rank+" · level "+step.character_level,reason:"Feral hybrid leveling plan",confidence:"Estimate"}] : [];
     }
-    if (prefs.role === "bear") return [];
+    if (prefs.role === "bear" || prefs.gearSpec) return [];
     const selected=gearing(prefs.role,research[prefs.role].restricted.default_pool?.winner) ?? gearing(prefs.role,research[prefs.role].reference_id);
     if (!Array.isArray(row.equipment)) return [];
     const equipped=new Set(row.equipment.map(r=>r.itemID));

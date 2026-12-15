@@ -78,6 +78,12 @@ local b=assert(ns.parseSimBuild(${JSON.stringify(weightsPacket)})) assert(b.weig
         await page.locator(".doll-score").waitFor();
         assert.match(await page.locator(".doll-score").innerText(),/^\d+ gear points · Cat weights/);
         assert(await page.locator(".doll-points").count()>=1);
+        assert(await page.evaluate(()=>{
+            const weights=activeWeights(), unknown={itemID:18420,slot:16,suffixID:999999};
+            return wornScore(unknown,weights)===null && wornScore({itemID:9999999},weights)===null &&
+                !upgradeFor(18420,weights,[{...unknown,itemID:9999999}]) &&
+                !canScore(18420,unknown.suffixID);
+        }));
         // Same name is insufficient, and an approved Cat scale cannot cross roles or levels.
         assert.deepEqual(await page.evaluate(()=>{
             const row=current(), p=profile(), id=row.id;
@@ -87,13 +93,16 @@ local b=assert(ns.parseSimBuild(${JSON.stringify(weightsPacket)})) assert(b.weig
             checks.push(!activeWeights() && !!simWeightReason(job,row,false));
             row.id=id;
             p.role="bear"; checks.push(!activeWeights() && !!simWeightReason(job,row,false));
+            p.gearSpec="cat"; checks.push(!activeWeights()); delete p.gearSpec;
             p.role="cat"; row.level=24;
             checks.push(!activeWeights() && !!simWeightReason(job,row,false));
             view.replaceChildren(); equipmentPage();
             checks.push(!document.querySelector(".doll-score"));
+            view.replaceChildren(); itemLibrary();
+            checks.push(!document.querySelector(".upgrade-chip") && !!document.querySelector('option[value="upgrade-now"]').parentElement.disabled);
             row.level=60;
             return checks;
-        }),[true,true,true,true,true]);
+        }),[true,true,true,true,true,true,true]);
         await page.evaluate(()=>{location.hash="#simulation";});
         await page.locator("article:has(h3:text-is('Latest result')) .sim-weights").waitFor();
         assert.match(pawn,/^\( Pawn: v1: "FCC Cat raid": Class=Druid, Agility=1\.00, Strength=0\.50, Ap=0\.40, HitRating=1\.20, CritRating=1\.60 \)$/);
@@ -156,6 +165,7 @@ local b=assert(ns.parseSimBuild(${JSON.stringify(packet)})) assert(#b.ranks>10) 
         await page.evaluate(()=>{location.hash="#equipment";});
         await page.locator(".doll-score").waitFor();
         assert.match(await page.locator(".doll-score").innerText(),/gear points · Balance weights/);
+        assert.deepEqual(await page.evaluate(()=>recommendations()),[],"no Cat research targets while comparing Balance");
         await page.evaluate(()=>{location.hash="#simulation";});
         await page.getByRole("combobox",{name:/^Class/}).waitFor();
         await page.getByLabel("Goal").selectOption("single");

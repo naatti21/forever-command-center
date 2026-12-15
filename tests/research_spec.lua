@@ -274,9 +274,12 @@ local function testGear(level, role, first, expected)
     ns.showSection("Gear"); equal(not not visible("gear points · your stat weights"),expected)
 end
 testGear(52,"cat","Synthetic",false)
+ns.showSection("Overview"); assert(visible("Rested not reported"))
+ns.showSection("More"); assert(visible("Import from app"))
 testGear(60,"bear","Synthetic",false)
 testGear(60,"cat","Different",false)
 testGear(60,"cat","Synthetic",true)
+ns.showSection("Overview"); assert(visible("Max level"))
 ns.showSection("Overview"); assert(visible("Synthetic Druid"))
 -- Other classes: no Cat/Bear research, class icon, own stat weights in tooltips, observed account professions.
 equal(ns.classIcon("MAGE"),"Interface\\Icons\\ClassIcon_Mage"); equal(ns.classIcon(nil),"Interface\\Icons\\INV_Misc_Book_09")

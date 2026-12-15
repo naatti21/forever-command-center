@@ -78,7 +78,7 @@ function restedEstimate(row, now = Date.now()/1000, model = ui.rested ?? {}) {
     return estimate;
 }
 function restLabel(r) {
-    if (r.reason) return "Not reported";
+    if (r.reason) return "Rested not reported";
     const percent = r.fullness * 100;
     if (r.fromEmpty && percent < 1) return "Resting · unmeasured";
     const value = percent > 0 && percent < 1 ? "<1" : Math.floor(percent);
@@ -97,7 +97,7 @@ function characterCard(parent,row) {
     const c=element(parent,"article");
     element(c,"h3",row.name+(row.name===preferredMain?" · Main":""),
         "class-"+String(row.classFile??"").toLowerCase());
-    element(c,"p",["Level "+row.level,row.className??row.classFile,row.raceName,row.realm].filter(Boolean).join(" · "));
+    element(c,"p",["Level "+row.level,row.className??altsModel.CLASS_NAMES[row.classFile]??row.classFile,row.raceName,row.realm].filter(Boolean).join(" · "));
     const validXP=valid(row.xp)&&valid(row.xpMax)&&row.xpMax>0&&row.xp<row.xpMax;
     if (validXP) {
         element(c,"p","Observed XP "+number(row.xp)+" / "+number(row.xpMax));
@@ -177,7 +177,7 @@ function rosterPage() {
         const name=element(who,"button","","alt-name");
         element(name,"span",row.name,"class-"+String(row.classFile??"").toLowerCase());
         name.type="button"; name.title="Open "+row.name+"'s briefing"; name.onclick=()=>openBriefing(row);
-        element(who,"small",[row.raceName,row.className??row.classFile,row.name===preferredMain?"Main":null].filter(Boolean).join(" · "),"muted");
+        element(who,"small",[row.raceName,row.className??altsModel.CLASS_NAMES[row.classFile]??row.classFile,row.name===preferredMain?"Main":null].filter(Boolean).join(" · "),"muted");
         const lvl=element(tr,"td","","alt-level"); lvl.dataset.label="Level";
         element(lvl,"strong",valid(row.level)?String(row.level):"?");
         const validXP=valid(row.xp)&&valid(row.xpMax)&&row.xpMax>0&&row.xp<row.xpMax;
@@ -216,7 +216,7 @@ function equipmentPage() {
     if(row) {
         const head=element(center,"div","","doll-character");
         element(head,"h3",row.name,"class-"+String(row.classFile??"").toLowerCase());
-        element(head,"p",["Level "+row.level,row.raceName,row.className??row.classFile].filter(Boolean).join(" "));
+        element(head,"p",["Level "+row.level,row.raceName,row.className??altsModel.CLASS_NAMES[row.classFile]??row.classFile].filter(Boolean).join(" "));
         const st=row.stats??{}, shown=[["Health",st.health],["Strength",st.strength],["Agility",st.agility],["Stamina",st.stamina],
             ["Intellect",st.intellect],["Spirit",st.spirit],["Crit",st.crit!=null?st.crit.toFixed(2)+"%":null],["Dodge",st.dodge!=null?st.dodge.toFixed(2)+"%":null]]
             .filter(([,v])=>v!=null);
@@ -226,10 +226,14 @@ function equipmentPage() {
         }
         const weights=activeWeights();
         if(weights&&gear) {
-            const total=gear.reduce((sum,worn)=>sum+wornScore(worn,weights),0);
+            const scores=gear.map(worn=>wornScore(worn,weights)).filter(Number.isFinite);
+            const total=scores.reduce((sum,n)=>sum+n,0);
             const score=element(head,"p","","doll-score");
-            element(score,"strong",total.toFixed(0));
-            score.append(` gear points · ${weightsName()} weights`);
+            if (scores.length) {
+                element(score,"strong",total.toFixed(0));
+                score.append(` gear points · ${weightsName()} weights`);
+                if (scores.length < gear.length) score.append(` · partial (${scores.length}/${gear.length} items)`);
+            } else score.append("No scorable items");
             element(head,"small",weightsLabel(weights),"muted");
             if (profile().gearSpec && row.classFile === "DRUID") {
                 action(head, "Return to " + profile().role + " comparisons", async () => {
@@ -240,7 +244,7 @@ function equipmentPage() {
                 });
             }
         } else if(gear && row.level !== 60) {
-            element(head,"small","Leveling · inspect stats and sources. Level 60 scores are off.","muted");
+            element(head,"small","Leveling equipment","muted");
         } else if(gear) {
             const hint=element(head,"p","Rate this gear with your own stat weights: ","fine-print");
             linkTo(hint,"Simulation → Stat weights","simulation");
@@ -263,7 +267,13 @@ function equipmentPage() {
             element(box,"strong",pointsText(best.gain)+" points","gain");
         }
         acquisition(inspector,worn.itemID,{observed:worn});
-        if(picked&&matchMedia("(max-width:850px)").matches) inspector.scrollIntoView({behavior:"smooth",block:"start"});
+        const back=action(inspector,"Back to slots",()=>button.focus());
+        back.className="secondary doll-back";
+        if(picked&&matchMedia("(max-width:850px)").matches) {
+            inspector.scrollIntoView({block:"start"});
+            inspector.tabIndex=-1;
+            inspector.focus({preventScroll:true});
+        }
     }
     const placement=[[columns.left,[1,2,3,15,5,4,19,9]],[columns.right,[10,6,7,8,11,12,13,14]],[weapons,[16,17,18]]];
     for (const [parent,slots] of placement) for (const slotID of slots) {
@@ -293,7 +303,8 @@ function equipmentPage() {
         element(text,"span",label,"doll-name quality-"+quality);
         if(worn.enchantID) element(text,"small",gearNames?.enchants?.[worn.enchantID]??catalogue.enchants.find(e=>e.effectId===worn.enchantID)?.name??"Enchanted","doll-enchant").title="Enchant "+worn.enchantID;
         const weights=activeWeights();
-        if(weights) element(button,"span",wornScore(worn,weights).toFixed(1),"doll-points").title="Estimated points with the selected spec’s reference stat";
+        const points=weights && wornScore(worn,weights);
+        if(Number.isFinite(points)) element(button,"span",points.toFixed(1),"doll-points").title="Estimated points with the selected spec’s reference stat";
         const best=upgrades.get(slotID);
         if(best) { const up=element(text,"small","↑ "+pointsText(best.gain)+" · "+itemTitle(best.id),"doll-upgrade"); up.title="Best researched upgrade you can wear now"; }
         if(!chosen) inspect(worn,button,false);
@@ -387,20 +398,22 @@ function acquisition(parent,id,{observed}={}) {
     if(req) element(tip,"p","Requires Level "+req,"tip-line"+(current()&&current().level<req?" loss":""));
     if(v?.ilvl) element(tip,"p","Item Level "+v.ilvl,"tip-line tip-ilvl");
     const weights=activeWeights(), gear=current()?.equipment??current()?.lastKnownEquipment;
-    if(weights&&raw) {
-        const worn=observed??null;
+    if(weights && canScore(id,variant?.suffixID)) {
+        const worn=observed??variant;
         const own=statScore(itemStats(id,worn?.suffixID,worn?.enchantID),weights);
         const box=element(section,"p","","item-worth");
         element(box,"strong",own.toFixed(1)+" points");
-        const up=worn?null:upgradeFor(id,weights,gear,variant?.suffixID);
+        const up=observed?null:upgradeFor(id,weights,gear,variant?.suffixID);
         if(up&&!up.same) {
             box.append(" · ");
             element(box,"span",`${pointsText(up.gain)} vs ${up.replaced?itemTitle(up.replaced.itemID):"an empty slot"}`,up.gain>0.05?"gain":up.gain<-0.05?"loss":"muted");
         } else if(up?.same) box.append(" · equipped");
-        element(section,"small",weightsLabel(weights)+(v?.weaponDamageMin!=null?" · weapon damage is not scored":""),"muted");
-    }
+        element(section,"small","Stats × "+weightsName()+" weights · "+weightsLabel(weights)+(v?.weaponDamageMin!=null?" · weapon damage is not scored":""),"muted");
+    } else if (weights) element(section,"p","Score unavailable · incomplete item stats.","fine-print");
+    else if (observed && current()?.level < 60) element(section,"p","Leveling · compare stats and requirements. No level 60 score.","fine-print");
     const routes=acquisitionRoutes(raw,card);
     const reagents=card?.reagents??raw?.source_supplement?.reagents??raw?.routes?.find(r=>r.reagents)?.reagents;
+    if(!routes.length&&!reagents&&raw?.pool!=="unresolved") element(section,"p","Acquisition source not recorded.","fine-print");
     if(routes.length||reagents||raw?.pool==="unresolved") {
         const how=element(section,"div","","item-how");
         element(how,"h4","How to get");
@@ -483,6 +496,10 @@ function itemLibrary(target) {
     const profession=element(element(filters,"label","Profession requirement"),"input");
     const sort=select(filters,"Sort",[["","Default"],["upgrade-now","Biggest upgrade I can wear now"],["upgrade","Biggest upgrade at any level"]],run);
     if(activeWeights()&&(current()?.equipment??current()?.lastKnownEquipment)) sort.value="upgrade-now";
+    else {
+        sort.disabled=true;
+        element(filters,"small",current()?.level<60?"Leveling · compare item stats and sources.":"Upgrade sorting needs observed gear and approved weights.","fine-print");
+    }
     text.value=ui.itemFilter??"";
     let shown=60;
     function run(reset=true) {
@@ -1297,7 +1314,8 @@ function startUnified() {
 const ITEM_TYPE_SLOTS = {1:[1],2:[2],3:[3],4:[15],5:[5],6:[9],7:[10],8:[6],9:[7],10:[8],11:[11,12],12:[13,14],13:[16],14:[18]};
 function weightsKey() {
     const p = profile();
-    return p.gearSpec ?? (current()?.classFile === "DRUID" ? p.role : undefined);
+    if (p.gearSpec && !["cat","bear"].includes(p.gearSpec)) return p.gearSpec;
+    return current()?.classFile === "DRUID" ? p.role : undefined;
 }
 function weightsName() {
     const key = weightsKey();
@@ -1325,7 +1343,12 @@ function statScore(stats, weights) {
     for (const [k, n] of Object.entries(stats)) total += (weights.w[k] ?? 0) * n;
     return total;
 }
+function canScore(id, suffixID) {
+    const stats = items.get(Number(id))?.raw.scalingOptions?.["0"];
+    return !!stats && (Object.keys(stats.stats??{}).length>0 || !!suffixID) && (!suffixID || !!(gearNames?.suffixStats?.[suffixID] && stats.randPropPoints));
+}
 function wornScore(worn, weights) {
+    if (worn && !canScore(worn.itemID, worn.suffixID)) return null;
     return worn ? statScore(itemStats(worn.itemID, worn.suffixID, worn.enchantID), weights) : 0;
 }
 function slotsFor(id) {
@@ -1333,12 +1356,13 @@ function slotsFor(id) {
 }
 // Gain of putting this item on, against the weakest equipped item it would replace (enchant kept off the new item).
 function upgradeFor(id, weights, gear, suffixID) {
-    const slots = slotsFor(id);
-    if (!slots.length || !gear) return null;
-    const replaced = slots.map(s => gear.find(e => e.slot === s)).sort((a, b) => wornScore(a, weights) - wornScore(b, weights))[0];
-    if (replaced?.itemID === Number(id)) return {gain: 0, replaced, same: true};
-    const score = statScore(itemStats(id, suffixID), weights);
-    return {gain: score - wornScore(replaced && {...replaced, enchantID: 0}, weights), score, replaced};
+    if (!gear || !canScore(id,suffixID)) return null;
+    const raw = items.get(Number(id)).raw;
+    const same = gear.find(e => e.itemID === Number(id) && (e.suffixID || 0) === (suffixID || 0));
+    if (same) return {gain:0, replaced:same, same:true};
+    if (!canWear(raw,current()) || (raw.reqLvl??0)>current()?.level) return null;
+    const best = itemSlotGains(id, raw, gear, weights, suffixID).sort((a,b)=>b.gain-a.gain)[0];
+    return best && {...best, replaced:gear.find(e=>e.slot===best.slot)};
 }
 // Per slot, the researched item that would add the most points and that this character can wear now.
 // What a class may wear: game class ids (as in raw.classAllowlist) and the best armour type at a level.
@@ -1362,8 +1386,9 @@ function canWear(raw, row) {
     return true;
 }
 // Points an item adds in each slot it can go in, against what is worn there now.
-function itemSlotGains(id, raw, gear, weights) {
-    const score = statScore(itemStats(id), weights), out = [];
+function itemSlotGains(id, raw, gear, weights, suffixID) {
+    if (!canScore(id,suffixID)) return [];
+    const score = statScore(itemStats(id,suffixID), weights), out = [];
     // Held-in-off-hand items (handType 3, e.g. Tome of Knowledge) belong in slot 17, not the main hand.
     const slots = raw.type === 13 && raw.handType === 3 ? [17] : slotsFor(id);
     const mainHand = gear.find(e => e.slot === 16), offHand = gear.find(e => e.slot === 17);
@@ -1373,7 +1398,8 @@ function itemSlotGains(id, raw, gear, weights) {
         // An off-hand item can't join a two-handed weapon; a two-hander also replaces the off-hand.
         if (slot === 17 && items.get(mainHand?.itemID)?.raw.handType === 4) continue;
         const alsoReplaced = slot === 16 && raw.handType === 4 && offHand ? wornScore({...offHand, enchantID: 0}, weights) : 0;
-        out.push({slot, gain: score - wornScore(current && {...current, enchantID: 0}, weights) - alsoReplaced});
+        const previous = wornScore(current && {...current, enchantID: 0}, weights);
+        if (previous !== null && alsoReplaced !== null) out.push({slot, gain: score - previous - alsoReplaced});
     }
     return out;
 }

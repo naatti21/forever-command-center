@@ -222,7 +222,7 @@ function ns.importSimBuild()
             if not build or not p then
                 got = got:gsub("|", "||")
                 print("FCC: That is not text from the FCC app. It should start with FCCSIM1; but starts with \"" .. got:sub(1, 24) .. "\" (" .. #got .. " characters).")
-                print("FCC: In the app, open a simulation result and press Copy for the addon, then /fcc sim and Ctrl+V.")
+                print("FCC: In the app, open a simulation result and press Copy for the addon, then More > Import from app and Ctrl+V.")
                 return
             end
             build.importedAt = type(time) == "function" and time() or nil
@@ -446,7 +446,7 @@ local function drawDoll(gear, weights, width, top, onPick)
     local rowH, cols = 44, width >= 560
     local height = (cols and 8 or 11) * rowH + rowH + 8
     doll:ClearAllPoints(); doll:SetPoint("TOPLEFT", content, "TOPLEFT", 2, -top); doll:SetSize(width, height)
-    local bySlot, total, scored = {}, 0, false
+    local bySlot, total, scored, missing = {}, 0, false, false
     for _, e in ipairs(gear or {}) do bySlot[e.slot] = e end
     local function place(slot, x, y, side)
         local b, e = doll.slots[slot], bySlot[slot]
@@ -460,7 +460,7 @@ local function drawDoll(gear, weights, width, top, onPick)
             b.name:SetText(name); b.name:SetTextColor(r, g, bl)
             b.detail:SetText(e.enchantID and ns.enchantName(e.enchantID) or slotNames[slot]); b.detail:SetTextColor(e.enchantID and 0.3 or 0.6, e.enchantID and 0.9 or 0.64, e.enchantID and 0.3 or 0.7)
             local points = ns.itemPoints(e, weights)
-            if points then total = total + points; scored = true end
+            if points then total = total + points; scored = true else missing = true end
             b.points:SetText(points and string.format("%.0f", points) or "")
             b:SetScript("OnEnter", function(self)
                 if not GameTooltip then return end
@@ -502,7 +502,7 @@ local function drawDoll(gear, weights, width, top, onPick)
     doll.sub:SetText(snapshot and ("Level " .. (snapshot.level or "?") .. " " .. (snapshot.className or "")) or "")
     if doll.model and doll.model.SetUnit then pcall(doll.model.SetUnit, doll.model, "player") end
     doll.score:SetText(scored and string.format("%.0f", total) or "")
-    doll.scoreLabel:SetText(scored and "gear points · your stat weights" or "Stat weights: Simulation in the FCC app, then /fcc sim")
+    doll.scoreLabel:SetText(scored and (missing and "partial gear points · missing stats" or "gear points · your stat weights") or (snapshot and snapshot.level and snapshot.level < 60 and "Leveling · compare stats and sources" or "Apply stat weights in the FCC app"))
     doll:Show()
     return height
 end
@@ -537,7 +537,9 @@ local function drawBriefCard(width, top)
     briefCard.xp:SetMinMaxValues(0, max); briefCard.xp:SetValue(s.xp or 0)
     briefCard.rested:SetMinMaxValues(0, max); briefCard.rested:SetValue(math.min(max, (s.xp or 0) + (s.restedXP or 0)))
     local pct = s.xp and s.xpMax and s.xpMax > 0 and math.floor(100 * s.xp / s.xpMax) or nil
-    briefCard.info:SetText(pct and (pct .. "% of level " .. s.level .. (s.restedXP and s.restedXP > 0 and (" · rested " .. s.restedXP .. " XP") or "")) or "XP unknown")
+    local rested = s.restedXP and ("Rested " .. s.restedXP .. " XP") or "Rested not reported"
+    local progress = pct and (pct .. "% of level " .. (s.level or "?")) or "XP not reported"
+    briefCard.info:SetText(s.level == 60 and "Max level" or (progress .. " · " .. rested))
     briefCard:Show()
     return 62
 end
@@ -842,12 +844,13 @@ local function refresh()
         row("Research build " .. pack.manifest.gameBuild .. " · Observed build " .. (snapshot and snapshot.gameBuild or "unknown"))
     end
     if tab=="More" then
+        row("Import from app", ns.importSimBuild)
         for _, section in ipairs({"Talents", "Dungeons", "Crafting", "Targets", "Research", "Patch"}) do
             row(section, function() ns.showSection(section) end)
         end
     elseif tab=="Patch" and not selectedItem and not ns.feralResearch() then
         row("Patch findings here are Feral Druid simulations.")
-        row("For this class: Simulation in the FCC desktop app, then Copy for the addon and /fcc sim.")
+        row("For this class: Simulation in the FCC desktop app, then Copy for the addon and More > Import from app.")
     elseif tab=="Patch" and not selectedItem then
         local candidate=pack and pack.mission007Candidate
         if not candidate then row("Mission 007 candidate is not installed.")
@@ -999,7 +1002,7 @@ local function refresh()
             local stale = ns.simBuildStale(sim)
             if stale and sim.metric ~= "" then
                 row("|cffff9933Recommendation may be out of date.|r " .. stale)
-                row("Run the simulation again in the FCC app, then /fcc sim.", ns.importSimBuild)
+                row("Run the simulation again in the FCC app, then More > Import from app.", ns.importSimBuild)
             end
             row("|cffffd100" .. ns.talentPlanSummary(status, state) .. "|r")
         else
@@ -1231,7 +1234,7 @@ local function refresh()
         row("Enchanting · Druid and Warlock. Send tradeable Dream reagents to Druid.")
     elseif pack and not ns.feralResearch() then
         row("Research findings are Feral Druid simulations, so none apply to this character.")
-        row("For this class: Simulation in the FCC desktop app gives stat weights and a talent plan. Copy for the addon, then /fcc sim: Gear shows points and Talents the next pick.")
+        row("For this class: Simulation in the FCC desktop app gives stat weights and a talent plan. Copy for the addon, then More > Import from app: Gear shows points and Talents the next pick.")
         if activeWeights(p) then row("Stat weights in use · " .. (p.simWeights.context or "simulation"), function() ns.showSection("Gear") end) end
     elseif pack then
         row("Level 60 results apply to the simulated build, gear, APL and encounter.")
@@ -1353,14 +1356,16 @@ local function createWindow()
     end
     scaleUp = button(window, "+", 26, "RIGHT", close, "LEFT", -4, 0, function() changeScale(0.1) end)
     scaleDown = button(window, "-", 26, "RIGHT", scaleUp, "LEFT", -4, 0, function() changeScale(-0.1) end)
-    local sync = button(window, "Sync", 44, "RIGHT", scaleDown, "LEFT", -4, 0, function()
+    local sync = button(window, "Sync", 60, "RIGHT", scaleDown, "LEFT", -4, 0, function()
         if ns.syncNow then ns.syncNow() end
     end)
+    flat(sync, {0.24, 0.18, 0.08, 1}, THEME.gold)
+    sync.label:SetTextColor(THEME.gold[1], THEME.gold[2], THEME.gold[3])
     sync:SetScript("OnEnter", function(self)
         if not GameTooltip then return end
         GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
         GameTooltip:SetText("Sync to apps", 1, 0.82, 0)
-        local _, auto, text = 0, true, "WoW saves game data on /reload or logout."
+        local _, auto, text = 0, true, "Sync reloads the UI to save game data."
         if ns.syncStatus then _, auto, text = ns.syncStatus() end
         GameTooltip:AddLine(text, 0.85, 0.85, 0.85, true)
         GameTooltip:AddLine("Click to save now; the UI reloads.", 0.85, 0.85, 0.85, true)
@@ -1449,7 +1454,7 @@ init:SetScript("OnEvent", function(self)
     if tracker then ns.updateTracker(); return end
     self:UnregisterEvent("PLAYER_LOGIN")
     local stale = personal() and ns.simBuildStale(personal().simBuild)
-    if stale then print("FCC: Your simulated build may be out of date. " .. stale .. " Run it again in the FCC app, then /fcc sim.") end
+    if stale then print("FCC: Your simulated build may be out of date. " .. stale .. " Run it again in the FCC app, then More > Import from app.") end
     pcall(self.RegisterEvent,self,"PLAYER_REGEN_DISABLED")
     pcall(self.RegisterEvent,self,"PLAYER_REGEN_ENABLED")
     if Minimap then
