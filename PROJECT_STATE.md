@@ -1,0 +1,57 @@
+# PROJECT_STATE: Forever Command Center
+
+Updated: 2026-12-17 · Version on `main`: 0.12.2 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+
+## What it is
+
+A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per class): in-game addon + desktop app on his Windows PC + phone PWA that reaches the PC over Tailscale. Goal (Teemu 2026-12-12): support every class (talents, simulation, gear) and track alts, professions and Legacy.
+
+## Architecture
+
+- Addon (`addon/ForeverCommandCenter/`, Lua 5.1) writes SavedVariables. WoW writes them only on /reload or logout, so data freshness depends on the addon Sync button (`/fcc sync` = ReloadUI) and AFK+resting auto-sync.
+- Desktop app `python -m local_bridge` (stdlib only) reads SavedVariables every 1 s, serves the dashboard on 127.0.0.1:8765 and runs simulations. The page polls every 20 s.
+- Dashboard (`local_bridge/dashboard/`, plain JS) is both the desktop UI and the phone PWA. Pure rules live in `*-model.js` files with node tests; shared UI helpers (itemChip, statusChip, slotUpgrades, canWear) in `unified.js`.
+- Simulation (`local_bridge/simulation/`) drives `wowsimcli` (WoWSims Forever) from `%LOCALAPPDATA%\FCC\simulation\engine`. Presets in `local_bridge/classes.py`, profiles in `profiles/<preset>.json` built by `tools/build_sim_profiles.py`. FCC computes stat weights itself (`player.bonusStats`) and sends them to the addon as `FCCSIM1` packets.
+- Auto-update (`local_bridge/updater.py`, `tools/windows/FCC-Launcher.py`): launcher installs new GitHub releases at start; the bridge checks every 3 h. A `VERSION` change merged to `main` creates the release (`.github/workflows/release.yml`).
+
+## Important files
+
+- Version must match in `VERSION`, the addon `.toc`, Lua `local VERSION`, `dist/` zip (`tests/test_version.py`).
+- New dashboard file: add it to `server.py` `_ASSETS`, `tools/build_anywhere.py`, `sw.js` paths and a script tag. Run `python tools/build_anywhere.py` after dashboard changes.
+- Talent data: `local_bridge/simulation/data/<class>-talents.json` → `tools/build_talent_trees.py` → `dashboard/talent-trees.json` + addon `TalentTrees.lua`. Pick-order rule shared by `talent-plan.js` and `TalentPlan.lua` (fixtures `tests/fixtures/talent-order.*`).
+- Legacy rules: `research/legacy-tree.json` (must match `legacy_optimizer.PERKS`), `dashboard/legacy-model.js`. Alts: `dashboard/alts-model.js`.
+- Sim-watch: nightly `.github/workflows/sim-watch.yml` compares the newest wowsimcli to `research/sim-watch/baseline.json`.
+- Root docs other than `AGENTS.md`, `CLAUDE.md`, `SECURITY.md`, `CHANGELOG.md`, `README.md`, `MOBILE_SETUP.md`, `ADDON_USER_GUIDE.md` are early-December audits and plans; treat them as history, not current state.
+
+## Done (main)
+
+Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + upgrades, Dungeons by boss, Research, Patch Intelligence, Agent Exchange, Settings (0.6–0.11 redesign); all-class simulation and stat weights; Talents page for 9 classes + in-game next-talent highlight; Legacy planner; Roster + Professions tracker; class-neutral addon (0.12.0); auto-update; sync hints and phone retry fixes (0.12.1–0.12.2).
+
+## Known issues and open checks
+
+- Not verified in the real game client: talent highlight on non-Druids, class-neutral addon (minimap icon, tooltip points), Legacy dungeon detection and 20 dungeon level ranges (Classic values), whether ReloadUI from a timer (AFK auto-sync) is allowed.
+- `tests/connected_browser.cjs` fails (Level 60 heading timeout) and is not in CI.
+- Open PR #22 (Codex 0.12.3 polish: sim weights bound to character, sync data kept), draft, `needs-game-test`; awaits Claude's review. PR #2 is stale.
+
+## Technical findings
+
+- The cloud container cannot run the downloaded wowsimcli, but can build it from source (wowsims/forever, protoc, `go build -tags with_db ./cmd/wowsimcli`). CI uses `tests/fixtures/fake_wowsimcli.py`.
+- Forever's talent window is Blizzard `PlayerSpellsFrame.TalentsFrame`; game spellIDs match WoWSims trees.
+- Rested XP: missing value = 0; rested does not grow logged out outside a rest area on Forever.
+- WoW's font lacks →, −, ✓; addon Lua may contain only Latin-1 + cp1252 (`tests/test_addon_glyphs.py`).
+- Phone "Offline" usually means the bridge is not running on the PC (Windows Startup shortcut "FCC bridge.lnk" fixes autostart) or Tailscale args are missing (403).
+
+## Failed approaches
+
+- Session workflow (Session.lua/session.py) retired in favour of Command Desk.
+- Hand-made releases / pushing tags from the container (blocked); releases come from `VERSION` changes only.
+
+## Decisions
+
+- Every surface (addon, desktop, 390 px phone) must show something sensible; never a bare "unknown" when a lower bound exists.
+- Visual reference: Blizzard Armory (modern, calm). UI text, code and commits in English; Teemu gets Finnish.
+- Desktop and phone always on the same version, updated automatically.
+
+## Next
+
+Review/merge PR #22 after Teemu's game test; Teemu's in-game checks above; further all-class polish as he reports.
