@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.14.0 Talent plans reach the game by themselves, and the talent window shows the way — pending review
+## 0.15.0 Talent plans reach the game by themselves, and the talent window shows the way — pending review
 
 - The plan you save on the Talents page goes to the addon by itself: the PC app writes it into the addon folder, and the game picks it up at login or when you press Sync in the FCC window. No more copy and paste (Copy by hand is still there for a phone without the PC).
 - The game's own talent window now marks the plan on its own talent icons: the next pick glows gold and pulses, the next picks get gold numbers 1, 2, 3, talents planned for later get a green edge, points the plan does not have get a red edge, and talents outside the plan are dimmed. A panel beside the window lists the next five picks with their icons, tree and point numbers. "Hide marks" keeps only the gold glow.
