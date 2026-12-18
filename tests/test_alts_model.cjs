@@ -88,8 +88,11 @@ console.log("Alts model passed: next step, plan status, coverage, summary, gold 
 {
     const a = m.rotation([{name:"A", level:20}], {rest: () => ({fullness:0.8, wellRested:3})});
     assert.equal(a[0].reasons[0].text, "80% rested · Well Rested 3/5 included");
-    const b = m.rotation([{name:"B", level:20}], {rest: () => ({fullness:1, rankAssumed:true})});
-    assert.equal(b[0].reasons[0].text, "Rested pool full · more rest is wasted · Well Rested rank not seen yet");
+    // Unknown rank: the pool may still grow, so it is neither called full nor put first.
+    const b = m.rotation([{name:"B", level:20}, {name:"C", level:20}], {rest: row => row.name === "B" ? {fullness:1, rankAssumed:true} : {fullness:1, wellRested:0}});
+    assert.deepEqual(b.map(x => x.row.name), ["C", "B"]);
+    assert.equal(b[1].full, false);
+    assert.equal(b[1].reasons[0].text, "Rested at least at the cap without Well Rested · Well Rested rank not seen yet");
     console.log("Alts rotation passed: rested, Well Rested, Legacy dungeons and professions.");
 }
 {

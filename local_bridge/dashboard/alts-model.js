@@ -118,7 +118,9 @@ const altsModel = (() => {
             const r = row.level < 60 ? rest(row) : null;
             if (r && !r.reason && Number.isFinite(r.fullness)) {
                 const pct = Math.floor(r.fullness * 100);
-                if (r.fullness >= 0.99) { full = true; score += 100; reasons.push({kind:"rested", text:"Rested pool full · more rest is wasted"}); }
+                // Full is only certain with a known Well Rested rank: otherwise the real cap may be higher.
+                if (r.fullness >= 0.99 && !r.rankAssumed) { full = true; score += 100; reasons.push({kind:"rested", text:"Rested pool full · more rest is wasted"}); }
+                else if (r.fullness >= 0.99) { score += 80; reasons.push({kind:"rested", text:"Rested at least at the cap without Well Rested"}); }
                 else if (r.fullness >= 0.5) {
                     score += Math.round(60 * r.fullness);
                     reasons.push({kind:"rested", text:`${r.assumed ? "≥ " : ""}${pct}% rested` +

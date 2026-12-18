@@ -114,7 +114,10 @@ const legacyModel = (() => {
             const legacy = row.legacy ?? {};
             const state = trees(catalog, legacy.allocations, legacy.pointBudget);
             const perks = Object.entries(state.ranks ?? {}).filter(([,rank]) => rank > 0)
-                .map(([key, rank]) => ({key, rank, name:(catalog?.trees ?? []).flatMap(t => t.perks).find(p => p.key === key)?.name ?? key}));
+                .map(([key, rank]) => ({key, rank, name:(catalog?.trees ?? []).flatMap(t => t.perks).find(p => p.key === key)?.name ?? key}))
+                // Bought perks FCC does not know yet still count and stay visible.
+                .concat((state.unknown ?? []).map(u => ({key:null, rank:u.rank,
+                    name:typeof u.name === "string" && u.name ? u.name : "Perk " + (u.nodeID ?? u.spellID ?? "?")})));
             // Levelling advice: rested matters most while levelling, so Well Rested first, then the other
             // Adventure perks that speed levelling. Only a perk whose requirements are met is suggested.
             let next = null;

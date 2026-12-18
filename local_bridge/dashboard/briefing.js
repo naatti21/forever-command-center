@@ -41,7 +41,9 @@ function briefRest(row, now) {
     const estimate = restedEstimate(row,at,{inn:ui.rested?.inn??0.05/8*multiplier,
         cap:ui.rested?.cap??1.5*multiplier,outdoors:ui.rested?.outdoors});
     // An unobserved rank only matters while the pool grows; the estimate is then a lower bound.
-    if (assumed && !estimate.reason && estimate.growing) estimate.assumed = estimate.rankAssumed = true;
+    if (assumed && !estimate.reason && estimate.growing) estimate.assumed = true;
+    // Without an observed rank the real cap may be higher than the one used here.
+    if (assumed && !estimate.reason) estimate.rankAssumed = true;
     // The Legacy rank in the estimate (rate and cap +4% per rank), so the UI can say what it counted.
     if (!estimate.reason) estimate.wellRested = assumed ? null : rank;
     return estimate;

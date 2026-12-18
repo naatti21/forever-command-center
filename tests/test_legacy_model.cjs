@@ -84,4 +84,7 @@ console.log("Legacy model passed: tree gates and prerequisites, unknown nodes, c
     assert.equal(at(20, [{tree:"Adventure", rank:5, spellID:1225478, name:"Well Rested"}], 6).key, "thrill_of_adventure");
     assert.equal(at(60, [], 1), null);
     assert.equal(at(20, undefined, 1), null);
+    // A perk missing from the catalog is still listed as chosen.
+    const odd = model.characters(tree, [{name:"Y", level:20, legacy:{pointBudget:5, allocations:[{tree:"Adventure", nodeID:999, rank:5, name:"Brand New Perk"}]}}])[0];
+    assert.deepEqual(odd.perks, [{key:null, rank:5, name:"Brand New Perk"}]);
 }
