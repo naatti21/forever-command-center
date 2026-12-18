@@ -1,11 +1,12 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON, ns = ...
-local VERSION, SCHEMA = "0.13.0", 2
+local VERSION, SCHEMA = "0.14.0", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
 local legacyObservation, legacyPending, questRows
 local loginGeneration, startupRetryStarted = 0, false
+local bankOpen, tradeWindow, inventoryPending = false, nil, false
 local startupRetryDelays = {0.25, 1, 3}
 local function say(s) print("|cffd9bc79FCC|r: " .. s) end
 local function isSecret(v)
@@ -213,6 +214,14 @@ local function snapshot(identity)
     row.legacy = mergedLegacy(previous)
     if questRows==nil and ns and ns.readQuests then questRows=ns.readQuests() end
     row.quests=questRows
+    -- Bags, bank (only while its window is open) and the open profession window's recipes.
+    -- A reader that gets no answer keeps the previous capture.
+    if ns and ns.readBags then
+        local now, last = numeric(value(time)), type(previous)=="table" and previous or {}
+        row.bags = ns.readBags(now) or last.bags
+        row.bank = (bankOpen and ns.readBank(now)) or last.bank
+        row.recipes = ns.mergeRecipes(last.recipes, tradeWindow and ns.readRecipes(tradeWindow, now))
+    end
     FCCDB.characters[identity.key]=row
     if ns and ns.updateSnapshot then ns.updateSnapshot(row) end
     if FCCAdvisor then FCCAdvisor.setCharacter(identity) end
@@ -342,16 +351,44 @@ frame:RegisterEvent("PLAYER_LOGOUT")
 local legacyEvents = {ACHIEVEMENT_EARNED=true, CRITERIA_UPDATE=true, CRITERIA_EARNED=true}
 pcall(frame.RegisterEvent,frame,"QUEST_LOG_UPDATE")
 local talentEvents = {PLAYER_TALENT_UPDATE=true, TRAIT_CONFIG_UPDATED=true, ACTIVE_PLAYER_SPECIALIZATION_CHANGED=true}
-for _,event in ipairs({"PLAYER_LEVEL_UP","PLAYER_XP_UPDATE","UPDATE_EXHAUSTION","PLAYER_MONEY","PLAYER_UPDATE_RESTING","SKILL_LINES_CHANGED","TRADE_SKILL_LIST_UPDATE","PLAYER_EQUIPMENT_CHANGED","PLAYER_TALENT_UPDATE","TRAIT_CONFIG_UPDATED","ACTIVE_PLAYER_SPECIALIZATION_CHANGED","PLAYER_REGEN_ENABLED","ACHIEVEMENT_EARNED","CRITERIA_UPDATE","CRITERIA_EARNED"}) do
+for _,event in ipairs({"PLAYER_LEVEL_UP","PLAYER_XP_UPDATE","UPDATE_EXHAUSTION","PLAYER_MONEY","PLAYER_UPDATE_RESTING","SKILL_LINES_CHANGED","PLAYER_EQUIPMENT_CHANGED","PLAYER_TALENT_UPDATE","TRAIT_CONFIG_UPDATED","ACTIVE_PLAYER_SPECIALIZATION_CHANGED","PLAYER_REGEN_ENABLED","ACHIEVEMENT_EARNED","CRITERIA_UPDATE","CRITERIA_EARNED"}) do
     pcall(frame.RegisterEvent,frame,event)
 end
+-- Bags, bank and profession windows change often while playing: save at most every 2 seconds.
+local inventoryEvents = {BAG_UPDATE_DELAYED=true, PLAYERBANKSLOTS_CHANGED=true, TRADE_SKILL_LIST_UPDATE=true, CRAFT_UPDATE=true}
+local windowEvents = {BANKFRAME_OPENED="bank", BANKFRAME_CLOSED="bank", TRADE_SKILL_SHOW="trade", TRADE_SKILL_CLOSE="trade", CRAFT_SHOW="craft", CRAFT_CLOSE="craft"}
+for event in pairs(inventoryEvents) do pcall(frame.RegisterEvent,frame,event) end
+for event in pairs(windowEvents) do pcall(frame.RegisterEvent,frame,event) end
+local function snapshotSoon()
+    if inventoryPending or not ready or not loggedIn then return end
+    local generation = loginGeneration
+    inventoryPending = true
+    local function run()
+        inventoryPending = false
+        if generation==loginGeneration and ready and loggedIn then snapshot(characterIdentity()) end
+    end
+    local after=type(C_Timer)=="table" and C_Timer.After
+    if type(after)~="function" or not pcall(after,2,run) then run() end
+end
 frame:SetScript("OnEvent",function(_,event,arg)
+    if windowEvents[event] then
+        local opened = not event:find("CLOSE", 1, true)
+        if windowEvents[event]=="bank" then bankOpen = opened
+        elseif opened then tradeWindow = windowEvents[event]
+        elseif tradeWindow == windowEvents[event] then tradeWindow = nil end
+        if opened then snapshotSoon() end
+        return
+    elseif inventoryEvents[event] then
+        if event~="PLAYERBANKSLOTS_CHANGED" or bankOpen then snapshotSoon() end
+        return
+    end
     if event=="ADDON_LOADED" then
         if arg==ADDON then init() end
     elseif event=="PLAYER_LOGIN" then
         loginGeneration=loginGeneration+1
         startupRetryStarted=false
         loggedIn=true
+        bankOpen, tradeWindow, inventoryPending = false, nil, false
         talentStatus=nil
         legacyObservation,legacyPending,questRows=nil,nil,nil
         if ready then onStartupEvent() end

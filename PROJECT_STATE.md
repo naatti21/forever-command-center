@@ -1,6 +1,6 @@
 # PROJECT_STATE: Forever Command Center
 
-Updated: 2026-12-18 · Version on `main`: 0.13.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+Updated: 2026-12-18 · Version on `main`: 0.14.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
 
 ## What it is
 
@@ -25,7 +25,7 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 
 ## Done (main)
 
-Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + upgrades, Dungeons by boss, Research, Patch Intelligence, Agent Exchange, Settings (0.6–0.11 redesign); all-class simulation and stat weights; Talents page for 9 classes + in-game next-talent highlight; Legacy planner; Roster + Professions tracker; class-neutral addon (0.12.0); auto-update; sync hints and phone retry fixes (0.12.1–0.12.2); Codex 0.12.3: stat weights scoped to a level 60 character + spec (old unscoped weights stay saved but inactive), last good sync kept, compact phone Briefing; 0.13.0 Roster "Play next" (`altsModel.rotation`: full rested pool, rested ≥ 50 %, Legacy dungeons in level range, profession training, free Legacy points); Legacy page Characters section (`legacyModel.characters`: per-character points, chosen perks, levelling suggestion Well Rested → Thrill → Talented). Rested is what matters most to Teemu while levelling.
+Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + upgrades, Dungeons by boss, Research, Patch Intelligence, Agent Exchange, Settings (0.6–0.11 redesign); all-class simulation and stat weights; Talents page for 9 classes + in-game next-talent highlight; Legacy planner; Roster + Professions tracker; class-neutral addon (0.12.0); auto-update; sync hints and phone retry fixes (0.12.1–0.12.2); Codex 0.12.3: stat weights scoped to a level 60 character + spec (old unscoped weights stay saved but inactive), last good sync kept, compact phone Briefing; 0.13.0 Roster "Play next" (`altsModel.rotation`: full rested pool, rested ≥ 50 %, Legacy dungeons in level range, profession training, free Legacy points); Legacy page Characters section (`legacyModel.characters`: per-character points, chosen perks, levelling suggestion Well Rested → Thrill → Talented). Rested is what matters most to Teemu while levelling. 0.14.0: addon `Inventory.lua` captures bags, bank (only while open) and the open trade skill/craft window (classic TradeSkill/Craft API, C_TradeSkillUI fallback) into `bags`, `bank`, `recipes`; bridge drops a malformed capture instead of the character; Professions page shows Skill-ups and a materials finder (`altsModel.skillUps`, `altsModel.materials`). Not verified in game which recipe API Forever answers.
 
 ## Known issues and open checks
 
@@ -54,4 +54,4 @@ Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + up
 
 ## Next
 
-Survey ideas Teemu asked for (2026-12-18), one PR each: professions depth (recipes, skill-ups, bags and bank across alts); healer stat weights; Bear re-optimisation (issue #20); move old root audit docs to docs/history. On Teemu's next PC visit check what is installed there.
+Survey ideas Teemu asked for (2026-12-18), one PR each: Legacy trees in game style with real icons (Codex issue #25); healer stat weights; Bear re-optimisation (issue #20); move old root audit docs to docs/history. On Teemu's next PC visit check what is installed there.

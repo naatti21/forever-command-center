@@ -469,6 +469,42 @@ do
     assert(not login({hardcore=true,capturedAt=4,allocations={}}).challenges)
     assert(not login({capturedAt=5,challenges={}}).allocations)
 end
+-- Bags, bank and recipes: kept when the game does not answer; bank read only while its window is open.
+do
+    local bagsNow, bankReads = {items={{id=1, count=2}}, capturedAt=1}, 0
+    local api = {
+        observeLegacy=function() end, itemID=function() end, itemVariants=function() end,
+        readTalents=function() return {}, "ok" end,
+        readBags=function() return bagsNow end,
+        readBank=function() bankReads = bankReads + 1; return {items={{id=9, count=1}}} end,
+        readRecipes=function(which) return {profession=which, recipes={}} end,
+        mergeRecipes=function(old, new) local m = {} for k, v in pairs(old or {}) do m[k] = v end
+            if new then m[new.profession] = new end return next(m) and m or nil end,
+    }
+    local savedTimer = C_Timer
+    C_Timer = nil
+    assert(loadfile(ADDON_PATH .. ".lua"))(ADDON, api)
+    event("ADDON_LOADED", ADDON)
+    event("PLAYER_LOGIN")
+    local key = characterKey("Sync", "Tester")
+    assert(FCCDB.characters[key].bags.items[1].id == 1 and FCCDB.characters[key].bank == nil and bankReads == 0)
+    bagsNow = nil
+    event("BAG_UPDATE_DELAYED")
+    assert(FCCDB.characters[key].bags.items[1].id == 1, "previous bags kept")
+    event("BANKFRAME_OPENED")
+    assert(bankReads >= 1 and FCCDB.characters[key].bank.items[1].id == 9)
+    event("BANKFRAME_CLOSED")
+    local reads = bankReads
+    event("PLAYERBANKSLOTS_CHANGED")
+    event("BAG_UPDATE_DELAYED")
+    assert(bankReads == reads and FCCDB.characters[key].bank.items[1].id == 9, "closed bank keeps capture")
+    event("CRAFT_SHOW")
+    assert(FCCDB.characters[key].recipes.craft)
+    event("CRAFT_CLOSE")
+    event("TRADE_SKILL_SHOW")
+    assert(FCCDB.characters[key].recipes.trade and FCCDB.characters[key].recipes.craft, "both professions kept")
+    C_Timer = savedTimer
+end
 local toc = assert(io.open(ADDON_PATH .. ".toc"))
 local metadata = toc:read("*a")
 toc:close()
