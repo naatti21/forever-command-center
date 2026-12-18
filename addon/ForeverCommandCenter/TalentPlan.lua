@@ -693,7 +693,8 @@ function ns.applyAppPlan()
     local used = 0
     if type(now) == "table" then used = tonumber(now.appSavedAt) or tonumber(now.importedAt) or 0 end
     if type(now) == "table" and now.talents == e.t and (now.class or "DRUID") == class then
-        now.appSavedAt = math.max(tonumber(now.appSavedAt) or 0, e.s)
+        -- Same plan: an app plan takes the newer save time; a plan pasted in game stays a pasted plan.
+        if now.appSavedAt then now.appSavedAt = math.max(tonumber(now.appSavedAt) or 0, e.s) end
         return "current"
     end
     -- A plan pasted in game after the app saved this one stays.

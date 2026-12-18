@@ -70,8 +70,12 @@ class GamePlanTests(unittest.TestCase):
             self.assertEqual(plans.refresh(10)["status"], "no-addon")
             addon = client / "Interface" / "AddOns" / "ForeverCommandCenter"
             addon.mkdir(parents=True)
-            (addon / "ForeverCommandCenter.toc").write_text("## Title: FCC\n")
+            (addon / "ForeverCommandCenter.toc").write_text("## Title: FCC\nTalentPlan.lua\n")
             self.assertEqual(addon_folder(saved), addon)
+            # An older addon (WoW was open during the update) does not load AppPlans.lua: not ready.
+            self.assertEqual(plans.refresh(15)["status"], "addon-update")
+            self.assertFalse((addon / "AppPlans.lua").exists())
+            (addon / "ForeverCommandCenter.toc").write_text("## Title: FCC\nAppPlans.lua\nTalentPlan.lua\n")
             db = plans.database
             with db.transaction(write=True) as conn:
                 db.put(conn, "profile", KEY, profile(DRUID={"talents": "-5520", "label": "Bear", "savedAt": 1797000000}))

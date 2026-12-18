@@ -163,7 +163,7 @@ const anywhere = (() => {
             if(typeof reply.appVersion==="string"&&/^\d+\.\d+\.\d+$/.test(reply.appVersion)) s.appVersion=reply.appVersion;
             // Whether the PC hands saved talent plans to the addon (AppPlans.lua).
             const plans=reply.gamePlans;
-            s.gamePlans=plans&&["ready","waiting","no-addon","error"].includes(plans.status)
+            s.gamePlans=plans&&["ready","waiting","no-addon","addon-update","error"].includes(plans.status)
                 ?{status:plans.status,plans:Number.isInteger(plans.plans)?plans.plans:0,writtenAt:Number.isInteger(plans.writtenAt)?plans.writtenAt:null}:null;
             // Remember that the characters must be fetched until a fetch succeeds: the cursor has already
             // moved past this change, so a failed or timed-out fetch would otherwise never be retried.

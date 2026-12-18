@@ -94,6 +94,16 @@ def addon_folder(saved_variables):
     return folder if (folder / f"{ADDON_FOLDER}.toc").is_file() else None
 
 
+def addon_reads_plans(folder):
+    """True when the installed addon's TOC loads AppPlans.lua (0.15.0 and later). An older addon is
+    still installed while WoW was open during an update, and it would ignore the file."""
+    try:
+        toc = (Path(folder) / f"{ADDON_FOLDER}.toc").read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    return any(line.strip() == FILE_NAME for line in toc.splitlines())
+
+
 def write(folder, text):
     """Write AppPlans.lua when its content differs. Returns True when the file changed."""
     target = Path(folder) / FILE_NAME
@@ -125,6 +135,9 @@ class GamePlans:
         folder = addon_folder(self.saved_variables)
         if folder is None:
             self.state = {**self.state, "status": "no-addon"}
+            return self.state
+        if not addon_reads_plans(folder):
+            self.state = {**self.state, "status": "addon-update"}
             return self.state
         try:
             plans = plans_from_profiles(self.profiles())

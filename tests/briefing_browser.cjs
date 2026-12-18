@@ -17,7 +17,7 @@ async function until(check,label) {
     // A WoW-like layout, so the bridge finds the addon folder and writes the saved talent plans there.
     const accountDir=join(scratch,"_forever_","WTF","Account","FIXTURE","SavedVariables"), addonDir=join(scratch,"_forever_","Interface","AddOns","ForeverCommandCenter");
     await mkdir(accountDir,{recursive:true});await mkdir(addonDir,{recursive:true});
-    await writeFile(join(addonDir,"ForeverCommandCenter.toc"),"## Title: FCC fixture\n");
+    await writeFile(join(addonDir,"ForeverCommandCenter.toc"),"## Title: FCC fixture\nAppPlans.lua\n");
     const save=join(accountDir,"ForeverCommandCenter.lua"), initial=Math.floor(Date.now()/1000)-30;
     await cp("local_bridge",join(scratch,"local_bridge"),{recursive:true});
     await cp("research",join(scratch,"research"),{recursive:true});

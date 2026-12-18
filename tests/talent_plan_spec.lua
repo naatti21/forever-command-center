@@ -232,6 +232,11 @@ equal(ns.applyAppPlan(), "current")
 -- A plan pasted in game later than the app's stays.
 FCCPersonalDB.simBuild = {talents="-5", class="DRUID", context="Pasted", metric="", importedAt=2500}
 equal(ns.applyAppPlan(), "current"); equal(FCCPersonalDB.simBuild.talents, "-5")
+-- A pasted plan equal to an older app plan stays a pasted plan (no app save time is copied onto it).
+ns.appPlans = {{k="realm:4:Testname:4:AnnaBear", c="DRUID", t="-5", l="Same", s=1500}}
+equal(ns.applyAppPlan(), "current"); equal(FCCPersonalDB.simBuild.appSavedAt, nil)
+ns.appPlans = {{k="realm:4:Testname:4:AnnaBear", c="DRUID", t="-55", l="Older than the paste", s=2400}}
+equal(ns.applyAppPlan(), "current"); equal(FCCPersonalDB.simBuild.talents, "-5")
 -- Legacy key (a profile saved before the realm was known).
 ns.appPlans = {{k="name:4:AnnaBear", c="DRUID", t="-5501", l="Legacy key", s=3000}}
 equal(ns.applyAppPlan(), "loaded"); equal(FCCPersonalDB.simBuild.talents, "-5501")
