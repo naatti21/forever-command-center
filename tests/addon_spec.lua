@@ -517,6 +517,13 @@ do
     assert(queued and not FCCDB.characters[key].recipes)
     queued()
     assert(FCCDB.characters[key].recipes.craft, "recipe read survives closing before the save")
+    -- /reload or logout before the timer: pending reads are stored at PLAYER_LOGOUT.
+    queued = nil
+    FCCDB.characters[key].recipes = nil
+    event("TRADE_SKILL_SHOW")
+    event("PLAYER_LOGOUT")
+    assert(FCCDB.characters[key].recipes.trade, "pending recipe read stored at logout")
+    event("PLAYER_LOGIN")
     C_Timer = savedTimer
 end
 local toc = assert(io.open(ADDON_PATH .. ".toc"))

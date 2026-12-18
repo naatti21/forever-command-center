@@ -421,6 +421,13 @@ frame:SetScript("OnEvent",function(_,event,arg)
             local previous = identity and FCCDB.characters[identity.key]
             if type(previous)=="table" then
                 previous.legacy = mergedLegacy(previous)
+                -- Bank and recipe reads taken while their windows were open must not wait for a timer
+                -- that never runs after logout or /reload. Store them without reading the game again.
+                if bankCapture then previous.bank = bankCapture end
+                if ns and ns.mergeRecipes then
+                    for _, capture in pairs(recipeReads) do previous.recipes = ns.mergeRecipes(previous.recipes, capture) end
+                end
+                recipeReads = {}
                 -- At logout, some APIs have already cleared gear and measured XP.
                 local level = numeric(value(UnitLevel, "player"))
                 -- A new level cannot be combined with the previous level's XP pool.
