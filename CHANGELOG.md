@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Legacy trees now show a framed symbol and rank for every perk. Gold marks a full perk, a green glow shows where you can spend a point, and grey marks locked perks. Select a perk to check its requirements.
+
 ## 0.15.1 Every addon page one click away: no More menu — pending review
 
 - The addon window has no "More" menu any more. Its tabs are Briefing, Gear, Talents, Legacy and Professions, so talents and professions open with one click.

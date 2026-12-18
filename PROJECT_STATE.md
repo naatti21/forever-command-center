@@ -1,6 +1,6 @@
 # PROJECT_STATE: Forever Command Center
 
-Updated: 2026-12-18 · Version on `main`: 0.14.0 (0.15.0 in review: talent plan delivery + window marks) · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+Updated: 2026-12-18 · Version on `main`: 0.15.1 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
 
 ## What it is
 
@@ -30,6 +30,8 @@ Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + up
 
 ## Known issues and open checks
 
+- Legacy trees (#25) use a 56 px atlas of original FCC symbols. All 21 spell IDs and game icon filenames are sourced in DATA_PROVENANCE.md. Verify filenames in the live client. The private sprite builder accepts authorised game images, which must stay out of git.
+
 - Not verified in the real game client: the 0.15.0 talent window marks and panel (check `talentWindow` in his SavedVariables or the Talents page "Game check" after he opens the window once), talent highlight on non-Druids, class-neutral addon (minimap icon, tooltip points), Legacy dungeon detection and 20 dungeon level ranges (Classic values), whether ReloadUI from a timer (AFK auto-sync) is allowed.
 - `tests/connected_browser.cjs` fails (Level 60 heading timeout) and is not in CI.
 - 0.12.3 (PR #22) merged without a game test (Teemu 2026-12-18: he is levelling, checks happen in normal play). PR #2 is stale.
@@ -56,4 +58,4 @@ Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + up
 
 ## Next
 
-Survey ideas Teemu asked for (2026-12-18), one PR each: Legacy trees in game style with real icons (Codex issue #25); healer stat weights; Bear re-optimisation (issue #20); move old root audit docs to docs/history. On Teemu's next PC visit check what is installed there.
+Survey ideas Teemu asked for (2026-12-18), one PR each: healer stat weights; Bear re-optimisation (issue #20); move old root audit docs to docs/history. On Teemu's next PC visit check what is installed there.
