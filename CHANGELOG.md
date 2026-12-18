@@ -1,9 +1,10 @@
 # Changelog
 
-## 0.13.0 Play next: which alt to log in now — 2026-12-18
+## 0.13.0 Play next and every character's Legacy at a glance — 2026-12-18
 
 - Roster opens with "Play next": up to three characters worth playing now and why. A full rested pool (more rest is wasted) comes first, then rested at 50% or more with the time until full, Legacy dungeons that fit the character's level, profession training and Legacy profession milestones within 10 points.
 - The rested estimate uses each character's own Legacy Well Rested rank (another character's rank no longer counts) and says which rank it counts (+4% rest rate and cap per rank), or that the rank has not been seen yet. A character resting outside an inn or city gets a hint to log out there.
+- Legacy page: a Characters section shows each character's own Legacy points (spent / budget, free to spend), the perks chosen and, while levelling, the suggested next point: Well Rested first (rested builds faster, higher cap), then Thrill of Adventure and Talented. Tap a name to see that character's trees. Play next also names free Legacy points and the suggested perk.
 
 ## 0.12.3 Character-specific comparisons and reliable sync — 2026-12-18
 

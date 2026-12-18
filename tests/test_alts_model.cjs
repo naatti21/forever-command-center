@@ -80,3 +80,10 @@ console.log("Alts model passed: next step, plan status, coverage, summary, gold 
     assert.equal(b[0].reasons[0].text, "Rested pool full · more rest is wasted · Well Rested rank not seen yet");
     console.log("Alts rotation passed: rested, Well Rested, Legacy dungeons and professions.");
 }
+{
+    const x = m.rotation([{name:"P", level:30}], {legacyFree: () => 2});
+    assert.equal(x[0].score, 20); assert.equal(x[0].reasons[0].text, "2 free Legacy points to spend");
+    assert.deepEqual(m.rotation([{name:"Q", level:30}], {legacyFree: () => 0}), []);
+}
+assert.equal(m.rotation([{name:"S", level:30}], {legacyFree: () => 1, legacySuggest: () => "Well Rested"})[0].reasons[0].text,
+    "1 free Legacy point to spend · suggested: Well Rested");

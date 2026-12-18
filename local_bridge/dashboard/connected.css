@@ -373,6 +373,14 @@ button:disabled{opacity:.55;cursor:default}
 .play-rested { color:var(--rest); }
 .play-legacy { color:var(--gold); }
 .play-tip { color:var(--muted); font-size:.84rem; }
+.legacy-people { margin:1rem 0; }
+.legacy-people h3 { margin:0 0 .5rem; }
+.legacy-people-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(13rem,1fr)); gap:.5rem; }
+.legacy-person { display:grid; gap:.15rem; align-content:start; border:1px solid var(--border); border-radius:8px; background:var(--raised); padding:.55rem .7rem; }
+.legacy-person.active { border-color:var(--gold); }
+.legacy-person p { margin:.2rem 0 0; }
+.legacy-free { color:var(--gold); }
+.legacy-suggest { color:var(--rest); }
 .alt-sort { display:inline-grid; gap:.2rem; margin-bottom:.6rem; }
 .alt-table { width:100%; border-collapse:collapse; font-size:.93rem; }
 .alt-table th { text-align:left; color:var(--muted); font-weight:600; padding:.35rem .5rem; border-bottom:1px solid var(--border); }

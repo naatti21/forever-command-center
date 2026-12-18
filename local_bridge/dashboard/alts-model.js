@@ -108,7 +108,7 @@ const altsModel = (() => {
         if (h < 36) return `${Math.round(h)} h`;
         return `${Math.round(h / 24)} days`;
     }
-    function rotation(rows, {rest = () => ({reason:"unknown"}), dungeons = () => []} = {}) {
+    function rotation(rows, {rest = () => ({reason:"unknown"}), dungeons = () => [], legacyFree = () => null, legacySuggest = () => null} = {}) {
         const out = [];
         for (const row of rows) {
             if (!row || typeof row.name !== "string") continue;
@@ -133,6 +133,11 @@ const altsModel = (() => {
             }
             const runs = [...new Set(dungeons(row) ?? [])];
             for (const name of runs.slice(0, 2)) { score += 40; reasons.push({kind:"legacy", text:`Legacy: ${name} fits your level`}); }
+            const free = legacyFree(row);
+            if (Number.isInteger(free) && free > 0) {
+                const pick = legacySuggest(row);
+                score += 20; reasons.push({kind:"legacy", text:`${free} free Legacy point${free === 1 ? "" : "s"} to spend` + (pick ? ` · suggested: ${pick}` : "")});
+            }
             for (const p of professions(row).list) {
                 const step = nextStep(p);
                 if (step.kind === "train") { score += 15; reasons.push({kind:"profession", text:`${p.name}: ${step.text}`}); }
