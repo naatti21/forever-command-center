@@ -469,6 +469,103 @@ do
     assert(not login({hardcore=true,capturedAt=4,allocations={}}).challenges)
     assert(not login({capturedAt=5,challenges={}}).allocations)
 end
+-- Bags, bank and recipes: kept when the game does not answer; bank read only while its window is open.
+do
+    local bagsNow, bankReads = {items={{id=1, count=2}}, capturedAt=1}, 0
+    local api = {
+        observeLegacy=function() end, itemID=function() end, itemVariants=function() end,
+        readTalents=function() return {}, "ok" end,
+        readBags=function() return bagsNow end,
+        readBank=function() bankReads = bankReads + 1; return {items={{id=9, count=1}}} end,
+        readRecipes=function(which) return {profession=which, recipes={}} end,
+        mergeRecipes=function(old, new) local m = {} for k, v in pairs(old or {}) do m[k] = v end
+            if new then m[new.profession] = new end return next(m) and m or nil end,
+    }
+    local savedTimer = C_Timer
+    C_Timer = nil
+    assert(loadfile(ADDON_PATH .. ".lua"))(ADDON, api)
+    event("ADDON_LOADED", ADDON)
+    event("PLAYER_LOGIN")
+    local key = characterKey("Sync", "Tester")
+    assert(FCCDB.characters[key].bags.items[1].id == 1 and FCCDB.characters[key].bank == nil and bankReads == 0)
+    bagsNow = nil
+    event("BAG_UPDATE_DELAYED")
+    assert(FCCDB.characters[key].bags.items[1].id == 1, "previous bags kept")
+    event("BANKFRAME_OPENED")
+    assert(bankReads >= 1 and FCCDB.characters[key].bank.items[1].id == 9)
+    -- A change while the bank is open is read at once, so closing right after keeps it.
+    api.readBank = function() bankReads = bankReads + 1; return {items={{id=10, count=1}}} end
+    event("PLAYERBANKSLOTS_CHANGED")
+    event("BANKFRAME_CLOSED")
+    assert(FCCDB.characters[key].bank.items[1].id == 10)
+    local reads = bankReads
+    event("PLAYERBANKSLOTS_CHANGED")
+    event("BAG_UPDATE_DELAYED")
+    assert(bankReads == reads and FCCDB.characters[key].bank.items[1].id == 10, "closed bank keeps capture")
+    event("CRAFT_SHOW")
+    assert(FCCDB.characters[key].recipes.craft)
+    event("CRAFT_CLOSE")
+    event("TRADE_SKILL_SHOW")
+    assert(FCCDB.characters[key].recipes.trade and FCCDB.characters[key].recipes.craft, "both professions kept")
+    event("TRADE_SKILL_CLOSE")
+    -- With a timer, a window closed before the delayed save still keeps the read taken while open.
+    local queued
+    C_Timer = {After=function(_, callback) queued = callback end}
+    FCCDB.characters[key].recipes = nil
+    event("CRAFT_SHOW")
+    event("CRAFT_CLOSE")
+    assert(queued and not FCCDB.characters[key].recipes)
+    queued()
+    assert(FCCDB.characters[key].recipes.craft, "recipe read survives closing before the save")
+    -- Two reads of one profession before the save are merged (a filtered second view keeps the first).
+    local reads = 0
+    api.readRecipes = function(which)
+        reads = reads + 1
+        return {profession=which, recipes=reads == 1 and {{name="A"}, {name="B"}} or {{name="A"}}}
+    end
+    api.mergeRecipes = function(old, new)
+        local m = {}
+        for k, v in pairs(old or {}) do m[k] = v end
+        if new then
+            local list, seen = {}, {}
+            for _, r in ipairs(m[new.profession] and m[new.profession].recipes or {}) do list[#list+1] = r; seen[r.name] = true end
+            for _, r in ipairs(new.recipes) do if not seen[r.name] then list[#list+1] = r end end
+            m[new.profession] = {recipes=list}
+        end
+        return next(m) and m or nil
+    end
+    queued = nil
+    FCCDB.characters[key].recipes = nil
+    event("TRADE_SKILL_SHOW")
+    event("TRADE_SKILL_LIST_UPDATE")
+    event("TRADE_SKILL_CLOSE")
+    queued()
+    assert(#FCCDB.characters[key].recipes.trade.recipes == 2, "pending reads merged")
+    -- Bags captured with the bank: a transfer right before logout is stored on both sides.
+    bagsNow = {items={{id=10, count=5}}}
+    event("BANKFRAME_OPENED")
+    bagsNow = nil
+    event("BANKFRAME_CLOSED")
+    -- /reload or logout before the timer: pending reads are stored at PLAYER_LOGOUT.
+    queued = nil
+    FCCDB.characters[key].recipes = nil
+    event("TRADE_SKILL_SHOW")
+    event("PLAYER_LOGOUT")
+    assert(FCCDB.characters[key].recipes.trade, "pending recipe read stored at logout")
+    assert(FCCDB.characters[key].bags.items[1].id == 10 and FCCDB.characters[key].bags.items[1].count == 5, "bags stored with the bank")
+    event("PLAYER_LOGIN")
+    -- A primary profession the game says is no longer learned loses its recipes; secondary skills stay.
+    C_Timer = nil
+    local profFns = {GetProfessions, GetProfessionInfo}
+    GetProfessions = function() return 1, 2 end
+    GetProfessionInfo = function(slot) if slot == 1 then return "Skinning", 1, 90, 150, 0, 0, 393 end return "Leatherworking", 1, 75, 150, 0, 0, 165 end
+    FCCDB.characters[key].recipes = {Tailoring={recipes={}}, Leatherworking={recipes={}}, Cooking={recipes={}}}
+    event("BAG_UPDATE_DELAYED")
+    GetProfessions, GetProfessionInfo = profFns[1], profFns[2]
+    local kept = FCCDB.characters[key].recipes
+    assert(not kept.Tailoring and kept.Leatherworking and kept.Cooking, "unlearned primary profession dropped")
+    C_Timer = savedTimer
+end
 local toc = assert(io.open(ADDON_PATH .. ".toc"))
 local metadata = toc:read("*a")
 toc:close()

@@ -60,3 +60,31 @@ assert.deepEqual(model.openDungeons(rows, catalog).map(d=>d.name), ["Shadowfang 
     "missing criteria only, any challenge, aliases and typographic apostrophes");
 assert.equal(model.dungeonCatalog(dungeons,{[model.dungeonKey("Shadowfang Keep")]:{low:18,high:22}}).find({name:"Shadowfang Keep"}).low, 18);
 console.log("Legacy model passed: tree gates and prerequisites, unknown nodes, challenge progress, dungeon matching.");
+
+// Account overview: each character's own points; free points first, unknown allocations last.
+{
+    const rows = [
+        {name:"Spent", level:30, legacy:{pointBudget:2, allocations:[{tree:"Adventure", rank:2, spellID:1225478, name:"Well Rested"}], hardcore:false}},
+        {name:"Unseen", level:40, legacy:{capturedAt:5}},
+        {name:"Free", level:20, legacy:{pointBudget:3, allocations:[], hardcore:false, allocationCapturedAt:9}},
+    ];
+    const list = model.characters(tree, rows);
+    assert.deepEqual(list.map(x => x.row.name), ["Free", "Spent", "Unseen"]);
+    assert.equal(list[0].free, 3); assert.equal(list[0].observedAt, 9); assert.equal(list[0].ruleset, "Normal");
+    assert.deepEqual(list[1].perks, [{key:"well_rested", rank:2, name:"Well Rested"}]);
+    assert.equal(list[1].free, 0);
+    assert.equal(list[2].observed, false); assert.equal(list[2].spent, null); assert.equal(list[2].ruleset, null);
+    console.log("Legacy characters overview passed.");
+}
+{
+    // Levelling suggestion: Well Rested until 5, then the next unlocked levelling perk; none at 60 or unobserved.
+    const at = (level, allocations, budget) => model.characters(tree, [{name:"X", level, legacy:{pointBudget:budget, allocations}}])[0].next;
+    assert.deepEqual(at(20, [], 1), {key:"well_rested", name:"Well Rested", rank:1, maxRank:5});
+    assert.equal(at(20, [{tree:"Adventure", rank:2, spellID:1225478, name:"Well Rested"}], 2).rank, 3);
+    assert.equal(at(20, [{tree:"Adventure", rank:5, spellID:1225478, name:"Well Rested"}], 6).key, "thrill_of_adventure");
+    assert.equal(at(60, [], 1), null);
+    assert.equal(at(20, undefined, 1), null);
+    // A perk missing from the catalog is still listed as chosen.
+    const odd = model.characters(tree, [{name:"Y", level:20, legacy:{pointBudget:5, allocations:[{tree:"Adventure", nodeID:999, rank:5, name:"Brand New Perk"}]}}])[0];
+    assert.deepEqual(odd.perks, [{key:null, rank:5, name:"Brand New Perk"}]);
+}

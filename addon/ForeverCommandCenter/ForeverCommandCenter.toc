@@ -13,5 +13,6 @@ GearNames.lua
 TalentTrees.lua
 AppPlans.lua
 TalentPlan.lua
+Inventory.lua
 ResearchUI.lua
 ForeverCommandCenter.lua

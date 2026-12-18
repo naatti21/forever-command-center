@@ -7,7 +7,19 @@
 - The addon records what it saw when the talent window was open (talents found, marks drawn, any error), and the Talents page shows it as "Game check", so you can see whether the marks work without reporting back.
 - Talents are found even if a game update renumbers them (by spell id, then by name), and a client difference hides the marks quietly instead of raising a Lua error.
 
-## 0.12.3 Character-specific comparisons and reliable sync — pending review
+## 0.14.0 Skill-ups and every bag and bank on the Professions page — 2026-12-18
+
+- Professions opens with **Skill-ups**: for each character and profession, the recipes that still give skill (orange always, yellow usually) and how many you can make now. They come from the last time that profession window was open in game, and the age is shown.
+- **Bags and bank across characters**: search any item ("leather", "ore") and see the total and who holds how many, in bags or bank. Bags save with every Sync; the bank after you open it once in game.
+- Addon: reads bags, the bank (only while its window is open) and the open profession window, at most every 2 seconds. A read the game does not answer keeps the previous capture.
+
+## 0.13.0 Play next and every character's Legacy at a glance — 2026-12-18
+
+- Roster opens with "Play next": up to three characters worth playing now and why. A full rested pool (more rest is wasted) comes first, then rested at 50% or more with the time until full, Legacy dungeons that fit the character's level, profession training and Legacy profession milestones within 10 points.
+- The rested estimate uses each character's own Legacy Well Rested rank (another character's rank no longer counts) and says which rank it counts (+4% rest rate and cap per rank), or that the rank has not been seen yet. A character resting outside an inn or city gets a hint to log out there.
+- Legacy page: a Characters section shows each character's own Legacy points (spent / budget, free to spend), the perks chosen and, while levelling, the suggested next point: Well Rested first (rested builds faster, higher cap), then Thrill of Adventure and Talented. Tap a name to see that character's trees. Play next also names free Legacy points and the suggested perk.
+
+## 0.12.3 Character-specific comparisons and reliable sync — 2026-12-18
 
 - Opening a simulation leaves gear ratings alone. Apply weights on the PC for the matching level 60 character and spec. Earlier weights without a character and level stay saved but inactive. A rejected save keeps the previous scale. Leveling characters can inspect stats and sources without endgame scores.
 - On a phone, see characters, observation ages and rested estimates first. Tap Equipment for the slot grid. Use Sync in the addon to save game data, and More → Import from app to paste an approved build.

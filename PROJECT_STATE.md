@@ -1,6 +1,6 @@
 # PROJECT_STATE: Forever Command Center
 
-Updated: 2026-12-18 · Version on `main`: 0.12.3 (0.15.0 in review: talent plan delivery + window marks) · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+Updated: 2026-12-18 · Version on `main`: 0.14.0 (0.15.0 in review: talent plan delivery + window marks) · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
 
 ## What it is
 
@@ -22,23 +22,23 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 - Talent plan delivery (0.15.0): plans saved on the Talents page live in profiles (`talentPlans[CLASS]`); `local_bridge/game_plans.py` rewrites the addon's `AppPlans.lua` (data only, ASCII with decimal escapes) every 5 s when they change; the addon loads the newest plan for its character key at login/Sync (`ns.applyAppPlan`). The addon writes what the talent window showed to `FCCDB.talentWindow[key]`; `snapshot.py` attaches it to the character as `talentWindow` and the Talents page shows it as "Game check".
 - Legacy rules: `research/legacy-tree.json` (must match `legacy_optimizer.PERKS`), `dashboard/legacy-model.js`. Alts: `dashboard/alts-model.js`.
 - Sim-watch: nightly `.github/workflows/sim-watch.yml` compares the newest wowsimcli to `research/sim-watch/baseline.json`.
-- Root docs other than `AGENTS.md`, `CLAUDE.md`, `SECURITY.md`, `CHANGELOG.md`, `README.md`, `MOBILE_SETUP.md`, `ADDON_USER_GUIDE.md` are early-December audits and plans; treat them as history, not current state.
+- Early-December audits and plans live in `docs/history/` (history, not current state). Root keeps the agent rules, `CHANGELOG.md`, user guides (`README.md`, `MOBILE_SETUP.md`, `ADDON_USER_GUIDE.md`) and the living references `DATA_CONTRACT.md`, `SYNC_PROTOCOL.md`, `DATA_PROVENANCE.md`, `DESIGN_SYSTEM.md`.
 
 ## Done (main)
 
-Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + upgrades, Dungeons by boss, Research, Patch Intelligence, Agent Exchange, Settings (0.6–0.11 redesign); all-class simulation and stat weights; Talents page for 9 classes + in-game next-talent highlight; Legacy planner; Roster + Professions tracker; class-neutral addon (0.12.0); auto-update; sync hints and phone retry fixes (0.12.1–0.12.2).
+Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + upgrades, Dungeons by boss, Research, Patch Intelligence, Agent Exchange, Settings (0.6–0.11 redesign); all-class simulation and stat weights; Talents page for 9 classes + in-game next-talent highlight; Legacy planner; Roster + Professions tracker; class-neutral addon (0.12.0); auto-update; sync hints and phone retry fixes (0.12.1–0.12.2); Codex 0.12.3: stat weights scoped to a level 60 character + spec (old unscoped weights stay saved but inactive), last good sync kept, compact phone Briefing; 0.13.0 Roster "Play next" (`altsModel.rotation`: full rested pool, rested ≥ 50 %, Legacy dungeons in level range, profession training, free Legacy points); Legacy page Characters section (`legacyModel.characters`: per-character points, chosen perks, levelling suggestion Well Rested → Thrill → Talented). Rested is what matters most to Teemu while levelling. 0.14.0: addon `Inventory.lua` captures bags, bank (only while open) and the open trade skill/craft window (classic TradeSkill/Craft API, C_TradeSkillUI fallback) into `bags`, `bank`, `recipes`; bridge drops a malformed capture instead of the character; Professions page shows Skill-ups and a materials finder (`altsModel.skillUps`, `altsModel.materials`). Not verified in game which recipe API Forever answers.
 
 ## Known issues and open checks
 
 - Not verified in the real game client: the 0.15.0 talent window marks and panel (check `talentWindow` in his SavedVariables or the Talents page "Game check" after he opens the window once), talent highlight on non-Druids, class-neutral addon (minimap icon, tooltip points), Legacy dungeon detection and 20 dungeon level ranges (Classic values), whether ReloadUI from a timer (AFK auto-sync) is allowed.
 - `tests/connected_browser.cjs` fails (Level 60 heading timeout) and is not in CI.
-- Open PR #22 (Codex 0.12.3 polish: sim weights bound to character, sync data kept), draft, `needs-game-test`; awaits Claude's review. PR #2 is stale.
+- 0.12.3 (PR #22) merged without a game test (Teemu 2026-12-18: he is levelling, checks happen in normal play). PR #2 is stale.
 
 ## Technical findings
 
 - The cloud container cannot run the downloaded wowsimcli, but can build it from source (wowsims/forever, protoc, `go build -tags with_db ./cmd/wowsimcli`). CI uses `tests/fixtures/fake_wowsimcli.py`.
 - Forever's talent window is Blizzard `PlayerSpellsFrame.TalentsFrame`; game spellIDs match WoWSims trees.
-- Rested XP: missing value = 0; rested does not grow logged out outside a rest area on Forever.
+- Rested XP: missing value = 0; rested does not grow logged out outside a rest area on Forever. Well Rested (+4 % rate and cap per rank) differs per character (Teemu has rank 2 on some), so only the character's own observed rank counts (0.13.0); Permanence only lengthens camp rest, irrelevant offline.
 - WoW's font lacks →, −, ✓; addon Lua may contain only Latin-1 + cp1252 (`tests/test_addon_glyphs.py`).
 - Phone "Offline" usually means the bridge is not running on the PC (Windows Startup shortcut "FCC bridge.lnk" fixes autostart) or Tailscale args are missing (403).
 
@@ -55,4 +55,4 @@ Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + up
 
 ## Next
 
-Review/merge PR #22 after Teemu's game test; Teemu's in-game checks above; further all-class polish as he reports.
+Survey ideas Teemu asked for (2026-12-18), one PR each: Legacy trees in game style with real icons (Codex issue #25); healer stat weights; Bear re-optimisation (issue #20); move old root audit docs to docs/history. On Teemu's next PC visit check what is installed there.

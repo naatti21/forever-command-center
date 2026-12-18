@@ -12,4 +12,4 @@
 | Working Overtime ja Bountiful Harvest | Laskuri käyttää rajattuja yritys-, materiaali- ja saatavuusarvioita. Profession-korteissa näkyy havaittu skill cap. | Todelliset materiaalikustannukset ja hyöty eivät ilmene pelkästä perk-rankista. |
 | Challenge-milestonet | Dungeon-havainto tulee vain vahvistetusti puuttuvasta kriteeristä suositellulla levelillä. | Suosituslevel, todellinen sisäänpääsy ja ryhmän saatavuus ovat eri tietoja. |
 
-Auditointi luotti asennettuun API-lukijaan ja käytössä oleviin Bridge-tallenteisiin. Tässä vaiheessa ei verrattu pelissä auki olevaa `Y → Legacy Challenges` -paneelia. Testaa seuraavassa live-passissa sama kriteeri, tuore import ja toisen hahmon ostetut rankit. [Native API -toteutus ja live-tarkistus](docs/LEGACY_TRACKER.md)
+Auditointi luotti asennettuun API-lukijaan ja käytössä oleviin Bridge-tallenteisiin. Tässä vaiheessa ei verrattu pelissä auki olevaa `Y → Legacy Challenges` -paneelia. Testaa seuraavassa live-passissa sama kriteeri, tuore import ja toisen hahmon ostetut rankit. [Native API -toteutus ja live-tarkistus](../LEGACY_TRACKER.md)

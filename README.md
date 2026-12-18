@@ -13,7 +13,7 @@ Use the same browser origin to retain existing goals. Agent Exchange includes ba
 
 ## Research and verification
 
-Missions 001–006 remain pinned through the Research Pack manifest. The same compact pack is generated for browser and addon use. Raw simulations stay on the research branch. See [Engineering audit](ENGINEERING_AUDIT.md), [Design system](DESIGN_SYSTEM.md), [Validation](V03_VALIDATION.md), and [Supported integration and rollback](V03_INTEGRATION.md).
+Missions 001–006 remain pinned through the Research Pack manifest. The same compact pack is generated for browser and addon use. Raw simulations stay on the research branch. See [Engineering audit](docs/history/ENGINEERING_AUDIT.md), [Design system](DESIGN_SYSTEM.md), [Validation](docs/history/V03_VALIDATION.md), and [Supported integration and rollback](docs/history/V03_INTEGRATION.md).
 
 ## FCC Anywhere 0.4
 

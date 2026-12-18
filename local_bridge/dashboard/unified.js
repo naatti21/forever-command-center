@@ -151,6 +151,27 @@ function professionChips(parent,row) {
         if(step.kind==="train") element(chip,"em","Train");
     }
 }
+// "Play next": up to three characters worth logging in now, each with its reasons.
+function playNext(parent,now) {
+    const options=briefingModel.dungeonOptions(snapshots,briefingProfile,opportunity,briefEvidence);
+    const dungeons=row=>options.filter(option=>option.character.id===row.id).map(option=>option.title);
+    const legacy=new Map(legacyModel.characters(workingAssets.get("legacyTree"),snapshots).map(p=>[p.row.id,p]));
+    const list=altsModel.rotation(snapshots,{rest:row=>briefRest(row,now),dungeons,legacyFree:row=>legacy.get(row.id)?.free,
+        legacySuggest:row=>legacy.get(row.id)?.next?.name,milestoneOpen:(row,name,skill)=>craftingMilestoneOpen(row,name,skill)}).slice(0,3);
+    const box=element(parent,"section","","play-next");
+    element(box,"h3","Play next");
+    if(!list.length) { element(box,"p","Nothing urgent: no full rested pool, Legacy dungeon or profession training waiting.","muted"); return; }
+    const cards=element(box,"div","","play-next-cards");
+    for(const {row,reasons} of list) {
+        const card=element(cards,"article","","play-next-card");
+        const name=element(card,"button","","alt-name");
+        element(name,"span",row.name,"class-"+String(row.classFile??"").toLowerCase());
+        name.type="button"; name.title="Open "+row.name+"'s briefing"; name.onclick=()=>openBriefing(row);
+        element(card,"small",["Level "+row.level,row.className??altsModel.CLASS_NAMES[row.classFile]].filter(Boolean).join(" · "),"muted");
+        const ul=element(card,"ul");
+        for(const r of reasons) element(ul,"li",r.text,"play-"+r.kind);
+    }
+}
 function rosterPage() {
     const now=Date.now()/1000, sum=altsModel.summary(snapshots), cover=altsModel.coverage(snapshots);
     const tiles=element(view,"div","","legacy-tiles alt-tiles");
@@ -158,6 +179,7 @@ function rosterPage() {
     tile("Classes",`${sum.classes} / 9`,sum.missingClasses.length?"Missing: "+sum.missingClasses.join(", "):"Every class has a character");
     tile("Gold",sum.gold==null?"Unknown":altsModel.gold(sum.gold),`${sum.characters} character${sum.characters===1?"":"s"}`);
     tile("Professions",`${cover.covered} / 9`,cover.missing.length?"Missing: "+cover.missing.join(", "):"All primary professions covered");
+    playNext(view,now);
 
     const mode=select(view,"Sort roster",[["rested","Estimated rested fullness"],["level","Level"],["recent","Last observed"],["profession","Profession skill"]],v=>{ui.rosterSort=v;persistUI();render();});
     mode.value=ui.rosterSort??"recent";
@@ -659,8 +681,55 @@ function dungeonPage(target) {
         if (ups) element(foot, "span", `↑ ${ups} upgrade${ups === 1 ? "" : "s"}`, "chip evidence-confirmed_sim");
     }
 }
+// Recipes that still give skill, from the last time each profession window was open in game.
+function professionSkillUps(parent) {
+    const list=altsModel.skillUps(snapshots), box=element(parent,"article","","alt-skillups");
+    element(box,"h3","Skill-ups");
+    if(!list.length) { element(box,"p","Open a profession window in game, then Sync: the recipes that still give skill appear here.","muted"); return; }
+    const grid=element(box,"div","","alt-skillup-grid");
+    for(const p of list) {
+        const card=element(grid,"div","","alt-skillup");
+        const head=element(card,"div");
+        element(head,"span",p.row.firstName??p.row.name,"class-"+String(p.row.classFile??"").toLowerCase());
+        head.append(" · "+p.profession+(Number.isInteger(p.rank)?` ${p.rank}/${p.maxRank??"?"}`:""));
+        if(!p.optimal.length&&!p.medium.length) element(card,"small",`No orange or yellow recipes among ${p.known} known. Train or learn new recipes.`,"muted");
+        const ul=element(card,"ul");
+        for(const r of p.optimal) element(ul,"li",r.name+(r.available?` · can make ${r.available}`:""),"skill-optimal");
+        for(const r of p.medium) element(ul,"li",r.name+(r.available?` · can make ${r.available}`:""),"skill-medium");
+        if(p.more) element(card,"small",`+${p.more} more`,"muted");
+        element(card,"small","Seen "+altsModel.ago(p.capturedAt,Date.now()/1000)+" · orange always gives skill, yellow usually","muted");
+    }
+}
+// Every item in every character's bags and bank: who has the leather, ore or herbs.
+function materialsFinder(parent) {
+    const box=element(parent,"article","","alt-materials");
+    element(box,"h3","Bags and bank across characters");
+    const seen=snapshots.filter(row=>row.bags||row.bank);
+    if(!seen.length) { element(box,"p","Bags appear after the next Sync in game; the bank after you open it once.","muted"); return; }
+    const label=element(box,"label","Find an item");
+    const input=element(label,"input"); input.type="search"; input.placeholder="Leather, ore, herb…"; input.value=ui.materialQuery??"";
+    const out=element(box,"div","","alt-material-list");
+    const name=e=>e.name??itemTitle(e.id);
+    const draw=()=>{
+        out.replaceChildren();
+        const rows=altsModel.materials(snapshots,input.value).slice(0,40);
+        if(!rows.length) { element(out,"p","No match in the saved bags and banks.","muted"); return; }
+        for(const e of rows) {
+            const line=element(out,"div","","alt-material");
+            element(line,"b",name(e)); element(line,"strong","× "+e.total);
+            element(line,"small",e.holders.map(h=>(h.row.firstName??h.row.name)+" "+[h.bags?h.bags+" bags":"",h.bank?h.bank+" bank":""].filter(Boolean).join(", ")).join(" · "),"muted");
+        }
+    };
+    input.oninput=()=>{ui.materialQuery=input.value;persistUI();draw();};
+    draw();
+    element(box,"small",seen.map(row=>(row.firstName??row.name)+": bags "+altsModel.ago(row.bags?.capturedAt,Date.now()/1000)+
+        ", bank "+(row.bank?altsModel.ago(row.bank.capturedAt,Date.now()/1000):"not opened yet")).join(" · "),"fine-print");
+}
 function professionPage() {
     const cover=altsModel.coverage(snapshots), classes=altsModel.byClass(snapshots);
+    // What to craft for skill and where the materials are come first: that is what you need while levelling a profession.
+    professionSkillUps(view);
+    materialsFinder(view);
     // Account coverage: every primary profession, who has it and what to do next.
     const box=element(view,"article","","alt-coverage");
     element(box,"h3",`Account coverage · ${cover.covered} / 9 primary professions`);
@@ -1163,6 +1232,30 @@ function legacyPage() {
         }
     }
     element(next,"p","Only criteria the game reports as missing are suggested. Levels are each character's last save; check entry and group access in game.","fine-print");
+
+    // Every character's own Legacy points: who has points to spend and which levelling perks each has.
+    const people=legacyModel.characters(treeCatalog,snapshots);
+    if(people.length) {
+        const box=element(page,"section","","legacy-people");
+        element(box,"h3","Characters");
+        const list=element(box,"div","","legacy-people-list");
+        for(const p of people) {
+            const card=element(list,"article","","legacy-person"+(p.row.id===selected?.id?" active":""));
+            const name=element(card,"button","","alt-name");
+            element(name,"span",p.row.name,"class-"+String(p.row.classFile??"").toLowerCase());
+            name.type="button"; name.title="Show "+p.row.name+"'s Legacy trees";
+            name.onclick=()=>{picker.value=identity(p.row);chooseCharacter();};
+            element(card,"small",["Level "+p.row.level,p.ruleset].filter(Boolean).join(" · "),"muted");
+            const points=!p.observed?"Points not observed · open the Legacy tree in game, then Sync"
+                :p.budget==null?`${p.spent} spent`:`${p.spent} / ${p.budget} spent`;
+            element(card,"p",points,p.observed?"":"muted");
+            if(p.free>0) element(card,"strong",`${p.free} free to spend`,"legacy-free");
+            if(p.perks.length) element(card,"small","Chosen: "+p.perks.map(k=>`${k.name} ${k.rank}`).join(" · "));
+            else if(p.observed) element(card,"small","No perks chosen yet","muted");
+            if(p.next) element(card,"small",`${p.free>0?"Suggested now":"Next point"}: ${p.next.name} ${p.next.rank}/${p.next.maxRank}`+
+                (p.next.key==="well_rested"?" · rested builds faster, higher cap":""),"legacy-suggest");
+        }
+    }
 
     // The three Legacy trees.
     const trees=element(page,"section","","legacy-trees");

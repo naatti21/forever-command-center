@@ -1,6 +1,6 @@
 # SECURITY.md: review rules
 
-The full design review is in `SECURITY_REVIEW.md`. Reviewers: flag any of these as P1.
+The full design review is in `docs/history/SECURITY_REVIEW.md`. Reviewers: flag any of these as P1.
 
 - **Loopback only.** The bridge listens on `127.0.0.1`. Do not bind other interfaces or add CORS allowances. Remote use goes only through the documented Tailscale Serve setup with an exact `.ts.net` host and one authorized login.
 - **Writes are guarded.** Write endpoints require the exact Origin, the same-origin custom header, JSON and a bounded explicit length. Any new endpoint must keep these checks and have a test for cross-origin, oversized and anonymous requests.
