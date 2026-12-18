@@ -100,7 +100,52 @@ const altsModel = (() => {
         return `${Math.round(s / 86400)} days ago`;
     }
 
-    return {CLASSES, CLASS_NAMES, CRAFTING, GATHERING, PRIMARY, professions, nextStep, planNames, planStatus, coverage, byClass, summary, gold, ago};
+    // "Play next": which characters are worth logging in now, with the reasons in plain words.
+    // rest(row) is the rested estimate ({fullness, growing, hours, resting} or {reason}),
+    // dungeons(row) the Legacy dungeons that row can finish now (names). Higher score first.
+    function hoursText(h) {
+        if (h < 1) return "under an hour";
+        if (h < 36) return `${Math.round(h)} h`;
+        return `${Math.round(h / 24)} days`;
+    }
+    function rotation(rows, {rest = () => ({reason:"unknown"}), dungeons = () => []} = {}) {
+        const out = [];
+        for (const row of rows) {
+            if (!row || typeof row.name !== "string") continue;
+            const reasons = [];
+            let score = 0;
+            const r = row.level < 60 ? rest(row) : null;
+            if (r && !r.reason && Number.isFinite(r.fullness)) {
+                const pct = Math.floor(r.fullness * 100);
+                if (r.fullness >= 0.99) { score += 100; reasons.push({kind:"rested", text:"Rested pool full · more rest is wasted"}); }
+                else if (r.fullness >= 0.5) {
+                    score += Math.round(60 * r.fullness);
+                    reasons.push({kind:"rested", text:`${r.assumed ? "≥ " : ""}${pct}% rested` +
+                        (r.growing && Number.isFinite(r.hours) ? ` · full in ${hoursText(r.hours)}` : "")});
+                }
+                // Well Rested (Legacy Adventure tree) raises the rest rate and cap by 4% per rank.
+                if (reasons.length && Number.isInteger(r.wellRested) && r.wellRested > 0)
+                    reasons[reasons.length - 1].text += ` · Well Rested ${r.wellRested}/5 included`;
+                else if (reasons.length && r.rankAssumed)
+                    reasons[reasons.length - 1].text += " · Well Rested rank not seen yet";
+                if (r.resting === false && r.fullness < 0.99)
+                    reasons.push({kind:"tip", text:"Not in a rest area · log out in an inn or city to keep resting"});
+            }
+            const runs = [...new Set(dungeons(row) ?? [])];
+            for (const name of runs.slice(0, 2)) { score += 40; reasons.push({kind:"legacy", text:`Legacy: ${name} fits your level`}); }
+            for (const p of professions(row).list) {
+                const step = nextStep(p);
+                if (step.kind === "train") { score += 15; reasons.push({kind:"profession", text:`${p.name}: ${step.text}`}); }
+                else if (step.kind === "milestone" && step.skill - p.rank <= 10) {
+                    score += 10; reasons.push({kind:"profession", text:`${p.name}: ${step.text}`});
+                }
+            }
+            if (score > 0) out.push({row, score, reasons});
+        }
+        return out.sort((a, b) => b.score - a.score || (b.row.level ?? 0) - (a.row.level ?? 0) || a.row.name.localeCompare(b.row.name));
+    }
+
+    return {rotation, CLASSES, CLASS_NAMES, CRAFTING, GATHERING, PRIMARY, professions, nextStep, planNames, planStatus, coverage, byClass, summary, gold, ago};
 })();
 
 if (typeof module !== "undefined") module.exports = altsModel;

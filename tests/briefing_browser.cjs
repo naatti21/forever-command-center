@@ -113,6 +113,10 @@ async function until(check,label) {
         assert(await js("anywhere.archivedSessions().entities[0].value.objective==='Kept session' && !anywhere.pending().some(q=>q.op.kind==='session')"));
         await js("location.hash='#legacy';true");await view("Main Druid L24");await view("Alt Druid L20");
         assert(await js("!document.querySelector('#view').innerText.includes('Old Druid L35')"));
+        // Roster "Play next": the character with a Legacy dungeon in range is suggested, without sideways scroll.
+        await js("location.hash='#roster';true");await view("Play next");
+        assert(await js("document.querySelector('.play-next').innerText.includes('Legacy: Shadowfang Keep fits your level')"));
+        assert(await js("document.documentElement.scrollWidth<=innerWidth"));
         await js("location.hash='#professions';true");await view("Shared profession projects");
         await js("location.hash='#session';true");await view("Character Briefing");
         await until(()=>js("Boolean(navigator.serviceWorker.controller)"),"service worker not active");

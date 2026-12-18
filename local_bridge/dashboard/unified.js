@@ -151,6 +151,25 @@ function professionChips(parent,row) {
         if(step.kind==="train") element(chip,"em","Train");
     }
 }
+// "Play next": up to three characters worth logging in now, each with its reasons.
+function playNext(parent,now) {
+    const options=briefingModel.dungeonOptions(snapshots,briefingProfile,opportunity,briefEvidence);
+    const dungeons=row=>options.filter(option=>option.character.id===row.id).map(option=>option.title);
+    const list=altsModel.rotation(snapshots,{rest:row=>briefRest(row,now),dungeons}).slice(0,3);
+    const box=element(parent,"section","","play-next");
+    element(box,"h3","Play next");
+    if(!list.length) { element(box,"p","Nothing urgent: no full rested pool, Legacy dungeon or profession training waiting.","muted"); return; }
+    const cards=element(box,"div","","play-next-cards");
+    for(const {row,reasons} of list) {
+        const card=element(cards,"article","","play-next-card");
+        const name=element(card,"button","","alt-name");
+        element(name,"span",row.name,"class-"+String(row.classFile??"").toLowerCase());
+        name.type="button"; name.title="Open "+row.name+"'s briefing"; name.onclick=()=>openBriefing(row);
+        element(card,"small",["Level "+row.level,row.className??altsModel.CLASS_NAMES[row.classFile]].filter(Boolean).join(" · "),"muted");
+        const ul=element(card,"ul");
+        for(const r of reasons) element(ul,"li",r.text,"play-"+r.kind);
+    }
+}
 function rosterPage() {
     const now=Date.now()/1000, sum=altsModel.summary(snapshots), cover=altsModel.coverage(snapshots);
     const tiles=element(view,"div","","legacy-tiles alt-tiles");
@@ -158,6 +177,7 @@ function rosterPage() {
     tile("Classes",`${sum.classes} / 9`,sum.missingClasses.length?"Missing: "+sum.missingClasses.join(", "):"Every class has a character");
     tile("Gold",sum.gold==null?"Unknown":altsModel.gold(sum.gold),`${sum.characters} character${sum.characters===1?"":"s"}`);
     tile("Professions",`${cover.covered} / 9`,cover.missing.length?"Missing: "+cover.missing.join(", "):"All primary professions covered");
+    playNext(view,now);
 
     const mode=select(view,"Sort roster",[["rested","Estimated rested fullness"],["level","Level"],["recent","Last observed"],["profession","Profession skill"]],v=>{ui.rosterSort=v;persistUI();render();});
     mode.value=ui.rosterSort??"recent";

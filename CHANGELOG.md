@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.12.3 Character-specific comparisons and reliable sync — pending review
+## 0.13.0 Play next: which alt to log in now — 2026-12-18
+
+- Roster opens with "Play next": up to three characters worth playing now and why. A full rested pool (more rest is wasted) comes first, then rested at 50% or more with the time until full, Legacy dungeons that fit the character's level, profession training and Legacy profession milestones within 10 points.
+- The rested estimate uses each character's own Legacy Well Rested rank (another character's rank no longer counts) and says which rank it counts (+4% rest rate and cap per rank), or that the rank has not been seen yet. A character resting outside an inn or city gets a hint to log out there.
+
+## 0.12.3 Character-specific comparisons and reliable sync — 2026-12-18
 
 - Opening a simulation leaves gear ratings alone. Apply weights on the PC for the matching level 60 character and spec. Earlier weights without a character and level stay saved but inactive. A rejected save keeps the previous scale. Leveling characters can inspect stats and sources without endgame scores.
 - On a phone, see characters, observation ages and rested estimates first. Tap Equipment for the slot grid. Use Sync in the addon to save game data, and More → Import from app to paste an approved build.

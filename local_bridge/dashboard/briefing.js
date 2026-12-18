@@ -33,18 +33,17 @@ function briefEvidence(row) {
 function briefRest(row, now) {
     const at = now ?? Date.now() / 1000;
     if (row.level>=60) return {reason:"Maximum level"};
-    // Legacy perks are shared by every character on the same ruleset, so another character's
-    // observed Well Rested rank counts. Without any, estimate without the perk (a lower bound).
+    // Well Rested ranks differ between characters (some have rank 2, others none), so only this
+    // character's own observed rank counts. Without one, estimate without the perk: a lower bound.
     let rank = briefingModel.wellRestedRank(row), assumed = false;
-    if (rank == null) rank = snapshots.filter(s => s !== row && typeof s.legacy?.hardcore === "boolean" && s.legacy.hardcore === row.legacy?.hardcore)
-        .sort((a,b)=>(b.legacy.allocationCapturedAt ?? b.legacy.capturedAt ?? 0)-(a.legacy.allocationCapturedAt ?? a.legacy.capturedAt ?? 0))
-        .map(s => briefingModel.wellRestedRank(s)).find(r => r != null);
     if (rank == null) { rank = 0; assumed = true; }
     const multiplier = 1+0.04*rank;
     const estimate = restedEstimate(row,at,{inn:ui.rested?.inn??0.05/8*multiplier,
         cap:ui.rested?.cap??1.5*multiplier,outdoors:ui.rested?.outdoors});
     // An unobserved rank only matters while the pool grows; the estimate is then a lower bound.
     if (assumed && !estimate.reason && estimate.growing) estimate.assumed = estimate.rankAssumed = true;
+    // The Legacy rank in the estimate (rate and cap +4% per rank), so the UI can say what it counted.
+    if (!estimate.reason) estimate.wellRested = assumed ? null : rank;
     return estimate;
 }
 function knownCraftingMilestone(row) {

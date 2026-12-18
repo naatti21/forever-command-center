@@ -50,3 +50,33 @@ assert.equal(m.gold(123456789), "12,345g 67s");
 assert.equal(m.ago(1000, 1030), "Just now"); assert.equal(m.ago(0, 5), "Unknown");
 assert.equal(m.ago(1000, 1000 + 3 * 3600), "3 h ago"); assert.equal(m.ago(1000, 1000 + 3 * 86400), "3 days ago");
 console.log("Alts model passed: next step, plan status, coverage, summary, gold and time.");
+
+// Play next: full rest first, then Legacy dungeons, profession training; max level has no rest reason.
+{
+    const full = {name:"Full", level:20, professions:[]};
+    const half = {name:"Half", level:30, professions:[{name:"Mining", rank:75, maxRank:75}]};
+    const idle = {name:"Idle", level:12, professions:[]};
+    const capped = {name:"Capped", level:60, professions:[]};
+    const rests = new Map([[full, {fullness:1}], [half, {fullness:0.6, growing:true, hours:30}], [idle, {fullness:0.1}],
+        [capped, {fullness:1}]]);
+    const list = m.rotation([idle, half, full, capped], {rest: row => rests.get(row) ?? {reason:"x"},
+        dungeons: row => row === half ? ["Shadowfang Keep", "Shadowfang Keep"] : []});
+    assert.deepEqual(list.map(x => x.row.name), ["Full", "Half"]);
+    assert.equal(list[1].score, 36 + 40 + 15);
+    assert.deepEqual(list[1].reasons.map(r => r.text), ["60% rested · full in 30 h", "Legacy: Shadowfang Keep fits your level", "Mining: Train Journeyman"]);
+    assert.equal(list[0].reasons[0].text, "Rested pool full · more rest is wasted");
+    const outside = m.rotation([{name:"Out", level:10}], {rest: () => ({fullness:0.7, resting:false})});
+    assert.match(outside[0].reasons[1].text, /log out in an inn/);
+    assert.deepEqual(m.rotation([{name:"Unknown", level:10}], {rest: () => ({reason:"no data"})}), []);
+    const close = m.rotation([{name:"Ench", level:10, professions:[{name:"Enchanting", rank:145, maxRank:150}]}], {});
+    assert.equal(close[0].reasons[0].text, "Enchanting: 5 to 150 (Legacy)");
+}
+
+// Legacy Well Rested is named when it is part of the estimate, and flagged when its rank is unknown.
+{
+    const a = m.rotation([{name:"A", level:20}], {rest: () => ({fullness:0.8, wellRested:3})});
+    assert.equal(a[0].reasons[0].text, "80% rested · Well Rested 3/5 included");
+    const b = m.rotation([{name:"B", level:20}], {rest: () => ({fullness:1, rankAssumed:true})});
+    assert.equal(b[0].reasons[0].text, "Rested pool full · more rest is wasted · Well Rested rank not seen yet");
+    console.log("Alts rotation passed: rested, Well Rested, Legacy dungeons and professions.");
+}
