@@ -165,6 +165,7 @@ async function until(check,label) {
         await js("location.hash='#talents';true");await view("Feral Combat");
         await view("Send to the game");
         await view("the talent window marked Furor 2/5 with the gold glow. FCC found 44 of 44 talents.");
+        assert(await js(`talentWindowCheck({status:"ok",seenAt:1,offPlan:2,next:"Furor 2/5",buttons:40}).text.includes("respec is needed") && !talentWindowCheck({status:"ok",seenAt:1,offPlan:2,next:"Furor 2/5",buttons:40}).ok`),"A respec must not read as a pick in another tree");
         assert(await js("document.querySelectorAll('.tt-tree').length===3 && document.querySelectorAll('.tt-arrow').length>0"));
         // A saved plan goes to the addon folder by itself and the page says how to load it in game.
         await js("Array.from(document.querySelectorAll('.tt-detail button')).find(b=>b.textContent.startsWith('Edit by clicking')).click();true");

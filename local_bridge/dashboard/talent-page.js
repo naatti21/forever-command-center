@@ -82,6 +82,7 @@ function talentWindowCheck(check) {
     const when = Number.isFinite(check.seenAt) ? new Date(check.seenAt * 1000).toLocaleString("en", {dateStyle: "medium", timeStyle: "short"}) : "";
     const found = Number.isInteger(check.matched) && Number.isInteger(check.total) ? ` FCC found ${check.matched} of ${check.total} talents.` : "";
     const head = `Game check ${when}:`;
+    if (check.status === "ok" && check.offPlan > 0) return {ok: false, text: `${head} ${check.offPlan === 1 ? "one talent has" : `${check.offPlan} talents have`} more points than the plan, so a respec is needed before the next pick can be marked. The talent window marks them red.${found}`};
     if (check.status === "ok" && check.nextShown) return {ok: true, text: `${head} the talent window marked ${check.next ?? "the next pick"} with the gold glow.${found}`};
     if (check.status === "ok" && check.next && !check.buttons) return {ok: false, text: `${head} FCC read the talents but found no talent buttons in the window, so no glow was drawn. The panel beside the window still listed the order.${found}`};
     if (check.status === "ok" && check.next) return {ok: true, text: `${head} the next pick, ${check.next}, was in another tree than the one open; the panel beside the window named it.${found}`};

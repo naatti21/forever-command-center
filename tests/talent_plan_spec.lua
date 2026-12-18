@@ -159,7 +159,7 @@ equal(panel.rows[2].name.text, "Feral Swiftness  1-2/2")
 local check = FCCDB.talentWindow["realm:4:Testname:4:AnnaBear"]
 equal(check.status, "ok"); equal(check.next, "Furor 2/5"); equal(check.nextShown, true)
 equal(check.matched, 4); equal(check.buttons, 4); equal(check.marked, 3); equal(check.plan, "-552-")
-equal(check.gameBuild, "1.60.1.71346")
+equal(check.gameBuild, "1.60.1.71346"); equal(check.offPlan, 0)
 -- Without EnumerateAllTalentButtons the window is asked node by node.
 talents.EnumerateAllTalentButtons = nil
 function talents:GetTalentButtonByNodeID(id) return buttons[id] end
@@ -205,6 +205,13 @@ assert(panel.shown and panel.sub.text:find("does not recognise", 1, true))
 equal(FCCDB.talentWindow["realm:4:Testname:4:AnnaBear"].status, "nomatch")
 C_Traits.GetEntryInfo = realDefs
 C_Traits.GetDefinitionInfo = function() return {} end
+-- Points outside the plan: red edge, no gold next pick, and the record says a respec is needed.
+nodes[504].currentRank = 1
+ns.updateTalentHighlight()
+equal(FCCDB.talentWindow["realm:4:Testname:4:AnnaBear"].offPlan, 1)
+local furorMark, instinctMark = markerOn(buttons[502]), markerOn(buttons[504])
+assert(not (furorMark and furorMark.glow.shown) and instinctMark and not instinctMark.dim.shown, "red edge, no glow")
+nodes[504].currentRank = 0
 nodes[502].currentRank = 1
 talents:Hide(); talents.hooks.OnHide()
 assert(not panel.shown and not markerOn(buttons[502]))
@@ -232,6 +239,13 @@ equal(ns.applyAppPlan(), "current")
 -- A plan pasted in game later than the app's stays.
 FCCPersonalDB.simBuild = {talents="-5", class="DRUID", context="Pasted", metric="", importedAt=2500}
 equal(ns.applyAppPlan(), "current"); equal(FCCPersonalDB.simBuild.talents, "-5")
+-- "Remove the talent plan" in game keeps app plans saved before it away; a newer one comes in.
+FCCPersonalDB.simBuild, FCCPersonalDB.appPlanRemovedAt = nil, 2450
+ns.appPlans = {{k="realm:4:Testname:4:AnnaBear", c="DRUID", t="-55", l="Before removal", s=2400}}
+equal(ns.applyAppPlan(), "current"); equal(FCCPersonalDB.simBuild, nil)
+ns.appPlans = {{k="realm:4:Testname:4:AnnaBear", c="DRUID", t="-55", l="After removal", s=2460}}
+equal(ns.applyAppPlan(), "loaded")
+FCCPersonalDB.simBuild, FCCPersonalDB.appPlanRemovedAt = {talents="-5", class="DRUID", context="Pasted", metric="", importedAt=2500}, nil
 -- A pasted plan equal to an older app plan stays a pasted plan (no app save time is copied onto it).
 ns.appPlans = {{k="realm:4:Testname:4:AnnaBear", c="DRUID", t="-5", l="Same", s=1500}}
 equal(ns.applyAppPlan(), "current"); equal(FCCPersonalDB.simBuild.appSavedAt, nil)

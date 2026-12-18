@@ -238,7 +238,7 @@ def _talent_window(value):
     if not isinstance(value, dict) or value.get("status") not in _WINDOW_STATUS or not _nonnegative(value.get("seenAt")):
         return None
     out = {"status": value["status"], "seenAt": value["seenAt"]}
-    for field in ("buttons", "marked", "nodes", "matched", "total", "planAt"):
+    for field in ("buttons", "marked", "nodes", "matched", "total", "planAt", "offPlan"):
         if field in value:
             if not _integer(value[field], 0):
                 return None

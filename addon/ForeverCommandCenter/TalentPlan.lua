@@ -584,6 +584,7 @@ local function update()
             end
         end
         local offPlan = #state.plan.offPlan > 0
+        check.offPlan = #state.plan.offPlan
         if state.next then check.next = state.next.name .. " " .. state.next.rank .. "/" .. state.next.max end
         for i, tree in ipairs(state.trees) do
             for j in ipairs(tree.talents) do
@@ -692,6 +693,8 @@ function ns.applyAppPlan()
     -- App plans are ordered by when the app saved them; a plan pasted in game by its import time.
     local used = 0
     if type(now) == "table" then used = tonumber(now.appSavedAt) or tonumber(now.importedAt) or 0 end
+    -- "Remove the talent plan" in game: app plans saved before that stay removed.
+    used = math.max(used, tonumber(p.appPlanRemovedAt) or 0)
     if type(now) == "table" and now.talents == e.t and (now.class or "DRUID") == class then
         -- Same plan: an app plan takes the newer save time; a plan pasted in game stays a pasted plan.
         if now.appSavedAt then now.appSavedAt = math.max(tonumber(now.appSavedAt) or 0, e.s) end

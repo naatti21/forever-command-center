@@ -97,7 +97,7 @@ FCCDB = {
     ["talentWindow"] = {
         ["name:4:AnnaBear"] = {["status"] = "ok", ["seenAt"] = 1797000500, ["frame"] = true, ["buttons"] = 44,
             ["matched"] = 44, ["total"] = 44, ["marked"] = 12, ["nextShown"] = true, ["next"] = "Furor 2/5",
-            ["plan"] = "-5520", ["planAt"] = 1797000000, ["class"] = "DRUID", ["gameBuild"] = "1.60.1.71346"},
+            ["plan"] = "-5520", ["planAt"] = 1797000000, ["offPlan"] = 0, ["class"] = "DRUID", ["gameBuild"] = "1.60.1.71346"},
         ["name:3:BobBear"] = {["status"] = "ok", ["seenAt"] = 1, ["buttons"] = "many"},
     },
 }
@@ -106,6 +106,7 @@ FCCDB = {
         self.assertEqual(anna["talentWindow"]["next"], "Furor 2/5")
         self.assertIs(anna["talentWindow"]["nextShown"], True)
         self.assertEqual(anna["talentWindow"]["planAt"], 1797000000)
+        self.assertEqual(anna["talentWindow"]["offPlan"], 0)
         self.assertNotIn("talentWindow", bob)  # a record that does not fit is dropped, the snapshot stays
 
     def test_sync_reports_the_plan_delivery_without_paths(self):
