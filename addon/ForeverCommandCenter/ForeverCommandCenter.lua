@@ -1,6 +1,6 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON, ns = ...
-local VERSION, SCHEMA = "0.14.0", 2
+local VERSION, SCHEMA = "0.15.0", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
@@ -83,6 +83,8 @@ local function characterIdentity()
     if identity then FCCConnectedIdentity(identity) end
     return identity, unmodifiedStatus, nameStatus
 end
+-- The talent plan reads the character key to find this character's plan from the app.
+if type(ns) == "table" then ns.characterIdentity = characterIdentity end
 -- Ignore secondary slots, including restricted values in those slots.
 local function primarySlots()
     local first, second = GetProfessions()

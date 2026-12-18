@@ -280,6 +280,35 @@ def _character(key, row):
     return record
 
 
+_WINDOW_STATUS = ("ok", "none", "class", "invalid", "unread", "nomatch", "noapi", "error")
+
+
+def _talent_window(value):
+    """What the addon saw the last time this character opened the game's talent window, or None.
+
+    Written by TalentPlan.lua into FCCDB.talentWindow; a record that does not fit is dropped rather
+    than failing the whole snapshot."""
+    if not isinstance(value, dict) or value.get("status") not in _WINDOW_STATUS or not _nonnegative(value.get("seenAt")):
+        return None
+    out = {"status": value["status"], "seenAt": value["seenAt"]}
+    for field in ("buttons", "marked", "nodes", "matched", "total", "planAt", "offPlan"):
+        if field in value:
+            if not _integer(value[field], 0):
+                return None
+            out[field] = value[field]
+    for field in ("frame", "nextShown"):
+        if field in value:
+            if type(value[field]) is not bool:
+                return None
+            out[field] = value[field]
+    for field, limit in (("next", 80), ("plan", 100), ("class", 16), ("gameBuild", 40), ("error", 160)):
+        if field in value:
+            if not isinstance(value[field], str) or len(value[field]) > limit:
+                return None
+            out[field] = value[field]
+    return out
+
+
 def normalize_snapshot(parsed: object) -> dict:
     """Map the current account-wide schema to the bridge's JSON record shape."""
     if not isinstance(parsed, dict) or parsed.get("schemaVersion") != 2:
@@ -287,10 +316,14 @@ def normalize_snapshot(parsed: object) -> dict:
     characters = parsed.get("characters")
     if not isinstance(characters, dict) or any(not isinstance(key, str) for key in characters):
         raise SnapshotError("Expected characters keyed by full name.")
-    return {
-        "schemaVersion": 2,
-        "characters": [_character(key, characters[key]) for key in sorted(characters)],
-    }
+    rows = [_character(key, characters[key]) for key in sorted(characters)]
+    windows = parsed.get("talentWindow")
+    if isinstance(windows, dict):
+        for row in rows:
+            check = _talent_window(windows.get(row["id"]))
+            if check:
+                row["talentWindow"] = check
+    return {"schemaVersion": 2, "characters": rows}
 
 
 def _signature(info):

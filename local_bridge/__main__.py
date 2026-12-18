@@ -18,11 +18,17 @@ from .server import make_server
 from .snapshot import SnapshotStore
 from .anywhere_db import Database
 from .simulation.service import SimulationService
+from .game_plans import GamePlans
 
 
-def _watch(store, interval, stop):
+def _watch(store, interval, stop, plans=None, plan_interval=5.0):
+    next_plans = 0.0
     while not stop.wait(interval):
         store.refresh()
+        # Saved talent plans go to the addon's AppPlans.lua; a few seconds of delay is fine.
+        if plans is not None and time.monotonic() >= next_plans:
+            next_plans = time.monotonic() + plan_interval
+            plans.refresh(int(time.time()))
 
 
 def _addon_waiting(updater, wow_root):
@@ -116,9 +122,11 @@ def main(argv=None):
 
     store = SnapshotStore(path, collect)
     store.refresh()
+    plans = GamePlans(db, path)
+    plans.refresh(int(time.time()))
     try:
         simulation = SimulationService(args.database.parent / "simulation", args.wowsimcli, check_updates=True)
-        server = make_server(store, args.port, db, args.tailscale_host, args.tailscale_login, simulation)
+        server = make_server(store, args.port, db, args.tailscale_host, args.tailscale_login, simulation, plans)
     except OSError:
         if args.open and args.port:
             url=f"http://127.0.0.1:{args.port}"
@@ -134,7 +142,7 @@ def main(argv=None):
         parser.error("could not listen on the local port. Choose another --port.")
 
     stop = threading.Event()
-    watcher = threading.Thread(target=_watch, args=(store, args.poll_interval, stop), daemon=True)
+    watcher = threading.Thread(target=_watch, args=(store, args.poll_interval, stop, plans), daemon=True)
     updates = threading.Thread(target=_auto_update, args=(stop, args.wow_root), daemon=True)
     with server:
         watcher.start()

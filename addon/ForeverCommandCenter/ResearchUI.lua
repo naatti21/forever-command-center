@@ -1006,7 +1006,7 @@ local function refresh()
             end
             row("|cffffd100" .. ns.talentPlanSummary(status, state) .. "|r")
         else
-            row("No talent plan yet. In the FCC app open Talents, pick a build and press Copy for the addon.")
+            row("No talent plan yet. In the FCC app open Talents and pick a build; it comes here by itself after Sync.")
         end
         if view then
             if talentTreeKey ~= view.key then
@@ -1044,7 +1044,7 @@ local function refresh()
                 row("|cff8a93a0Simulated " .. (sim.simulatedOn or "") .. (sim.engine and " · wowsimcli " .. sim.engine or "") .. "|r")
             end
             row("Import a new build", ns.importSimBuild)
-            row("Remove the talent plan", function() p.simBuild = nil; refresh(); if ns.updateTalentHighlight then ns.updateTalentHighlight() end end)
+            row("Remove the talent plan", function() p.simBuild = nil; p.appPlanRemovedAt = type(time) == "function" and time() or nil; refresh(); if ns.updateTalentHighlight then ns.updateTalentHighlight() end end)
         else
             row("Import a build from the FCC app", ns.importSimBuild)
         end

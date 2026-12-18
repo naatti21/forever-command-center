@@ -77,6 +77,24 @@ const talentSoftHyphens = name => name.replace(/[A-Za-z']{9,}/g, w => {
     return out + w.slice(last);
 });
 
+// What the addon saw the last time this character opened the game's talent window (FCCDB.talentWindow).
+function talentWindowCheck(check) {
+    const when = Number.isFinite(check.seenAt) ? new Date(check.seenAt * 1000).toLocaleString("en", {dateStyle: "medium", timeStyle: "short"}) : "";
+    const found = Number.isInteger(check.matched) && Number.isInteger(check.total) ? ` FCC found ${check.matched} of ${check.total} talents.` : "";
+    const head = `Game check ${when}:`;
+    if (check.status === "ok" && check.offPlan > 0) return {ok: false, text: `${head} ${check.offPlan === 1 ? "one talent has" : `${check.offPlan} talents have`} more points than the plan, so a respec is needed before the next pick can be marked. The talent window marks them red.${found}`};
+    if (check.status === "ok" && check.nextShown) return {ok: true, text: `${head} the talent window marked ${check.next ?? "the next pick"} with the gold glow.${found}`};
+    if (check.status === "ok" && check.next && !check.buttons) return {ok: false, text: `${head} FCC read the talents but found no talent buttons in the window, so no glow was drawn. The panel beside the window still listed the order.${found}`};
+    if (check.status === "ok" && check.next) return {ok: true, text: `${head} the next pick, ${check.next}, was in another tree than the one open; the panel beside the window named it.${found}`};
+    if (check.status === "ok") return {ok: true, text: `${head} the talents matched the plan.${found}`};
+    if (check.status === "nomatch") return {ok: false, text: `${head} FCC did not recognise the window's talents (game update?), so nothing was marked. Update FCC.`};
+    if (check.status === "noapi") return {ok: false, text: `${head} the game's talent data could not be read, so nothing was marked.`};
+    if (check.status === "error") return {ok: false, text: `${head} the marks hit an error and were hidden (${check.error ?? "unknown"}).`};
+    if (check.status === "unread") return {ok: true, text: `${head} in combat; the marks show after combat.`};
+    if (check.status === "class") return {ok: false, text: `${head} the plan in game is for another class.`};
+    return {ok: true, text: `${head} no plan in use in game yet.`};
+}
+
 async function talentPage(target) {
     const data = await talentTreesData();
     const row = current();
@@ -93,7 +111,7 @@ async function talentPage(target) {
     let editing = Boolean(ui.talentEditing);
 
     const intro = element(view, "p", "", "muted");
-    intro.textContent = "Laid out like the game's talent window. Plan a build, see the order to pick it, and send it to the addon: in game the next talent gets a gold frame.";
+    intro.textContent = "Laid out like the game's talent window. Plan a build and see the order to pick it. The saved plan goes to the game by itself, and the game's talent window glows on the next pick.";
 
     const controls = element(view, "div", "", "tt-controls");
     const classPick = select(controls, "Class", TALENT_CLASSES.map(c => [c, data.classes[c].name + (c === ownClass ? " (this character)" : "")]), value => {
@@ -282,15 +300,56 @@ async function talentPage(target) {
 
     function drawSend() {
         send.replaceChildren();
-        element(send, "h3", "Send to the addon");
+        element(send, "h3", "Send to the game");
         const packet = talentAddonPacket(cls, trees, plan, label);
-        const buttons = element(send, "div", "", "tt-send-buttons");
+        const saved = store.get();
+        const plans = typeof anywhere !== "undefined" && anywhere.gamePlans ? anywhere.gamePlans() : null;
+        const forThis = Boolean(row) && ownClass === cls;
+        // Only a plan in the character's shared profile reaches the PC; a draft kept on this device
+        // (made before the first sync) does not, until it is saved to the profile.
+        const profilePlan = row ? state.profiles[identity(row)]?.talentPlans?.[cls] : null;
+        const isSaved = Boolean(profilePlan) && profilePlan.talents === talentPlan.encode(plan);
+        const draftOnly = Boolean(row) && !isSaved && Boolean(saved) && saved.talents === talentPlan.encode(plan);
+        // Only a plan the PC has received counts as sent: offline or still queued, the page says so.
+        const online = typeof anywhere === "undefined" || !anywhere.online || anywhere.online();
+        const queued = Boolean(row) && typeof anywhere !== "undefined" && (anywhere.pending?.() ?? [])
+            .some(q => q.op?.kind === "profile" && q.op?.key === identity(row));
+        const auto = Boolean(row) && plans?.status === "ready" && online && !queued;
+        if (auto && draftOnly && forThis) {
+            element(send, "p", `This plan is kept on this device only. Save it for ${row.name} to send it to the game.`, "callout warn");
+            action(send, `Save for ${row.name}`, () => { persist(); draw(); });
+        } else if (row && plans?.status === "ready" && isSaved && forThis && !auto) {
+            element(send, "p", online ? "Saving to the PC. The plan goes to the game as soon as the PC has it."
+                : "Saved on this device. It goes to the game when this device reaches the PC again, or copy it by hand below.", "callout warn");
+        } else if (auto && !isSaved) {
+            element(send, "p", "Edit the tree or load a build: the plan is saved and goes to the game by itself.", "muted");
+        } else if (auto && !forThis) {
+            element(send, "p", `This is a ${data.classes[cls].name} plan. Choose your ${data.classes[cls].name} character at the top so the plan goes to them.`, "callout warn");
+        } else if (auto) {
+            const seen = row.talentWindow;
+            const inUse = seen && Number.isInteger(seen.planAt) && seen.planAt >= (profilePlan.savedAt ?? 0) && seen.plan === profilePlan.talents;
+            element(send, "p", inUse ? `In use in game: ${row.name} has this plan.`
+                : `Sent to the game. In game press Sync in the FCC window (or log in again) and ${row.name} uses this plan.`, inUse ? "callout ok" : "callout");
+        } else if (plans?.status === "addon-update") {
+            element(send, "p", "The addon in WoW is older than the app and cannot take plans yet. Close WoW completely: the update installs, and the plan goes to the game at the next login. Until then, copy it by hand below.", "callout warn");
+        } else if (plans?.status === "no-addon") {
+            element(send, "p", "The PC app did not find the FCC addon in the WoW folder, so copy the plan by hand below.", "callout warn");
+        }
+        const check = forThis ? row.talentWindow : null;
+        if (check) {
+            const line = talentWindowCheck(check);
+            element(send, "p", line.text, line.ok ? "fine-print" : "callout warn");
+        } else if (forThis) {
+            element(send, "p", "Not seen in the game's talent window yet. Open it in game after a Sync: the next pick glows gold, the next ones get numbers and a panel beside the window lists the order.", "fine-print");
+        }
+        const more = element(send, "details", "", "tt-manual");
+        more.open = !auto;
+        element(more, "summary", "Copy by hand");
+        const buttons = element(more, "div", "", "tt-send-buttons");
         const copy = simCopy(buttons, "Copy for the addon", packet);
-        copy.className = "primary";
+        if (!auto) copy.className = "primary";
         simCopy(buttons, "Copy talent string", talentPlan.encode(plan));
-        element(send, "p", "In game, open FCC → More → Import from app. Paste with Ctrl+V and press Import. The game's talent window then marks the next talent with a gold frame, and each level up tells you the next pick in chat.", "fine-print");
-        const more = element(send, "details");
-        element(more, "summary", "Show the text");
+        element(more, "p", "In game, open FCC, then More, then Import from app. Paste with Ctrl+V and press Import.", "fine-print");
         const text = element(more, "textarea");
         text.readOnly = true; text.rows = 3; text.value = packet;
     }
@@ -313,6 +372,19 @@ async function talentPage(target) {
     }
 
     draw();
+    // Background syncs change what "Send to the game" can promise (online, queued save, PC delivery)
+    // without redrawing this page; refresh only that section, so an edit in progress is kept.
+    const sendState = () => {
+        const a = typeof anywhere !== "undefined" ? anywhere : null;
+        const p = row ? state.profiles[identity(row)]?.talentPlans?.[cls] : null;
+        return JSON.stringify([a?.online?.(), (a?.pending?.() ?? []).length, a?.gamePlans?.(), p?.talents, p?.savedAt]);
+    };
+    let lastSend = sendState();
+    const watchSend = setInterval(() => {
+        if (!send.isConnected) { clearInterval(watchSend); return; }
+        const now = sendState();
+        if (now !== lastSend) { lastSend = now; drawSend(); }
+    }, 1000);
     if (cls === "DRUID" && paths?.paths) {
         for (const [key, title] of [["mixed", "Research: Feral hybrid leveling"], ["cat-endgame", "Research: Cat endgame"], ["bear-endgame", "Research: Bear endgame"]]) {
             const box = element(view, "details"); element(box, "summary", title);
