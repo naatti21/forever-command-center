@@ -554,6 +554,16 @@ do
     assert(FCCDB.characters[key].recipes.trade, "pending recipe read stored at logout")
     assert(FCCDB.characters[key].bags.items[1].id == 10 and FCCDB.characters[key].bags.items[1].count == 5, "bags stored with the bank")
     event("PLAYER_LOGIN")
+    -- A primary profession the game says is no longer learned loses its recipes; secondary skills stay.
+    C_Timer = nil
+    local profFns = {GetProfessions, GetProfessionInfo}
+    GetProfessions = function() return 1, 2 end
+    GetProfessionInfo = function(slot) if slot == 1 then return "Skinning", 1, 90, 150, 0, 0, 393 end return "Leatherworking", 1, 75, 150, 0, 0, 165 end
+    FCCDB.characters[key].recipes = {Tailoring={recipes={}}, Leatherworking={recipes={}}, Cooking={recipes={}}}
+    event("BAG_UPDATE_DELAYED")
+    GetProfessions, GetProfessionInfo = profFns[1], profFns[2]
+    local kept = FCCDB.characters[key].recipes
+    assert(not kept.Tailoring and kept.Leatherworking and kept.Cooking, "unlearned primary profession dropped")
     C_Timer = savedTimer
 end
 local toc = assert(io.open(ADDON_PATH .. ".toc"))

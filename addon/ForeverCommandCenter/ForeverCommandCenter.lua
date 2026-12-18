@@ -8,6 +8,8 @@ local legacyObservation, legacyPending, questRows
 local loginGeneration, startupRetryStarted = 0, false
 local bankOpen, tradeWindow, inventoryPending, bankCapture, bagsCapture, recipeReads = false, nil, false, nil, nil, {}
 local startupRetryDelays = {0.25, 1, 3}
+local PRIMARY_PROFESSIONS = {Alchemy=true, Blacksmithing=true, Enchanting=true, Engineering=true, Leatherworking=true,
+    Tailoring=true, Herbalism=true, Mining=true, Skinning=true}
 local function say(s) print("|cffd9bc79FCC|r: " .. s) end
 local function isSecret(v)
     return type(issecretvalue) == "function" and issecretvalue(v)
@@ -222,6 +224,16 @@ local function snapshot(identity)
         row.bank = bankCapture or last.bank
         local recipes = last.recipes
         for _, capture in pairs(recipeReads) do recipes = ns.mergeRecipes(recipes, capture) end
+        -- A primary profession the game confirms is no longer learned (unlearned or swapped)
+        -- takes its recipes with it. Secondary skills (Cooking, First Aid) are not in this list.
+        if profStatus == "ok" and type(profs) == "table" and type(recipes) == "table" then
+            local learned, kept = {}, {}
+            for _, p in ipairs(profs) do learned[p.name] = true end
+            for name, entry in pairs(recipes) do
+                if learned[name] or not PRIMARY_PROFESSIONS[name] then kept[name] = entry end
+            end
+            recipes = next(kept) and kept or nil
+        end
         row.recipes = recipes
         recipeReads = {}
     end
