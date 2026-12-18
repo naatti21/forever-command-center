@@ -6,7 +6,7 @@ local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
 local legacyObservation, legacyPending, questRows
 local loginGeneration, startupRetryStarted = 0, false
-local bankOpen, tradeWindow, inventoryPending, bankCapture, recipeReads = false, nil, false, nil, {}
+local bankOpen, tradeWindow, inventoryPending, bankCapture, bagsCapture, recipeReads = false, nil, false, nil, nil, {}
 local startupRetryDelays = {0.25, 1, 3}
 local function say(s) print("|cffd9bc79FCC|r: " .. s) end
 local function isSecret(v)
@@ -364,17 +364,32 @@ for event in pairs(inventoryEvents) do pcall(frame.RegisterEvent,frame,event) en
 for event in pairs(windowEvents) do pcall(frame.RegisterEvent,frame,event) end
 -- The bank is readable only while its window is open, so read it at once on every change
 -- instead of in the delayed snapshot (which may run after the window closed).
+-- Bags are read at the same moment, so a bank transfer is never counted twice or lost.
+local function readBagsNow()
+    if ns and ns.readBags then
+        local capture = ns.readBags(numeric(value(time)))
+        if capture then bagsCapture = capture end
+    end
+end
 local function readBankNow()
     if bankOpen and ns and ns.readBank then
         local capture = ns.readBank(numeric(value(time)))
-        if capture then bankCapture = capture end
+        if capture then bankCapture = capture; readBagsNow() end
     end
 end
 -- Profession windows likewise: read while open and keep the newest read per profession until saved.
 local function readRecipesNow()
     if tradeWindow and ns and ns.readRecipes then
         local capture = ns.readRecipes(tradeWindow, numeric(value(time)))
-        if capture and capture.profession then recipeReads[capture.profession] = capture end
+        if capture and capture.profession then
+            -- Merge with the pending read of this profession: a later filtered view must not drop
+            -- recipes seen a moment earlier.
+            local pending = recipeReads[capture.profession]
+            local merged = ns.mergeRecipes(pending and {[capture.profession]=pending}, capture)
+            local entry = merged and merged[capture.profession] or capture
+            entry.profession = capture.profession
+            recipeReads[capture.profession] = entry
+        end
     end
 end
 local function snapshotSoon()
@@ -398,7 +413,8 @@ frame:SetScript("OnEvent",function(_,event,arg)
         snapshotSoon()
         return
     elseif inventoryEvents[event] then
-        if bankOpen and (event=="PLAYERBANKSLOTS_CHANGED" or event=="BAG_UPDATE_DELAYED") then readBankNow() end
+        if bankOpen and (event=="PLAYERBANKSLOTS_CHANGED" or event=="BAG_UPDATE_DELAYED") then readBankNow()
+        elseif event=="BAG_UPDATE_DELAYED" then readBagsNow() end
         if event=="TRADE_SKILL_LIST_UPDATE" or event=="CRAFT_UPDATE" then readRecipesNow() end
         if event~="PLAYERBANKSLOTS_CHANGED" or bankOpen then snapshotSoon() end
         return
@@ -409,7 +425,7 @@ frame:SetScript("OnEvent",function(_,event,arg)
         loginGeneration=loginGeneration+1
         startupRetryStarted=false
         loggedIn=true
-        bankOpen, tradeWindow, inventoryPending, bankCapture, recipeReads = false, nil, false, nil, {}
+        bankOpen, tradeWindow, inventoryPending, bankCapture, bagsCapture, recipeReads = false, nil, false, nil, nil, {}
         talentStatus=nil
         legacyObservation,legacyPending,questRows=nil,nil,nil
         if ready then onStartupEvent() end
@@ -424,6 +440,7 @@ frame:SetScript("OnEvent",function(_,event,arg)
                 -- Bank and recipe reads taken while their windows were open must not wait for a timer
                 -- that never runs after logout or /reload. Store them without reading the game again.
                 if bankCapture then previous.bank = bankCapture end
+                if bagsCapture then previous.bags = bagsCapture end
                 if ns and ns.mergeRecipes then
                     for _, capture in pairs(recipeReads) do previous.recipes = ns.mergeRecipes(previous.recipes, capture) end
                 end

@@ -517,12 +517,42 @@ do
     assert(queued and not FCCDB.characters[key].recipes)
     queued()
     assert(FCCDB.characters[key].recipes.craft, "recipe read survives closing before the save")
+    -- Two reads of one profession before the save are merged (a filtered second view keeps the first).
+    local reads = 0
+    api.readRecipes = function(which)
+        reads = reads + 1
+        return {profession=which, recipes=reads == 1 and {{name="A"}, {name="B"}} or {{name="A"}}}
+    end
+    api.mergeRecipes = function(old, new)
+        local m = {}
+        for k, v in pairs(old or {}) do m[k] = v end
+        if new then
+            local list, seen = {}, {}
+            for _, r in ipairs(m[new.profession] and m[new.profession].recipes or {}) do list[#list+1] = r; seen[r.name] = true end
+            for _, r in ipairs(new.recipes) do if not seen[r.name] then list[#list+1] = r end end
+            m[new.profession] = {recipes=list}
+        end
+        return next(m) and m or nil
+    end
+    queued = nil
+    FCCDB.characters[key].recipes = nil
+    event("TRADE_SKILL_SHOW")
+    event("TRADE_SKILL_LIST_UPDATE")
+    event("TRADE_SKILL_CLOSE")
+    queued()
+    assert(#FCCDB.characters[key].recipes.trade.recipes == 2, "pending reads merged")
+    -- Bags captured with the bank: a transfer right before logout is stored on both sides.
+    bagsNow = {items={{id=10, count=5}}}
+    event("BANKFRAME_OPENED")
+    bagsNow = nil
+    event("BANKFRAME_CLOSED")
     -- /reload or logout before the timer: pending reads are stored at PLAYER_LOGOUT.
     queued = nil
     FCCDB.characters[key].recipes = nil
     event("TRADE_SKILL_SHOW")
     event("PLAYER_LOGOUT")
     assert(FCCDB.characters[key].recipes.trade, "pending recipe read stored at logout")
+    assert(FCCDB.characters[key].bags.items[1].id == 10 and FCCDB.characters[key].bags.items[1].count == 5, "bags stored with the bank")
     event("PLAYER_LOGIN")
     C_Timer = savedTimer
 end
