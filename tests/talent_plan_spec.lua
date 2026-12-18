@@ -232,7 +232,7 @@ equal(ns.applyAppPlan(), "current")
 -- A plan pasted in game later than the app's stays.
 FCCPersonalDB.simBuild = {talents="-5", class="DRUID", context="Pasted", metric="", importedAt=2500}
 equal(ns.applyAppPlan(), "current"); equal(FCCPersonalDB.simBuild.talents, "-5")
--- Legacy key (no realm yet) and the single-plan fallback when the name cannot be read.
+-- Legacy key (a profile saved before the realm was known).
 ns.appPlans = {{k="name:4:AnnaBear", c="DRUID", t="-5501", l="Legacy key", s=3000}}
 equal(ns.applyAppPlan(), "loaded"); equal(FCCPersonalDB.simBuild.talents, "-5501")
 -- The realm key wins over a newer legacy-key plan.
@@ -245,11 +245,15 @@ equal(ns.applyAppPlan(), "cleared"); equal(FCCPersonalDB.simBuild, nil)
 equal(ns.applyAppPlan(), "current")
 ns.appPlans = {{k="realm:4:Testname:4:AnnaBear", c="DRUID", t="-5501", l="Again", s=3450}}
 equal(ns.applyAppPlan(), "loaded")
+-- Without a readable name nothing is imported, not even the only plan for this class.
 ns.characterIdentity = function() return nil end
 ns.appPlans = {{k="realm:1:X:1:Ab", c="DRUID", t="-5503", l="Only plan", s=3500}}
-equal(ns.applyAppPlan(), "loaded")
-ns.appPlans[2] = {k="realm:1:Y:1:Ab", c="DRUID", t="-5504", l="Second", s=3600}
-equal(ns.applyAppPlan(), nil)
+equal(ns.applyAppPlan(), nil); equal(FCCPersonalDB.simBuild.talents, "-5501")
+-- An app plan loaded later than a newer app plan was saved does not block that newer plan.
+ns.characterIdentity = function() return {key="realm:4:Testname:4:AnnaBear"} end
+FCCPersonalDB.simBuild.importedAt = 99999
+ns.appPlans = {{k="realm:4:Testname:4:AnnaBear", c="DRUID", t="-5502", l="Newer", s=3460}}
+equal(ns.applyAppPlan(), "loaded"); equal(FCCPersonalDB.simBuild.talents, "-5502")
 print = realPrint
 ns.characterIdentity = function() return {key="realm:4:Testname:4:AnnaBear"} end
 FCCPersonalDB.simBuild = {talents="-5520", class="DRUID", context="Talent plan", metric=""}

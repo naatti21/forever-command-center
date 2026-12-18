@@ -625,6 +625,7 @@ function ns.updateTalentHighlight()
 end
 
 local function startTicker()
+    pcall(ns.applyAppPlan)
     ns.updateTalentHighlight()
     if ticker or type(C_Timer) ~= "table" or type(C_Timer.NewTicker) ~= "function" then return end
     -- The talent window reuses its buttons as it redraws and staged clicks change the plan's next
@@ -663,18 +664,15 @@ end
 -- ---------------------------------------------------------------------------
 local function appPlanFor(class, who)
     local list = type(ns.appPlans) == "table" and ns.appPlans or {}
-    local exact, legacy, forClass = nil, nil, {}
+    local exact, legacy = nil, nil
     for _, e in ipairs(list) do
         if type(e) == "table" and e.c == class and type(e.t) == "string" and type(e.s) == "number" then
-            forClass[#forClass + 1] = e
             if who and e.k == who.key and (not exact or e.s > exact.s) then exact = e end
             if who and who.legacyKey and e.k == who.legacyKey and (not legacy or e.s > legacy.s) then legacy = e end
         end
     end
     -- The realm key wins; a plan saved before the realm was known (legacy key) only when there is none.
-    if exact or legacy then return exact or legacy end
-    -- Without a readable name, a plan is used only when it is the one plan for this class.
-    if not who and #forClass == 1 then return forClass[1] end
+    return exact or legacy
 end
 
 -- Returns "loaded", "cleared", "current" or nil (nothing for this character).
@@ -684,12 +682,16 @@ function ns.applyAppPlan()
     if type(p) ~= "table" or p.schemaVersion ~= 1 or not ns.parseSimBuild then return end
     local class = ns.playerClass()
     if not class then return end
+    -- Only a plan saved for this very character is taken; without a readable name nothing is
+    -- imported now, and the next try (entering the world, opening the talent window) reads it again.
     local who = ns.characterIdentity and ns.characterIdentity()
-    if type(who) ~= "table" or type(who.key) ~= "string" then who = nil end
+    if type(who) ~= "table" or type(who.key) ~= "string" then return end
     local e = appPlanFor(class, who)
     if not e then return end
     local now = p.simBuild
-    local used = type(now) == "table" and math.max(tonumber(now.appSavedAt) or 0, tonumber(now.importedAt) or 0) or 0
+    -- App plans are ordered by when the app saved them; a plan pasted in game by its import time.
+    local used = 0
+    if type(now) == "table" then used = tonumber(now.appSavedAt) or tonumber(now.importedAt) or 0 end
     if type(now) == "table" and now.talents == e.t and (now.class or "DRUID") == class then
         now.appSavedAt = math.max(tonumber(now.appSavedAt) or 0, e.s)
         return "current"
@@ -743,11 +745,12 @@ if type(CreateFrame) == "function" then
     if events and events.RegisterEvent then
         pcall(events.RegisterEvent, events, "ADDON_LOADED")
         pcall(events.RegisterEvent, events, "PLAYER_LOGIN")
+        pcall(events.RegisterEvent, events, "PLAYER_ENTERING_WORLD")
         pcall(events.RegisterEvent, events, "PLAYER_LEVEL_UP")
         pcall(events.RegisterEvent, events, "PLAYER_REGEN_ENABLED")
         events:SetScript("OnEvent", function(_, event, arg)
             if event == "ADDON_LOADED" and arg == "Blizzard_PlayerSpells" then ns.hookTalentFrame()
-            elseif event == "PLAYER_LOGIN" then
+            elseif event == "PLAYER_LOGIN" or event == "PLAYER_ENTERING_WORLD" then
                 pcall(ns.applyAppPlan)
                 ns.hookTalentFrame()
             elseif event == "PLAYER_REGEN_ENABLED" then
