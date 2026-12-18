@@ -305,13 +305,20 @@ async function talentPage(target) {
         const saved = store.get();
         const plans = typeof anywhere !== "undefined" && anywhere.gamePlans ? anywhere.gamePlans() : null;
         const forThis = Boolean(row) && ownClass === cls;
-        const isSaved = Boolean(saved) && saved.talents === talentPlan.encode(plan);
+        // Only a plan in the character's shared profile reaches the PC; a draft kept on this device
+        // (made before the first sync) does not, until it is saved to the profile.
+        const profilePlan = row ? state.profiles[identity(row)]?.talentPlans?.[cls] : null;
+        const isSaved = Boolean(profilePlan) && profilePlan.talents === talentPlan.encode(plan);
+        const draftOnly = Boolean(row) && !isSaved && Boolean(saved) && saved.talents === talentPlan.encode(plan);
         // Only a plan the PC has received counts as sent: offline or still queued, the page says so.
         const online = typeof anywhere === "undefined" || !anywhere.online || anywhere.online();
         const queued = Boolean(row) && typeof anywhere !== "undefined" && (anywhere.pending?.() ?? [])
             .some(q => q.op?.kind === "profile" && q.op?.key === identity(row));
         const auto = Boolean(row) && plans?.status === "ready" && online && !queued;
-        if (row && plans?.status === "ready" && isSaved && forThis && !auto) {
+        if (auto && draftOnly && forThis) {
+            element(send, "p", `This plan is kept on this device only. Save it for ${row.name} to send it to the game.`, "callout warn");
+            action(send, `Save for ${row.name}`, () => { persist(); draw(); });
+        } else if (row && plans?.status === "ready" && isSaved && forThis && !auto) {
             element(send, "p", online ? "Saving to the PC. The plan goes to the game as soon as the PC has it."
                 : "Saved on this device. It goes to the game when this device reaches the PC again, or copy it by hand below.", "callout warn");
         } else if (auto && !isSaved) {
@@ -320,7 +327,7 @@ async function talentPage(target) {
             element(send, "p", `This is a ${data.classes[cls].name} plan. Choose your ${data.classes[cls].name} character at the top so the plan goes to them.`, "callout warn");
         } else if (auto) {
             const seen = row.talentWindow;
-            const inUse = seen && Number.isInteger(seen.planAt) && seen.planAt >= (saved.savedAt ?? 0) && seen.plan === saved.talents;
+            const inUse = seen && Number.isInteger(seen.planAt) && seen.planAt >= (profilePlan.savedAt ?? 0) && seen.plan === profilePlan.talents;
             element(send, "p", inUse ? `In use in game: ${row.name} has this plan.`
                 : `Sent to the game. In game press Sync in the FCC window (or log in again) and ${row.name} uses this plan.`, inUse ? "callout ok" : "callout");
         } else if (plans?.status === "addon-update") {
