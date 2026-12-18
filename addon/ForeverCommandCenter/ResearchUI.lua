@@ -222,7 +222,7 @@ function ns.importSimBuild()
             if not build or not p then
                 got = got:gsub("|", "||")
                 print("FCC: That is not text from the FCC app. It should start with FCCSIM1; but starts with \"" .. got:sub(1, 24) .. "\" (" .. #got .. " characters).")
-                print("FCC: In the app, open a simulation result and press Copy for the addon, then More > Import from app and Ctrl+V.")
+                print("FCC: In the app, open a simulation result and press Copy for the addon, then Talents > Import a build and Ctrl+V.")
                 return
             end
             build.importedAt = type(time) == "function" and time() or nil
@@ -237,7 +237,7 @@ function ns.importSimBuild()
             end
             if #build.ranks > 0 or not build.weights then
                 p.simBuild = build
-                print("FCC: Talent plan saved. The game's talent window now marks the next talent; More > Talents shows the order." .. (build.weights and " Stat weights saved too: Gear shows points." or ""))
+                print("FCC: Talent plan saved. The game's talent window now marks the next talent; the Talents tab shows the order." .. (build.weights and " Stat weights saved too: Gear shows points." or ""))
                 if ns.showSection then ns.showSection("Talents") end
                 if ns.updateTalentHighlight then ns.updateTalentHighlight() end
             else
@@ -732,6 +732,13 @@ local function drawTalentBoard(view, width, top, onTab)
     return height
 end
 
+-- The window's tabs, all on one row (no "More" menu): everything is one click away.
+local TABS = {"Overview", "Gear", "Talents", "Legacy", "Crafting"}
+local TAB_LABELS = {Overview="Briefing", Crafting="Professions"}
+-- Research views opened from the bottom of the Gear tab; the Gear tab stays lit and Back returns to it.
+local GEAR_SECTIONS = {Dungeons="Upgrades by dungeon", Targets="Gear targets", Research="Research findings", Patch="Patch simulations"}
+local GEAR_SECTION_ORDER = {"Dungeons", "Targets", "Research", "Patch"}
+
 local function refresh()
     if not window or not window:IsShown() then return end
     for _, c in ipairs(controls) do c:Hide() end
@@ -812,7 +819,10 @@ local function refresh()
     end
 
     local detail=selectedItem ~= nil or selectedDungeon ~= nil or selectedLegacyChallenge ~= nil
-    local compact=tab=="Overview" or tab=="More"
+    -- An item opened from the Briefing gets the wide window: Back sits on the tab row and needs the room.
+    local compact=tab=="Overview" and not detail
+    -- Research views without a tab of their own open from the Gear tab and go back to it.
+    local gearSub=GEAR_SECTIONS[tab] ~= nil
     local width=math.min(compact and 410 or 680, UIParent:GetWidth()-36)
     local height=math.min(compact and 308 or 512, UIParent:GetHeight()-36)
     window:SetSize(width,height)
@@ -830,11 +840,11 @@ local function refresh()
     scroll:SetPoint("TOPLEFT",12,(hasSearch or hasFilters) and -103 or -73)
     scroll:SetPoint("BOTTOMRIGHT",-31,12)
     for name, b in pairs(tabButtons) do
-        local active = name == tab or (name == "More" and tab ~= "Overview" and tab ~= "Gear" and tab ~= "Legacy")
+        local active = name == tab or (name == "Gear" and gearSub)
         b:SetActive(active and not selectedItem)
     end
-    heading:SetText(selectedItem and "Acquisition" or tab=="Overview" and "Character Briefing" or tab)
-    back:SetShown(detail)
+    heading:SetText(selectedItem and "Acquisition" or tab=="Overview" and "Character Briefing" or GEAR_SECTIONS[tab] or TAB_LABELS[tab] or tab)
+    back:SetShown(detail or gearSub)
     filter:SetText("Role: " .. (p and p.ui.role or "all"))
     horizon:SetText("Phase: " .. (p and p.ui.horizon or "all"))
     local term = hasSearch and search:GetText():lower() or ""
@@ -843,14 +853,9 @@ local function refresh()
     if not compact and pack and not compatible(pack) then
         row("Research build " .. pack.manifest.gameBuild .. " · Observed build " .. (snapshot and snapshot.gameBuild or "unknown"))
     end
-    if tab=="More" then
-        row("Import from app", ns.importSimBuild)
-        for _, section in ipairs({"Talents", "Dungeons", "Crafting", "Targets", "Research", "Patch"}) do
-            row(section, function() ns.showSection(section) end)
-        end
-    elseif tab=="Patch" and not selectedItem and not ns.feralResearch() then
+    if tab=="Patch" and not selectedItem and not ns.feralResearch() then
         row("Patch findings here are Feral Druid simulations.")
-        row("For this class: Simulation in the FCC desktop app, then Copy for the addon and More > Import from app.")
+        row("For this class: Simulation in the FCC desktop app, then Copy for the addon and Talents > Import a build.")
     elseif tab=="Patch" and not selectedItem then
         local candidate=pack and pack.mission007Candidate
         if not candidate then row("Mission 007 candidate is not installed.")
@@ -937,10 +942,19 @@ local function refresh()
             if matches(item, p, term) then itemRow(item, item.keeper .. " · "); found = true end
         end
         if not found then row("No matching research items.") end
+        if tab=="Gear" and term=="" then
+            section("Research")
+            local feral = ns.feralResearch()
+            for _, key in ipairs(GEAR_SECTION_ORDER) do
+                if feral or (key ~= "Research" and key ~= "Patch") then
+                    row(GEAR_SECTIONS[key], function() ns.showSection(key) end)
+                end
+            end
+        end
     elseif tab == "Overview" then
         cursor = cursor + drawBriefCard(width - 50, cursor) + 6
         if p and ns.simBuildStale(p.simBuild) then
-            row("|cffff9933Simulated build may be out of date.|r Open More > Talents.", function() if ns.showSection then ns.showSection("Talents") end end)
+            row("|cffff9933Simulated build may be out of date.|r Open Talents.", function() if ns.showSection then ns.showSection("Talents") end end)
         end
         if snapshot then
             local suggested=ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot) or {}
@@ -1002,7 +1016,7 @@ local function refresh()
             local stale = ns.simBuildStale(sim)
             if stale and sim.metric ~= "" then
                 row("|cffff9933Recommendation may be out of date.|r " .. stale)
-                row("Run the simulation again in the FCC app, then More > Import from app.", ns.importSimBuild)
+                row("Run the simulation again in the FCC app, then Import a new build below.", ns.importSimBuild)
             end
             row("|cffffd100" .. ns.talentPlanSummary(status, state) .. "|r")
         else
@@ -1234,7 +1248,7 @@ local function refresh()
         row("Enchanting · Druid and Warlock. Send tradeable Dream reagents to Druid.")
     elseif pack and not ns.feralResearch() then
         row("Research findings are Feral Druid simulations, so none apply to this character.")
-        row("For this class: Simulation in the FCC desktop app gives stat weights and a talent plan. Copy for the addon, then More > Import from app: Gear shows points and Talents the next pick.")
+        row("For this class: Simulation in the FCC desktop app gives stat weights and a talent plan. Copy for the addon, then Talents > Import a build: Gear shows points and Talents the next pick.")
         if activeWeights(p) then row("Stat weights in use · " .. (p.simWeights.context or "simulation"), function() ns.showSection("Gear") end) end
     elseif pack then
         row("Level 60 results apply to the simulated build, gear, APL and encounter.")
@@ -1375,11 +1389,17 @@ local function createWindow()
     sync:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
     tip(scaleUp, "Larger window", "Your size is remembered.")
     tip(scaleDown, "Smaller window", "Your size is remembered.")
-    local tabHelp = {Overview="Your character at a glance and what to do next.", Gear="Your equipment and researched upgrades.",
-        Legacy="Legacy challenges and dungeons still missing for this character.", More="Talents, dungeons, crafting, targets, research and patch notes."}
-    for i, section in ipairs({"Overview", "Gear", "Legacy", "More"}) do
-        local label = section=="Overview" and "Briefing" or section
-        tabButtons[section] = tabButton(window, label, 76, 8 + (i-1)*78, function()
+    local tabHelp = {Overview="Your character at a glance and what to do next.", Gear="Your equipment, researched upgrades, dungeon targets and research.",
+        Talents="Your talents and the plan from the FCC app, with the next pick.",
+        Legacy="Legacy challenges and dungeons still missing for this character.", Crafting="Professions on this character and across your characters."}
+    -- Widths follow the labels so all five tabs fit the 410 px Briefing window with room to spare.
+    local tabWidths = {Overview=74, Gear=58, Talents=70, Legacy=66, Crafting=94}
+    local tabX = 8
+    for _, section in ipairs(TABS) do
+        local label = TAB_LABELS[section] or section
+        local x = tabX
+        tabX = tabX + tabWidths[section] + 2
+        tabButtons[section] = tabButton(window, label, tabWidths[section], x, function()
             ns.showSection(section)
         end)
         tip(tabButtons[section], label, tabHelp[section])
@@ -1404,7 +1424,9 @@ local function createWindow()
         refresh()
     end)
     back = button(window, "Back", 64, "TOPRIGHT", window, "TOPRIGHT", -13, -39, function()
-        if selectedItem then selectedItem, selectedEntry = nil, nil else selectedDungeon,selectedLegacyChallenge = nil,nil end
+        if selectedItem then selectedItem, selectedEntry = nil, nil
+        elseif selectedDungeon or selectedLegacyChallenge then selectedDungeon,selectedLegacyChallenge = nil,nil
+        elseif GEAR_SECTIONS[tab] then ns.showSection("Gear"); return end
         scroll:SetVerticalScroll(0); refresh()
     end)
     tip(filter, "Role filter", "Click to switch: all roles, Cat, Bear.")
@@ -1454,7 +1476,7 @@ init:SetScript("OnEvent", function(self)
     if tracker then ns.updateTracker(); return end
     self:UnregisterEvent("PLAYER_LOGIN")
     local stale = personal() and ns.simBuildStale(personal().simBuild)
-    if stale then print("FCC: Your simulated build may be out of date. " .. stale .. " Run it again in the FCC app, then More > Import from app.") end
+    if stale then print("FCC: Your simulated build may be out of date. " .. stale .. " Run it again in the FCC app, then Talents > Import a build.") end
     pcall(self.RegisterEvent,self,"PLAYER_REGEN_DISABLED")
     pcall(self.RegisterEvent,self,"PLAYER_REGEN_ENABLED")
     if Minimap then

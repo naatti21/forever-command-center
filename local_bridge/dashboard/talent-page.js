@@ -349,7 +349,7 @@ async function talentPage(target) {
         const copy = simCopy(buttons, "Copy for the addon", packet);
         if (!auto) copy.className = "primary";
         simCopy(buttons, "Copy talent string", talentPlan.encode(plan));
-        element(more, "p", "In game, open FCC, then More, then Import from app. Paste with Ctrl+V and press Import.", "fine-print");
+        element(more, "p", "In game, open FCC, then Talents, then Import a build. Paste with Ctrl+V and press Import.", "fine-print");
         const text = element(more, "textarea");
         text.readOnly = true; text.rows = 3; text.value = packet;
     }
