@@ -53,10 +53,13 @@ function knownCraftingMilestone(row) {
         if (!craftingNames.has(p.name)) continue;
         const skill=[150,225,300].find(n=>p.rank<n&&p.maxRank>=n);
         if (!skill) continue;
-        const criterion=ledger.flatMap(group=>group.complete===true?[]:[{...group},...group.criteria])
-            .find(c=>c.complete===false && c.name?.toLowerCase().includes(p.name.toLowerCase()) && new RegExp(`\\b${skill}\\b`).test(c.name));
-        if (criterion) return {label:`Reach ${skill} ${p.name}`,profession:p.name,skill,complete:false};
+        if (craftingMilestoneOpen(row,p.name,skill,ledger)) return {label:`Reach ${skill} ${p.name}`,profession:p.name,skill,complete:false};
     }
+}
+// True when the shared Legacy ledger reports this profession's skill milestone as not yet done.
+function craftingMilestoneOpen(row, profession, skill, ledger=briefingModel.challenges(snapshots,row).rows) {
+    return ledger.flatMap(group=>group.complete===true?[]:[{...group},...group.criteria])
+        .some(c=>c.complete===false && c.name?.toLowerCase().includes(profession.toLowerCase()) && new RegExp(`\\b${skill}\\b`).test(c.name));
 }
 
 const classPatch = {

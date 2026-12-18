@@ -109,7 +109,7 @@ const altsModel = (() => {
         return `${Math.round(h / 24)} days`;
     }
     function rotation(rows, {rest = () => ({reason:"unknown"}), dungeons = () => [], legacyFree = () => null, legacySuggest = () => null,
-            milestone = () => null} = {}) {
+            milestoneOpen = () => false} = {}) {
         const out = [];
         for (const row of rows) {
             if (!row || typeof row.name !== "string") continue;
@@ -142,9 +142,8 @@ const altsModel = (() => {
             for (const p of professions(row).list) {
                 const step = nextStep(p);
                 if (step.kind === "train") { score += 15; reasons.push({kind:"profession", text:`${p.name}: ${step.text}`}); }
-                // Only a Legacy milestone the account has not completed yet (milestone(row) checks the shared ledger).
-                else if (step.kind === "milestone" && step.skill - p.rank <= 10 &&
-                         milestone(row)?.profession === p.name && milestone(row)?.skill === step.skill) {
+                // Only a Legacy milestone the account has not completed yet, checked per profession and skill.
+                else if (step.kind === "milestone" && step.skill - p.rank <= 10 && milestoneOpen(row, p.name, step.skill)) {
                     score += 10; reasons.push({kind:"profession", text:`${p.name}: ${step.text}`});
                 }
             }

@@ -69,10 +69,13 @@ console.log("Alts model passed: next step, plan status, coverage, summary, gold 
     assert.match(outside[0].reasons[1].text, /log out in an inn/);
     assert.deepEqual(m.rotation([{name:"Unknown", level:10}], {rest: () => ({reason:"no data"})}), []);
     const ench = {name:"Ench", level:10, professions:[{name:"Enchanting", rank:145, maxRank:150}]};
-    const close = m.rotation([ench], {milestone: () => ({profession:"Enchanting", skill:150})});
+    const close = m.rotation([ench], {milestoneOpen: (row, name, skill) => name === "Enchanting" && skill === 150});
     assert.equal(close[0].reasons[0].text, "Enchanting: 5 to 150 (Legacy)");
     // A milestone the account already completed (no open criterion) is not a reason to play.
-    assert.deepEqual(m.rotation([ench], {milestone: () => null}), []);
+    assert.deepEqual(m.rotation([ench], {milestoneOpen: () => false}), []);
+    // Each profession is checked on its own: an open Alchemy goal does not hide a close Enchanting one.
+    const two = {name:"Two", level:10, professions:[{name:"Alchemy", rank:100, maxRank:150}, {name:"Enchanting", rank:145, maxRank:150}]};
+    assert.equal(m.rotation([two], {milestoneOpen: () => true})[0].reasons[0].text, "Enchanting: 5 to 150 (Legacy)");
     // A full pool outranks a higher score from other reasons.
     const busy = {name:"Busy", level:30, professions:[{name:"Mining", rank:75, maxRank:75}]};
     const order = m.rotation([busy, {name:"Rested", level:20}], {rest: row => row.name === "Rested" ? {fullness:1} : {fullness:0.6},

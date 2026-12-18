@@ -157,7 +157,7 @@ function playNext(parent,now) {
     const dungeons=row=>options.filter(option=>option.character.id===row.id).map(option=>option.title);
     const legacy=new Map(legacyModel.characters(workingAssets.get("legacyTree"),snapshots).map(p=>[p.row.id,p]));
     const list=altsModel.rotation(snapshots,{rest:row=>briefRest(row,now),dungeons,legacyFree:row=>legacy.get(row.id)?.free,
-        legacySuggest:row=>legacy.get(row.id)?.next?.name,milestone:knownCraftingMilestone}).slice(0,3);
+        legacySuggest:row=>legacy.get(row.id)?.next?.name,milestoneOpen:(row,name,skill)=>craftingMilestoneOpen(row,name,skill)}).slice(0,3);
     const box=element(parent,"section","","play-next");
     element(box,"h3","Play next");
     if(!list.length) { element(box,"p","Nothing urgent: no full rested pool, Legacy dungeon or profession training waiting.","muted"); return; }
