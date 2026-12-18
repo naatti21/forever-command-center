@@ -507,6 +507,16 @@ do
     event("CRAFT_CLOSE")
     event("TRADE_SKILL_SHOW")
     assert(FCCDB.characters[key].recipes.trade and FCCDB.characters[key].recipes.craft, "both professions kept")
+    event("TRADE_SKILL_CLOSE")
+    -- With a timer, a window closed before the delayed save still keeps the read taken while open.
+    local queued
+    C_Timer = {After=function(_, callback) queued = callback end}
+    FCCDB.characters[key].recipes = nil
+    event("CRAFT_SHOW")
+    event("CRAFT_CLOSE")
+    assert(queued and not FCCDB.characters[key].recipes)
+    queued()
+    assert(FCCDB.characters[key].recipes.craft, "recipe read survives closing before the save")
     C_Timer = savedTimer
 end
 local toc = assert(io.open(ADDON_PATH .. ".toc"))
