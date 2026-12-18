@@ -372,6 +372,19 @@ async function talentPage(target) {
     }
 
     draw();
+    // Background syncs change what "Send to the game" can promise (online, queued save, PC delivery)
+    // without redrawing this page; refresh only that section, so an edit in progress is kept.
+    const sendState = () => {
+        const a = typeof anywhere !== "undefined" ? anywhere : null;
+        const p = row ? state.profiles[identity(row)]?.talentPlans?.[cls] : null;
+        return JSON.stringify([a?.online?.(), (a?.pending?.() ?? []).length, a?.gamePlans?.(), p?.talents, p?.savedAt]);
+    };
+    let lastSend = sendState();
+    const watchSend = setInterval(() => {
+        if (!send.isConnected) { clearInterval(watchSend); return; }
+        const now = sendState();
+        if (now !== lastSend) { lastSend = now; drawSend(); }
+    }, 1000);
     if (cls === "DRUID" && paths?.paths) {
         for (const [key, title] of [["mixed", "Research: Feral hybrid leveling"], ["cat-endgame", "Research: Cat endgame"], ["bear-endgame", "Research: Bear endgame"]]) {
             const box = element(view, "details"); element(box, "summary", title);

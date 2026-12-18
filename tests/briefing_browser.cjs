@@ -194,7 +194,9 @@ async function until(check,label) {
         await js("window.realOnline=anywhere.online;anywhere.online=()=>false;location.hash='#session';true");await view("Character Briefing");
         await js("location.hash='#talents';true");await view("Saved on this device. It goes to the game when this device reaches the PC again");
         assert(await js("document.querySelector('.tt-manual').open && !document.querySelector('.tt-send').innerText.includes('Sent to the game.')"),"Offline must open Copy by hand");
+        // Back online with the page left open: the section updates by itself, without navigation.
         await js("anywhere.online=window.realOnline;true");
+        await until(()=>js("document.querySelector('.tt-send').innerText.includes('Sent to the game.')"),"The send state did not refresh after reconnecting");
         await js("Array.from(document.querySelectorAll('.tt-detail button')).find(b=>b.textContent.startsWith('Editing')).click();true");
         await js("Array.from(document.querySelectorAll('.tt-cell')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
         await view("Needs 25 points in Feral Combat");
