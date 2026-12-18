@@ -9,12 +9,15 @@ const briefingModel = (() => {
     const aliases = new Map([[4275,"Shadowfang Keep"]]);
     const scope = row => typeof row?.legacy?.hardcore === "boolean" ? `ruleset:${row.legacy.hardcore}` : `character:${row.id}`;
     const time = row => row.legacy?.challengeCapturedAt ?? row.legacy?.capturedAt ?? 0;
-    const matched = criterion => aliases.get(criterion.assetID) ?? criterion.name;
+    const matched = criterion => findDungeon(criterion)?.name ?? criterion.name;
     const valid = n => typeof n === "number" && Number.isFinite(n) && n >= 0;
     const goalMarks = new Set(["Target","In progress"]);
     const unique = values => [...new Set(values)];
     // Without the shared catalog (research/legacy-dungeons.json) only the built-in bands are known.
-    let findDungeon = criterion => bands.has(criterion.name) ? {name:criterion.name, low:bands.get(criterion.name)[0], high:bands.get(criterion.name)[1]} : undefined;
+    let findDungeon = criterion => {
+        const name = aliases.get(criterion.assetID) ?? criterion.name;
+        if (bands.has(name)) return {name, low:bands.get(name)[0], high:bands.get(name)[1]};
+    };
     let dungeonList = () => [...bands.keys()].map(name => ({name, aliases:[]}));
     function useDungeonCatalog(catalog) {
         if (typeof catalog?.find !== "function") return;
@@ -46,7 +49,7 @@ const briefingModel = (() => {
             if (entry.complete === true) group.complete = true;
             for (const criterion of entry.criteria ?? []) {
                 const name = matched(criterion);
-                const id = bands.has(name) ? name : criterion.id ? `id:${criterion.id}` : criterion.assetID ? `asset:${criterion.assetID}` : name ?? `index:${criterion.index}`;
+                const id = findDungeon(criterion) ? name : criterion.id ? `id:${criterion.id}` : criterion.assetID ? `asset:${criterion.assetID}` : name ?? `index:${criterion.index}`;
                 const index = `${key}/${id}`;
                 if (!criteria.has(index)) {
                     const copy = {...criterion,name,key:index,observedAt:time(row)};
@@ -64,7 +67,7 @@ const briefingModel = (() => {
             return group.criteria.flatMap(criterion => {
                 const dungeon = criterion.complete === false ? findDungeon(criterion) : undefined;
                 const band = dungeon && [dungeon.low, dungeon.high];
-                if (!band || row.level < band[0] || row.level > band[1]) return [];
+                if (!band || !Number.isInteger(row.level) || row.level < band[0] || row.level > band[1]) return [];
                 const char = profiles(row), timing = evidenceFor(row), itemGoals = [];
                 for (const [id,mark] of Object.entries(char.items ?? {})) {
                     const card = itemLookup(Number(id));
@@ -107,7 +110,7 @@ const briefingModel = (() => {
                 candidates.push({kind:"rested",title:"Use the rested pool",character:row,duration:used?[minutes,minutes]:undefined,
                     goals:[measured ? `Last measured rested pool: ${pool} XP` :
                         used ? `Estimated bonus kill XP: ${Math.floor(used[0])}–${Math.floor(used[1])}` : "A rested pool is available"],
-                    unknown:measured ? ["Current rested pool and Well Rested rank"] :
+                    unknown:measured ? ["Current rested pool and Well Rested rank"] : estimate?.fromEmpty ? ["Starting rested pool unreported · estimated growth only"] :
                         used ? ["Travel time and next level's XP requirement"] : ["Kill XP rate and how much of the pool will be used"]});
             }
             const craft = input.crafting;

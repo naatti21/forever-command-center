@@ -20,3 +20,17 @@ Retired session rows and journal entries remain in SQLite. An upgraded browser m
 ## Backup and rollback
 
 Use the default Windows database at %LOCALAPPDATA%\FCC\anywhere.sqlite3 or the explicit --database path. The Python module local_bridge.db_tools takes the database path, followed by either backup DESTINATION or restore SOURCE --save-current-to DESTINATION. The backup uses SQLite's online backup API and validates integrity. Stop the Bridge before restoration. Restore first backs up the current database, then rotates the synchronization generation. Download pending drafts before rollback when feasible. The Bridge will ingest newer valid game observations again after restart.
+
+### Explicit gear comparisons (0.12.3)
+
+A profile may retain old stat weights for compatibility. Only an approved entry
+with a scope (character key including realm, classFile, spec, level 60 and job ID)
+can drive scores. The profile key must identify that same character. Cat and Bear
+follow the selected role. An explicitly applied other spec sets optional
+`gearSpec`, cleared by selecting a Feral role. Activation requires confirmation
+from the PC through the existing revision-checked operations endpoint. A
+rejected save never stages replacement weights as an offline draft.
+
+The optional FCCSIM1 weight fields are `c`, `spec`, `level` and `owner` (the
+UTF-8 character key in hex). Old talent plans remain readable. Unscoped weights
+remain dormant. Copy an approved result again to enable gear points.

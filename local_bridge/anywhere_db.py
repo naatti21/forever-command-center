@@ -90,7 +90,7 @@ def equipment(value):
 
 
 def valid_profile(value):
-    return (shape(value, ("role","items","prices","decisions"), ("materials","savedEquipment","agentAnalysis","equipmentSets","comparison","statWeights","talentPlans"))
+    return (shape(value, ("role","items","prices","decisions"), ("materials","savedEquipment","agentAnalysis","equipmentSets","comparison","statWeights","gearSpec","talentPlans"))
             and value["role"] in ("cat","bear")  # Druid research role; other specs use statWeights keys
             and mapping(value["items"], lambda k,v: item_id(k) and v in ("Unknown","Owned","Equipped","Target","In progress","Skip"))
             and mapping(value["prices"], lambda k,v: integer(v))
@@ -100,6 +100,8 @@ def valid_profile(value):
             and mapping(value.get("equipmentSets",{}),lambda k,v:text(k,100) and equipment(v),12)
             and valid_comparison(value.get("comparison",{}))
             and valid_stat_weights(value.get("statWeights",{}))
+            and ("gearSpec" not in value or (isinstance(value["gearSpec"], str)
+                 and value["gearSpec"] in value.get("statWeights", {})))
             and valid_talent_plans(value.get("talentPlans",{}))
             and ("agentAnalysis" not in value or (shape(value["agentAnalysis"], ("analysis",), ("confidence","receivedAt"))
                  and all(text(v, 20000 if k == "analysis" else 80, True) for k,v in value["agentAnalysis"].items()))))
@@ -121,8 +123,21 @@ def valid_stat_weights(value):
     def weight(k, v):
         return (isinstance(k, str) and k.isdigit() and int(k) < 40 and type(v) in (int, float)
                 and math.isfinite(v) and -100 <= v <= 100)
-    return mapping(value, lambda k, v: k in SPECS and shape(v, ("w", "at"), ("label",))
-                   and mapping(v["w"], weight, 40) and integer(v["at"]) and text(v.get("label", ""), 120, True), 4)
+
+    def scale(spec, entry):
+        # Unscoped scales remain readable for old devices but no longer drive scores.
+        if spec not in SPECS or not shape(entry, ("w", "at"), ("label", "scope")):
+            return False
+        if "scope" in entry:
+            scope = entry["scope"]
+            if not (shape(scope, ("character", "classFile", "level", "spec", "job"))
+                    and character(scope["character"]) and scope["classFile"] == SPECS[spec][0]
+                    and scope["level"] == 60 and scope["spec"] == spec
+                    and valid_id(scope["job"])):
+                return False
+        return (mapping(entry["w"], weight, 40) and integer(entry["at"])
+                and text(entry.get("label", ""), 120, True))
+    return mapping(value, scale, 4)
 
 
 def valid_comparison(value):
@@ -156,7 +171,14 @@ def valid_comparison(value):
 
 def valid_entity(kind, key, value):
     if kind == "profile":
-        return profile_key(key) and valid_profile(value)
+        if not profile_key(key) or not valid_profile(value):
+            return False
+        realm, first, surname = json.loads(key)
+        owner = f"name:{len(first.encode('utf-8'))}:{first}{surname}"
+        if realm:
+            owner = f"realm:{len(realm.encode('utf-8'))}:{realm}{owner}"
+        return all("scope" not in entry or entry["scope"]["character"] == owner
+                   for entry in value.get("statWeights", {}).values())
     if kind == "account":
         return key == "personal" and shape(value, ("notes","professions"), ("created",)) and text(value["notes"], 4000, True) and mapping(
             value["professions"], lambda k,v: re.fullmatch("[A-Z]+", k) and text(v, 200), 12) and mapping(
@@ -296,7 +318,7 @@ class Database:
             return result
 
     def migrate_browser(self, data):
-        if not shape(data, ("profiles","history")) or not mapping(data["profiles"],lambda k,v: profile_key(k) and valid_profile(v),100):
+        if not shape(data, ("profiles","history")) or not mapping(data["profiles"],lambda k,v: valid_entity("profile", k, v),100):
             raise ValueError("Invalid browser backup.")
         history=data["history"]
         if not isinstance(history,list) or len(history)>200 or any(

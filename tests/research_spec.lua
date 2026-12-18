@@ -264,7 +264,22 @@ assert(math.abs(ns.itemPoints({link="C"},caster.weights)-(20+5+0.5+1.6))<1e-9)
 equal(ns.enchantName(8481),"Medium Armor Kit"); equal(ns.enchantName(1),"Enchant #1")
 FCCPersonalDB.simWeights={w=weighted.weights}
 ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",equipment={{slot=15,itemID=220606,link="L",enchantID=247}}})
-ns.showSection("Gear"); assert(visible("gear points · your stat weights"))
+ns.showSection("Gear"); assert(not visible("gear points · your stat weights"))
+local function owner(id) return (id:gsub(".",function(c) return string.format("%02x",string.byte(c)) end)) end
+local scoped = assert(ns.parseSimBuild("FCCSIM1;c=DRUID;level=60;spec=cat;owner="..owner("name:9:SyntheticDruid")..";t=050021-541-055;w=1:1,18:0.791"))
+FCCPersonalDB.simWeights=scoped.scale
+local function testGear(level, role, first, expected)
+    FCCPersonalDB.ui.role=role
+    ns.updateSnapshot({name="Synthetic Druid",firstName=first,surname="Druid",level=level,classFile="DRUID",equipment={{slot=15,itemID=220606,link="L",enchantID=247}}})
+    ns.showSection("Gear"); equal(not not visible("gear points · your stat weights"),expected)
+end
+testGear(52,"cat","Synthetic",false)
+ns.showSection("Overview"); assert(visible("Rested not reported"))
+ns.showSection("More"); assert(visible("Import from app"))
+testGear(60,"bear","Synthetic",false)
+testGear(60,"cat","Different",false)
+testGear(60,"cat","Synthetic",true)
+ns.showSection("Overview"); assert(visible("Max level"))
 ns.showSection("Overview"); assert(visible("Synthetic Druid"))
 -- Other classes: no Cat/Bear research, class icon, own stat weights in tooltips, observed account professions.
 equal(ns.classIcon("MAGE"),"Interface\\Icons\\ClassIcon_Mage"); equal(ns.classIcon(nil),"Interface\\Icons\\INV_Misc_Book_09")
@@ -280,6 +295,10 @@ assert(visible("Idol of the Dream (Druid Leatherworking) is tracked on the Druid
 FCCPersonalDB.simWeights={w=caster.weights,context="Mage Fire raid"}
 local mageTip={lines={},AddLine=function(self,line) self.lines[#self.lines+1]=line end,GetItem=function() return "Staff","C" end,NumLines=function(self) return #self.lines end}
 FCCDB.advisorTooltips=nil; callbacks[1](mageTip,{id=999001})
+equal(mageTip.lines[1],nil)
+FCCPersonalDB.simWeights={w=caster.weights,context="Mage Fire raid",class="MAGE",level=60,spec="mage",owner=owner("name:9:SyntheticMage")}
+ns.updateSnapshot({name="Synthetic Mage",firstName="Synthetic",surname="Mage",level=60,classFile="MAGE"})
+callbacks[1](mageTip,{id=999001})
 equal(mageTip.lines[1],"FCC · 27.1 points · Mage Fire raid")
 ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID"})
 assert(ns.feralResearch())

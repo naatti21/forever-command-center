@@ -31,13 +31,13 @@ function briefEvidence(row) {
     return {...shared,dungeons,crafting};
 }
 function briefRest(row, now) {
-    const observed = Date.parse(status?.loadedAt??"") / 1000;
-    const at = now ?? (Number.isFinite(observed) ? observed : Math.max(0,...snapshots.map(x=>x.capturedAt??0)));
+    const at = now ?? Date.now() / 1000;
     if (row.level>=60) return {reason:"Maximum level"};
     // Legacy perks are shared by every character on the same ruleset, so another character's
     // observed Well Rested rank counts. Without any, estimate without the perk (a lower bound).
     let rank = briefingModel.wellRestedRank(row), assumed = false;
     if (rank == null) rank = snapshots.filter(s => s !== row && typeof s.legacy?.hardcore === "boolean" && s.legacy.hardcore === row.legacy?.hardcore)
+        .sort((a,b)=>(b.legacy.allocationCapturedAt ?? b.legacy.capturedAt ?? 0)-(a.legacy.allocationCapturedAt ?? a.legacy.capturedAt ?? 0))
         .map(s => briefingModel.wellRestedRank(s)).find(r => r != null);
     if (rank == null) { rank = 0; assumed = true; }
     const multiplier = 1+0.04*rank;
@@ -116,7 +116,8 @@ function briefingFacts(header,row,rested) {
         const where=rested.resting===true?"Last seen in a rest area":rested.resting===false?"Last seen outside a rest area":"Rest area not observed";
         const growth=rested.growing?`growing, ${rested.hours.toFixed(1)} h to full`:rested.hours===0||rested.fullness>=1?"full":
             rested.resting===false?"not growing; log out in an inn, a city or a sleeping bag to earn more":"not counted as growing";
-        element(header,"p",`Rested pool ${rested.assumed?"at least ":""}${Math.round(rested.fullness*100)}% · ${where} · ${growth}`+(rested.rankAssumed?" · Well Rested rank not yet observed":""));
+        element(header,"p",`Estimate · ${restLabel(rested)} · ${where} · ${growth}`+(rested.rankAssumed?" · Well Rested rank not yet observed":""));
+        if (rested.fromEmpty) element(header,"small","Starting pool not reported. Only modeled gains since the last observation are counted.");
         progress(header,"Estimated rested pool",rested.fullness,1);
         header.lastElementChild.classList.add("rest-meter");
     } else if(row.level<60) element(header,"p",`Rested estimate unavailable · ${rested.reason}.`,"muted");
@@ -171,12 +172,12 @@ function briefingNext(parent,row) {
     if(play&&play.r.fullness>0) {
         const c=card("Play next","");
         const h=element(c,"h3",play.e.name,"class-"+String(play.e.classFile??"").toLowerCase());
-        element(c,"p",`Level ${play.e.level} ${play.e.className??play.e.classFile??""} · ${play.r.assumed?"≥ ":""}${Math.round(play.r.fullness*100)}% rested${play.r.growing?" ↑":""}`);
-        element(c,"small","Most rested XP waiting of your leveling characters.","fine-print");
+        element(c,"p",`Level ${play.e.level} ${play.e.className??altsModel.CLASS_NAMES[play.e.classFile]??play.e.classFile??""} · ${restLabel(play.r)}`);
+        element(c,"small","Highest estimated rested percentage.","fine-print");
         if(identity(play.e)!==identity(row)) action(c,"Select "+play.e.firstName,()=>pick(identity(play.e))).className="secondary";
         h.title="Rested pool estimate";
     } else {
-        const c=card("Play next","No rested bonus waiting");
+        const c=card("Play next",below.length>leveling.length?"Rested data incomplete":below.length?"No rested bonus waiting":"Level cap");
         if(!below.length) element(c,"p","Every character is at the level cap.","fine-print");
         else if(leveling.length) element(c,"p","Park leveling characters in an inn or city to build rested XP.","fine-print");
         else element(c,"p","Rested XP can't be estimated yet. Log in with a leveling character and click Sync in the FCC window.","fine-print");
@@ -191,35 +192,43 @@ function briefingNext(parent,row) {
             itemChip(line,ups[0].id);
             element(line,"strong",pointsText(ups[0].gain),"gain");
             linkTo(c,"Open Equipment","equipment").className="source-link";
-        } else element(c,"p","Your gear is at least as good as everything researched for your level.","fine-print");
+        } else element(c,"p","No gain found among scored items for this build.","fine-print");
+    } else if (row.level < 60 && gear) {
+        const c=card("Leveling · "+row.firstName,"Equipment","brief-leveling");
+        element(c,"p","Check stats and sources. Level 60 scores are off.","fine-print");
+        linkTo(c,"Inspect gear","equipment").className="source-link";
     } else {
         const c=card("Gear · "+row.firstName,"Rate your gear");
-        element(c,"p",gear?"Run stat weights once to see which slots to upgrade first.":"Log in with this character so the addon can read its gear.","fine-print");
+        element(c,"p",gear?"Apply weights for this character and spec to compare slots.":"Log in with this character so the addon can read its gear.","fine-print");
         if(gear) linkTo(c,"Simulation → Stat weights","simulation").className="source-link";
     }
     // 3. Legacy: the next dungeon that finishes an account challenge, for whichever character fits.
-    const run=briefingModel.dungeonOptions(snapshots,briefingProfile,opportunity,briefEvidence)[0];
+    const run=briefingModel.dungeonOptions(snapshots,briefingProfile,opportunity,briefEvidence)
+        .sort((a,b)=>b.goals.length-a.goals.length ||
+            (a.band[1]-a.character.level)-(b.band[1]-b.character.level) ||
+            Number(b.character.id===row.id)-Number(a.character.id===row.id))[0];
     if(run) {
-        const c=card("Legacy dungeon",run.title);
+        const c=card("Legacy dungeon",run.title,"brief-run");
         const who=element(c,"p","");
         element(who,"span",run.character.name,"class-"+String(run.character.classFile??"").toLowerCase());
         who.append(` · levels ${run.band.join("–")}`);
         element(c,"small",run.goals.slice(0,2).join(" · "),"fine-print");
+        const remaining=run.band[1]-run.character.level;
+        if (remaining<=2) element(c,"small",remaining===0?"Last suggested level":`${remaining} more level${remaining===1?"":"s"} in range`,"fine-print");
         // The Legacy page follows the selected character's rule set, so select the suggested character first.
         if(identity(run.character)!==identity(row)) action(c,"Select "+(run.character.firstName??run.character.name)+" · Legacy",async()=>{await pick(identity(run.character));location.hash="#legacy";}).className="secondary";
         else linkTo(c,"Legacy challenges","legacy").className="source-link";
     } else {
-        const c=card("Legacy dungeon","Nothing open for your levels");
+        const c=card("Legacy dungeon","No confirmed match");
         linkTo(c,"Legacy challenges","legacy").className="source-link";
     }
 }
 function characterBriefing() {
     const row=current();
-    if(!row){element(view,"p","No character observation yet. Log out or /reload in Forever to import one.");return;}
-    briefingNext(view,row);
+    if(!row){element(view,"p","No character data yet. In WoW, open FCC and click Sync. Keep the PC bridge running.");return;}
     const grid=element(view,"div","","brief-grid");
     const roster=element(grid,"article","","brief-roster");
-    element(roster,"h3","Characters");
+    element(roster,"h3","Characters · "+snapshots.length);
     const ordered=[...snapshots].sort((a,b)=>Number(b.name===preferredMain)-Number(a.name===preferredMain)||a.name.localeCompare(b.name));
     const rests=new Map(ordered.map(entry=>[entry.id,briefRest(entry)]));
     const dungeon=briefingModel.dungeonOptions(snapshots,briefingProfile,opportunity,briefEvidence).find(option=>option.character.id===row.id);
@@ -234,8 +243,11 @@ function characterBriefing() {
         element(title,"strong",entry.name,"class-"+String(entry.classFile??"").toLowerCase());
         const xp=valid(entry.xp)&&valid(entry.xpMax)&&entry.xpMax>0&&entry.xp<entry.xpMax
             ? ` · ${Math.floor(entry.xp/entry.xpMax*100)}% XP` : "";
-        element(title,"small",`Level ${entry.level} · ${entry.className??entry.classFile??"Unknown class"}${xp}`);
-        element(summary,"span",entry.level>=60?"Max level":rested.reason?"Rested unknown":`${rested.assumed?"≥ ":""}${Math.round(rested.fullness*100)}% rested${rested.growing?" ↑":""}`,"brief-rest-label");
+        element(title,"small",`Level ${entry.level} · ${entry.className??altsModel.CLASS_NAMES[entry.classFile]??entry.classFile??"Unknown class"}${xp}`);
+        const status=element(summary,"span","","brief-status");
+        element(status,"span",entry.level>=60?"Max level":restLabel(rested),"brief-rest-label");
+        if (valid(entry.capturedAt) && entry.capturedAt > 0 && entry.capturedAt <= Date.now()/1000)
+            element(status,"small",agoText(entry.capturedAt));
         summary.onclick=async event=>{
             if(active) {
                 if(!matchMedia("(max-width:850px)").matches) event.preventDefault();
@@ -255,6 +267,7 @@ function characterBriefing() {
             element(facts,"h4","Notable observations");briefingNotes(facts,entry,dungeon);
         }
     }
+    briefingNext(grid,row);
     const facts=element(grid,"article","","brief-desktop-details");
     const heading=element(facts,"h3");
     element(heading,"span",row.level,"level-tag");
@@ -268,7 +281,8 @@ function characterBriefing() {
     const milestones=element(grid,"article","","brief-wide");
     element(milestones,"h3","Legacy milestones");
     const list=element(milestones,"div","","brief-legacy");
-    const criteria=legacy.rows.find(challenge=>challenge.key==="novice-spelunker");
+    const criteria=legacy.rows.find(group=>group.complete!==true && group.criteria.some(c=>c.complete===false))
+        ?? legacy.rows.find(group=>group.criteria.length);
     const highlights=criteria?.criteria.filter(entry=>entry.complete!==true).slice(0,2)??[];
     const complete=criteria?.criteria.find(entry=>entry.complete===true);
     if(complete) highlights.push(complete);

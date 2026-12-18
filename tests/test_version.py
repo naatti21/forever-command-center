@@ -15,6 +15,8 @@ class VersionTests(unittest.TestCase):
         self.assertRegex(version, r"^\d+\.\d+\.\d+$")
         self.assertEqual(__version__, version)
         self.assertEqual(_RequestHandler.server_version, "FCCBridge/" + version)
+        shell = (ROOT / "local_bridge/dashboard/connected.html").read_text(encoding="utf-8")
+        self.assertIn(f'data-fcc-version="{version}"', shell)
         toc = (ROOT / "addon/ForeverCommandCenter/ForeverCommandCenter.toc").read_text(encoding="utf-8")
         self.assertIn(f"## Version: {version}", toc)
         lua = (ROOT / "addon/ForeverCommandCenter/ForeverCommandCenter.lua").read_text(encoding="utf-8")

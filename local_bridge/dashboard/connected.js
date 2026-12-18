@@ -168,7 +168,7 @@ function recommendations() {
         const step=hybrid().find(r=>r.character_level>row.level);
         return step ? [{id:"level-"+step.order,type:"talent",label:step.name+" "+step.rank+" · level "+step.character_level,reason:"Feral hybrid leveling plan",confidence:"Estimate"}] : [];
     }
-    if (prefs.role === "bear") return [];
+    if (prefs.role === "bear" || prefs.gearSpec) return [];
     const selected=gearing(prefs.role,research[prefs.role].restricted.default_pool?.winner) ?? gearing(prefs.role,research[prefs.role].reference_id);
     if (!Array.isArray(row.equipment)) return [];
     const equipped=new Set(row.equipment.map(r=>r.itemID));
@@ -236,7 +236,7 @@ async function integration() {
     if(prefs.agentAnalysis) details(ask,"Saved agent analysis · Estimate",prefs.agentAnalysis);
     if(row) {
         const plan=card(grid,"Wishlist and addon targets","Move this character's wishlist between devices or tools, or send it to the in-game addon (Targets → Import Personal Plan).");
-        const role=select(plan,"Role priority",[["cat","Cat"],["bear","Bear"]],v=>{prefs.role=v;save();});
+        const role=select(plan,"Role priority",[["cat","Cat"],["bear","Bear"]],v=>{prefs.role=v;delete prefs.gearSpec;save();});
         role.value=prefs.role;
         const planButtons=element(plan,"div","","action-row");
         action(planButtons,"Addon targets package",()=>{
@@ -250,7 +250,7 @@ async function integration() {
             const plan=validatePersonalPlan(parseImport(text.value),row);
             const mapped={target:"Target",owned:"Owned",ignored:"Skip"};
             for (const [id,mark] of Object.entries(plan.items)) prefs.items[id]=mapped[mark];
-            prefs.role=plan.role; role.value=prefs.role;
+            prefs.role=plan.role; delete prefs.gearSpec; role.value=prefs.role;
             save(); display(plan);
         }).className="secondary";
         const prices=card(grid,"Material prices","Your own auction house prices, used when comparing crafted items.");

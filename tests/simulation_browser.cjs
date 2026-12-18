@@ -28,6 +28,12 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||"/usr/bin/chromium",args:["--no-sandbox"]});
         const page=await browser.newPage({viewport:{width:1280,height:900}});
         const errors=[];page.on("pageerror",error=>errors.push(error.message));
+        // The real upstream release must not make every synthetic v0.0.0 job stale.
+        await page.route("**/api/v1/sim/status", async route=>{
+            const response=await route.fetch(), json=await response.json();
+            json.freshness={latestEngine:"v0.0.0"};
+            await route.fulfill({response,json});
+        });
         await page.goto(url+"/connected#simulation");
         await page.getByText(/Ready · wowsimcli v0.0.0-test/).waitFor();
         // The page redraws once the character snapshot arrives; observed gear becomes the default.
@@ -54,9 +60,13 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         await page.locator("article:has(h3:text-is('Latest result')) .sim-weights").waitFor({timeout:60000});
         assert.match(await page.locator(".sim-weights tbody tr").first().innerText(),/^Crit rating\s+1\.60/);
         const pawn=await page.locator("article:has(h3:text-is('Latest result')) .sim-addon textarea").last().inputValue();
-        await page.getByText("Equipment page and Item Library now rate items with these weights").waitFor();
+        const apply=page.getByRole("button",{name:/^Apply cat weights to/});
+        await apply.waitFor();
+        assert.equal(await page.evaluate(()=>activeWeights()),null);
+        await apply.click();
+        await page.getByText(/Cat weights in use for Equipment/).first().waitFor({timeout:5000});
         const weightsPacket=await page.locator("article:has(h3:text-is('Latest result')) .sim-addon textarea").first().inputValue();
-        assert.match(weightsPacket,/^FCCSIM1;ctx=Cat  raid boss.*;t=050021-53200032123012125001-055;e=v0\.0\.0;d=[\d-]+;w=0:0\.500,1:1\.000,14:0\.400,17:1\.200,18:1\.600,19:0\.000,21:0\.000$/);
+        assert.match(weightsPacket,/^FCCSIM1;ctx=Cat  raid boss.*;t=050021-53200032123012125001-055;e=v0\.0\.0;d=[\d-]+;c=DRUID;spec=cat;level=60;owner=[0-9a-f]+;w=0:0\.500,1:1\.000,14:0\.400,17:1\.200,18:1\.600,19:0\.000,21:0\.000$/);
         if(process.env.LUA) {
             const check=join(scratch,"check-w.lua");
             await writeFile(check,`local f=setmetatable({},{__index=function() return function() end end}) function CreateFrame() return f end
@@ -68,6 +78,31 @@ local b=assert(ns.parseSimBuild(${JSON.stringify(weightsPacket)})) assert(b.weig
         await page.locator(".doll-score").waitFor();
         assert.match(await page.locator(".doll-score").innerText(),/^\d+ gear points · Cat weights/);
         assert(await page.locator(".doll-points").count()>=1);
+        assert(await page.evaluate(()=>{
+            const weights=activeWeights(), unknown={itemID:18420,slot:16,suffixID:999999};
+            return wornScore(unknown,weights)===null && wornScore({itemID:9999999},weights)===null &&
+                !upgradeFor(18420,weights,[{...unknown,itemID:9999999}]) &&
+                !canScore(18420,unknown.suffixID);
+        }));
+        // Same name is insufficient, and an approved Cat scale cannot cross roles or levels.
+        assert.deepEqual(await page.evaluate(()=>{
+            const row=current(), p=profile(), id=row.id;
+            const job={id:"test",modelLevel:60,specId:"cat",classFile:"DRUID",gearSource:"observed",observedLevel:60,characterId:id};
+            const checks=[simWeightReason(job,row,false)===""];
+            row.id="realm:4:Elsename:5:FeralDruid";
+            checks.push(!activeWeights() && !!simWeightReason(job,row,false));
+            row.id=id;
+            p.role="bear"; checks.push(!activeWeights() && !!simWeightReason(job,row,false));
+            p.gearSpec="cat"; checks.push(!activeWeights()); delete p.gearSpec;
+            p.role="cat"; row.level=24;
+            checks.push(!activeWeights() && !!simWeightReason(job,row,false));
+            view.replaceChildren(); equipmentPage();
+            checks.push(!document.querySelector(".doll-score"));
+            view.replaceChildren(); itemLibrary();
+            checks.push(!document.querySelector(".upgrade-chip") && !!document.querySelector('option[value="upgrade-now"]').parentElement.disabled);
+            row.level=60;
+            return checks;
+        }),[true,true,true,true,true,true,true]);
         await page.evaluate(()=>{location.hash="#simulation";});
         await page.locator("article:has(h3:text-is('Latest result')) .sim-weights").waitFor();
         assert.match(pawn,/^\( Pawn: v1: "FCC Cat raid": Class=Druid, Agility=1\.00, Strength=0\.50, Ap=0\.40, HitRating=1\.20, CritRating=1\.60 \)$/);
@@ -109,18 +144,28 @@ local b=assert(ns.parseSimBuild(${JSON.stringify(packet)})) assert(#b.ranks>10) 
         await page.getByLabel("Goal").selectOption("single");
         await page.getByRole("button",{name:"Run simulation"}).click();
         await page.locator("article:has(h3:text-is('Latest result')):has-text('Protection Warrior: tanking a boss') .sim-table th:text-is('DTPS')").waitFor({timeout:30000});
-        // A Druid's newer Balance scale drives gear points until Feral weights are simulated again.
+        // A newer Balance result must be explicitly confirmed, even for the same Druid.
         await page.getByRole("combobox",{name:/^Class/}).selectOption("DRUID");
         await page.getByRole("combobox",{name:/^Spec and build/}).selectOption("balance");
         await page.getByLabel("Goal").selectOption("weights");
         await page.getByLabel("Accuracy").selectOption("5000");
         await page.getByRole("button",{name:"Run simulation"}).click();
         await page.locator("article:has(h3:text-is('Latest result')):has-text('Balance: raid boss') .sim-weights").waitFor({timeout:60000});
-        await page.getByText("Equipment page and Item Library now rate items with these weights").waitFor();
+        const balance=page.getByRole("button",{name:/^Apply balance weights to/});
+        await balance.waitFor();
+        assert.equal(await page.evaluate(()=>activeWeights().scope.spec),"cat");
+        await page.route("**/api/v1/operations",route=>route.fulfill({status:409,json:{error:"Test conflict"}}));
+        await balance.click();
+        await page.getByText(/Could not confirm weights.*Test conflict/).waitFor({timeout:5000});
+        assert.equal(await page.evaluate(()=>activeWeights().scope.spec),"cat");
+        await page.unroute("**/api/v1/operations");
+        await balance.click();
+        await page.getByText(/Balance weights in use for Equipment/).first().waitFor({timeout:5000});
         assert.match(await page.locator("article:has(h3:text-is('Latest result'))").innerText(),/compared with one point of Spell damage/);
         await page.evaluate(()=>{location.hash="#equipment";});
         await page.locator(".doll-score").waitFor();
         assert.match(await page.locator(".doll-score").innerText(),/gear points · Balance weights/);
+        assert.deepEqual(await page.evaluate(()=>recommendations()),[],"no Cat research targets while comparing Balance");
         await page.evaluate(()=>{location.hash="#simulation";});
         await page.getByRole("combobox",{name:/^Class/}).waitFor();
         await page.getByLabel("Goal").selectOption("single");
