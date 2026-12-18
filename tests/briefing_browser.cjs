@@ -2,7 +2,7 @@
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
 const { once } = require("node:events");
-const { cp, mkdtemp, readFile, writeFile } = require("node:fs/promises");
+const { cp, mkdir, mkdtemp, readFile, writeFile } = require("node:fs/promises");
 const { join } = require("node:path");
 const { tmpdir } = require("node:os");
 
@@ -14,7 +14,11 @@ async function until(check,label) {
 
 (async()=>{
     const scratch=await mkdtemp(join(tmpdir(),"fcc-brief-fixture-"));
-    const save=join(scratch,"fixture.lua"), initial=Math.floor(Date.now()/1000)-30;
+    // A WoW-like layout, so the bridge finds the addon folder and writes the saved talent plans there.
+    const accountDir=join(scratch,"_forever_","WTF","Account","FIXTURE","SavedVariables"), addonDir=join(scratch,"_forever_","Interface","AddOns","ForeverCommandCenter");
+    await mkdir(accountDir,{recursive:true});await mkdir(addonDir,{recursive:true});
+    await writeFile(join(addonDir,"ForeverCommandCenter.toc"),"## Title: FCC fixture\n");
+    const save=join(accountDir,"ForeverCommandCenter.lua"), initial=Math.floor(Date.now()/1000)-30;
     await cp("local_bridge",join(scratch,"local_bridge"),{recursive:true});
     await cp("research",join(scratch,"research"),{recursive:true});
     const worker=join(scratch,"local_bridge","dashboard","sw.js");
@@ -30,7 +34,7 @@ async function until(check,label) {
         ["name:5:SpentDruid"]={firstName="Spent",surname="Druid",name="Spent Druid",classFile="DRUID",level=28,
            xp=3950,xpMax=5000,isResting=false,capturedAt=${initial},legacy={capturedAt=${initial},hardcore=false}},
         ["name:3:OldDruid"]={firstName="Old",surname="Druid",name="Old Druid",classFile="DRUID",level=35,capturedAt=${initial},legacy={capturedAt=${initial},hardcore=false}}
-    }}`;
+    },talentWindow={["name:3:AltDruid"]={status="ok",seenAt=${initial},frame=true,buttons=44,nodes=44,matched=44,total=44,marked=9,nextShown=true,next="Furor 2/5",class="DRUID"}}}`;
     await writeFile(save,fixture(false));
     const python=spawn(process.env.FCC_PYTHON||"python",["-m","local_bridge","--saved-variables",save,"--port","0","--database",join(scratch,"fixture.sqlite"),"--poll-interval","0.1"],{cwd:scratch});
     const launch=spawn(process.env.FCC_CHROMIUM||"chromium",["--headless=new","--no-sandbox","--disable-background-networking",
@@ -159,8 +163,17 @@ async function until(check,label) {
         assert(await js(`slotUpgrades([], {w:{"3":1}}, 56, {classFile:"DRUID",level:56}).get(16)?.id!==13385`),"An off-hand item must not be suggested for the main hand");
         assert(await js(`!slotUpgrades([{slot:16,itemID:18717}], {w:{"3":1}}, 60, {classFile:"DRUID",level:60}).has(17)`),"No off-hand suggestion next to a two-handed weapon");
         await js("location.hash='#talents';true");await view("Feral Combat");
-        await view("Send to the addon");
+        await view("Send to the game");
+        await view("the talent window marked Furor 2/5 with the gold glow. FCC found 44 of 44 talents.");
         assert(await js("document.querySelectorAll('.tt-tree').length===3 && document.querySelectorAll('.tt-arrow').length>0"));
+        // A saved plan goes to the addon folder by itself and the page says how to load it in game.
+        await js("Array.from(document.querySelectorAll('.tt-detail button')).find(b=>b.textContent.startsWith('Edit by clicking')).click();true");
+        await js("Array.from(document.querySelectorAll('.tt-cell')).find(e=>e.textContent.includes('Furor')).click();true");
+        await until(async()=>(await readFile(join(addonDir,"AppPlans.lua"),"utf8").catch(()=>"")).includes('{k="name:3:AltDruid", c="DRUID", t="-51-", l="Edited plan", s='),"The saved plan did not reach AppPlans.lua");
+        await js("anywhere.sync().then(()=>{location.hash='#session';return true})");await view("Character Briefing");
+        await js("location.hash='#talents';true");await view("Sent to the game. In game press Sync in the FCC window");
+        assert(await js("!document.querySelector('.tt-manual').open"),"Copy by hand stays closed when the PC delivers the plan");
+        await js("Array.from(document.querySelectorAll('.tt-detail button')).find(b=>b.textContent.startsWith('Editing')).click();true");
         await js("Array.from(document.querySelectorAll('.tt-cell')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
         await view("Needs 25 points in Feral Combat");
         await js("location.hash='#dungeons';true");await view("researched item");

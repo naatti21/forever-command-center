@@ -1006,7 +1006,7 @@ local function refresh()
             end
             row("|cffffd100" .. ns.talentPlanSummary(status, state) .. "|r")
         else
-            row("No talent plan yet. In the FCC app open Talents, pick a build and press Copy for the addon.")
+            row("No talent plan yet. In the FCC app open Talents and pick a build; it comes here by itself after Sync.")
         end
         if view then
             if talentTreeKey ~= view.key then

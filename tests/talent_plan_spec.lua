@@ -22,7 +22,19 @@ local function widget(kind)
     function w:SetFrameLevel(n) self.level = n end
     function w:GetFrameLevel() return self.level or 1 end
     function w:SetColorTexture() end
+    function w:SetTexture(t) if t == "missing" then return false end; self.texture = t; return true end
+    function w:SetTexCoord() end
+    function w:SetBlendMode() end
+    function w:SetTextColor() end
+    function w:SetJustifyH() end
+    function w:SetClampedToScreen() end
+    function w:GetStringHeight() return 12 end
+    function w:GetWidth() return 250 end
+    function w:GetRight() return 900 end
+    function w:GetLeft() return 100 end
+    function w:GetEffectiveScale() return 1 end
     function w:SetText(t) self.text = t end
+    function w:GetText() return self.text end
     function w:GetStringWidth() return 300 end
     function w:RegisterEvent(e) self.events = self.events or {}; self.events[e] = true end
     function w:SetScript(k, f) self.scripts[k] = f end
@@ -98,29 +110,139 @@ FCCPersonalDB.simBuild = {talents="-0520", class="DRUID", context="x", metric=""
 status, state = ns.talentPlanState()
 assert(ns.talentPlanSummary(status, state):find("Respec needed: Ferocity has 5", 1, true))
 
--- The game's talent window: the glow goes on the button for the next node and follows redraws.
-FCCPersonalDB.simBuild = {talents="-5520", class="DRUID", context="Talent plan", metric=""}
-local buttons = {[502]=widget("Button"), [503]=widget("Button")}
+-- The game's talent window: gold glow and number 1 on the next talent, number 2 on the one after,
+-- dimmed talents outside the plan, a panel with the next picks, and a record for the app.
+FCCPersonalDB = {schemaVersion=1, ui={}, simBuild={talents="-5520", class="DRUID", context="Talent plan", metric=""}}
+FCCDB = {schemaVersion=2, characters={}}
+ns.characterIdentity = function() return {key="realm:4:Testname:4:AnnaBear", legacyKey="name:4:AnnaBear"} end
+ns.gameBuild = function() return "1.60.1.71346" end
+function GetSpellTexture(id) return "icon-" .. id end
+nodes[504] = {currentRank=0, activeRank=0, entryIDs={904}}                -- Feral Instinct: not in the plan
+defs[904] = 134401
+local treeNodes = {501, 502, 503, 504}
+C_Traits.GetTreeNodes = function() return treeNodes end
+local buttons = {[501]=widget("Button"), [502]=widget("Button"), [503]=widget("Button"), [504]=widget("Button")}
 local talents = widget("Frame")
-function talents:GetTalentButtonByNodeID(id) return buttons[id] end
+local function nodeButtons()
+    local list = {}
+    for id, b in pairs(buttons) do b.GetNodeID = function() return id end; list[#list + 1] = b end
+    return list
+end
+-- The real window enumerates its pooled buttons; GetTalentButtonByNodeID is the fallback.
+function talents:EnumerateAllTalentButtons() local list, k = nodeButtons(), 0; return function() k = k + 1; return list[k] end end
 PlayerSpellsFrame = widget("Frame"); PlayerSpellsFrame.TalentsFrame = talents
 talents.parent = PlayerSpellsFrame
+for _, b in pairs(buttons) do b.parent = talents; b.shown = true end
 local ticks = 0
 C_Timer = {NewTicker=function(_, fn) ticks = ticks + 1; return {Cancel=function() end, fn=fn} end, After=function(_, fn) fn() end}
 events.scripts.OnEvent(events, "ADDON_LOADED", "Blizzard_PlayerSpells")
-assert(talents.hooks.OnShow and talents.hooks.OnHide)
+assert(talents.hooks.OnShow and talents.hooks.OnHide and PlayerSpellsFrame.hooks.OnShow)
 PlayerSpellsFrame:Show(); talents:Show()
 talents.hooks.OnShow()
 equal(ticks, 1)
-local glow
-for _, w in ipairs(created) do if w.parent == buttons[502] and w.kind == nil then glow = w end end
-glow = glow or (function() for _, w in ipairs(created) do if w.parent == buttons[502] then return w end end end)()
-assert(glow and glow.shown, "glow on Furor")
+local function markerOn(button)
+    for _, w in ipairs(created) do if w.parent == button and w.dim and w.shown then return w end end
+end
+local m = assert(markerOn(buttons[502]), "marker on Furor")
+assert(m.glow and m.glow.shown and m.pulse:IsPlaying(), "Furor glows")
+equal(m.badge.text.text, "1"); assert(m.badge.shown and not m.dim.shown)
+local second = assert(markerOn(buttons[503]), "marker on Feral Swiftness")
+equal(second.badge.text.text, "2"); assert(not second.glow.shown)
+assert(markerOn(buttons[504]).dim.shown, "Feral Instinct is dimmed")
+equal(markerOn(buttons[501]), nil)  -- Ferocity is done: the game's own art shows it
+local panel
+for _, w in ipairs(created) do if w.rows then panel = w end end
+assert(panel and panel.shown, "panel")
+equal(panel.title.text, "FCC: Talent plan")
+equal(panel.rows[1].name.text, "Furor  2-5/5"); equal(panel.rows[1].icon.texture, "icon-17056")
+equal(panel.rows[2].name.text, "Feral Swiftness  1-2/2")
+local check = FCCDB.talentWindow["realm:4:Testname:4:AnnaBear"]
+equal(check.status, "ok"); equal(check.next, "Furor 2/5"); equal(check.nextShown, true)
+equal(check.matched, 4); equal(check.buttons, 4); equal(check.marked, 3); equal(check.plan, "-552-")
+equal(check.gameBuild, "1.60.1.71346")
+-- Without EnumerateAllTalentButtons the window is asked node by node.
+talents.EnumerateAllTalentButtons = nil
+function talents:GetTalentButtonByNodeID(id) return buttons[id] end
 nodes[502].currentRank = 5   -- Furor bought to 5: the next pick is Feral Swiftness
 ns.updateTalentHighlight()
-equal(glow.parent, buttons[503])
+m = assert(markerOn(buttons[503])); equal(m.badge.text.text, "1"); assert(m.glow.shown)
+equal(markerOn(buttons[502]), nil)
+-- Marks off: only the next pick keeps its glow.
+FCCPersonalDB.ui.talentMarks = false
+ns.updateTalentHighlight()
+equal(markerOn(buttons[504]), nil); assert(markerOn(buttons[503]).glow.shown)
+equal(panel.toggle.text, "Show marks")
+panel.toggle.scripts.OnClick()
+equal(FCCPersonalDB.ui.talentMarks, true); assert(markerOn(buttons[504]))
+-- The next pick in a tree the window does not show: the panel says where it is.
+buttons[503].shown = false
+ns.updateTalentHighlight()
+equal(FCCDB.talentWindow["realm:4:Testname:4:AnnaBear"].nextShown, false)
+assert(panel.note.text:find("in the Feral Combat tree", 1, true), panel.note.text)
+buttons[503].shown = true
+-- A client difference that raises an error hides the marks and is recorded, never thrown.
+local realGroups = ns.talentPlanGroups
+ns.talentPlanGroups = function() error("boom") end
+ns.updateTalentHighlight()
+ns.talentPlanGroups = realGroups
+equal(FCCDB.talentWindow["realm:4:Testname:4:AnnaBear"].status, "error")
+assert(FCCDB.talentWindow["realm:4:Testname:4:AnnaBear"].error:find("boom", 1, true))
+assert(not panel.shown and not markerOn(buttons[503]))
+-- Talents the game renumbered: found by spell id, then by spell name.
+local realDefs = C_Traits.GetEntryInfo
+C_Traits.GetEntryInfo = function(_, entry) return {definitionID=entry + 5000} end
+C_Traits.GetDefinitionInfo = function(def) return {spellID=def == 5902 and 17056 or 900000 + def} end
+C_Spell = {GetSpellName=function(id) return id == 905903 and "FERAL SWIFTNESS" or nil end}
+local liveRanks, liveIds, read = ns.liveTalentRanks(druid)
+equal(liveIds[2][2], 502); equal(liveIds[2][3], 503); equal(read.matched, 2); equal(read.nodes, 4)
+C_Spell = nil
+C_Traits.GetEntryInfo = function() return {definitionID=1} end
+C_Traits.GetDefinitionInfo = function() return {} end
+local st = ns.talentPlanState()
+equal(st, "nomatch")
+ns.updateTalentHighlight()
+assert(panel.shown and panel.sub.text:find("does not recognise", 1, true))
+equal(FCCDB.talentWindow["realm:4:Testname:4:AnnaBear"].status, "nomatch")
+C_Traits.GetEntryInfo = realDefs
+C_Traits.GetDefinitionInfo = function() return {} end
+nodes[502].currentRank = 1
 talents:Hide(); talents.hooks.OnHide()
-assert(not glow.shown)
+assert(not panel.shown and not markerOn(buttons[502]))
+
+-- Plans from the desktop app (AppPlans.lua): the newest one for this character replaces the plan in use.
+assert(loadfile(base .. "AppPlans.lua"))("ForeverCommandCenter", ns)
+equal(#ns.appPlans, 0)
+function ns.parseSimBuild(text)
+    local ctx, c, t = text:match("^FCCSIM1;ctx=(.-);c=(%u+);t=([%d%-]+)$")
+    return ctx and {talents=t, class=c, context=ctx, metric="", ranks={}} or nil
+end
+local saved, realPrint = {}, print
+print = function(s) saved[#saved + 1] = s end
+ns.appPlans = {
+    {k="realm:4:Testname:4:AnnaBear", c="DRUID", t="-5502", l="Bear; leveling", s=2000},
+    {k="realm:4:Testname:4:AnnaBear", c="MAGE", t="05", l="Wrong class", s=3000},
+    {k="realm:4:Other:4:AnnaBear", c="DRUID", t="-55", l="Someone else", s=4000},
+}
+FCCPersonalDB.simBuild.importedAt = 1000
+equal(ns.applyAppPlan(), "loaded")
+equal(FCCPersonalDB.simBuild.talents, "-5502"); equal(FCCPersonalDB.simBuild.context, "Bear  leveling")
+equal(FCCPersonalDB.simBuild.appSavedAt, 2000)
+assert(saved[1]:find("Talent plan from the app: Bear  leveling", 1, true))
+equal(ns.applyAppPlan(), "current")
+-- A plan pasted in game later than the app's stays.
+FCCPersonalDB.simBuild = {talents="-5", class="DRUID", context="Pasted", metric="", importedAt=2500}
+equal(ns.applyAppPlan(), "current"); equal(FCCPersonalDB.simBuild.talents, "-5")
+-- Legacy key (no realm yet) and the single-plan fallback when the name cannot be read.
+ns.appPlans = {{k="name:4:AnnaBear", c="DRUID", t="-5501", l="Legacy key", s=3000}}
+equal(ns.applyAppPlan(), "loaded"); equal(FCCPersonalDB.simBuild.talents, "-5501")
+ns.characterIdentity = function() return nil end
+ns.appPlans = {{k="realm:1:X:1:Ab", c="DRUID", t="-5503", l="Only plan", s=3500}}
+equal(ns.applyAppPlan(), "loaded")
+ns.appPlans[2] = {k="realm:1:Y:1:Ab", c="DRUID", t="-5504", l="Second", s=3600}
+equal(ns.applyAppPlan(), nil)
+print = realPrint
+ns.characterIdentity = function() return {key="realm:4:Testname:4:AnnaBear"} end
+FCCPersonalDB.simBuild = {talents="-5520", class="DRUID", context="Talent plan", metric=""}
 
 -- The chat line on a level up.
 local lines = {}

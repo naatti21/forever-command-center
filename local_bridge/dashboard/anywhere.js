@@ -161,6 +161,10 @@ const anywhere = (() => {
             }
             s.cursor=reply.cursor;s.generation=reply.generation;
             if(typeof reply.appVersion==="string"&&/^\d+\.\d+\.\d+$/.test(reply.appVersion)) s.appVersion=reply.appVersion;
+            // Whether the PC hands saved talent plans to the addon (AppPlans.lua).
+            const plans=reply.gamePlans;
+            s.gamePlans=plans&&["ready","waiting","no-addon","error"].includes(plans.status)
+                ?{status:plans.status,plans:Number.isInteger(plans.plans)?plans.plans:0,writtenAt:Number.isInteger(plans.writtenAt)?plans.writtenAt:null}:null;
             // Remember that the characters must be fetched until a fetch succeeds: the cursor has already
             // moved past this change, so a failed or timed-out fetch would otherwise never be retried.
             if(reply.observationsChanged) s.snapshotDue=true;
@@ -259,7 +263,8 @@ const anywhere = (() => {
     return {get,values,enqueue,sync,api,discard,confirmProfile, pending:()=>data.queue, generation:()=>data.generation,
         archivedSessions:()=>data.retiredSessions,
         lastSync:()=>data.lastSync, snapshot:()=>data.snapshot && {...data.snapshot,...(online?{}:{status:"offline"})},
-        load:()=>update(()=>{}), online:()=>online, displayStatus, appVersion:()=>data.appVersion??null};
+        load:()=>update(()=>{}), online:()=>online, displayStatus, appVersion:()=>data.appVersion??null,
+        gamePlans:()=>data.gamePlans??null};
 })();
 
 // The PC serves sw.js with no-store, so asking the worker to update after each sync picks up a new

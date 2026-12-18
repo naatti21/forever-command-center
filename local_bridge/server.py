@@ -167,6 +167,10 @@ class _RequestHandler(BaseHTTPRequestHandler):
             payload=db.sync(after,generation)
             payload["bridge"]=self.server.store.payload(include_snapshot=False)
             payload["appVersion"]=__version__
+            plans=getattr(self.server,"game_plans",None)
+            if plans is not None:
+                # Whether saved talent plans reach the addon: status, count, time. No paths.
+                payload["gamePlans"]=plans.status()
         elif parsed.path=="/api/v1/history" and not parsed.query:
             payload=db.observations(history=True)
         elif parsed.path=="/api/v1/retired-sessions" and not parsed.query and self._request_origin().startswith("http://"):
@@ -311,9 +315,10 @@ class _RequestHandler(BaseHTTPRequestHandler):
         pass
 
 
-def make_server(store, port, database=None, remote_host=None, remote_login=None, simulation=None):
+def make_server(store, port, database=None, remote_host=None, remote_login=None, simulation=None, game_plans=None):
     server = _BridgeServer(("127.0.0.1", port), _RequestHandler)
     server.simulation = simulation
+    server.game_plans = game_plans
     server.store = store
     server.database = database
     server.remote_host = remote_host

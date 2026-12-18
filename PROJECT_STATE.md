@@ -1,6 +1,6 @@
 # PROJECT_STATE: Forever Command Center
 
-Updated: 2026-12-17 · Version on `main`: 0.12.2 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+Updated: 2026-12-18 · Version on `main`: 0.12.3 (0.14.0 in review: talent plan delivery + window marks) · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
 
 ## What it is
 
@@ -19,6 +19,7 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 - Version must match in `VERSION`, the addon `.toc`, Lua `local VERSION`, `dist/` zip (`tests/test_version.py`).
 - New dashboard file: add it to `server.py` `_ASSETS`, `tools/build_anywhere.py`, `sw.js` paths and a script tag. Run `python tools/build_anywhere.py` after dashboard changes.
 - Talent data: `local_bridge/simulation/data/<class>-talents.json` → `tools/build_talent_trees.py` → `dashboard/talent-trees.json` + addon `TalentTrees.lua`. Pick-order rule shared by `talent-plan.js` and `TalentPlan.lua` (fixtures `tests/fixtures/talent-order.*`).
+- Talent plan delivery (0.14.0): plans saved on the Talents page live in profiles (`talentPlans[CLASS]`); `local_bridge/game_plans.py` rewrites the addon's `AppPlans.lua` (data only, ASCII with decimal escapes) every 5 s when they change; the addon loads the newest plan for its character key at login/Sync (`ns.applyAppPlan`). The addon writes what the talent window showed to `FCCDB.talentWindow[key]`; `snapshot.py` attaches it to the character as `talentWindow` and the Talents page shows it as "Game check".
 - Legacy rules: `research/legacy-tree.json` (must match `legacy_optimizer.PERKS`), `dashboard/legacy-model.js`. Alts: `dashboard/alts-model.js`.
 - Sim-watch: nightly `.github/workflows/sim-watch.yml` compares the newest wowsimcli to `research/sim-watch/baseline.json`.
 - Root docs other than `AGENTS.md`, `CLAUDE.md`, `SECURITY.md`, `CHANGELOG.md`, `README.md`, `MOBILE_SETUP.md`, `ADDON_USER_GUIDE.md` are early-December audits and plans; treat them as history, not current state.
@@ -29,7 +30,7 @@ Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + up
 
 ## Known issues and open checks
 
-- Not verified in the real game client: talent highlight on non-Druids, class-neutral addon (minimap icon, tooltip points), Legacy dungeon detection and 20 dungeon level ranges (Classic values), whether ReloadUI from a timer (AFK auto-sync) is allowed.
+- Not verified in the real game client: the 0.14.0 talent window marks and panel (check `talentWindow` in his SavedVariables or the Talents page "Game check" after he opens the window once), talent highlight on non-Druids, class-neutral addon (minimap icon, tooltip points), Legacy dungeon detection and 20 dungeon level ranges (Classic values), whether ReloadUI from a timer (AFK auto-sync) is allowed.
 - `tests/connected_browser.cjs` fails (Level 60 heading timeout) and is not in CI.
 - Open PR #22 (Codex 0.12.3 polish: sim weights bound to character, sync data kept), draft, `needs-game-test`; awaits Claude's review. PR #2 is stale.
 

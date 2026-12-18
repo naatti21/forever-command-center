@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.0 Talent plans reach the game by themselves, and the talent window shows the way — pending review
+
+- The plan you save on the Talents page goes to the addon by itself: the PC app writes it into the addon folder, and the game picks it up at login or when you press Sync in the FCC window. No more copy and paste (Copy by hand is still there for a phone without the PC).
+- The game's own talent window now marks the plan on its own talent icons: the next pick glows gold and pulses, the next picks get gold numbers 1, 2, 3, talents planned for later get a green edge, points the plan does not have get a red edge, and talents outside the plan are dimmed. A panel beside the window lists the next five picks with their icons, tree and point numbers. "Hide marks" keeps only the gold glow.
+- The addon records what it saw when the talent window was open (talents found, marks drawn, any error), and the Talents page shows it as "Game check", so you can see whether the marks work without reporting back.
+- Talents are found even if a game update renumbers them (by spell id, then by name), and a client difference hides the marks quietly instead of raising a Lua error.
+
 ## 0.12.3 Character-specific comparisons and reliable sync — pending review
 
 - Opening a simulation leaves gear ratings alone. Apply weights on the PC for the matching level 60 character and spec. Earlier weights without a character and level stay saved but inactive. A rejected save keeps the previous scale. Leveling characters can inspect stats and sources without endgame scores.
