@@ -68,8 +68,17 @@ console.log("Alts model passed: next step, plan status, coverage, summary, gold 
     const outside = m.rotation([{name:"Out", level:10}], {rest: () => ({fullness:0.7, resting:false})});
     assert.match(outside[0].reasons[1].text, /log out in an inn/);
     assert.deepEqual(m.rotation([{name:"Unknown", level:10}], {rest: () => ({reason:"no data"})}), []);
-    const close = m.rotation([{name:"Ench", level:10, professions:[{name:"Enchanting", rank:145, maxRank:150}]}], {});
+    const ench = {name:"Ench", level:10, professions:[{name:"Enchanting", rank:145, maxRank:150}]};
+    const close = m.rotation([ench], {milestone: () => ({profession:"Enchanting", skill:150})});
     assert.equal(close[0].reasons[0].text, "Enchanting: 5 to 150 (Legacy)");
+    // A milestone the account already completed (no open criterion) is not a reason to play.
+    assert.deepEqual(m.rotation([ench], {milestone: () => null}), []);
+    // A full pool outranks a higher score from other reasons.
+    const busy = {name:"Busy", level:30, professions:[{name:"Mining", rank:75, maxRank:75}]};
+    const order = m.rotation([busy, {name:"Rested", level:20}], {rest: row => row.name === "Rested" ? {fullness:1} : {fullness:0.6},
+        dungeons: row => row === busy ? ["A", "B"] : []});
+    assert.ok(order[1].score > order[0].score);
+    assert.deepEqual(order.map(x => x.row.name), ["Rested", "Busy"]);
 }
 
 // Legacy Well Rested is named when it is part of the estimate, and flagged when its rank is unknown.

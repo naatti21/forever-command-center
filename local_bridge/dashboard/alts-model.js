@@ -108,16 +108,17 @@ const altsModel = (() => {
         if (h < 36) return `${Math.round(h)} h`;
         return `${Math.round(h / 24)} days`;
     }
-    function rotation(rows, {rest = () => ({reason:"unknown"}), dungeons = () => [], legacyFree = () => null, legacySuggest = () => null} = {}) {
+    function rotation(rows, {rest = () => ({reason:"unknown"}), dungeons = () => [], legacyFree = () => null, legacySuggest = () => null,
+            milestone = () => null} = {}) {
         const out = [];
         for (const row of rows) {
             if (!row || typeof row.name !== "string") continue;
             const reasons = [];
-            let score = 0;
+            let score = 0, full = false;
             const r = row.level < 60 ? rest(row) : null;
             if (r && !r.reason && Number.isFinite(r.fullness)) {
                 const pct = Math.floor(r.fullness * 100);
-                if (r.fullness >= 0.99) { score += 100; reasons.push({kind:"rested", text:"Rested pool full · more rest is wasted"}); }
+                if (r.fullness >= 0.99) { full = true; score += 100; reasons.push({kind:"rested", text:"Rested pool full · more rest is wasted"}); }
                 else if (r.fullness >= 0.5) {
                     score += Math.round(60 * r.fullness);
                     reasons.push({kind:"rested", text:`${r.assumed ? "≥ " : ""}${pct}% rested` +
@@ -141,13 +142,16 @@ const altsModel = (() => {
             for (const p of professions(row).list) {
                 const step = nextStep(p);
                 if (step.kind === "train") { score += 15; reasons.push({kind:"profession", text:`${p.name}: ${step.text}`}); }
-                else if (step.kind === "milestone" && step.skill - p.rank <= 10) {
+                // Only a Legacy milestone the account has not completed yet (milestone(row) checks the shared ledger).
+                else if (step.kind === "milestone" && step.skill - p.rank <= 10 &&
+                         milestone(row)?.profession === p.name && milestone(row)?.skill === step.skill) {
                     score += 10; reasons.push({kind:"profession", text:`${p.name}: ${step.text}`});
                 }
             }
-            if (score > 0) out.push({row, score, reasons});
+            if (score > 0) out.push({row, score, reasons, full});
         }
-        return out.sort((a, b) => b.score - a.score || (b.row.level ?? 0) - (a.row.level ?? 0) || a.row.name.localeCompare(b.row.name));
+        // A full pool is wasting rest right now, so those characters always come first.
+        return out.sort((a, b) => Number(b.full) - Number(a.full) || b.score - a.score || (b.row.level ?? 0) - (a.row.level ?? 0) || a.row.name.localeCompare(b.row.name));
     }
 
     return {rotation, CLASSES, CLASS_NAMES, CRAFTING, GATHERING, PRIMARY, professions, nextStep, planNames, planStatus, coverage, byClass, summary, gold, ago};
