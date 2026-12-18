@@ -155,7 +155,43 @@ const altsModel = (() => {
         return out.sort((a, b) => Number(b.full) - Number(a.full) || b.score - a.score || (b.row.level ?? 0) - (a.row.level ?? 0) || a.row.name.localeCompare(b.row.name));
     }
 
-    return {rotation, CLASSES, CLASS_NAMES, CRAFTING, GATHERING, PRIMARY, professions, nextStep, planNames, planStatus, coverage, byClass, summary, gold, ago};
+    // Recipes that still give skill: orange (optimal) always, yellow (medium) usually. From the last
+    // time each profession window was open, so the age is part of the answer.
+    function skillUps(rows, limit = 6) {
+        const out = [];
+        for (const row of rows) for (const [profession, entry] of Object.entries(row?.recipes ?? {})) {
+            const list = Array.isArray(entry?.recipes) ? entry.recipes : [];
+            const pick = kind => list.filter(r => r.difficulty === kind)
+                .sort((a, b) => (b.available ?? 0) - (a.available ?? 0) || a.name.localeCompare(b.name));
+            const optimal = pick("optimal"), medium = pick("medium");
+            out.push({row, profession, rank:entry.rank, maxRank:entry.maxRank, capturedAt:entry.capturedAt,
+                optimal:optimal.slice(0, limit), medium:medium.slice(0, limit),
+                more:Math.max(0, optimal.length - limit) + Math.max(0, medium.length - limit), known:list.length});
+        }
+        return out.sort((a, b) => (b.optimal.length + b.medium.length) - (a.optimal.length + a.medium.length) ||
+            a.row.name.localeCompare(b.row.name) || a.profession.localeCompare(b.profession));
+    }
+
+    // Every item in every character's bags and bank, summed, with who holds how many.
+    // query filters by item name (or id); items without a known name match only their id.
+    function materials(rows, query = "") {
+        const byId = new Map();
+        for (const row of rows) for (const place of ["bags", "bank"]) for (const item of row?.[place]?.items ?? []) {
+            if (!Number.isInteger(item?.id) || !Number.isInteger(item?.count)) continue;
+            if (!byId.has(item.id)) byId.set(item.id, {id:item.id, name:null, total:0, holders:new Map()});
+            const entry = byId.get(item.id);
+            if (!entry.name && typeof item.name === "string") entry.name = item.name;
+            entry.total += item.count;
+            if (!entry.holders.has(row)) entry.holders.set(row, {row, bags:0, bank:0});
+            entry.holders.get(row)[place] += item.count;
+        }
+        const q = String(query).trim().toLowerCase();
+        return [...byId.values()].filter(e => !q || (e.name ?? "").toLowerCase().includes(q) || String(e.id) === q)
+            .map(e => ({...e, holders:[...e.holders.values()].sort((a, b) => (b.bags + b.bank) - (a.bags + a.bank))}))
+            .sort((a, b) => b.total - a.total || (a.name ?? "").localeCompare(b.name ?? ""));
+    }
+
+    return {rotation, skillUps, materials, CLASSES, CLASS_NAMES, CRAFTING, GATHERING, PRIMARY, professions, nextStep, planNames, planStatus, coverage, byClass, summary, gold, ago};
 })();
 
 if (typeof module !== "undefined") module.exports = altsModel;

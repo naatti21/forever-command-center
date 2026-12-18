@@ -24,6 +24,8 @@ async function until(check,label) {
     const fixture=complete=>`FCCDB={schemaVersion=2,characters={
         ["name:4:MainDruid"]={firstName="Main",surname="Druid",name="Main Druid",classFile="DRUID",raceName="Night Elf",level=24,
            xp=100,xpMax=5000,restedXP=250, isResting=true,capturedAt=${initial+(complete?2:0)},
+           bags={capturedAt=${initial},used=1,slots=16,items={{id=2318,count=5,name="Light Leather"}}},
+           recipes={Leatherworking={capturedAt=${initial},rank=40,maxRank=75,recipes={{name="Handstitched Leather Belt",difficulty="optimal",available=1}}}},
            legacy={capturedAt=${initial+(complete?2:0)},hardcore=false,allocations={},pointBudget=1,challenges={{id=62031,name="Novice Spelunker",points=1,criteria={{index=1,assetID=4275,name="Shadowfang Keep",complete=${complete}}}}}}},
         ["name:3:AltDruid"]={firstName="Alt",surname="Druid",name="Alt Druid",classFile="DRUID",level=20,capturedAt=${initial},legacy={capturedAt=${initial},hardcore=false},
            equipment={{slot=18,itemID=220606}},talents={{nodeID=21,spellID=16934,rank=5}},talentStatus="ok"},
@@ -118,6 +120,9 @@ async function until(check,label) {
         assert(await js("document.querySelector('.play-next').innerText.includes('Legacy: Shadowfang Keep fits your level')"));
         assert(await js("document.documentElement.scrollWidth<=innerWidth"));
         await js("location.hash='#professions';true");await view("Shared profession projects");
+        // Skill-ups and the bags finder read the addon's recipe and bag captures.
+        await view("Handstitched Leather Belt · can make 1");await view("Light Leather");
+        assert(await js("document.documentElement.scrollWidth<=innerWidth"));
         await js("location.hash='#session';true");await view("Character Briefing");
         await until(()=>js("Boolean(navigator.serviceWorker.controller)"),"service worker not active");
         assert(await js("caches.has('fcc-anywhere-previous-fixture')"));

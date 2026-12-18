@@ -1,12 +1,15 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON, ns = ...
-local VERSION, SCHEMA = "0.13.0", 2
+local VERSION, SCHEMA = "0.14.0", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
 local legacyObservation, legacyPending, questRows
 local loginGeneration, startupRetryStarted = 0, false
+local bankOpen, tradeWindow, inventoryPending, bankCapture, bagsCapture, recipeReads = false, nil, false, nil, nil, {}
 local startupRetryDelays = {0.25, 1, 3}
+local PRIMARY_PROFESSIONS = {Alchemy=true, Blacksmithing=true, Enchanting=true, Engineering=true, Leatherworking=true,
+    Tailoring=true, Herbalism=true, Mining=true, Skinning=true}
 local function say(s) print("|cffd9bc79FCC|r: " .. s) end
 local function isSecret(v)
     return type(issecretvalue) == "function" and issecretvalue(v)
@@ -213,6 +216,27 @@ local function snapshot(identity)
     row.legacy = mergedLegacy(previous)
     if questRows==nil and ns and ns.readQuests then questRows=ns.readQuests() end
     row.quests=questRows
+    -- Bags, bank (only while its window is open) and the open profession window's recipes.
+    -- A reader that gets no answer keeps the previous capture.
+    if ns and ns.readBags then
+        local now, last = numeric(value(time)), type(previous)=="table" and previous or {}
+        row.bags = ns.readBags(now) or last.bags
+        row.bank = bankCapture or last.bank
+        local recipes = last.recipes
+        for _, capture in pairs(recipeReads) do recipes = ns.mergeRecipes(recipes, capture) end
+        -- A primary profession the game confirms is no longer learned (unlearned or swapped)
+        -- takes its recipes with it. Secondary skills (Cooking, First Aid) are not in this list.
+        if profStatus == "ok" and type(profs) == "table" and type(recipes) == "table" then
+            local learned, kept = {}, {}
+            for _, p in ipairs(profs) do learned[p.name] = true end
+            for name, entry in pairs(recipes) do
+                if learned[name] or not PRIMARY_PROFESSIONS[name] then kept[name] = entry end
+            end
+            recipes = next(kept) and kept or nil
+        end
+        row.recipes = recipes
+        recipeReads = {}
+    end
     FCCDB.characters[identity.key]=row
     if ns and ns.updateSnapshot then ns.updateSnapshot(row) end
     if FCCAdvisor then FCCAdvisor.setCharacter(identity) end
@@ -342,16 +366,78 @@ frame:RegisterEvent("PLAYER_LOGOUT")
 local legacyEvents = {ACHIEVEMENT_EARNED=true, CRITERIA_UPDATE=true, CRITERIA_EARNED=true}
 pcall(frame.RegisterEvent,frame,"QUEST_LOG_UPDATE")
 local talentEvents = {PLAYER_TALENT_UPDATE=true, TRAIT_CONFIG_UPDATED=true, ACTIVE_PLAYER_SPECIALIZATION_CHANGED=true}
-for _,event in ipairs({"PLAYER_LEVEL_UP","PLAYER_XP_UPDATE","UPDATE_EXHAUSTION","PLAYER_MONEY","PLAYER_UPDATE_RESTING","SKILL_LINES_CHANGED","TRADE_SKILL_LIST_UPDATE","PLAYER_EQUIPMENT_CHANGED","PLAYER_TALENT_UPDATE","TRAIT_CONFIG_UPDATED","ACTIVE_PLAYER_SPECIALIZATION_CHANGED","PLAYER_REGEN_ENABLED","ACHIEVEMENT_EARNED","CRITERIA_UPDATE","CRITERIA_EARNED"}) do
+for _,event in ipairs({"PLAYER_LEVEL_UP","PLAYER_XP_UPDATE","UPDATE_EXHAUSTION","PLAYER_MONEY","PLAYER_UPDATE_RESTING","SKILL_LINES_CHANGED","PLAYER_EQUIPMENT_CHANGED","PLAYER_TALENT_UPDATE","TRAIT_CONFIG_UPDATED","ACTIVE_PLAYER_SPECIALIZATION_CHANGED","PLAYER_REGEN_ENABLED","ACHIEVEMENT_EARNED","CRITERIA_UPDATE","CRITERIA_EARNED"}) do
     pcall(frame.RegisterEvent,frame,event)
 end
+-- Bags, bank and profession windows change often while playing: save at most every 2 seconds.
+local inventoryEvents = {BAG_UPDATE_DELAYED=true, PLAYERBANKSLOTS_CHANGED=true, TRADE_SKILL_LIST_UPDATE=true, CRAFT_UPDATE=true}
+local windowEvents = {BANKFRAME_OPENED="bank", BANKFRAME_CLOSED="bank", TRADE_SKILL_SHOW="trade", TRADE_SKILL_CLOSE="trade", CRAFT_SHOW="craft", CRAFT_CLOSE="craft"}
+for event in pairs(inventoryEvents) do pcall(frame.RegisterEvent,frame,event) end
+for event in pairs(windowEvents) do pcall(frame.RegisterEvent,frame,event) end
+-- The bank is readable only while its window is open, so read it at once on every change
+-- instead of in the delayed snapshot (which may run after the window closed).
+-- Bags are read at the same moment, so a bank transfer is never counted twice or lost.
+local function readBagsNow()
+    if ns and ns.readBags then
+        local capture = ns.readBags(numeric(value(time)))
+        if capture then bagsCapture = capture end
+    end
+end
+local function readBankNow()
+    if bankOpen and ns and ns.readBank then
+        local capture = ns.readBank(numeric(value(time)))
+        if capture then bankCapture = capture; readBagsNow() end
+    end
+end
+-- Profession windows likewise: read while open and keep the newest read per profession until saved.
+local function readRecipesNow()
+    if tradeWindow and ns and ns.readRecipes then
+        local capture = ns.readRecipes(tradeWindow, numeric(value(time)))
+        if capture and capture.profession then
+            -- Merge with the pending read of this profession: a later filtered view must not drop
+            -- recipes seen a moment earlier.
+            local pending = recipeReads[capture.profession]
+            local merged = ns.mergeRecipes(pending and {[capture.profession]=pending}, capture)
+            local entry = merged and merged[capture.profession] or capture
+            entry.profession = capture.profession
+            recipeReads[capture.profession] = entry
+        end
+    end
+end
+local function snapshotSoon()
+    if inventoryPending or not ready or not loggedIn then return end
+    local generation = loginGeneration
+    inventoryPending = true
+    local function run()
+        inventoryPending = false
+        if generation==loginGeneration and ready and loggedIn then snapshot(characterIdentity()) end
+    end
+    local after=type(C_Timer)=="table" and C_Timer.After
+    if type(after)~="function" or not pcall(after,2,run) then run() end
+end
 frame:SetScript("OnEvent",function(_,event,arg)
+    if windowEvents[event] then
+        local opened = not event:find("CLOSE", 1, true)
+        if windowEvents[event]=="bank" then
+            if opened then bankOpen = true; readBankNow() else readBankNow(); bankOpen = false end
+        elseif opened then tradeWindow = windowEvents[event]; readRecipesNow()
+        elseif tradeWindow == windowEvents[event] then readRecipesNow(); tradeWindow = nil end
+        snapshotSoon()
+        return
+    elseif inventoryEvents[event] then
+        if bankOpen and (event=="PLAYERBANKSLOTS_CHANGED" or event=="BAG_UPDATE_DELAYED") then readBankNow()
+        elseif event=="BAG_UPDATE_DELAYED" then readBagsNow() end
+        if event=="TRADE_SKILL_LIST_UPDATE" or event=="CRAFT_UPDATE" then readRecipesNow() end
+        if event~="PLAYERBANKSLOTS_CHANGED" or bankOpen then snapshotSoon() end
+        return
+    end
     if event=="ADDON_LOADED" then
         if arg==ADDON then init() end
     elseif event=="PLAYER_LOGIN" then
         loginGeneration=loginGeneration+1
         startupRetryStarted=false
         loggedIn=true
+        bankOpen, tradeWindow, inventoryPending, bankCapture, bagsCapture, recipeReads = false, nil, false, nil, nil, {}
         talentStatus=nil
         legacyObservation,legacyPending,questRows=nil,nil,nil
         if ready then onStartupEvent() end
@@ -363,6 +449,14 @@ frame:SetScript("OnEvent",function(_,event,arg)
             local previous = identity and FCCDB.characters[identity.key]
             if type(previous)=="table" then
                 previous.legacy = mergedLegacy(previous)
+                -- Bank and recipe reads taken while their windows were open must not wait for a timer
+                -- that never runs after logout or /reload. Store them without reading the game again.
+                if bankCapture then previous.bank = bankCapture end
+                if bagsCapture then previous.bags = bagsCapture end
+                if ns and ns.mergeRecipes then
+                    for _, capture in pairs(recipeReads) do previous.recipes = ns.mergeRecipes(previous.recipes, capture) end
+                end
+                recipeReads = {}
                 -- At logout, some APIs have already cleared gear and measured XP.
                 local level = numeric(value(UnitLevel, "player"))
                 -- A new level cannot be combined with the previous level's XP pool.

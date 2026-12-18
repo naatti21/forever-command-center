@@ -681,8 +681,55 @@ function dungeonPage(target) {
         if (ups) element(foot, "span", `↑ ${ups} upgrade${ups === 1 ? "" : "s"}`, "chip evidence-confirmed_sim");
     }
 }
+// Recipes that still give skill, from the last time each profession window was open in game.
+function professionSkillUps(parent) {
+    const list=altsModel.skillUps(snapshots), box=element(parent,"article","","alt-skillups");
+    element(box,"h3","Skill-ups");
+    if(!list.length) { element(box,"p","Open a profession window in game, then Sync: the recipes that still give skill appear here.","muted"); return; }
+    const grid=element(box,"div","","alt-skillup-grid");
+    for(const p of list) {
+        const card=element(grid,"div","","alt-skillup");
+        const head=element(card,"div");
+        element(head,"span",p.row.firstName??p.row.name,"class-"+String(p.row.classFile??"").toLowerCase());
+        head.append(" · "+p.profession+(Number.isInteger(p.rank)?` ${p.rank}/${p.maxRank??"?"}`:""));
+        if(!p.optimal.length&&!p.medium.length) element(card,"small",`No orange or yellow recipes among ${p.known} known. Train or learn new recipes.`,"muted");
+        const ul=element(card,"ul");
+        for(const r of p.optimal) element(ul,"li",r.name+(r.available?` · can make ${r.available}`:""),"skill-optimal");
+        for(const r of p.medium) element(ul,"li",r.name+(r.available?` · can make ${r.available}`:""),"skill-medium");
+        if(p.more) element(card,"small",`+${p.more} more`,"muted");
+        element(card,"small","Seen "+altsModel.ago(p.capturedAt,Date.now()/1000)+" · orange always gives skill, yellow usually","muted");
+    }
+}
+// Every item in every character's bags and bank: who has the leather, ore or herbs.
+function materialsFinder(parent) {
+    const box=element(parent,"article","","alt-materials");
+    element(box,"h3","Bags and bank across characters");
+    const seen=snapshots.filter(row=>row.bags||row.bank);
+    if(!seen.length) { element(box,"p","Bags appear after the next Sync in game; the bank after you open it once.","muted"); return; }
+    const label=element(box,"label","Find an item");
+    const input=element(label,"input"); input.type="search"; input.placeholder="Leather, ore, herb…"; input.value=ui.materialQuery??"";
+    const out=element(box,"div","","alt-material-list");
+    const name=e=>e.name??itemTitle(e.id);
+    const draw=()=>{
+        out.replaceChildren();
+        const rows=altsModel.materials(snapshots,input.value).slice(0,40);
+        if(!rows.length) { element(out,"p","No match in the saved bags and banks.","muted"); return; }
+        for(const e of rows) {
+            const line=element(out,"div","","alt-material");
+            element(line,"b",name(e)); element(line,"strong","× "+e.total);
+            element(line,"small",e.holders.map(h=>(h.row.firstName??h.row.name)+" "+[h.bags?h.bags+" bags":"",h.bank?h.bank+" bank":""].filter(Boolean).join(", ")).join(" · "),"muted");
+        }
+    };
+    input.oninput=()=>{ui.materialQuery=input.value;persistUI();draw();};
+    draw();
+    element(box,"small",seen.map(row=>(row.firstName??row.name)+": bags "+altsModel.ago(row.bags?.capturedAt,Date.now()/1000)+
+        ", bank "+(row.bank?altsModel.ago(row.bank.capturedAt,Date.now()/1000):"not opened yet")).join(" · "),"fine-print");
+}
 function professionPage() {
     const cover=altsModel.coverage(snapshots), classes=altsModel.byClass(snapshots);
+    // What to craft for skill and where the materials are come first: that is what you need while levelling a profession.
+    professionSkillUps(view);
+    materialsFinder(view);
     // Account coverage: every primary profession, who has it and what to do next.
     const box=element(view,"article","","alt-coverage");
     element(box,"h3",`Account coverage · ${cover.covered} / 9 primary professions`);

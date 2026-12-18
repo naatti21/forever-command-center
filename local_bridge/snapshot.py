@@ -162,6 +162,54 @@ def _legacy_observation(value):
     return result
 
 
+def _inventory(value):
+    """Bags or bank capture; None (dropped) when malformed so one bad field never hides a character."""
+    if not isinstance(value, dict) or not isinstance(value.get("items", []), (list, dict)):
+        return None
+    items = [] if value.get("items") in ({}, None) else value["items"]
+    if not isinstance(items, list) or len(items) > 300:
+        return None
+    clean = []
+    for item in items:
+        if not isinstance(item, dict) or not _integer(item.get("id")) or not _integer(item.get("count")):
+            return None
+        entry = {"id": int(item["id"]), "count": int(item["count"])}
+        if _text(item.get("name")) and len(item["name"]) <= 120:
+            entry["name"] = item["name"]
+        clean.append(entry)
+    result = {"items": clean}
+    for field in ("capturedAt", "used", "slots"):
+        if _nonnegative(value.get(field)):
+            result[field] = int(value[field])
+    return result
+
+
+def _recipes(value):
+    """Last recipe list per profession; None when malformed."""
+    if not isinstance(value, dict) or len(value) > 12:
+        return None
+    result = {}
+    for name, entry in value.items():
+        if not _text(name) or len(name) > 60 or not isinstance(entry, dict):
+            return None
+        rows = [] if entry.get("recipes") in ({}, None) else entry["recipes"]
+        if not isinstance(rows, list) or len(rows) > 400:
+            return None
+        recipes = []
+        for r in rows:
+            if (not isinstance(r, dict) or not _text(r.get("name")) or len(r["name"]) > 120
+                    or r.get("difficulty") not in ("optimal", "medium", "easy", "trivial")
+                    or not _nonnegative(r.get("available", 0))):
+                return None
+            recipes.append({"name": r["name"], "difficulty": r["difficulty"], "available": int(r.get("available", 0))})
+        clean = {"recipes": recipes}
+        for field in ("capturedAt", "rank", "maxRank"):
+            if _nonnegative(entry.get(field)):
+                clean[field] = int(entry[field])
+        result[name] = clean
+    return result
+
+
 def _character(key, row):
     if not isinstance(row, dict):
         raise SnapshotError("Expected a character record.")
@@ -213,6 +261,11 @@ def _character(key, row):
         record["talents"] = _talents(row["talents"])
     if "legacy" in row:
         record["legacy"] = _legacy_observation(row["legacy"])
+    for field in ("bags", "bank"):
+        if field in row and (inventory := _inventory(row[field])) is not None:
+            record[field] = inventory
+    if "recipes" in row and (recipes := _recipes(row["recipes"])) is not None:
+        record["recipes"] = recipes
     if "quests" in row:
         source = [] if row["quests"] == {} else row["quests"]
         if not isinstance(source,list) or len(source)>200:

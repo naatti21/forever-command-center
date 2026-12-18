@@ -102,3 +102,23 @@ console.log("Alts model passed: next step, plan status, coverage, summary, gold 
 }
 assert.equal(m.rotation([{name:"S", level:30}], {legacyFree: () => 1, legacySuggest: () => "Well Rested"})[0].reasons[0].text,
     "1 free Legacy point to spend · suggested: Well Rested");
+
+// Skill-ups and materials across characters.
+{
+    const a = {name:"A", recipes:{Leatherworking:{rank:98, maxRank:150, capturedAt:5, recipes:[
+        {name:"Kit", difficulty:"trivial", available:3}, {name:"Gloves", difficulty:"optimal", available:0},
+        {name:"Belt", difficulty:"optimal", available:2}, {name:"Cloak", difficulty:"medium", available:1}]}},
+        bags:{items:[{id:2318, count:12, name:"Light Leather"}, {id:2770, count:3}]}, bank:{items:[{id:2318, count:20}]}};
+    const b = {name:"B", bags:{items:[{id:2318, count:5}]}};
+    const ups = m.skillUps([a, b]);
+    assert.equal(ups.length, 1);
+    assert.deepEqual(ups[0].optimal.map(r => r.name), ["Belt", "Gloves"]);
+    assert.deepEqual(ups[0].medium.map(r => r.name), ["Cloak"]);
+    assert.equal(ups[0].known, 4);
+    const all = m.materials([a, b]);
+    assert.equal(all[0].id, 2318); assert.equal(all[0].total, 37); assert.equal(all[0].name, "Light Leather");
+    assert.deepEqual(all[0].holders.map(h => [h.row.name, h.bags, h.bank]), [["A", 12, 20], ["B", 5, 0]]);
+    assert.deepEqual(m.materials([a, b], "leather").map(e => e.id), [2318]);
+    assert.deepEqual(m.materials([a, b], "2770").map(e => e.total), [3]);
+    console.log("Alts skill-ups and materials passed.");
+}
