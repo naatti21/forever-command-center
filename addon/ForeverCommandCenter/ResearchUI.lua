@@ -819,7 +819,8 @@ local function refresh()
     end
 
     local detail=selectedItem ~= nil or selectedDungeon ~= nil or selectedLegacyChallenge ~= nil
-    local compact=tab=="Overview"
+    -- An item opened from the Briefing gets the wide window: Back sits on the tab row and needs the room.
+    local compact=tab=="Overview" and not detail
     -- Research views without a tab of their own open from the Gear tab and go back to it.
     local gearSub=GEAR_SECTIONS[tab] ~= nil
     local width=math.min(compact and 410 or 680, UIParent:GetWidth()-36)

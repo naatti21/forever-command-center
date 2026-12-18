@@ -182,6 +182,9 @@ for _,width in ipairs({640, 1440}) do
     click("Role: bear")
     click("Gear"); search:SetText("220606"); search.scripts.OnTextChanged(); click("Idol of the Dream")
     click("Mark: Target"); equal(FCCPersonalDB.items[220606], "target")
+    ns.showSection("Overview"); assert(window:GetWidth()<=410); click("Gear target · Idol of the Dream")
+    assert(visible("Back") and window:GetWidth()>410, "an item opened from the Briefing gets room for Back beside the tabs")
+    click("Back"); assert(window:GetWidth()<=410)
     local tip = {lines={},AddLine=function(self, line) self.lines[#self.lines+1]=line end}
     callbacks[1](tip,{id=220606}); assert(#tip.lines>0)
     local count=#tip.lines
