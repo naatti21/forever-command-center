@@ -127,8 +127,10 @@ function ns.readRecipes(which, now)
                     if #recipes >= MAX_RECIPES then break end
                     local okInfo, info = pcall(api.GetRecipeInfo, id)
                     if okInfo and type(info) == "table" and info.learned and type(info.name) == "string" and RELATIVE[info.relativeDifficulty] then
-                        recipes[#recipes + 1] = {name=info.name, difficulty=RELATIVE[info.relativeDifficulty],
-                            available=count(info.numAvailable) and info.numAvailable or 0}
+                        -- The recipe info has no craftable count; GetCraftableCount answers it.
+                        local okCount, craftable = call(api.GetCraftableCount, id)
+                        local available = okCount and count(craftable) and craftable or (count(info.numAvailable) and info.numAvailable) or 0
+                        recipes[#recipes + 1] = {name=info.name, difficulty=RELATIVE[info.relativeDifficulty], available=available}
                     end
                 end
                 result = {profession=name, recipes=recipes}
@@ -139,7 +141,9 @@ function ns.readRecipes(which, now)
     return result
 end
 
--- Keeps every profession's last recipe capture and replaces only the one just read.
+-- Keeps every profession's last recipe capture. The window lists only visible recipes (collapsed
+-- groups and filters hide some), so a new read updates the recipes it saw and keeps the others:
+-- learned recipes are never forgotten, and an empty or filtered read cannot wipe the list.
 function ns.mergeRecipes(previous, capture)
     local merged = {}
     if type(previous) == "table" then
@@ -148,7 +152,19 @@ function ns.mergeRecipes(previous, capture)
         end
     end
     if type(capture) == "table" and type(capture.profession) == "string" then
-        merged[capture.profession] = {capturedAt=capture.capturedAt, rank=capture.rank, maxRank=capture.maxRank, recipes=capture.recipes}
+        local old = merged[capture.profession]
+        local list, index = {}, {}
+        for _, r in ipairs(type(old) == "table" and type(old.recipes) == "table" and old.recipes or {}) do
+            if type(r) == "table" and type(r.name) == "string" and not index[r.name] and #list < MAX_RECIPES then
+                list[#list + 1] = r; index[r.name] = #list
+            end
+        end
+        for _, r in ipairs(capture.recipes or {}) do
+            if index[r.name] then list[index[r.name]] = r
+            elseif #list < MAX_RECIPES then list[#list + 1] = r; index[r.name] = #list end
+        end
+        merged[capture.profession] = {capturedAt=capture.capturedAt, rank=capture.rank or (old and old.rank),
+            maxRank=capture.maxRank or (old and old.maxRank), recipes=list}
     end
     if next(merged) then return merged end
 end

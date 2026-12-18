@@ -54,8 +54,25 @@ assert(r.profession == "Enchanting" and r.recipes[1].difficulty == "medium" and 
 GetNumTradeSkills = function() return 0 end
 assert(ns.readRecipes("trade", 9) == nil)
 
--- Merge keeps other professions and replaces only the one just read.
+-- Merge keeps other professions; within one, a read updates the recipes it saw and keeps the rest
+-- (collapsed groups or filters hide recipes, and an empty read must not wipe the list).
 local merged = ns.mergeRecipes({Enchanting={capturedAt=1, recipes={}}}, {profession="Leatherworking", capturedAt=2, recipes={}})
 assert(merged.Enchanting.capturedAt == 1 and merged.Leatherworking.capturedAt == 2)
+local before = {Leatherworking={capturedAt=1, rank=90, maxRank=150, recipes={{name="Boots", difficulty="optimal", available=0},
+    {name="Belt", difficulty="medium", available=1}}}}
+merged = ns.mergeRecipes(before, {profession="Leatherworking", capturedAt=3, rank=95, recipes={{name="Boots", difficulty="medium", available=2}}})
+local lw = merged.Leatherworking
+assert(lw.capturedAt == 3 and lw.rank == 95 and lw.maxRank == 150 and #lw.recipes == 2)
+assert(lw.recipes[1].name == "Boots" and lw.recipes[1].difficulty == "medium" and lw.recipes[2].name == "Belt")
+merged = ns.mergeRecipes(before, {profession="Leatherworking", capturedAt=4, recipes={}})
+assert(#merged.Leatherworking.recipes == 2, "an empty read keeps the list")
+
+-- Modern API: the craftable count comes from GetCraftableCount.
+GetNumTradeSkills = nil
+C_TradeSkillUI = {GetAllRecipeIDs=function() return {11} end, GetTradeSkillLine=function() return 1, "Tailoring" end,
+    GetRecipeInfo=function() return {name="Linen Bag", learned=true, relativeDifficulty=0} end,
+    GetCraftableCount=function(id) assert(id == 11); return 4 end}
+r = ns.readRecipes("trade", 10)
+assert(r.profession == "Tailoring" and r.recipes[1].available == 4 and r.recipes[1].difficulty == "optimal")
 assert(ns.mergeRecipes(nil, nil) == nil)
 print("Inventory spec: PASS")

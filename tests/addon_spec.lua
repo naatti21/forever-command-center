@@ -493,11 +493,15 @@ do
     assert(FCCDB.characters[key].bags.items[1].id == 1, "previous bags kept")
     event("BANKFRAME_OPENED")
     assert(bankReads >= 1 and FCCDB.characters[key].bank.items[1].id == 9)
+    -- A change while the bank is open is read at once, so closing right after keeps it.
+    api.readBank = function() bankReads = bankReads + 1; return {items={{id=10, count=1}}} end
+    event("PLAYERBANKSLOTS_CHANGED")
     event("BANKFRAME_CLOSED")
+    assert(FCCDB.characters[key].bank.items[1].id == 10)
     local reads = bankReads
     event("PLAYERBANKSLOTS_CHANGED")
     event("BAG_UPDATE_DELAYED")
-    assert(bankReads == reads and FCCDB.characters[key].bank.items[1].id == 9, "closed bank keeps capture")
+    assert(bankReads == reads and FCCDB.characters[key].bank.items[1].id == 10, "closed bank keeps capture")
     event("CRAFT_SHOW")
     assert(FCCDB.characters[key].recipes.craft)
     event("CRAFT_CLOSE")

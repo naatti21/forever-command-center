@@ -6,7 +6,7 @@ local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
 local legacyObservation, legacyPending, questRows
 local loginGeneration, startupRetryStarted = 0, false
-local bankOpen, tradeWindow, inventoryPending = false, nil, false
+local bankOpen, tradeWindow, inventoryPending, bankCapture = false, nil, false, nil
 local startupRetryDelays = {0.25, 1, 3}
 local function say(s) print("|cffd9bc79FCC|r: " .. s) end
 local function isSecret(v)
@@ -219,7 +219,7 @@ local function snapshot(identity)
     if ns and ns.readBags then
         local now, last = numeric(value(time)), type(previous)=="table" and previous or {}
         row.bags = ns.readBags(now) or last.bags
-        row.bank = (bankOpen and ns.readBank(now)) or last.bank
+        row.bank = bankCapture or last.bank
         row.recipes = ns.mergeRecipes(last.recipes, tradeWindow and ns.readRecipes(tradeWindow, now))
     end
     FCCDB.characters[identity.key]=row
@@ -359,6 +359,14 @@ local inventoryEvents = {BAG_UPDATE_DELAYED=true, PLAYERBANKSLOTS_CHANGED=true, 
 local windowEvents = {BANKFRAME_OPENED="bank", BANKFRAME_CLOSED="bank", TRADE_SKILL_SHOW="trade", TRADE_SKILL_CLOSE="trade", CRAFT_SHOW="craft", CRAFT_CLOSE="craft"}
 for event in pairs(inventoryEvents) do pcall(frame.RegisterEvent,frame,event) end
 for event in pairs(windowEvents) do pcall(frame.RegisterEvent,frame,event) end
+-- The bank is readable only while its window is open, so read it at once on every change
+-- instead of in the delayed snapshot (which may run after the window closed).
+local function readBankNow()
+    if bankOpen and ns and ns.readBank then
+        local capture = ns.readBank(numeric(value(time)))
+        if capture then bankCapture = capture end
+    end
+end
 local function snapshotSoon()
     if inventoryPending or not ready or not loggedIn then return end
     local generation = loginGeneration
@@ -373,12 +381,14 @@ end
 frame:SetScript("OnEvent",function(_,event,arg)
     if windowEvents[event] then
         local opened = not event:find("CLOSE", 1, true)
-        if windowEvents[event]=="bank" then bankOpen = opened
+        if windowEvents[event]=="bank" then
+            if opened then bankOpen = true; readBankNow() else readBankNow(); bankOpen = false end
         elseif opened then tradeWindow = windowEvents[event]
         elseif tradeWindow == windowEvents[event] then tradeWindow = nil end
-        if opened then snapshotSoon() end
+        if opened or windowEvents[event]=="bank" then snapshotSoon() end
         return
     elseif inventoryEvents[event] then
+        if bankOpen and (event=="PLAYERBANKSLOTS_CHANGED" or event=="BAG_UPDATE_DELAYED") then readBankNow() end
         if event~="PLAYERBANKSLOTS_CHANGED" or bankOpen then snapshotSoon() end
         return
     end
@@ -388,7 +398,7 @@ frame:SetScript("OnEvent",function(_,event,arg)
         loginGeneration=loginGeneration+1
         startupRetryStarted=false
         loggedIn=true
-        bankOpen, tradeWindow, inventoryPending = false, nil, false
+        bankOpen, tradeWindow, inventoryPending, bankCapture = false, nil, false, nil
         talentStatus=nil
         legacyObservation,legacyPending,questRows=nil,nil,nil
         if ready then onStartupEvent() end
