@@ -38,7 +38,7 @@ On a phone, the five most-used pages sit in the bar at the bottom. **More** open
 
 ## Optional: use it on your phone
 
-FCC can be opened privately on your phone through Tailscale. Your PC needs to be on for new data. The installer offers this as an optional step. Full details are in [MOBILE_SETUP.md](MOBILE_SETUP.md).
+FCC can be opened privately on your phone through Tailscale. Your PC needs to be on for new data. The installer offers this as an optional step. Full details are in [MOBILE_SETUP.md](../../MOBILE_SETUP.md).
 
 ## In-game commands
 
@@ -51,7 +51,7 @@ FCC can be opened privately on your phone through Tailscale. Your PC needs to be
 | `/fcc import` | Paste a package copied from Agent Exchange in the desktop app. |
 | `/fcc tooltips` | Turn FCC lines in item tooltips on or off. |
 
-More commands are listed in [ADDON_USER_GUIDE.md](ADDON_USER_GUIDE.md).
+More commands are listed in [ADDON_USER_GUIDE.md](../../ADDON_USER_GUIDE.md).
 
 ## If something goes wrong
 
