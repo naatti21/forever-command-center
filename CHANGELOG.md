@@ -2,7 +2,7 @@
 
 ## Usability pass — 2026-12-09
 
-- Legacy dungeon suggestions now cover every challenge with dungeon criteria, not only Shadowfang Keep and Novice Spelunker. One shared catalog (`research/legacy-dungeons.json`) holds 26 dungeons and wings and feeds both the app and the addon.
+- Legacy dungeon suggestions cover all three Forever dungeon challenges: Novice, Experienced and Master Spelunker, with 33 criteria in total. One shared catalog (`research/legacy-dungeons.json`) feeds both the app and the addon. It uses Blizzard's level ranges for the nine new Forever dungeons and adds notes such as the City of Dalaran attunement. The Legacy page shows all three challenges even before the first import.
 - Home lists the Legacy dungeons the selected character can run now. If it can run none, Home names the next one and the level it opens at. The Legacy page adds a *Dungeons to run now* summary for the whole roster.
 - Level ranges can be adjusted, or added for unknown dungeons, directly on the Legacy page. Open challenge groups stay open.
 - Includes the corrected Legacy tracker and planner (handoff/legacy-v0.4-corrected).

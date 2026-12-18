@@ -18,9 +18,10 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
             criteria={{index=1,name="Shadowfang Keep",assetID=4275,complete=false},
                       {index=2,name="Wailing Caverns"},
                       {index=3,name="The Deadmines",complete=true}}},
-            {id=99001,name="Adept Spelunker",category="Dungeons",complete=false,points=1,
-            criteria={{index=1,name="Blackfathom Deeps",complete=false},
-                      {index=2,name="Crypt of Testing",complete=false}}}}}},
+            {id=62032,name="Experienced Spelunker",category="Dungeons",complete=false,points=1,
+            criteria={{index=1,name="City of Dalaran",complete=true},
+                      {index=2,name="Blackfathom Deeps",complete=false},
+                      {index=3,name="Crypt of Testing",complete=false}}}}}},
         ["name:4:VesiKirnu"]={firstName="Vesi",surname="Kirnu",name="Vesi Kirnu",classFile="MAGE",level=22,capturedAt=${now},
             legacy={capturedAt=${now},hardcore=false}},
         ["name:4:HardOnly"]={firstName="Hard",surname="Only",name="Hard Only",classFile="ROGUE",level=25,capturedAt=${now},
@@ -63,8 +64,12 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
                 const now=page.locator(".legacy-now");
                 await now.getByText("Blackfathom Deeps",{exact:true}).waitFor();
                 assert.match(await now.textContent(),/Shadowfang Keep · level 20–30 · missing from Novice Spelunker/);
+                assert.match(await now.textContent(),/Blackfathom Deeps · level 24–32 · missing from Experienced Spelunker/);
                 await page.goto(url+"/#legacy");
-                await page.getByText(/^Dungeons · 0\/1 confirmed/).click();
+                // Master Spelunker is shown from the catalog before the game reports it.
+                const master=page.locator(".spelunker").filter({hasText:"Master Spelunker"});
+                assert.match(await master.textContent(),/Not observed.*intended for levels 46–60/);
+                assert.match(await master.textContent(),/The Shaper's Terrace · Not observed/);
                 const crypt=page.getByRole("listitem").filter({hasText:"Crypt of Testing"});
                 await crypt.getByText("Set a level range to get suggestions").click();
                 await crypt.getByLabel("From level").fill("25");

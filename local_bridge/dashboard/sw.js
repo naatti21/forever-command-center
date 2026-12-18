@@ -1,5 +1,5 @@
 "use strict";
-const version="fcc-anywhere-0.4.0-f8da7542ba1b913d";
+const version="fcc-anywhere-0.4.0-f7a1d3022891409c";
 const paths=["/","/connected","/connected.js","/connected.css","/unified.js","/anywhere.js",
     "/legacy-planner","/legacy-planner.css","/legacy-planner.js","/manifest.webmanifest","/fcc-192.png","/fcc-512.png","/research/manifest.json","/research/research-pack.json",
     "/research/mission-007/candidate.json","/research/legacy-dungeons.json"];

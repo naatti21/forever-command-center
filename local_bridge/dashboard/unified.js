@@ -582,6 +582,7 @@ function legacyPage() {
         }
         const {low,high}=band;
         element(item,"p","Suggested level "+low+"–"+high+(band.source==="you"?" (your range)":band.source==="classic"?" (Classic range, unverified)":""));
+        if (band.note) element(item,"p",band.note,"fine-print");
         const candidates=legacyCandidates(source,low,high);
         if (!candidates.length) element(item,"p","No roster character observed in range.");
         else element(item,"p","In range from last logged levels: "+candidates.map(r=>
@@ -590,18 +591,25 @@ function legacyPage() {
         bandEditor(item,band.name,band);
     }
     const challenges=source?.legacy.challenges??[];
-    const pinned=challenges.find(c=>c.id===62031||c.id===64016||c.name==="Novice Spelunker");
-    const dungeon=element(view,"article");
-    element(dungeon,"h3",pinned?.name??"Novice Spelunker");
-    element(dungeon,"p",legacyStatus(pinned?.complete)+" · +"+(pinned?.points??1)+" Legacy Point for the whole challenge, not per dungeon.");
-    const list=element(dungeon,"ul");
-    groupName="Dungeons";
-    if (pinned?.criteria?.length) for (const criterion of pinned.criteria) addCriterion(list,criterion,pinned.complete);
-    else for (const row of catalog.rows.filter(r=>r.defaultSource==="handoff")) addCriterion(list,{name:row.name},pinned?.complete);
+    // The three Spelunker challenges are always shown, with "Not observed" criteria until the game reports them.
+    const pinnedRows=new Set();
+    for (const known of workingAssets.get("legacyDungeons")?.challenges??[]) {
+        const ids=[known.id,...(known.altIds??[])];
+        const pinned=challenges.find(c=>ids.includes(c.id)||c.name===known.name);
+        if (pinned) pinnedRows.add(pinned);
+        const dungeon=element(view,"article","","spelunker");
+        element(dungeon,"h3",pinned?.name??known.name);
+        element(dungeon,"p",legacyStatus(pinned?.complete)+" · +"+(pinned?.points??1)+" Legacy Point for the whole challenge, not per dungeon · "+
+            "intended for levels "+known.levels[0]+"–"+known.levels[1]+".");
+        const list=element(dungeon,"ul");
+        groupName="Dungeons";
+        if (pinned?.criteria?.length) for (const criterion of pinned.criteria) addCriterion(list,criterion,pinned.complete);
+        else for (const name of known.criteria) addCriterion(list,{name},pinned?.complete);
+    }
     if (!challenges.length) return;
     const groups=new Map();
     for (const row of challenges) {
-        if (row===pinned) continue;
+        if (pinnedRows.has(row)) continue;
         const group=row.category??"Other challenges";
         if (!groups.has(group)) groups.set(group,[]);
         groups.get(group).push(row);

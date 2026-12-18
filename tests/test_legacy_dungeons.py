@@ -22,6 +22,14 @@ class LegacyDungeonCatalogTests(unittest.TestCase):
                 self.assertNotIn(key, seen, name)
                 seen.add(key)
 
+    def test_every_spelunker_criterion_has_a_band(self):
+        names = {row["name"] for row in self.data["dungeons"]}
+        counts = {c["name"]: len(c["criteria"]) for c in self.data["challenges"]}
+        self.assertEqual(counts, {"Novice Spelunker": 6, "Experienced Spelunker": 10, "Master Spelunker": 17})
+        for challenge in self.data["challenges"]:
+            for criterion in challenge["criteria"]:
+                self.assertIn(criterion, names, challenge["name"])
+
     def test_addon_copy_matches_catalog(self):
         source = (ROOT / "addon/ForeverCommandCenter/Legacy.lua").read_text(encoding="utf-8")
         self.assertEqual(source, build_anywhere.with_legacy_dungeons(source),

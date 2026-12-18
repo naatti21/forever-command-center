@@ -46,16 +46,16 @@ assert(ns.observeLegacy(101).hardcore==nil, "missing ruleset must stay unknown")
 
 -- Dungeon suggestions use one catalog for every challenge, not only Novice Spelunker.
 local function names(rows) local t={} for _,r in ipairs(rows) do t[#t+1]=r.name end return table.concat(t,",") end
-local adept={id=99001,name="Adept Spelunker",complete=false,criteria={
+local adept={id=62032,name="Experienced Spelunker",complete=false,criteria={
     {index=1,name="Gnomeregan",complete=false},
-    {index=2,name="Stormwind Stockade",complete=false},
+    {index=2,name="Dalaran",complete=false},
     {index=3,name="Razorfen Kraul",complete=true},
     {index=4,name="Blackfathom Deeps"},
-    {index=5,name="Zul\226\128\153Farrak",complete=false},
+    {index=5,name="Krol\226\128\153dok Stronghold",complete=false},
     {index=6,name="An Unknown Crypt",complete=false}}}
-assert(names(ns.legacyDungeonSuggestions({level=30,legacy={challenges={adept}}}))=="Gnomeregan,The Stockade",
+assert(names(ns.legacyDungeonSuggestions({level=30,legacy={challenges={adept}}}))=="Gnomeregan,City of Dalaran",
     "in-band missing criteria from any challenge, matched through aliases")
-assert(names(ns.legacyDungeonSuggestions({level=45,legacy={challenges={adept}}}))=="Zul'Farrak",
+assert(names(ns.legacyDungeonSuggestions({level=42,legacy={challenges={adept}}}))=="Krol'dok Stronghold",
     "typographic apostrophes match")
 assert(names(ns.legacyDungeonSuggestions({level=20,legacy={challenges={adept}}}))=="", "outside every band")
 adept.complete=true

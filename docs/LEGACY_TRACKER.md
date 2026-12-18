@@ -20,6 +20,8 @@ character's last saved level. Not observed criteria are never suggested.
 Bands live in one catalog, `research/legacy-dungeons.json`, which the app loads directly.
 `tools/build_anywhere.py` copies it into the generated block in `addon/ForeverCommandCenter/Legacy.lua`,
 and `tests/test_legacy_dungeons.py` fails if the copies drift apart. Each band has a source.
+`blizzard` bands come from Blizzard's pre-launch preview of the nine new Forever dungeons
+([summary](https://leprestore.com/guides/world-of-warcraft-forever/wow-forever-dungeons-guide/)).
 `handoff` bands came with the Legacy handoff. `classic` bands are common Classic Era ranges that
 have not been verified for Forever. Names match without case, punctuation or a leading "The", with
 aliases such as *Stormwind Stockade*. Players can adjust a band, or add one for an unknown dungeon, on

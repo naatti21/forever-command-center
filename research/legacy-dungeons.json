@@ -1,26 +1,99 @@
 {
  "schemaVersion": 1,
  "purpose": "Planning level bands for suggesting missing Legacy dungeon criteria. Not entrance, queue or credit rules.",
+ "verifiedAgainst": "Criteria lists: wowhandbook.com/legacy/challenges (client 1.60.1.71427) and wowforeverguides.com/legacy/challenges (achievement rows 62031-62033). Check in game.",
  "sources": {
-  "handoff": "FCC Legacy v0.4 handoff (Shadowfang Keep checked against the Forever Group Finder band; other initial ranges advisory).",
-  "classic": "Commonly used Classic Era recommended ranges. Not yet verified for Forever; adjust in the app if the game differs."
+  "blizzard": "Blizzard's Forever dungeon preview (20 Oct 2026) as summarised by leprestore.com. Pre-launch values; verify in the group finder.",
+  "handoff": "FCC Legacy v0.4 handoff (Shadowfang Keep checked against the Forever group finder band; others advisory).",
+  "classic": "Commonly used Classic Era recommended ranges. Not verified for Forever; adjust in the app if the game differs."
  },
+ "challenges": [
+  {
+   "id": 62031,
+   "altIds": [
+    64016
+   ],
+   "name": "Novice Spelunker",
+   "levels": [
+    15,
+    25
+   ],
+   "criteria": [
+    "Ragefire Chasm or Hall of Thanes",
+    "Ruins of Lordaeron",
+    "Wailing Caverns",
+    "The Deadmines",
+    "Shadowfang Keep",
+    "Excavation Site: Wetlands"
+   ]
+  },
+  {
+   "id": 62032,
+   "name": "Experienced Spelunker",
+   "levels": [
+    26,
+    45
+   ],
+   "criteria": [
+    "City of Dalaran",
+    "Blackfathom Deeps",
+    "Gnomeregan",
+    "The Drowned City",
+    "Scarlet Monastery: Graveyard",
+    "Scarlet Monastery: Library",
+    "Scarlet Monastery: Armory",
+    "Scarlet Monastery: Cathedral",
+    "Razorfen Kraul",
+    "Krol'dok Stronghold"
+   ]
+  },
+  {
+   "id": 62033,
+   "name": "Master Spelunker",
+   "levels": [
+    46,
+    60
+   ],
+   "criteria": [
+    "Razorfen Downs",
+    "Uldaman",
+    "Zul'Farrak",
+    "Maraudon",
+    "Alcaz Prison",
+    "The Temple of Atal'Hakkar",
+    "Blackrock Depths",
+    "Blackmaw Hold",
+    "Lower Blackrock Spire",
+    "Upper Blackrock Spire",
+    "Scholomance",
+    "Stratholme: Live",
+    "Stratholme: Dead",
+    "Dire Maul: East",
+    "Dire Maul: North",
+    "Dire Maul: West",
+    "The Shaper's Terrace"
+   ]
+  }
+ ],
  "dungeons": [
   {
    "name": "Ragefire Chasm or Hall of Thanes",
    "low": 13,
    "high": 18,
-   "source": "handoff",
+   "source": "blizzard",
    "aliases": [
     "Ragefire Chasm",
-    "Hall of Thanes"
-   ]
+    "Hall of Thanes",
+    "Hall of Thanes or Ragefire Chasm"
+   ],
+   "note": "One step: either dungeon counts. Hall of Thanes is in Old Ironforge, Ragefire Chasm in Orgrimmar."
   },
   {
    "name": "Ruins of Lordaeron",
    "low": 15,
-   "high": 22,
-   "source": "handoff"
+   "high": 20,
+   "source": "blizzard",
+   "note": "Above Undercity. Alliance groups travel into Horde territory."
   },
   {
    "name": "Wailing Caverns",
@@ -50,7 +123,17 @@
    "name": "Excavation Site: Wetlands",
    "low": 24,
    "high": 29,
-   "source": "handoff"
+   "source": "blizzard"
+  },
+  {
+   "name": "City of Dalaran",
+   "low": 28,
+   "high": 33,
+   "source": "blizzard",
+   "aliases": [
+    "Dalaran"
+   ],
+   "note": "Needs a faction attunement: Alliance from Southshore, Horde from Tarren Mill."
   },
   {
    "name": "Blackfathom Deeps",
@@ -59,19 +142,40 @@
    "source": "classic"
   },
   {
-   "name": "The Stockade",
-   "low": 24,
-   "high": 32,
-   "source": "classic",
-   "aliases": [
-    "Stormwind Stockade",
-    "The Stormwind Stockade"
-   ]
-  },
-  {
    "name": "Gnomeregan",
    "low": 29,
    "high": 38,
+   "source": "classic"
+  },
+  {
+   "name": "The Drowned City",
+   "low": 35,
+   "high": 40,
+   "source": "blizzard",
+   "note": "Underwater entrance west of Grom'gol, Stranglethorn Vale."
+  },
+  {
+   "name": "Scarlet Monastery: Graveyard",
+   "low": 26,
+   "high": 36,
+   "source": "classic"
+  },
+  {
+   "name": "Scarlet Monastery: Library",
+   "low": 29,
+   "high": 39,
+   "source": "classic"
+  },
+  {
+   "name": "Scarlet Monastery: Armory",
+   "low": 32,
+   "high": 42,
+   "source": "classic"
+  },
+  {
+   "name": "Scarlet Monastery: Cathedral",
+   "low": 35,
+   "high": 45,
    "source": "classic"
   },
   {
@@ -81,46 +185,11 @@
    "source": "classic"
   },
   {
-   "name": "Scarlet Monastery",
-   "low": 26,
+   "name": "Krol'dok Stronghold",
+   "low": 40,
    "high": 45,
-   "source": "classic"
-  },
-  {
-   "name": "Scarlet Monastery: Graveyard",
-   "low": 26,
-   "high": 36,
-   "source": "classic",
-   "aliases": [
-    "Graveyard"
-   ]
-  },
-  {
-   "name": "Scarlet Monastery: Library",
-   "low": 29,
-   "high": 39,
-   "source": "classic",
-   "aliases": [
-    "Library"
-   ]
-  },
-  {
-   "name": "Scarlet Monastery: Armory",
-   "low": 32,
-   "high": 42,
-   "source": "classic",
-   "aliases": [
-    "Armory"
-   ]
-  },
-  {
-   "name": "Scarlet Monastery: Cathedral",
-   "low": 35,
-   "high": 45,
-   "source": "classic",
-   "aliases": [
-    "Cathedral"
-   ]
+   "source": "blizzard",
+   "note": "Riverglades."
   },
   {
    "name": "Razorfen Downs",
@@ -147,13 +216,20 @@
    "source": "classic"
   },
   {
-   "name": "Sunken Temple",
+   "name": "Alcaz Prison",
+   "low": 48,
+   "high": 53,
+   "source": "blizzard",
+   "note": "Alcaz Island, Dustwallow Marsh."
+  },
+  {
+   "name": "The Temple of Atal'Hakkar",
    "low": 50,
    "high": 60,
    "source": "classic",
    "aliases": [
-    "Temple of Atal'Hakkar",
-    "The Temple of Atal'Hakkar"
+    "Sunken Temple",
+    "Temple of Atal'Hakkar"
    ]
   },
   {
@@ -163,13 +239,17 @@
    "source": "classic"
   },
   {
+   "name": "Blackmaw Hold",
+   "low": 55,
+   "high": 60,
+   "source": "blizzard",
+   "note": "Northern Azshara."
+  },
+  {
    "name": "Lower Blackrock Spire",
    "low": 55,
    "high": 60,
-   "source": "classic",
-   "aliases": [
-    "Blackrock Spire"
-   ]
+   "source": "classic"
   },
   {
    "name": "Upper Blackrock Spire",
@@ -178,27 +258,57 @@
    "source": "classic"
   },
   {
-   "name": "Dire Maul",
-   "low": 55,
-   "high": 60,
-   "source": "classic",
-   "aliases": [
-    "Dire Maul East",
-    "Dire Maul West",
-    "Dire Maul North"
-   ]
-  },
-  {
    "name": "Scholomance",
    "low": 58,
    "high": 60,
    "source": "classic"
   },
   {
-   "name": "Stratholme",
+   "name": "Stratholme: Live",
    "low": 58,
    "high": 60,
+   "source": "classic",
+   "aliases": [
+    "Stratholme Live"
+   ]
+  },
+  {
+   "name": "Stratholme: Dead",
+   "low": 58,
+   "high": 60,
+   "source": "classic",
+   "aliases": [
+    "Stratholme Dead",
+    "Stratholme: Undead"
+   ]
+  },
+  {
+   "name": "Dire Maul: East",
+   "low": 55,
+   "high": 60,
    "source": "classic"
+  },
+  {
+   "name": "Dire Maul: North",
+   "low": 57,
+   "high": 60,
+   "source": "classic"
+  },
+  {
+   "name": "Dire Maul: West",
+   "low": 57,
+   "high": 60,
+   "source": "classic"
+  },
+  {
+   "name": "The Shaper's Terrace",
+   "low": 58,
+   "high": 60,
+   "source": "blizzard",
+   "aliases": [
+    "Shaper's Terrace"
+   ],
+   "note": "Northern hills of Un'Goro Crater."
   }
  ]
 }
