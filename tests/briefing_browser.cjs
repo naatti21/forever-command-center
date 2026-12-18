@@ -173,6 +173,11 @@ async function until(check,label) {
         await js("anywhere.sync().then(()=>{location.hash='#session';return true})");await view("Character Briefing");
         await js("location.hash='#talents';true");await view("Sent to the game. In game press Sync in the FCC window");
         assert(await js("!document.querySelector('.tt-manual').open"),"Copy by hand stays closed when the PC delivers the plan");
+        // Offline, a saved plan has not reached the PC: the page must not claim it was sent.
+        await js("window.realOnline=anywhere.online;anywhere.online=()=>false;location.hash='#session';true");await view("Character Briefing");
+        await js("location.hash='#talents';true");await view("Saved on this device. It goes to the game when this device reaches the PC again");
+        assert(await js("document.querySelector('.tt-manual').open && !document.querySelector('.tt-send').innerText.includes('Sent to the game.')"),"Offline must open Copy by hand");
+        await js("anywhere.online=window.realOnline;true");
         await js("Array.from(document.querySelectorAll('.tt-detail button')).find(b=>b.textContent.startsWith('Editing')).click();true");
         await js("Array.from(document.querySelectorAll('.tt-cell')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
         await view("Needs 25 points in Feral Combat");

@@ -44,7 +44,9 @@ def character_keys(profile_key):
     if not all(isinstance(x, str) and x for x in (first, surname)) or (realm is not None and not (isinstance(realm, str) and realm)):
         return []
     name = f"name:{len(first.encode('utf-8'))}:{first}{surname}"
-    return [f"realm:{len(realm.encode('utf-8'))}:{realm}{name}", name] if realm else [name]
+    # A profile with a realm gets only its realm key: a same-named character on another realm must
+    # never match it through the shorter legacy key.
+    return [f"realm:{len(realm.encode('utf-8'))}:{realm}{name}"] if realm else [name]
 
 
 def plans_from_profiles(profiles):
@@ -59,8 +61,10 @@ def plans_from_profiles(profiles):
             if cls not in TALENT_CLASSES or not isinstance(plan, dict):
                 continue
             talents, saved = plan.get("talents"), plan.get("savedAt")
-            if not isinstance(talents, str) or not TALENT_STRING.match(talents) or not talents.strip("-"):
+            if not isinstance(talents, str) or not TALENT_STRING.match(talents):
                 continue
+            # An emptied plan is sent too (t=""), so the addon drops the plan it had.
+            talents = talents if talents.strip("-") else ""
             if type(saved) is not int or not 0 < saved < 2**31:
                 continue
             label = re.sub(r"[^A-Za-z0-9 .,()'#+/&-]", " ", str(plan.get("label") or "Talent plan"))

@@ -663,19 +663,21 @@ end
 -- ---------------------------------------------------------------------------
 local function appPlanFor(class, who)
     local list = type(ns.appPlans) == "table" and ns.appPlans or {}
-    local best, forClass = nil, {}
+    local exact, legacy, forClass = nil, nil, {}
     for _, e in ipairs(list) do
         if type(e) == "table" and e.c == class and type(e.t) == "string" and type(e.s) == "number" then
             forClass[#forClass + 1] = e
-            if who and (e.k == who.key or (who.legacyKey and e.k == who.legacyKey)) and (not best or e.s > best.s) then best = e end
+            if who and e.k == who.key and (not exact or e.s > exact.s) then exact = e end
+            if who and who.legacyKey and e.k == who.legacyKey and (not legacy or e.s > legacy.s) then legacy = e end
         end
     end
+    -- The realm key wins; a plan saved before the realm was known (legacy key) only when there is none.
+    if exact or legacy then return exact or legacy end
     -- Without a readable name, a plan is used only when it is the one plan for this class.
-    if not best and not who and #forClass == 1 then best = forClass[1] end
-    return best
+    if not who and #forClass == 1 then return forClass[1] end
 end
 
--- Returns "loaded", "current" or nil (nothing for this character).
+-- Returns "loaded", "cleared", "current" or nil (nothing for this character).
 function ns.applyAppPlan()
     if FCCPersonalDB == nil then FCCPersonalDB = {schemaVersion=1} end
     local p = FCCPersonalDB
@@ -694,6 +696,15 @@ function ns.applyAppPlan()
     end
     -- A plan pasted in game after the app saved this one stays.
     if e.s <= used then return "current" end
+    -- The plan was emptied in the app: drop the one in use.
+    if e.t == "" or e.t:match("^%-*$") then
+        if type(now) == "table" then
+            p.simBuild = nil
+            print("|cffd6aa5aFCC:|r The talent plan was cleared in the app.")
+            return "cleared"
+        end
+        return "current"
+    end
     local label = type(e.l) == "string" and e.l:gsub("[;=|]", " "):sub(1, 80) or "Talent plan"
     local build = ns.parseSimBuild("FCCSIM1;ctx=" .. label .. ";c=" .. class .. ";t=" .. e.t)
     if not build then return end

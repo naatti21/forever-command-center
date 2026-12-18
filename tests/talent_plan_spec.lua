@@ -235,6 +235,16 @@ equal(ns.applyAppPlan(), "current"); equal(FCCPersonalDB.simBuild.talents, "-5")
 -- Legacy key (no realm yet) and the single-plan fallback when the name cannot be read.
 ns.appPlans = {{k="name:4:AnnaBear", c="DRUID", t="-5501", l="Legacy key", s=3000}}
 equal(ns.applyAppPlan(), "loaded"); equal(FCCPersonalDB.simBuild.talents, "-5501")
+-- The realm key wins over a newer legacy-key plan.
+ns.appPlans = {{k="name:4:AnnaBear", c="DRUID", t="-5502", l="Legacy key", s=3300},
+    {k="realm:4:Testname:4:AnnaBear", c="DRUID", t="-5503", l="Own realm", s=3200}}
+equal(ns.applyAppPlan(), "loaded"); equal(FCCPersonalDB.simBuild.talents, "-5503")
+-- A plan emptied in the app drops the one in use.
+ns.appPlans = {{k="realm:4:Testname:4:AnnaBear", c="DRUID", t="", l="New plan", s=3400}}
+equal(ns.applyAppPlan(), "cleared"); equal(FCCPersonalDB.simBuild, nil)
+equal(ns.applyAppPlan(), "current")
+ns.appPlans = {{k="realm:4:Testname:4:AnnaBear", c="DRUID", t="-5501", l="Again", s=3450}}
+equal(ns.applyAppPlan(), "loaded")
 ns.characterIdentity = function() return nil end
 ns.appPlans = {{k="realm:1:X:1:Ab", c="DRUID", t="-5503", l="Only plan", s=3500}}
 equal(ns.applyAppPlan(), "loaded")

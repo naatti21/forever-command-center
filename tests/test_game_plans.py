@@ -24,7 +24,7 @@ def profile(**plans):
 
 class GamePlanTests(unittest.TestCase):
     def test_character_keys_match_the_addon_and_snapshot_rule(self):
-        self.assertEqual(character_keys(KEY), ["realm:5:Realmname:4:AnnaBear", "name:4:AnnaBear"])
+        self.assertEqual(character_keys(KEY), ["realm:5:Realmname:4:AnnaBear"])  # no legacy key: another realm's namesake must not match
         self.assertEqual(character_keys(json.dumps([None, "Ægir", "Other"])), ["name:5:ÆgirOther"])
         for bad in ("[]", "nope", json.dumps(["R", "", "B"]), json.dumps([1, "A", "B"])):
             self.assertEqual(character_keys(bad), [], bad)
@@ -37,7 +37,7 @@ class GamePlanTests(unittest.TestCase):
                          ROGUE={"talents": "9-9", "savedAt": 1}, DEATHKNIGHT={"talents": "5", "savedAt": 1},
                          PRIEST={"talents": "--", "savedAt": 1797000000}, HUNTER={"talents": "5", "savedAt": "x"}),
         })
-        self.assertEqual([p[1] for p in plans], ["MAGE", "MAGE", "DRUID", "DRUID"])
+        self.assertEqual([(p[1], p[2]) for p in plans], [("MAGE", "23-5-05"), ("DRUID", "-5520"), ("PRIEST", "")])  # emptied plan sent as t=""
         text = render(plans)
         text.encode("ascii")
         body = text.split("ns.appPlans = {\n", 1)[1]

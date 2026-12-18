@@ -305,8 +305,15 @@ async function talentPage(target) {
         const plans = typeof anywhere !== "undefined" && anywhere.gamePlans ? anywhere.gamePlans() : null;
         const forThis = Boolean(row) && ownClass === cls;
         const isSaved = Boolean(saved) && saved.talents === talentPlan.encode(plan);
-        const auto = Boolean(row) && plans?.status === "ready";
-        if (auto && !isSaved) {
+        // Only a plan the PC has received counts as sent: offline or still queued, the page says so.
+        const online = typeof anywhere === "undefined" || !anywhere.online || anywhere.online();
+        const queued = Boolean(row) && typeof anywhere !== "undefined" && (anywhere.pending?.() ?? [])
+            .some(q => q.op?.kind === "profile" && q.op?.key === identity(row));
+        const auto = Boolean(row) && plans?.status === "ready" && online && !queued;
+        if (row && plans?.status === "ready" && isSaved && forThis && !auto) {
+            element(send, "p", online ? "Saving to the PC. The plan goes to the game as soon as the PC has it."
+                : "Saved on this device. It goes to the game when this device reaches the PC again, or copy it by hand below.", "callout warn");
+        } else if (auto && !isSaved) {
             element(send, "p", "Edit the tree or load a build: the plan is saved and goes to the game by itself.", "muted");
         } else if (auto && !forThis) {
             element(send, "p", `This is a ${data.classes[cls].name} plan. Choose your ${data.classes[cls].name} character at the top so the plan goes to them.`, "callout warn");
