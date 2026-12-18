@@ -105,7 +105,37 @@ const legacyModel = (() => {
         return [...found.values()].sort((a,b)=>a.low-b.low || a.name.localeCompare(b.name));
     }
 
-    return {slug, dungeonKey, matchAllocations, trees, dungeonCatalog, progress, overview, openDungeons};
+    // Every character's own Legacy points (ranks are bought per character): spent, budget, free points,
+    // and the perks that change levelling. Characters with free points to spend come first.
+    function characters(catalog, rows) {
+        const list = [];
+        for (const row of Array.isArray(rows) ? rows : []) {
+            if (!row || typeof row.name !== "string") continue;
+            const legacy = row.legacy ?? {};
+            const state = trees(catalog, legacy.allocations, legacy.pointBudget);
+            const perks = Object.entries(state.ranks ?? {}).filter(([,rank]) => rank > 0)
+                .map(([key, rank]) => ({key, rank, name:(catalog?.trees ?? []).flatMap(t => t.perks).find(p => p.key === key)?.name ?? key}))
+                // Bought perks FCC does not know yet still count and stay visible.
+                .concat((state.unknown ?? []).map(u => ({key:null, rank:u.rank,
+                    name:typeof u.name === "string" && u.name ? u.name : "Perk " + (u.nodeID ?? u.spellID ?? "?")})));
+            // Levelling advice: rested matters most while levelling, so Well Rested first, then the other
+            // Adventure perks that speed levelling. Only a perk whose requirements are met is suggested.
+            let next = null;
+            if (state.observed && Number.isInteger(row.level) && row.level < 60) {
+                const nodes = new Map(state.trees.flatMap(t => t.nodes).map(n => [n.key, n]));
+                const pick = ["well_rested", "thrill_of_adventure", "talented"].map(key => nodes.get(key))
+                    .find(n => n && n.rank < n.maxRank && n.state !== "locked");
+                if (pick) next = {key:pick.key, name:pick.name, rank:pick.rank + 1, maxRank:pick.maxRank};
+            }
+            list.push({row, observed:state.observed, spent:state.spent, budget:state.budget, free:state.free, perks, next,
+                ruleset:typeof legacy.hardcore === "boolean" ? (legacy.hardcore ? "Hardcore" : "Normal") : null,
+                observedAt:legacy.allocationCapturedAt ?? legacy.capturedAt ?? null});
+        }
+        return list.sort((a,b) => (b.free ?? -1) - (a.free ?? -1) || Number(b.observed) - Number(a.observed) ||
+            (b.row.level ?? 0) - (a.row.level ?? 0) || a.row.name.localeCompare(b.row.name));
+    }
+
+    return {slug, dungeonKey, matchAllocations, trees, dungeonCatalog, progress, overview, openDungeons, characters};
 })();
 
 if (typeof module !== "undefined") module.exports = legacyModel;

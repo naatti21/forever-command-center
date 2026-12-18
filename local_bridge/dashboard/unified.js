@@ -151,6 +151,27 @@ function professionChips(parent,row) {
         if(step.kind==="train") element(chip,"em","Train");
     }
 }
+// "Play next": up to three characters worth logging in now, each with its reasons.
+function playNext(parent,now) {
+    const options=briefingModel.dungeonOptions(snapshots,briefingProfile,opportunity,briefEvidence);
+    const dungeons=row=>options.filter(option=>option.character.id===row.id).map(option=>option.title);
+    const legacy=new Map(legacyModel.characters(workingAssets.get("legacyTree"),snapshots).map(p=>[p.row.id,p]));
+    const list=altsModel.rotation(snapshots,{rest:row=>briefRest(row,now),dungeons,legacyFree:row=>legacy.get(row.id)?.free,
+        legacySuggest:row=>legacy.get(row.id)?.next?.name,milestoneOpen:(row,name,skill)=>craftingMilestoneOpen(row,name,skill)}).slice(0,3);
+    const box=element(parent,"section","","play-next");
+    element(box,"h3","Play next");
+    if(!list.length) { element(box,"p","Nothing urgent: no full rested pool, Legacy dungeon or profession training waiting.","muted"); return; }
+    const cards=element(box,"div","","play-next-cards");
+    for(const {row,reasons} of list) {
+        const card=element(cards,"article","","play-next-card");
+        const name=element(card,"button","","alt-name");
+        element(name,"span",row.name,"class-"+String(row.classFile??"").toLowerCase());
+        name.type="button"; name.title="Open "+row.name+"'s briefing"; name.onclick=()=>openBriefing(row);
+        element(card,"small",["Level "+row.level,row.className??altsModel.CLASS_NAMES[row.classFile]].filter(Boolean).join(" · "),"muted");
+        const ul=element(card,"ul");
+        for(const r of reasons) element(ul,"li",r.text,"play-"+r.kind);
+    }
+}
 function rosterPage() {
     const now=Date.now()/1000, sum=altsModel.summary(snapshots), cover=altsModel.coverage(snapshots);
     const tiles=element(view,"div","","legacy-tiles alt-tiles");
@@ -158,6 +179,7 @@ function rosterPage() {
     tile("Classes",`${sum.classes} / 9`,sum.missingClasses.length?"Missing: "+sum.missingClasses.join(", "):"Every class has a character");
     tile("Gold",sum.gold==null?"Unknown":altsModel.gold(sum.gold),`${sum.characters} character${sum.characters===1?"":"s"}`);
     tile("Professions",`${cover.covered} / 9`,cover.missing.length?"Missing: "+cover.missing.join(", "):"All primary professions covered");
+    playNext(view,now);
 
     const mode=select(view,"Sort roster",[["rested","Estimated rested fullness"],["level","Level"],["recent","Last observed"],["profession","Profession skill"]],v=>{ui.rosterSort=v;persistUI();render();});
     mode.value=ui.rosterSort??"recent";
@@ -1163,6 +1185,30 @@ function legacyPage() {
         }
     }
     element(next,"p","Only criteria the game reports as missing are suggested. Levels are each character's last save; check entry and group access in game.","fine-print");
+
+    // Every character's own Legacy points: who has points to spend and which levelling perks each has.
+    const people=legacyModel.characters(treeCatalog,snapshots);
+    if(people.length) {
+        const box=element(page,"section","","legacy-people");
+        element(box,"h3","Characters");
+        const list=element(box,"div","","legacy-people-list");
+        for(const p of people) {
+            const card=element(list,"article","","legacy-person"+(p.row.id===selected?.id?" active":""));
+            const name=element(card,"button","","alt-name");
+            element(name,"span",p.row.name,"class-"+String(p.row.classFile??"").toLowerCase());
+            name.type="button"; name.title="Show "+p.row.name+"'s Legacy trees";
+            name.onclick=()=>{picker.value=identity(p.row);chooseCharacter();};
+            element(card,"small",["Level "+p.row.level,p.ruleset].filter(Boolean).join(" · "),"muted");
+            const points=!p.observed?"Points not observed · open the Legacy tree in game, then Sync"
+                :p.budget==null?`${p.spent} spent`:`${p.spent} / ${p.budget} spent`;
+            element(card,"p",points,p.observed?"":"muted");
+            if(p.free>0) element(card,"strong",`${p.free} free to spend`,"legacy-free");
+            if(p.perks.length) element(card,"small","Chosen: "+p.perks.map(k=>`${k.name} ${k.rank}`).join(" · "));
+            else if(p.observed) element(card,"small","No perks chosen yet","muted");
+            if(p.next) element(card,"small",`${p.free>0?"Suggested now":"Next point"}: ${p.next.name} ${p.next.rank}/${p.next.maxRank}`+
+                (p.next.key==="well_rested"?" · rested builds faster, higher cap":""),"legacy-suggest");
+        }
+    }
 
     // The three Legacy trees.
     const trees=element(page,"section","","legacy-trees");
