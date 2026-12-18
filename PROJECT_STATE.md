@@ -52,6 +52,7 @@ Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + up
 - Every surface (addon, desktop, 390 px phone) must show something sensible; never a bare "unknown" when a lower bound exists.
 - Visual reference: Blizzard Armory (modern, calm). UI text, code and commits in English; Teemu gets Finnish.
 - Desktop and phone always on the same version, updated automatically.
+- Addon window has no "More" menu (Teemu 2026-12-18: things one click away). Tabs: Briefing, Gear, Talents, Legacy, Professions (internal id `Crafting`); Dungeons, Targets, Research and Patch open from the Gear tab's Research list and Back returns to Gear (0.15.1).
 
 ## Next
 
