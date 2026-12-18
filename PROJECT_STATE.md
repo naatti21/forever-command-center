@@ -21,7 +21,7 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 - Talent data: `local_bridge/simulation/data/<class>-talents.json` → `tools/build_talent_trees.py` → `dashboard/talent-trees.json` + addon `TalentTrees.lua`. Pick-order rule shared by `talent-plan.js` and `TalentPlan.lua` (fixtures `tests/fixtures/talent-order.*`).
 - Legacy rules: `research/legacy-tree.json` (must match `legacy_optimizer.PERKS`), `dashboard/legacy-model.js`. Alts: `dashboard/alts-model.js`.
 - Sim-watch: nightly `.github/workflows/sim-watch.yml` compares the newest wowsimcli to `research/sim-watch/baseline.json`.
-- Root docs other than `AGENTS.md`, `CLAUDE.md`, `SECURITY.md`, `CHANGELOG.md`, `README.md`, `MOBILE_SETUP.md`, `ADDON_USER_GUIDE.md` are early-December audits and plans; treat them as history, not current state.
+- Early-December audits and plans live in `docs/history/` (history, not current state). Root keeps the agent rules, `CHANGELOG.md`, user guides (`README.md`, `MOBILE_SETUP.md`, `ADDON_USER_GUIDE.md`) and the living references `DATA_CONTRACT.md`, `SYNC_PROTOCOL.md`, `DATA_PROVENANCE.md`, `DESIGN_SYSTEM.md`.
 
 ## Done (main)
 
