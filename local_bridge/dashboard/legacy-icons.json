@@ -1,0 +1,86 @@
+{
+  "ability_hunter_huntervswild": [
+    0,
+    0
+  ],
+  "ability_marksmanship": [
+    56,
+    0
+  ],
+  "achievement_bg_winwsg": [
+    112,
+    0
+  ],
+  "achievement_guild_ridelikethewind": [
+    168,
+    0
+  ],
+  "achievement_profession_chefhat": [
+    224,
+    0
+  ],
+  "inv_fishingchair": [
+    280,
+    0
+  ],
+  "inv_misc_armorkit_17": [
+    336,
+    0
+  ],
+  "inv_misc_bag_18": [
+    0,
+    56
+  ],
+  "inv_misc_bandage_05": [
+    56,
+    56
+  ],
+  "inv_misc_basket_04": [
+    112,
+    56
+  ],
+  "inv_misc_book_08": [
+    168,
+    56
+  ],
+  "inv_misc_candle_02": [
+    224,
+    56
+  ],
+  "inv_misc_coin_06": [
+    280,
+    56
+  ],
+  "inv_misc_food_64": [
+    336,
+    56
+  ],
+  "inv_misc_pocketwatch_03": [
+    0,
+    112
+  ],
+  "inv_scroll_03": [
+    56,
+    112
+  ],
+  "racial_dwarf_findtreasure": [
+    112,
+    112
+  ],
+  "spell_misc_emotionhappy": [
+    168,
+    112
+  ],
+  "spell_nature_sleep": [
+    224,
+    112
+  ],
+  "spell_shadow_deadofnight": [
+    280,
+    112
+  ],
+  "spell_shadow_detectlesserinvisibility": [
+    336,
+    112
+  ]
+}

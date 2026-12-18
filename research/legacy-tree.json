@@ -22,6 +22,7 @@
     {
      "key": "well_rested",
      "name": "Well Rested",
+     "icon": "spell_nature_sleep",
      "maxRank": 5,
      "gate": 0,
      "col": 0,
@@ -31,6 +32,7 @@
     {
      "key": "thrill_of_adventure",
      "name": "Thrill of Adventure",
+     "icon": "ability_hunter_huntervswild",
      "maxRank": 5,
      "gate": 0,
      "col": 2,
@@ -40,6 +42,7 @@
     {
      "key": "talented",
      "name": "Talented",
+     "icon": "ability_marksmanship",
      "maxRank": 5,
      "gate": 5,
      "col": 0,
@@ -53,6 +56,8 @@
     {
      "key": "high_alert",
      "name": "High Alert",
+     "icon": "spell_shadow_detectlesserinvisibility",
+     "spellID": 1225477,
      "maxRank": 2,
      "gate": 5,
      "col": 1,
@@ -61,6 +66,8 @@
     {
      "key": "field_medicine",
      "name": "Field Medicine",
+     "icon": "inv_misc_bandage_05",
+     "spellID": 1225475,
      "maxRank": 2,
      "gate": 5,
      "col": 2,
@@ -69,6 +76,8 @@
     {
      "key": "field_guide",
      "name": "Field Guide",
+     "icon": "inv_fishingchair",
+     "spellID": 1225479,
      "maxRank": 3,
      "gate": 5,
      "col": 3,
@@ -77,6 +86,8 @@
     {
      "key": "frequent_flier",
      "name": "Frequent Flier",
+     "icon": "achievement_guild_ridelikethewind",
+     "spellID": 1225490,
      "maxRank": 1,
      "gate": 10,
      "col": 3,
@@ -96,6 +107,8 @@
     {
      "key": "working_overtime",
      "name": "Working Overtime",
+     "icon": "inv_misc_pocketwatch_03",
+     "spellID": 1225451,
      "maxRank": 5,
      "gate": 0,
      "col": 0,
@@ -104,6 +117,7 @@
     {
      "key": "bountiful_harvest",
      "name": "Bountiful Harvest",
+     "icon": "inv_misc_bag_18",
      "maxRank": 5,
      "gate": 0,
      "col": 2,
@@ -113,6 +127,8 @@
     {
      "key": "bartering",
      "name": "Bartering",
+     "icon": "inv_misc_coin_06",
+     "spellID": 1225459,
      "maxRank": 2,
      "gate": 5,
      "col": 0,
@@ -121,6 +137,8 @@
     {
      "key": "master_chef",
      "name": "Master Chef",
+     "icon": "achievement_profession_chefhat",
+     "spellID": 1225457,
      "maxRank": 5,
      "gate": 5,
      "col": 1,
@@ -129,6 +147,8 @@
     {
      "key": "performance_bonus",
      "name": "Performance Bonus",
+     "icon": "racial_dwarf_findtreasure",
+     "spellID": 1225456,
      "maxRank": 3,
      "gate": 5,
      "col": 2,
@@ -141,6 +161,8 @@
     {
      "key": "luremaster",
      "name": "Luremaster",
+     "icon": "inv_misc_basket_04",
+     "spellID": 1225455,
      "maxRank": 2,
      "gate": 5,
      "col": 3,
@@ -149,6 +171,8 @@
     {
      "key": "dedicated_study",
      "name": "Dedicated Study",
+     "icon": "inv_misc_book_08",
+     "spellID": 1225469,
      "maxRank": 1,
      "gate": 10,
      "col": 0,
@@ -168,6 +192,8 @@
     {
      "key": "gourmand",
      "name": "Gourmand",
+     "icon": "inv_misc_food_64",
+     "spellID": 1225499,
      "maxRank": 3,
      "gate": 0,
      "col": 0,
@@ -176,6 +202,8 @@
     {
      "key": "the_quick_and_the_dead",
      "name": "The Quick and the Dead",
+     "icon": "spell_shadow_deadofnight",
+     "spellID": 1225500,
      "maxRank": 2,
      "gate": 0,
      "col": 1,
@@ -184,6 +212,8 @@
     {
      "key": "reinforce",
      "name": "Reinforce",
+     "icon": "inv_misc_armorkit_17",
+     "spellID": 1225497,
      "maxRank": 5,
      "gate": 0,
      "col": 3,
@@ -192,6 +222,8 @@
     {
      "key": "permanence",
      "name": "Permanence",
+     "icon": "spell_misc_emotionhappy",
+     "spellID": 1225502,
      "maxRank": 2,
      "gate": 5,
      "col": 0,
@@ -204,6 +236,7 @@
     {
      "key": "diplomat",
      "name": "Diplomat",
+     "icon": "inv_scroll_03",
      "maxRank": 5,
      "gate": 5,
      "col": 2,
@@ -213,6 +246,8 @@
     {
      "key": "for_great_honor",
      "name": "For Great Honor",
+     "icon": "achievement_bg_winwsg",
+     "spellID": 1225501,
      "maxRank": 5,
      "gate": 5,
      "col": 3,
@@ -221,6 +256,8 @@
     {
      "key": "reagent_economy",
      "name": "Reagent Economy",
+     "icon": "inv_misc_candle_02",
+     "spellID": 1225503,
      "maxRank": 1,
      "gate": 10,
      "col": 1,

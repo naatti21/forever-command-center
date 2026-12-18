@@ -7,6 +7,22 @@ const tree = JSON.parse(readFileSync(__dirname+"/../research/legacy-tree.json","
 const dungeons = JSON.parse(readFileSync(__dirname+"/../research/legacy-dungeons.json","utf8"));
 const node = (state, key) => state.trees.flatMap(t => t.nodes).find(n => n.key === key);
 
+// A localised tooltip must still resolve by ID. Every shipped atlas cell is documented.
+const perks=tree.trees.flatMap(t=>t.perks);
+const atlas=JSON.parse(readFileSync(__dirname+"/../local_bridge/dashboard/legacy-icons.json","utf8"));
+const sources=readFileSync(__dirname+"/../DATA_PROVENANCE.md","utf8").split("\n");
+assert.equal(perks.length,21);
+assert.equal(new Set(perks.map(p=>p.spellID)).size,perks.length);
+assert.equal(new Set(Object.values(atlas).map(String)).size,perks.length);
+for(const perk of perks) {
+    assert(Number.isSafeInteger(perk.spellID));
+    assert.deepEqual(model.matchAllocations(tree,[{spellID:perk.spellID,rank:1}]).ranks,{[perk.key]:1});
+    const row=sources.find(line=>line.startsWith("| "+perk.name+" |"));
+    assert(row?.includes("["+perk.spellID+"](https://")&&row.includes("[`"+perk.icon+"`](https://"),perk.name);
+    const [x,y]=atlas[perk.icon];
+    assert([x,y].every(n=>Number.isInteger(n)&&n>=0&&n%56===0));
+}
+
 // Unknown allocation: everything without a gate is open, gated perks are locked, nothing is spent.
 let state = model.trees(tree, undefined, undefined);
 assert.equal(state.observed, false); assert.equal(state.spent, null);
