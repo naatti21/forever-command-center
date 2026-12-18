@@ -97,7 +97,13 @@ local function visible(text)
     end
 end
 local function click(label)
-    local control=assert(visible(label),label)
+    local control
+    -- An exact label (a tab or a button) wins over longer text that only contains it.
+    for _,f in ipairs(frames) do
+        if not control and f.value==label and f.visible and (not f.parent or f.parent.visible)
+            and (f.scripts.OnClick or f.parent and f.parent.scripts.OnClick) then control=f end
+    end
+    control=assert(control or visible(label),label)
     if not control.scripts.OnClick then control=control.parent end
     assert(control.scripts.OnClick,label)(control)
 end
@@ -128,7 +134,11 @@ for _,width in ipairs({640, 1440}) do
     assert(window:IsShown() and window:GetWidth() < width and search)
     ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",gameBuild="1.60.1.71139",talentStatus="ok",talents=rows})
     assert(visible("Character Briefing") and not search:IsShown())
-    for _,tab in ipairs({"Talents","Dungeons","Crafting","Targets","Research","Patch"}) do click("More"); click(tab) end
+    assert(not visible("More"), "no More menu: every tab is on the tab row")
+    for _,tab in ipairs({"Talents","Professions","Legacy"}) do click(tab); assert(visible(tab)) end
+    for _,link in ipairs({"Upgrades by dungeon","Gear targets","Research findings","Patch simulations"}) do
+        click("Gear"); click(link); assert(visible(link)); click("Back"); assert(visible("RESEARCH TARGETS AND ALTERNATIVES"), "Back returns to Gear")
+    end
     click("Briefing")
     assert(window:GetWidth()<=410)
     assert(loadfile(base .. "Legacy.lua"))("ForeverCommandCenter",ns)
@@ -156,17 +166,17 @@ for _,width in ipairs({640, 1440}) do
     ns.showSection("Legacy")
     assert(not visible("Shadowfang Keep · suggested"))
     assert(visible("No confirmed missing, level-appropriate criterion"))
-    click("More"); click("Dungeons"); click("The Deadmines")
+    click("Gear"); click("Upgrades by dungeon"); click("The Deadmines")
     assert(visible("Smite's Mighty Hammer")); assert(visible("Mr. Smite"))
     click("Smite's Mighty Hammer"); assert(visible("Mr. Smite"))
     click("Gear"); search:SetText("7230"); search.scripts.OnTextChanged(); click("Smite's Mighty Hammer")
     assert(visible("Mr. Smite"))
     search:SetText(""); search.scripts.OnTextChanged()
     ns.updateSnapshot({name="Synthetic Mage",level=15,classFile="MAGE",professions={{name="Tailoring",rank=35,maxRank=75}}})
-    click("More"); click("Crafting"); assert(visible("Mage · Selected · Tailoring + Engineering")); assert(visible("Tailoring · 35/75"))
+    click("Professions"); assert(visible("Mage · Selected · Tailoring + Engineering")); assert(visible("Tailoring · 35/75"))
     assert(visible("Planned coverage 9/9")); assert(visible("Rogue · Planned · Herbalism + Skinning"))
     ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",gameBuild="1.60.1.71139",talentStatus="ok",talents=rows})
-    click("More"); click("Dungeons"); click("Blackrock Depths"); assert(visible("Idol of Ferocity"))
+    click("Gear"); click("Upgrades by dungeon"); click("Blackrock Depths"); assert(visible("Idol of Ferocity"))
     click("Role: all"); assert(visible("Idol of Ferocity"))
     click("Role: cat"); assert(not visible("Idol of Ferocity"))
     click("Role: bear")
@@ -275,7 +285,7 @@ local function testGear(level, role, first, expected)
 end
 testGear(52,"cat","Synthetic",false)
 ns.showSection("Overview"); assert(visible("Rested not reported"))
-ns.showSection("More"); assert(visible("Import from app"))
+ns.showSection("Talents"); assert(visible("Import a "), "importing a build stays on the Talents tab")
 testGear(60,"bear","Synthetic",false)
 testGear(60,"cat","Different",false)
 testGear(60,"cat","Synthetic",true)
@@ -290,6 +300,7 @@ assert(not ns.feralResearch())
 ns.showSection("Research"); assert(visible("Research findings are Feral Druid simulations")); assert(not visible("Mission "))
 ns.showSection("Patch"); assert(visible("Patch findings here are Feral Druid simulations"))
 ns.showSection("Gear"); assert(not visible("Role: "), "no Cat/Bear filter for a Mage")
+assert(visible("Upgrades by dungeon") and not visible("Patch simulations") and not visible("Research findings"), "Feral-only research links stay hidden for a Mage")
 ns.showSection("Crafting"); assert(visible("Synthetic Mage · Mage 15 · Tailoring 35/75")); assert(visible("Synthetic Druid · Druid 52 · no professions seen yet"))
 assert(visible("Idol of the Dream (Druid Leatherworking) is tracked on the Druid.")); assert(not visible("Crafting readiness"))
 FCCPersonalDB.simWeights={w=caster.weights,context="Mage Fire raid"}

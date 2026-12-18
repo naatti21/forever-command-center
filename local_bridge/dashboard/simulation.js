@@ -137,7 +137,7 @@ function simAddonCta(parent, packet, what) {
     const box = element(parent, "div", "", "sim-addon");
     const b = simCopy(box, "Copy for the addon", packet);
     b.className = "primary";
-    element(box, "span", `In game, open FCC → More → Import from app. Paste with Ctrl+V and press Import. ${what}`, "fine-print");
+    element(box, "span", `In game, open FCC → Talents → Import a build. Paste with Ctrl+V and press Import. ${what}`, "fine-print");
     const more = element(box, "details");
     element(more, "summary", "Show the text");
     const text = element(more, "textarea");
@@ -146,7 +146,7 @@ function simAddonCta(parent, packet, what) {
 }
 
 function simAddonBlock(parent, status, job, best) {
-    simAddonCta(parent, simAddonPacket(simTrees(status, job.classFile), job, best), "The addon shows the build next to your learned talents (More → Talents), the start thresholds and, if you have stat weights, item points in Gear.");
+    simAddonCta(parent, simAddonPacket(simTrees(status, job.classFile), job, best), "The addon shows the build next to your learned talents (Talents tab), the start thresholds and, if you have stat weights, item points in Gear.");
 }
 
 function simEngineCard(parent, status) {
