@@ -1128,7 +1128,7 @@ function settingsPage() {
     const form = element(rested, "div", "", "form-grid");
     for (const [key, label, placeholder] of [["inn", "In a rest area · share of a level per hour, before Well Rested", "0.00625"], ["outdoors", "Outdoors · share of a level per hour", "0"], ["cap", "Pool cap · levels of XP, before Well Rested", "1.5"]]) {
         const field = element(element(form, "label", label), "input"); field.type = "number"; field.min = "0"; field.step = "any"; field.placeholder = placeholder;
-        // A value saved before 0.16.1 is a final number (Well Rested not added) and stays so until edited.
+        // A value saved before 0.16.2 is a final number (Well Rested not added) and stays so until edited.
         field.value = ui.restedBase?.[key] ?? ui.rested?.[key] ?? "";
         field.onchange = () => {
             ui.restedBase ??= {};

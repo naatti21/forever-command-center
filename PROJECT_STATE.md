@@ -1,6 +1,6 @@
 # PROJECT_STATE: Forever Command Center
 
-Updated: 2026-12-19 · Version on `main`: 0.16.1 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+Updated: 2026-12-19 · Version on `main`: 0.16.2 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
 
 ## What it is
 
@@ -22,7 +22,7 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 - Talent plan delivery (0.15.0): plans saved on the Talents page live in profiles (`talentPlans[CLASS]`); `local_bridge/game_plans.py` rewrites the addon's `AppPlans.lua` (data only, ASCII with decimal escapes) every 5 s when they change; the addon loads the newest plan for its character key at login/Sync (`ns.applyAppPlan`). The addon writes what the talent window showed to `FCCDB.talentWindow[key]`; `snapshot.py` attaches it to the character as `talentWindow` and the Talents page shows it as "Game check".
 - Legacy rules: `research/legacy-tree.json` (must match `legacy_optimizer.PERKS`), `dashboard/legacy-model.js`. Alts: `dashboard/alts-model.js`.
 - Healer simulation (0.16.0): presets `holy-paladin`, `priest-holy`, `priest-disc` come from the upstream `raidHealingRequest` helpers in `sim/paladin/holy` and `sim/priest/healer` tests (9 target dummies to heal, metric `hps`, shields included); `tools/build_sim_profiles.py` exports them with a temporary test (`HEALER_SUITES`). Healer weights add `mp5` (Stat 31). Restoration Druid/Shaman stay `none`: upstream has no Druid healing spells and no Shaman healing preset gear (2026-12-19). Default spec for a class prefers DPS/tank over healers.
-- Rested (0.16.1): shown as % of the level (`restLabel` in `unified.js`, Play next in `alts-model.js`, addon Briefing header); a full pool is 150% × (1 + 0.04 × Well Rested rank), the +4%/rank being FCC's reading of the tooltip ("+20% faster, cap +20%" at rank 5). A measurement above the modeled cap raises the cap (`capRaised`, shown as ≥).
+- Rested (0.16.2): shown as % of the level (`restLabel` in `unified.js`, Play next in `alts-model.js`, addon Briefing header); a full pool is 150% × (1 + 0.04 × Well Rested rank), the +4%/rank being FCC's reading of the tooltip ("+20% faster, cap +20%" at rank 5). A measurement above the modeled cap raises the cap (`capRaised`, shown as ≥).
 - Sim-watch: nightly `.github/workflows/sim-watch.yml` compares the newest wowsimcli to `research/sim-watch/baseline.json`.
 - Early-December audits and plans live in `docs/history/` (history, not current state). Root keeps the agent rules, `CHANGELOG.md`, user guides (`README.md`, `MOBILE_SETUP.md`, `ADDON_USER_GUIDE.md`) and the living references `DATA_CONTRACT.md`, `SYNC_PROTOCOL.md`, `DATA_PROVENANCE.md`, `DESIGN_SYSTEM.md`.
 
@@ -46,6 +46,8 @@ Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + up
 - WoW's font lacks →, −, ✓; addon Lua may contain only Latin-1 + cp1252 (`tests/test_addon_glyphs.py`).
 - Phone "Offline" usually means the bridge is not running on the PC (Windows Startup shortcut "FCC bridge.lnk" fixes autostart) or Tailscale args are missing (403).
 
+- Bear re-optimisation (issue #20, 2026-12-19, wowsimcli built from wowsims `037681a`): DTPS rose ~491 → ~514 on every build (engine change, not ours). Optimizer (standard + thorough, 1 and 3 min, DTPS constrained to the old build) chose `050022-5021031212310212501-055`: +6.9 TPS (1 min) / +6.1 TPS (3 min), ±0.5, same DTPS. Barkskin and Swipe thresholds make no measurable difference, so the profile keeps them. The sim-watch baseline is re-accepted after merge.
+
 ## Failed approaches
 
 - Session workflow (Session.lua/session.py) retired in favour of Command Desk.
@@ -60,4 +62,4 @@ Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + up
 
 ## Next
 
-Survey ideas Teemu asked for (2026-12-18): Bear re-optimisation (issue #20) is the last one. Restoration Druid/Shaman weights once WoWSims Forever models them. On Teemu's next PC visit check what is installed there.
+All survey ideas from 2026-12-18 are done. Restoration Druid/Shaman weights once WoWSims Forever models them. On Teemu's next PC visit check what is installed there.

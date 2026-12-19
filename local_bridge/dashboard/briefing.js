@@ -38,7 +38,7 @@ function briefRest(row, now) {
     let rank = briefingModel.wellRestedRank(row), assumed = false;
     if (rank == null) { rank = 0; assumed = true; }
     const multiplier = 1+0.04*rank;
-    // Settings since 0.16.1 (ui.restedBase) hold the base rate and cap, which Well Rested scales.
+    // Settings since 0.16.2 (ui.restedBase) hold the base rate and cap, which Well Rested scales.
     // Values saved before that (ui.rested) were final numbers and keep applying as entered.
     const legacy=ui.rested??{}, base=ui.restedBase??{};
     const estimate = restedEstimate(row,at,{inn:legacy.inn??(base.inn??0.05/8)*multiplier,

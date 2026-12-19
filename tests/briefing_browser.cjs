@@ -93,7 +93,7 @@ async function until(check,label) {
         // The cap is only stated as certain when the rank is known and the measurement fits the model.
         const caps=await js(`[{capFraction:1.5},{capFraction:1.5,rankAssumed:true},{capFraction:1.7,capRaised:true}].map(capText).join("|")`);
         assert.equal(caps,"pool full at 150%|pool full at ≥ 150%|pool cap above 170%");
-        // A rate or cap saved before 0.16.1 was final: Well Rested is not added on top of it again.
+        // A rate or cap saved before 0.16.2 was final: Well Rested is not added on top of it again.
         const kept=await js(`(()=>{const saved=ui.rested, base=ui.restedBase;ui.rested={cap:1.8};delete ui.restedBase;
             const row={level:20,xpMax:1000,restedXP:1800,isResting:true,capturedAt:1000,legacy:{allocations:[{tree:"Adventure",rank:5,name:"Well Rested",spellID:1225478}]}};
             const a=briefRest(row,2000);ui.rested={};ui.restedBase={cap:1.5};const b=briefRest(row,2000);ui.rested=saved;ui.restedBase=base;
