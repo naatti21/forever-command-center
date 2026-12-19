@@ -167,7 +167,7 @@ function briefingNotes(parent,row,dungeon) {
 }
 
 // "Up next": three game-like cards that answer what to do now, each with one action.
-function briefingNext(parent,row) {
+function briefingNext(parent,row,runs) {
     const strip=element(parent,"section","","brief-next");
     strip.setAttribute("aria-label","Up next");
     const card=(kicker,title,cls)=>{const c=element(strip,"article","","brief-next-card "+(cls??""));element(c,"span",kicker,"brief-kicker");if(title)element(c,"h3",title);return c;};
@@ -209,22 +209,41 @@ function briefingNext(parent,row) {
         element(c,"p",gear?"Apply weights for this character and spec to compare slots.":"Log in with this character so the addon can read its gear.","fine-print");
         if(gear) linkTo(c,"Simulation → Stat weights","simulation").className="source-link";
     }
-    // 3. Legacy: the next dungeon that finishes an account challenge, for whichever character fits.
-    const run=briefingModel.dungeonOptions(snapshots,briefingProfile,opportunity,briefEvidence)
-        .sort((a,b)=>b.goals.length-a.goals.length ||
-            (a.band[1]-a.character.level)-(b.band[1]-b.character.level) ||
-            Number(b.character.id===row.id)-Number(a.character.id===row.id))[0];
-    if(run) {
-        const c=card("Legacy dungeon",run.title,"brief-run");
-        const who=element(c,"p","");
-        element(who,"span",run.character.name,"class-"+String(run.character.classFile??"").toLowerCase());
-        who.append(` · levels ${run.band.join("–")}`);
-        element(c,"small",run.goals.slice(0,2).join(" · "),"fine-print");
-        const remaining=run.band[1]-run.character.level;
-        if (remaining<=2) element(c,"small",remaining===0?"Last suggested level":`${remaining} more level${remaining===1?"":"s"} in range`,"fine-print");
-        // The Legacy page follows the selected character's rule set, so select the suggested character first.
-        if(identity(run.character)!==identity(row)) action(c,"Select "+(run.character.firstName??run.character.name)+" · Legacy",async()=>{await pick(identity(run.character));location.hash="#legacy";}).className="secondary";
-        else linkTo(c,"Legacy challenges","legacy").className="source-link";
+    // One account criterion can be done by any of the listed characters.
+    const groups=new Map();
+    for(const run of runs) {
+        if(!groups.has(run.criterion)) groups.set(run.criterion,[]);
+        groups.get(run.criterion).push(run);
+    }
+    function showRun(c,options) {
+        const run=options[0];
+        const mode=run.character.legacy?.hardcore;
+        element(c,"h3",run.title);
+        element(c,"small",run.goals[0]+" · levels "+run.band.join("–")+
+            (mode===true?" · Hardcore":mode===false?"":" · unconfirmed ruleset"),"fine-print");
+        for(const option of options) {
+            const toon=option.character;
+            const who=element(c,"p","");
+            const label=toon.name+" L"+toon.level;
+            if(identity(toon)===identity(row)) linkTo(who,label+" · Legacy","legacy").className="source-link";
+            else action(who,label+" · Legacy",async()=>{
+                await pick(identity(toon));
+                location.hash="#legacy";
+            }).className="secondary";
+            const left=option.band[1]-toon.level;
+            if(left<=2) who.append(left===0?" · Last suggested level":" · "+left+" more level"+(left===1?"":"s")+" in range");
+            if(option.goals.length>1) element(who,"small",option.goals.slice(1).join(" · "),"fine-print");
+        }
+    }
+    if(groups.size) {
+        const c=card("Legacy dungeon","","brief-run");
+        const [first,...others]=groups.values();
+        showRun(c,first);
+        if(others.length) {
+            const more=element(c,"details");
+            element(more,"summary","More Legacy objectives ("+others.length+")");
+            for(const options of others) showRun(more,options);
+        }
     } else {
         const c=card("Legacy dungeon","No confirmed match");
         linkTo(c,"Legacy challenges","legacy").className="source-link";
@@ -238,7 +257,10 @@ function characterBriefing() {
     element(roster,"h3","Characters · "+snapshots.length);
     const ordered=[...snapshots].sort((a,b)=>Number(b.name===preferredMain)-Number(a.name===preferredMain)||a.name.localeCompare(b.name));
     const rests=new Map(ordered.map(entry=>[entry.id,briefRest(entry)]));
-    const dungeon=briefingModel.dungeonOptions(snapshots,briefingProfile,opportunity,briefEvidence).find(option=>option.character.id===row.id);
+    const runs=briefingModel.dungeonOptions(snapshots,briefingProfile,opportunity,briefEvidence)
+        .sort((a,b)=>Number(b.character.id===row.id)-Number(a.character.id===row.id) ||
+            b.goals.length-a.goals.length || (a.band[1]-a.character.level)-(b.band[1]-b.character.level));
+    const dungeon=runs.find(option=>option.character.id===row.id);
     for(const entry of ordered) {
         const key=identity(entry), active=key===identity(row), rested=rests.get(entry.id);
         const details=element(roster,"details","","brief-row");
@@ -274,7 +296,7 @@ function characterBriefing() {
             element(facts,"h4","Notable observations");briefingNotes(facts,entry,dungeon);
         }
     }
-    briefingNext(grid,row);
+    briefingNext(grid,row,runs);
     const facts=element(grid,"article","","brief-desktop-details");
     const heading=element(facts,"h3");
     element(heading,"span",row.level,"level-tag");

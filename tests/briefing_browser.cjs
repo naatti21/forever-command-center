@@ -81,6 +81,15 @@ async function until(check,label) {
             assert(await js("document.documentElement.scrollWidth<=innerWidth && document.querySelectorAll('.brief-row').length===4 && document.querySelector('.brief-roster').getBoundingClientRect().bottom<document.querySelector('#tabs').getBoundingClientRect().top"));
             assert(await js(`document.querySelector('#primary-links [href="#equipment"]').getBoundingClientRect().height>=44`));
         }
+        const candidates=await js("document.querySelector('.brief-run').innerText");
+        for(const name of ["Main Druid L24","Alt Druid L20","Spent Druid L28"]) assert(candidates.includes(name),candidates);
+        assert(!candidates.includes("Old Druid"),candidates);
+        const selectedRun=await js("document.querySelector('.brief-run button').textContent");
+        await js("document.querySelector('.brief-run button').click();true");
+        await view("Main Druid L24");
+        await until(()=>js("location.hash==='#legacy'"),"Briefing did not open the selected alt");
+        assert.equal(await js("current().name+' L'+current().level+' · Legacy'"),selectedRun);
+        await js("location.hash='#session';true");await view("Character Briefing");
         // A missing measurement outside an inn is not proof of an empty pool.
         const spent=await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Spent Druid'))?.querySelector('.brief-rest-label').textContent");
         assert(/^Rested not reported$/.test(spent) && !spent.includes("0% rested"), "Spent rested label: "+spent);
@@ -189,6 +198,7 @@ async function until(check,label) {
         await js("document.querySelector('#sync-now').click();true");
         await until(()=>js("document.querySelector('.brief-legacy')?.innerText.includes('Complete')"),"Completed criterion was not imported");
         assert(await js("!document.querySelector('#view').innerText.includes('Shadowfang Keep · missing account criterion')"));
+        assert(await js("!document.querySelector('.brief-run')"),"A completed account run should disappear for all alts");
         await js("location.hash='#equipment';true");await view("Idol of the Dream");
         for(const width of [360,390]) {
             await send("Emulation.setDeviceMetricsOverride",{width,height:800,deviceScaleFactor:1,mobile:false});

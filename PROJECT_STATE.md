@@ -66,4 +66,6 @@ Gear preview (unreleased): ResearchUI.lua explains the active scale on item sele
 
 ## Next
 
+Briefing preview: Legacy.lua merges same-ruleset challenge observations for display only. Do not share character perk allocations or points. Briefing groups dungeon suggestions across eligible characters in game and on the dashboard.
+
 All survey ideas from 2026-12-18 are done. Restoration Druid/Shaman weights once WoWSims Forever models them. On Teemu's next PC visit check what is installed there.

@@ -154,6 +154,30 @@ for _,width in ipairs({640, 1440}) do
         {index=2,name="Wailing Caverns"},
         {index=3,name="The Deadmines",complete=true},
     }}
+    -- A level 52 character can see a missing run for two other characters.
+    local main={name="Main",level=52,legacy={hardcore=false,capturedAt=90,challenges={challenge}}}
+    local alt={name="Mage",level=22,legacy={hardcore=false,capturedAt=95,pointBudget=2}}
+    FCCDB.characters={main=main,alt=alt,low={name="Rogue",level=20,legacy={hardcore=false}},
+        hc={name="Hardcore",level=25,legacy={hardcore=true}},unknown={name="Unknown",level=25,legacy={}}}
+    ns.updateSnapshot(main)
+    assert(visible("Shadowfang Keep · 20-30 · Mage L22, Rogue L20"))
+    assert(not visible("Hardcore L25") and not visible("Unknown L25"))
+    ns.updateSnapshot(alt)
+    click("Shadowfang Keep · 20-30")
+    assert(visible("[Missing] Shadowfang Keep") and visible("Legacy points · budget 2"))
+    click("Briefing")
+    alt.legacy.challenges={{id=64016,name="Novice Spelunker",points=1,criteria={{index=1,assetID=4275,complete=true}}}}
+    ns.updateSnapshot(main)
+    assert(not visible("Shadowfang Keep · 20-30"))
+    assert(challenge.criteria[1].complete==false, "sharing must not rewrite a saved observation")
+    local finished={id=64016,name="Novice Spelunker",points=1,complete=true}
+    alt.legacy.challenges={finished}
+    ns.updateSnapshot(main)
+    click("Legacy"); click("[Complete] Novice Spelunker")
+    assert(visible("[Complete] Shadowfang Keep") and not visible("[Missing] Shadowfang Keep"))
+    FCCDB.characters={}
+    main.legacy.challenges={challenge,finished}
+    assert(#ns.briefingDungeons(main,{})==0, "challenge aliases also merge without alts")
     ns.updateSnapshot({name="Synthetic Mage",level=22,legacy={capturedAt=1700000000,challenges={challenge}}})
     click("Legacy")
     assert(visible("Shadowfang Keep · suggested level 20-30"))

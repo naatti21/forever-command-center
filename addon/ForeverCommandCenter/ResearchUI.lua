@@ -4,6 +4,7 @@ local tab, selectedItem, selectedDungeon = "Overview", nil, nil
 local selectedLegacyChallenge
 local legacyPage, showRoster, showAlliancePlan = 1, false, false
 local LEGACY_PAGE_SIZE = 8
+local showAllRuns = false
 -- The worn copy picked on the paperdoll (link with suffix, enchant), so its points match the doll.
 local selectedEntry
 local snapshot, controls, itemIndex, materialInput, indexedPack = nil, {}, {}, nil, nil
@@ -1017,11 +1018,21 @@ local function refresh()
             row("|cffff9933Simulated build may be out of date.|r Open Talents.", function() if ns.showSection then ns.showSection("Talents") end end)
         end
         if snapshot then
-            local suggested=ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot) or {}
-            if suggested[1] then
-                local d=suggested[1]
-                section("Next step")
-                row(d.name.." · missing Legacy criterion · suggested level "..d.low.."-"..d.high..". Check entry separately.", function() ns.showSection("Legacy") end)
+            local runs = ns.briefingDungeons and ns.briefingDungeons(snapshot, FCCDB and FCCDB.characters) or {}
+            if #runs > 0 then section("Missing Legacy dungeons · suggested levels") end
+            for i = 1, math.min(#runs, showAllRuns and #runs or 3) do
+                local run, d = runs[i], runs[i].dungeon
+                row(d.name.." · "..d.low.."-"..d.high.." · "..table.concat(run.names,", "), function()
+                    ns.showSection("Legacy")
+                    selectedLegacyChallenge = run.challengeId
+                    refresh()
+                end)
+            end
+            if #runs > 3 then
+                row(showAllRuns and "Show fewer dungeons" or "Show all "..#runs.." dungeons", function()
+                    showAllRuns = not showAllRuns
+                    refresh()
+                end)
             end
             for _, pSkill in ipairs(snapshot.professions or {}) do
                 if pSkill.rank == pSkill.maxRank and pSkill.maxRank < 300 then
@@ -1138,7 +1149,7 @@ local function refresh()
             end
         end
     elseif tab == "Legacy" then
-        local native = snapshot and snapshot.legacy
+        local native = ns.accountLegacy and ns.accountLegacy(snapshot, FCCDB and FCCDB.characters) or (snapshot and snapshot.legacy)
         local function mark(done)
             if done==true then return "[Complete] " end
             if done==false then return "[Missing] " end
@@ -1163,13 +1174,13 @@ local function refresh()
                         -- Missing criteria first, then unknown, then complete; dungeons show their planning band.
                         local ordered={}
                         for _,criterion in ipairs(challenge.criteria or {}) do ordered[#ordered+1]=criterion end
-                        local function weight(c) return c.complete==false and 0 or c.complete==true and 2 or 1 end
+                        local function weight(c) return challenge.complete==true and 2 or c.complete==false and 0 or c.complete==true and 2 or 1 end
                         table.sort(ordered,function(a,b)
                             if weight(a)~=weight(b) then return weight(a)<weight(b) end
                             return a.index<b.index
                         end)
                         for _,criterion in ipairs(ordered) do
-                            local text=mark(criterion.complete)..safeLabel(criterion.name or ("Criterion "..criterion.index))
+                            local text=mark(challenge.complete==true or criterion.complete)..safeLabel(criterion.name or ("Criterion "..criterion.index))
                             local dungeon=challenge.complete~=true and criterion.complete==false and ns.legacyDungeonFor(criterion)
                             if dungeon then
                                 text=text.." · level "..dungeon.low.."-"..dungeon.high
@@ -1222,7 +1233,7 @@ local function refresh()
                 local pages = math.ceil(#matched / LEGACY_PAGE_SIZE)
                 legacyPage = math.max(1, math.min(legacyPage, pages))
                 if term == "" and legacyPage == 1 then
-                    local candidates = ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot) or {}
+                    local candidates = ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot, native) or {}
                     if #candidates == 0 then
                         row("No confirmed missing, level-appropriate criterion in the current planning catalog.")
                     else
