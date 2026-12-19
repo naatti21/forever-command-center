@@ -361,6 +361,7 @@ async function refresh() {
         for(const row of snapshots) element(picker,"option",row.name+(row.realm?" · "+row.realm:"")).value=identity(row);
         const preferred=snapshots.find(r=>identity(r)===prior)??snapshots.find(r=>r.name===preferredMain)??snapshots[0];
         if(preferred) picker.value=identity(preferred);
+        anywhere.displayStatus();
         document.querySelector("#role").value=profile().role;
     }
     document.querySelector("#metadata").textContent=(anywhere.appVersion()?"FCC "+anywhere.appVersion()+" · ":"")+packLabel()+" · Bridge "+status.status+(status.loadedAt?" · "+new Date(status.loadedAt).toLocaleString("en"):"");

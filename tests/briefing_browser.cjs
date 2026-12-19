@@ -20,6 +20,7 @@ async function until(check,label) {
     await writeFile(join(addonDir,"ForeverCommandCenter.toc"),"## Title: FCC fixture\nAppPlans.lua\n");
     const save=join(accountDir,"ForeverCommandCenter.lua"), initial=Math.floor(Date.now()/1000)-30;
     await cp("local_bridge",join(scratch,"local_bridge"),{recursive:true});
+    await cp("VERSION",join(scratch,"VERSION"));
     await cp("research",join(scratch,"research"),{recursive:true});
     const worker=join(scratch,"local_bridge","dashboard","sw.js");
     const currentWorker=await readFile(worker,"utf8");
@@ -35,7 +36,7 @@ async function until(check,label) {
            equipment={{slot=18,itemID=220606}},talents={{nodeID=21,spellID=16934,rank=5}},talentStatus="ok"},
         ["name:5:SpentDruid"]={firstName="Spent",surname="Druid",name="Spent Druid",classFile="DRUID",level=28,
            xp=3950,xpMax=5000,isResting=false,capturedAt=${initial},legacy={capturedAt=${initial},hardcore=false}},
-        ["name:3:OldDruid"]={firstName="Old",surname="Druid",name="Old Druid",classFile="DRUID",level=35,capturedAt=${initial},legacy={capturedAt=${initial},hardcore=false}}
+        ["name:3:OldDruid"]={firstName="Old",surname="Druid",name="Old Druid",classFile="DRUID",level=35,capturedAt=${initial-7200},legacy={capturedAt=${initial-7200},hardcore=false}}
     },talentWindow={["name:3:AltDruid"]={status="ok",seenAt=${initial},frame=true,buttons=44,nodes=44,matched=44,total=44,marked=9,nextShown=true,next="Furor 2/5",class="DRUID"}}}`;
     await writeFile(save,fixture(false));
     const python=spawn(process.env.FCC_PYTHON||"python",["-m","local_bridge","--saved-variables",save,"--port","0","--database",join(scratch,"fixture.sqlite"),"--poll-interval","0.1"],{cwd:scratch});
@@ -104,12 +105,20 @@ async function until(check,label) {
         await js("document.querySelector('#more-navigation summary').click();true");
         assert(await js("document.querySelector('#more-navigation').open"));
         await js("document.querySelector('#more-navigation summary').click();true");
+        // A recent sync or a newer alt must not hide an older character's capture time.
+        await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Old Druid')).click();true");
+        await until(()=>js("document.querySelector('#anywhere-status').textContent.includes('Old 2 h ago')"),"Selected character age missing");
+        assert(await js("document.querySelector('#game-data-hint').innerText.includes('Sync')"));
+        await js("location.hash='#equipment';true");await view("No equipment captured");
+        assert(await js("!document.querySelector('.doll-slot') && document.documentElement.scrollWidth<=innerWidth"));
+        await js("location.hash='#session';true");await view("Character Briefing");
         if(await js("document.querySelector('.brief-row[open] summary')?.textContent.includes('Alt Druid')")) {
             await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Main Druid')).click();true");
             await until(()=>js("document.querySelector('.brief-row[open] summary')?.textContent.includes('Main Druid')"),"Mobile character did not switch");
         }
         await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Alt Druid')).click();true");
         await until(()=>js("document.querySelector('.brief-row[open] summary')?.textContent.includes('Alt Druid')"),"Mobile character did not expand");
+        assert(await js("document.querySelector('#anywhere-status').textContent.includes('Alt ') && document.querySelector('#game-data-hint').hidden"));
         await js("Array.from(document.querySelectorAll('#view summary')).find(e=>e.textContent==='Compare activities').click();true");
         assert(await js("document.querySelector('#view').innerText.includes('Top option')"));
         await js(`new Promise((resolve,reject)=>{
@@ -127,6 +136,8 @@ async function until(check,label) {
                 tx.oncomplete=()=>{request.result.close();resolve(true);};tx.onerror=()=>reject(tx.error);
             };
         })`);
+        // Do not interrupt the initial asset pre-cache with a reload on slower machines.
+        await until(()=>js("Boolean(navigator.serviceWorker.controller)"),"initial service worker not active");
         await send("Page.reload");await view("Shadowfang Keep");
         await until(()=>js("anywhere.archivedSessions()?.drafts.length===1"),"Old offline session draft was not archived");
         assert(await js("anywhere.archivedSessions().entities[0].value.objective==='Kept session' && !anywhere.pending().some(q=>q.op.kind==='session')"));
@@ -148,6 +159,7 @@ async function until(check,label) {
         await until(()=>js("caches.has('fcc-anywhere-previous-fixture').then(found=>!found)"),"Updated PWA is still waiting for the old tab to close");
         await send("Network.emulateNetworkConditions",{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
         await send("Page.reload");await view("Shadowfang Keep");
+        await until(()=>js("document.querySelector('#game-data-hint').innerText.includes('reach your PC')"),"PC unreachable hint missing");
         await send("Network.emulateNetworkConditions",{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
         // The character fetch fails once after the game file changed (slow phone link): the next sync must retry it.
         await js("anywhere.sync().then(()=>true)");
@@ -177,8 +189,15 @@ async function until(check,label) {
         await js("document.querySelector('#sync-now').click();true");
         await until(()=>js("document.querySelector('.brief-legacy')?.innerText.includes('Complete')"),"Completed criterion was not imported");
         assert(await js("!document.querySelector('#view').innerText.includes('Shadowfang Keep · missing account criterion')"));
-        await send("Emulation.setDeviceMetricsOverride",{width:1280,height:800,deviceScaleFactor:1,mobile:false});
         await js("location.hash='#equipment';true");await view("Idol of the Dream");
+        for(const width of [360,390]) {
+            await send("Emulation.setDeviceMetricsOverride",{width,height:800,deviceScaleFactor:1,mobile:false});
+            assert(await js("document.documentElement.scrollWidth<=innerWidth && document.querySelector('.doll-jump').offsetHeight>0"));
+            await js("window.scrollTo(0,0);document.querySelector('.doll-jump').click();true");
+            assert(await js("document.activeElement.matches('.doll-weapons')"),"Weapons jump did not move focus");
+            await until(()=>js("document.querySelector('.doll-weapons').getBoundingClientRect().top<document.querySelector('#tabs').getBoundingClientRect().top"),"Weapons jump did not reveal the weapon slots");
+        }
+        await send("Emulation.setDeviceMetricsOverride",{width:1280,height:800,deviceScaleFactor:1,mobile:false});
         assert(await js("document.querySelectorAll('.equipment-grid .doll-slot').length===19 && !!document.querySelector('.equipment-grid .item-icon')"));
         assert(await js("!!document.querySelector('.doll-inspector .item-tooltip') && document.querySelectorAll('.doll-inspector .segmented button').length===4"));
         assert(await js(`[...slotUpgrades([], {w:{"3":1,"2":0.5}}, 60, {classFile:"MAGE",level:60}).values()].every(b=>{const r=items.get(b.id).raw;return !(r.armorType>1)&&!r.classAllowlist?.length;})`),"A Mage must not get leather or Druid-only upgrades");

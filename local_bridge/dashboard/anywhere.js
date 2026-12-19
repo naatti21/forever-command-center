@@ -48,18 +48,14 @@ const anywhere = (() => {
             tx.onabort=tx.onerror=()=>reject(tx.error??new Error("Offline storage failed."));
         });
     }
-    // WoW writes game data only on /reload, logout or the addon's auto-sync, so the newest capture time is
-    // how old the game data is, however recently this page synchronized with the PC.
-    function gameDataAt() {
-        const rows=data.snapshot?.snapshot?.characters??[];
-        const newest=Math.max(0,...rows.map(r=>Number.isFinite(r?.capturedAt)?r.capturedAt:0));
-        return newest>0?newest:null;
-    }
     function displayStatus() {
         const node=document.querySelector("#anywhere-status");
         if(!node) return;
         const blocked=data.queue.filter(x=>x.conflict).length;
-        const now=Date.now()/1000, captured=gameDataAt();
+        // A fresh capture from another alt says nothing about the selected character.
+        const row=current(), now=Date.now()/1000;
+        const captured=Number.isFinite(row?.capturedAt)&&row.capturedAt>0?row.capturedAt:null;
+        const name=row?.firstName||row?.name;
         const synced=data.lastSync?Date.parse(data.lastSync)/1000:null;
         const stale=data.snapshot?.status==="stale" || (captured!=null && now-captured>=GAME_DATA_STALE);
         const shell=document.documentElement.dataset.fccVersion;
@@ -68,8 +64,8 @@ const anywhere = (() => {
         const parts=[[!tried?"Connecting…":online?"Online":"Offline",online?"status-online":null],
             [data.queue.length?data.queue.length+" pending":null],
             [blocked?blocked+" conflict"+(blocked===1?"":"s"):null],
-            [captured!=null?"Game data "+agoText(captured,now):null],
-            ["Synced "+(Number.isFinite(synced)?agoText(synced,now):"never")],
+            [row?name+" "+(captured?agoText(captured,now):"· time missing"):tried?"No character data":null],
+            ["PC sync "+(Number.isFinite(synced)?agoText(synced,now):"never")],
             [mismatch?"App "+shell+" · PC "+data.appVersion:"FCC "+shell]].filter(([text])=>text);
         node.replaceChildren(...parts.map(([text,cls],index)=>{
             const span=document.createElement("span");
@@ -88,7 +84,8 @@ const anywhere = (() => {
         const hint=document.querySelector("#game-data-hint");
         if(hint) {
             const advice=unreachable?"Can't reach your PC. Is it on, with FCC running?"
-                : syncIssue || (stale?"Click Sync in the FCC window in WoW for newer data.":"");
+                : syncIssue || (tried&&!row?"Log in to WoW and click Sync in FCC."
+                    :row&&stale?"Log in as "+name+" and click Sync in FCC in WoW.":"");
             hint.textContent=[advice,mismatch?"Versions differ. Save edits and reload when connected.":""].filter(Boolean).join(" ");
             hint.hidden=!hint.textContent;
         }

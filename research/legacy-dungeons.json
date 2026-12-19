@@ -3,7 +3,8 @@
  "purpose": "Planning level bands for suggesting missing Legacy dungeon criteria. Not entrance, queue or credit rules.",
  "sources": {
   "handoff": "FCC Legacy v0.4 handoff (Shadowfang Keep checked against the Forever Group Finder band; other initial ranges advisory).",
-  "classic": "Commonly used Classic Era recommended ranges. Not yet verified for Forever; adjust in the app if the game differs."
+  "classic": "Commonly used Classic Era recommended ranges. Not yet verified for Forever; adjust in the app if the game differs.",
+  "preview": "Forever preview ranges from FCC commit 9d071f3 (leprestore.com summary). Unverified in game. Check the group finder."
  },
  "dungeons": [
   {
@@ -199,6 +200,48 @@
    "low": 58,
    "high": 60,
    "source": "classic"
+  },
+  {
+   "name": "City of Dalaran",
+   "low": 28,
+   "high": 33,
+   "source": "preview",
+   "aliases": [
+    "Dalaran"
+   ]
+  },
+  {
+   "name": "The Drowned City",
+   "low": 35,
+   "high": 40,
+   "source": "preview"
+  },
+  {
+   "name": "Krol'dok Stronghold",
+   "low": 40,
+   "high": 45,
+   "source": "preview"
+  },
+  {
+   "name": "Alcaz Prison",
+   "low": 48,
+   "high": 53,
+   "source": "preview"
+  },
+  {
+   "name": "Blackmaw Hold",
+   "low": 55,
+   "high": 60,
+   "source": "preview"
+  },
+  {
+   "name": "The Shaper's Terrace",
+   "low": 58,
+   "high": 60,
+   "source": "preview",
+   "aliases": [
+    "Shaper's Terrace"
+   ]
   }
  ]
 }

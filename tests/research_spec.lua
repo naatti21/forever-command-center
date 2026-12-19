@@ -173,6 +173,22 @@ for _,width in ipairs({640, 1440}) do
     ns.showSection("Legacy")
     assert(not visible("Shadowfang Keep · suggested"))
     assert(visible("No confirmed missing, level-appropriate criterion"))
+    -- The only in-range dungeon is behind the old 18-row cutoff, on page three.
+    local many = {}
+    for i=1,18 do
+        many[i]={id=70000+i,name=string.format("Challenge %02d",i),complete=false,points=1,
+            criteria={{index=1,complete=true},{index=2,complete=false}}}
+    end
+    many[19]={id=70019,name="Zoned out",complete=false,points=1,criteria=challenge.criteria}
+    ns.updateSnapshot({name="Synthetic Mage",level=22,legacy={capturedAt=1700000000,challenges=many}})
+    ns.showSection("Legacy")
+    assert(visible("[Missing] Challenge 01") and not visible("[Missing] Zoned out"))
+    click("Next page"); click("Next page")
+    assert(visible("[Missing] Zoned out") and not visible("Next page"))
+    click("Previous page"); click("Previous page")
+    click("Shadowfang Keep · suggested level 20-30")
+    assert(visible("[Missing] Zoned out") and visible("[Missing] Shadowfang Keep") and visible("Sync"))
+    sameSize("Legacy suggestion")
     click("Gear"); click("Upgrades by dungeon"); click("The Deadmines")
     assert(visible("Smite's Mighty Hammer")); assert(visible("Mr. Smite"))
     click("Smite's Mighty Hammer"); assert(visible("Mr. Smite"))
@@ -181,7 +197,13 @@ for _,width in ipairs({640, 1440}) do
     search:SetText(""); search.scripts.OnTextChanged()
     ns.updateSnapshot({name="Synthetic Mage",level=15,classFile="MAGE",professions={{name="Tailoring",rank=35,maxRank=75}}})
     click("Professions"); assert(visible("Mage · Selected · Tailoring + Engineering")); assert(visible("Tailoring · 35/75"))
-    assert(visible("Planned coverage 9/9")); assert(visible("Rogue · Planned · Herbalism + Skinning"))
+    assert(visible("Planned coverage 9/9") and not visible("Rogue · Planned · Herbalism + Skinning"))
+    click("Show alliance plan"); assert(visible("Rogue · Planned · Herbalism + Skinning"))
+    local capped={{name="Tailoring",rank=75,maxRank=75}}
+    ns.updateSnapshot({name="Synthetic Mage",level=15,classFile="MAGE",professions=capped})
+    assert(visible("Check trainer"))
+    ns.updateSnapshot({name="Synthetic Mage",level=15,classFile="MAGE",lastKnownProfessions=capped})
+    assert(visible("Tailoring · 75/75 · last known") and not visible("Check trainer"))
     ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",gameBuild="1.60.1.71139",talentStatus="ok",talents=rows})
     click("Gear"); click("Upgrades by dungeon"); click("Blackrock Depths"); assert(visible("Idol of Ferocity"))
     click("Role: all"); assert(visible("Idol of Ferocity"))
@@ -316,6 +338,12 @@ ns.showSection("Gear"); assert(not visible("Role: "), "no Cat/Bear filter for a 
 assert(visible("Upgrades by dungeon") and not visible("Patch simulations") and not visible("Research findings"), "Feral-only research links stay hidden for a Mage")
 ns.showSection("Crafting"); assert(visible("Synthetic Mage · Mage 15 · Tailoring 35/75")); assert(visible("Synthetic Druid · Druid 52 · no professions seen yet"))
 assert(visible("Idol of the Dream (Druid Leatherworking) is tracked on the Druid.")); assert(not visible("Crafting readiness"))
+FCCDB.characters.c={name="Old Rogue",className="Rogue",level=26,lastKnownProfessions={{name="Skinning",rank=60,maxRank=75}}}
+FCCDB.characters.d={name="New Hunter",className="Hunter",level=5}
+ns.showSection("Crafting")
+assert(not visible("Old Rogue"))
+click("Show all characters"); assert(visible("Old Rogue · Rogue 26 · Skinning 60/75 · last known"))
+click("Hide characters"); assert(not visible("Old Rogue"))
 FCCPersonalDB.simWeights={w=caster.weights,context="Mage Fire raid"}
 local mageTip={lines={},AddLine=function(self,line) self.lines[#self.lines+1]=line end,GetItem=function() return "Staff","C" end,NumLines=function(self) return #self.lines end}
 FCCDB.advisorTooltips=nil; callbacks[1](mageTip,{id=999001})
