@@ -1175,6 +1175,35 @@ function searchPage() {
 const legacyStatus = value => value===true?"Complete":value===false?"Missing":"Unknown";
 const perkKey = row => ({1225478:"well_rested",1225472:"thrill_of_adventure",1225474:"talented",1225485:"diplomat",1225435:"bountiful_harvest"})[row.spellID]
     ?? row.name?.toLowerCase().replace(/[^a-z]+/g,"_").replace(/^_|_$/g,"");
+// Decode once on the first Legacy visit. Leave the CSS rune in place on failure.
+function legacyAtlas() {
+    if(!workingAssets.has("legacyAtlas")) {
+        const image=new Image();
+        image.src="/legacy-icons.jpg";
+        workingAssets.set("legacyAtlas",Promise.all([get("/legacy-icons.json"),image.decode()])
+            .then(([index])=>({index,width:image.naturalWidth,height:image.naturalHeight}))
+            .catch(()=>null));
+    }
+    return workingAssets.get("legacyAtlas");
+}
+
+function legacyIcon(frame,name) {
+    const icon=element(frame,"span","","legacy-icon");
+    if(!name) return;
+    legacyAtlas().then(atlas=>{
+        const cell=56, offset=atlas?.index?.[name];
+        if(!Array.isArray(offset)) return;
+        const [x,y]=offset, {width,height}=atlas;
+        const valid=(n,size)=>Number.isInteger(n)&&n>=0&&n%cell===0&&n+cell<=size;
+        if(!valid(x,width)||!valid(y,height)) return;
+        // Percentage positions scale with the frame, including on narrow phones.
+        const position=(n,size)=>size===cell?0:n/(size-cell)*100;
+        icon.style.backgroundSize=width/cell*100+"% "+height/cell*100+"%";
+        icon.style.backgroundPosition=position(x,width)+"% "+position(y,height)+"%";
+        icon.classList.add("has-art");
+    });
+}
+
 function legacyPage() {
     const selected=current(), ledger=briefingModel.challenges(snapshots,selected), planner=new URLSearchParams();
     const treeCatalog=workingAssets.get("legacyTree"), dungeons=legacyModel.dungeonCatalog(workingAssets.get("legacyDungeons"),ui.legacyBands??{});
@@ -1295,10 +1324,13 @@ function legacyPage() {
             for(const node of t.nodes) {
                 const b=element(board,"button","",`legacy-node ${node.state}`);b.type="button";
                 b.style.gridRow=String(node.row+1);b.style.gridColumn=String(node.col+2);
-                element(b,"span",node.name,"legacy-node-name");
+                b.classList.toggle("can-spend",node.state==="available"||(node.state==="partial"&&tree.free>0));
+                const frame=element(b,"span","","legacy-frame");frame.setAttribute("aria-hidden","true");
+                legacyIcon(frame,node.icon);
+                element(frame,"span",`${node.rank}/${node.maxRank}`,"legacy-rank");
                 const pips=element(b,"span","","legacy-pips");pips.setAttribute("aria-hidden","true");
                 for(let i=0;i<node.maxRank;i++) element(pips,"i","",i<node.rank?"on":"");
-                element(b,"span",`${node.rank}/${node.maxRank}`,"legacy-rank");
+                element(b,"span",node.name.replace("Performance","Perfor\u00admance"),"legacy-node-name");
                 b.setAttribute("aria-label",`${node.name}, rank ${node.rank} of ${node.maxRank}, ${stateText(node)}`);
                 if(node.requires) {b.dataset.requires=node.requires.perk;b.classList.toggle("linked",(tree.ranks[node.requires.perk]??0)>=node.requires.rank);}
                 b.onclick=()=>{grid.querySelectorAll(".legacy-node.selected").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");place(card);show(node);};
@@ -1308,7 +1340,7 @@ function legacyPage() {
         if(chosen) {chosen[0].classList.add("selected");place(chosen[2]);show(chosen[1]);}
         else element(detail,"small","Select a perk to see its effect and requirements.");
         const legend=element(trees,"p","","legacy-legend");
-        for(const [state,text] of [["available","Can take a point"],["partial","Partly ranked"],["maxed","Maxed"],["locked","Locked"]]) element(legend,"span",text,"legacy-key "+state);
+        for(const [state,text] of [["available","Can take a point"],["partial","Partly ranked"],["maxed","Maxed"],["open","Requirements met"],["locked","Locked"]]) element(legend,"span",text,"legacy-key "+state);
         for(const row of tree.unknown) element(trees,"p",`${row.name??"Node #"+row.nodeID} ${row.rank} · ${row.tree} · not in FCC's tree data yet`,"muted");
     }
     function stateText(node) {
