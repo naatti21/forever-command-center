@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.15.2 Legacy trees in game style
 
 - Legacy trees now show a framed symbol and rank for every perk. Gold marks a full perk, a green glow shows where you can spend a point, and grey marks locked perks. Select a perk to check its requirements.
 
