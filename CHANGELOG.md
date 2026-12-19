@@ -4,7 +4,7 @@
 
 - Rested XP is now shown as a share of the current level, the way the game and other addons count it. A full pool reads "150% rested · full" (more with Legacy Well Rested, +4% per rank) instead of "100% rested". The Briefing, Roster, Play next and the addon's Briefing header all use it, and the Briefing says at what percent the pool is full.
 - If the game reports more rested XP than FCC's model allows, FCC now shows that amount as "≥ N% rested" instead of "Rested not reported".
-- Settings: a rest rate or cap you enter is now the base value, and Well Rested is added on top for each character.
+- Settings: a rest rate or cap you enter from now on is the base value, and Well Rested is added on top for each character. Values saved earlier keep working as entered until you change them.
 
 ## 0.16.0 Stat weights for healers
 

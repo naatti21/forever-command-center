@@ -38,9 +38,11 @@ function briefRest(row, now) {
     let rank = briefingModel.wellRestedRank(row), assumed = false;
     if (rank == null) { rank = 0; assumed = true; }
     const multiplier = 1+0.04*rank;
-    // Settings hold the base rate and cap; Well Rested scales either one.
-    const estimate = restedEstimate(row,at,{inn:(ui.rested?.inn??0.05/8)*multiplier,
-        cap:(ui.rested?.cap??1.5)*multiplier,outdoors:ui.rested?.outdoors});
+    // Settings since 0.16.1 (ui.restedBase) hold the base rate and cap, which Well Rested scales.
+    // Values saved before that (ui.rested) were final numbers and keep applying as entered.
+    const legacy=ui.rested??{}, base=ui.restedBase??{};
+    const estimate = restedEstimate(row,at,{inn:legacy.inn??(base.inn??0.05/8)*multiplier,
+        cap:legacy.cap??(base.cap??1.5)*multiplier,outdoors:base.outdoors??legacy.outdoors});
     // An unobserved rank only matters while the pool grows; the estimate is then a lower bound.
     if (assumed && !estimate.reason && estimate.growing) estimate.assumed = true;
     // Without an observed rank the real cap may be higher than the one used here.

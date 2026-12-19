@@ -123,7 +123,7 @@ function characterCard(parent,row) {
     element(c,"p",row.isResting===true?"Rest area at observation":row.isResting===false?"Outside rest area at observation":"Resting status unknown");
     if (rest.reason) element(c,"p","Estimate unavailable. "+rest.reason+".");
     else {
-        element(c,"p",`Conditional estimate: ${rest.assumed?"at least ":""}${number(Math.round(rest.xp))} XP · ${fmt.format(rest.fraction*100)}% of level · ${capText(rest)} · ${rest.hours==null?"not growing outside a rest area":fmt.format(rest.hours)+" h to cap"}`);
+        element(c,"p",`Conditional estimate: ${rest.assumed?"at least ":""}${number(Math.round(rest.xp))} XP · ${fmt.format(rest.fraction*100)}% of level · ${capText(rest)} · ${rest.capRaised?"time to full unknown, above the modeled cap":rest.hours==null?"not growing outside a rest area":fmt.format(rest.hours)+" h to cap"}`);
         progress(c,"Estimated rested pool fullness",rest.fullness,1);
     }
     showProfessions(c,row);
@@ -1128,12 +1128,14 @@ function settingsPage() {
     const form = element(rested, "div", "", "form-grid");
     for (const [key, label, placeholder] of [["inn", "In a rest area · share of a level per hour, before Well Rested", "0.00625"], ["outdoors", "Outdoors · share of a level per hour", "0"], ["cap", "Pool cap · levels of XP, before Well Rested", "1.5"]]) {
         const field = element(element(form, "label", label), "input"); field.type = "number"; field.min = "0"; field.step = "any"; field.placeholder = placeholder;
-        field.value = ui.rested?.[key] ?? "";
+        // A value saved before 0.16.1 is a final number (Well Rested not added) and stays so until edited.
+        field.value = ui.restedBase?.[key] ?? ui.rested?.[key] ?? "";
         field.onchange = () => {
-            ui.rested ??= {};
-            if (field.value === "") delete ui.rested[key];
-            else if (Number(field.value) > 0 && Number(field.value) <= 10) ui.rested[key] = Number(field.value);
-            else { field.value = ui.rested[key] ?? ""; return; }
+            ui.restedBase ??= {};
+            if (field.value === "") delete ui.restedBase[key];
+            else if (Number(field.value) > 0 && Number(field.value) <= 10) ui.restedBase[key] = Number(field.value);
+            else { field.value = ui.restedBase[key] ?? ui.rested?.[key] ?? ""; return; }
+            if (ui.rested) delete ui.rested[key];
             persistUI();
         };
     }
