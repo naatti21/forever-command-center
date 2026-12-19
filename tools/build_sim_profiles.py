@@ -8,6 +8,9 @@ checkout, runs each suite once with the hook (which writes the suite's default R
 as JSON and exits before any test runs), restores the checkout and writes
 local_bridge/simulation/profiles/<preset>.json. Cat and Bear keep FCC's research profiles.
 
+Healer suites build their raid-healing request in the package's own raidHealingRequest helper
+(nine raid members to heal), so for them a temporary test in that package writes the request.
+
 Needs Go and the generated protos in the checkout (`make sim/core/proto/api.pb.go`).
 With --wowsimcli every profile is also simmed once to prove the engine accepts it.
 """
@@ -53,6 +56,43 @@ SUITES = {
     "dps-warrior": ("warrior/dps", "TestDpsWarrior", "Warrior__Fury__p1_fury__fury.json"),
     "protection-warrior": ("warrior/protection", "TestProtectionWarrior", "Warrior__Protection__prebis_balanced__default.json"),
 }
+
+# Healer presets: preset -> (Go package under sim/, build file, talents variable). The package's test file
+# defines raidHealingRequest(build, talents), as sim/priest/healer and sim/paladin/holy do.
+HEALER_SUITES = {
+    "holy-paladin": ("paladin/holy", "holy_testing", "StandardTalents"),
+    "priest-holy": ("priest/healer", "holy_testing", "HolyTalents"),
+    "priest-disc": ("priest/healer", "disc_testing", "DiscTalents"),
+}
+
+HEALER_HOOK = '''package {name}
+
+import (
+	"os"
+	"path/filepath"
+	"testing"
+
+	"google.golang.org/protobuf/encoding/protojson"
+)
+
+// Temporary test written by FCC tools/build_sim_profiles.py; removed again when it finishes.
+func TestFCCExportHealing(t *testing.T) {{
+	for preset, request := range map[string]func() []byte{{
+{rows}
+	}} {{
+		if err := os.WriteFile(filepath.Join(os.Getenv("FCC_EXPORT_DIR"), "healer__"+preset+".json"), request(), 0o644); err != nil {{
+			t.Fatal(err)
+		}}
+	}}
+}}
+'''
+HEALER_ROW = '''		"{preset}": func() []byte {{
+			out, err := protojson.MarshalOptions{{Indent: " "}}.Marshal(raidHealingRequest("{build}", {talents}))
+			if err != nil {{
+				panic(err)
+			}}
+			return out
+		}},'''
 
 HOOK = '''package core
 
@@ -124,6 +164,22 @@ def export(wowsims: Path, out: Path) -> None:
     finally:
         generators.write_text(original, encoding="utf-8")
         hook.unlink(missing_ok=True)
+    export_healers(wowsims, out)
+
+
+def export_healers(wowsims: Path, out: Path) -> None:
+    env = dict(os.environ, FCC_EXPORT_DIR=str(out), GOTOOLCHAIN=os.environ.get("GOTOOLCHAIN", "auto"))
+    packages: dict[str, list[str]] = {}
+    for preset, (package, build, talents) in HEALER_SUITES.items():
+        packages.setdefault(package, []).append(HEALER_ROW.format(preset=preset, build=build, talents=talents))
+    for package, rows in sorted(packages.items()):
+        hook = wowsims / "sim" / package / "zz_fcc_export_healing_test.go"
+        try:
+            hook.write_text(HEALER_HOOK.format(name=package.rsplit("/", 1)[-1], rows="\n".join(rows)), encoding="utf-8")
+            subprocess.run(["go", "test", "-tags", "with_db", f"./sim/{package}", "-run", "^TestFCCExportHealing$", "-count=1"],
+                           cwd=wowsims, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=False)
+        finally:
+            hook.unlink(missing_ok=True)
 
 
 def profile(raw: dict) -> dict:
@@ -141,7 +197,8 @@ def sim_once(cli: str, request: dict) -> float:
         result = json.loads(outp.read_text(encoding="utf-8"))
     if result.get("error"):
         raise RuntimeError(result["error"])
-    return result["raidMetrics"]["dps"]["avg"]
+    player = result["raidMetrics"]["parties"][0]["players"][0]
+    return max(player["dps"]["avg"], (player.get("hps") or {}).get("avg", 0.0))
 
 
 def main() -> int:
@@ -150,7 +207,7 @@ def main() -> int:
     parser.add_argument("--wowsimcli", help="sim each profile once with this wowsimcli")
     parser.add_argument("--check", action="store_true", help="fail if a committed profile differs")
     args = parser.parse_args()
-    missing = set(PRESETS) - FCC_OWN - set(SUITES)
+    missing = set(PRESETS) - FCC_OWN - set(SUITES) - set(HEALER_SUITES)
     if missing:
         raise SystemExit(f"No WoWSims suite mapped for: {', '.join(sorted(missing))}")
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=args.wowsims, capture_output=True,
@@ -158,14 +215,16 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         export(args.wowsims.resolve(), Path(tmp))
         changed, sources = [], {"wowsims": commit, "presets": {}}
-        for preset, (package, test, name) in SUITES.items():
+        suites = {**{k: (p, t, n) for k, (p, t, n) in SUITES.items()},
+                  **{k: (p, f"raidHealingRequest({b})", f"healer__{k}.json") for k, (p, b, _) in HEALER_SUITES.items()}}
+        for preset, (package, test, name) in suites.items():
             path = Path(tmp) / name
             if not path.exists():
                 raise SystemExit(f"{preset}: {package} {test} wrote no {name}")
             request = profile(json.loads(path.read_text(encoding="utf-8")))
             sources["presets"][preset] = f"sim/{package} {test}"
             if args.wowsimcli:
-                print(f"{preset:22} {sim_once(args.wowsimcli, request):8.1f} DPS")
+                print(f"{preset:22} {sim_once(args.wowsimcli, request):8.1f} DPS/HPS")
             text = json.dumps(request, indent=1, ensure_ascii=False) + "\n"
             target = PROFILES / f"{preset}.json"
             if not target.exists() or target.read_text(encoding="utf-8") != text:

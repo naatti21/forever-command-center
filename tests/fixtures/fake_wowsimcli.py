@@ -23,6 +23,10 @@ values = [base + rng.gauss(0, 30) for _ in range(options["iterations"])]
 unit = {"dps": {"avg": sum(values) / len(values), "allValues": values},
         "threat": {"allValues": [v * 1.5 for v in values]}, "dtps": {"allValues": [400.0 - 0.02 * bonus[27] - 0.3 * bonus[25]] * len(values)},
         "chanceOfDeath": 0}
+if player.get("healingModel"):  # a healer: HPS from healing power, Intellect, Spirit and MP5
+    heal = 500 + 0.4 * bonus[4] + 0.6 * bonus[3] + 0.3 * bonus[13] + 1.0 * bonus[31]
+    unit["dps"] = {"avg": 0.0, "allValues": [0.0] * len(values)}
+    unit["hps"] = {"allValues": [heal + v - base for v in values]}
 result = {"raidMetrics": {"parties": [{"players": [unit]}]},
           "echo": {"duration": request["encounter"]["duration"], "equipment": player["equipment"]}}
 json.dump(result, open(args[args.index("--outfile") + 1], "w", encoding="utf-8"))

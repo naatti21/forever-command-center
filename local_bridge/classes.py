@@ -7,7 +7,7 @@ simulation:
   ready     FCC ships a base profile and fights for this spec
   upstream  WoWSims Forever has a preset rotation and gear; FCC support is planned
   limited   WoWSims Forever simulates the spec, but its presets are thin
-  none      not simulated in a useful way (healers)
+  none      WoWSims Forever has no healing model for this spec yet (Restoration Druid and Shaman)
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ CLASSES = {
 _MELEE_AGI = ("agility", "strength", "attackPower", "hit", "crit", "haste", "expertise", "armorPen")
 _MELEE_STR = ("strength", "agility", "attackPower", "hit", "crit", "haste", "expertise", "armorPen")
 _CASTER = ("spellDamage", "intellect", "spirit", "hit", "crit", "haste", "spellPen")
-_HEALER = ("healingPower", "intellect", "spirit", "crit", "haste")
+_HEALER = ("healingPower", "intellect", "spirit", "mp5", "crit", "haste")
 _TANK = ("stamina", "defense", "dodge", "parry", "block", "blockValue", "armor", "bonusArmor",
          "strength", "agility", "attackPower", "hit", "expertise")
 
@@ -43,12 +43,12 @@ SPECS = {
     "hunter": ("HUNTER", "Hunter", "dps", "hunter", "upstream", "agility",
                ("agility", "rangedAttackPower", "attackPower", "hit", "crit", "haste", "armorPen", "intellect")),
     "mage": ("MAGE", "Mage", "dps", "mage", "upstream", "spellDamage", _CASTER),
-    "holy-paladin": ("PALADIN", "Holy", "healer", "holyPaladin", "none", "healingPower", _HEALER),
+    "holy-paladin": ("PALADIN", "Holy", "healer", "holyPaladin", "upstream", "healingPower", _HEALER),
     "protection-paladin": ("PALADIN", "Protection", "tank", "protectionPaladin", "upstream", "spellDamage",
                            _TANK + ("spellDamage",)),
     "retribution": ("PALADIN", "Retribution", "dps", "retributionPaladin", "upstream", "strength", _MELEE_STR + ("spellDamage",)),
     "shadow": ("PRIEST", "Shadow", "dps", "dpsPriest", "limited", "spellDamage", _CASTER),
-    "healer-priest": ("PRIEST", "Discipline / Holy", "healer", "healerPriest", "none", "healingPower", _HEALER),
+    "healer-priest": ("PRIEST", "Discipline / Holy", "healer", "healerPriest", "upstream", "healingPower", _HEALER),
     "rogue": ("ROGUE", "Rogue", "dps", "rogue", "upstream", "agility", _MELEE_AGI),
     "elemental": ("SHAMAN", "Elemental", "dps", "elementalShaman", "limited", "spellDamage", _CASTER),
     "enhancement": ("SHAMAN", "Enhancement", "dps", "enhancementShaman", "limited", "strength", _MELEE_STR + ("intellect",)),
@@ -73,10 +73,13 @@ PRESETS = {
     "mage-fire": ("mage", "Fire"),
     "mage-frost": ("mage", "Frost"),
     "mage-ffb": ("mage", "Frostfire"),
+    "holy-paladin": ("holy-paladin", "Holy Paladin"),
     "protection-paladin": ("protection-paladin", "Protection Paladin"),
     "retribution": ("retribution", "Retribution"),
     "retribution-shock": ("retribution", "Holy Shock Retribution"),
     "shadow": ("shadow", "Shadow"),
+    "priest-holy": ("healer-priest", "Holy"),
+    "priest-disc": ("healer-priest", "Discipline"),
     "rogue": ("rogue", "Rogue"),
     "elemental": ("elemental", "Elemental"),
     "enhancement": ("enhancement", "Enhancement"),
@@ -109,16 +112,23 @@ def specs_for(class_file: str) -> list[dict]:
 
 
 def default_spec(class_file: str | None) -> str:
-    """The spec a character of this class starts on: the first simulated one, else the first listed."""
+    """The spec a character of this class starts on: the first simulated damage or tank spec, then healers."""
     rows = specs_for(class_file or "") or specs_for("DRUID")
     order = {level: i for i, level in enumerate(SIMULATION_LEVELS)}
-    return min(rows, key=lambda r: order[r["simulation"]])["id"]
+    return min(rows, key=lambda r: (r["role"] == "healer", order[r["simulation"]]))["id"]
 
 
 def fights(preset_id: str) -> list[dict]:
     """Simulated fights for a preset. Ids stay "cat-raid", "bear-tank" etc. for the Feral presets."""
     spec_id, label = PRESETS[preset_id]
     common = {"spec": preset_id, "specId": spec_id}
+    if SPECS[spec_id][2] == "healer":
+        # WoWSims' raid-healing setup: nine party and raid members take damage, the healer keeps them up.
+        # A long fight is limited by mana (Intellect, Spirit, MP5); a short one by throughput.
+        return [{"id": f"{preset_id}-raid", **common, "metric": "hps", "duration": 180,
+                 "label": f"{label}: raid healing, 3 min"},
+                {"id": f"{preset_id}-short", **common, "metric": "hps", "duration": 60,
+                 "label": f"{label}: short fight, 1 min"}]
     if SPECS[spec_id][2] == "tank":
         return [{"id": f"{preset_id}-tank", **common, "metric": "tps", "duration": 60, "survival": "dtps",
                  "label": f"{label}: tanking a boss, 1 min"},

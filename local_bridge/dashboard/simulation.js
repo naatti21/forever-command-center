@@ -47,7 +47,7 @@ function simCopy(parent, label, text) {
     return b;
 }
 
-function simUnit(metric) { return metric === "tps" ? "TPS" : "DPS"; }
+function simUnit(metric) { return metric === "tps" ? "TPS" : metric === "hps" ? "HPS" : "DPS"; }
 
 // Tank fights rank threat and also report damage taken.
 function simTank(job) { return job?.metric === "tps"; }
@@ -179,14 +179,15 @@ function simEngineCard(parent, status) {
     return status.engine.available;
 }
 
-// The preset a character starts on: their Druid role, else the first build of their class's first simulated spec.
+// The preset a character starts on: their Druid role, else the first build of their class's first simulated
+// damage or tank spec (healers come after them, as in classes.default_spec).
 function simDefaultPreset(status, classFile, role) {
     const reg = status.registry;
     if (!reg) return role || "cat";
     if (!classFile || classFile === "DRUID") return role === "bear" ? "bear" : "cat";
     const order = ["ready", "upstream", "limited", "none"];
     const specs = (reg.classes[classFile]?.specs || []).map(id => reg.specs[id]).filter(sp => sp.presets.length)
-        .sort((a, b) => order.indexOf(a.simulation) - order.indexOf(b.simulation));
+        .sort((a, b) => (a.role === "healer") - (b.role === "healer") || order.indexOf(a.simulation) - order.indexOf(b.simulation));
     return specs[0]?.presets[0] || "cat";
 }
 
@@ -225,14 +226,19 @@ function simForm(parent, status, enabled) {
         const sp = reg.specs[presetInfo.spec];
         pick("Spec and build", builds.map(([p, label]) => [p, label]), f.preset, v => { f.preset = v; },
             sp?.simulation === "limited" ? "WoWSims models this spec with a thin preset. Treat results as a rough guide." :
-            f.preset === "cat" || f.preset === "bear" ? "FCC's researched Feral setup." : "The tested setup from WoWSims Forever: gear, talents, rotation, buffs.");
+            f.preset === "cat" || f.preset === "bear" ? "FCC's researched Feral setup." :
+            sp?.role === "healer" ? "WoWSims Forever's raid-healing setup: nine raid members take damage and you keep them up. HPS includes shields." :
+            "The tested setup from WoWSims Forever: gear, talents, rotation, buffs.");
+        const unsimulated = (reg.classes[classFile]?.specs || []).map(id => reg.specs[id]).filter(sp => sp.simulation === "none");
+        if (unsimulated.length) element(grid, "p", unsimulated.map(sp => sp.label).join(", ") + " " + reg.classes[classFile].name +
+            ": WoWSims Forever has no healing model for this spec yet, so there are no simulated weights for it.", "fine-print sim-span");
     }
     pick("Goal", [["single", "Check one build"], ["compare", "Compare builds side by side"], ["optimize", "Find the best talents and start thresholds"], ["weights", "Stat weights for this gear"]],
         f.mode, v => { f.mode = v; if (v === "weights" && f.iterations < 5000) f.iterations = 20000; },
         {single: "Fast. One simulation of one talent build.", compare: "Ranks up to six builds on the same random seeds.", optimize: "Searches talents and APL thresholds together. Takes minutes.",
          weights: "How much each stat is worth on this gear and fight, ready for Pawn. Runs one simulation per stat."}[f.mode]);
     pick("Fight", fights.map(c => [c.id, c.label]), f.context, v => { f.context = v; },
-        simTank(ctx) ? "Tank fights rank threat and keep damage taken in check." : "DPS fights rank damage per second.");
+        simTank(ctx) ? "Tank fights rank threat and keep damage taken in check." : ctx?.metric === "hps" ? "Healing fights rank healing per second. The 3 min fight runs low on mana; the 1 min fight shows raw throughput." : "DPS fights rank damage per second.");
     const equipment = row?.equipment ?? row?.lastKnownEquipment;
     const feral = spec === "cat" || spec === "bear";
     const gearOptions = [["reference", feral ? "Research reference gear" : "Preset gear"]];
@@ -351,7 +357,7 @@ function simResultCard(parent, job, heading, status) {
 }
 
 const SIM_STAT_INDEX = {strength: 0, agility: 1, stamina: 2, intellect: 3, healingPower: 4, spellDamage: 5, spellPen: 12, spirit: 13, attackPower: 14,
-    rangedAttackPower: 15, hit: 17, crit: 18, haste: 19, armorPen: 20, expertise: 21, defense: 22, block: 23, blockValue: 24, dodge: 25, parry: 26, armor: 27, bonusArmor: 28};
+    rangedAttackPower: 15, hit: 17, crit: 18, haste: 19, armorPen: 20, expertise: 21, defense: 22, block: 23, blockValue: 24, dodge: 25, parry: 26, armor: 27, bonusArmor: 28, mp5: 31};
 
 function simWeightReason(job, row, stale) {
     if (stale) return "Run the simulation again with the current engine.";

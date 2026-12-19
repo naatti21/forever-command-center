@@ -21,6 +21,10 @@
   "warlock-demo-fire": "sim/warlock TestDemonologyFireBrand",
   "warlock-demo-shadow": "sim/warlock TestDemonologyShadowBrand",
   "dps-warrior": "sim/warrior/dps TestDpsWarrior",
-  "protection-warrior": "sim/warrior/protection TestProtectionWarrior"
- }
+  "protection-warrior": "sim/warrior/protection TestProtectionWarrior",
+  "holy-paladin": "sim/paladin/holy raidHealingRequest(holy_testing)",
+  "priest-holy": "sim/priest/healer raidHealingRequest(holy_testing)",
+  "priest-disc": "sim/priest/healer raidHealingRequest(disc_testing)"
+ },
+ "healers": "037681a"
 }
