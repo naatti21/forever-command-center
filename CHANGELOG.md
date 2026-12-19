@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.3 Addon window stays put when you switch tabs
+
+- The addon window now keeps one size and place on every tab. It used to shrink on the Briefing and grow on Gear, Talents, Legacy and Professions, so it jumped around when you switched tabs; the Research views opened from Gear, item details and Back no longer move it either.
+- After you drag the window, it stays exactly where you left it.
+
 ## 0.16.2 Rested shown as in game: a full pool is 150%
 
 - Rested XP is now shown as a share of the current level, the way the game and other addons count it. A full pool reads "150% rested · full" (more with Legacy Well Rested, +4% per rank) instead of "100% rested". The Briefing, Roster, Play next and the addon's Briefing header all use it, and the Briefing says at what percent the pool is full.

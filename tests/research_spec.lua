@@ -132,15 +132,22 @@ for _,width in ipairs({640, 1440}) do
         if f.scripts.OnTextChanged then search=f end
     end
     assert(window:IsShown() and window:GetWidth() < width and search)
+    -- One size for every tab and subview: switching tabs must not move or resize the window.
+    local w0, h0 = window:GetWidth(), window:GetHeight()
+    local function sameSize(where)
+        assert(window:GetWidth()==w0 and window:GetHeight()==h0, "window size changed on " .. where)
+    end
     ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",gameBuild="1.60.1.71139",talentStatus="ok",talents=rows})
     assert(visible("Character Briefing") and not search:IsShown())
     assert(not visible("More"), "no More menu: every tab is on the tab row")
-    for _,tab in ipairs({"Talents","Professions","Legacy"}) do click(tab); assert(visible(tab)) end
+    sameSize("Briefing")
+    for _,tab in ipairs({"Talents","Professions","Legacy"}) do click(tab); assert(visible(tab)); sameSize(tab) end
     for _,link in ipairs({"Upgrades by dungeon","Gear targets","Research findings","Patch simulations"}) do
-        click("Gear"); click(link); assert(visible(link)); click("Back"); assert(visible("RESEARCH TARGETS AND ALTERNATIVES"), "Back returns to Gear")
+        click("Gear"); sameSize("Gear"); click(link); assert(visible(link)); sameSize(link)
+        click("Back"); assert(visible("RESEARCH TARGETS AND ALTERNATIVES"), "Back returns to Gear")
     end
     click("Briefing")
-    assert(window:GetWidth()<=410)
+    sameSize("Briefing")
     assert(loadfile(base .. "Legacy.lua"))("ForeverCommandCenter",ns)
     local challenge={name="Novice Spelunker",id=62031,complete=false, points=1, criteria={
         {index=1,name="Shadowfang Keep",assetID=4275,complete=false},
@@ -182,9 +189,9 @@ for _,width in ipairs({640, 1440}) do
     click("Role: bear")
     click("Gear"); search:SetText("220606"); search.scripts.OnTextChanged(); click("Idol of the Dream")
     click("Mark: Target"); equal(FCCPersonalDB.items[220606], "target")
-    ns.showSection("Overview"); assert(window:GetWidth()<=410); click("Gear target · Idol of the Dream")
-    assert(visible("Back") and window:GetWidth()>410, "an item opened from the Briefing gets room for Back beside the tabs")
-    click("Back"); assert(window:GetWidth()<=410)
+    ns.showSection("Overview"); sameSize("Briefing"); click("Gear target · Idol of the Dream")
+    assert(visible("Back"), "an item opened from the Briefing has Back beside the tabs"); sameSize("item from Briefing")
+    click("Back"); sameSize("Briefing")
     local tip = {lines={},AddLine=function(self, line) self.lines[#self.lines+1]=line end}
     callbacks[1](tip,{id=220606}); assert(#tip.lines>0)
     local count=#tip.lines
