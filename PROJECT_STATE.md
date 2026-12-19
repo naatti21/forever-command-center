@@ -1,6 +1,6 @@
 # PROJECT_STATE: Forever Command Center
 
-Updated: 2026-12-19 · Version on `main`: 0.16.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+Updated: 2026-12-19 · Version on `main`: 0.16.1 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
 
 ## What it is
 
@@ -45,6 +45,8 @@ Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + up
 - WoW's font lacks →, −, ✓; addon Lua may contain only Latin-1 + cp1252 (`tests/test_addon_glyphs.py`).
 - Phone "Offline" usually means the bridge is not running on the PC (Windows Startup shortcut "FCC bridge.lnk" fixes autostart) or Tailscale args are missing (403).
 
+- Bear re-optimisation (issue #20, 2026-12-19, wowsimcli built from wowsims `037681a`): DTPS rose ~491 → ~514 on every build (engine change, not ours). Optimizer (standard + thorough, 1 and 3 min, DTPS constrained to the old build) chose `050022-5021031212310212501-055`: +6.9 TPS (1 min) / +6.1 TPS (3 min), ±0.5, same DTPS. Barkskin and Swipe thresholds make no measurable difference, so the profile keeps them. The sim-watch baseline is re-accepted after merge.
+
 ## Failed approaches
 
 - Session workflow (Session.lua/session.py) retired in favour of Command Desk.
@@ -59,4 +61,4 @@ Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + up
 
 ## Next
 
-Survey ideas Teemu asked for (2026-12-18): Bear re-optimisation (issue #20) is the last one. Restoration Druid/Shaman weights once WoWSims Forever models them. On Teemu's next PC visit check what is installed there.
+All survey ideas from 2026-12-18 are done. Restoration Druid/Shaman weights once WoWSims Forever models them. On Teemu's next PC visit check what is installed there.

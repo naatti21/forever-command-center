@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.1 Bear build checked again on the newest simulator
+
+- The Simulation page's starting Bear build is now `050022-5021031212310212501-055`: 1/3 Feral Instinct (was 3/3), 1/3 Shredding Attacks and 2/2 Blood Frenzy. On the newest WoWSims it makes about 0.4% more threat in both the 1 minute and 3 minute boss tanks, and you take the same damage.
+- The rise in Bear damage taken that the nightly check reported (about 491 to 514 per second) comes from the newer simulator and hits every build alike; no talent build or Barkskin setting brings it back down.
+
 ## 0.16.0 Stat weights for healers
 
 - Simulation now covers Holy Paladin, Holy Priest and Discipline Priest. Pick the class and "Holy" or "Discipline", choose "Stat weights for this gear" and you get healing per second (HPS, shields included) per point of each stat, with Healing power = 1.
