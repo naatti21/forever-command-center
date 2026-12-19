@@ -62,6 +62,8 @@ Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + up
 - Desktop and phone always on the same version, updated automatically.
 - Addon window has no "More" menu (Teemu 2026-12-18: things one click away). Tabs: Briefing, Gear, Talents, Legacy, Professions (internal id `Crafting`); Dungeons, Targets, Research and Patch open from the Gear tab's Research list and Back returns to Gear (0.15.1). The window is one fixed size (680×512, clamped to the screen) on every tab and subview and re-anchors to its centre after a drag, so switching tabs never moves it (0.16.3).
 
+Gear preview (unreleased): ResearchUI.lua explains the active scale on item selection and refreshes the exact worn slot on snapshot changes. Only one personal scale is stored. Cat and Bear research notes are not a second personal simulation.
+
 ## Next
 
 All survey ideas from 2026-12-18 are done. Restoration Druid/Shaman weights once WoWSims Forever models them. On Teemu's next PC visit check what is installed there.

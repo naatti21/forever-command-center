@@ -324,6 +324,52 @@ ns.showSection("Talents"); assert(visible("Import a "), "importing a build stays
 testGear(60,"bear","Synthetic",false)
 testGear(60,"cat","Different",false)
 testGear(60,"cat","Synthetic",true)
+-- Opening a worn item must explain the exact copy, even after an enchant or slot change.
+local savedStats = C_Item.GetItemStats
+C_Item.GetItemStats=function(link)
+    if link=="L" then return {ITEM_MOD_AGILITY_SHORT=4,ITEM_MOD_CRIT_RATING_SHORT=10} end
+end
+local function pickCloak()
+    for _,f in ipairs(frames) do
+        if rawget(f,"slots") and f.visible and f.slots[15].scripts.OnClick then
+            f.slots[15].scripts.OnClick()
+            return
+        end
+    end
+    error("No equipped cloak")
+end
+pickCloak()
+assert(visible("CAT · 14.9 estimated points"))
+local oldTooltip, hovered = GameTooltip
+GameTooltip={SetOwner=noop,Show=noop,SetHyperlink=function(_,link) hovered=link end}
+local heading=assert(visible("Idol of the Dream (#220606)")).parent
+heading.scripts.OnEnter(heading)
+GameTooltip=oldTooltip
+equal(hovered,"L")
+assert(visible("Crit +7.9 · Agility +4.0 · Enchant +3.0"))
+local worn={firstName="Synthetic",surname="Druid",level=60,classFile="DRUID",
+    equipment={{slot=15,itemID=220606,link="L"}}}
+ns.updateSnapshot(worn)
+assert(visible("CAT · 11.9 estimated points") and not visible("Enchant +3.0"))
+worn.lastKnownEquipment={{slot=15,itemID=220606,link="unavailable",enchantID=247}}
+worn.equipment=nil
+ns.updateSnapshot(worn)
+assert(visible("Last known equipment") and visible("only enchant stats available"))
+worn.level=52
+ns.updateSnapshot(worn)
+assert(visible("Last known equipment") and visible("Level 60 weights are off"))
+worn.level=60
+worn.equipment={{slot=16,itemID=220606,link="L"}}
+ns.updateSnapshot(worn)
+assert(visible("Upgrades by dungeon") and not visible("estimated points"))
+testGear(52,"cat","Synthetic",false); pickCloak()
+assert(visible("Level 60 weights are off") and not visible("estimated points"))
+testGear(60,"bear","Synthetic",false); pickCloak()
+assert(visible("No matching weights for this role") and not visible("estimated points"))
+testGear(60,"cat","Different",false); pickCloak()
+assert(not visible("estimated points"))
+C_Item.GetItemStats=savedStats
+testGear(60,"cat","Synthetic",true)
 ns.showSection("Overview"); assert(visible("Max level"))
 ns.showSection("Overview"); assert(visible("Synthetic Druid"))
 -- Other classes: no Cat/Bear research, class icon, own stat weights in tooltips, observed account professions.
