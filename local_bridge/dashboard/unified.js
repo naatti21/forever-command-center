@@ -241,13 +241,30 @@ function linkTo(parent,label,hash) {
 function equipmentPage() {
     const row=current();
     const gear=row?.equipment??row?.lastKnownEquipment;
-    element(view,"p",row?.equipment?"Observed equipment":gear?"Previously observed "+shownTime(row.lastKnownEquipmentAt):"Equipment snapshot unavailable");
+    if(gear) {
+        const captured=row.equipment?row.capturedAt:row.lastKnownEquipmentAt;
+        const bar=element(view,"div","","doll-capture");
+        const label=row.equipment?"Observed equipment":"Last known equipment";
+        element(bar,"span",label+" · "+(captured>0?shownTime(captured):"time missing"));
+        const weapons=equipmentGrid(row,gear);
+        action(bar,"Weapons",()=>{
+            weapons.tabIndex=-1;
+            weapons.focus({preventScroll:true});
+            weapons.scrollIntoView({block:"start"});
+        }).className="secondary doll-jump";
+    } else {
+        element(view,"p","No equipment captured. Log in"+(row?" as "+row.name:"")+" and click Sync in the FCC window in WoW.");
+    }
+    if(row) savedEquipmentPanel(row,gear);
+}
+function equipmentGrid(row,gear) {
     // Paperdoll in the Armory's order: left and right columns around the character, weapons below.
     const doll=element(view,"div","","equipment-grid paperdoll");
     const columns={left:element(doll,"div","","doll-col doll-left"),right:element(doll,"div","","doll-col doll-right")};
     const center=element(doll,"section","","doll-center");
     center.setAttribute("aria-label","Equipment details");
-    const weapons=element(doll,"div","","doll-weapons");
+    const weapons=element(doll,"section","","doll-weapons");
+    weapons.setAttribute("aria-label","Weapons");
     if(row) {
         const head=element(center,"div","","doll-character");
         element(head,"h3",row.name,"class-"+String(row.classFile??"").toLowerCase());
@@ -320,7 +337,7 @@ function equipmentPage() {
             c.classList.add("doll-empty");
             element(c,"span","","item-icon doll-placeholder").setAttribute("aria-hidden","true");
             const text=element(c,"div","","doll-text");
-            element(text,"h3",slot);element(text,"p",gear?"Empty":"Unknown");
+            element(text,"h3",slot);element(text,"p","Empty");
             const best=upgrades.get(slotID);
             if(best) { const up=linkTo(text,"↑ "+pointsText(best.gain)+" · "+itemTitle(best.id),"items/"+best.id); up.className="doll-upgrade"; up.title="Best researched item you can wear now in this empty slot"; c.classList.add("doll-has-upgrade"); }
             continue;
@@ -344,9 +361,15 @@ function equipmentPage() {
         if(best) { const up=element(text,"small","↑ "+pointsText(best.gain)+" · "+itemTitle(best.id),"doll-upgrade"); up.title="Best researched upgrade you can wear now"; }
         if(!chosen) inspect(worn,button,false);
     }
-    const p=profile(), saved=element(view,"details");
+    return weapons;
+}
+function savedEquipmentPanel(row,gear) {
+    const p=profile();
+    const target=row.level===60 && row.classFile==="DRUID" && !p.gearSpec && gearing(p.role,research[p.role].reference_id);
+    if(!gear&&!target&&!p.savedEquipment&&!Object.keys(p.equipmentSets??{}).length) return;
+    const saved=element(view,"details");
     element(saved,"summary","Saved equipment and reference");
-    if (row && gear) action(saved,"Save observed equipment set",()=>{
+    if (gear) action(saved,"Save observed equipment set",()=>{
         p.savedEquipment={items:gear,observedAt:row.equipment?row.capturedAt:row.lastKnownEquipmentAt};save();render();
     });
     if (p.savedEquipment) {
@@ -363,9 +386,8 @@ function equipmentPage() {
             p.equipmentSets[key]={items:gear,observedAt:row.equipment?row.capturedAt:row.lastKnownEquipmentAt};
             await save();await render();
         });
-        for(const [key,set] of Object.entries(p.equipmentSets??{})) details(saved,key+" · saved equipment",set);
     }
-    const target=row?.level===60 && row.classFile==="DRUID" && !p.gearSpec && gearing(p.role,research[p.role].reference_id);
+    for(const [key,set] of Object.entries(p.equipmentSets??{})) details(saved,key+" · saved equipment",set);
     if(target) compareCard(saved,p.role==="cat"?"Cat reference target":"Historical Bear reference · Missions 005–006",p.role,target);
     if(target && p.role==="bear") linkTo(saved,"Latest Bear simulations","research");
 }
@@ -1405,7 +1427,7 @@ function legacyPage() {
                     element(line,"span",name);element(line,"span"," · "+legacyStatus(criterion.complete),"legacy-criterion-state");
                     if(challenge.complete===true||criterion.complete!==false||!dungeon) continue;
                     const who=inBand(dungeon);
-                    element(line,"small",`Suggested level ${dungeon.low}–${dungeon.high}${dungeon.source==="classic"?" (Classic range, unverified)":""} · `+
+                    element(line,"small",`Suggested level ${dungeon.low}–${dungeon.high}${dungeon.source==="classic"?" (Classic range, unverified)":dungeon.source==="preview"?" (preview, unverified)":""} · `+
                         (who.length?who.map(row=>row.name+" L"+row.level).join(" · "):"No observed character in range"));
                 }
                 if(!ordered.length) element(ul,"li","Criteria not observed.","unknown");
@@ -1419,6 +1441,7 @@ function legacyPage() {
 
 function decodeRoute(fragment) {try{return decodeURIComponent(fragment)}catch{return fragment}}
 function chooseCharacter() {
+    anywhere.displayStatus();
     if(picker.value) ui.character=picker.value;
     persistUI();
     document.querySelector("#role").value=profile().role;

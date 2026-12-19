@@ -58,6 +58,14 @@ assert(names(ns.legacyDungeonSuggestions({level=30,legacy={challenges={adept}}})
 assert(names(ns.legacyDungeonSuggestions({level=45,legacy={challenges={adept}}}))=="Zul'Farrak",
     "typographic apostrophes match")
 assert(names(ns.legacyDungeonSuggestions({level=20,legacy={challenges={adept}}}))=="", "outside every band")
+local preview={id=62032,name="Experienced Spelunker",complete=false,criteria={{name="Dalaran",complete=false}}}
+local candidate={level=28,legacy={challenges={preview}}}
+assert(names(ns.legacyDungeonSuggestions(candidate))=="City of Dalaran")
+candidate.level=34
+assert(#ns.legacyDungeonSuggestions(candidate)==0)
+candidate.level=30
+preview.criteria[1].complete=nil
+assert(#ns.legacyDungeonSuggestions(candidate)==0, "an unobserved preview criterion is not missing")
 adept.complete=true
 assert(#ns.legacyDungeonSuggestions({level=30,legacy={challenges={adept}}})==0, "finished challenges suggest nothing")
 assert(ns.legacyDungeonFor({name="The Deadmines"}).low==17 and ns.legacyDungeonFor({name="deadmines"}).low==17)

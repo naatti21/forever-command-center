@@ -60,6 +60,8 @@ for (const t of tree.trees) for (const perk of t.perks.filter(p=>p.requires)) {
 
 // Challenge progress and the overview.
 const catalog = model.dungeonCatalog(dungeons);
+assert.equal(catalog.find({name:"Dalaran"}).name,"City of Dalaran");
+assert.equal(catalog.find({name:"Shaper's Terrace"}).source,"preview");
 const rows = [
     {key:"novice-spelunker",name:"Novice Spelunker",points:1,complete:false,criteria:[
         {index:1,name:"Shadowfang Keep",assetID:4275,complete:false},{index:2,name:"Wailing Caverns"},{index:3,name:"The Deadmines",complete:true}]},

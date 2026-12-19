@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.17.0 Find the next challenge and check your gear
+
+- Open a suggested dungeon in Legacy to see its missing criteria. Page through every challenge, including those past the old 18-row limit.
+- Six more Forever dungeons, including City of Dalaran and Blackmaw Hold, can appear when your character is missing a criterion. Check preview ranges in the group finder.
+- Professions puts your skills and trainer hints first. Expand the saved roster or the full Alliance plan when you need it.
+- Check the selected character's age separately from the PC sync. Equipment shows when gear was seen, tells you how to capture missing gear and lets you jump to weapons on your phone.
+
 ## 0.16.3 Addon window stays put when you switch tabs
 
 - The addon window now keeps one size and place on every tab. It used to shrink on the Briefing and grow on Gear, Talents, Legacy and Professions, so it jumped around when you switched tabs; the Research views opened from Gear, item details and Back no longer move it either.

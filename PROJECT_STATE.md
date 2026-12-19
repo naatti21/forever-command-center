@@ -1,6 +1,6 @@
 # PROJECT_STATE: Forever Command Center
 
-Updated: 2026-12-19 · Version on `main`: 0.16.2 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+Updated: 2026-12-19 · Version: 0.17.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
 
 ## What it is
 
@@ -28,14 +28,16 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 
 ## Done (main)
 
+0.17.0: Legacy pages all challenges and opens criteria from a suggested dungeon. Professions separates current and last-known skills, with expandable roster and Alliance plan. Dashboard freshness follows the selected character independently of PC sync. Equipment distinguishes missing and last-known data, with a mobile Weapons shortcut.
+
 Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + upgrades, Dungeons by boss, Research, Patch Intelligence, Agent Exchange, Settings (0.6–0.11 redesign); all-class simulation and stat weights; Talents page for 9 classes + in-game next-talent highlight; Legacy planner; Roster + Professions tracker; class-neutral addon (0.12.0); auto-update; sync hints and phone retry fixes (0.12.1–0.12.2); Codex 0.12.3: stat weights scoped to a level 60 character + spec (old unscoped weights stay saved but inactive), last good sync kept, compact phone Briefing; 0.13.0 Roster "Play next" (`altsModel.rotation`: full rested pool, rested ≥ 50 %, Legacy dungeons in level range, profession training, free Legacy points); Legacy page Characters section (`legacyModel.characters`: per-character points, chosen perks, levelling suggestion Well Rested → Thrill → Talented). Rested is what matters most to Teemu while levelling. 0.14.0: addon `Inventory.lua` captures bags, bank (only while open) and the open trade skill/craft window (classic TradeSkill/Craft API, C_TradeSkillUI fallback) into `bags`, `bank`, `recipes`; bridge drops a malformed capture instead of the character; Professions page shows Skill-ups and a materials finder (`altsModel.skillUps`, `altsModel.materials`). Not verified in game which recipe API Forever answers.
 
 ## Known issues and open checks
 
 - Legacy trees (#25) use a 56 px atlas of original FCC symbols. All 21 spell IDs and game icon filenames are sourced in DATA_PROVENANCE.md. Verify filenames in the live client. The private sprite builder accepts authorised game images, which must stay out of git.
 
-- Not verified in the real game client: the 0.15.0 talent window marks and panel (check `talentWindow` in his SavedVariables or the Talents page "Game check" after he opens the window once), talent highlight on non-Druids, class-neutral addon (minimap icon, tooltip points), Legacy dungeon detection and 20 dungeon level ranges (Classic values), whether ReloadUI from a timer (AFK auto-sync) is allowed.
-- `tests/connected_browser.cjs` fails (Level 60 heading timeout) and is not in CI.
+- Not verified in the real game client: the 0.15.0 talent window marks and panel (check `talentWindow` in his SavedVariables or the Talents page "Game check" after he opens the window once), talent highlight on non-Druids, class-neutral addon (minimap icon, tooltip points), Legacy dungeon detection and dungeon level ranges (Classic and preview values, including six from 9d071f3), whether ReloadUI from a timer (AFK auto-sync) is allowed.
+- `tests/connected_browser.cjs` passed with Chromium and Lua 5.1 on 0.17.0 (previous Level 60 heading timeout). It is outside CI.
 - 0.12.3 (PR #22) merged without a game test (Teemu 2026-12-18: he is levelling, checks happen in normal play). PR #2 is stale.
 
 ## Technical findings

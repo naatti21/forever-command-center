@@ -57,7 +57,7 @@ dd { margin:0; overflow-wrap:anywhere; }
 .sidebar nav details[open] summary::after { content:"−"; }
 .sidebar nav .mobile-extra { display:none; }
 .sync-banner { margin-top:auto; color:var(--muted); font-size:.8rem; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .55rem; }
-#anywhere-status { flex:1 1 9rem; }
+#anywhere-status { flex:1 1 9rem; overflow-wrap:anywhere; }
 #sync-quick { flex:none; padding:.3rem .7rem; font-size:.85rem; font-weight:650; color:var(--night); background:var(--gold); border-color:var(--gold); }
 .sync-banner.stale #anywhere-status { color:#e8b25a; }
 #game-data-hint { flex-basis:100%; margin:0; color:#e8b25a; font-size:.76rem; }
@@ -97,7 +97,8 @@ progress { display:block; width:100%; height:.4rem; accent-color:var(--gold); }
 .equipment-layout { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:1rem; align-items:start; }
 .paperdoll { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr); grid-template-areas:"left center right" "weapons weapons weapons"; gap:.75rem; align-items:start; }
 .equipment-grid article.doll-slot { display:flex; }
-.doll-back { display:none; }
+.doll-back,.doll-jump { display:none; }
+.doll-capture { display:flex; align-items:center; justify-content:space-between; gap:.5rem; color:var(--muted); font-size:.85rem; margin-bottom:.75rem; }
 .doll-slot > * { flex:1; }
 .doll-left { grid-area:left; }.doll-right { grid-area:right; }.doll-center { grid-area:center; min-width:0; }
 .doll-col { display:grid; gap:.35rem; grid-template-rows:repeat(8,minmax(3.5rem,1fr)); align-self:stretch; }
@@ -161,7 +162,11 @@ progress { display:block; width:100%; height:.4rem; accent-color:var(--gold); }
   .doll-center { display:contents; }
   .doll-back { display:block; margin-top:.5rem; }
   .doll-character { grid-area:char; margin:0; }.doll-inspector { grid-area:detail; scroll-margin-top:1rem; }
-  .doll-weapons { grid-template-columns:minmax(0,1fr); }
+  .doll-weapons { grid-template-columns:minmax(0,1fr); scroll-margin-top:1rem; }
+  .doll-jump { display:block; }
+  /* Keep the item name readable even with a score at 360 px. */
+  .doll-col .doll-button { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.2rem .4rem; text-align:left; }
+  .doll-col .doll-points { grid-column:2; justify-self:start; margin:0; }
 }
 @media(max-width:370px) {
   /* Very narrow phones: the logo alone names the app, so the sync status keeps room to read. */

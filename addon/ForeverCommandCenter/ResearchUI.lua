@@ -2,6 +2,8 @@ local _, ns = ...
 local window, content, tracker, minimap, search, searchLabel, heading, scroll, filter, horizon, scaleDown, scaleUp, back, close, goals
 local tab, selectedItem, selectedDungeon = "Overview", nil, nil
 local selectedLegacyChallenge
+local legacyPage, showRoster, showAlliancePlan = 1, false, false
+local LEGACY_PAGE_SIZE = 8
 -- The worn copy picked on the paperdoll (link with suffix, enchant), so its points match the doll.
 local selectedEntry
 local snapshot, controls, itemIndex, materialInput, indexedPack = nil, {}, {}, nil, nil
@@ -815,6 +817,7 @@ local function refresh()
         cursor = cursor + height + 2
     end
     local function section(text)
+        if cursor > 0 then cursor = cursor + 5 end
         row("|cffd6aa5a" .. text:upper() .. "|r")
     end
 
@@ -848,7 +851,7 @@ local function refresh()
     scroll:SetPoint("BOTTOMRIGHT",-31,12)
     for name, b in pairs(tabButtons) do
         local active = name == tab or (name == "Gear" and gearSub)
-        b:SetActive(active and not selectedItem)
+        b:SetActive(active)
     end
     heading:SetText(selectedItem and "Acquisition" or tab=="Overview" and "Character Briefing" or GEAR_SECTIONS[tab] or TAB_LABELS[tab] or tab)
     back:SetShown(detail or gearSub)
@@ -1094,12 +1097,12 @@ local function refresh()
         local function safeLabel(text)
             return (tostring(text):gsub("|","||"))
         end
-        if not native or not native.challenges then
+        if not native or not native.challenges or #native.challenges == 0 then
             row("Legacy challenge progress not observed. Check Y > Legacy Challenges, then /fcc legacy to refresh.")
         else
             local imported=native.challengeCapturedAt or native.capturedAt
-            local stamp=type(date)=="function" and date("%m-%d %H:%M",imported)
-            row("Account challenge import · "..(stamp or tostring(imported)))
+            local stamp=type(imported)=="number" and type(date)=="function" and date("%m-%d %H:%M",imported)
+            row("|cff99a3b3Account challenges · "..(stamp or "capture time unavailable").."|r")
             local points=ns.legacyPointSummary and ns.legacyPointSummary(native)
             if points then row(points) end
             if selectedLegacyChallenge then
@@ -1129,23 +1132,28 @@ local function refresh()
                     end
                 end
             else
-                if term=="" then
-                    row("Dungeon suggestions for this character · level "..snapshot.level)
-                    local candidates=ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot) or {}
-                    if #candidates==0 then row("No confirmed missing, level-appropriate criterion in the current planning catalog.") end
-                    for _,dungeon in ipairs(candidates) do
-                        row(safeLabel(dungeon.name).." · suggested level "..dungeon.low.."-"..dungeon.high..
-                            " · missing from "..safeLabel(dungeon.challenge))
-                    end
-                    row("Select a challenge to inspect criteria. Search by challenge, category or dungeon.")
+                local function openChallenge(id)
+                    selectedLegacyChallenge = id
+                    scroll:SetVerticalScroll(0)
+                    refresh()
                 end
+                local function changePage(delta)
+                    legacyPage = legacyPage + delta
+                    scroll:SetVerticalScroll(0)
+                    refresh()
+                end
+                local missing, complete = 0, 0
                 local matched = {}
                 for _,challenge in ipairs(native.challenges) do
                     local match=term=="" or (challenge.name.." "..(challenge.category or "")):lower():find(term,1,true)
                     for _,criterion in ipairs(challenge.criteria or {}) do
                         match=match or (criterion.name or ""):lower():find(term,1,true)
                     end
-                    if match then matched[#matched+1]=challenge end
+                    if match then
+                        matched[#matched+1]=challenge
+                        if challenge.complete == false then missing = missing + 1
+                        elseif challenge.complete == true then complete = complete + 1 end
+                    end
                 end
                 -- Unfinished first, closest to done first; Novice Spelunker stays on top while unfinished.
                 local function share(challenge)
@@ -1161,48 +1169,84 @@ local function refresh()
                     if share(a)~=share(b) then return share(a)>share(b) end
                     return a.name<b.name
                 end)
-                for i=1,math.min(#matched,18) do
-                    local challenge=matched[i]
-                    local done,total=ns.legacyProgress(challenge)
-                    local count=total>0 and (" · "..done.."/"..total) or ""
-                    row(mark(challenge.complete)..safeLabel(challenge.name)..count.." · +"..challenge.points.." Legacy", function()
-                        selectedLegacyChallenge=challenge.id;scroll:SetVerticalScroll(0);refresh()
-                    end)
+                local pages = math.ceil(#matched / LEGACY_PAGE_SIZE)
+                legacyPage = math.max(1, math.min(legacyPage, pages))
+                if term == "" and legacyPage == 1 then
+                    local candidates = ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot) or {}
+                    if #candidates == 0 then
+                        row("No confirmed missing, level-appropriate criterion in the current planning catalog.")
+                    else
+                        section("In range · level " .. snapshot.level .. " · select a dungeon for criteria")
+                    end
+                    for _, dungeon in ipairs(candidates) do
+                        row(safeLabel(dungeon.name) .. " · suggested level " .. dungeon.low .. "-" .. dungeon.high ..
+                            " · missing from " .. safeLabel(dungeon.challenge), function() openChallenge(dungeon.challengeId) end)
+                    end
                 end
-                if #matched>18 then row("Showing 18 of "..#matched.." challenges. Use Search to narrow the list.") end
-                if #matched==0 then row("No observed challenge matches the search.") end
+                if #matched == 0 then
+                    row("No matches. Search by challenge, category or dungeon.")
+                else
+                    local page = pages > 1 and (" · Page " .. legacyPage .. "/" .. pages) or ""
+                    section(missing .. " missing · " .. (#matched - missing - complete) .. " not observed · " .. complete .. " complete" .. page)
+                    if legacyPage > 1 then row("Previous page", function() changePage(-1) end) end
+                    local first = (legacyPage - 1) * LEGACY_PAGE_SIZE + 1
+                    for i = first, math.min(#matched, legacyPage * LEGACY_PAGE_SIZE) do
+                        local challenge = matched[i]
+                        local done, total = ns.legacyProgress(challenge)
+                        local count = total > 0 and (" · " .. done .. "/" .. total) or ""
+                        row(mark(challenge.complete) .. safeLabel(challenge.name) .. count .. " · +" .. challenge.points .. " Legacy",
+                            function() openChallenge(challenge.id) end)
+                    end
+                    if legacyPage < pages then row("Next page", function() changePage(1) end) end
+                end
             end
         end
     elseif tab == "Crafting" then
-        row("Personal Plan · choices and goals")
-        for _, plan in ipairs(professionPlan) do
-            if snapshot and plan[1] == snapshot.classFile then row(planText(plan)) end
-        end
-        row("Observed profession skills")
         local professions = snapshot and (snapshot.professions or snapshot.lastKnownProfessions)
-        if not professions then row("Observed skills unavailable") end
+        section("Your skills")
+        if not professions or #professions == 0 then row("Skills not observed yet. Check your professions in game.") end
         for _, profession in ipairs(professions or {}) do
-            row(profession.name .. " · " .. profession.rank .. "/" .. profession.maxRank .. (snapshot.professions and "" or " · last known"))
+            local rank, cap = profession.rank, profession.maxRank
+            local hint = snapshot.professions and "" or " · last known"
+            if snapshot.professions and type(cap) == "number" and cap > 0 and rank == cap then
+                hint = cap < 300 and "  ·  |cff8dd3baCheck trainer|r" or "  ·  Maxed"
+            end
+            row(profession.name .. " · " .. rank .. "/" .. cap .. hint)
         end
-        section("Account professions · observed")
+        for _, plan in ipairs(professionPlan) do
+            if snapshot and plan[1] == snapshot.classFile then
+                section("Personal plan")
+                row(planText(plan))
+            end
+        end
         local names = {}
         for key, c in pairs(type(FCCDB) == "table" and type(FCCDB.characters) == "table" and FCCDB.characters or {}) do
             if type(c) == "table" and type(c.name) == "string" then names[#names + 1] = key end
         end
-        table.sort(names, function(a, b) return (FCCDB.characters[a].level or 0) > (FCCDB.characters[b].level or 0) end)
-        for _, key in ipairs(names) do
-            local c = FCCDB.characters[key]
-            local list = {}
-            for _, prof in ipairs(c.professions or c.lastKnownProfessions or {}) do
-                if type(prof) == "table" and prof.name then list[#list + 1] = prof.name .. " " .. (prof.rank or "?") .. "/" .. (prof.maxRank or "?") end
+        section("Account professions · " .. #names .. " saved")
+        if #names > 3 then
+            row(showRoster and "Hide characters" or "Show all characters", function()
+                showRoster = not showRoster
+                refresh()
+            end)
+        end
+        if #names <= 3 or showRoster then
+            table.sort(names, function(a, b) return (FCCDB.characters[a].level or 0) > (FCCDB.characters[b].level or 0) end)
+            for _, key in ipairs(names) do
+                local c = FCCDB.characters[key]
+                local list = {}
+                for _, prof in ipairs(c.professions or c.lastKnownProfessions or {}) do
+                    if type(prof) == "table" and prof.name then list[#list + 1] = prof.name .. " " .. (prof.rank or "?") .. "/" .. (prof.maxRank or "?") end
+                end
+                local suffix = not c.professions and #list > 0 and " · last known" or ""
+                row(c.name .. " · " .. (c.className or c.classFile or "?") .. " " .. (c.level or "?") .. " · " .. (#list > 0 and table.concat(list, ", ") or "no professions seen yet") .. suffix)
             end
-            row(c.name .. " · " .. (c.className or c.classFile or "?") .. " " .. (c.level or "?") .. " · " .. (#list > 0 and table.concat(list, ", ") or "no professions seen yet"))
         end
         if #names == 0 then row("Log in on each character once; the addon records its professions.") end
         if not ns.feralResearch() then
             row("Idol of the Dream (Druid Leatherworking) is tracked on the Druid.")
         end
-        if ns.feralResearch() then row("Idol of the Dream · Crafting readiness") end
+        if ns.feralResearch() then section("Idol of the Dream · Crafting readiness") end
         if p and ns.feralResearch() then
             local checks = {
                 {"Hunterin Skinning varmistettu", "Hunter Skinning verified"},
@@ -1244,15 +1288,21 @@ local function refresh()
                 end or nil)
             end
         end
-        row("Alliance profession plan")
-        for _, plan in ipairs(professionPlan) do row(planText(plan)) end
+        section("Alliance profession plan")
         row("Planned coverage " .. #professionNames .. "/9 · " .. table.concat(coverageLabels, " · "))
-        row("Rogue alternative: Leatherworking ×2 and Skinning ×1. Total coverage stays the same.")
-        row("Leather · Hunter supplies Druid. Rogue can supplement gathering.")
-        row("Ore and stone · Hunter and Warrior supply Mage and Paladin Engineering, and Warrior and Paladin Blacksmithing.")
-        row("Herbs · Shaman, Rogue and Priest supply Shaman Alchemy.")
-        row("Cloth · all character drops to Mage, Priest and Warlock.")
-        row("Enchanting · Druid and Warlock. Send tradeable Dream reagents to Druid.")
+        row(showAlliancePlan and "Hide alliance plan" or "Show alliance plan", function()
+            showAlliancePlan = not showAlliancePlan
+            refresh()
+        end)
+        if showAlliancePlan then
+            for _, plan in ipairs(professionPlan) do row(planText(plan)) end
+            row("Rogue alternative: Leatherworking ×2 and Skinning ×1. Total coverage stays the same.")
+            row("Leather · Hunter supplies Druid. Rogue can supplement gathering.")
+            row("Ore and stone · Hunter and Warrior supply Mage and Paladin Engineering, and Warrior and Paladin Blacksmithing.")
+            row("Herbs · Shaman, Rogue and Priest supply Shaman Alchemy.")
+            row("Cloth · all character drops to Mage, Priest and Warlock.")
+            row("Enchanting · Druid and Warlock. Send tradeable Dream reagents to Druid.")
+        end
     elseif pack and not ns.feralResearch() then
         row("Research findings are Feral Druid simulations, so none apply to this character.")
         row("For this class: Simulation in the FCC desktop app gives stat weights and a talent plan. Copy for the addon, then Talents > Import a build: Gear shows points and Talents the next pick.")
@@ -1296,6 +1346,12 @@ function ns.updateSnapshot(row)
     if window and window:IsShown() then refresh() end
 end
 
+local function highlightButton(b)
+    b:SetHighlightTexture(WHITE)
+    local hl = b.GetHighlightTexture and b:GetHighlightTexture()
+    if hl and hl.SetVertexColor then hl:SetVertexColor(THEME.gold[1], THEME.gold[2], THEME.gold[3], 0.14) end
+end
+
 local function button(parent, label, width, point, relative, relativePoint, x, y, callback)
     local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
     b:SetSize(width, 24)
@@ -1306,9 +1362,7 @@ local function button(parent, label, width, point, relative, relativePoint, x, y
     b.label:SetText(label)
     b.SetText = function(self, text) self.label:SetText(text) end
     b:SetScript("OnClick", callback)
-    b:SetHighlightTexture(WHITE)
-    local hl = b.GetHighlightTexture and b:GetHighlightTexture()
-    if hl and hl.SetVertexColor then hl:SetVertexColor(THEME.gold[1], THEME.gold[2], THEME.gold[3], 0.14) end
+    highlightButton(b)
     return b
 end
 
@@ -1323,11 +1377,16 @@ local function tabButton(parent, label, width, x, callback)
     b.line = b:CreateTexture(nil, "ARTWORK")
     b.line:SetPoint("BOTTOMLEFT", 6, 0); b.line:SetPoint("BOTTOMRIGHT", -6, 0); b.line:SetHeight(2)
     b.line:SetColorTexture(THEME.gold[1], THEME.gold[2], THEME.gold[3], 1)
+    b.fill = b:CreateTexture(nil, "BACKGROUND")
+    b.fill:SetAllPoints(b)
+    b.fill:SetColorTexture(THEME.gold[1], THEME.gold[2], THEME.gold[3], 0.12)
     b.SetActive = function(self, on)
+        self.fill:SetShown(on)
         self.line:SetShown(on)
         if on then self.label:SetTextColor(1, 0.86, 0.5) else self.label:SetTextColor(0.62, 0.66, 0.72) end
     end
     b:SetScript("OnClick", callback)
+    highlightButton(b)
     return b
 end
 
@@ -1418,7 +1477,12 @@ local function createWindow()
     search:SetPoint("TOPLEFT", 64, -70)
     searchLabel = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     searchLabel:SetPoint("RIGHT", search, "LEFT", -7, 0); searchLabel:SetText("Search")
-    search:SetScript("OnTextChanged", function() selectedItem,selectedEntry,selectedLegacyChallenge = nil,nil,nil; scroll:SetVerticalScroll(0); refresh() end)
+    search:SetScript("OnTextChanged", function()
+        selectedItem, selectedEntry, selectedLegacyChallenge = nil, nil, nil
+        legacyPage = 1
+        scroll:SetVerticalScroll(0)
+        refresh()
+    end)
     search:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     filter = button(window, "Role", 100, "LEFT", search, "RIGHT", 7, 0, function()
         if not p then return end
@@ -1464,6 +1528,7 @@ end
 
 function ns.showSection(section)
     createWindow()
+    legacyPage = 1
     tab,selectedItem,selectedEntry,selectedDungeon,selectedLegacyChallenge=section,nil,nil,nil,nil
     if section=="Dungeons" and type(GetInstanceInfo)=="function" then
         local ok,name,instanceType=pcall(GetInstanceInfo)

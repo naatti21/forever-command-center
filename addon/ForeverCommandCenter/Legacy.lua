@@ -136,6 +136,12 @@ ns.legacyDungeonData = {
     {name="Dire Maul", low=55, high=60, aliases={"Dire Maul East","Dire Maul West","Dire Maul North"}},
     {name="Scholomance", low=58, high=60},
     {name="Stratholme", low=58, high=60},
+    {name="City of Dalaran", low=28, high=33, aliases={"Dalaran"}},
+    {name="The Drowned City", low=35, high=40},
+    {name="Krol'dok Stronghold", low=40, high=45},
+    {name="Alcaz Prison", low=48, high=53},
+    {name="Blackmaw Hold", low=55, high=60},
+    {name="The Shaper's Terrace", low=58, high=60, aliases={"Shaper's Terrace"}},
 }
 -- END GENERATED legacy-dungeons
 -- Names are compared without case, punctuation or a leading "The".
@@ -168,7 +174,7 @@ function ns.legacyDungeonSuggestions(snapshot)
             for _,criterion in ipairs(challenge.criteria or {}) do
                 local dungeon = ns.legacyDungeonFor(criterion)
                 if dungeon and criterion.complete==false and level>=dungeon.low and level<=dungeon.high then
-                    result[#result+1]={name=dungeon.name, low=dungeon.low, high=dungeon.high, challenge=challenge.name}
+                    result[#result+1]={name=dungeon.name, low=dungeon.low, high=dungeon.high, challenge=challenge.name, challengeId=challenge.id}
                 end
             end
         end
