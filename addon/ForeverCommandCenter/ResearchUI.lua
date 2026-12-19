@@ -741,6 +741,12 @@ local TAB_LABELS = {Overview="Briefing", Crafting="Professions"}
 local GEAR_SECTIONS = {Dungeons="Upgrades by dungeon", Targets="Gear targets", Research="Research findings", Patch="Patch simulations"}
 local GEAR_SECTION_ORDER = {"Dungeons", "Targets", "Research", "Patch"}
 
+-- The window keeps one size on every tab (it used to shrink on the Briefing and jump when switching).
+local WINDOW_WIDTH, WINDOW_HEIGHT = 680, 512
+local function windowSize()
+    return math.min(WINDOW_WIDTH, UIParent:GetWidth() - 36), math.min(WINDOW_HEIGHT, UIParent:GetHeight() - 36)
+end
+
 local function refresh()
     if not window or not window:IsShown() then return end
     for _, c in ipairs(controls) do c:Hide() end
@@ -821,13 +827,12 @@ local function refresh()
     end
 
     local detail=selectedItem ~= nil or selectedDungeon ~= nil or selectedLegacyChallenge ~= nil
-    -- An item opened from the Briefing gets the wide window: Back sits on the tab row and needs the room.
-    local compact=tab=="Overview" and not detail
+    local briefingHome=tab=="Overview" and not detail
     -- Research views without a tab of their own open from the Gear tab and go back to it.
     local gearSub=GEAR_SECTIONS[tab] ~= nil
-    local width=math.min(compact and 410 or 680, UIParent:GetWidth()-36)
-    local height=math.min(compact and 308 or 512, UIParent:GetHeight()-36)
-    window:SetSize(width,height)
+    -- One size and place for every tab and subview: switching tabs never moves or resizes the window.
+    local width, height = windowSize()
+    if math.abs(window:GetWidth() - width) > 0.5 or math.abs(window:GetHeight() - height) > 0.5 then window:SetSize(width, height) end
     content:SetSize(width-46,1)
     local hasSearch=not detail and (tab=="Gear" or tab=="Dungeons" or tab=="Legacy")
     local hasFilters=not selectedItem and (tab=="Gear" or tab=="Dungeons" or tab=="Research")
@@ -852,7 +857,7 @@ local function refresh()
     local term = hasSearch and search:GetText():lower() or ""
     if not p then row("Character settings use an unsupported schema.") end
     if not pack then row("Research Pack missing or unsupported.") end
-    if not compact and pack and not compatible(pack) then
+    if not briefingHome and pack and not compatible(pack) then
         row("Research build " .. pack.manifest.gameBuild .. " · Observed build " .. (snapshot and snapshot.gameBuild or "unknown"))
     end
     if tab=="Patch" and not selectedItem and not ns.feralResearch() then
@@ -1329,8 +1334,7 @@ end
 local function createWindow()
     if window then return end
     local p = personal()
-    local width = math.min(410, UIParent:GetWidth() - 36)
-    local height = math.min(308, UIParent:GetHeight() - 36)
+    local width, height = windowSize()
     window = CreateFrame("Frame", "FCCResearchWindow", UIParent, "BackdropTemplate")
     window:SetSize(width, height)
     window:SetClampedToScreen(true)
@@ -1354,12 +1358,15 @@ local function createWindow()
     drag:SetScript("OnDragStart", function() window:StartMoving() end)
     drag:SetScript("OnDragStop", function()
         window:StopMovingOrSizing()
-        if p then
-            local cx, cy = window:GetCenter()
-            local px, py = UIParent:GetCenter()
-            local scale = window:GetScale()
-            ui.x, ui.y = cx - px/scale, cy - py/scale
-        end
+        local cx, cy = window:GetCenter()
+        local px, py = UIParent:GetCenter()
+        if not cx or not px then return end
+        local scale = window:GetScale()
+        local x, y = cx - px/scale, cy - py/scale
+        -- StartMoving re-anchors the window to a corner; anchor it back to its centre so it stays put.
+        window:ClearAllPoints()
+        window:SetPoint("CENTER", UIParent, "CENTER", x, y)
+        if p then ui.x, ui.y = x, y end
     end)
     heading = drag:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     heading:SetPoint("LEFT", 10, 0)
@@ -1394,7 +1401,7 @@ local function createWindow()
     local tabHelp = {Overview="Your character at a glance and what to do next.", Gear="Your equipment, researched upgrades, dungeon targets and research.",
         Talents="Your talents and the plan from the FCC app, with the next pick.",
         Legacy="Legacy challenges and dungeons still missing for this character.", Crafting="Professions on this character and across your characters."}
-    -- Widths follow the labels so all five tabs fit the 410 px Briefing window with room to spare.
+    -- Widths follow the labels so all five tabs fit on one row with room for Back.
     local tabWidths = {Overview=74, Gear=58, Talents=70, Legacy=66, Crafting=94}
     local tabX = 8
     for _, section in ipairs(TABS) do
