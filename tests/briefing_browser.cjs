@@ -86,6 +86,19 @@ async function until(check,label) {
         // Logged out in a rest area (inn, city or sleeping bag): the pool grows while offline.
         const parked=await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Main Druid'))?.querySelector('.brief-rest-label').textContent");
         assert(/% rested ↑$/.test(parked), "Resting rested label: "+parked);
+        // Rested is a share of the level as in game: full is 150%, a bigger measurement raises the cap.
+        const labels=await js(`[1500,1700].map(r=>restLabel(restedEstimate({level:20,xpMax:1000,restedXP:r,isResting:true,capturedAt:1000},2000,{inn:0.05/8,cap:1.5})))
+            .concat(restLabel(restedEstimate({level:20,xpMax:1000,restedXP:1200,isResting:true,capturedAt:1000},4600,{inn:0.05/8,cap:1.5}))).join("|")`);
+        assert.equal(labels,"150% rested · full|≥ 170% rested|120% rested ↑");
+        // The cap is only stated as certain when the rank is known and the measurement fits the model.
+        const caps=await js(`[{capFraction:1.5},{capFraction:1.5,rankAssumed:true},{capFraction:1.7,capRaised:true}].map(capText).join("|")`);
+        assert.equal(caps,"pool full at 150%|pool full at ≥ 150%|pool cap above 170%");
+        // A rate or cap saved before 0.16.2 was final: Well Rested is not added on top of it again.
+        const kept=await js(`(()=>{const saved=ui.rested, base=ui.restedBase;ui.rested={cap:1.8};delete ui.restedBase;
+            const row={level:20,xpMax:1000,restedXP:1800,isResting:true,capturedAt:1000,legacy:{allocations:[{tree:"Adventure",rank:5,name:"Well Rested",spellID:1225478}]}};
+            const a=briefRest(row,2000);ui.rested={};ui.restedBase={cap:1.5};const b=briefRest(row,2000);ui.rested=saved;ui.restedBase=base;
+            return [a.capFraction,b.capFraction].map(x=>Math.round(x*100)).join("|");})()`);
+        assert.equal(kept,"180|180");
         assert(await js("getComputedStyle(document.querySelector('#tabs')).position==='fixed'"));
         assert(await js("!document.querySelector('.brief-row[open]')"));
         await js("document.querySelector('#more-navigation summary').click();true");

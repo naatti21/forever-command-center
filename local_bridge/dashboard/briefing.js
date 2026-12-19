@@ -38,8 +38,11 @@ function briefRest(row, now) {
     let rank = briefingModel.wellRestedRank(row), assumed = false;
     if (rank == null) { rank = 0; assumed = true; }
     const multiplier = 1+0.04*rank;
-    const estimate = restedEstimate(row,at,{inn:ui.rested?.inn??0.05/8*multiplier,
-        cap:ui.rested?.cap??1.5*multiplier,outdoors:ui.rested?.outdoors});
+    // Settings since 0.16.2 (ui.restedBase) hold the base rate and cap, which Well Rested scales.
+    // Values saved before that (ui.rested) were final numbers and keep applying as entered.
+    const legacy=ui.rested??{}, base=ui.restedBase??{};
+    const estimate = restedEstimate(row,at,{inn:legacy.inn??(base.inn??0.05/8)*multiplier,
+        cap:legacy.cap??(base.cap??1.5)*multiplier,outdoors:base.outdoors??legacy.outdoors});
     // An unobserved rank only matters while the pool grows; the estimate is then a lower bound.
     if (assumed && !estimate.reason && estimate.growing) estimate.assumed = true;
     // Without an observed rank the real cap may be higher than the one used here.
@@ -118,9 +121,9 @@ function briefingFacts(header,row,rested) {
     if(valid(measured)) element(header,"p",`Measured rested XP: ${number(measured)} · ${shownTime(row.restedXP==null?row.lastKnownRestedXPAt:row.capturedAt)}`);
     if(!rested.reason) {
         const where=rested.resting===true?"Last seen in a rest area":rested.resting===false?"Last seen outside a rest area":"Rest area not observed";
-        const growth=rested.growing?`growing, ${rested.hours.toFixed(1)} h to full`:rested.hours===0||rested.fullness>=1?"full":
+        const growth=rested.capRaised?"above the modeled cap, so the game's real cap is higher":rested.growing?`growing, ${rested.hours.toFixed(1)} h to full`:rested.hours===0||rested.fullness>=1?"full":
             rested.resting===false?"not growing; log out in an inn, a city or a sleeping bag to earn more":"not counted as growing";
-        element(header,"p",`Estimate · ${restLabel(rested)} · ${where} · ${growth}`+(rested.rankAssumed?" · Well Rested rank not yet observed":""));
+        element(header,"p",`Estimate · ${restLabel(rested)} · ${capText(rested)} · ${where} · ${growth}`+(rested.rankAssumed?" · Well Rested rank not yet observed":""));
         if (rested.fromEmpty) element(header,"small","Starting pool not reported. Only modeled gains since the last observation are counted.");
         progress(header,"Estimated rested pool",rested.fullness,1);
         header.lastElementChild.classList.add("rest-meter");

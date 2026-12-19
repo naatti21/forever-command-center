@@ -93,6 +93,15 @@ console.log("Alts model passed: next step, plan status, coverage, summary, gold 
     assert.deepEqual(b.map(x => x.row.name), ["C", "B"]);
     assert.equal(b[1].full, false);
     assert.equal(b[1].reasons[0].text, "Rested at least at the cap without Well Rested · Well Rested rank not seen yet");
+    // Rested is told as a share of the level, as in game: a full pool is 150%, or more with Well Rested.
+    const c = m.rotation([{name:"D", level:20}], {rest: () => ({fullness:1, fraction:1.56, wellRested:1})});
+    assert.equal(c[0].reasons[0].text, "Rested pool full (156% of a level) · more rest is wasted · Well Rested 1/5 included");
+    const d = m.rotation([{name:"E", level:20}], {rest: () => ({fullness:0.9, fraction:1.35, growing:true, hours:5, wellRested:0})});
+    assert.equal(d[0].reasons[0].text, "135% rested · full in 5 h");
+    // A measurement above the modeled cap is never called full: the real cap is higher.
+    const e = m.rotation([{name:"F", level:20}], {rest: () => ({fullness:1, fraction:1.7, capRaised:true, assumed:true, wellRested:0})});
+    assert.equal(e[0].full, false);
+    assert.equal(e[0].reasons[0].text, "≥ 170% rested · above the modeled cap");
     console.log("Alts rotation passed: rested, Well Rested, Legacy dungeons and professions.");
 }
 {

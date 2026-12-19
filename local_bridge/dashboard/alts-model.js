@@ -117,10 +117,14 @@ const altsModel = (() => {
             let score = 0, full = false;
             const r = row.level < 60 ? rest(row) : null;
             if (r && !r.reason && Number.isFinite(r.fullness)) {
-                const pct = Math.floor(r.fullness * 100);
+                // Percent of the level's XP (a full pool is 150%); older callers pass only fullness.
+                const pct = Math.floor((Number.isFinite(r.fraction) ? r.fraction : r.fullness) * 100);
+                const share = Number.isFinite(r.fraction) ? ` (${pct}% of a level)` : "";
                 // Full is only certain with a known Well Rested rank: otherwise the real cap may be higher.
-                if (r.fullness >= 0.99 && !r.rankAssumed) { full = true; score += 100; reasons.push({kind:"rested", text:"Rested pool full · more rest is wasted"}); }
-                else if (r.fullness >= 0.99) { score += 80; reasons.push({kind:"rested", text:"Rested at least at the cap without Well Rested"}); }
+                if (r.fullness >= 0.99 && !r.rankAssumed && !r.capRaised) { full = true; score += 100; reasons.push({kind:"rested", text:`Rested pool full${share} · more rest is wasted`}); }
+                // Above the modeled cap: the game's real cap is higher, so the pool may still grow.
+                else if (r.capRaised) { score += 80; reasons.push({kind:"rested", text:`≥ ${pct}% rested · above the modeled cap`}); }
+                else if (r.fullness >= 0.99) { score += 80; reasons.push({kind:"rested", text:`Rested at least at the cap without Well Rested${share}`}); }
                 else if (r.fullness >= 0.5) {
                     score += Math.round(60 * r.fullness);
                     reasons.push({kind:"rested", text:`${r.assumed ? "≥ " : ""}${pct}% rested` +

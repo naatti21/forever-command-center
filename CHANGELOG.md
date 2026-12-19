@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.2 Rested shown as in game: a full pool is 150%
+
+- Rested XP is now shown as a share of the current level, the way the game and other addons count it. A full pool reads "150% rested · full" (more with Legacy Well Rested, +4% per rank) instead of "100% rested". The Briefing, Roster, Play next and the addon's Briefing header all use it, and the Briefing says at what percent the pool is full.
+- If the game reports more rested XP than FCC's model allows, FCC now shows that amount as "≥ N% rested" instead of "Rested not reported".
+- Settings: a rest rate or cap you enter from now on is the base value, and Well Rested is added on top for each character. Values saved earlier keep working as entered until you change them.
+
 ## 0.16.1 Bear build checked again on the newest simulator
 
 - The Simulation page's starting Bear build is now `050022-5021031212310212501-055`: 1/3 Feral Instinct (was 3/3), 1/3 Shredding Attacks and 2/2 Blood Frenzy. On the newest WoWSims it makes about 0.4% more threat in both the 1 minute and 3 minute boss tanks, and you take the same damage.

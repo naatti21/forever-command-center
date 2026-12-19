@@ -537,7 +537,9 @@ local function drawBriefCard(width, top)
     briefCard.xp:SetMinMaxValues(0, max); briefCard.xp:SetValue(s.xp or 0)
     briefCard.rested:SetMinMaxValues(0, max); briefCard.rested:SetValue(math.min(max, (s.xp or 0) + (s.restedXP or 0)))
     local pct = s.xp and s.xpMax and s.xpMax > 0 and math.floor(100 * s.xp / s.xpMax) or nil
-    local rested = s.restedXP and ("Rested " .. s.restedXP .. " XP") or "Rested not reported"
+    -- Rested as a share of the level, as players count it: a full pool is 150% (more with Well Rested).
+    local restedPct = s.restedXP and s.xpMax and s.xpMax > 0 and math.floor(100 * s.restedXP / s.xpMax) or nil
+    local rested = s.restedXP and ("Rested " .. (restedPct and (restedPct .. "%") or (s.restedXP .. " XP"))) or "Rested not reported"
     local progress = pct and (pct .. "% of level " .. (s.level or "?")) or "XP not reported"
     briefCard.info:SetText(s.level == 60 and "Max level" or (progress .. " · " .. rested))
     briefCard:Show()
