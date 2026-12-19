@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.16.0 Stat weights for healers
+
+- Simulation now covers Holy Paladin, Holy Priest and Discipline Priest. Pick the class and "Holy" or "Discipline", choose "Stat weights for this gear" and you get healing per second (HPS, shields included) per point of each stat, with Healing power = 1.
+- Two healing fights: raid healing for 3 minutes, where mana runs short so Intellect, Spirit and Mana per 5 s weigh most, and a 1 minute fight that shows raw healing throughput.
+- Mana per 5 s is now a weighed stat. Equipment, the Item Library, the addon's item tooltips and the Pawn scale count it.
+- Restoration Druid and Restoration Shaman are not simulated yet: WoWSims Forever has no healing model for them. The Simulation page says so.
+- Update the simulator on the Simulation page first: older wowsimcli versions do not know the healer setups.
+
 ## 0.15.2 Legacy trees in game style
 
 - Legacy trees now show a framed symbol and rank for every perk. Gold marks a full perk, a green glow shows where you can spend a point, and grey marks locked perks. Select a perk to check its requirements.

@@ -2,7 +2,7 @@
 bonus, all on the same seeds, so most of the noise cancels.
 
 Weights are per point of each stat, scaled so the spec's reference stat = 1 (Agility for Feral,
-Strength for plate DPS, spell damage for casters), as Pawn and most players read them.
+Strength for plate DPS, spell damage for casters, healing power for healers), as Pawn and most players read them.
 """
 from __future__ import annotations
 
@@ -38,6 +38,7 @@ STATS = {
     "parry": ("Parry rating", 26, 15, "ParryRating"),
     "armor": ("Armor", 27, 300, "Armor"),
     "bonusArmor": ("Bonus armor", 28, 300, "BonusArmor"),
+    "mp5": ("Mana per 5 s", 31, 10, "Mp5"),
 }
 BY_SPEC = {k: v[6] for k, v in SPECS.items()}
 REFERENCE = {k: v[5] for k, v in SPECS.items()}

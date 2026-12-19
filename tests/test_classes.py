@@ -37,6 +37,21 @@ class ClassRegistryTest(unittest.TestCase):
         self.assertEqual(default_spec("PRIEST"), "shadow")
         self.assertEqual(default_spec("SHAMAN"), "elemental")
 
+    def test_healers_simulate_healing_with_mana_stats(self):
+        from local_bridge.classes import PRESETS, fights
+        from local_bridge.simulation.weights import STATS
+        for spec_id in ("holy-paladin", "healer-priest"):
+            self.assertEqual(SPECS[spec_id][4], "upstream")
+            self.assertEqual(REFERENCE[spec_id], "healingPower")
+            self.assertIn("mp5", SPECS[spec_id][6])
+        self.assertEqual(STATS["mp5"][1], 31)  # proto Stat MP5
+        self.assertEqual(SPECS["restoration-druid"][4], "none")  # no healing spells in WoWSims Forever yet
+        for preset_id in ("holy-paladin", "priest-holy", "priest-disc"):
+            rows = fights(preset_id)
+            self.assertEqual({r["metric"] for r in rows}, {"hps"})
+            self.assertEqual([r["duration"] for r in rows], [180, 60])
+            self.assertEqual(PRESETS[preset_id][0], rows[0]["specId"])
+
     def test_pawn_names_the_spec_class(self):
         rows = [{"pawn": "Strength", "weight": 1.0}, {"pawn": "CritRating", "weight": 0.8}]
         self.assertTrue(pawn_string("FCC Fury", rows, "dps-warrior").startswith('( Pawn: v1: "FCC Fury": Class=Warrior, Strength=1.00'))

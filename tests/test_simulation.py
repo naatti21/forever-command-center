@@ -351,6 +351,21 @@ class AllClassesTest(unittest.TestCase):
         self.assertEqual(job["result"]["reference"], "strength")
         self.assertIn("Class=Warrior, Strength=1.00", job["result"]["pawn"])
 
+    def test_healer_weights_rank_healing_power_and_mana(self):
+        holy = self.service.status()["defaults"]["priest-holy"]["talents"]
+        self.service.start({"mode": "weights", "context": "priest-holy-raid", "talents": [holy], "iterations": 500})
+        job = self.wait()
+        self.assertEqual(job["state"], "done", job)
+        self.assertEqual((job["classFile"], job["specId"], job["metric"]), ("PRIEST", "healer-priest", "hps"))
+        result = job["result"]
+        self.assertEqual(result["reference"], "healingPower")
+        rows = {r["key"]: r for r in result["rows"]}
+        self.assertAlmostEqual(rows["healingPower"]["weight"], 1.0, places=6)
+        self.assertAlmostEqual(rows["mp5"]["weight"], 2.5, places=6)
+        self.assertEqual(rows["mp5"]["index"], 31)
+        self.assertIn("Class=Priest, Healing=1.00", result["pawn"])
+        self.assertIn("Mp5=2.50", result["pawn"])
+
     def test_talents_are_checked_against_the_fight_class(self):
         with self.assertRaisesRegex(ValueError, "Mage talent trees|not legal|maximum rank"):
             self.service._check_talents("5" * 30 + "--", False, "MAGE")

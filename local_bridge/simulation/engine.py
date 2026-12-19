@@ -30,7 +30,7 @@ class Cancelled(Exception):
 
 @dataclass
 class Sample:
-    metrics: dict[str, list[float]]  # per iteration: "dps", "tps", "dtps"
+    metrics: dict[str, list[float]]  # per iteration: "dps", "tps", "dtps", "hps"
     death: float = 0.0
     engine: str = ""
 
@@ -135,7 +135,7 @@ class WowsimsEngine:
             raise RuntimeError(f"Simulation error: {message}")
         unit = result["raidMetrics"]["parties"][0]["players"][0]
         metrics = {"dps": [float(v) for v in unit["dps"].get("allValues") or [unit["dps"]["avg"]]]}
-        for name, key_name in (("threat", "tps"), ("dtps", "dtps")):
+        for name, key_name in (("threat", "tps"), ("dtps", "dtps"), ("hps", "hps")):
             values = (unit.get(name) or {}).get("allValues")
             if values:
                 metrics[key_name] = [float(v) for v in values]

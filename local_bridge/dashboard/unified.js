@@ -1444,7 +1444,7 @@ function weightsKey() {
 }
 function weightsName() {
     const key = weightsKey();
-    return key ? key[0].toUpperCase() + key.slice(1) : "Simulated";
+    return key ? key.split("-").map(w => w[0].toUpperCase() + w.slice(1)).join(" ") : "Simulated";
 }
 function activeWeights(spec = weightsKey()) {
     const row = current(), entry = profile().statWeights?.[spec], scope = entry?.scope;
