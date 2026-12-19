@@ -23,4 +23,4 @@ description: Review a pull request in this repository (FCC addon, desktop bridge
 
    Use a suggestion only when you are sure the replacement is complete and correct; otherwise describe the fix in words.
 5. If the change touches `addon/` (Lua, TOC, textures) or real `wowsimcli` behaviour, CI cannot prove it works in the game. Add the label `needs-game-test` to the PR and list exactly what Teemu should check in the game.
-6. Do not comment on style the surrounding code already uses. Do not approve or merge; Claude merges when your latest review has no open findings.
+6. Do not comment on style the surrounding code already uses. Reviewers do not approve or merge. Follow the merge and release gates in `AGENTS.md`.
