@@ -4,6 +4,7 @@ local tab, selectedItem, selectedDungeon = "Overview", nil, nil
 local selectedLegacyChallenge
 local legacyPage, showRoster, showAlliancePlan = 1, false, false
 local LEGACY_PAGE_SIZE = 8
+local showAllRuns = false
 -- The worn copy picked on the paperdoll (link with suffix, enchant), so its points match the doll.
 local selectedEntry
 local snapshot, controls, itemIndex, materialInput, indexedPack = nil, {}, {}, nil, nil
@@ -276,13 +277,6 @@ local function indexItems(pack)
     return itemIndex
 end
 
-local function selectedPoints(p, id, link)
-    if not activeWeights(p) then return end
-    -- selectedEntry is set only by a paperdoll pick and cleared on every other selection change.
-    local entry = selectedEntry and selectedEntry.itemID == id and selectedEntry or {link=link}
-    return ns.itemPoints(entry, p.simWeights.w)
-end
-
 local function itemInfo(id)
     if not C_Item or not C_Item.GetItemInfo then return end
     local ok, name, link, quality, _, _, _, _, _, _, icon = pcall(C_Item.GetItemInfo, id)
@@ -375,20 +369,77 @@ local function itemStatsOf(link)
     local ok, stats = pcall(get, link)
     if ok and type(stats) == "table" then return stats end
 end
-function ns.itemPoints(entry, weights)
+-- Only the open item requests a breakdown. Tooltips and the 19 slots just sum points.
+local STAT_LABEL = {
+    [0]="Strength", [1]="Agility", [2]="Stamina", [3]="Intellect", [4]="Healing", [5]="Spell power",
+    [12]="Spell penetration", [13]="Spirit", [14]="Attack power", [15]="Ranged AP", [16]="Feral AP",
+    [17]="Hit", [18]="Crit", [19]="Haste", [20]="Armor penetration", [21]="Expertise", [22]="Defense",
+    [23]="Block", [24]="Block value", [25]="Dodge", [26]="Parry", [27]="Armor", [31]="MP5",
+}
+function ns.itemPoints(entry, weights, parts)
     if type(weights) ~= "table" or type(entry) ~= "table" then return end
     local total, any = 0, false
-    for key, value in pairs(itemStatsOf(entry.link) or {}) do
+    local stats = itemStatsOf(entry.link)
+    for key, value in pairs(stats or {}) do
         local index = STAT_INDEX[key]
-        if index and weights[index] and type(value) == "number" then total = total + weights[index] * value; any = true end
+        if index and weights[index] and type(value) == "number" then
+            local points = weights[index] * value
+            total, any = total + points, true
+            if parts then parts[index] = (parts[index] or 0) + points end
+        end
     end
     local enchant = entry.enchantID and ns.gearNames and ns.gearNames.enchantStats[entry.enchantID]
     for index, value in pairs(enchant or {}) do
         local w = weights[index] or (index == 28 and weights[27])
-        if w then total = total + w * value; any = true end
+        if w then
+            total, any = total + w * value, true
+            if parts then parts.enchant = (parts.enchant or 0) + w * value end
+        end
     end
-    if any then return total end
+    if any then return total, stats ~= nil and next(stats) ~= nil end
 end
+local function explainPoints(row, p, link)
+    if selectedEntry and not snapshot.equipment then row("Last known equipment") end
+    local weights = activeWeights(p)
+    if not weights then
+        if snapshot and snapshot.level and snapshot.level < 60 then
+            row("Leveling · compare stats and sources. Level 60 weights are off.")
+        elseif p and matchingWeights(p.simWeights) then
+            row("No matching weights for this role. Change the Gear role filter or apply matching weights.")
+        elseif snapshot and snapshot.level == 60 then
+            row("No active weights for this character. Check Simulation in the FCC app.")
+        end
+        return
+    end
+    local parts, ranked = {}, {}
+    local score, hasStats = ns.itemPoints(selectedEntry or {link=link}, weights, parts)
+    if not score then
+        row("No weighted stats available for this item.")
+        return
+    end
+    local scale = p.simWeights
+    local spec = tostring(scale.spec):sub(1,40):gsub("|","||"):upper()
+    row(string.format("|cffd6aa5a%s · %.1f estimated points|r", spec, score))
+    for index, value in pairs(parts) do
+        if value ~= 0 then
+            ranked[#ranked+1] = {label=STAT_LABEL[index] or "Enchant", value=value}
+        end
+    end
+    table.sort(ranked, function(a,b)
+        if math.abs(a.value) == math.abs(b.value) then return a.label < b.label end
+        return math.abs(a.value) > math.abs(b.value)
+    end)
+    local labels, rest = {}, 0
+    for i, part in ipairs(ranked) do
+        if i <= 3 then labels[i] = string.format("%s %+.1f", part.label, part.value)
+        else rest = rest + part.value end
+    end
+    if #ranked > 3 then labels[4] = string.format("Other %+.1f", rest) end
+    if #labels > 0 then row(table.concat(labels, " · ")) end
+    if not hasStats then row("Partial estimate · only enchant stats available.") end
+    if type(scale.context) == "string" and scale.context ~= "" then row("Weights · " .. (scale.context:gsub("|","||"))) end
+end
+
 function ns.enchantName(id)
     return id and ((ns.gearNames and ns.gearNames.enchants[id]) or ("Enchant #" .. id))
 end
@@ -878,19 +929,21 @@ local function refresh()
         local item = index[selectedItem]
         if not item then
             local name, link = itemInfo(selectedItem)
-            row((name or "Item #" .. selectedItem) .. " · UNKNOWN", nil, selectedItem, link)
-            local score = selectedPoints(p, selectedItem, link)
-            if score then row(string.format("%.1f points with your stat weights", score) .. (p.simWeights.context and " · " .. p.simWeights.context or "")) end
+            row((name or "Item #" .. selectedItem) .. " · UNKNOWN", nil, selectedItem, selectedEntry and selectedEntry.link or link)
+            explainPoints(row, p, link)
             row("Acquisition and research context unknown.")
         else
-            row(item.name .. " (#" .. item.id .. ")", nil, item.id)
+            row(item.name .. " (#" .. item.id .. ")", nil, item.id, selectedEntry and selectedEntry.link)
             row(item.keeper .. " · " .. itemStatus(item.id) .. " · " .. item.horizon)
             row(item.slot .. " · Required level " .. (item.reqLvl or "unknown") .. " · Binding " .. (item.binding or "unknown"))
-            local feral = ns.feralResearch()
-            if feral then for _, role in ipairs({"cat", "bear"}) do row(role:upper() .. " · " .. (item.uses[role] or "Unknown")) end end
             local _, itemLink = itemInfo(item.id)
-            local itemScore = selectedPoints(p, item.id, itemLink)
-            if itemScore then row(string.format("%.1f points with your stat weights", itemScore) .. (p.simWeights.context and " · " .. p.simWeights.context or "")) end
+            explainPoints(row, p, itemLink)
+            local feral = ns.feralResearch()
+            if feral then
+                for _, role in ipairs({"cat", "bear"}) do
+                    row(role:upper() .. " research · " .. (item.uses[role] or "No recorded use"))
+                end
+            end
             if item.effect then row("Synergy · " .. item.effect) end
             if item.finding and feral then
                 local prefix = item.finding.role == "bear" and "Historical Bear · " or ""
@@ -945,14 +998,6 @@ local function refresh()
             cursor = cursor + drawDoll(gear, activeWeights(p), width - 50, cursor, function(id, entry)
                 selectedItem, selectedEntry = id, entry; scroll:SetVerticalScroll(0); refresh()
             end) + 6
-            section("Research targets and alternatives")
-        end
-        local found = false
-        for _, item in ipairs(pack and pack.items or {}) do
-            if matches(item, p, term) then itemRow(item, item.keeper .. " · "); found = true end
-        end
-        if not found then row("No matching research items.") end
-        if tab=="Gear" and term=="" then
             section("Research")
             local feral = ns.feralResearch()
             for _, key in ipairs(GEAR_SECTION_ORDER) do
@@ -960,18 +1005,34 @@ local function refresh()
                     row(GEAR_SECTIONS[key], function() ns.showSection(key) end)
                 end
             end
+            section("Research targets and alternatives")
         end
+        local found = false
+        for _, item in ipairs(pack and pack.items or {}) do
+            if matches(item, p, term) then itemRow(item, item.keeper .. " · "); found = true end
+        end
+        if not found then row("No matching research items.") end
     elseif tab == "Overview" then
         cursor = cursor + drawBriefCard(width - 50, cursor) + 6
         if p and ns.simBuildStale(p.simBuild) then
             row("|cffff9933Simulated build may be out of date.|r Open Talents.", function() if ns.showSection then ns.showSection("Talents") end end)
         end
         if snapshot then
-            local suggested=ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot) or {}
-            if suggested[1] then
-                local d=suggested[1]
-                section("Next step")
-                row(d.name.." · missing Legacy criterion · suggested level "..d.low.."-"..d.high..". Check entry separately.", function() ns.showSection("Legacy") end)
+            local runs = ns.briefingDungeons and ns.briefingDungeons(snapshot, FCCDB and FCCDB.characters) or {}
+            if #runs > 0 then section("Missing Legacy dungeons · suggested levels") end
+            for i = 1, math.min(#runs, showAllRuns and #runs or 3) do
+                local run, d = runs[i], runs[i].dungeon
+                row(d.name.." · "..d.low.."-"..d.high.." · "..table.concat(run.names,", "), function()
+                    ns.showSection("Legacy")
+                    selectedLegacyChallenge = run.challengeId
+                    refresh()
+                end)
+            end
+            if #runs > 3 then
+                row(showAllRuns and "Show fewer dungeons" or "Show all "..#runs.." dungeons", function()
+                    showAllRuns = not showAllRuns
+                    refresh()
+                end)
             end
             for _, pSkill in ipairs(snapshot.professions or {}) do
                 if pSkill.rank == pSkill.maxRank and pSkill.maxRank < 300 then
@@ -1088,7 +1149,7 @@ local function refresh()
             end
         end
     elseif tab == "Legacy" then
-        local native = snapshot and snapshot.legacy
+        local native = ns.accountLegacy and ns.accountLegacy(snapshot, FCCDB and FCCDB.characters) or (snapshot and snapshot.legacy)
         local function mark(done)
             if done==true then return "[Complete] " end
             if done==false then return "[Missing] " end
@@ -1113,13 +1174,13 @@ local function refresh()
                         -- Missing criteria first, then unknown, then complete; dungeons show their planning band.
                         local ordered={}
                         for _,criterion in ipairs(challenge.criteria or {}) do ordered[#ordered+1]=criterion end
-                        local function weight(c) return c.complete==false and 0 or c.complete==true and 2 or 1 end
+                        local function weight(c) return challenge.complete==true and 2 or c.complete==false and 0 or c.complete==true and 2 or 1 end
                         table.sort(ordered,function(a,b)
                             if weight(a)~=weight(b) then return weight(a)<weight(b) end
                             return a.index<b.index
                         end)
                         for _,criterion in ipairs(ordered) do
-                            local text=mark(criterion.complete)..safeLabel(criterion.name or ("Criterion "..criterion.index))
+                            local text=mark(challenge.complete==true or criterion.complete)..safeLabel(criterion.name or ("Criterion "..criterion.index))
                             local dungeon=challenge.complete~=true and criterion.complete==false and ns.legacyDungeonFor(criterion)
                             if dungeon then
                                 text=text.." · level "..dungeon.low.."-"..dungeon.high
@@ -1172,7 +1233,7 @@ local function refresh()
                 local pages = math.ceil(#matched / LEGACY_PAGE_SIZE)
                 legacyPage = math.max(1, math.min(legacyPage, pages))
                 if term == "" and legacyPage == 1 then
-                    local candidates = ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot) or {}
+                    local candidates = ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot, native) or {}
                     if #candidates == 0 then
                         row("No confirmed missing, level-appropriate criterion in the current planning catalog.")
                     else
@@ -1341,6 +1402,16 @@ function ns.updateTracker()
 end
 
 function ns.updateSnapshot(row)
+    -- Rebind the exact slot on a refresh, including enchant changes and duplicate rings.
+    if selectedEntry then
+        local gear = row and (row.equipment or row.lastKnownEquipment)
+        local replacement
+        for _, entry in ipairs(gear or {}) do
+            if entry.slot == selectedEntry.slot and entry.itemID == selectedItem then replacement = entry; break end
+        end
+        selectedEntry = replacement
+        if not replacement then selectedItem = nil end
+    end
     snapshot = row
     ns.updateTracker()
     if window and window:IsShown() then refresh() end

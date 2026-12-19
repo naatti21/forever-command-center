@@ -1,6 +1,6 @@
 # PROJECT_STATE: Forever Command Center
 
-Updated: 2026-12-19 · Version: 0.17.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+Updated: 2026-12-19 · Version: 0.18.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
 
 ## What it is
 
@@ -27,6 +27,10 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 - Early-December audits and plans live in `docs/history/` (history, not current state). Root keeps the agent rules, `CHANGELOG.md`, user guides (`README.md`, `MOBILE_SETUP.md`, `ADDON_USER_GUIDE.md`) and the living references `DATA_CONTRACT.md`, `SYNC_PROTOCOL.md`, `DATA_PROVENANCE.md`, `DESIGN_SYSTEM.md`.
 
 ## Done (main)
+
+0.18.0: Legacy.lua merges same-ruleset challenge observations for display only. Do not share character perk allocations or points. Briefing groups dungeon suggestions across eligible characters in game and on the dashboard.
+
+0.18.0: ResearchUI.lua explains the active scale on item selection and refreshes the exact worn slot on snapshot changes. Only one personal scale is stored. Cat and Bear research notes are not a second personal simulation.
 
 0.17.0: Legacy pages all challenges and opens criteria from a suggested dungeon. Professions separates current and last-known skills, with expandable roster and Alliance plan. Dashboard freshness follows the selected character independently of PC sync. Equipment distinguishes missing and last-known data, with a mobile Weapons shortcut.
 

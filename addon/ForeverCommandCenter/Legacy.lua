@@ -163,24 +163,104 @@ function ns.legacyDungeonFor(criterion)
     if type(criterion) ~= "table" then return end
     return dungeonsByAsset[criterion.assetID] or dungeonsByKey[dungeonKey(criterion.name)]
 end
--- Every confirmed missing dungeon criterion of an unfinished challenge whose planning band
--- contains the character's level. The same rule applies to the main and every alt.
-function ns.legacyDungeonSuggestions(snapshot)
-    local result = {}
-    local level = snapshot and snapshot.level
-    if not number(level, 1, 60) then return result end
-    for _,challenge in ipairs(snapshot.legacy and snapshot.legacy.challenges or {}) do
-        if challenge.complete ~= true then
-            for _,criterion in ipairs(challenge.criteria or {}) do
+-- Build a display-only ledger. Only challenges are shared, never perk ranks or points.
+-- A recorded completion wins over an older alt's missing flag, just as on the PC.
+function ns.accountLegacy(current, characters)
+    local own = current and current.legacy
+    local roster = {current}
+    if type(own) ~= "table" then return nil, roster end
+    for _, alt in pairs(characters or {}) do
+        if type(own.hardcore)=="boolean" and alt ~= current and type(alt)=="table" and type(alt.legacy)=="table"
+            and alt.legacy.hardcore == own.hardcore and label(alt.name) then
+            roster[#roster+1] = alt
+        end
+    end
+    local function stamp(c) return c.legacy.challengeCapturedAt or c.legacy.capturedAt or 0 end
+    table.sort(roster, function(a,b)
+        if stamp(a) ~= stamp(b) then return stamp(a) > stamp(b) end
+        return (a.name or "") < (b.name or "")
+    end)
+    local result = {allocations=own.allocations, pointBudget=own.pointBudget, challenges={}}
+    local groups = {}
+    for _, c in ipairs(roster) do
+        for _, entry in ipairs(c.legacy.challenges or {}) do
+            local key = entry.id == 64016 and 62031 or entry.id
+            if not groups[key] then
+                local copy = {id=key, name=entry.name, points=entry.points, category=entry.category,
+                    complete=entry.complete, criteria={}}
+                groups[key] = {row=copy, seen={}}
+                result.challenges[#result.challenges+1] = copy
+                if not result.challengeCapturedAt and stamp(c)>0 then result.challengeCapturedAt = stamp(c) end
+            end
+            local group = groups[key]
+            if entry.complete then group.row.complete = true end
+            for _, criterion in ipairs(entry.criteria or {}) do
                 local dungeon = ns.legacyDungeonFor(criterion)
-                if dungeon and criterion.complete==false and level>=dungeon.low and level<=dungeon.high then
-                    result[#result+1]={name=dungeon.name, low=dungeon.low, high=dungeon.high, challenge=challenge.name, challengeId=challenge.id}
-                end
+                local id = dungeon or (criterion.id and "id:"..criterion.id)
+                    or (criterion.assetID and "asset:"..criterion.assetID) or criterion.name or criterion.index
+                if not group.seen[id] then
+                    local copy = {}
+                    for k,v in pairs(criterion) do copy[k] = v end
+                    group.seen[id] = copy
+                    table.insert(group.row.criteria, copy)
+                elseif criterion.complete then group.seen[id].complete = true end
             end
         end
     end
+    return result, roster
+end
+
+-- Visit each confirmed missing dungeon once, then match the roster by level.
+local function missingDungeons(ledger, visit)
+    for _, challenge in ipairs(ledger and ledger.challenges or {}) do
+        if challenge.complete ~= true then
+            for _, criterion in ipairs(challenge.criteria or {}) do
+                local d = criterion.complete == false and ns.legacyDungeonFor(criterion)
+                if d then visit(d, challenge) end
+            end
+        end
+    end
+end
+
+local function fits(d, level)
+    return number(level, 1, 60) and level >= d.low and level <= d.high
+end
+
+function ns.legacyDungeonSuggestions(snapshot, ledger)
+    local result = {}
+    if not snapshot then return result end
+    missingDungeons(ledger or snapshot.legacy, function(d, challenge)
+        if fits(d, snapshot.level) then
+            result[#result+1] = {name=d.name, low=d.low, high=d.high, challenge=challenge.name, challengeId=challenge.id}
+        end
+    end)
     return result
 end
+
+function ns.briefingDungeons(current, characters)
+    local ledger, roster = ns.accountLegacy(current, characters)
+    local runs = {}
+    missingDungeons(ledger, function(d, challenge)
+        local names = {}
+        local here = fits(d, current.level)
+        if here then names[1] = "|cff8dd3baYou|r" end
+        for _, alt in ipairs(roster) do
+            if alt ~= current and fits(d, alt.level) then
+                names[#names+1] = (alt.name:gsub("|","||")).." L"..alt.level
+            end
+        end
+        if #names > 0 then
+            runs[#runs+1] = {dungeon=d, names=names, here=here, challengeId=challenge.id}
+        end
+    end)
+    table.sort(runs, function(a,b)
+        if a.here ~= b.here then return a.here end
+        if a.dungeon.high ~= b.dungeon.high then return a.dungeon.high < b.dungeon.high end
+        return a.dungeon.name < b.dungeon.name
+    end)
+    return runs
+end
+
 -- Criteria the game reports complete, out of all criteria (a complete challenge counts as all done).
 function ns.legacyProgress(challenge)
     local criteria = type(challenge)=="table" and challenge.criteria or {}

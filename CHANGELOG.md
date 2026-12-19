@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.0 Shared dungeon goals and Gear breakdowns
+
+- Briefing groups missing Legacy dungeons by objective and lists every character in range. Completing a criterion on one character clears the suggestion for others in the same ruleset.
+- Select an equipped item in Gear to see the largest contributions to its estimated score, including enchants. The breakdown follows the selected slot when its enchant changes. A different item returns you to Gear.
+- Dungeon shortcuts now come before the research list. Cat and Bear research notes are separate from your personal score.
+
 ## 0.17.0 Find the next challenge and check your gear
 
 - Open a suggested dungeon in Legacy to see its missing criteria. Page through every challenge, including those past the old 18-row limit.

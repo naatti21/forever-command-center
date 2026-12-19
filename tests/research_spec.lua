@@ -154,6 +154,30 @@ for _,width in ipairs({640, 1440}) do
         {index=2,name="Wailing Caverns"},
         {index=3,name="The Deadmines",complete=true},
     }}
+    -- A level 52 character can see a missing run for two other characters.
+    local main={name="Main",level=52,legacy={hardcore=false,capturedAt=90,challenges={challenge}}}
+    local alt={name="Mage",level=22,legacy={hardcore=false,capturedAt=95,pointBudget=2}}
+    FCCDB.characters={main=main,alt=alt,low={name="Rogue",level=20,legacy={hardcore=false}},
+        hc={name="Hardcore",level=25,legacy={hardcore=true}},unknown={name="Unknown",level=25,legacy={}}}
+    ns.updateSnapshot(main)
+    assert(visible("Shadowfang Keep · 20-30 · Mage L22, Rogue L20"))
+    assert(not visible("Hardcore L25") and not visible("Unknown L25"))
+    ns.updateSnapshot(alt)
+    click("Shadowfang Keep · 20-30")
+    assert(visible("[Missing] Shadowfang Keep") and visible("Legacy points · budget 2"))
+    click("Briefing")
+    alt.legacy.challenges={{id=64016,name="Novice Spelunker",points=1,criteria={{index=1,assetID=4275,complete=true}}}}
+    ns.updateSnapshot(main)
+    assert(not visible("Shadowfang Keep · 20-30"))
+    assert(challenge.criteria[1].complete==false, "sharing must not rewrite a saved observation")
+    local finished={id=64016,name="Novice Spelunker",points=1,complete=true}
+    alt.legacy.challenges={finished}
+    ns.updateSnapshot(main)
+    click("Legacy"); click("[Complete] Novice Spelunker")
+    assert(visible("[Complete] Shadowfang Keep") and not visible("[Missing] Shadowfang Keep"))
+    FCCDB.characters={}
+    main.legacy.challenges={challenge,finished}
+    assert(#ns.briefingDungeons(main,{})==0, "challenge aliases also merge without alts")
     ns.updateSnapshot({name="Synthetic Mage",level=22,legacy={capturedAt=1700000000,challenges={challenge}}})
     click("Legacy")
     assert(visible("Shadowfang Keep · suggested level 20-30"))
@@ -323,6 +347,52 @@ ns.showSection("Overview"); assert(visible("Rested 150%"))
 ns.showSection("Talents"); assert(visible("Import a "), "importing a build stays on the Talents tab")
 testGear(60,"bear","Synthetic",false)
 testGear(60,"cat","Different",false)
+testGear(60,"cat","Synthetic",true)
+-- Opening a worn item must explain the exact copy, even after an enchant or slot change.
+local savedStats = C_Item.GetItemStats
+C_Item.GetItemStats=function(link)
+    if link=="L" then return {ITEM_MOD_AGILITY_SHORT=4,ITEM_MOD_CRIT_RATING_SHORT=10} end
+end
+local function pickCloak()
+    for _,f in ipairs(frames) do
+        if rawget(f,"slots") and f.visible and f.slots[15].scripts.OnClick then
+            f.slots[15].scripts.OnClick()
+            return
+        end
+    end
+    error("No equipped cloak")
+end
+pickCloak()
+assert(visible("CAT · 14.9 estimated points"))
+local oldTooltip, hovered = GameTooltip
+GameTooltip={SetOwner=noop,Show=noop,SetHyperlink=function(_,link) hovered=link end}
+local heading=assert(visible("Idol of the Dream (#220606)")).parent
+heading.scripts.OnEnter(heading)
+GameTooltip=oldTooltip
+equal(hovered,"L")
+assert(visible("Crit +7.9 · Agility +4.0 · Enchant +3.0"))
+local worn={firstName="Synthetic",surname="Druid",level=60,classFile="DRUID",
+    equipment={{slot=15,itemID=220606,link="L"}}}
+ns.updateSnapshot(worn)
+assert(visible("CAT · 11.9 estimated points") and not visible("Enchant +3.0"))
+worn.lastKnownEquipment={{slot=15,itemID=220606,link="unavailable",enchantID=247}}
+worn.equipment=nil
+ns.updateSnapshot(worn)
+assert(visible("Last known equipment") and visible("only enchant stats available"))
+worn.level=52
+ns.updateSnapshot(worn)
+assert(visible("Last known equipment") and visible("Level 60 weights are off"))
+worn.level=60
+worn.equipment={{slot=16,itemID=220606,link="L"}}
+ns.updateSnapshot(worn)
+assert(visible("Upgrades by dungeon") and not visible("estimated points"))
+testGear(52,"cat","Synthetic",false); pickCloak()
+assert(visible("Level 60 weights are off") and not visible("estimated points"))
+testGear(60,"bear","Synthetic",false); pickCloak()
+assert(visible("No matching weights for this role") and not visible("estimated points"))
+testGear(60,"cat","Different",false); pickCloak()
+assert(not visible("estimated points"))
+C_Item.GetItemStats=savedStats
 testGear(60,"cat","Synthetic",true)
 ns.showSection("Overview"); assert(visible("Max level"))
 ns.showSection("Overview"); assert(visible("Synthetic Druid"))
