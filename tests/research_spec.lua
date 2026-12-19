@@ -288,6 +288,9 @@ local function testGear(level, role, first, expected)
 end
 testGear(52,"cat","Synthetic",false)
 ns.showSection("Overview"); assert(visible("Rested not reported"))
+-- Rested is a share of the level, as in game: 1.5 levels of rested XP is 150%, not 100%.
+ns.updateSnapshot({name="Synthetic Druid",level=20,classFile="DRUID",xp=100,xpMax=1000,restedXP=1500})
+ns.showSection("Overview"); assert(visible("Rested 150%"))
 ns.showSection("Talents"); assert(visible("Import a "), "importing a build stays on the Talents tab")
 testGear(60,"bear","Synthetic",false)
 testGear(60,"cat","Different",false)

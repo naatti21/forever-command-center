@@ -86,6 +86,10 @@ async function until(check,label) {
         // Logged out in a rest area (inn, city or sleeping bag): the pool grows while offline.
         const parked=await js("Array.from(document.querySelectorAll('.brief-row summary')).find(e=>e.textContent.includes('Main Druid'))?.querySelector('.brief-rest-label').textContent");
         assert(/% rested ↑$/.test(parked), "Resting rested label: "+parked);
+        // Rested is a share of the level as in game: full is 150%, a bigger measurement raises the cap.
+        const labels=await js(`[1500,1700].map(r=>restLabel(restedEstimate({level:20,xpMax:1000,restedXP:r,isResting:true,capturedAt:1000},2000,{inn:0.05/8,cap:1.5})))
+            .concat(restLabel(restedEstimate({level:20,xpMax:1000,restedXP:1200,isResting:true,capturedAt:1000},4600,{inn:0.05/8,cap:1.5}))).join("|")`);
+        assert.equal(labels,"150% rested · full|≥ 170% rested|120% rested ↑");
         assert(await js("getComputedStyle(document.querySelector('#tabs')).position==='fixed'"));
         assert(await js("!document.querySelector('.brief-row[open]')"));
         await js("document.querySelector('#more-navigation summary').click();true");

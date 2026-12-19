@@ -65,11 +65,14 @@ function restedEstimate(row, now = Date.now()/1000, model = ui.rested ?? {}) {
     if (!valid(capRatio)||capRatio===0) return {reason:"No pool cap is configured"};
     if (resting===true && (!valid(rate)||rate===0)) return {reason:"No rate model is configured for this rest area"};
     const growing = valid(rate) && rate>0 && typeof resting==="boolean";
-    const cap=capRatio*row.xpMax;
-    if (measured>cap) return {reason:"Measurement exceeds the assumed cap"};
-    const xp=growing ? Math.min(cap, measured+(now-at)/3600*rate*row.xpMax) : measured;
-    const estimate = {xp, fullness:xp/cap, fraction:xp/row.xpMax, resting, growing: growing && xp<cap,
-        hours:growing ? (cap-xp)/(rate*row.xpMax) : null};
+    // The game's own pool is the truth: a measurement above the modeled cap means the real cap
+    // (Legacy perks, a server change) is higher, so it becomes the cap and a lower bound.
+    const capRaised = measured > capRatio*row.xpMax;
+    const cap = capRaised ? measured : capRatio*row.xpMax;
+    const xp=growing && !capRaised ? Math.min(cap, measured+(now-at)/3600*rate*row.xpMax) : measured;
+    const estimate = {xp, fullness:xp/cap, fraction:xp/row.xpMax, capFraction:cap/row.xpMax, resting,
+        growing: growing && !capRaised && xp<cap, hours:growing && !capRaised ? (cap-xp)/(rate*row.xpMax) : null};
+    if (capRaised) estimate.assumed = estimate.capRaised = true;
     if (missing) {
         if (xp < 1) return {reason:"Rested XP was not reported. Click Sync in WoW to check again"};
         estimate.assumed = estimate.fromEmpty = true;
@@ -79,10 +82,13 @@ function restedEstimate(row, now = Date.now()/1000, model = ui.rested ?? {}) {
 }
 function restLabel(r) {
     if (r.reason) return "Rested not reported";
-    const percent = r.fullness * 100;
+    // Percent of the current level's XP, as WoW players count rested: a full pool is 150%
+    // (more with Legacy Well Rested), not 100%.
+    const percent = r.fraction * 100;
     if (r.fromEmpty && percent < 1) return "Resting · unmeasured";
     const value = percent > 0 && percent < 1 ? "<1" : Math.floor(percent);
-    return (r.assumed && percent >= 1 ? "≥ " : "") + value + "% rested" + (r.growing ? " ↑" : "");
+    const full = r.fullness >= 0.999 && !r.rankAssumed && !r.capRaised;
+    return (r.assumed && percent >= 1 ? "≥ " : "") + value + "% rested" + (full ? " · full" : r.growing ? " ↑" : "");
 }
 function shownTime(epoch) {
     if (!valid(epoch) || epoch===0) return "Unknown";
@@ -110,7 +116,7 @@ function characterCard(parent,row) {
     element(c,"p",row.isResting===true?"Rest area at observation":row.isResting===false?"Outside rest area at observation":"Resting status unknown");
     if (rest.reason) element(c,"p","Estimate unavailable. "+rest.reason+".");
     else {
-        element(c,"p",`Conditional estimate: ${rest.assumed?"at least ":""}${number(Math.round(rest.xp))} XP · ${fmt.format(rest.fraction*100)}% of level · ${fmt.format(rest.fullness*100)}% of pool · ${rest.hours==null?"not growing outside a rest area":fmt.format(rest.hours)+" h to cap"}`);
+        element(c,"p",`Conditional estimate: ${rest.assumed?"at least ":""}${number(Math.round(rest.xp))} XP · ${fmt.format(rest.fraction*100)}% of level · pool full at ${fmt.format(rest.capFraction*100)}% · ${rest.hours==null?"not growing outside a rest area":fmt.format(rest.hours)+" h to cap"}`);
         progress(c,"Estimated rested pool fullness",rest.fullness,1);
     }
     showProfessions(c,row);
@@ -216,7 +222,7 @@ function rosterPage() {
         const gold=element(tr,"td",altsModel.gold(row.goldCopper),"alt-gold"); gold.dataset.label="Gold";
         const seen=element(tr,"td",altsModel.ago(row.capturedAt,now),"alt-seen"); seen.dataset.label="Seen"; seen.title=shownTime(row.capturedAt);
     }
-    element(view,"p","Rested shows the estimated pool fullness; ↑ means it is still growing. Train means the skill has reached the cap of the current trainer rank.","fine-print");
+    element(view,"p","Rested shows the estimated rested XP as a share of the level: a full pool is 150% (more with Legacy Well Rested); ↑ means it is still growing. Train means the skill has reached the cap of the current trainer rank.","fine-print");
     const more=element(view,"details","","alt-details");
     element(more,"summary","Detailed cards: XP, rested estimate and observation history");
     const grid=element(more,"div","","cards");
@@ -1113,7 +1119,7 @@ function settingsPage() {
     const rested = settingsCard(grid, "Rested XP estimate",
         "Leave empty to use the defaults. Enter rates you have measured for your characters and Legacy ranks to make the estimate closer.");
     const form = element(rested, "div", "", "form-grid");
-    for (const [key, label, placeholder] of [["inn", "In a rest area · share of a level per hour", "0.00625"], ["outdoors", "Outdoors · share of a level per hour", "0"], ["cap", "Pool cap · levels of XP", "1.5"]]) {
+    for (const [key, label, placeholder] of [["inn", "In a rest area · share of a level per hour, before Well Rested", "0.00625"], ["outdoors", "Outdoors · share of a level per hour", "0"], ["cap", "Pool cap · levels of XP, before Well Rested", "1.5"]]) {
         const field = element(element(form, "label", label), "input"); field.type = "number"; field.min = "0"; field.step = "any"; field.placeholder = placeholder;
         field.value = ui.rested?.[key] ?? "";
         field.onchange = () => {

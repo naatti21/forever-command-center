@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.1 Rested shown as in game: a full pool is 150%
+
+- Rested XP is now shown as a share of the current level, the way the game and other addons count it. A full pool reads "150% rested · full" (more with Legacy Well Rested, +4% per rank) instead of "100% rested". The Briefing, Roster, Play next and the addon's Briefing header all use it, and the Briefing says at what percent the pool is full.
+- If the game reports more rested XP than FCC's model allows, FCC now shows that amount as "≥ N% rested" instead of "Rested not reported".
+- Settings: a rest rate or cap you enter is now the base value, and Well Rested is added on top for each character.
+
 ## 0.16.0 Stat weights for healers
 
 - Simulation now covers Holy Paladin, Holy Priest and Discipline Priest. Pick the class and "Holy" or "Discipline", choose "Stat weights for this gear" and you get healing per second (HPS, shields included) per point of each stat, with Healing power = 1.
