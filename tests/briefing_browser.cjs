@@ -90,6 +90,9 @@ async function until(check,label) {
         const labels=await js(`[1500,1700].map(r=>restLabel(restedEstimate({level:20,xpMax:1000,restedXP:r,isResting:true,capturedAt:1000},2000,{inn:0.05/8,cap:1.5})))
             .concat(restLabel(restedEstimate({level:20,xpMax:1000,restedXP:1200,isResting:true,capturedAt:1000},4600,{inn:0.05/8,cap:1.5}))).join("|")`);
         assert.equal(labels,"150% rested · full|≥ 170% rested|120% rested ↑");
+        // The cap is only stated as certain when the rank is known and the measurement fits the model.
+        const caps=await js(`[{capFraction:1.5},{capFraction:1.5,rankAssumed:true},{capFraction:1.7,capRaised:true}].map(capText).join("|")`);
+        assert.equal(caps,"pool full at 150%|pool full at ≥ 150%|pool cap above 170%");
         assert(await js("getComputedStyle(document.querySelector('#tabs')).position==='fixed'"));
         assert(await js("!document.querySelector('.brief-row[open]')"));
         await js("document.querySelector('#more-navigation summary').click();true");

@@ -121,7 +121,7 @@ function briefingFacts(header,row,rested) {
         const where=rested.resting===true?"Last seen in a rest area":rested.resting===false?"Last seen outside a rest area":"Rest area not observed";
         const growth=rested.capRaised?"above the modeled cap, so the game's real cap is higher":rested.growing?`growing, ${rested.hours.toFixed(1)} h to full`:rested.hours===0||rested.fullness>=1?"full":
             rested.resting===false?"not growing; log out in an inn, a city or a sleeping bag to earn more":"not counted as growing";
-        element(header,"p",`Estimate · ${restLabel(rested)} · pool full at ${Math.round(rested.capFraction*100)}% · ${where} · ${growth}`+(rested.rankAssumed?" · Well Rested rank not yet observed":""));
+        element(header,"p",`Estimate · ${restLabel(rested)} · ${capText(rested)} · ${where} · ${growth}`+(rested.rankAssumed?" · Well Rested rank not yet observed":""));
         if (rested.fromEmpty) element(header,"small","Starting pool not reported. Only modeled gains since the last observation are counted.");
         progress(header,"Estimated rested pool",rested.fullness,1);
         header.lastElementChild.classList.add("rest-meter");

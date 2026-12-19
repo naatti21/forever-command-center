@@ -90,6 +90,13 @@ function restLabel(r) {
     const full = r.fullness >= 0.999 && !r.rankAssumed && !r.capRaised;
     return (r.assumed && percent >= 1 ? "≥ " : "") + value + "% rested" + (full ? " · full" : r.growing ? " ↑" : "");
 }
+// Where the pool is full, as a share of the level. Only certain when the Well Rested rank is known
+// and the game's measurement stayed under the model; otherwise the real cap is at least this.
+function capText(r) {
+    const percent = Math.round(r.capFraction * 100);
+    if (r.capRaised) return `pool cap above ${percent}%`;
+    return r.rankAssumed ? `pool full at ≥ ${percent}%` : `pool full at ${percent}%`;
+}
 function shownTime(epoch) {
     if (!valid(epoch) || epoch===0) return "Unknown";
     const date=new Date(epoch*1000);
@@ -116,7 +123,7 @@ function characterCard(parent,row) {
     element(c,"p",row.isResting===true?"Rest area at observation":row.isResting===false?"Outside rest area at observation":"Resting status unknown");
     if (rest.reason) element(c,"p","Estimate unavailable. "+rest.reason+".");
     else {
-        element(c,"p",`Conditional estimate: ${rest.assumed?"at least ":""}${number(Math.round(rest.xp))} XP · ${fmt.format(rest.fraction*100)}% of level · pool full at ${fmt.format(rest.capFraction*100)}% · ${rest.hours==null?"not growing outside a rest area":fmt.format(rest.hours)+" h to cap"}`);
+        element(c,"p",`Conditional estimate: ${rest.assumed?"at least ":""}${number(Math.round(rest.xp))} XP · ${fmt.format(rest.fraction*100)}% of level · ${capText(rest)} · ${rest.hours==null?"not growing outside a rest area":fmt.format(rest.hours)+" h to cap"}`);
         progress(c,"Estimated rested pool fullness",rest.fullness,1);
     }
     showProfessions(c,row);
