@@ -298,6 +298,7 @@ async function talentPage(target) {
         plus.setAttribute("aria-label", "Add a point to " + t.name);
     }
 
+    const gameCheck = () => row && current()?.id === row.id ? current().talentWindow : null;
     let nextReceiptCheck = 0, checksLeft = 4, waitingFor;
     function drawSend() {
         delete send.dataset.waiting;
@@ -317,8 +318,8 @@ async function talentPage(target) {
         const queued = Boolean(row) && typeof anywhere !== "undefined" && (anywhere.pending?.() ?? [])
             .some(q => q.op?.kind === "profile" && q.op?.key === identity(row));
         const auto = Boolean(row) && plans?.status === "ready" && online && !queued;
-        const seen = row?.talentWindow;
-        const inUse = isSaved && Number.isInteger(seen?.planAt) && seen.planAt >= profilePlan.savedAt && seen.plan === profilePlan.talents;
+        const seen = gameCheck();
+        const inUse = isSaved && seen?.status === "ok" && Number.isInteger(seen.planAt) && seen.planAt >= profilePlan.savedAt && seen.plan === profilePlan.talents;
         const written = isSaved && plans?.receipts?.some(r => Array.isArray(r) && r[0] === row.id &&
             r[1] === cls && r[2] === (profilePlan.talents.replace(/-/g, "") ? profilePlan.talents : "") && r[3] === profilePlan.savedAt);
         if (auto && draftOnly && forThis) {
@@ -349,8 +350,9 @@ async function talentPage(target) {
         } else if (plans?.status === "no-addon") {
             element(send, "p", "The PC app did not find the FCC addon in the WoW folder, so copy the plan by hand below.", "callout warn");
         }
-        const check = forThis ? row.talentWindow : null;
-        if (forThis && isSaved && !inUse) {
+        const check = forThis ? seen : null;
+        const freshDiagnostic = check && check.status !== "ok" && check.seenAt >= profilePlan?.savedAt;
+        if (forThis && isSaved && !inUse && !freshDiagnostic) {
             element(send, "p", "No game confirmation for this save yet. Open the talent window after loading the plan.", "fine-print");
         } else if (check) {
             const line = talentWindowCheck(check);
@@ -393,7 +395,7 @@ async function talentPage(target) {
     const sendState = () => {
         const a = typeof anywhere !== "undefined" ? anywhere : null;
         const p = row ? state.profiles[identity(row)]?.talentPlans?.[cls] : null;
-        return JSON.stringify([a?.online?.(), (a?.pending?.() ?? []).length, a?.gamePlans?.(), p?.talents, p?.savedAt]);
+        return JSON.stringify([a?.online?.(), (a?.pending?.() ?? []).length, a?.gamePlans?.(), gameCheck(), p?.talents, p?.savedAt]);
     };
     let lastSend = sendState();
     const watchSend = setInterval(() => {

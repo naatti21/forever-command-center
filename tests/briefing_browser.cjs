@@ -242,6 +242,11 @@ async function until(check,label) {
         assert(await js("!document.querySelector('.tt-send').innerText.includes('press Sync') && !document.querySelector('.tt-send').innerText.includes('gold glow')"));
         await js("anywhere.gamePlans=window.realPlans;true");
         await view("Ready for Alt Druid.");
+        await js("window.previousCheck=current().talentWindow;current().talentWindow={status:'noapi',seenAt:profile().talentPlans.DRUID.savedAt+1};true");
+        await view("the game's talent data could not be read");
+        assert(await js("!document.querySelector('.tt-send').innerText.includes('In use in game')"));
+        await js("current().talentWindow=window.previousCheck;true");
+        await view("No game confirmation for this save yet.");
         // A draft kept only on this device (made before the first sync) is not claimed as sent.
         await js(`(()=>{const k=identity(current());ui.talentPlans={DRUID:state.profiles[k].talentPlans.DRUID};delete state.profiles[k].talentPlans.DRUID;location.hash='#session';return true})()`);await view("Character Briefing");
         await js("location.hash='#talents';true");await view("This plan is kept on this device only.");
