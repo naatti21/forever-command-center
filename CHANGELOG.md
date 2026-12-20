@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.1 Talent plan delivery
+
+- Talents now waits for the PC to confirm that it wrote your character’s exact build before suggesting Sync. A previous plan’s gold highlight is no longer shown as confirmation of a new save.
+
 ## 0.19.0 Simulation plans and addon updates
 
 - Save a simulation build directly to the named character. Confirm before replacing a different plan. A leveling character can follow the level 60 target without applying stat weights. Manual import remains available for rotation thresholds.

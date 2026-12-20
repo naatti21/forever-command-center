@@ -298,7 +298,10 @@ async function talentPage(target) {
         plus.setAttribute("aria-label", "Add a point to " + t.name);
     }
 
+    const gameCheck = () => row && current()?.id === row.id ? current().talentWindow : null;
+    let nextReceiptCheck = 0, checksLeft = 4, waitingFor;
     function drawSend() {
+        delete send.dataset.waiting;
         send.replaceChildren();
         element(send, "h3", "Send to the game");
         const packet = talentAddonPacket(cls, trees, plan, label);
@@ -315,6 +318,10 @@ async function talentPage(target) {
         const queued = Boolean(row) && typeof anywhere !== "undefined" && (anywhere.pending?.() ?? [])
             .some(q => q.op?.kind === "profile" && q.op?.key === identity(row));
         const auto = Boolean(row) && plans?.status === "ready" && online && !queued;
+        const seen = gameCheck();
+        const inUse = isSaved && seen?.status === "ok" && Number.isInteger(seen.planAt) && seen.planAt >= profilePlan.savedAt && seen.plan === profilePlan.talents;
+        const written = isSaved && plans?.receipts?.some(r => Array.isArray(r) && r[0] === row.id &&
+            r[1] === cls && r[2] === (profilePlan.talents.replace(/-/g, "") ? profilePlan.talents : "") && r[3] === profilePlan.savedAt);
         if (auto && draftOnly && forThis) {
             element(send, "p", `This plan is kept on this device only. Save it for ${row.name} to send it to the game.`, "callout warn");
             action(send, `Save for ${row.name}`, () => { persist(); draw(); });
@@ -325,18 +332,29 @@ async function talentPage(target) {
             element(send, "p", "Edit the tree or load a build: the plan is saved and goes to the game by itself.", "muted");
         } else if (auto && !forThis) {
             element(send, "p", `This is a ${data.classes[cls].name} plan. Choose your ${data.classes[cls].name} character at the top so the plan goes to them.`, "callout warn");
+        } else if (auto && inUse) {
+            element(send, "p", `In use in game: ${row.name} has this plan.`, "callout ok");
+        } else if (auto && written) {
+            element(send, "p", `Ready for ${row.name}. In WoW press Sync in the FCC window or type /reload out of combat.`, "callout");
+        } else if (auto && plans.receipts) {
+            const key = profilePlan.savedAt + "/" + profilePlan.talents;
+            if (waitingFor !== key) { waitingFor = key; checksLeft = 4; }
+            send.dataset.waiting = "true";
+            element(send, "p", `Waiting for the PC to write ${row.name}’s plan. Keep FCC open.`, "callout");
         } else if (auto) {
-            const seen = row.talentWindow;
-            const inUse = seen && Number.isInteger(seen.planAt) && seen.planAt >= (profilePlan.savedAt ?? 0) && seen.plan === profilePlan.talents;
-            element(send, "p", inUse ? `In use in game: ${row.name} has this plan.`
-                : `Plan saved. Allow 5–10 seconds for the PC to write the plan. In WoW press Sync in the FCC window or type /reload out of combat. Check the plan on ${row.name}.`, inUse ? "callout ok" : "callout");
+            element(send, "p", "Update FCC on the PC to confirm delivery, or copy the plan by hand below.", "callout warn");
+        } else if (plans?.status === "error") {
+            element(send, "p", "The PC could not write the addon file. Check folder permissions or copy by hand below.", "callout warn");
         } else if (plans?.status === "addon-update") {
             element(send, "p", "The addon in WoW is older than the app and cannot take plans yet. Close WoW completely: the update installs, and the plan goes to the game at the next login. Until then, copy it by hand below.", "callout warn");
         } else if (plans?.status === "no-addon") {
             element(send, "p", "The PC app did not find the FCC addon in the WoW folder, so copy the plan by hand below.", "callout warn");
         }
-        const check = forThis ? row.talentWindow : null;
-        if (check) {
+        const check = forThis ? seen : null;
+        const freshDiagnostic = check && check.status !== "ok" && check.seenAt >= profilePlan?.savedAt;
+        if (forThis && isSaved && !inUse && !freshDiagnostic) {
+            element(send, "p", "No game confirmation for this save yet. Open the talent window after loading the plan.", "fine-print");
+        } else if (check) {
             const line = talentWindowCheck(check);
             element(send, "p", line.text, line.ok ? "fine-print" : "callout warn");
         } else if (forThis) {
@@ -357,7 +375,7 @@ async function talentPage(target) {
     function drawOrder(order) {
         orderBox.replaceChildren();
         const groups = talentPlan.groups(trees, order);
-        element(orderBox, "summary", learned ? `Pick order from your talents now (${groups.length} steps)` : `Pick order from an empty tree (${groups.length} steps)`);
+        element(orderBox, "summary", learned ? `Pick order from your talents now (${groups.length} ${groups.length === 1 ? "step" : "steps"})` : `Pick order from an empty tree (${groups.length} ${groups.length === 1 ? "step" : "steps"})`);
         if (!groups.length) { element(orderBox, "p", learned ? "Nothing left to pick." : "The plan is empty.", "muted"); return; }
         const list = element(orderBox, "ol", "", "tt-order-list");
         for (const g of groups) {
@@ -377,13 +395,18 @@ async function talentPage(target) {
     const sendState = () => {
         const a = typeof anywhere !== "undefined" ? anywhere : null;
         const p = row ? state.profiles[identity(row)]?.talentPlans?.[cls] : null;
-        return JSON.stringify([a?.online?.(), (a?.pending?.() ?? []).length, a?.gamePlans?.(), p?.talents, p?.savedAt]);
+        return JSON.stringify([a?.online?.(), (a?.pending?.() ?? []).length, a?.gamePlans?.(), gameCheck(), p?.talents, p?.savedAt]);
     };
     let lastSend = sendState();
     const watchSend = setInterval(() => {
         if (!send.isConnected) { clearInterval(watchSend); return; }
         const now = sendState();
         if (now !== lastSend) { lastSend = now; drawSend(); }
+        if (checksLeft > 0 && send.dataset.waiting && !document.hidden && Date.now() >= nextReceiptCheck) {
+            checksLeft--;
+            nextReceiptCheck = Date.now() + 3000;
+            pollNow();
+        }
     }, 1000);
     if (cls === "DRUID" && paths?.paths) {
         for (const [key, title] of [["mixed", "Research: Feral hybrid leveling"], ["cat-endgame", "Research: Cat endgame"], ["bear-endgame", "Research: Bear endgame"]]) {

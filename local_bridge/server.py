@@ -171,7 +171,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
             payload["appVersion"]=__version__
             plans=getattr(self.server,"game_plans",None)
             if plans is not None:
-                # Whether saved talent plans reach the addon: status, count, time. No paths.
+                # Whether saved talent plans reach the addon: status and written plan identities. No paths or labels.
                 payload["gamePlans"]=plans.status()
         elif parsed.path=="/api/v1/history" and not parsed.query:
             payload=db.observations(history=True)

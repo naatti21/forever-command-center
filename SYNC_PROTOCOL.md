@@ -13,6 +13,8 @@ The global cursor selects changes. The per-entity baseRevision protects competin
 
 Shared data is cached per origin. A reset preserves queued edits for review. The visible PWA retries when connectivity returns. Closed-app background synchronization is outside this version's contract.
 
+When gamePlans.status is ready, gamePlans.receipts contains up to 200 entries of [character key, class, talent string, save time in seconds] from the last successful AppPlans.lua write or content check. An empty build is encoded as an empty string. Missing receipts give no delivery confirmation. The talent window observation is separate evidence that the game loaded the plan.
+
 Shared synchronization covers profiles, account planning and profession projects. Character Briefing comparison inputs, when entered, are part of the shared character profile. Plan comparisons use the same code and cached data on desktop and phone.
 
 Retired session rows and journal entries remain in SQLite. An upgraded browser moves cached sessions and their pending operations to a separate IndexedDB archive before synchronization and offers a download from Settings. The archive is local to that browser origin. Addon journals already present in SavedVariables remain untouched and are no longer applied to active records.

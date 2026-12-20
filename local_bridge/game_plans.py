@@ -135,18 +135,19 @@ class GamePlans:
     def refresh(self, now):
         folder = addon_folder(self.saved_variables)
         if folder is None:
-            self.state = {**self.state, "status": "no-addon"}
+            self.state = {"plans": 0, "writtenAt": None, "status": "no-addon"}
             return self.state
         if not addon_reads_plans(folder):
-            self.state = {**self.state, "status": "addon-update"}
+            self.state = {"plans": 0, "writtenAt": None, "status": "addon-update"}
             return self.state
         try:
             plans = plans_from_profiles(self.profiles())
             changed = write(folder, render(plans))
         except (OSError, ValueError):
-            self.state = {**self.state, "status": "error"}
+            self.state = {"plans": 0, "writtenAt": None, "status": "error"}
             return self.state
-        self.state = {"status": "ready", "plans": len({(p[1], p[2], p[4]) for p in plans}),
+        self.state = {"status": "ready", "plans": len(plans),
+                      "receipts": [[key, cls, talents, saved] for key, cls, talents, _, saved in plans],
                       "writtenAt": now if changed else self.state.get("writtenAt")}
         return self.state
 
