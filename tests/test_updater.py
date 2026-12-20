@@ -149,16 +149,32 @@ class UpdaterTest(unittest.TestCase):
                 self.assertEqual(updater.addon_version(addons / "ForeverCommandCenter"), "0.7.0")
             toc.write_text(original)
 
+    def test_interruption_between_live_swaps_is_retried(self):
+        app, addons = self.live_pair()
+        rename = Path.rename
+
+        def interrupt(source, target):
+            if source == addons / "ForeverCommandCenter":
+                raise KeyboardInterrupt
+            return rename(source, target)
+
+        with mock.patch.object(Path, "rename", interrupt), self.assertRaises(KeyboardInterrupt):
+            updater.install_addons(app, self.wow, self.home, lambda: True)
+        self.assertEqual((addons / "FCCResearchPack" / "Core.lua").read_text(), "9.1.0")
+        self.assertFalse(updater.addons_current(addons, "9.1.0"))
+        self.assertEqual(updater.install_addons(app, self.wow, self.home, lambda: True), "installed")
+        self.assertTrue(updater.addons_current(addons, "9.1.0"))
+
     def test_live_upgrade_rolls_back_both_on_second_swap_failure(self):
         app, addons = self.live_pair()
         rename = Path.rename
 
-        def fail_pack(source, target):
-            if source.name == "FCCResearchPack" and source.parent.name.startswith(".fcc-stage-"):
+        def fail_main(source, target):
+            if source.name == "ForeverCommandCenter" and source.parent.name.startswith(".fcc-stage-"):
                 raise PermissionError("locked")
             return rename(source, target)
 
-        with mock.patch.object(Path, "rename", fail_pack), self.assertRaises(PermissionError):
+        with mock.patch.object(Path, "rename", fail_main), self.assertRaises(PermissionError):
             updater.install_addons(app, self.wow, self.home, lambda: True)
         for name in updater.ADDONS:
             self.assertEqual((addons / name / "Core.lua").read_text(), "0.7.0")

@@ -31,7 +31,8 @@ from pathlib import Path, PurePosixPath
 REPO = "naatti21/forever-command-center"
 LATEST = f"https://api.github.com/repos/{REPO}/releases/latest"
 DOWNLOAD = f"https://github.com/{REPO}/releases/download/"
-ADDONS = ("ForeverCommandCenter", "FCCResearchPack")
+# The main TOC is the completion marker, so install it last.
+ADDONS = ("FCCResearchPack", "ForeverCommandCenter")
 VERSION_RE = re.compile(r"(\d{1,4})\.(\d{1,4})\.(\d{1,4})")
 MAX_ARCHIVE = 200 * 1024 * 1024
 ROOT = Path(__file__).resolve().parents[1]
