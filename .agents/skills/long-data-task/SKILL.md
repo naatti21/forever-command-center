@@ -5,7 +5,7 @@ description: Run a long, delegated data task for FCC (for example all-class tale
 
 # Long data task
 
-Use this for work Claude or Teemu hands over that takes hours: collecting or verifying game data for every class, dungeon or item.
+Use this for work Codi or Teemu assigns that takes hours: collecting or verifying game data for every class, dungeon or item.
 
 1. Write the plan and a checklist to `docs/tasks/<task>/PROGRESS.md` first, and update it as you go so the task can be resumed after an interruption.
 2. Every value needs a source (URL or in-game observation) and a date. Mark each one as `Confirmed` (seen in WoW Forever), `Classic reference` (from Classic/Era data, not yet seen in Forever) or `Unknown`. Never invent or extrapolate a value without saying so; AGENTS.md treats unverified data presented as certain as P1.
