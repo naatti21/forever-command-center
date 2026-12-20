@@ -566,3 +566,10 @@ button:disabled{opacity:.55;cursor:default}
 .patch-evidence{border:0;padding:0;background:none;margin-top:.3rem}
 @media(max-width:850px){.settings-grid{grid-template-columns:minmax(0,1fr)}.patch-list li{flex-direction:column;gap:.25rem}.patch-list li .chip{min-width:0}}
 .chip.status-blocked{color:#ff8a7a;border-color:rgba(255,138,122,.45)}
+#drive-backup { margin:.6rem 0; overflow-wrap:anywhere; }
+#drive-backup summary { cursor:pointer; color:var(--gold); }
+#drive-backup button,#drive-backup select { max-width:100%;margin:.45rem 0; }
+#drive-backup label { display:flex; gap:.6rem; align-items:center; font-size:.88rem; }
+#drive-backup input { width:auto; }
+#drive-backup select { width:100%; min-width:0; }
+#drive-backup .settings-block { min-width:0; }

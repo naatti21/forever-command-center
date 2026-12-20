@@ -367,6 +367,7 @@ async function refresh() {
     document.querySelector("#metadata").textContent=(anywhere.appVersion()?"FCC "+anywhere.appVersion()+" · ":"")+packLabel()+" · Bridge "+status.status+(status.loadedAt?" · "+new Date(status.loadedAt).toLocaleString("en"):"");
     const bridgeChanged=status.status!==previousBridgeStatus;
     previousBridgeStatus=status.status;
+    driveBackup.refresh();
     if(changed||(bridgeChanged&&["", "#command","#session","#legacy"].includes(location.hash))) await render();
 }
 async function init() {
@@ -384,6 +385,9 @@ async function init() {
     startUnified();
     renderSyncControls();
     await anywhere.load();
+    document.addEventListener("visibilitychange",()=>{
+        if (document.visibilityState==="visible") driveBackup.refresh();
+    });
     await refresh();
     await anywhere.sync();
     await refresh();

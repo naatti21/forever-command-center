@@ -37,6 +37,7 @@ _ASSETS = {
     "/talent-page.js": ("talent-page.js", "text/javascript; charset=utf-8"),
     "/talent-trees.json": ("talent-trees.json", "application/json; charset=utf-8"),
     "/connected": ("connected.html", "text/html; charset=utf-8"),
+    "/drive.js": ("drive.js", "text/javascript; charset=utf-8"),
     "/connected.js": ("connected.js", "text/javascript; charset=utf-8"),
     "/connected.css": ("connected.css", "text/css; charset=utf-8"),
     "/legacy-planner": ("legacy-planner.html", "text/html; charset=utf-8"),
@@ -168,6 +169,8 @@ class _RequestHandler(BaseHTTPRequestHandler):
                 raise ValueError
             payload=db.sync(after,generation)
             payload["bridge"]=self.server.store.payload(include_snapshot=False)
+            from .drive_upload import status as drive_status
+            payload["drive"] = drive_status()
             payload["appVersion"]=__version__
             plans=getattr(self.server,"game_plans",None)
             if plans is not None:
@@ -306,8 +309,12 @@ class _RequestHandler(BaseHTTPRequestHandler):
         self.send_header("Cross-Origin-Resource-Policy", "same-origin")
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Referrer-Policy", "no-referrer")
+        # Only the HTTPS phone shell reads its private appData file directly.
+        drive = " https://www.googleapis.com/drive/v3/files/" if (
+            self.path in ("/", "/connected") and (self._request_origin() or "").startswith("https://")
+        ) else ""
         self.send_header("Content-Security-Policy", (
-            "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; "
+            "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'" + drive + "; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; "
             "frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
         ))
         super().end_headers()

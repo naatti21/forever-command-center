@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-fcc-version="0.19.1">
+<html lang="en" data-fcc-version="0.20.0">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,7 @@
   <link rel="apple-touch-icon" href="/fcc-192.png">
   <title>Forever Command Center</title>
   <link rel="stylesheet" href="/connected.css">
+  <script defer src="/drive.js"></script>
   <script defer src="/connected.js"></script>
   <script defer src="/briefing-model.js"></script>
   <script defer src="/legacy-model.js"></script>
@@ -39,6 +40,7 @@
       <div class="controls"><label>Character<select id="character"></select></label>
       <label id="role-control">Research role<select id="role"><option value="cat">Cat</option><option value="bear">Bear</option></select></label></div>
     </div>
+    <section id="drive-backup" hidden aria-label="Drive backup"></section>
     <div id="view" tabindex="-1"></div>
   </main>
 </div>

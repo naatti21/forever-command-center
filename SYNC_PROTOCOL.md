@@ -36,3 +36,7 @@ rejected save never stages replacement weights as an offline draft.
 The optional FCCSIM1 weight fields are `c`, `spec`, `level` and `owner` (the
 UTF-8 character key in hex). Old talent plans remain readable. Unscoped weights
 remain dormant. Copy an approved result again to enable gear points.
+
+## Optional Drive preview
+
+The sync response exposes only backup state, UTC upload seconds, channel, public web client ID and file ID. No credential crosses the bridge. The phone pins that file in the same Google Cloud project's appDataFolder. It rejects a different channel, an older Drive revision and regressions in per-character observation times. Drive data is isolated from shared profiles and the observations database. See [Drive setup](DRIVE_SETUP.md).

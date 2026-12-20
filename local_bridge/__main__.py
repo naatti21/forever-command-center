@@ -146,6 +146,8 @@ def main(argv=None):
     watcher = threading.Thread(target=_watch, args=(store, args.poll_interval, stop, plans), daemon=True)
     updates = threading.Thread(target=_auto_update, args=(stop, args.wow_root), daemon=True)
     with server:
+        from .drive_upload import run as drive_run
+        threading.Thread(target=drive_run, args=(stop, store), daemon=True).start()
         watcher.start()
         updates.start()
         print(f"FCC Local Data Bridge at http://127.0.0.1:{server.server_port}", flush=True)

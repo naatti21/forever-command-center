@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.20.0 Optional Drive backup (preview)
+
+- After setup, the PC sends a compact character and gear snapshot to private Google Drive app storage. Open the read-only backup on the phone even after the PC shuts down. The last successful download stays available offline. No Google connection is made by default.
+
 ## 0.19.1 Talent plan delivery
 
 - Talents now waits for the PC to confirm that it wrote your character’s exact build before suggesting Sync. A previous plan’s gold highlight is no longer shown as confirmation of a new save.

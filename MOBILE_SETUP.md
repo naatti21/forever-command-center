@@ -38,3 +38,7 @@ Extract the package and double-click INSTALL-FCC.cmd. It copies FCC to a per-use
 The optional phone step asks before installing Tailscale and enabling private HTTPS. Authorize the PC in your browser when prompted. On the phone, install Tailscale, authorize it under the same account, and open the HTTPS address printed by setup. Existing Serve or Funnel settings are left intact. If an old FCC process holds port 8765, shut it down from its own window before retrying. The launcher retains your chosen private hostname and authorized login locally. FCC desktop startup at Windows login remains optional.
 
 For browser data migration, open the same FCC origin used with v0.3 and follow the existing migration steps above. The installer does not read or erase browser-local data.
+
+## Optional backup when the PC is off
+
+See [Drive setup](DRIVE_SETUP.md) for the read-only preview. The ordinary local and Tailscale routes do not need a Google account.

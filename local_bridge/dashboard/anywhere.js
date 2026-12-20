@@ -172,6 +172,15 @@ const anywhere = (() => {
             s.cursor=reply.cursor;s.generation=reply.generation;
             if(typeof reply.appVersion==="string"&&/^\d+\.\d+\.\d+$/.test(reply.appVersion)) s.appVersion=reply.appVersion;
             // Whether the PC hands saved talent plans to the addon (AppPlans.lua).
+            const drive=reply.drive;
+            if (drive?.state==="disabled") s.drive=null;
+            else if (drive && /^[0-9a-f]{32}$/.test(drive.channel) &&
+                /^[\w-]+\.apps\.googleusercontent\.com$/.test(drive.webClientId)) {
+                const prior=s.drive?.channel===drive.channel ? s.drive : null;
+                s.drive={channel:drive.channel,webClientId:drive.webClientId,state:drive.state,
+                    uploadedAt:drive.uploadedAt || prior?.uploadedAt,
+                    fileId:typeof drive.fileId==="string" && /^[\w-]+$/.test(drive.fileId) ? drive.fileId : prior?.fileId};
+            }
             const plans=reply.gamePlans;
             s.gamePlans=plans&&["ready","waiting","no-addon","addon-update","error"].includes(plans.status)
                 ?{status:plans.status,
@@ -276,7 +285,7 @@ const anywhere = (() => {
         archivedSessions:()=>data.retiredSessions,
         lastSync:()=>data.lastSync, snapshot:()=>data.snapshot && {...data.snapshot,...(online?{}:{status:"offline"})},
         load:()=>update(()=>{}), online:()=>online, displayStatus, appVersion:()=>data.appVersion??null,
-        gamePlans:()=>data.gamePlans??null};
+        drive:()=>data.drive, gamePlans:()=>data.gamePlans??null};
 })();
 
 // The PC serves sw.js with no-store, so asking the worker to update after each sync picks up a new
