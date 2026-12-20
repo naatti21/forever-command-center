@@ -16,7 +16,7 @@ const driveBackup = (() => {
             localStorage.removeItem(requestKey);
             const seconds = Number(incoming.get("expires_in"));
             if (req && incoming.get("state") === req.state && req.until > Date.now() &&
-                incoming.get("access_token") && incoming.get("scope")?.split(" ").includes(scope) &&
+                incoming.get("access_token") && incoming.get("scope")===scope &&
                 seconds > 0 && seconds <= 86400) {
                 grant = {channel:req.channel, token:incoming.get("access_token"), until:Date.now()+seconds*1000-30000};
             } else denied = true;

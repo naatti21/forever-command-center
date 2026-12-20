@@ -23,7 +23,7 @@ class DriveAuthTest(unittest.TestCase):
             source.write_text(json.dumps({"installed": self.client}), encoding="utf-8")
             with patch.object(auth, "_path", return_value=path), patch.object(auth, "_dpapi", side_effect=lambda b, _: b[::-1]), patch.object(auth, "_authorize", return_value="sample-refresh"):
                 self.assertIsNone(auth.load_config())
-                auth._connect(path, source, self.web)
+                auth._connect(path, source, self.web, path.parent / "saved.lua")
                 cfg = auth.load_config()
                 self.assertEqual(cfg["webClientId"], self.web)
                 self.assertRegex(cfg["channel"], "^[0-9a-f]{32}$")

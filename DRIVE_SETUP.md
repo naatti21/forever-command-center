@@ -18,7 +18,10 @@ is read-only. It never replaces profiles, writes to WoW or selects simulation we
    stop. Never make FCC public or use a public redirect service.
 3. From the FCC application folder on Windows, run
    `python -m local_bridge.drive_auth connect "PATH-TO-DESKTOP-CLIENT.json" WEB-CLIENT-ID.apps.googleusercontent.com`.
-   Use the full actual client ID. Approve access in your own browser. Do not send anyone
+   The command discovers the sole WoW account file. If needed append
+   `--wow-root "YOUR-WOW-FOLDER"` or `--saved-variables "YOUR-ACCOUNT-FILE"`.
+   The Windows grant is pinned to this exact source. Other accounts cannot upload
+   through the pairing. Use the full actual client ID. Approve access in your own browser. Do not send anyone
    the JSON, codes, URLs with tokens, or credential file. Connecting enables real uploads.
 4. Start FCC with the usual WoW account. After **Drive backup · Uploaded** appears,
    open the phone PWA once with Tailscale and the PC online. Use the same HTTPS address

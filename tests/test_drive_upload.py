@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 import unittest
 from unittest.mock import Mock, patch
 
@@ -6,7 +7,7 @@ import local_bridge
 from local_bridge import drive_upload as upload
 
 
-CONFIG = dict(channel="a" * 32, webClientId="public", private="SECRET")
+CONFIG = dict(source="approved.lua", channel="a" * 32, webClientId="public", private="SECRET")
 META = dict(id="file_1", modifiedTime="2026-01-01T00:00:00.000Z")
 ROW = dict(id="name:1:AB", name="A B", classFile="MAGE", level=30, capturedAt=100,
            equipment=[dict(slot=1, itemID=99, link="SECRET")], goldCopper=123, bags="SECRET")
@@ -56,8 +57,17 @@ class DriveUploadTest(unittest.TestCase):
             upload._sync(CONFIG, self.view)
         self.assertTrue(all(c.args[1] == "GET" for c in self.request.call_args_list))
 
+    def test_other_account_or_fixture_never_uploads(self):
+        stop, store = Mock(), Mock(path=Path("fixture.lua"))
+        stop.is_set.side_effect = [False, True]
+        upload.run(stop, store)
+        self.assertEqual(upload.status()["state"], "disabled")
+        store.payload.assert_not_called()
+        self.auth.access_token.assert_not_called()
+        self.request.assert_not_called()
+
     def test_worker(self):
-        store = Mock()
+        store = Mock(path=Path(CONFIG["source"]))
         stop = Mock()
         tick = 0
         statuses = []

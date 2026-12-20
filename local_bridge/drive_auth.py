@@ -50,7 +50,7 @@ def load_config():
             cfg = json.loads(_dpapi(path.read_bytes(), False))
             if (isinstance(cfg, dict) and re.fullmatch("[0-9a-f]{32}", cfg["channel"])
                     and re.fullmatch(_CLIENT, cfg["webClientId"]) and re.fullmatch(_CLIENT, cfg["client_id"])
-                    and all(isinstance(cfg[k], str) and cfg[k] for k in ("client_secret", "refresh_token"))):
+                    and all(isinstance(cfg[k], str) and cfg[k] for k in ("client_secret", "refresh_token", "source"))):
                 return cfg
         except (OSError, KeyError, TypeError, ValueError):
             pass
@@ -127,12 +127,12 @@ def _authorize(client):
     return refresh
 
 
-def _connect(path, client_file, web_id):
+def _connect(path, client_file, web_id, source):
     client = json.loads(client_file.read_text(encoding="utf-8"))["installed"]
     if not (re.fullmatch(_CLIENT, client["client_id"]) and re.fullmatch(_CLIENT, web_id)
             and client["client_id"] != web_id and isinstance(client["client_secret"], str) and client["client_secret"]):
         raise ValueError("Invalid OAuth clients.")
-    config = dict(client_id=client["client_id"], client_secret=client["client_secret"],
+    config = dict(source=str(source), client_id=client["client_id"], client_secret=client["client_secret"],
                   channel=secrets.token_hex(16), webClientId=web_id, refresh_token=_authorize(client))
     encrypted = _dpapi(json.dumps(config).encode(), True)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -152,6 +152,9 @@ def main():
     connect = commands.add_parser("connect")
     connect.add_argument("desktop_client_json", type=Path)
     connect.add_argument("web_client_id")
+    source = connect.add_mutually_exclusive_group()
+    source.add_argument("--saved-variables", type=Path)
+    source.add_argument("--wow-root", type=Path)
     commands.add_parser("disconnect")
     args = parser.parse_args()
     path = _path()
@@ -162,7 +165,11 @@ def main():
             path.unlink(missing_ok=True)
             print("Local credentials removed. Revoke access separately in your Google account.")
         else:
-            _connect(path, args.desktop_client_json, args.web_client_id)
+            from .discovery import discover_saved_variables
+            source = discover_saved_variables(explicit_path=args.saved_variables, wow_root=args.wow_root)
+            if not source.is_file():
+                parser.exit(1, "Save a character in WoW before connecting Drive.\n")
+            _connect(path, args.desktop_client_json, args.web_client_id, source)
             print("Google Drive connected.")
     except Exception:
         parser.exit(1, "Drive setup failed. Check the client settings, consent and Windows user storage.\n")

@@ -1,6 +1,7 @@
 """Opt-in, single-writer Drive backup of the phone's character view."""
 import http.client
 import json
+from pathlib import Path
 import re
 import secrets
 import threading
@@ -121,6 +122,10 @@ def run(stop, store):
     while not stop.is_set():
         try:
             current = drive_auth.load_config()
+            # Bind consent to one canonical SavedVariables path. Test bridges and
+            # other accounts must not reuse the current Windows user's grant.
+            if current and Path(current["source"]) != store.path:
+                current = None
             now = time.monotonic()
             if current != config:
                 config, last, pending, uploaded, file_id = current, None, None, None, None

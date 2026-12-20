@@ -43,7 +43,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
                 assert.equal(url.searchParams.get("redirect_uri"),home+"/connected");
                 if(auth>1)assert.equal(url.searchParams.get("prompt"),"none");
                 const state=url.searchParams.get("state");
-                const hash=new URLSearchParams(mode==="decline"?{error:"access_denied",state}:{access_token:"synthetic",expires_in:"3600",scope,state});
+                const hash=new URLSearchParams(mode==="decline"?{error:"access_denied",state}:{access_token:"synthetic",expires_in:"3600",scope:mode==="broad"?scope+" extra":scope,state});
                 return route.fulfill({contentType:"text/html",body:'<script>location.replace('+JSON.stringify(home+"/connected#"+hash)+')</script>'});
             }
             if(url.origin==="https://www.googleapis.com" && url.pathname.startsWith("/drive/v3/files/")){
@@ -89,6 +89,11 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
         assert.equal(auth,3);
         await box.getByText("Level 36",{exact:false}).waitFor();
         const previous=reads;
+        mode="broad";
+        await page.reload();
+        await box.getByText("Drive access expired",{exact:false}).waitFor();
+        assert.equal(auth,4);
+        assert.equal(reads,previous);
         await page.goto(home+"/connected#access_token=synthetic&state=wrong&expires_in=3600&scope="+scope);
         await page.reload();
         await box.getByText("Level 36",{exact:false}).waitFor();
