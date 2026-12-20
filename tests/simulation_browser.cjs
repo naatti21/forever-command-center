@@ -67,6 +67,15 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
                 !!simPlanReason(job,{...row,id:"realm:4:Elsename:5:FeralDruid"}),
                 !!simPlanReason(job,{...row,classFile:"MAGE"})];
         }),[true,true,true]);
+        // The optimizer shown after a search has a separate manual packet with thresholds.
+        const optimizer = await page.evaluate(()=>{
+            const host=document.createElement("div");
+            const build={talents:"050021-53200032123012125001-055",thresholds:{"Bite energy target":35}};
+            simAddonBlock(host,{trees:[]},{contextLabel:"Cat",classFile:"DRUID",gearSource:"reference"},build);
+            return [host.querySelector("summary").textContent, host.querySelector("textarea").value];
+        });
+        assert.match(optimizer[0],/rotation thresholds/);
+        assert.match(optimizer[1],/;th=Bite energy target=35/);
         const originalWeights=await page.evaluate(()=>profile().statWeights);
         await savePlan.click();
         await page.waitForURL("**#talents/DRUID");
@@ -74,6 +83,14 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         assert.deepEqual(await page.evaluate(()=>profile().statWeights),originalWeights);
         await page.evaluate(()=>{location.hash="#simulation";});
         await savePlan.waitFor();
+        const beforeCancel=await page.evaluate(()=>profile().talentPlans.DRUID);
+        const cancel=page.waitForEvent("dialog").then(async dialog=>{
+            assert.match(dialog.message(),/Replace the saved talent plan for Feral Druid/);
+            await dialog.dismiss();
+        });
+        await page.locator("article:has(h3:text-is('Latest result')) .sim-table tbody tr").nth(1).getByText("Save plan").click();
+        await cancel;
+        assert.deepEqual(await page.evaluate(()=>profile().talentPlans.DRUID),beforeCancel);
         // Stat weights on the observed gear, with a Pawn scale.
         await page.getByLabel("Goal").selectOption("weights");
         await page.getByLabel("Accuracy").selectOption("5000");

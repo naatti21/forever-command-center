@@ -226,7 +226,7 @@ async function until(check,label) {
         await js("Array.from(document.querySelectorAll('.tt-cell')).find(e=>e.textContent.includes('Furor')).click();true");
         await until(async()=>(await readFile(join(addonDir,"AppPlans.lua"),"utf8").catch(()=>"")).includes('{k="name:3:AltDruid", c="DRUID", t="-51-", l="Edited plan", s='),"The saved plan did not reach AppPlans.lua");
         await js("anywhere.sync().then(()=>{location.hash='#session';return true})");await view("Character Briefing");
-        await js("location.hash='#talents';true");await view("Plan saved. In WoW press Sync in the FCC window");
+        await js("location.hash='#talents';true");await view("Plan saved. Allow 5–10 seconds for the PC to write the plan. In WoW press Sync in the FCC window");
         assert(await js("!document.querySelector('.tt-manual').open"),"Copy by hand stays closed when the PC delivers the plan");
         // A draft kept only on this device (made before the first sync) is not claimed as sent.
         await js(`(()=>{const k=identity(current());ui.talentPlans={DRUID:state.profiles[k].talentPlans.DRUID};delete state.profiles[k].talentPlans.DRUID;location.hash='#session';return true})()`);await view("Character Briefing");
@@ -234,7 +234,7 @@ async function until(check,label) {
         await js("Array.from(document.querySelectorAll('.tt-send button')).find(b=>b.textContent.startsWith('Save for')).click();true");
         await until(()=>js("anywhere.sync().then(()=>{location.hash='#talents/DRUID';return !anywhere.pending().length})"),"The draft was not saved to the profile");
         await js("location.hash='#session';true");await view("Character Briefing");
-        await js("location.hash='#talents';true");await view("Plan saved. In WoW press Sync in the FCC window");
+        await js("location.hash='#talents';true");await view("Plan saved. Allow 5–10 seconds for the PC to write the plan. In WoW press Sync in the FCC window");
         // Offline, a saved plan has not reached the PC: the page must not claim it was sent.
         await js("window.realOnline=anywhere.online;anywhere.online=()=>false;location.hash='#session';true");await view("Character Briefing");
         await js("location.hash='#talents';true");await view("Saved on this device. It goes to the game when this device reaches the PC again");
