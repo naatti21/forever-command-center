@@ -329,7 +329,7 @@ async function talentPage(target) {
             const seen = row.talentWindow;
             const inUse = seen && Number.isInteger(seen.planAt) && seen.planAt >= (profilePlan.savedAt ?? 0) && seen.plan === profilePlan.talents;
             element(send, "p", inUse ? `In use in game: ${row.name} has this plan.`
-                : `Sent to the game. In game press Sync in the FCC window (or log in again) and ${row.name} uses this plan.`, inUse ? "callout ok" : "callout");
+                : `Plan saved. In WoW press Sync in the FCC window or type /reload out of combat. Check the plan on ${row.name}.`, inUse ? "callout ok" : "callout");
         } else if (plans?.status === "addon-update") {
             element(send, "p", "The addon in WoW is older than the app and cannot take plans yet. Close WoW completely: the update installs, and the plan goes to the game at the next login. Until then, copy it by hand below.", "callout warn");
         } else if (plans?.status === "no-addon") {

@@ -75,7 +75,7 @@ class GamePlanTests(unittest.TestCase):
             # An older addon (WoW was open during the update) does not load AppPlans.lua: not ready.
             self.assertEqual(plans.refresh(15)["status"], "addon-update")
             self.assertFalse((addon / "AppPlans.lua").exists())
-            (addon / "ForeverCommandCenter.toc").write_text("## Title: FCC\nAppPlans.lua\nTalentPlan.lua\n")
+            (addon / "ForeverCommandCenter.toc").write_text("## Title: FCC\n## Version: 0.19.0\nAppPlans.lua\nTalentPlan.lua\n")
             db = plans.database
             with db.transaction(write=True) as conn:
                 db.put(conn, "profile", KEY, profile(DRUID={"talents": "-5520", "label": "Bear", "savedAt": 1797000000}))
@@ -83,6 +83,7 @@ class GamePlanTests(unittest.TestCase):
             self.assertEqual(state, {"status": "ready", "plans": 1, "writtenAt": 20})
             text = (addon / "AppPlans.lua").read_text(encoding="ascii")
             self.assertIn('{k="realm:5:Realmname:4:AnnaBear", c="DRUID", t="-5520", l="Bear", s=1797000000},', text)
+            self.assertEqual(plans.status()["installedVersion"], "0.19.0")
             self.assertEqual(plans.refresh(30)["writtenAt"], 20)  # unchanged file is not rewritten
             self.assertNotIn(tmp, json.dumps(plans.status()))
 

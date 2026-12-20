@@ -49,10 +49,31 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         await page.getByText("Earlier results (1)").waitFor();
         await page.locator("article:has(h3:text-is('Latest result'))").getByText("Show the talents of each build").click();
         await page.locator(".sim-talent.on").first().waitFor();
-        const packet=await page.locator("article:has(h3:text-is('Latest result')) .sim-addon textarea").inputValue();
-        assert(await page.locator("article:has(h3:text-is('Latest result')) .sim-addon button.primary").isVisible());
+        const handoff=page.locator("article:has(h3:text-is('Latest result')) .sim-addon");
+        const savePlan=handoff.locator("button.primary");
+        assert(await savePlan.isVisible());
+        assert.equal(await savePlan.innerText(),"Save plan for Feral Druid");
+        const manual=handoff.locator("details").filter({has:page.locator("textarea")});
+        await manual.locator("summary").click();
+        assert(await manual.locator("textarea").isVisible());
+        const packet=await manual.locator("textarea").inputValue();
         assert.match(packet,/^FCCSIM1;ctx=.*;t=050021-53200032123012125001-055;r=.*\b16934:5:Ferocity,/);
         assert.match(packet,/;e=v0\.0\.0;d=\d{4}-\d\d-\d\d$/);
+        // A leveling character can follow a level-60 plan, but observed gear belongs to its owner.
+        assert.deepEqual(await page.evaluate(()=>{
+            const row=current();
+            const job={modelLevel:60,specId:"cat",classFile:"DRUID",gearSource:"observed",observedLevel:60,characterId:row.id};
+            return [!simPlanReason(job,{...row,level:35}),
+                !!simPlanReason(job,{...row,id:"realm:4:Elsename:5:FeralDruid"}),
+                !!simPlanReason(job,{...row,classFile:"MAGE"})];
+        }),[true,true,true]);
+        const originalWeights=await page.evaluate(()=>profile().statWeights);
+        await savePlan.click();
+        await page.waitForURL("**#talents/DRUID");
+        assert.equal(await page.evaluate(()=>profile().talentPlans?.DRUID?.talents),"050021-53200032123012125001-055");
+        assert.deepEqual(await page.evaluate(()=>profile().statWeights),originalWeights);
+        await page.evaluate(()=>{location.hash="#simulation";});
+        await savePlan.waitFor();
         // Stat weights on the observed gear, with a Pawn scale.
         await page.getByLabel("Goal").selectOption("weights");
         await page.getByLabel("Accuracy").selectOption("5000");

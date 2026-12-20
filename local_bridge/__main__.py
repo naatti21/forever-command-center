@@ -32,11 +32,12 @@ def _watch(store, interval, stop, plans=None, plan_interval=5.0):
 
 
 def _addon_waiting(updater, wow_root):
-    """True when the addon is older than this app and WoW is closed, so the launcher can finish it now."""
+    """Retry with the new updater even if the previous launcher deferred while WoW was running."""
     if not wow_root:
         return False
-    addon = Path(wow_root) / "Interface" / "AddOns" / "ForeverCommandCenter"
-    return addon.is_dir() and updater.addon_version(addon) != updater.own_version() and not updater.wow_running()
+    addons = Path(wow_root) / "Interface" / "AddOns"
+    return (addons.is_dir() and not updater.addons_current(addons, updater.own_version())
+            and (not updater.wow_running() or updater.live_compatible(updater.ROOT, addons)))
 
 
 def _auto_update(stop, wow_root=None, first=120, interval=3 * 3600, tick=600):
@@ -65,7 +66,7 @@ def _auto_update(stop, wow_root=None, first=120, interval=3 * 3600, tick=600):
             except (OSError, ValueError):
                 pass
         if reason is None and _addon_waiting(updater, wow_root):
-            reason = "WoW is closed and the addon is older than the app"
+            reason = "The addon update can now be installed"
         if reason:
             flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
             subprocess.Popen([sys.executable, launcher, "update", "--no-browser"], stdin=subprocess.DEVNULL,

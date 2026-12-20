@@ -28,6 +28,8 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 
 ## Done (main)
 
+Unreleased: Simulation saves a character plan via the existing AppPlans.lua channel. Thresholds and approved level 60 weights use separate manual packets. The dashboard reads the installed TOC version, which does not prove that the client has reloaded. Compatible upgrades stage both folders before swapping. The previous updater may defer the first upgrade until the new bridge retries.
+
 0.18.0: Legacy.lua merges same-ruleset challenge observations for display only. Do not share character perk allocations or points. Briefing groups dungeon suggestions across eligible characters in game and on the dashboard.
 
 0.18.0: ResearchUI.lua explains the active scale on item selection and refreshes the exact worn slot on snapshot changes. Only one personal scale is stored. Cat and Bear research notes are not a second personal simulation.

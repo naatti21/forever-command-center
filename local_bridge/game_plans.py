@@ -11,6 +11,7 @@ import os
 import re
 from pathlib import Path
 
+from .updater import addon_version
 from .anywhere_db import TALENT_CLASSES, TALENT_STRING
 
 FILE_NAME = "AppPlans.lua"
@@ -150,4 +151,9 @@ class GamePlans:
         return self.state
 
     def status(self):
-        return dict(self.state)
+        result = dict(self.state)
+        folder = addon_folder(self.saved_variables)
+        version = addon_version(folder) if folder else None
+        if version and re.fullmatch(r"[0-9]{1,6}\.[0-9]{1,6}\.[0-9]{1,6}", version):
+            result["installedVersion"] = version
+        return result
