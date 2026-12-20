@@ -10,8 +10,8 @@ Layout under the FCC home (%LOCALAPPDATA%\\FCC on Windows):
     Backups/addons-<stamp>/    addon folders replaced by an update
 
 Only the repository's own releases are fetched, over HTTPS, and each archive is checked against the
-release's SHA256SUMS.txt before it is unpacked. Addons are replaced only while WoW is closed; otherwise the
-addon update waits for the next run. Everything here is stdlib so the launcher can call it from any version.
+release's SHA256SUMS.txt before it is unpacked. While WoW runs, only existing addons with unchanged
+load manifests can be updated for the next UI reload. Everything here is stdlib so the launcher can call it from any version.
 """
 
 import argparse
@@ -22,6 +22,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 import zipfile
@@ -30,7 +31,8 @@ from pathlib import Path, PurePosixPath
 REPO = "naatti21/forever-command-center"
 LATEST = f"https://api.github.com/repos/{REPO}/releases/latest"
 DOWNLOAD = f"https://github.com/{REPO}/releases/download/"
-ADDONS = ("ForeverCommandCenter", "FCCResearchPack")
+# The main TOC is the completion marker, so install it last.
+ADDONS = ("FCCResearchPack", "ForeverCommandCenter")
 VERSION_RE = re.compile(r"(\d{1,4})\.(\d{1,4})\.(\d{1,4})")
 MAX_ARCHIVE = 200 * 1024 * 1024
 ROOT = Path(__file__).resolve().parents[1]
@@ -162,37 +164,81 @@ def addon_version(folder):
         return None
 
 
+def live_compatible(app, addons):
+    """ReloadUI can reload scripts, but the client discovers addons and their TOCs at startup."""
+    for name in ADDONS:
+        old, new = addons / name, app / "addon" / name
+        try:
+            def manifest(folder):
+                lines = (folder / (name + ".toc")).read_text(encoding="utf-8-sig").splitlines()
+                return [line for line in lines if not line.startswith("## Version:")]
+
+            lines = manifest(new)
+            if manifest(old) != lines:
+                return False
+            files = [line.strip() for line in lines if line.strip() and not line.lstrip().startswith("#")]
+            if not files or not all((folder / f).is_file() for folder in (old, new) for f in files):
+                return False
+        except (OSError, UnicodeError):
+            return False
+    return True
+
+
+def addons_current(addons, want):
+    return (addon_version(addons / "ForeverCommandCenter") == want
+            and (addons / "FCCResearchPack" / "FCCResearchPack.toc").is_file())
+
+
 def install_addons(app, wow_root, home, running=wow_running):
-    """Replace the FCC addon folders with the app's copy. Returns "current", "installed" or "waiting-for-wow"."""
+    """Stage both addons before touching the installed pair. Sync reloads the new scripts."""
     addons = Path(wow_root) / "Interface" / "AddOns"
     if not addons.is_dir():
         raise ValueError("Interface/AddOns was not found in the WoW folder")
     want = (app / "VERSION").read_text(encoding="utf-8").strip()
-    if addon_version(addons / "ForeverCommandCenter") == want:
+    if addons_current(addons, want):
         return "current"
-    if running():
+    if running() and not live_compatible(app, addons):
         return "waiting-for-wow"
-    backup = home / "Backups" / time.strftime("addons-%Y%m%d-%H%M%S")
-    backup.mkdir(parents=True, exist_ok=True)
-    moved, copied = [], []
-    try:
+    with tempfile.TemporaryDirectory(dir=addons, prefix=".fcc-stage-") as directory:
+        stage = Path(directory)
         for name in ADDONS:
-            if (addons / name).exists():
-                shutil.move(str(addons / name), str(backup / name))
-                moved.append(name)
-        if running():
-            raise RuntimeError("WoW opened during the addon update")
-        for name in ADDONS:
-            copied.append(name)
-            shutil.copytree(app / "addon" / name, addons / name)
-    except Exception:
-        # Put back exactly what was moved; folders this run never touched stay as they are.
-        for name in copied:
-            shutil.rmtree(addons / name, ignore_errors=True)
-        for name in moved:
-            if not (addons / name).exists():
-                shutil.move(str(backup / name), str(addons / name))
-        raise
+            shutil.copytree(app / "addon" / name, stage / name)
+        compatible = live_compatible(app, addons)
+        if not compatible and running():
+            return "waiting-for-wow"
+        backups = home / "Backups"
+        backups.mkdir(parents=True, exist_ok=True)
+        backup = Path(tempfile.mkdtemp(dir=backups, prefix=time.strftime("addons-%Y%m%d-%H%M%S-")))
+        # On a compatible upgrade keep swaps on the game volume even if FCC lives on another drive.
+        rollback = backup
+        if compatible:
+            for name in ADDONS:
+                shutil.copytree(addons / name, backup / name)
+            rollback = stage / "previous"
+            rollback.mkdir()
+        moved, installed_names = [], []
+        try:
+            for name in ADDONS:
+                if (addons / name).exists():
+                    if compatible:
+                        (addons / name).rename(rollback / name)
+                    else:
+                        shutil.move(str(addons / name), str(backup / name))
+                    moved.append(name)
+                if not compatible and running():
+                    raise RuntimeError("WoW opened during the addon update")
+                # Take the last plan written by the bridge, not the release placeholder.
+                plans = rollback / name / "AppPlans.lua"
+                if name == "ForeverCommandCenter" and plans.is_file():
+                    shutil.copy2(plans, stage / name / plans.name)
+                (stage / name).rename(addons / name)
+                installed_names.append(name)
+        except Exception:
+            for name in reversed(installed_names):
+                (addons / name).rename(stage / name)
+            for name in moved:
+                shutil.move(str(rollback / name), str(addons / name))
+            raise
     return "installed"
 
 

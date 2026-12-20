@@ -121,21 +121,39 @@ function simWeightFields(job, weights) {
         "w=" + Object.entries(weights).map(([k, v]) => k + ":" + v.toFixed(3)).join(",")];
 }
 
-// Opens the build on the Talents page as the character's plan (tree, pick order, addon text).
-function simShowInTalents(parent, talents, label, classFile = "DRUID") {
-    const b = element(parent, "button", "Show in Talents", "secondary");
-    b.type = "button";
-    b.onclick = () => {
-        if (typeof talentPlanStore === "function") talentPlanStore(classFile).set({talents, label: String(label).slice(0, 120), savedAt: Math.floor(Date.now() / 1000)});
-        location.hash = "#talents/" + classFile;
-    };
-    return b;
+function simPlanReason(job, row) {
+    if (!row?.id || !job.classFile || row.classFile !== job.classFile)
+        return "Select a character of the simulated class to save this plan.";
+    if (job.gearSource !== "reference" && job.characterId !== row.id)
+        return "Select the character whose gear was simulated or run a new simulation.";
+    return "";
 }
 
-// The one button that matters for the game: visible on every result, with the three steps beside it.
+function simSavePlan(parent, job, build, label, primary = false) {
+    const row = current();
+    const reason = simPlanReason(job, row);
+    if (reason) {
+        if (primary) element(parent, "span", reason, "fine-print");
+        return;
+    }
+    const title = "Save plan for " + row.name;
+    const b = element(parent, "button", primary ? title : "Save plan", primary ? "primary" : "secondary");
+    b.type = "button";
+    b.title = title;
+    b.onclick = () => {
+        if (current()?.id !== row.id || simPlanReason(job, current())) return;
+        const store = talentPlanStore(job.classFile);
+        const previous = store.get();
+        if (previous?.talents && previous.talents !== build.talents &&
+            !window.confirm("Replace the saved talent plan for " + row.name + "?")) return;
+        store.set({talents: build.talents, label: String(label).slice(0, 120), savedAt: Math.floor(Date.now() / 1000)});
+        location.hash = "#talents/" + job.classFile;
+    };
+}
+
 function simAddonCta(parent, packet, what) {
     const box = element(parent, "div", "", "sim-addon");
-    const b = simCopy(box, "Copy for the addon", packet);
+    const b = simCopy(box, "Copy build and weights for the addon", packet);
     b.className = "primary";
     element(box, "span", `In game, open FCC → Talents → Import a build. Paste with Ctrl+V and press Import. ${what}`, "fine-print");
     const more = element(box, "details");
@@ -146,7 +164,24 @@ function simAddonCta(parent, packet, what) {
 }
 
 function simAddonBlock(parent, status, job, best) {
-    simAddonCta(parent, simAddonPacket(simTrees(status, job.classFile), job, best), "The addon shows the build next to your learned talents (Talents tab), the start thresholds and, if you have stat weights, item points in Gear.");
+    const box = element(parent, "div", "", "sim-addon");
+    simSavePlan(box, job, best, job.contextLabel + " · best found", true);
+    if (!simPlanReason(job, current())) {
+        const target = current().level < 60 ? "Level 60 target for leveling. " : "";
+        element(box, "span", target + "Saves talents only. Check delivery in Talents, then press Sync in FCC in WoW. You spend the points yourself.", "fine-print");
+    }
+    const more = element(box, "details");
+    const thresholds = Object.keys(best.thresholds || {}).length > 0;
+    element(more, "summary", thresholds ? "Manual import · talents and rotation thresholds" : "Manual import · talents only");
+    const trees = simTrees(status, job.classFile);
+    if (trees) {
+        const packet = simAddonPacket(trees, job, best);
+        element(more, "p", "In WoW, open FCC → Talents → Import a build. Paste with Ctrl+V and press Import. Stat weights are separate.", "fine-print");
+        simCopy(more, "Copy for the addon", packet);
+        const text = element(more, "textarea");
+        text.readOnly = true; text.rows = 3; text.value = packet;
+    }
+    simCopy(more, "Copy talent string", best.talents);
 }
 
 function simEngineCard(parent, status) {
@@ -312,10 +347,9 @@ function simResultCard(parent, job, heading, status) {
     if (result.best) {
         const best = element(card, "div", "", "callout ok");
         element(best, "strong", "Best found: " + result.best.talents);
+        simAddonBlock(best, status, job, result.best);
         const list = element(best, "ul");
         for (const [name, value] of Object.entries(result.best.thresholds)) element(list, "li", `${name}: ${value}`);
-        simCopy(best, "Copy talent string", result.best.talents);
-        simShowInTalents(best, result.best.talents, job.contextLabel + " · best found", job.classFile);
         const trees = simTrees(status, job.classFile);
         if (trees && result.startingBuild) {
             const changes = simChanges(trees, result.best.talents, result.startingBuild.talents);
@@ -323,8 +357,9 @@ function simResultCard(parent, job, heading, status) {
                 : "The starting talents held up. Only the thresholds listed above changed.");
             simTalentTree(best, trees, result.best.talents, result.startingBuild.talents);
         }
-        if (trees) simAddonBlock(best, status, job, result.best);
+
     }
+    if (!result.best && result.rows?.length) simAddonBlock(card, status, job, result.rows[0]);
     const table = element(card, "table", "", "sim-table");
     const head = element(element(table, "thead"), "tr");
     for (const h of ["#", "Talents", unit, "vs best", ...(simTank(job) ? ["DTPS"] : []), ""]) element(head, "th", h);
@@ -339,12 +374,12 @@ function simResultCard(parent, job, heading, status) {
         if (simTank(job)) element(tr, "td", r.dtps == null ? "–" : simNumber.format(r.dtps));
         const tools = element(tr, "td", "", "sim-row-tools");
         simCopy(tools, "Copy", r.talents);
-        simShowInTalents(tools, r.talents, `${job.contextLabel} · #${i + 1}`, job.classFile);
+        simSavePlan(tools, job, r, `${job.contextLabel} · #${i + 1}`);
     });
     element(card, "p", "± is the 95% interval. A difference smaller than its interval is a tie.", "fine-print");
     const jobTrees = simTrees(status, job.classFile);
     if (jobTrees && result.rows?.length && !result.best) {
-        simAddonBlock(card, status, job, result.rows[0]);
+
         const box = element(card, "details");
         element(box, "summary", "Show the talents of each build");
         const base = result.rows[0].talents;

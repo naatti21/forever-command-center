@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.0 Simulation plans and addon updates
+
+- Save a simulation build directly to the named character. Confirm before replacing a different plan. A leveling character can follow the level 60 target without applying stat weights. Manual import remains available for rotation thresholds.
+- Leave WoW running for compatible addon updates. Once FCC reports the installed version, press Sync in the in-game FCC window or type /reload out of combat. Close WoW for first installs and changes to the addon file list.
+
 ## 0.18.0 Shared dungeon goals and Gear breakdowns
 
 - Briefing groups missing Legacy dungeons by objective and lists every character in range. Completing a criterion on one character clears the suggestion for others in the same ruleset.

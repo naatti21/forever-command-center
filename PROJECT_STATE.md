@@ -1,6 +1,6 @@
 # PROJECT_STATE: Forever Command Center
 
-Updated: 2026-12-19 · Version: 0.18.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+Updated: 2026-12-20 · Version: 0.19.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
 
 ## What it is
 
@@ -27,6 +27,8 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 - Early-December audits and plans live in `docs/history/` (history, not current state). Root keeps the agent rules, `CHANGELOG.md`, user guides (`README.md`, `MOBILE_SETUP.md`, `ADDON_USER_GUIDE.md`) and the living references `DATA_CONTRACT.md`, `SYNC_PROTOCOL.md`, `DATA_PROVENANCE.md`, `DESIGN_SYSTEM.md`.
 
 ## Done (main)
+
+0.19.0: Simulation saves a character plan via the existing AppPlans.lua channel. Thresholds and approved level 60 weights use separate manual packets. The dashboard reads the installed TOC version, which does not prove that the client has reloaded. Compatible upgrades stage both folders before swapping. The previous updater may defer the first upgrade until the new bridge retries.
 
 0.18.0: Legacy.lua merges same-ruleset challenge observations for display only. Do not share character perk allocations or points. Briefing groups dungeon suggestions across eligible characters in game and on the dashboard.
 

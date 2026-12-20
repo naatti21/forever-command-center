@@ -17,7 +17,7 @@ async function until(check,label) {
     // A WoW-like layout, so the bridge finds the addon folder and writes the saved talent plans there.
     const accountDir=join(scratch,"_forever_","WTF","Account","FIXTURE","SavedVariables"), addonDir=join(scratch,"_forever_","Interface","AddOns","ForeverCommandCenter");
     await mkdir(accountDir,{recursive:true});await mkdir(addonDir,{recursive:true});
-    await writeFile(join(addonDir,"ForeverCommandCenter.toc"),"## Title: FCC fixture\nAppPlans.lua\n");
+    await writeFile(join(addonDir,"ForeverCommandCenter.toc"),`## Title: FCC fixture\n## Version: ${(await readFile("VERSION","utf8")).trim()}\nAppPlans.lua\n`);
     const save=join(accountDir,"ForeverCommandCenter.lua"), initial=Math.floor(Date.now()/1000)-30;
     await cp("local_bridge",join(scratch,"local_bridge"),{recursive:true});
     await cp("VERSION",join(scratch,"VERSION"));
@@ -73,6 +73,9 @@ async function until(check,label) {
         await send("Page.enable");await send("Runtime.enable");await send("Network.enable");await mobile();
         await send("Page.navigate",{url:origin+"/connected"});
         await view("Character Briefing");await view("Shadowfang Keep");
+        await until(()=>js("!document.querySelector('#addon-reload').hidden && document.querySelector('#addon-reload').innerText.includes('/reload')"),"No addon reload hint");
+        await js("document.querySelector('#addon-reload button').click();true");
+        assert(await js("document.querySelector('#addon-reload').hidden"));
         assert(await js("document.querySelector('#view h2').getBoundingClientRect().top<140"));
         assert(await js("!document.querySelector('nav a[href=\"#session\"]')"));
         assert(await js("document.documentElement.scrollWidth<=innerWidth"));
@@ -223,7 +226,7 @@ async function until(check,label) {
         await js("Array.from(document.querySelectorAll('.tt-cell')).find(e=>e.textContent.includes('Furor')).click();true");
         await until(async()=>(await readFile(join(addonDir,"AppPlans.lua"),"utf8").catch(()=>"")).includes('{k="name:3:AltDruid", c="DRUID", t="-51-", l="Edited plan", s='),"The saved plan did not reach AppPlans.lua");
         await js("anywhere.sync().then(()=>{location.hash='#session';return true})");await view("Character Briefing");
-        await js("location.hash='#talents';true");await view("Sent to the game. In game press Sync in the FCC window");
+        await js("location.hash='#talents';true");await view("Plan saved. Allow 5–10 seconds for the PC to write the plan. In WoW press Sync in the FCC window");
         assert(await js("!document.querySelector('.tt-manual').open"),"Copy by hand stays closed when the PC delivers the plan");
         // A draft kept only on this device (made before the first sync) is not claimed as sent.
         await js(`(()=>{const k=identity(current());ui.talentPlans={DRUID:state.profiles[k].talentPlans.DRUID};delete state.profiles[k].talentPlans.DRUID;location.hash='#session';return true})()`);await view("Character Briefing");
@@ -231,14 +234,14 @@ async function until(check,label) {
         await js("Array.from(document.querySelectorAll('.tt-send button')).find(b=>b.textContent.startsWith('Save for')).click();true");
         await until(()=>js("anywhere.sync().then(()=>{location.hash='#talents/DRUID';return !anywhere.pending().length})"),"The draft was not saved to the profile");
         await js("location.hash='#session';true");await view("Character Briefing");
-        await js("location.hash='#talents';true");await view("Sent to the game. In game press Sync in the FCC window");
+        await js("location.hash='#talents';true");await view("Plan saved. Allow 5–10 seconds for the PC to write the plan. In WoW press Sync in the FCC window");
         // Offline, a saved plan has not reached the PC: the page must not claim it was sent.
         await js("window.realOnline=anywhere.online;anywhere.online=()=>false;location.hash='#session';true");await view("Character Briefing");
         await js("location.hash='#talents';true");await view("Saved on this device. It goes to the game when this device reaches the PC again");
-        assert(await js("document.querySelector('.tt-manual').open && !document.querySelector('.tt-send').innerText.includes('Sent to the game.')"),"Offline must open Copy by hand");
+        assert(await js("document.querySelector('.tt-manual').open && !document.querySelector('.tt-send').innerText.includes('Plan saved.')"),"Offline must open Copy by hand");
         // Back online with the page left open: the section updates by itself, without navigation.
         await js("anywhere.online=window.realOnline;true");
-        await until(()=>js("document.querySelector('.tt-send').innerText.includes('Sent to the game.')"),"The send state did not refresh after reconnecting");
+        await until(()=>js("document.querySelector('.tt-send').innerText.includes('Plan saved.')"),"The send state did not refresh after reconnecting");
         await js("Array.from(document.querySelectorAll('.tt-detail button')).find(b=>b.textContent.startsWith('Editing')).click();true");
         await js("Array.from(document.querySelectorAll('.tt-cell')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
         await view("Needs 25 points in Feral Combat");

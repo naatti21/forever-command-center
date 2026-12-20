@@ -81,6 +81,19 @@ const anywhere = (() => {
         // Offline only counts after a sync was tried, so the first paint does not flash a warning.
         const unreachable=tried&&!online&&!syncIssue;
         node.closest(".sync-banner")?.classList.toggle("stale",Boolean(stale||unreachable||syncIssue||mismatch));
+        const reload=document.querySelector("#addon-reload");
+        if(reload) {
+            const installed=data.gamePlans?.installedVersion;
+            reload.hidden=!(online && installed && data.gamePlans.status==="ready" && ui.dismissedAddon!==installed);
+            if(!reload.hidden) {
+                reload.querySelector("span").textContent="Addon "+installed+" installed. If WoW was open, press FCC Sync or type /reload out of combat.";
+                reload.querySelector("button").onclick=()=>{
+                    ui.dismissedAddon=installed;
+                    reload.hidden=true;
+                    persistUI();
+                };
+            }
+        }
         const hint=document.querySelector("#game-data-hint");
         if(hint) {
             const advice=unreachable?"Can't reach your PC. Is it on, with FCC running?"
@@ -161,7 +174,7 @@ const anywhere = (() => {
             // Whether the PC hands saved talent plans to the addon (AppPlans.lua).
             const plans=reply.gamePlans;
             s.gamePlans=plans&&["ready","waiting","no-addon","addon-update","error"].includes(plans.status)
-                ?{status:plans.status,plans:Number.isInteger(plans.plans)?plans.plans:0,writtenAt:Number.isInteger(plans.writtenAt)?plans.writtenAt:null}:null;
+                ?{status:plans.status,installedVersion:plans.installedVersion===s.appVersion?s.appVersion:null,plans:Number.isInteger(plans.plans)?plans.plans:0,writtenAt:Number.isInteger(plans.writtenAt)?plans.writtenAt:null}:null;
             // Remember that the characters must be fetched until a fetch succeeds: the cursor has already
             // moved past this change, so a failed or timed-out fetch would otherwise never be retried.
             if(reply.observationsChanged) s.snapshotDue=true;

@@ -4,6 +4,7 @@ import json
 import tempfile
 import unittest
 import zipfile
+from unittest import mock
 from pathlib import Path
 
 from local_bridge import updater
@@ -113,16 +114,81 @@ class UpdaterTest(unittest.TestCase):
         later = updater.apply(self.home, self.wow, opener_for(archive()), running=lambda: False)
         self.assertEqual(later["addon"], "installed")
 
+    def live_pair(self):
+        app = installed_app(self.home, "9.1.0")
+        addons = self.wow / "Interface" / "AddOns"
+        for root, version in ((addons, "0.7.0"), (app / "addon", "9.1.0")):
+            for name in updater.ADDONS:
+                folder = root / name
+                folder.mkdir(exist_ok=True)
+                (folder / (name + ".toc")).write_text(f"## Interface: 16001\n## Version: {version}\nCore.lua\n")
+                (folder / "Core.lua").write_text(version)
+            (root / "ForeverCommandCenter" / "AppPlans.lua").write_text(version)
+        return app, addons
+
+    def test_running_upgrade_after_previous_updater_deferred(self):
+        from local_bridge import __main__ as bridge
+        app, addons = self.live_pair()
+        with mock.patch.object(updater, "ROOT", app), mock.patch.object(updater, "wow_running", return_value=True):
+            self.assertTrue(bridge._addon_waiting(updater, self.wow))
+            result = updater.apply(self.home, self.wow, opener_for(archive()), running=lambda: True)
+            self.assertEqual(result["addon"], "installed")
+            self.assertFalse(bridge._addon_waiting(updater, self.wow))
+        for name in updater.ADDONS:
+            self.assertEqual((addons / name / "Core.lua").read_text(), "9.1.0")
+        self.assertEqual((addons / "ForeverCommandCenter" / "AppPlans.lua").read_text(), "0.7.0")
+
+    def test_live_upgrade_waits_for_manifest_changes(self):
+        app, addons = self.live_pair()
+        for name in updater.ADDONS:
+            toc = addons / name / (name + ".toc")
+            original = toc.read_text()
+            for change in ("## SavedVariables: NewData", "Extra.lua"):
+                toc.write_text(original + change + "\n")
+                self.assertEqual(updater.install_addons(app, self.wow, self.home, lambda: True), "waiting-for-wow")
+                self.assertEqual(updater.addon_version(addons / "ForeverCommandCenter"), "0.7.0")
+            toc.write_text(original)
+
+    def test_interruption_between_live_swaps_is_retried(self):
+        app, addons = self.live_pair()
+        rename = Path.rename
+
+        def interrupt(source, target):
+            if source == addons / "ForeverCommandCenter":
+                raise KeyboardInterrupt
+            return rename(source, target)
+
+        with mock.patch.object(Path, "rename", interrupt), self.assertRaises(KeyboardInterrupt):
+            updater.install_addons(app, self.wow, self.home, lambda: True)
+        self.assertEqual((addons / "FCCResearchPack" / "Core.lua").read_text(), "9.1.0")
+        self.assertFalse(updater.addons_current(addons, "9.1.0"))
+        self.assertEqual(updater.install_addons(app, self.wow, self.home, lambda: True), "installed")
+        self.assertTrue(updater.addons_current(addons, "9.1.0"))
+
+    def test_live_upgrade_rolls_back_both_on_second_swap_failure(self):
+        app, addons = self.live_pair()
+        rename = Path.rename
+
+        def fail_main(source, target):
+            if source.name == "ForeverCommandCenter" and source.parent.name.startswith(".fcc-stage-"):
+                raise PermissionError("locked")
+            return rename(source, target)
+
+        with mock.patch.object(Path, "rename", fail_main), self.assertRaises(PermissionError):
+            updater.install_addons(app, self.wow, self.home, lambda: True)
+        for name in updater.ADDONS:
+            self.assertEqual((addons / name / "Core.lua").read_text(), "0.7.0")
+
     def test_failed_backup_move_restores_moved_addons(self):
         from unittest import mock
         pack = self.wow / "Interface" / "AddOns" / "FCCResearchPack"
         pack.mkdir()
-        (pack / "FCCResearchPack.toc").write_text("## Title: Pack\n")
+        (pack / "FCCResearchPack.toc").write_text("## Title: Original Pack\n")
         app = updater.install_app(self.home, updater.latest_release(opener_for(archive())), opener_for(archive()))
         real_move = updater.shutil.move
 
         def move(source, target):
-            if source.endswith("FCCResearchPack") and "Backups" in target:
+            if source.endswith("ForeverCommandCenter") and "Backups" in target:
                 raise PermissionError("locked")
             return real_move(source, target)
         with mock.patch.object(updater.shutil, "move", side_effect=move), self.assertRaises(PermissionError):
@@ -130,7 +196,7 @@ class UpdaterTest(unittest.TestCase):
         addon = self.wow / "Interface" / "AddOns" / "ForeverCommandCenter"
         self.assertEqual(updater.addon_version(addon), "0.7.0")
         self.assertTrue((addon / "Stale.lua").is_file())
-        self.assertTrue((pack / "FCCResearchPack.toc").is_file())
+        self.assertEqual((pack / "FCCResearchPack.toc").read_text(), "## Title: Original Pack\n")
 
     def test_checksum_mismatch_keeps_current_app(self):
         result = updater.apply(self.home, None, opener_for(archive(), sums="0" * 64 + "  FCC-9.1.0.zip\n"))

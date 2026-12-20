@@ -6,7 +6,7 @@
 
 Settings live in %LOCALAPPDATA%\\FCC: Apps\\current.json (written by local_bridge.updater), launcher.json
 ({"wowRoot": "<the _forever_ folder>", "autoUpdate": true}) and private-access.json (phone access).
-Each run installs the newest GitHub release and brings the addon to the same version while WoW is closed;
+Each run installs the newest GitHub release and brings the addon to the same version when compatible with the loaded file list.
 the running bridge also asks for this every few hours, so the PC and the phone (which loads the app from
 the PC) stay on the same release. A newer copy of this launcher inside the release replaces this file.
 """
