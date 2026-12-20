@@ -188,7 +188,7 @@ class UpdaterTest(unittest.TestCase):
         real_move = updater.shutil.move
 
         def move(source, target):
-            if source.endswith("FCCResearchPack") and "Backups" in target:
+            if source.endswith("ForeverCommandCenter") and "Backups" in target:
                 raise PermissionError("locked")
             return real_move(source, target)
         with mock.patch.object(updater.shutil, "move", side_effect=move), self.assertRaises(PermissionError):
@@ -196,7 +196,7 @@ class UpdaterTest(unittest.TestCase):
         addon = self.wow / "Interface" / "AddOns" / "ForeverCommandCenter"
         self.assertEqual(updater.addon_version(addon), "0.7.0")
         self.assertTrue((addon / "Stale.lua").is_file())
-        self.assertTrue((pack / "FCCResearchPack.toc").is_file())
+        self.assertEqual((pack / "FCCResearchPack.toc").read_text(), "## Title: Pack\n")
 
     def test_checksum_mismatch_keeps_current_app(self):
         result = updater.apply(self.home, None, opener_for(archive(), sums="0" * 64 + "  FCC-9.1.0.zip\n"))
