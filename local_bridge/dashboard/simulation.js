@@ -168,7 +168,7 @@ function simAddonBlock(parent, status, job, best) {
     simSavePlan(box, job, best, job.contextLabel + " · best found", true);
     if (!simPlanReason(job, current())) {
         const target = current().level < 60 ? "Level 60 target for leveling. " : "";
-        element(box, "span", target + "Saves talents only. Check delivery in Talents, then press Sync in FCC in WoW. You spend the points yourself.", "fine-print");
+        element(box, "span", target + "Saves talents only. Wait for Talents to confirm the file is ready before pressing FCC Sync in WoW. You spend the points yourself.", "fine-print");
     }
     const more = element(box, "details");
     const thresholds = Object.keys(best.thresholds || {}).length > 0;

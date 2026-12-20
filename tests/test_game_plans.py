@@ -6,6 +6,7 @@ import re
 import threading
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from local_bridge.anywhere_db import Database
@@ -80,12 +81,21 @@ class GamePlanTests(unittest.TestCase):
             with db.transaction(write=True) as conn:
                 db.put(conn, "profile", KEY, profile(DRUID={"talents": "-5520", "label": "Bear", "savedAt": 1797000000}))
             state = plans.refresh(20)
-            self.assertEqual(state, {"status": "ready", "plans": 1, "writtenAt": 20})
+            receipt = ["realm:5:Realmname:4:AnnaBear", "DRUID", "-5520", 1797000000]
+            self.assertEqual(state, {"status": "ready", "plans": 1, "writtenAt": 20, "receipts": [receipt]})
             text = (addon / "AppPlans.lua").read_text(encoding="ascii")
             self.assertIn('{k="realm:5:Realmname:4:AnnaBear", c="DRUID", t="-5520", l="Bear", s=1797000000},', text)
             self.assertEqual(plans.status()["installedVersion"], "0.19.0")
             self.assertEqual(plans.refresh(30)["writtenAt"], 20)  # unchanged file is not rewritten
             self.assertNotIn(tmp, json.dumps(plans.status()))
+            with db.transaction(write=True) as conn:
+                db.put(conn, "profile", KEY, profile(DRUID={"talents": "-5510", "label": "Cat", "savedAt": 1797000000}))
+            self.assertEqual(plans.status()["receipts"], [receipt])
+            with patch("local_bridge.game_plans.write", side_effect=OSError):
+                self.assertEqual(plans.refresh(31)["status"], "error")
+            self.assertNotIn("receipts", plans.status())
+            plans.refresh(32)
+            self.assertEqual(plans.status()["receipts"], [[receipt[0], "DRUID", "-5510", receipt[3]]])
 
     def test_talent_window_check_is_attached_to_its_character(self):
         source = '''
