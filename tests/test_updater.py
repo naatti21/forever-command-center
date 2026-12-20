@@ -183,7 +183,7 @@ class UpdaterTest(unittest.TestCase):
         from unittest import mock
         pack = self.wow / "Interface" / "AddOns" / "FCCResearchPack"
         pack.mkdir()
-        (pack / "FCCResearchPack.toc").write_text("## Title: Pack\n")
+        (pack / "FCCResearchPack.toc").write_text("## Title: Original Pack\n")
         app = updater.install_app(self.home, updater.latest_release(opener_for(archive())), opener_for(archive()))
         real_move = updater.shutil.move
 
@@ -196,7 +196,7 @@ class UpdaterTest(unittest.TestCase):
         addon = self.wow / "Interface" / "AddOns" / "ForeverCommandCenter"
         self.assertEqual(updater.addon_version(addon), "0.7.0")
         self.assertTrue((addon / "Stale.lua").is_file())
-        self.assertEqual((pack / "FCCResearchPack.toc").read_text(), "## Title: Pack\n")
+        self.assertEqual((pack / "FCCResearchPack.toc").read_text(), "## Title: Original Pack\n")
 
     def test_checksum_mismatch_keeps_current_app(self):
         result = updater.apply(self.home, None, opener_for(archive(), sums="0" * 64 + "  FCC-9.1.0.zip\n"))
