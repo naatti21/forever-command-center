@@ -59,4 +59,17 @@ const shared = [adept, row("lower",24), row("upper",32), row("early",23), row("l
 assert.deepEqual(names(shared),["adept","lower","upper"]);
 const done = row("done",28,[{...adept.legacy.challenges[0],criteria:[{index:1,name:"The Stockade",complete:true}]}]);
 assert.deepEqual(names([...shared,done]),[],"a completed alias applies across characters on the same ruleset");
+const runs = briefing.phoneRuns(shared,shared[1]);
+assert.deepEqual(runs.now[0],{name:"The Stockade",low:24,high:32,characters:[shared[1],adept,shared[2]],missing:true});
+assert(runs.now.some(d=>!d.missing),"ordinary runs remain visible");
+assert(runs.next.length && runs.next.every(d=>d.low>24 && !d.characters.includes(shared[1])));
+const future = briefing.phoneRuns(shared,shared[3]).next.find(d=>d.name==="The Stockade");
+assert.deepEqual(future.characters,[adept,shared[1],shared[2]]);
+assert(future.missing);
+assert(!briefing.phoneRuns([...shared,done],adept).now.some(d=>d.missing));
+assert.deepEqual(briefing.phoneRuns(shared,shared[5]),{now:[],next:[]});
+const isolated = {level:24};
+assert(briefing.phoneRuns([...shared,isolated,{level:24}],isolated).now.every(d=>!d.missing && d.characters.length===1));
+briefing.useDungeonCatalog(legacy.dungeonCatalog({dungeons:[{name:"No range"},{name:"Invalid",low:42,high:30}]}));
+assert.deepEqual(briefing.phoneRuns(shared,adept),{now:[],next:[]});
 console.log("Briefing model passed: cross-character and ruleset sharing, unknown and complete criteria, overlapping loot and quest evidence, 20/40/60 comparisons.");

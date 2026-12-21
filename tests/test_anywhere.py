@@ -139,6 +139,14 @@ class StoreTests(unittest.TestCase):
                 response=client.getresponse();response.read();return response.status
             finally:
                 client.close()
+        for headers, remote in ((identity, True), ({}, False)):
+            client=http.client.HTTPConnection(*server.server_address,timeout=4)
+            client.request("GET","/connected",headers=headers)
+            response=client.getresponse()
+            self.assertEqual(response.status,200)
+            self.assertEqual("https://www.googleapis.com/drive/v3/files/" in response.getheader("Content-Security-Policy"), remote)
+            response.read()
+            client.close()
         self.assertEqual(call("/api/v1/sync",identity),200)
         client=http.client.HTTPConnection(*server.server_address,timeout=4)
         client.request("GET","/api/v1/sync",headers=identity)

@@ -1441,6 +1441,7 @@ function legacyPage() {
 
 function decodeRoute(fragment) {try{return decodeURIComponent(fragment)}catch{return fragment}}
 function chooseCharacter() {
+    phoneChoice=null;
     anywhere.displayStatus();
     if(picker.value) ui.character=picker.value;
     persistUI();

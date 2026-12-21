@@ -341,6 +341,8 @@ async function render() {
             document.body.append(settings);
             view.replaceChildren();
             document.body.dataset.view=id;
+            document.body.classList.toggle("phone-plan",id==="command" && target!=="pc" && Boolean(driveBackup.briefing()));
+            anywhere.displayStatus();
             element(view,"h2",title);
             try { await build(target); }
             catch(error) { element(view,"p",error.message); }
@@ -367,6 +369,7 @@ async function refresh() {
     document.querySelector("#metadata").textContent=(anywhere.appVersion()?"FCC "+anywhere.appVersion()+" · ":"")+packLabel()+" · Bridge "+status.status+(status.loadedAt?" · "+new Date(status.loadedAt).toLocaleString("en"):"");
     const bridgeChanged=status.status!==previousBridgeStatus;
     previousBridgeStatus=status.status;
+    driveBackup.refresh();
     if(changed||(bridgeChanged&&["", "#command","#session","#legacy"].includes(location.hash))) await render();
 }
 async function init() {
@@ -384,6 +387,9 @@ async function init() {
     startUnified();
     renderSyncControls();
     await anywhere.load();
+    document.addEventListener("visibilitychange",()=>{
+        if (document.visibilityState==="visible") driveBackup.refresh();
+    });
     await refresh();
     await anywhere.sync();
     await refresh();
@@ -391,7 +397,12 @@ async function init() {
     pollReady=true;
     setInterval(()=>{ if(document.visibilityState==="visible") void pollNow(); },20000);
     // Keep "x min ago" current between syncs.
-    setInterval(()=>{ if(document.visibilityState==="visible") anywhere.displayStatus(); },60000);
+    setInterval(()=>{
+        if(document.visibilityState==="visible") {
+            anywhere.displayStatus();
+            if(document.body.classList.contains("phone-plan")) render();
+        }
+    },60000);
 }
 // One background sync with the PC: every 20 s while visible, and at once when the app comes back into view.
 let polling=null, pollReady=false;

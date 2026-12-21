@@ -249,7 +249,9 @@ function briefingNext(parent,row,runs) {
         linkTo(c,"Legacy challenges","legacy").className="source-link";
     }
 }
-function characterBriefing() {
+function characterBriefing(target) {
+    const drive=driveBackup.briefing();
+    if (drive && target!=="pc") return phoneBriefing(drive);
     const row=current();
     if(!row){element(view,"p","No character data yet. In WoW, open FCC and click Sync. Keep the PC bridge running.");return;}
     const grid=element(view,"div","","brief-grid");
@@ -377,4 +379,161 @@ function comparisonSettings(parent,row) {
         } else delete comparison.reputation;
         profile().comparison=comparison;await save();element(box,"p","Comparison inputs saved.");
     });
+}
+
+// A read-only projection. Never substitute compact Drive rows for PC profiles or sim inputs.
+function phoneObservations(local, copy) {
+    const rows = new Map(local.map(r=>[r.id,{...r,source:"PC"}]));
+    for (const remote of copy?.data.characters ?? []) {
+        const pc=rows.get(remote.id);
+        const fresh=!pc || remote.capturedAt>(pc.capturedAt??0) ||
+            (remote.capturedAt===pc.capturedAt && !pc.xpMax && remote.xpMax && remote.level===pc.level);
+        const row=fresh ? {...remote,realm:pc?.realm,source:"Drive"} : {...pc};
+        const a=pc?.legacy, b=remote.legacy;
+        if (!row.legacy && (a || b)) row.legacy=a||b;
+        if (a && b && typeof a.hardcore==="boolean" && a.hardcore===b.hardcore) {
+            row.legacy={...row.legacy};
+            for (const [field,stamp] of [["challenges","challengeCapturedAt"],["allocations","allocationCapturedAt"]]) {
+                const time=x=>x[stamp]??(x[field]?x.capturedAt:0);
+                const latest=time(a)>=time(b)?a:b;
+                row.legacy[field]=latest[field];
+                row.legacy[stamp]=time(latest);
+            }
+        }
+        else if (a && b) {
+            // Different or unknown rulesets cannot share individual Legacy fields.
+            row.legacy=b.capturedAt>=a.capturedAt ? b : a;
+        }
+        rows.set(row.id,row);
+    }
+    return [...rows.values()];
+}
+function phoneName(rows,r) {
+    return rows.some(x=>x.id!==r.id && x.name===r.name) ? r.name+" · "+(r.realm||r.id) : r.name;
+}
+let phoneChoice;
+const phoneExpanded=new Set();
+function phoneBriefing(drive) {
+    const rows=phoneObservations(snapshots,drive.copy);
+    if (phoneChoice && (!rows.some(x=>x.id===phoneChoice) || snapshots.some(x=>x.id===phoneChoice))) phoneChoice=null;
+    const name=r=>phoneName(rows,r);
+    const selected=rows.find(x=>x.id===phoneChoice) ?? rows.find(x=>x.id===current()?.id) ?? rows[0];
+    const main=element(view,"div","","phone-brief");
+    const toolbar=element(main,"div","","phone-source");
+    const when=t=>t?agoText(t):"time missing";
+    const source=selected?.source==="Drive" && drive.message!=="Drive checked." ? "Saved Drive" :
+        selected?.source==="PC" && !anywhere.online() ? "Saved PC" : selected?.source;
+    element(toolbar,"span",selected?`${source} · WoW ${when(selected.capturedAt)}`:"No character saved");
+    linkTo(toolbar,"Settings","settings");
+    const sync=element(main,"div","","phone-source");
+    if (drive.copy) element(sync,"span","Drive upload · "+when(drive.copy.uploaded/1000));
+    else element(sync,"span",drive.paired?"No Drive copy yet":"Waiting for first PC upload");
+    if (drive.paired) {
+        const b=element(sync,"button",drive.granted?"Refresh Drive":"Connect Drive","secondary");
+        b.onclick=drive.granted?drive.retry:drive.connect;
+        b.disabled=drive.message==="Checking Drive…";
+    }
+    if (drive.message && drive.message!=="Drive checked.") element(main,"p",drive.message,"fine-print");
+    if (!selected) return;
+
+    const choose=r=>{
+        const pc=snapshots.find(x=>x.id===r.id);
+        if (pc) { picker.value=identity(pc); chooseCharacter(); }
+        else { phoneChoice=r.id; render(); }
+    };
+    const now=Date.now()/1000;
+    const rest=new Map(rows.map(r=>[r.id,briefRest(r,now)]));
+    const pool=r=>rest.get(r.id);
+    const label=r=>r.level>=60?"Max level":restLabel(pool(r));
+    function eta(r) {
+        const t=pool(r);
+        if (r.level>=60) return "Level cap";
+        if (t.reason) return r.xpMax?t.reason:"XP missing · save in WoW";
+        if (t.capRaised) return "Above estimated cap";
+        if (t.fullness>=1) return t.rankAssumed?"Estimated cap reached":"Pool full";
+        if (!t.growing) return t.resting===false?"Outside rest area":"Rest area unconfirmed";
+        const hours=Math.ceil(t.hours);
+        const duration=hours>=24?Math.floor(hours/24)+"d "+hours%24+"h":hours+"h";
+        return "~"+duration+" to full"+(t.rankAssumed?" · base cap":"");
+    }
+    const ranked=[...rows].sort((a,b)=>(pool(b).fraction??-1)-(pool(a).fraction??-1) || a.name.localeCompare(b.name));
+    const best=ranked.find(r=>pool(r).fraction>0);
+    const hero=element(main,"article","","phone-hero");
+    const switcher=element(hero,"select");
+    switcher.setAttribute("aria-label","Briefing character");
+    for (const r of ranked) element(switcher,"option",name(r)+" · L"+r.level+" "+(r.classFile??"")).value=r.id;
+    switcher.value=selected.id;
+    switcher.onchange=()=>choose(rows.find(r=>r.id===switcher.value));
+    const estimate=pool(selected);
+    element(hero,"strong",label(selected),"phone-number");
+    if (!estimate.reason) progress(hero,"Estimated rested pool",estimate.fullness,1);
+    element(hero,"span",eta(selected));
+    if (selected.level<60 && !estimate.reason) {
+        element(hero,"small",Math.floor(estimate.xp).toLocaleString("en")+" XP · "+capText(estimate)+
+            (estimate.wellRested?" · Well Rested "+estimate.wellRested:""),"fine-print");
+    }
+    if (best && best!==selected) {
+        const b=element(hero,"button","Most rested · "+name(best)+" · "+label(best),"phone-best");
+        b.onclick=()=>choose(best);
+    }
+    function fold(parent,key,title) {
+        const more=element(parent,"details");
+        element(more,"summary",title);
+        more.open=phoneExpanded.has(key);
+        more.ontoggle=()=>{if(more.isConnected) more.open?phoneExpanded.add(key):phoneExpanded.delete(key);};
+        return more;
+    }
+    const runs=briefingModel.phoneRuns(rows,selected);
+    const board=element(main,"article","","phone-runs");
+    const ledger=briefingModel.challenges(rows,selected);
+    function group(title,options,key) {
+        element(board,"h3",title);
+        if (!options.length) {element(board,"p","No suggested level bands.","fine-print");return;}
+        let parent=board;
+        options.forEach((run,i)=>{
+            if (i===2) parent=fold(board,key,"Show "+(options.length-2)+" more");
+            const line=element(parent,"div","","phone-run");
+            const head=element(line,"div","","phone-source");
+            element(head,"strong",run.name);
+            element(head,"span",run.low+"–"+run.high);
+            if (run.missing) {
+                const names=run.characters.map(name).join(", ");
+                element(line,"small","Legacy missing"+(names?" · "+names:""),"phone-goal");
+            }
+        });
+    }
+    group("Dungeons now",runs.now,"now");
+    if (runs.next.length) group("Coming up",runs.next,"next");
+    const other=new Map();
+    for (const run of briefingModel.dungeonOptions(rows)) {
+        if (run.band[1]>=selected.level || typeof selected.legacy?.hardcore!=="boolean" ||
+            selected.legacy.hardcore!==run.character.legacy?.hardcore) continue;
+        if (!other.has(run.title)) other.set(run.title,new Set());
+        other.get(run.title).add(name(run.character));
+    }
+    if (other.size) {
+        const alts=fold(board,"other","Legacy runs for lower-level alts ("+other.size+")");
+        for (const [title,names] of other) element(alts,"p",title+" · "+[...names].join(", "));
+    }
+    element(board,"small","Suggested levels, not entry requirements. "+
+        (ledger.observedAt?"Legacy checked "+when(ledger.observedAt)+".":"No shared Legacy check yet."),"fine-print");
+    const roster=element(main,"article","","phone-rest");
+    element(roster,"h3","Rested by character");
+    for (const r of ranked) {
+        const b=element(roster,"button","","phone-row");
+        b.setAttribute("aria-pressed",String(r===selected));
+        b.onclick=()=>choose(r);
+        const left=element(b,"span");
+        element(left,"strong",name(r)+" · "+r.level);
+        element(left,"small",r.source+" · "+when(r.capturedAt));
+        const right=element(b,"span");
+        element(right,"strong",label(r));
+        element(right,"small",eta(r));
+    }
+    element(roster,"small","Estimates assume you stayed logged out since the save. Percentages are shares of a level. ≥ marks a lower bound.","fine-print");
+    const gear=fold(main,"gear","Equipment ("+(selected.equipment?.length??0)+")");
+    for (const e of selected.equipment??[]) element(gear,"p",gearSlots[e.slot-1]+" · "+itemTitle(e.itemID));
+    if (!selected.equipment?.length) element(gear,"p","Equipment not recorded.");
+    element(main,"small","Other tabs use the PC snapshot.","fine-print");
+    linkTo(main,"Full PC briefing","command/pc");
 }

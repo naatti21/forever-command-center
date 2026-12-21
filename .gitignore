@@ -11,3 +11,6 @@ FCCDB.lua
 *.local.json
 __pycache__/
 release/
+# Private local OAuth configuration
+client_secret*.json
+*.dpapi
