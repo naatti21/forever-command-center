@@ -210,7 +210,7 @@ for _,width in ipairs({640, 1440}) do
     ns.updateSnapshot({name="Vanu Naatti",level=27,legacy={capturedAt=1700000000,pointBudget=4,challenges={challenge},
         allocations={{tree="Adventure",nodeID=1,rank=2,name="Well Rested"},{tree="Professions",nodeID=2,rank=1}}}})
     ns.showSection("Legacy")
-    assert(visible("Legacy points · 3/4 spent · 1 free · Adventure 2 · Professions 1 · Resourcefulness 0"))
+    assert(visible("Legacy points · 3/4 spent · 1 free") and visible("Adventure 2 · Professions 1 · Resourcefulness 0"))
     assert(visible("In range now") and visible("Shadowfang Keep"))
     ns.updateSnapshot({name="Vanu Naatti",level=52,legacy={capturedAt=1700000000,challenges={challenge}}})
     ns.showSection("Legacy")
@@ -227,6 +227,10 @@ for _,width in ipairs({640, 1440}) do
     assert(visible("Challenge 01") and visible("Page 1 of 5") and not visible("Zoned out"))
     for _=1,4 do click("Next") end
     assert(visible("Page 5 of 5") and visible("Zoned out"))
+    local wheel
+    for _,f in ipairs(frames) do wheel=wheel or f.scripts.OnMouseWheel end
+    wheel(nil,1); assert(visible("Page 4 of 5"), "the wheel turns the page when nothing scrolls")
+    wheel(nil,-1); assert(visible("Page 5 of 5"))
     click("Next"); assert(visible("Page 5 of 5"), "Next stops on the last page")
     for _=1,4 do click("Previous") end
     assert(visible("Challenge 01") and visible("Page 1 of 5"))
@@ -282,10 +286,11 @@ assert(not ns.parseSimBuild("FCCPLAN1:1=t"))
 FCCPersonalDB.simBuild=build
 ns.updateSnapshot({name="Synthetic Druid",level=60,classFile="DRUID",talentStatus="ok",talents={{spellID=16934,rank=5,name="Ferocity"}}})
 ns.showSection("Talents")
-assert(visible("Talent plan · Cat raid boss"))
 assert(visible("Next talent: Feral Swiftness 1/2 (Feral Combat)"))
-equal(state("Feral Swiftness  0 > 1/2"),"Point 6 · level 15")
-equal(state("Furor  0 > 4/5"),"Points 7-10 · level 16"); equal(state("Bite energy target"),"35")
+click("Pick order"); equal(state("Feral Swiftness  0 > 1/2"),"Point 6 · level 15")
+equal(state("Furor  0 > 4/5"),"Points 7-10 · level 16")
+click("Build"); equal(state("Bite energy target"),"35"); equal(state("Cat raid boss from behind  3 min"),"DPS 491.6")
+click("Tree")
 -- The tree: the next talent's tree is open, ranks are the plan's, "now" is what the character has.
 local function cell(name)
     for _,f in ipairs(frames) do
@@ -317,7 +322,7 @@ assert(ns.simBuildStale(fresh,2000):find("game updated",1,true))
 fresh.gameBuild=ns.gameBuild(); assert(not ns.simBuildStale(fresh,2000))
 assert(ns.simBuildStale(fresh,1000+15*86400):find("15 days ago",1,true))
 FCCPersonalDB.simBuild=fresh; fresh.gameBuild="1.60.1.71000"
-ns.showSection("Talents"); assert(visible("Recommendation may be out of date"))
+ns.showSection("Talents"); assert(visible("May be out of date")); click("Build"); assert(visible("Recommendation may be out of date"))
 FCCPersonalDB.simBuild=nil; ns.showSection("Talents")
 assert(visible("No talent plan yet") and visible("Your talents now"))
 equal(cell("Ferocity").rank.value, "5/5"); equal(cell("Furor").rank.value, "0/5"); assert(not cell("Furor").glow:IsShown())
@@ -367,7 +372,7 @@ ns.showSection("Overview"); assert(visible("Rested not reported"))
 -- Rested is a share of the level, as in game: 1.5 levels of rested XP is 150%, not 100%.
 ns.updateSnapshot({name="Synthetic Druid",level=20,classFile="DRUID",xp=100,xpMax=1000,restedXP=1500})
 ns.showSection("Overview"); assert(visible("Rested 150%"))
-ns.showSection("Talents"); assert(visible("Import a "), "importing a build stays on the Talents tab")
+ns.showSection("Talents"); click("Build"); assert(visible("Import a "), "importing a build stays on the Talents tab")
 testGear(60,"bear","Synthetic",false)
 testGear(60,"cat","Different",false)
 testGear(60,"cat","Synthetic",true)

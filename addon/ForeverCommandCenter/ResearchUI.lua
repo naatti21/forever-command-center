@@ -4,8 +4,6 @@ local C, flat, tip = ui.color, ui.flat, ui.tip
 local window, content, tracker, minimap, search, heading, scroll, filter, horizon, back
 local tab, selectedItem, selectedDungeon = "Overview", nil, nil
 local selectedLegacyChallenge
--- What the strip under the tabs shows on Legacy (todo, done, all) and Professions (mine, account, plan, dream).
-local legacyFilter, craftView = "todo", "mine"
 -- The worn copy picked on the paperdoll (link with suffix, enchant), so its points match the doll.
 local selectedEntry
 local snapshot, itemIndex, materialInput, indexedPack = nil, {}, nil, nil
@@ -699,7 +697,7 @@ local function drawTalentBoard(view, width, top, onTab)
     local rows, cols = 0, 4
     for _, t in ipairs(tree.talents) do rows = math.max(rows, t[4] + 1) end
     -- Icon with its name and rank beside it: seven rows fit the window without scrolling.
-    local colW, pitch, gridTop = (width - 16) / cols, 42, 42
+    local colW, pitch, gridTop = (width - 16) / cols, 41, 40
     local function cellXY(t) return 12 + t[5] * colW, -(gridTop + t[4] * pitch) end
     local spentHere = ns.talentSpent(want[i])
     local used = 0
@@ -807,6 +805,13 @@ local TAB_LABELS = {Overview="Briefing", Crafting="Professions"}
 local TAB_GLYPHS = {Overview="briefing", Gear="gear", Talents="talents", Legacy="legacy", Crafting="professions"}
 -- Views that share the Gear tab, on the strip under the tabs.
 local GEAR_SECTIONS = {Dungeons="Upgrades by dungeon", Targets="Gear targets", Research="Research findings", Patch="Patch simulations"}
+-- The strip of the other tabs. `chosen` is the open view of each; opening a tab starts from its first.
+local STRIPS = {
+    Talents={{"tree", "Tree"}, {"order", "Pick order"}, {"build", "Build"}},
+    Legacy={{"todo", "To do"}, {"done", "Complete"}, {"all", "All"}},
+    Crafting={{"mine", "My skills"}, {"account", "Characters"}, {"plan", "Alliance plan"}, {"dream", "Idol of the Dream"}},
+}
+local chosen = {}
 local GEAR_STRIP = {{"Gear", "Worn"}, {"Dungeons", "Dungeons"}, {"Targets", "Targets"}, {"Research", "Research"}, {"Patch", "Patch"}}
 
 -- The window keeps one size on every tab (it used to shrink on the Briefing and jump when switching).
@@ -817,6 +822,7 @@ end
 
 -- Lists show one short page at a time. The page of each list is kept until its view is opened again.
 local pages = {}
+-- ui.flip turns the last list on screen by a page; the mouse wheel uses it while the view has nothing to scroll.
 local refresh
 local function goTop()
     if ui.bar then ui.bar.offset = 0 end
@@ -863,6 +869,8 @@ function refresh()
     if talentBoard then talentBoard:Hide() end
     local p, pack = personal(), research()
     local index = indexItems(pack)
+    ui.legend:Hide()
+    ui.flip = nil
     local cursor = 0
     local width, height = windowSize()
     local inner = width - 38
@@ -994,6 +1002,9 @@ function refresh()
             button:SetScript("OnClick", function() if works then pages[key] = to; refresh() end end)
         end
         turn(bar.prev, page - 1); turn(bar.next, page + 1)
+        ui.flip = function(step)
+            if page + step >= 1 and page + step <= count then pages[key] = page + step; refresh() end
+        end
         cursor = cursor + 32
     end
 
@@ -1021,6 +1032,7 @@ function refresh()
     search.hint:SetShown(search:GetText() == "")
     search.hint:SetText(tab == "Legacy" and "Find a challenge" or "Find an item")
 
+    local shownView = STRIPS[tab] and (chosen[tab] or STRIPS[tab][1][1])
     -- The strip under the tabs: the views of this tab, or its filter.
     local strip = {}
     if not detail and gearTab then
@@ -1029,14 +1041,10 @@ function refresh()
                 strip[#strip + 1] = {view[2], function() ns.showSection(view[1]) end, tab == view[1]}
             end
         end
-    elseif not detail and tab == "Legacy" then
-        for _, view in ipairs({{"todo", "To do"}, {"done", "Complete"}, {"all", "All"}}) do
-            strip[#strip + 1] = {view[2], function() open(function() legacyFilter = view[1]; pages.legacy = 1 end) end, legacyFilter == view[1]}
-        end
-    elseif not detail and tab == "Crafting" then
-        for _, view in ipairs({{"mine", "My skills"}, {"account", "Characters"}, {"plan", "Alliance plan"}, {"dream", "Idol of the Dream"}}) do
+    elseif not detail then
+        for _, view in ipairs(STRIPS[tab] or {}) do
             if view[1] ~= "dream" or feral then
-                strip[#strip + 1] = {view[2], function() open(function() craftView = view[1] end) end, craftView == view[1]}
+                strip[#strip + 1] = {view[2], function() open(function() chosen[tab] = view[1]; pages = {} end) end, shownView == view[1]}
             end
         end
     end
@@ -1211,6 +1219,9 @@ function refresh()
         if #todo > 0 then
             section("Next steps")
             paged("todo", todo, 2, function(draw) draw() end)
+        elseif #runs == 0 then
+            section("Next steps")
+            row("Nothing is waiting right now", function() ns.showSection("Gear") end, nil, {glyph="check", sub="Choose gear targets to follow them here.", right="Open Gear"})
         end
     elseif tab == "Targets" then
         local ids = targetIds(p, index)
@@ -1242,58 +1253,67 @@ function refresh()
             local now = trees and ns.talentRanksNow(trees, rowsSeen)
             if now then view = {trees=trees, want=now, key=class} end
         end
-        if sim then
-            row(ns.talentPlanSummary(status, state), nil, nil, {glyph="talents", color=C.gold,
-                sub="Talent plan · " .. sim.context .. (sim.metric ~= "" and " · " .. sim.metric or "")})
-            local stale = ns.simBuildStale(sim)
-            if stale and sim.metric ~= "" then
-                row("Recommendation may be out of date.", ns.importSimBuild, nil, {glyph="sync", color=C.warn, sub=stale .. " Run it again in the FCC app, then import it here."})
+        if shownView == "order" then
+            local groups = status == "ok" and ns.talentPlanGroups(state.trees, state.plan) or {}
+            section("Pick order", "from your talents now")
+            if #groups == 0 then
+                row(sim and ns.talentPlanSummary(status, state) or "No talent plan yet. Open Build to bring one in.")
             end
-        else
-            row("No talent plan yet", nil, nil, {glyph="talents", sub="In the FCC app open Talents and pick a build; it comes here by itself after Sync."})
-        end
-        if view then
-            if talentTreeKey ~= view.key then
-                talentTreeKey = view.key
-                local best, most = 1, -1
-                for k, t in ipairs(view.want) do
-                    local n = ns.talentSpent(t)
-                    if n > most then best, most = k, n end
+            paged("picks", groups, 10, function(g)
+                local points = g.firstPoint == g.lastPoint and "Point " .. g.firstPoint or "Points " .. g.firstPoint .. "-" .. g.lastPoint
+                row(g.name .. "  " .. g.from .. " > " .. g.to .. "/" .. g.max, nil, nil, {card=true, right=points .. " · level " .. (g.firstPoint + 9)})
+            end)
+        elseif shownView == "build" then
+            if sim then
+                section("Talent plan", sim.simulatedOn and "Simulated " .. sim.simulatedOn .. (sim.engine and " · wowsimcli " .. sim.engine or "") or nil)
+                row(sim.context, nil, nil, {glyph="talents", right=sim.metric ~= "" and sim.metric or nil})
+                local stale = ns.simBuildStale(sim)
+                if stale and sim.metric ~= "" then
+                    row("Recommendation may be out of date.", ns.importSimBuild, nil, {glyph="sync", color=C.warn, sub=stale .. " Run it again in the FCC app, then import it here."})
                 end
-                talentTreeIndex = view.next and view.next.tree or best
+                if #(sim.thresholds or {}) > 0 then
+                    section("Start thresholds for the rotation")
+                    paged("thresholds", sim.thresholds, 5, function(th) row(th.name, nil, nil, {card=true, right=th.value, rightColor=C.text}) end)
+                end
+                cursor = cursor + 6
+                choices({{"Import a new build", ns.importSimBuild}, {"Remove the talent plan", function()
+                    p.simBuild = nil; p.appPlanRemovedAt = type(time) == "function" and time() or nil
+                    refresh(); if ns.updateTalentHighlight then ns.updateTalentHighlight() end
+                end}})
+            else
+                section("Talent plan")
+                row("No talent plan yet", nil, nil, {glyph="talents", sub="In the FCC app open Talents and pick a build; it comes here by itself after Sync."})
+                cursor = cursor + 6
+                choices({{"Import a build from the FCC app", ns.importSimBuild}})
             end
-            view.tree = math.min(talentTreeIndex or 1, #view.trees)
-            cursor = cursor + 2
-            cursor = cursor + drawTalentBoard(view, inner, cursor, function(k) talentTreeIndex = k; refresh() end) + 2
-            note(view.planned and #state.plan.offPlan > 0 and "Numbers are the plan's ranks; \"now\" is what you have. Red frame: more points than the plan, respec first."
-                or view.planned and "Numbers are the plan's ranks; \"now\" is what you have. Gold frame: pick this next."
-                or "Your talents now. Hover a talent for its tooltip.")
-        elseif not rowsSeen then
-            row("Talents not observed yet · " .. (snapshot and snapshot.talentStatus or "no snapshot"))
-        end
-        if status == "ok" then
-            local groups = ns.talentPlanGroups(state.trees, state.plan)
-            if #groups > 0 then
-                section("Pick order", "from your talents now")
-                paged("picks", groups, 5, function(g)
-                    local points = g.firstPoint == g.lastPoint and "Point " .. g.firstPoint or "Points " .. g.firstPoint .. "-" .. g.lastPoint
-                    row(g.name .. "  " .. g.from .. " > " .. g.to .. "/" .. g.max, nil, nil, {card=true, right=points .. " · level " .. (g.firstPoint + 9)})
-                end)
-            end
-        end
-        if sim then
-            if #(sim.thresholds or {}) > 0 then
-                section("Start thresholds for the rotation")
-                paged("thresholds", sim.thresholds, 5, function(th) row(th.name, nil, nil, {card=true, right=th.value, rightColor=C.text}) end)
-            end
-            section("Build", sim.simulatedOn and "Simulated " .. sim.simulatedOn .. (sim.engine and " · wowsimcli " .. sim.engine or "") or nil)
-            choices({{"Import a new build", ns.importSimBuild}, {"Remove the talent plan", function()
-                p.simBuild = nil; p.appPlanRemovedAt = type(time) == "function" and time() or nil
-                refresh(); if ns.updateTalentHighlight then ns.updateTalentHighlight() end
-            end}})
         else
-            cursor = cursor + 6
-            choices({{"Import a build from the FCC app", ns.importSimBuild}})
+            local function toBuild() open(function() chosen.Talents = "build" end) end
+            if not sim then
+                row("No talent plan yet", toBuild, nil, {glyph="talents", right="Open Build"})
+            elseif sim.metric ~= "" and ns.simBuildStale(sim) then
+                row(ns.talentPlanSummary(status, state), toBuild, nil, {glyph="talents", color=C.gold, right="May be out of date", rightColor=C.warn})
+            else
+                row(ns.talentPlanSummary(status, state), toBuild, nil, {glyph="talents", color=C.gold})
+            end
+            if view then
+                if talentTreeKey ~= view.key then
+                    talentTreeKey = view.key
+                    local best, most = 1, -1
+                    for k, t in ipairs(view.want) do
+                        local n = ns.talentSpent(t)
+                        if n > most then best, most = k, n end
+                    end
+                    talentTreeIndex = view.next and view.next.tree or best
+                end
+                view.tree = math.min(talentTreeIndex or 1, #view.trees)
+                cursor = cursor + drawTalentBoard(view, inner, cursor, function(k) talentTreeIndex = k; refresh() end)
+                ui.legend:SetText(not view.planned and "Your talents now"
+                    or #state.plan.offPlan > 0 and "Red frame: more points than the plan"
+                    or view.next and "Gold frame: pick this next" or "Numbers are the plan's ranks")
+                ui.legend:Show()
+            elseif not rowsSeen then
+                row("Talents not observed yet · " .. (snapshot and snapshot.talentStatus or "no snapshot"))
+            end
         end
     elseif tab == "Dungeons" then
         for _, dungeon in ipairs(pack and pack.dungeons or {}) do
@@ -1310,9 +1330,18 @@ function refresh()
             end
         end
         if not selectedDungeon then
-            paged("dungeons", pack and pack.dungeons or {}, 9, function(dungeon)
-                local count = 0
-                for _, id in ipairs(dungeon.items) do if matches(index[id], p, "") then count = count + 1 end end
+            -- Most upgrades first, so the filters bring the best dungeon to the top.
+            local list, counts = {}, {}
+            for _, dungeon in ipairs(pack and pack.dungeons or {}) do
+                list[#list + 1], counts[dungeon] = dungeon, 0
+                for _, id in ipairs(dungeon.items) do if matches(index[id], p, "") then counts[dungeon] = counts[dungeon] + 1 end end
+            end
+            table.sort(list, function(a, b)
+                if counts[a] ~= counts[b] then return counts[a] > counts[b] end
+                return a.name < b.name
+            end)
+            paged("dungeons", list, 9, function(dungeon)
+                local count = counts[dungeon]
                 row(dungeon.name, function() open(function() selectedDungeon = dungeon.name; pages.dungeon = 1 end) end, nil,
                     {glyph="dungeon", right=count .. (count == 1 and " upgrade" or " upgrades"), rightColor=count > 0 and C.dim or C.muted})
             end)
@@ -1365,7 +1394,7 @@ function refresh()
                 if match then
                     local done = challenge.complete == true
                     if done then complete = complete + 1 elseif challenge.complete == false then missing = missing + 1 else unseen = unseen + 1 end
-                    if legacyFilter == "all" or (legacyFilter == "done") == done then matched[#matched + 1] = challenge end
+                    if shownView == "all" or (shownView == "done") == done then matched[#matched + 1] = challenge end
                 end
             end
             -- Unfinished first, closest to done first; Novice Spelunker stays on top while unfinished.
@@ -1382,9 +1411,14 @@ function refresh()
                 if share(a) ~= share(b) then return share(a) > share(b) end
                 return a.name < b.name
             end)
-            local points = ns.legacyPointSummary and ns.legacyPointSummary(native)
-            if points and term == "" then note(points) end
-            if term == "" and legacyFilter == "todo" then
+            local imported = native.challengeCapturedAt or native.capturedAt
+            local stamp = type(imported) == "number" and type(date) == "function" and "seen " .. date("%m-%d %H:%M", imported) or "time unknown"
+            local points, trees, spent, budget
+            if ns.legacyPointSummary then points, trees, spent, budget = ns.legacyPointSummary(native) end
+            if points and term == "" then
+                row(points, nil, nil, {glyph="legacy", sub=trees, right=stamp, rightColor=C.muted, bar=spent and budget and budget > 0 and spent / budget or nil})
+            end
+            if term == "" and shownView == "todo" then
                 local candidates = ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot, native) or {}
                 if #candidates > 0 then
                     -- The two best fits; the challenge itself lists every dungeon with its levels.
@@ -1405,17 +1439,15 @@ function refresh()
                     bar=mark == "missing" and total > 1 and done / total or nil, rightColor=mark == "missing" and C.dim or words[mark][2],
                     right=(mark == "missing" and total > 0 and done .. "/" .. total or words[mark][1]) .. " · +" .. challenge.points})
             end)
-            local imported = native.challengeCapturedAt or native.capturedAt
-            local stamp = type(imported) == "number" and type(date) == "function" and date("%m-%d %H:%M", imported)
-            note("Account challenges · seen " .. (stamp or "at an unknown time"))
+            if not points or term ~= "" then note("Account challenges · " .. stamp) end
         end
     elseif tab == "Crafting" then
         local characters = {}
         for _, c in pairs(type(FCCDB) == "table" and type(FCCDB.characters) == "table" and FCCDB.characters or {}) do
             if type(c) == "table" and type(c.name) == "string" then characters[#characters + 1] = c end
         end
-        if craftView == "dream" and not feral then craftView = "mine" end
-        if craftView == "account" then
+        if shownView == "dream" and not feral then shownView = "mine" end
+        if shownView == "account" then
             table.sort(characters, function(a, b)
                 if (a.level or 0) ~= (b.level or 0) then return (a.level or 0) > (b.level or 0) end
                 return a.name < b.name
@@ -1431,7 +1463,7 @@ function refresh()
                 row(c.name, nil, nil, {card=true, color=cc and {cc.r, cc.g, cc.b}, right=(c.className or c.classFile or "?") .. " " .. (c.level or "?"),
                     sub=(#list > 0 and table.concat(list, ", ") or "no professions seen yet") .. (not c.professions and #list > 0 and " · last known" or "")})
             end)
-        elseif craftView == "plan" then
+        elseif shownView == "plan" then
             section("Planned professions", "Planned coverage " .. #professionNames .. "/9")
             paged("plan", professionPlan, 3, function(plan)
                 row(plan[2] .. " · " .. plan[4] .. " + " .. plan[5], nil, nil, {card=true, sub=plan[6], right=plan[3]})
@@ -1445,7 +1477,7 @@ function refresh()
                 {"Enchanting", "Druid and Warlock. Send tradeable Dream reagents to Druid."},
                 {"Rogue alternative", "Leatherworking ×2 and Skinning ×1. Total coverage stays the same."},
             }, 2, function(s) row(s[1], nil, nil, {card=true, sub=s[2]}) end)
-        elseif craftView == "dream" then
+        elseif shownView == "dream" then
             local dream = index[220606]
             if dream then itemRow(dream, itemLine(dream)) end
             section("Crafting readiness")
@@ -1653,6 +1685,8 @@ local function createWindow()
         goTop()
         refresh()
     end)
+    ui.legend = window:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    ui.legend:SetPoint("TOPRIGHT", -18, -94); ui.legend:SetTextColor(unpack(C.muted))
     filter = ui.button(window, "Role", 100)
     filter:SetScript("OnClick", function()
         if not p then return end
@@ -1684,7 +1718,7 @@ local function createWindow()
     scroll = CreateFrame("ScrollFrame", nil, window)
     content = CreateFrame("Frame", nil, scroll)
     content:SetSize(width - 38, 1); scroll:SetScrollChild(content)
-    ui.bar = ui.scrollBar(scroll, window)
+    ui.bar = ui.scrollBar(scroll, window, function(step) if ui.flip then ui.flip(step) end end)
     if UISpecialFrames then UISpecialFrames[#UISpecialFrames+1] = window:GetName() end
     window:Hide()
 end
@@ -1703,7 +1737,7 @@ end
 
 function ns.showSection(section)
     createWindow()
-    pages, legacyFilter, craftView = {}, "todo", "mine"
+    pages, chosen = {}, {}
     tab,selectedItem,selectedEntry,selectedDungeon,selectedLegacyChallenge=section,nil,nil,nil,nil
     if section=="Dungeons" and type(GetInstanceInfo)=="function" then
         local ok,name,instanceType=pcall(GetInstanceInfo)
@@ -1732,6 +1766,8 @@ init:SetScript("OnEvent", function(self)
         minimap = CreateFrame("Button", "FCCResearchMinimapButton", Minimap)
         minimap:SetSize(28, 28)
         local face = ui.portrait(minimap, 28)
+        -- Same level as the button, so the hover light lands on the picture and not behind it.
+        if minimap:GetFrameLevel() then face:SetFrameLevel(minimap:GetFrameLevel()) end
         face:SetAllPoints(minimap); face.icon:SetTexture(ns.classIcon(currentClass()))
         minimap:SetHighlightTexture(ui.media("disc"), "ADD")
         local hl = minimap.GetHighlightTexture and minimap:GetHighlightTexture()

@@ -169,10 +169,12 @@ function ui.shadow(frame, size)
     end
 end
 
--- Thin scrollbar beside a ScrollFrame, hidden while everything fits. The wheel works over the whole list.
-function ui.scrollBar(scroll, parent)
+-- Thin scrollbar beside a ScrollFrame, hidden while everything fits. The wheel works over the whole list; with
+-- nothing to scroll it calls `flip` with 1 (down) or -1 (up).
+function ui.scrollBar(scroll, parent, flip)
     local bar = CreateFrame("Slider", nil, parent)
     bar:SetWidth(6)
+    if bar.EnableMouse then bar:EnableMouse(true) end
     bar:SetPoint("TOPLEFT", scroll, "TOPRIGHT", 6, 0); bar:SetPoint("BOTTOMLEFT", scroll, "BOTTOMRIGHT", 6, 0)
     local track = bar:CreateTexture(nil, "BACKGROUND")
     track:SetAllPoints(bar); track:SetColorTexture(1, 1, 1, 0.05)
@@ -204,6 +206,8 @@ function ui.scrollBar(scroll, parent)
         self:Go(offset)
     end
     if scroll.EnableMouseWheel then scroll:EnableMouseWheel(true) end
-    scroll:SetScript("OnMouseWheel", function(_, delta) bar:Go(bar.offset - delta * 60) end)
+    scroll:SetScript("OnMouseWheel", function(_, delta)
+        if bar.range > 0 then bar:Go(bar.offset - delta * 60) elseif flip then flip(delta > 0 and -1 or 1) end
+    end)
     return bar
 end
