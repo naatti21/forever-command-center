@@ -1,8 +1,10 @@
 # In-game companion
 
-Use `/fcc` or the minimap button to open the character overview. It explains confirmed missing Legacy opportunities in the character’s advisory level band and displays observed XP, professions and existing item targets. The optional gear-target tracker can hide during combat.
+Use `/fcc` or the minimap button to open the character overview. Drag the minimap button to move it around the minimap. It explains confirmed missing Legacy opportunities in the character’s advisory level band and displays observed XP, professions and existing item targets. The optional gear-target tracker can hide during combat.
 
-Briefing shows up to three missing Legacy dungeons first. Expand the rest or open a dungeon to inspect its criteria. You can use any listed character. Suggested levels do not guarantee entry. Once FCC observes a completion, the suggestion clears across that ruleset. Hardcore and normal progress stay separate. Characters with an unconfirmed ruleset use only their own observations.
+Briefing shows up to three missing Legacy dungeons first. Use Next for the rest or open a dungeon to inspect its criteria. You can use any listed character. Suggested levels do not guarantee entry. Once FCC observes a completion, the suggestion clears across that ruleset. Hardcore and normal progress stay separate. Characters with an unconfirmed ruleset use only their own observations.
+
+Gear, Legacy and Professions have a row of buttons under the tabs for their views, such as Worn, Dungeons and Targets in Gear. Lists show one page at a time; use Previous and Next. Back appears when you open an item, a dungeon or a challenge.
 
 | Command | Opens |
 | --- | --- |

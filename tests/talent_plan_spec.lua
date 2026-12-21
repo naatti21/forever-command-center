@@ -26,6 +26,9 @@ local function widget(kind)
     function w:SetTexCoord() end
     function w:SetBlendMode() end
     function w:SetTextColor() end
+    function w:SetVertexColor() end
+    function w:SetHighlightTexture() end
+    function w:SetShown(on) self.shown = on end
     function w:SetJustifyH() end
     function w:SetClampedToScreen() end
     function w:GetStringHeight() return 12 end
@@ -56,6 +59,7 @@ end
 function CreateFrame(kind, _, parent) local w = widget(kind); w.parent = parent; return w end
 
 assert(loadfile(base .. "TalentTrees.lua"))("ForeverCommandCenter", ns)
+assert(loadfile(base .. "Style.lua"))("ForeverCommandCenter", ns)
 assert(loadfile(base .. "TalentPlan.lua"))("ForeverCommandCenter", ns)
 local events = created[1]
 assert(events.events.ADDON_LOADED and events.events.PLAYER_LEVEL_UP)
@@ -171,7 +175,7 @@ equal(markerOn(buttons[502]), nil)
 FCCPersonalDB.ui.talentMarks = false
 ns.updateTalentHighlight()
 equal(markerOn(buttons[504]), nil); assert(markerOn(buttons[503]).glow.shown)
-equal(panel.toggle.text, "Show marks")
+equal(panel.toggle.label.text, "Show marks")
 panel.toggle.scripts.OnClick()
 equal(FCCPersonalDB.ui.talentMarks, true); assert(markerOn(buttons[504]))
 -- The next pick in a tree the window does not show: the panel says where it is.

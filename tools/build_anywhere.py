@@ -12,9 +12,9 @@ VERSION = (ROOT/"VERSION").read_text(encoding="utf-8").strip()
 def pack(name, source):
     out = ROOT/"dist"/name
     with ZipFile(out,"w",ZIP_DEFLATED) as z:
-        for path in sorted(source.glob("*")):
+        for path in sorted(source.rglob("*")):
             if path.is_file():
-                info=ZipInfo(f"{source.name}/{path.name}",(2026,12,6,0,0,0))
+                info=ZipInfo(f"{source.name}/{path.relative_to(source).as_posix()}",(2026,12,6,0,0,0))
                 info.compress_type=ZIP_DEFLATED
                 z.writestr(info,path.read_bytes())
     return hashlib.sha256(out.read_bytes()).hexdigest()

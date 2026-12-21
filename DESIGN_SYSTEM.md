@@ -28,3 +28,13 @@ The Alliance roster supplies the dark navy and gold reference. Use deep navy for
 Use compact rows, consistent horizontal padding, keyboard focus rings, visible labels and semantic headings. Keep item details activatable by keyboard and touch. Make secondary diagnostics expandable. Use the same display vocabulary across views: Observed, Estimate, Confirmed simulation, Screening, Theory and Unknown. Fit a two-column working area on wide screens and a stacked layout at narrower widths. Compact mode is a local preference.
 
 Direct links use a view hash and optional item/dungeon identifier. Role, character selection, search text and compact mode survive navigation. User goals remain separate from observations and research.
+
+## In-game addon (0.22)
+
+`addon/ForeverCommandCenter/Style.lua` is the addon's kit: palette (`ns.ui.color`), button, tab, search box, portrait, scrollbar and shadow. Views use these controls and never style a frame themselves. Glyphs are FCC's own drawings from `tools/build_addon_media.py`, white and tinted at runtime. Item, spell and class icons come from the game.
+
+- One window size on every view. Lists are paged to fit it.
+- A tab's views sit on one strip under the tabs. Gold marks the open view and the chosen filter.
+- A row reads left to right: glyph or icon, name, one muted line below, status on the right. An arrow means that it opens something.
+- State is told in words and by a glyph: check for done, open ring for missing, dash for not observed.
+- Render views without the game: `FCC_VIEW=legacy python tools/preview_addon.py tests/fixtures/addon-preview.lua out.png`. Game icons show as placeholders. Before and after pictures are in `docs/design/addon-style/`.

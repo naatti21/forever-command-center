@@ -1,6 +1,6 @@
 # PROJECT_STATE: Forever Command Center
 
-Updated: 2026-12-20 · Version: 0.21.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+Updated: 2026-12-21 · Version: 0.22.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
 
 ## What it is
 
@@ -28,6 +28,7 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 
 ## Done (main)
 
+0.22.0: Addon window restyled and its menus simplified (Teemu 2026-12-21: clear menus, no long lists). `Style.lua` (`ns.ui`) holds the palette and every control; `Media/*.tga` are FCC's own drawings from `tools/build_addon_media.py`; `tools/preview_addon.py tests/fixtures/addon-preview.lua out.png` (view by `FCC_VIEW`) renders the window without WoW. The TOC changed, so the update waits until WoW is closed. Not seen in the real client: fonts, masks, scrollbar, dragging the minimap button.
 0.21.0 preview on top of #45: phone Briefing projects observations by character, keeps the full PC snapshot and profiles separate, and compares Legacy sub-capture times independently. Older backups can lack XP and challenges. No Google pairing changes.
 0.20.0 preview: opt-in Google Drive app storage. See DRIVE_SETUP.md. Windows DPAPI, real Google consent, common app storage across both OAuth clients and Android cold starts still need a device check. No real account configured.
 0.19.1: The bridge reports plans from the last successful AppPlans.lua write or content check. Talents matches the character, class, talent string and save time separately from the talent-window observation.
@@ -70,7 +71,7 @@ Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + up
 - Every surface (addon, desktop, 390 px phone) must show something sensible; never a bare "unknown" when a lower bound exists.
 - Visual reference: Blizzard Armory (modern, calm). UI text, code and commits in English; Teemu gets Finnish.
 - Desktop and phone always on the same version, updated automatically.
-- Addon window has no "More" menu (Teemu 2026-12-18: things one click away). Tabs: Briefing, Gear, Talents, Legacy, Professions (internal id `Crafting`); Dungeons, Targets, Research and Patch open from the Gear tab's Research list and Back returns to Gear (0.15.1). The window is one fixed size (680×512, clamped to the screen) on every tab and subview and re-anchors to its centre after a drag, so switching tabs never moves it (0.16.3).
+- Addon window has no "More" menu (Teemu 2026-12-18: things one click away). Tabs: Briefing, Gear, Talents, Legacy, Professions (internal id `Crafting`); a tab with several views shows them on one strip under the tabs (Gear: Worn, Dungeons, Targets, Research, Patch; Legacy: To do, Complete, All; Professions: My skills, Characters, Alliance plan, Idol of the Dream), and Back appears only on detail pages (0.22.0). Lists are paged to fit the window instead of growing (`paged` in `ResearchUI.lua`). The window is one fixed size (680×512, clamped to the screen) on every tab and subview and re-anchors to its centre after a drag, so switching tabs never moves it (0.16.3).
 
 ## Next
 
