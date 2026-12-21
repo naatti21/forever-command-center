@@ -388,7 +388,7 @@ function phoneObservations(local, copy) {
         const pc=rows.get(remote.id);
         const fresh=!pc || remote.capturedAt>(pc.capturedAt??0) ||
             (remote.capturedAt===pc.capturedAt && !pc.xpMax && remote.xpMax && remote.level===pc.level);
-        const row=fresh ? {...remote,source:"Drive"} : {...pc};
+        const row=fresh ? {...remote,realm:pc?.realm,source:"Drive"} : {...pc};
         const a=pc?.legacy, b=remote.legacy;
         if (!row.legacy && (a || b)) row.legacy=a||b;
         if (a && b && typeof a.hardcore==="boolean" && a.hardcore===b.hardcore) {
@@ -400,14 +400,23 @@ function phoneObservations(local, copy) {
                 row.legacy[stamp]=time(latest);
             }
         }
+        else if (a && b) {
+            // Different or unknown rulesets cannot share individual Legacy fields.
+            row.legacy=b.capturedAt>=a.capturedAt ? b : a;
+        }
         rows.set(row.id,row);
     }
     return [...rows.values()];
+}
+function phoneName(rows,r) {
+    return rows.some(x=>x.id!==r.id && x.name===r.name) ? r.name+" · "+(r.realm||r.id) : r.name;
 }
 let phoneChoice;
 const phoneExpanded=new Set();
 function phoneBriefing(drive) {
     const rows=phoneObservations(snapshots,drive.copy);
+    if (phoneChoice && (!rows.some(x=>x.id===phoneChoice) || snapshots.some(x=>x.id===phoneChoice))) phoneChoice=null;
+    const name=r=>phoneName(rows,r);
     const selected=rows.find(x=>x.id===phoneChoice) ?? rows.find(x=>x.id===current()?.id) ?? rows[0];
     const main=element(view,"div","","phone-brief");
     const toolbar=element(main,"div","","phone-source");
@@ -428,10 +437,9 @@ function phoneBriefing(drive) {
     if (!selected) return;
 
     const choose=r=>{
-        phoneChoice=r.id;
         const pc=snapshots.find(x=>x.id===r.id);
         if (pc) { picker.value=identity(pc); chooseCharacter(); }
-        else render();
+        else { phoneChoice=r.id; render(); }
     };
     const now=Date.now()/1000;
     const rest=new Map(rows.map(r=>[r.id,briefRest(r,now)]));
@@ -453,7 +461,7 @@ function phoneBriefing(drive) {
     const hero=element(main,"article","","phone-hero");
     const switcher=element(hero,"select");
     switcher.setAttribute("aria-label","Briefing character");
-    for (const r of ranked) element(switcher,"option",r.name+" · L"+r.level+" "+(r.realm??r.classFile??"")).value=r.id;
+    for (const r of ranked) element(switcher,"option",name(r)+" · L"+r.level+" "+(r.classFile??"")).value=r.id;
     switcher.value=selected.id;
     switcher.onchange=()=>choose(rows.find(r=>r.id===switcher.value));
     const estimate=pool(selected);
@@ -465,7 +473,7 @@ function phoneBriefing(drive) {
             (estimate.wellRested?" · Well Rested "+estimate.wellRested:""),"fine-print");
     }
     if (best && best!==selected) {
-        const b=element(hero,"button","Most rested · "+best.name+" · "+label(best),"phone-best");
+        const b=element(hero,"button","Most rested · "+name(best)+" · "+label(best),"phone-best");
         b.onclick=()=>choose(best);
     }
     function fold(parent,key,title) {
@@ -489,13 +497,24 @@ function phoneBriefing(drive) {
             element(head,"strong",run.name);
             element(head,"span",run.low+"–"+run.high);
             if (run.missing) {
-                const names=run.characters.map(r=>r.name).join(", ");
+                const names=run.characters.map(name).join(", ");
                 element(line,"small","Legacy missing"+(names?" · "+names:""),"phone-goal");
             }
         });
     }
     group("Dungeons now",runs.now,"now");
     if (runs.next.length) group("Coming up",runs.next,"next");
+    const other=new Map();
+    for (const run of briefingModel.dungeonOptions(rows)) {
+        if (run.band[1]>=selected.level || typeof selected.legacy?.hardcore!=="boolean" ||
+            selected.legacy.hardcore!==run.character.legacy?.hardcore) continue;
+        if (!other.has(run.title)) other.set(run.title,new Set());
+        other.get(run.title).add(name(run.character));
+    }
+    if (other.size) {
+        const alts=fold(board,"other","Legacy runs for lower-level alts ("+other.size+")");
+        for (const [title,names] of other) element(alts,"p",title+" · "+[...names].join(", "));
+    }
     element(board,"small","Suggested levels, not entry requirements. "+
         (ledger.observedAt?"Legacy checked "+when(ledger.observedAt)+".":"No shared Legacy check yet."),"fine-print");
     const roster=element(main,"article","","phone-rest");
@@ -505,7 +524,7 @@ function phoneBriefing(drive) {
         b.setAttribute("aria-pressed",String(r===selected));
         b.onclick=()=>choose(r);
         const left=element(b,"span");
-        element(left,"strong",r.name+" · "+r.level);
+        element(left,"strong",name(r)+" · "+r.level);
         element(left,"small",r.source+" · "+when(r.capturedAt));
         const right=element(b,"span");
         element(right,"strong",label(r));

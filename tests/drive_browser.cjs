@@ -88,9 +88,13 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
             const newer={...older,capturedAt:200,level:26,xpMax:9000,restedXP:8000};
             const merge=(pc,drive)=>phoneObservations([pc],{data:{characters:[drive]}})[0];
             const oldFormat=merge({...older,xpMax:10000,restedXP:3000},{...older,level:27,capturedAt:300});
-            return [merge(newer,older).source,merge(older,newer).source,oldFormat.level,!!briefRest(oldFormat).reason,
+            const local={...older,legacy:{hardcore:true,capturedAt:150,allocations:[]}};
+            const remote={...older,legacy:{hardcore:false,capturedAt:160}};
+            const twins=[older,{...older,id:"other-realm"}];
+            return [merge(local,remote).legacy.hardcore,merge(local,remote).legacy.allocations===undefined,
+                phoneName(twins,twins[0])!==phoneName(twins,twins[1]),merge(newer,older).source,merge(older,newer).source,oldFormat.level,!!briefRest(oldFormat).reason,
                 merge({...newer,level:60},older).level];
-        }),["PC","Drive",27,true,60]);
+        }),[false,true,true,"PC","Drive",27,true,60]);
         for (const width of [360,390]) {
             await page.setViewportSize({width,height:844});
             assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -100,6 +104,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
         await box.getByText("Outside rest area",{exact:true}).first().waitFor();
         assert.equal(await selected.inputValue(),"name:3:AltMage");
         assert.equal(await page.evaluate(()=>current().level),34);
+        await page.evaluate(()=>chooseCharacter());
+        assert.equal(await selected.inputValue(),"name:4:TestDruid");
         await box.getByText("Settings",{exact:true}).click();
         await page.locator("#drive-backup input").check();
         await page.locator("#drive-backup").getByText("Open Character Briefing").click();
