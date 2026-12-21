@@ -25,7 +25,7 @@ is read-only. It never replaces profiles, writes to WoW or selects simulation we
    the JSON, codes, URLs with tokens, or credential file. Connecting enables real uploads.
 4. Start FCC with the usual WoW account. After **Drive backup · Uploaded** appears,
    open the phone PWA once with Tailscale and the PC online. Use the same HTTPS address
-   as above. Reload once if necessary to install the new offline shell. Expand Drive
+   as above. Reload once if necessary to install the new offline shell. From Briefing, open Settings and expand Drive
    backup, select **Connect Drive** and choose the same account. Verify a character.
 5. Optionally enable **Try Google sign-in automatically on launch** after the first
    download. This attempts a top-level Google redirect on a clean /connected launch,
@@ -33,13 +33,13 @@ is read-only. It never replaces profiles, writes to WoW or selects simulation we
    if cookies expire, Android changes browser contexts, or Google requests interaction.
    Connect again manually if needed. No background push or permanent browser grant.
    An active page checks at most once per minute automatically when refreshed by FCC.
-   Refresh Drive checks immediately. A different browser or origin needs setup again.
+   Refresh Drive in Briefing checks immediately. A different browser or origin needs setup again.
 
 ## What is stored
 
 The PC sends one private, unshared appDataFolder JSON file per pairing. It contains
 a random channel ID, character identity (including realm when known), display name,
-class, level, observation time, equipped slot numbers and item IDs. No raw saves,
+class, level, observation time, equipped slot numbers and item IDs. It also includes XP, rested state, Well Rested rank and dungeon-related Legacy criteria with their ruleset and observation times. No raw saves,
 inventory, chat, logs, prices, account paths, imported plans or weights. Google can
 process this data. It is not end-to-end encrypted. The Drive API scope permits both
 reading and writing this project's app folder. Phone code only reads. Drive quota applies.
@@ -59,7 +59,7 @@ Compare the same character's WoW observation and Drive upload times. Lock the ph
 close FCC on it, change a visible level or gear slot and log out normally. Wait for
 the PC's new upload time before powering off. Open FCC on the phone with internet,
 then close and reopen without internet. Check the same level and timestamps in
-the Drive panel. The rest of the app can still show older PC data. Test a broken
+the phone Briefing. The rest of the app can still show older PC data. Test a broken
 connection before upload too. The prior backup must survive. No guarantee if the
 game never wrote, Windows shut down before acknowledgment, browser data was evicted,
 or the device never fetched a copy. Unsent changes rely on the saved WoW file on

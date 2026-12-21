@@ -7,7 +7,7 @@ const driveBackup = (() => {
     const autoKey = "fcc.drive.auto";
     let startup = location.pathname==="/connected" && !location.hash;
     const root = document.querySelector("#drive-backup");
-    let grant, denied = false, channel, selected, running, message = "", next = 0;
+    let grant, denied = false, channel, running, message = "", next = 0;
     const incoming = new URLSearchParams(location.hash.slice(1));
     if (incoming.has("access_token") || incoming.has("error")) {
         history.replaceState(null, "", "/connected");
@@ -56,6 +56,19 @@ const driveBackup = (() => {
                 ids.has(r.id) || !Number.isInteger(r.level) || r.level<1 || r.level>60 ||
                 !Number.isSafeInteger(r.capturedAt) || r.capturedAt<=0 || r.capturedAt>Date.now()/1000+600 ||
                 !Array.isArray(r.equipment) || r.equipment.length>19) return false;
+            const integer=n=>Number.isSafeInteger(n) && n>=0;
+            const optional=(x,fields,test)=>fields.every(k=>x[k]===undefined || test(x[k]));
+            const bool=x=>typeof x==="boolean";
+            const list=(a,test)=>a===undefined || (Array.isArray(a) && a.length<=100 && a.every(x=>x && test(x)));
+            const entry=x=>optional(x,["name"],n=>typeof n==="string" && n.length<=512) &&
+                optional(x,["complete"],bool) && optional(x,["id","assetID","index"],integer);
+            const l=r.legacy;
+            if (!optional(r,["restedXP","xp","xpMax"],integer) || !optional(r,["isResting"],bool) ||
+                !optional(r,["xpStatus"],x=>x==="inconsistent")) return false;
+            if (l!==undefined && (!l || !integer(l.capturedAt) || !optional(l,["hardcore"],bool) ||
+                !optional(l,["challengeCapturedAt","allocationCapturedAt"],integer) ||
+                !list(l.allocations,x=>x.spellID===1225478 && integer(x.rank)) ||
+                !list(l.challenges,x=>integer(x.id) && entry(x) && list(x.criteria,entry)))) return false;
             ids.add(r.id);
             const slots = new Set();
             for (const e of r.equipment) {
@@ -131,40 +144,30 @@ const driveBackup = (() => {
         }
         if (message) element(box,"p",message,"fine-print");
         if (!copy) {element(box,"p","No Drive copy on this device yet.");return;}
-        const rows=copy.data.characters;
-        const select=element(box,"select");
-        select.setAttribute("aria-label","Backup character");
-        for (const r of rows) {
-            const realm=anywhere.snapshot()?.snapshot?.characters?.find(x=>x.id===r.id)?.realm;
-            const suffix=realm || (rows.some(x=>x.id!==r.id && x.name===r.name) ? r.id : "");
-            element(select,"option",r.name+(suffix?" · "+suffix:"")).value=r.id;
-        }
-        const r=rows.find(x=>x.id===selected) || rows.find(x=>x.id===current()?.id) || rows[0];
-        select.value=r.id;
-        select.onchange=()=>{selected=select.value;draw(config,phone);root.querySelector("details").open=true;};
-        element(box,"h3",r.name+" · Level "+r.level+" "+r.classFile);
-        element(box,"p","WoW observation · "+stamp(r.capturedAt*1000)+" · "+agoText(r.capturedAt));
-        element(box,"p","Drive upload · "+stamp(copy.uploaded),"fine-print");
-        const local=anywhere.snapshot()?.snapshot?.characters?.find(x=>x.id===r.id);
-        if (local?.capturedAt>r.capturedAt) element(box,"p","The PC snapshot below is newer.","callout warn");
-        const gear=element(box,"details");
-        element(gear,"summary",r.equipment.length?"Equipment ("+r.equipment.length+")":"Equipment not recorded");
-        for (const e of r.equipment) element(gear,"p",gearSlots[e.slot-1]+" · "+itemTitle(e.itemID));
-        element(box,"p","The rest of FCC uses the separate PC snapshot.","fine-print");
+        element(box,"p","Last Drive upload · "+stamp(copy.uploaded),"fine-print");
+        linkTo(box,"Open Character Briefing","command");
         element(box,"button","Forget Drive copy","secondary").onclick=()=>{
-            grant=null; selected=null; localStorage.removeItem(copyKey); localStorage.removeItem(autoKey); message=""; previous=null; refresh();
+            grant=null; localStorage.removeItem(copyKey); localStorage.removeItem(autoKey); message=""; previous=null; refresh();
         };
+    }
+    function briefing() {
+        const config=anywhere.drive();
+        if (location.protocol!=="https:" || !config) return null;
+        return {copy:cached(config), message:denied && !grant ? "Sign in again to check for newer data." : message, granted:Boolean(grant), paired:Boolean(config.fileId),
+            retry:()=>{ next=0; refresh(); }, connect:()=>authorize(config)};
     }
     let previous;
     function refresh() {
         const config=anywhere.drive();
         if (!config || config.state==="disabled") {
             if (channel) { grant=null; localStorage.removeItem(copyKey); localStorage.removeItem(autoKey); }
+            if (channel && document.body.dataset.view==="command") queueMicrotask(render);
             channel=null; previous=null; root.hidden=true; root.replaceChildren(); return;
         }
-        if (channel && channel!==config.channel) { localStorage.removeItem(copyKey); selected=null; }
+        if (channel && channel!==config.channel) { localStorage.removeItem(copyKey); }
         channel=config.channel;
         const phone=location.protocol==="https:";
+        root.toggleAttribute("data-phone",phone);
         if (grant && (grant.channel!==channel || grant.until<=Date.now())) grant=null;
         if (startup && phone && !grant && config.fileId) { startup=false; void resume(config); }
         if (phone && grant && config.fileId && !running && Date.now()>=next) {
@@ -180,7 +183,8 @@ const driveBackup = (() => {
         const open=root.querySelector("details")?.open;
         root.hidden=false;
         draw(config,phone);
-        if (open || (phone && grant)) root.querySelector("details").open=true;
+        if (open || phone) root.querySelector("details").open=true;
+        if (phone && document.body.dataset.view==="command") render();
     }
-    return {refresh};
+    return {refresh,briefing};
 })();

@@ -61,11 +61,12 @@ const anywhere = (() => {
         const shell=document.documentElement.dataset.fccVersion;
         const mismatch=shell && data.appVersion && shell!==data.appVersion;
         // Each part is its own span so the narrow phone header can drop "Online" (only "Offline" matters there).
-        const parts=[[!tried?"Connecting…":online?"Online":"Offline",online?"status-online":null],
+        const plan=document.body.classList.contains("phone-plan");
+        const parts=[[plan?(tried?(online?"PC online":"PC offline"):"Connecting…"):!tried?"Connecting…":online?"Online":"Offline",online&&!plan?"status-online":null],
             [data.queue.length?data.queue.length+" pending":null],
             [blocked?blocked+" conflict"+(blocked===1?"":"s"):null],
-            [row?name+" "+(captured?agoText(captured,now):"· time missing"):tried?"No character data":null],
-            ["PC sync "+(Number.isFinite(synced)?agoText(synced,now):"never")],
+            [plan?null:row?name+" "+(captured?agoText(captured,now):"· time missing"):tried?"No character data":null],
+            [plan?null:"PC sync "+(Number.isFinite(synced)?agoText(synced,now):"never")],
             [mismatch?"App "+shell+" · PC "+data.appVersion:"FCC "+shell]].filter(([text])=>text);
         node.replaceChildren(...parts.map(([text,cls],index)=>{
             const span=document.createElement("span");
@@ -96,7 +97,7 @@ const anywhere = (() => {
         }
         const hint=document.querySelector("#game-data-hint");
         if(hint) {
-            const advice=unreachable?"Can't reach your PC. Is it on, with FCC running?"
+            const advice=plan?syncIssue:unreachable?"Can't reach your PC. Is it on, with FCC running?"
                 : syncIssue || (tried&&!row?"Log in to WoW and click Sync in FCC."
                     :row&&stale?"Log in as "+name+" and click Sync in FCC in WoW.":"");
             hint.textContent=[advice,mismatch?"Versions differ. Save edits and reload when connected.":""].filter(Boolean).join(" ");

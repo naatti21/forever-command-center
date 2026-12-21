@@ -54,49 +54,83 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
                 const headers={"access-control-allow-origin":home};
                 if(mode==="offline")return route.abort();
                 if(mode==="denied")return route.fulfill({status:401,headers});
-                const meta={modifiedTime:"2026-01-01T10:00:00Z",version:mode==="ready"?"2":"3"};
-                const data={version:1,channel:mode==="wrong"?"other":channel,characters:[{name:"Test Druid",classFile:"DRUID",id:"name:4:TestDruid",level:36,capturedAt:1700000500,equipment:[{slot:1,itemID:18420}]}]};
+                const stamp=Math.floor(Date.now()/1000)-7200;
+                const meta={modifiedTime:new Date((stamp+30)*1000).toISOString(),version:mode==="ready"?"2":"3"};
+                const data={version:1,channel:mode==="wrong"?"other":channel,characters:[{name:"Test Druid",classFile:"DRUID",id:"name:4:TestDruid",level:36,capturedAt:stamp,equipment:[{slot:1,itemID:18420}],
+                    xpMax:10000,restedXP:mode==="invalid"?-10:8200,isResting:true,legacy:{hardcore:false,capturedAt:stamp,allocations:[],
+                        challenges:[{id:62031,name:"Spelunker",criteria:[{index:1,name:"Gnomeregan",complete:false}]}]}},
+                    {name:"Alt Mage",classFile:"MAGE",id:"name:3:AltMage",level:35,capturedAt:stamp,equipment:[],xpMax:10000,restedXP:12200,isResting:false,legacy:{hardcore:false,capturedAt:stamp,allocations:[]}},
+                    {name:"Max Priest",classFile:"PRIEST",id:"name:3:MaxPriest",level:60,capturedAt:stamp,equipment:[]}]};
                 return route.fulfill({headers,json:url.searchParams.has("alt")?data:meta});
             }
             unexpected.push(url.origin);return route.abort();
         });
         const page=await ctx.newPage();
         page.setDefaultTimeout(30000);
-        const box=page.locator("#drive-backup");
+        const box=page.locator(".phone-brief");
+        const selected=box.locator(".phone-hero select");
+        page.on("pageerror",error=>console.error(error.message));
         await page.goto(home+"/connected");
-        await box.locator("summary").click();
+
         await box.getByText("Connect Drive").click();
-        await box.getByText("Level 36",{exact:false}).waitFor();
+        await selected.locator("option:checked").filter({hasText:"Test Druid · L36"}).waitFor({state:"attached"});
         assert.equal(page.url(),home+"/connected");
         assert.equal(await page.evaluate(()=>current().level),34);
         assert.equal(await page.evaluate(()=>JSON.stringify(localStorage).includes("synthetic")),false);
         assert(await box.evaluate(e=>e.getBoundingClientRect().right<=innerWidth));
-        if(process.env.FCC_DRIVE_SHOT)await box.screenshot({path:process.env.FCC_DRIVE_SHOT});
-        await box.locator("input").check();
+        assert.match(await box.locator(".phone-number").innerText(),/83% rested/);
+        assert.match(await box.locator(".phone-runs").innerText(),/Legacy missing.*Test Druid.*Alt Mage/);
+        assert.match(await box.locator(".phone-runs").innerText(),/Razorfen Downs/);
+        assert.match(await box.locator(".phone-best").innerText(),/Alt Mage/);
+        assert.match(await box.locator(".phone-rest").innerText(),/Max level/);
+        assert.deepEqual(await page.evaluate(()=>{
+            const older={...current(),capturedAt:100,level:25};
+            const newer={...older,capturedAt:200,level:26,xpMax:9000,restedXP:8000};
+            const merge=(pc,drive)=>phoneObservations([pc],{data:{characters:[drive]}})[0];
+            const oldFormat=merge({...older,xpMax:10000,restedXP:3000},{...older,level:27,capturedAt:300});
+            return [merge(newer,older).source,merge(older,newer).source,oldFormat.level,!!briefRest(oldFormat).reason,
+                merge({...newer,level:60},older).level];
+        }),["PC","Drive",27,true,60]);
+        for (const width of [360,390]) {
+            await page.setViewportSize({width,height:844});
+            assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+            if(process.env.FCC_DRIVE_SHOT)await page.screenshot({path:process.env.FCC_DRIVE_SHOT+width+".png"});
+        }
+        await box.locator(".phone-best").click();
+        await box.getByText("Outside rest area",{exact:true}).first().waitFor();
+        assert.equal(await selected.inputValue(),"name:3:AltMage");
+        assert.equal(await page.evaluate(()=>current().level),34);
+        await box.getByText("Settings",{exact:true}).click();
+        await page.locator("#drive-backup input").check();
+        await page.locator("#drive-backup").getByText("Open Character Briefing").click();
+        await box.waitFor();
         online=false;
+        await page.goto(home+"/connected");
         await page.reload();
-        await box.getByText("Drive checked.").waitFor();
+        await page.locator("#drive-backup").getByText("Drive checked.").waitFor({state:"attached"});
         assert.equal(auth,2);
-        for(const m of ["wrong","offline","denied"]){
+        await page.locator("#anywhere-status").getByText("PC offline",{exact:false}).first().waitFor();
+        if(process.env.FCC_DRIVE_SHOT)await page.screenshot({path:process.env.FCC_DRIVE_SHOT+"-pc-off.png"});
+        for(const m of ["wrong","invalid","offline","denied"]){
             mode=m;
             await box.getByRole("button",{name:"Refresh Drive"}).click();
-            await box.getByText("Could not refresh",{exact:false}).waitFor();
-            await box.getByText("Level 36",{exact:false}).waitFor();
+            await box.getByText(/Could not refresh|Sign in again/).waitFor();
+            await selected.locator("option:checked").filter({hasText:"Test Druid · L36"}).waitFor({state:"attached"});
         }
         mode="decline";
         await page.reload();
-        await box.getByText("Drive access expired",{exact:false}).waitFor();
+        await page.locator("#drive-backup").getByText("Drive access expired",{exact:false}).waitFor({state:"attached"});
         assert.equal(auth,3);
-        await box.getByText("Level 36",{exact:false}).waitFor();
+        await selected.locator("option:checked").filter({hasText:"Test Druid · L36"}).waitFor({state:"attached"});
         const previous=reads;
         mode="broad";
         await page.reload();
-        await box.getByText("Drive access expired",{exact:false}).waitFor();
+        await page.locator("#drive-backup").getByText("Drive access expired",{exact:false}).waitFor({state:"attached"});
         assert.equal(auth,4);
         assert.equal(reads,previous);
         await page.goto(home+"/connected#access_token=synthetic&state=wrong&expires_in=3600&scope="+scope);
         await page.reload();
-        await box.getByText("Level 36",{exact:false}).waitFor();
+        await selected.locator("option:checked").filter({hasText:"Test Druid · L36"}).waitFor({state:"attached"});
         assert.equal(reads,previous);
         assert.deepEqual(unexpected,[]);
         console.log("Drive phone checks passed");

@@ -40,3 +40,7 @@ remain dormant. Copy an approved result again to enable gear points.
 ## Optional Drive preview
 
 The sync response exposes only backup state, UTC upload seconds, channel, public web client ID and file ID. No credential crosses the bridge. The phone pins that file in the same Google Cloud project's appDataFolder. It rejects a different channel, an older Drive revision and regressions in per-character observation times. Drive data is isolated from shared profiles and the observations database. See [Drive setup](DRIVE_SETUP.md).
+
+## 0.21 phone projection
+
+Version 1 Drive rows accept optional xp, xpMax, xpStatus, restedXP, isResting and legacy. Only the Well Rested allocation, matching dungeon criteria and their observation times and ruleset travel with the character. Earlier copies remain readable. Update the PC writer before testing. An older writer can reject the expanded file as unexpected. Never overwrite that file with an older client. Character identity and observation time decide the Briefing source. Upload time is not a game observation. Other surfaces remain on the full PC snapshot.

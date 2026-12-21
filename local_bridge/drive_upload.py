@@ -27,12 +27,73 @@ def _publish(state, config=None, uploaded=None, file_id=None):
                        webClientId=config.get("webClientId"))
 
 
+def _dungeon_key(name):
+    # Same matching rule as dashboard/legacy-model.js.
+    folded = name.lower().replace("’", "").replace("'", "")
+    return re.sub(r"[\W_]+", " ", folded).strip().removeprefix("the ")
+
+
+_catalog = Path(__file__).resolve().parents[1] / "research" / "legacy-dungeons.json"
+_dungeons = json.loads(_catalog.read_text(encoding="utf-8"))["dungeons"]
+_names = {_dungeon_key(n) for d in _dungeons for n in [d["name"], *d.get("aliases", [])]}
+_assets = {a for d in _dungeons for a in d.get("assetIDs", [])}
+
+
+def _pick(source, fields):
+    return {k: source[k] for k in fields if source.get(k) is not None}
+
+
+def _legacy(source):
+    out = _pick(source, ("hardcore", "capturedAt", "allocationCapturedAt"))
+    if "challenges" in source:
+        out["challengeCapturedAt"] = source.get("challengeCapturedAt") or source["capturedAt"]
+        out["challenges"] = []
+        for challenge in source["challenges"]:
+            criteria = [_pick(c, ("index", "assetID", "id", "name", "complete"))
+                        for c in challenge.get("criteria", [])
+                        if c.get("assetID") in _assets or _dungeon_key(c.get("name") or "") in _names]
+            if criteria or challenge["id"] in (62031, 64016):
+                out["challenges"].append(dict(_pick(challenge, ("id", "name", "complete")), criteria=criteria))
+    if "allocations" in source:
+        out["allocationCapturedAt"] = source.get("allocationCapturedAt") or source["capturedAt"]
+        nodes = source["allocations"]
+        rested = next((a for a in nodes if a.get("spellID") == 1225478 or a.get("name") == "Well Rested"), None)
+        if rested:
+            out["allocations"] = [{"spellID": 1225478, "rank": rested["rank"]}]
+        elif not any(a.get("tree") == "Adventure" and not isinstance(a.get("name"), str) for a in nodes):
+            out["allocations"] = []
+        # An unidentified Adventure node might be Well Rested. Keep only the observation time.
+    return out
+
+
+def _merge(prior, row):
+    # Logout can advance Legacy without changing the character timestamp.
+    result = (row if row["capturedAt"] >= prior["capturedAt"] else prior).copy()
+    old, new = prior.get("legacy"), row.get("legacy")
+    if not old or not new:
+        if old or new:
+            result["legacy"] = old or new
+        return result
+    if type(new.get("hardcore")) is not bool or new["hardcore"] != old.get("hardcore"):
+        result["legacy"] = max((new, old), key=lambda x: x["capturedAt"])
+        return result
+    merged = dict(hardcore=new["hardcore"], capturedAt=max(old["capturedAt"], new["capturedAt"]))
+    for field, stamp in (("challenges", "challengeCapturedAt"), ("allocations", "allocationCapturedAt")):
+        latest = max((new, old), key=lambda x: x.get(stamp, 0))
+        merged.update(_pick(latest, (field, stamp)))
+    result["legacy"] = merged
+    return result
+
+
 def _view(channel, rows):
     characters = []
     for row in rows:
         if not row.get("capturedAt") or not row.get("classFile"):
             continue
         entry = {k: row[k] for k in ("id", "name", "classFile", "level", "capturedAt")}
+        entry.update(_pick(row, ("xp", "xpMax", "restedXP", "isResting", "xpStatus")))
+        if row.get("legacy"):
+            entry["legacy"] = _legacy(row["legacy"])
         entry["equipment"] = sorted(
             ({"slot": i["slot"], "itemID": i["itemID"]} for i in row.get("equipment") or []),
             key=lambda i: i["slot"])
@@ -90,8 +151,7 @@ def _sync(config, view):
         known = {c["id"]: c for c in old["characters"]}
         for row in view["characters"]:
             prior = known.get(row["id"])
-            if prior is None or row["capturedAt"] >= prior["capturedAt"]:
-                known[row["id"]] = row
+            known[row["id"]] = row if prior is None else _merge(prior, row)
         view = _view(channel, known.values())
         if old == view:
             return _timestamp(files[0])

@@ -1,6 +1,6 @@
 # PROJECT_STATE: Forever Command Center
 
-Updated: 2026-12-20 · Version: 0.20.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+Updated: 2026-12-20 · Version: 0.21.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
 
 ## What it is
 
@@ -28,6 +28,7 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 
 ## Done (main)
 
+0.21.0 preview on top of #45: phone Briefing projects observations by character, keeps the full PC snapshot and profiles separate, and compares Legacy sub-capture times independently. Older backups can lack XP and challenges. No Google pairing changes.
 0.20.0 preview: opt-in Google Drive app storage. See DRIVE_SETUP.md. Windows DPAPI, real Google consent, common app storage across both OAuth clients and Android cold starts still need a device check. No real account configured.
 0.19.1: The bridge reports plans from the last successful AppPlans.lua write or content check. Talents matches the character, class, talent string and save time separately from the talent-window observation.
 

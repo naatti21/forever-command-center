@@ -66,6 +66,43 @@ class DriveUploadTest(unittest.TestCase):
         self.auth.access_token.assert_not_called()
         self.request.assert_not_called()
 
+    def test_upgrade_v1_with_only_briefing_data(self):
+        challenge = dict(id=62031, name="Novice Spelunker", complete=False, points=5,
+                         criteria=[dict(index=1, name="Localized", assetID=4275, complete=False),
+                                   dict(index=2, name="Deadmines"), dict(index=3, name="SECRET")])
+        legacy = dict(capturedAt=90, hardcore=False, pointBudget=10,
+                      challenges=[challenge, dict(id=2, name="SECRET")],
+                      allocations=[dict(name="Well Rested", rank=2), dict(name="SECRET", rank=1)])
+        row = dict(ROW, xp=0, xpMax=20, restedXP=0, isResting=False, legacy=legacy)
+        view = upload._view(CONFIG["channel"], [row])
+        self.request.side_effect = [{"files": [META]}, self.view, META]
+        upload._sync(CONFIG, view)
+        payload = json.loads(self.request.call_args.args[3])
+        self.assertEqual(payload, view)
+        self.assertNotIn("SECRET", repr(payload))
+        actual = payload["characters"][0]
+        self.assertEqual([actual[k] for k in ("xp", "xpMax", "restedXP", "isResting")], [0, 20, 0, False])
+        self.assertEqual(actual["legacy"], dict(
+            hardcore=False, capturedAt=90, challengeCapturedAt=90, allocationCapturedAt=90,
+            allocations=[dict(spellID=1225478, rank=2)],
+            challenges=[dict(id=62031, name="Novice Spelunker", complete=False, criteria=challenge["criteria"][:2])]))
+
+    def test_partial_legacy_uses_independent_clocks_and_confirmed_rules(self):
+        old = dict(ROW, legacy=upload._legacy(dict(capturedAt=90, hardcore=False, challenges=[],
+                                                   allocations=[dict(spellID=1225478, rank=1)])))
+        self.assertEqual(upload._merge(old, dict(ROW, capturedAt=110))["legacy"], old["legacy"])
+        incoming = dict(ROW, capturedAt=95, legacy=upload._legacy(dict(
+            capturedAt=105, hardcore=False, allocations=[dict(tree="Adventure", rank=2)])))
+        result = upload._merge(old, incoming)
+        self.assertEqual(result["capturedAt"], 100)
+        self.assertEqual(result["legacy"], dict(capturedAt=105, hardcore=False, challenges=[],
+                                                 challengeCapturedAt=90, allocationCapturedAt=105))
+        self.assertEqual(upload._merge(result, old), result)
+        for rules in (dict(hardcore=True), {}):
+            changed = upload._legacy(dict(capturedAt=111, allocations=[], **rules))
+            self.assertEqual(changed["allocations"], [])
+            self.assertEqual(upload._merge(old, dict(ROW, legacy=changed))["legacy"], changed)
+
     def test_worker(self):
         store = Mock(path=Path(CONFIG["source"]))
         stop = Mock()

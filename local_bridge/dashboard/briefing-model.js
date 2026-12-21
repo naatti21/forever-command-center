@@ -61,6 +61,31 @@ const briefingModel = (() => {
         return {rows:[...groups.values()],observedAt:imports.length ? time(imports[0]) : null};
     }
 
+    // Planning bands for the selected character, not instance entry requirements.
+    function phoneRuns(rows, selected) {
+        const now = [], next = [];
+        if (!Number.isInteger(selected?.level) || selected.level < 1) return {now,next};
+        const party = [selected, ...rows.filter(row => row !== selected &&
+            typeof selected.legacy?.hardcore === "boolean" && scope(row) === scope(selected))];
+        const missing = new Set();
+        for (const group of challenges(party,selected).rows) {
+            if (group.complete === true) continue;
+            for (const criterion of group.criteria) {
+                if (criterion.complete === false) missing.add(matched(criterion));
+            }
+        }
+        for (const entry of dungeons()) {
+            const {name,low,high} = findDungeon(entry) ?? {};
+            if (!Number.isInteger(low) || !Number.isInteger(high) || low < 1 || high < low || high < selected.level) continue;
+            const characters = party.filter(row => Number.isInteger(row.level) && low <= row.level && row.level <= high);
+            const list = selected.level < low ? next : now;
+            list.push({name,low,high,characters,missing:missing.has(name)});
+        }
+        now.sort((a,b) => b.missing-a.missing || a.high-b.high);
+        next.sort((a,b) => a.low-b.low || b.missing-a.missing);
+        return {now,next};
+    }
+
     function dungeonOptions(rows, profiles = () => ({}), itemLookup = () => undefined, evidenceFor = () => ({})) {
         return rows.flatMap(row => challenges(rows,row).rows.flatMap(group => {
             if (group.complete === true) return [];
@@ -130,7 +155,7 @@ const briefingModel = (() => {
         const alternative = options.slice(1).find(x=>!primary?.criterion || x.criterion!==primary.criterion) ?? options[1];
         return {primary,alternative,candidates:options};
     }
-    return {bands, challenges, dungeonOptions, next, wellRestedRank, useDungeonCatalog, dungeons};
+    return {bands, challenges, dungeonOptions, phoneRuns, next, wellRestedRank, useDungeonCatalog, dungeons};
 })();
 
 if (typeof module !== "undefined") module.exports = briefingModel;

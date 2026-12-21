@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.21.0 Phone Briefing
+
+- On paired phones, Briefing picks the newest character observation from the PC or your saved Drive copy. See estimated rested XP, time to full, and the most rested leveling character.
+- Check current and upcoming dungeon bands, missing Legacy goals and eligible alts together. Gear opens on demand. Manage Google sign-in in Settings.
+- Drive now also stores XP, resting state, Well Rested rank and dungeon challenge progress. Other tabs keep using the PC snapshot.
+
 ## 0.20.0 Optional Drive backup (preview)
 
 - After setup, the PC sends a compact character and gear snapshot to private Google Drive app storage. Open the read-only backup on the phone even after the PC shuts down. The last successful download stays available offline. No Google connection is made by default.

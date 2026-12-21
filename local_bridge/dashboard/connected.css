@@ -573,3 +573,29 @@ button:disabled{opacity:.55;cursor:default}
 #drive-backup input { width:auto; }
 #drive-backup select { width:100%; min-width:0; }
 #drive-backup .settings-block { min-width:0; }
+
+/* Private phone Briefing keeps Drive controls in Settings and reads only observations. */
+@media screen {
+    body.phone-plan .research-controls { display:none; }
+    body:not([data-view="settings"]) #drive-backup[data-phone] { display:none; }
+}
+.phone-brief { display:grid; grid-template-columns:minmax(0,1fr); gap:.65rem; max-width:42rem; overflow-wrap:anywhere; }
+.phone-brief article,.phone-brief details { margin:0; padding:.85rem; }
+.phone-source,.phone-row { display:flex; align-items:center; justify-content:space-between; gap:.6rem; }
+.phone-source { font-size:.86rem; color:var(--muted); }
+.phone-source span:last-child { white-space:nowrap; }
+.phone-source strong { color:var(--text); font-size:.95rem; }
+.phone-source button { padding:.42rem .65rem; }
+.phone-hero { display:grid; grid-template-columns:minmax(0,1fr); gap:.35rem; background:linear-gradient(130deg,var(--raised),var(--surface)); }
+.phone-hero select,.phone-hero progress { width:100%; min-width:0; accent-color:var(--rest); }
+.phone-number { font-size:1.55rem; color:var(--rest); }
+.phone-best { color:var(--gold); margin-top:.3rem; text-align:left; }
+.phone-runs h3,.phone-rest h3 { margin:.3rem 0; color:var(--gold); font-size:1rem; }
+.phone-run { padding:.55rem 0; border-top:1px solid var(--border); }
+.phone-goal { color:var(--complete); }
+.phone-runs details { padding:.5rem 0; background:none; border:none; font-size:.9rem; }
+.phone-brief small { display:block; line-height:1.45; }
+.phone-row { width:100%; text-align:left; padding:.6rem .35rem; background:transparent; border:none; border-top:1px solid var(--border); font-size:.88rem; }
+.phone-row span:last-child { text-align:right; color:var(--rest); }
+.phone-row small { color:var(--muted); font-size:.78rem; }
+.phone-row[aria-pressed=true] { background:var(--raised); }
