@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.22.0 A clearer in-game window
+
+- The in-game window has a new look: FCC's own icons on the tabs, a class portrait, cards with progress bars, a slim scrollbar and a soft shadow. The minimap button is round and can be dragged around the minimap. The gear-target tracker and the panel beside the talent window share the style.
+- Long lists are gone. Lists open one short page at a time with Previous and Next, and each row shows one thing on the left and its status on the right.
+- Gear, Legacy and Professions each have one row of buttons under the tabs. Gear: Worn, Dungeons, Targets, Research, Patch. Legacy: To do, Complete, All. Professions: My skills, Characters, Alliance plan, Idol of the Dream. Switch between them without going Back.
+- The whole talent tree fits the window without scrolling. Click a mark or tag on an item again to clear it.
+- This update adds files to the addon, so it installs the next time WoW is closed.
+
 ## 0.21.0 Phone Briefing
 
 - On paired phones, Briefing picks the newest character observation from the PC or your saved Drive copy. See estimated rested XP, time to full, and the most rested leveling character.

@@ -418,19 +418,11 @@ local function makePanel(host)
     local ok, p = pcall(CreateFrame, "Frame", nil, host, "BackdropTemplate")
     if not ok or not p then p = CreateFrame("Frame", nil, host) end
     p:SetSize(250, 64)
-    if type(p.SetBackdrop) == "function" then
-        pcall(p.SetBackdrop, p, {bgFile="Interface\\Tooltips\\UI-Tooltip-Background", edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",
-            tile=true, tileSize=16, edgeSize=16, insets={left=4, right=4, top=4, bottom=4}})
-        pcall(p.SetBackdropColor, p, 0.04, 0.04, 0.06, 0.94)
-        pcall(p.SetBackdropBorderColor, p, 0.85, 0.7, 0.35, 1)
-    else
-        local bg = p:CreateTexture(nil, "BACKGROUND")
-        bg:SetAllPoints(); bg:SetColorTexture(0.04, 0.04, 0.06, 0.94)
-    end
+    ns.ui.flat(p, ns.ui.color.bg, ns.ui.color.edge); ns.ui.shadow(p, 14)
     pcall(p.SetClampedToScreen, p, true)
     p.title = p:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     p.title:SetPoint("TOPLEFT", 12, -10)
-    p.title:SetText("FCC talent plan")
+    p.title:SetText("FCC talent plan"); p.title:SetTextColor(unpack(ns.ui.color.gold))
     p.sub = p:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     p.sub:SetPoint("TOPLEFT", p.title, "BOTTOMLEFT", 0, -3)
     p.sub:SetWidth(226); p.sub:SetJustifyH("LEFT")
@@ -450,19 +442,15 @@ local function makePanel(host)
     end
     p.note = p:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     p.note:SetWidth(226); p.note:SetJustifyH("LEFT")
-    local okButton, toggle = pcall(CreateFrame, "Button", nil, p, "UIPanelButtonTemplate")
-    if okButton and toggle then
-        toggle:SetSize(96, 20)
-        toggle:SetPoint("TOPRIGHT", -8, -8)
-        toggle:SetScript("OnClick", function()
-            if type(FCCPersonalDB) == "table" then
-                FCCPersonalDB.ui = type(FCCPersonalDB.ui) == "table" and FCCPersonalDB.ui or {}
-                FCCPersonalDB.ui.talentMarks = not marksOn()
-            end
-            ns.updateTalentHighlight()
-        end)
-        p.toggle = toggle
-    end
+    p.toggle = ns.ui.button(p, "", 96)
+    p.toggle:SetHeight(20); p.toggle:SetPoint("TOPRIGHT", -8, -8)
+    p.toggle:SetScript("OnClick", function()
+        if type(FCCPersonalDB) == "table" then
+            FCCPersonalDB.ui = type(FCCPersonalDB.ui) == "table" and FCCPersonalDB.ui or {}
+            FCCPersonalDB.ui.talentMarks = not marksOn()
+        end
+        ns.updateTalentHighlight()
+    end)
     p:Hide()
     return p
 end

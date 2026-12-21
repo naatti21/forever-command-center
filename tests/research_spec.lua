@@ -91,16 +91,32 @@ function CreateFrame(_,name,parent) return widget(name,parent) end
 TooltipDataProcessor={AddTooltipPostCall=function(_,cb) callbacks[#callbacks+1]=cb end}
 Enum={TooltipDataType={Item=1}}
 UISpecialFrames={}
+-- On screen: shown itself and inside shown frames only.
+local function shown(f)
+    while f do
+        if not f.visible then return false end
+        f=f.parent
+    end
+    return true
+end
 local function visible(text)
     for _,f in ipairs(frames) do
-        if f.value and f.visible and (not f.parent or f.parent.visible) and f.value:find(text,1,true) then return f end
+        if f.value and f.value:find(text,1,true) and shown(f) then return f end
     end
+end
+-- What the row with this exact title says on its right side.
+local function state(title)
+    for _,f in ipairs(frames) do
+        local row=f.parent
+        if f.value==title and shown(f) and row and rawget(row,"text")==f then return row.right.value end
+    end
+    error("no row: " .. title)
 end
 local function click(label)
     local control
     -- An exact label (a tab or a button) wins over longer text that only contains it.
     for _,f in ipairs(frames) do
-        if not control and f.value==label and f.visible and (not f.parent or f.parent.visible)
+        if not control and f.value==label and shown(f)
             and (f.scripts.OnClick or f.parent and f.parent.scripts.OnClick) then control=f end
     end
     control=assert(control or visible(label),label)
@@ -113,9 +129,10 @@ local savedPack = FCCResearchPackData
 for _,width in ipairs({640, 1440}) do
     frames, events, callbacks = {}, {}, {}
     UIParent, Minimap=widget("UIParent"), widget("Minimap")
-    UIParent:SetSize(width,600)
+    UIParent:SetSize(width,600); Minimap:SetSize(140,140)
     FCCDB={schemaVersion=2,characters={}}
     FCCPersonalDB=nil
+    assert(loadfile(base .. "Style.lua"))("ForeverCommandCenter",ns)
     assert(loadfile(base .. "ResearchUI.lua"))("ForeverCommandCenter",ns)
     assert(loadfile(base .. "TalentTrees.lua"))("ForeverCommandCenter",ns)
     assert(loadfile(base .. "TalentPlan.lua"))("ForeverCommandCenter",ns)
@@ -142,10 +159,12 @@ for _,width in ipairs({640, 1440}) do
     assert(not visible("More"), "no More menu: every tab is on the tab row")
     sameSize("Briefing")
     for _,tab in ipairs({"Talents","Professions","Legacy"}) do click(tab); assert(visible(tab)); sameSize(tab) end
-    for _,link in ipairs({"Upgrades by dungeon","Gear targets","Research findings","Patch simulations"}) do
-        click("Gear"); sameSize("Gear"); click(link); assert(visible(link)); sameSize(link)
-        click("Back"); assert(visible("RESEARCH TARGETS AND ALTERNATIVES"), "Back returns to Gear")
+    -- The strip under the tabs moves straight from one Gear view to the next, no Back needed.
+    click("Gear"); sameSize("Gear")
+    for link,title in pairs({Dungeons="Upgrades by dungeon",Targets="Gear targets",Research="Research findings",Patch="Patch simulations"}) do
+        click(link); assert(visible(title)); assert(not visible("Back")); sameSize(link)
     end
+    click("Worn"); assert(visible("Main hand"), "Worn shows the equipment")
     click("Briefing")
     sameSize("Briefing")
     assert(loadfile(base .. "Legacy.lua"))("ForeverCommandCenter",ns)
@@ -160,44 +179,43 @@ for _,width in ipairs({640, 1440}) do
     FCCDB.characters={main=main,alt=alt,low={name="Rogue",level=20,legacy={hardcore=false}},
         hc={name="Hardcore",level=25,legacy={hardcore=true}},unknown={name="Unknown",level=25,legacy={}}}
     ns.updateSnapshot(main)
-    assert(visible("Shadowfang Keep · 20-30 · Mage L22, Rogue L20"))
+    assert(visible("Shadowfang Keep") and visible("Level 20-30") and visible("Mage L22, Rogue L20"))
     assert(not visible("Hardcore L25") and not visible("Unknown L25"))
     ns.updateSnapshot(alt)
-    click("Shadowfang Keep · 20-30")
-    assert(visible("[Missing] Shadowfang Keep") and visible("Legacy points · budget 2"))
+    click("Shadowfang Keep")
+    assert(visible("Novice Spelunker") and state("Shadowfang Keep")=="Level 20-30 · In range now")
+    click("Back"); assert(visible("Legacy points · budget 2"))
     click("Briefing")
     alt.legacy.challenges={{id=64016,name="Novice Spelunker",points=1,criteria={{index=1,assetID=4275,complete=true}}}}
     ns.updateSnapshot(main)
-    assert(not visible("Shadowfang Keep · 20-30"))
+    assert(not visible("Shadowfang Keep"))
     assert(challenge.criteria[1].complete==false, "sharing must not rewrite a saved observation")
     local finished={id=64016,name="Novice Spelunker",points=1,complete=true}
     alt.legacy.challenges={finished}
     ns.updateSnapshot(main)
-    click("Legacy"); click("[Complete] Novice Spelunker")
-    assert(visible("[Complete] Shadowfang Keep") and not visible("[Missing] Shadowfang Keep"))
+    click("Legacy"); assert(not visible("Novice Spelunker"), "To do hides finished challenges")
+    click("Complete"); click("Novice Spelunker"); equal(state("Shadowfang Keep"),"Complete")
     FCCDB.characters={}
     main.legacy.challenges={challenge,finished}
     assert(#ns.briefingDungeons(main,{})==0, "challenge aliases also merge without alts")
     ns.updateSnapshot({name="Synthetic Mage",level=22,legacy={capturedAt=1700000000,challenges={challenge}}})
     click("Legacy")
-    assert(visible("Shadowfang Keep · suggested level 20-30"))
-    assert(not visible("Wailing Caverns · suggested"))
-    assert(visible("[Missing] Novice Spelunker · 1/3 · +1 Legacy"), "challenge rows show criteria progress")
-    click("[Missing] Novice Spelunker")
-    assert(visible("[Missing] Novice Spelunker · 1/3"))
-    assert(visible("[Missing] Shadowfang Keep · level 20-30 · |cff8dd3baIn range now|r"), "missing dungeon shows its band")
-    assert(visible("[Missing] Shadowfang Keep") and visible("[Not observed] Wailing Caverns"))
-    assert(visible("[Complete] The Deadmines"))
+    assert(visible("In range now")); equal(state("Shadowfang Keep"),"Level 20-30")
+    assert(not visible("Wailing Caverns"))
+    equal(state("Novice Spelunker"),"1/3 · +1")
+    click("Novice Spelunker")
+    equal(state("Novice Spelunker"),"Missing · +1 Legacy"); assert(visible("1 of 3 done"))
+    equal(state("Shadowfang Keep"),"Level 20-30 · In range now")
+    equal(state("Wailing Caverns"),"Not observed"); equal(state("The Deadmines"),"Complete")
     ns.updateSnapshot({name="Vanu Naatti",level=27,legacy={capturedAt=1700000000,pointBudget=4,challenges={challenge},
         allocations={{tree="Adventure",nodeID=1,rank=2,name="Well Rested"},{tree="Professions",nodeID=2,rank=1}}}})
     ns.showSection("Legacy")
     assert(visible("Legacy points · 3/4 spent · 1 free · Adventure 2 · Professions 1 · Resourcefulness 0"))
-    assert(visible("Shadowfang Keep · suggested level 20-30"))
+    assert(visible("In range now") and visible("Shadowfang Keep"))
     ns.updateSnapshot({name="Vanu Naatti",level=52,legacy={capturedAt=1700000000,challenges={challenge}}})
     ns.showSection("Legacy")
-    assert(not visible("Shadowfang Keep · suggested"))
-    assert(visible("No confirmed missing, level-appropriate criterion"))
-    -- The only in-range dungeon is behind the old 18-row cutoff, on page three.
+    assert(not visible("In range now") and not visible("Shadowfang Keep"))
+    -- The only in-range dungeon is on the last page of the list.
     local many = {}
     for i=1,18 do
         many[i]={id=70000+i,name=string.format("Challenge %02d",i),complete=false,points=1,
@@ -206,36 +224,40 @@ for _,width in ipairs({640, 1440}) do
     many[19]={id=70019,name="Zoned out",complete=false,points=1,criteria=challenge.criteria}
     ns.updateSnapshot({name="Synthetic Mage",level=22,legacy={capturedAt=1700000000,challenges=many}})
     ns.showSection("Legacy")
-    assert(visible("[Missing] Challenge 01") and not visible("[Missing] Zoned out"))
-    click("Next page"); click("Next page")
-    assert(visible("[Missing] Zoned out") and not visible("Next page"))
-    click("Previous page"); click("Previous page")
-    click("Shadowfang Keep · suggested level 20-30")
-    assert(visible("[Missing] Zoned out") and visible("[Missing] Shadowfang Keep") and visible("Sync"))
+    assert(visible("Challenge 01") and visible("Page 1 of 5") and not visible("Zoned out"))
+    for _=1,4 do click("Next") end
+    assert(visible("Page 5 of 5") and visible("Zoned out"))
+    click("Next"); assert(visible("Page 5 of 5"), "Next stops on the last page")
+    for _=1,4 do click("Previous") end
+    assert(visible("Challenge 01") and visible("Page 1 of 5"))
+    click("Shadowfang Keep")
+    assert(visible("Zoned out") and state("Shadowfang Keep")=="Level 20-30 · In range now" and visible("Sync"))
     sameSize("Legacy suggestion")
-    click("Gear"); click("Upgrades by dungeon"); click("The Deadmines")
+    click("Gear"); click("Dungeons"); click("The Deadmines")
     assert(visible("Smite's Mighty Hammer")); assert(visible("Mr. Smite"))
     click("Smite's Mighty Hammer"); assert(visible("Mr. Smite"))
     click("Gear"); search:SetText("7230"); search.scripts.OnTextChanged(); click("Smite's Mighty Hammer")
     assert(visible("Mr. Smite"))
     search:SetText(""); search.scripts.OnTextChanged()
     ns.updateSnapshot({name="Synthetic Mage",level=15,classFile="MAGE",professions={{name="Tailoring",rank=35,maxRank=75}}})
-    click("Professions"); assert(visible("Mage · Selected · Tailoring + Engineering")); assert(visible("Tailoring · 35/75"))
-    assert(visible("Planned coverage 9/9") and not visible("Rogue · Planned · Herbalism + Skinning"))
-    click("Show alliance plan"); assert(visible("Rogue · Planned · Herbalism + Skinning"))
+    click("Professions"); assert(visible("Tailoring + Engineering")); equal(state("Tailoring"),"35/75")
+    assert(not visible("Rogue · Herbalism + Skinning") and not visible("Idol of the Dream"))
+    click("Alliance plan"); assert(visible("Planned coverage 9/9"))
+    click("Next"); assert(visible("Rogue · Herbalism + Skinning")); click("My skills")
     local capped={{name="Tailoring",rank=75,maxRank=75}}
     ns.updateSnapshot({name="Synthetic Mage",level=15,classFile="MAGE",professions=capped})
     assert(visible("Check trainer"))
     ns.updateSnapshot({name="Synthetic Mage",level=15,classFile="MAGE",lastKnownProfessions=capped})
-    assert(visible("Tailoring · 75/75 · last known") and not visible("Check trainer"))
+    equal(state("Tailoring"),"75/75 · last known"); assert(not visible("Check trainer"))
     ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",gameBuild="1.60.1.71139",talentStatus="ok",talents=rows})
-    click("Gear"); click("Upgrades by dungeon"); click("Blackrock Depths"); assert(visible("Idol of Ferocity"))
+    click("Gear"); click("Dungeons"); click("Blackrock Depths"); assert(visible("Idol of Ferocity"))
     click("Role: all"); assert(visible("Idol of Ferocity"))
     click("Role: cat"); assert(not visible("Idol of Ferocity"))
     click("Role: bear")
     click("Gear"); search:SetText("220606"); search.scripts.OnTextChanged(); click("Idol of the Dream")
-    click("Mark: Target"); equal(FCCPersonalDB.items[220606], "target")
-    ns.showSection("Overview"); sameSize("Briefing"); click("Gear target · Idol of the Dream")
+    click("Target"); equal(FCCPersonalDB.items[220606], "target")
+    click("Target"); equal(FCCPersonalDB.items[220606], nil); click("Target")
+    ns.showSection("Overview"); sameSize("Briefing"); click("Idol of the Dream")
     assert(visible("Back"), "an item opened from the Briefing has Back beside the tabs"); sameSize("item from Briefing")
     click("Back"); sameSize("Briefing")
     local tip = {lines={},AddLine=function(self, line) self.lines[#self.lines+1]=line end}
@@ -262,8 +284,8 @@ ns.updateSnapshot({name="Synthetic Druid",level=60,classFile="DRUID",talentStatu
 ns.showSection("Talents")
 assert(visible("Talent plan · Cat raid boss"))
 assert(visible("Next talent: Feral Swiftness 1/2 (Feral Combat)"))
-assert(visible("Point 6 (level 15)  ·  Feral Swiftness 0 > 1/2"))
-assert(visible("Points 7-10 (level 16)  ·  Furor 0 > 4/5")); assert(visible("Bite energy target · 35"))
+equal(state("Feral Swiftness  0 > 1/2"),"Point 6 · level 15")
+equal(state("Furor  0 > 4/5"),"Points 7-10 · level 16"); equal(state("Bite energy target"),"35")
 -- The tree: the next talent's tree is open, ranks are the plan's, "now" is what the character has.
 local function cell(name)
     for _,f in ipairs(frames) do
@@ -307,7 +329,8 @@ assert(cell("Furor") and not cell("Furor").glow:IsShown() and not cell("Ferocity
 FCCPersonalDB.simBuild=fresh
 -- Readiness ticks saved under the original key (with an en dash) still show as done.
 FCCPersonalDB.readiness={["Enchanting 1–300 -kustannus arvioitu"]=true}
-ns.showSection("Crafting"); assert(visible("[x] Enchanting 1-300 cost estimated"))
+ns.showSection("Crafting"); click("Idol of the Dream"); equal(state("Enchanting 1-300 cost estimated"),"Done")
+equal(state("Leatherworking materials stocked"),"To do")
 GetBuildInfo=realBuildInfo
 assert(loadfile(base .. "GearNames.lua"))("ForeverCommandCenter",ns)
 local bare=assert(ns.parseSimBuild("  050021-53200032123012125001-055\n"))
@@ -366,7 +389,7 @@ pickCloak()
 assert(visible("CAT · 14.9 estimated points"))
 local oldTooltip, hovered = GameTooltip
 GameTooltip={SetOwner=noop,Show=noop,SetHyperlink=function(_,link) hovered=link end}
-local heading=assert(visible("Idol of the Dream (#220606)")).parent
+local heading=assert(visible("Idol of the Dream")).parent
 heading.scripts.OnEnter(heading)
 GameTooltip=oldTooltip
 equal(hovered,"L")
@@ -385,7 +408,7 @@ assert(visible("Last known equipment") and visible("Level 60 weights are off"))
 worn.level=60
 worn.equipment={{slot=16,itemID=220606,link="L"}}
 ns.updateSnapshot(worn)
-assert(visible("Upgrades by dungeon") and not visible("estimated points"))
+assert(visible("Main hand") and not visible("estimated points"))
 testGear(52,"cat","Synthetic",false); pickCloak()
 assert(visible("Level 60 weights are off") and not visible("estimated points"))
 testGear(60,"bear","Synthetic",false); pickCloak()
@@ -405,15 +428,15 @@ assert(not ns.feralResearch())
 ns.showSection("Research"); assert(visible("Research findings are Feral Druid simulations")); assert(not visible("Mission "))
 ns.showSection("Patch"); assert(visible("Patch findings here are Feral Druid simulations"))
 ns.showSection("Gear"); assert(not visible("Role: "), "no Cat/Bear filter for a Mage")
-assert(visible("Upgrades by dungeon") and not visible("Patch simulations") and not visible("Research findings"), "Feral-only research links stay hidden for a Mage")
-ns.showSection("Crafting"); assert(visible("Synthetic Mage · Mage 15 · Tailoring 35/75")); assert(visible("Synthetic Druid · Druid 52 · no professions seen yet"))
-assert(visible("Idol of the Dream (Druid Leatherworking) is tracked on the Druid.")); assert(not visible("Crafting readiness"))
+assert(visible("Dungeons") and not visible("Patch") and not visible("Research"), "Feral-only views stay hidden for a Mage")
+ns.showSection("Crafting"); assert(not visible("Idol of the Dream"), "the Druid's craft stays off a Mage")
 FCCDB.characters.c={name="Old Rogue",className="Rogue",level=26,lastKnownProfessions={{name="Skinning",rank=60,maxRank=75}}}
 FCCDB.characters.d={name="New Hunter",className="Hunter",level=5}
-ns.showSection("Crafting")
-assert(not visible("Old Rogue"))
-click("Show all characters"); assert(visible("Old Rogue · Rogue 26 · Skinning 60/75 · last known"))
-click("Hide characters"); assert(not visible("Old Rogue"))
+ns.showSection("Crafting"); assert(not visible("Old Rogue"))
+click("Characters"); equal(state("Synthetic Mage"),"Mage 15"); assert(visible("Tailoring 35/75"))
+equal(state("Synthetic Druid"),"Druid 52"); assert(visible("no professions seen yet"))
+equal(state("Old Rogue"),"Rogue 26"); assert(visible("Skinning 60/75 · last known"))
+click("My skills"); assert(not visible("Old Rogue"))
 FCCPersonalDB.simWeights={w=caster.weights,context="Mage Fire raid"}
 local mageTip={lines={},AddLine=function(self,line) self.lines[#self.lines+1]=line end,GetItem=function() return "Staff","C" end,NumLines=function(self) return #self.lines end}
 FCCDB.advisorTooltips=nil; callbacks[1](mageTip,{id=999001})

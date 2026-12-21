@@ -1,13 +1,16 @@
 local _, ns = ...
-local window, content, tracker, minimap, search, searchLabel, heading, scroll, filter, horizon, scaleDown, scaleUp, back, close, goals
+local ui = ns.ui
+local C, flat, tip = ui.color, ui.flat, ui.tip
+local window, content, tracker, minimap, search, heading, scroll, filter, horizon, back
 local tab, selectedItem, selectedDungeon = "Overview", nil, nil
 local selectedLegacyChallenge
-local legacyPage, showRoster, showAlliancePlan = 1, false, false
-local LEGACY_PAGE_SIZE = 8
-local showAllRuns = false
+-- What the strip under the tabs shows on Legacy (todo, done, all) and Professions (mine, account, plan, dream).
+local legacyFilter, craftView = "todo", "mine"
 -- The worn copy picked on the paperdoll (link with suffix, enchant), so its points match the doll.
 local selectedEntry
-local snapshot, controls, itemIndex, materialInput, indexedPack = nil, {}, {}, nil, nil
+local snapshot, itemIndex, materialInput, indexedPack = nil, {}, nil, nil
+-- Reused widgets by kind (rows, sections, choices, pagers): a redraw hides and refills them.
+local pools, stripButtons = {}, {}
 local statusNames = {target="Target", owned="Owned", ignored="Skipped"}
 local slotNames = {"Head", "Neck", "Shoulders", "Shirt", "Chest", "Waist", "Legs", "Feet", "Wrists", "Hands",
     "Ring 1", "Ring 2", "Trinket 1", "Trinket 2", "Back", "Main hand", "Off hand", "Ranged / Relic", "Tabard"}
@@ -22,9 +25,6 @@ local professionPlan = {
     {"WARLOCK", "Warlock", "Planned", "Tailoring", "Enchanting", "Cloth gear and disenchanting materials."},
     {"PALADIN", "Paladin", "Planned", "Blacksmithing", "Engineering", "Personal craft and gadget options."},
 }
-local function planText(plan)
-    return plan[2] .. " · " .. plan[3] .. " · " .. plan[4] .. " + " .. plan[5] .. ". " .. plan[6]
-end
 -- The Research Pack (Cat/Bear findings, Mission 007) is Feral Druid data; other classes get their own
 -- numbers from Simulation in the desktop app (/fcc sim brings weights and the talent plan).
 local function currentClass()
@@ -55,10 +55,6 @@ for _, plan in ipairs(professionPlan) do
     end
 end
 table.sort(professionNames)
-local coverageLabels = {}
-for _, name in ipairs(professionNames) do
-    coverageLabels[#coverageLabels + 1] = name .. " ×" .. coverage[name]
-end
 local function safe(value)
     if type(issecretvalue) == "function" and issecretvalue(value) then return nil end
     return value
@@ -323,29 +319,6 @@ local function matches(item, p, term)
 end
 
 local tabButtons = {}
--- Hover help: every header control says what a click does.
-local function tip(frame, title, text)
-    frame:SetScript("OnEnter", function(self)
-        if not GameTooltip then return end
-        GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
-        GameTooltip:SetText(title, 1, 0.82, 0)
-        if text then GameTooltip:AddLine(text, 0.9, 0.9, 0.9, true) end
-        GameTooltip:Show()
-    end)
-    frame:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
-end
-
--- ---------------------------------------------------------------------------
--- Look: one dark theme like the desktop app. Flat panels, thin gold edges.
-local THEME = {bg={0.035, 0.05, 0.085, 0.97}, panel={0.075, 0.1, 0.155, 0.92}, edge={0.42, 0.35, 0.2, 1},
-    gold={0.84, 0.67, 0.35}, text={0.92, 0.93, 0.95}, muted={0.6, 0.64, 0.7}}
-local WHITE = "Interface\\Buttons\\WHITE8X8"
-local function flat(frame, color, edge)
-    if not frame.SetBackdrop then return end
-    frame:SetBackdrop({bgFile=WHITE, edgeFile=WHITE, edgeSize=1})
-    frame:SetBackdropColor(unpack(color or THEME.panel))
-    frame:SetBackdropBorderColor(unpack(edge or THEME.edge))
-end
 local function quality(q)
     local c = ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[q or 1]
     if c then return c.r, c.g, c.b end
@@ -419,7 +392,7 @@ local function explainPoints(row, p, link)
     end
     local scale = p.simWeights
     local spec = tostring(scale.spec):sub(1,40):gsub("|","||"):upper()
-    row(string.format("|cffd6aa5a%s · %.1f estimated points|r", spec, score))
+    row(ui.paint("gold", string.format("%s · %.1f estimated points", spec, score)))
     for index, value in pairs(parts) do
         if value ~= 0 then
             ranked[#ranked+1] = {label=STAT_LABEL[index] or "Enchant", value=value}
@@ -452,11 +425,11 @@ local function dollSlot(parent)
     b:SetSize(38, 38)
     flat(b, {0.02, 0.03, 0.05, 1}, {0.3, 0.3, 0.32, 1})
     b.icon = b:CreateTexture(nil, "ARTWORK")
-    b.icon:SetPoint("TOPLEFT", 2, -2); b.icon:SetPoint("BOTTOMRIGHT", -2, 2)
+    b.icon:SetPoint("TOPLEFT", 2, -2); b.icon:SetPoint("BOTTOMRIGHT", -2, 2); b.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     b.name = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     b.detail = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     b.points = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    b:SetHighlightTexture(WHITE)
+    b:SetHighlightTexture(ui.WHITE)
     local hl = b.GetHighlightTexture and b:GetHighlightTexture()
     if hl and hl.SetVertexColor then hl:SetVertexColor(1, 1, 1, 0.12) end
     return b
@@ -468,7 +441,10 @@ local function buildDoll()
         for _, slot in ipairs(list) do doll.slots[slot] = dollSlot(doll) end
     end
     doll.center = CreateFrame("Frame", nil, doll, "BackdropTemplate")
-    flat(doll.center, {0.05, 0.07, 0.11, 0.9})
+    flat(doll.center, C.field)
+    local glow = doll.center:CreateTexture(nil, "BORDER")
+    glow:SetPoint("TOPLEFT", 1, -1); glow:SetPoint("TOPRIGHT", -1, -1); glow:SetHeight(120)
+    glow:SetTexture(ui.media("fade")); glow:SetVertexColor(C.header[1], C.header[2], C.header[3], 1)
     doll.title = doll.center:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     doll.title:SetPoint("TOP", 0, -8)
     doll.sub = doll.center:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -496,9 +472,9 @@ end
 -- Draws the paperdoll at the top of the scroll area and returns its height.
 local function drawDoll(gear, weights, width, top, onPick)
     if not doll then buildDoll() end
-    local rowH, cols = 44, width >= 560
-    local height = (cols and 8 or 11) * rowH + rowH + 8
-    doll:ClearAllPoints(); doll:SetPoint("TOPLEFT", content, "TOPLEFT", 2, -top); doll:SetSize(width, height)
+    local rowH, cols = 41, width >= 560
+    local height = (cols and 9 or 10) * rowH + 4
+    doll:ClearAllPoints(); doll:SetPoint("TOPLEFT", content, "TOPLEFT", 0, -top); doll:SetSize(width, height)
     local bySlot, total, scored, missing = {}, 0, false, false
     for _, e in ipairs(gear or {}) do bySlot[e.slot] = e end
     local function place(slot, x, y, side)
@@ -519,14 +495,14 @@ local function drawDoll(gear, weights, width, top, onPick)
                 if not GameTooltip then return end
                 GameTooltip:SetOwner(self, side == "right" and "ANCHOR_LEFT" or "ANCHOR_RIGHT")
                 GameTooltip:SetHyperlink(e.link or link or ("item:" .. e.itemID))
-                if points then GameTooltip:AddLine("FCC · " .. string.format("%.1f", points) .. " points with your stat weights", THEME.gold[1], THEME.gold[2], THEME.gold[3]) end
+                if points then GameTooltip:AddLine("FCC · " .. string.format("%.1f", points) .. " points with your stat weights", C.gold[1], C.gold[2], C.gold[3]) end
                 GameTooltip:Show()
             end)
             b:SetScript("OnClick", function() onPick(e.itemID, e) end)
         else
             b.icon:SetTexture("Interface\\PaperDoll\\UI-Backpack-EmptySlot"); b.icon:SetAlpha(0.35)
             if b.SetBackdropBorderColor then b:SetBackdropBorderColor(0.22, 0.22, 0.25, 1) end
-            b.name:SetText(slotNames[slot]); b.name:SetTextColor(unpack(THEME.muted))
+            b.name:SetText(slotNames[slot]); b.name:SetTextColor(unpack(C.muted))
             b.detail:SetText(gear and "Empty" or "Unknown"); b.detail:SetTextColor(0.45, 0.47, 0.5)
             b.points:SetText("")
             b:SetScript("OnEnter", nil); b:SetScript("OnClick", nil)
@@ -538,7 +514,7 @@ local function drawDoll(gear, weights, width, top, onPick)
         for i, slot in ipairs(DOLL_LEFT) do place(slot, 0, -(i - 1) * rowH, "left") end
         for i, slot in ipairs(DOLL_RIGHT) do place(slot, width - 38, -(i - 1) * rowH, "right") end
         local start = math.max(0, (width - 3 * 194 - 12) / 2)
-        for i, slot in ipairs(DOLL_BOTTOM) do place(slot, start + (i - 1) * 200, -8 * rowH - 6, "left") end
+        for i, slot in ipairs(DOLL_BOTTOM) do place(slot, start + (i - 1) * 200, -8 * rowH - 4, "left") end
         doll.center:ClearAllPoints(); doll.center:SetPoint("TOPLEFT", doll, "TOPLEFT", 200, 0); doll.center:SetSize(width - 400, 8 * rowH - 6)
         doll.center:Show()
     else
@@ -560,43 +536,64 @@ local function drawDoll(gear, weights, width, top, onPick)
     return height
 end
 
--- Briefing header: name, level and an XP bar with the rested part shaded.
+-- Briefing header: class portrait, name, level and an XP bar with the rested part shaded.
 local function drawBriefCard(width, top)
     if not briefCard then
         briefCard = CreateFrame("Frame", nil, content, "BackdropTemplate")
         flat(briefCard)
+        briefCard.glow = briefCard:CreateTexture(nil, "BACKGROUND", nil, 1)
+        briefCard.glow:SetPoint("TOPLEFT", 1, -1); briefCard.glow:SetPoint("BOTTOMRIGHT", -1, 1)
+        briefCard.glow:SetTexture(ui.media("fade"))
+        briefCard.portrait = ui.portrait(briefCard, 52)
+        briefCard.portrait:SetPoint("LEFT", 12, 0)
         briefCard.name = briefCard:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-        briefCard.name:SetPoint("TOPLEFT", 10, -9)
+        briefCard.name:SetPoint("TOPLEFT", 76, -10)
         briefCard.level = briefCard:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        briefCard.level:SetPoint("LEFT", briefCard.name, "RIGHT", 8, 0)
+        briefCard.level:SetPoint("LEFT", briefCard.name, "RIGHT", 8, 0); briefCard.level:SetTextColor(unpack(C.dim))
         briefCard.rested = CreateFrame("StatusBar", nil, briefCard)
-        briefCard.rested:SetPoint("TOPLEFT", 10, -34); briefCard.rested:SetPoint("TOPRIGHT", -10, -34); briefCard.rested:SetHeight(10)
-        briefCard.rested:SetStatusBarTexture(WHITE); briefCard.rested:SetStatusBarColor(0.3, 0.45, 0.85, 0.45)
+        briefCard.rested:SetPoint("TOPLEFT", 76, -34); briefCard.rested:SetPoint("TOPRIGHT", -12, -34); briefCard.rested:SetHeight(8)
+        briefCard.rested:SetStatusBarTexture(ui.WHITE); briefCard.rested:SetStatusBarColor(C.rested[1], C.rested[2], C.rested[3], 0.4)
         briefCard.xp = CreateFrame("StatusBar", nil, briefCard)
         briefCard.xp:SetAllPoints(briefCard.rested)
-        briefCard.xp:SetStatusBarTexture(WHITE); briefCard.xp:SetStatusBarColor(0.62, 0.33, 0.9, 1)
-        briefCard.track = briefCard:CreateTexture(nil, "BACKGROUND")
-        briefCard.track:SetAllPoints(briefCard.rested); briefCard.track:SetColorTexture(1, 1, 1, 0.06)
-        briefCard.info = briefCard:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-        briefCard.info:SetPoint("TOPLEFT", briefCard.rested, "BOTTOMLEFT", 0, -4)
+        briefCard.xp:SetStatusBarTexture(ui.WHITE); briefCard.xp:SetStatusBarColor(unpack(C.xp))
+        briefCard.track = briefCard:CreateTexture(nil, "BORDER")
+        briefCard.track:SetAllPoints(briefCard.rested); briefCard.track:SetColorTexture(0, 0, 0, 0.4)
+        briefCard.info = briefCard:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        briefCard.info:SetPoint("TOPLEFT", briefCard.rested, "BOTTOMLEFT", 0, -6); briefCard.info:SetTextColor(unpack(C.dim))
+        briefCard.restedText = briefCard:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        briefCard.restedText:SetPoint("TOPRIGHT", briefCard.rested, "BOTTOMRIGHT", 0, -6); briefCard.restedText:SetTextColor(unpack(C.rested))
     end
-    briefCard:ClearAllPoints(); briefCard:SetPoint("TOPLEFT", content, "TOPLEFT", 2, -top); briefCard:SetSize(width, 62)
+    briefCard:ClearAllPoints(); briefCard:SetPoint("TOPLEFT", content, "TOPLEFT", 0, -top); briefCard:SetSize(width, 72)
     local s = snapshot or {}
+    briefCard.portrait.icon:SetTexture(ns.classIcon(s.classFile))
     briefCard.name:SetText(s.name or "Character observation unknown")
     local classColor = RAID_CLASS_COLORS and RAID_CLASS_COLORS[s.classFile or ""]
-    if classColor then briefCard.name:SetTextColor(classColor.r, classColor.g, classColor.b) end
+    local r, g, b = C.gold[1], C.gold[2], C.gold[3]
+    if classColor then r, g, b = classColor.r, classColor.g, classColor.b end
+    briefCard.name:SetTextColor(r, g, b); briefCard.portrait.ring:SetVertexColor(r, g, b); briefCard.glow:SetVertexColor(r, g, b, 0.1)
     briefCard.level:SetText(s.level and ("Level " .. s.level .. (s.className and " · " .. s.className or "")) or "")
     local max = (s.xpMax and s.xpMax > 0) and s.xpMax or 1
-    briefCard.xp:SetMinMaxValues(0, max); briefCard.xp:SetValue(s.xp or 0)
+    briefCard.xp:SetMinMaxValues(0, max); briefCard.xp:SetValue(s.level == 60 and max or s.xp or 0)
     briefCard.rested:SetMinMaxValues(0, max); briefCard.rested:SetValue(math.min(max, (s.xp or 0) + (s.restedXP or 0)))
     local pct = s.xp and s.xpMax and s.xpMax > 0 and math.floor(100 * s.xp / s.xpMax) or nil
     -- Rested as a share of the level, as players count it: a full pool is 150% (more with Well Rested).
     local restedPct = s.restedXP and s.xpMax and s.xpMax > 0 and math.floor(100 * s.restedXP / s.xpMax) or nil
-    local rested = s.restedXP and ("Rested " .. (restedPct and (restedPct .. "%") or (s.restedXP .. " XP"))) or "Rested not reported"
-    local progress = pct and (pct .. "% of level " .. (s.level or "?")) or "XP not reported"
-    briefCard.info:SetText(s.level == 60 and "Max level" or (progress .. " · " .. rested))
+    briefCard.info:SetText(s.level == 60 and "Max level" or pct and (pct .. "% of level " .. (s.level or "?")) or "XP not reported")
+    briefCard.restedText:SetText(s.level == 60 and "" or s.restedXP and ("Rested " .. (restedPct and (restedPct .. "%") or (s.restedXP .. " XP"))) or "Rested not reported")
     briefCard:Show()
-    return 62
+    return 72
+end
+
+-- The chosen gear targets, by name.
+local function targetIds(p, index)
+    local ids = {}
+    for id, mark in pairs(p and p.items or {}) do if mark == "target" then ids[#ids + 1] = id end end
+    local function name(id) return index[id] and index[id].name or "Item #" .. id end
+    table.sort(ids, function(a, b)
+        if name(a) == name(b) then return a < b end
+        return name(a) < name(b)
+    end)
+    return ids
 end
 
 -- Talent tree like the game's window: one tree at a time behind tabs, icons from the game,
@@ -631,27 +628,20 @@ local function edgeBox(frame, size, color)
 end
 local function talentCell(parent)
     local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
-    b:SetSize(36, 36)
+    b:SetSize(32, 32)
     flat(b, {0.02, 0.03, 0.05, 1}, TT.locked)
     b.icon = b:CreateTexture(nil, "ARTWORK")
     b.icon:SetPoint("TOPLEFT", 2, -2); b.icon:SetPoint("BOTTOMRIGHT", -2, 2)
     b.rank = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    b.rank:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", 6, -5)
-    b.rankBg = b:CreateTexture(nil, "ARTWORK", nil, 7)
-    b.rankBg:SetColorTexture(0, 0, 0, 0.88)
-    b.rankBg:SetPoint("TOPLEFT", b.rank, "TOPLEFT", -2, 1); b.rankBg:SetPoint("BOTTOMRIGHT", b.rank, "BOTTOMRIGHT", 2, -1)
     b.now = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    b.now:SetPoint("TOPLEFT", b, "TOPLEFT", -6, 5)
-    b.nowBg = b:CreateTexture(nil, "ARTWORK", nil, 7)
-    b.nowBg:SetColorTexture(0, 0, 0, 0.88)
-    b.nowBg:SetPoint("TOPLEFT", b.now, "TOPLEFT", -2, 1); b.nowBg:SetPoint("BOTTOMRIGHT", b.now, "BOTTOMRIGHT", 2, -1)
+    b.now:SetPoint("LEFT", b.rank, "RIGHT", 6, 0); b.now:SetTextColor(unpack(C.muted))
     b.name = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    b.name:SetPoint("TOP", b, "BOTTOM", 0, -5)
-    b.name:SetJustifyH("CENTER")
-    if b.name.SetMaxLines then b.name:SetMaxLines(2) end
+    b.name:SetPoint("TOPLEFT", b, "TOPRIGHT", 6, -3)
+    b.name:SetJustifyH("LEFT"); b.name:SetWordWrap(false)
+    b.rank:SetPoint("TOPLEFT", b.name, "BOTTOMLEFT", 0, -3)
     b.glow = CreateFrame("Frame", nil, b)
     b.glow:SetPoint("TOPLEFT", b, "TOPLEFT", -4, 4); b.glow:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", 4, -4)
-    edgeBox(b.glow, 3, TT.next)
+    edgeBox(b.glow, 2, TT.next)
     local anim = b.glow.CreateAnimationGroup and b.glow:CreateAnimationGroup()
     if type(anim) == "table" then
         anim:SetLooping("BOUNCE")
@@ -659,7 +649,7 @@ local function talentCell(parent)
         if type(fade) == "table" then fade:SetFromAlpha(1); fade:SetToAlpha(0.35); fade:SetDuration(0.8) end
         b.glowAnim = anim
     end
-    b:SetHighlightTexture(WHITE)
+    b:SetHighlightTexture(ui.WHITE)
     local hl = b.GetHighlightTexture and b:GetHighlightTexture()
     if hl and hl.SetVertexColor then hl:SetVertexColor(1, 1, 1, 0.15) end
     return b
@@ -671,15 +661,15 @@ local function talentTab(parent)
     b.text:SetPoint("CENTER", 0, 1)
     b.line = b:CreateTexture(nil, "BORDER")
     b.line:SetPoint("BOTTOMLEFT", 4, 0); b.line:SetPoint("BOTTOMRIGHT", -4, 0); b.line:SetHeight(2)
-    b.line:SetColorTexture(THEME.gold[1], THEME.gold[2], THEME.gold[3], 1)
-    b:SetHighlightTexture(WHITE)
+    b.line:SetColorTexture(C.gold[1], C.gold[2], C.gold[3], 1)
+    b:SetHighlightTexture(ui.WHITE)
     local hl = b.GetHighlightTexture and b:GetHighlightTexture()
     if hl and hl.SetVertexColor then hl:SetVertexColor(1, 1, 1, 0.06) end
     return b
 end
 local function buildTalentBoard()
     talentBoard = CreateFrame("Frame", nil, content, "BackdropTemplate")
-    flat(talentBoard, {0.05, 0.07, 0.11, 0.9}, {1, 1, 1, 0.08})
+    flat(talentBoard, C.field, C.edge)
     talentBoard.cells, talentBoard.lines, talentBoard.tabs = {}, {}, {}
 end
 
@@ -701,16 +691,16 @@ local function drawTalentBoard(view, width, top, onTab)
         local points = ns.talentSpent(want[k])
         b.text:SetFontObject(tabW < 150 and "GameFontNormalSmall" or "GameFontNormal")
         b.text:SetText(tr.name .. "  " .. points)
-        if k == i then b.text:SetTextColor(THEME.gold[1], THEME.gold[2], THEME.gold[3]) else b.text:SetTextColor(unpack(THEME.muted)) end
+        if k == i then b.text:SetTextColor(C.gold[1], C.gold[2], C.gold[3]) else b.text:SetTextColor(unpack(C.muted)) end
         b.line:SetShown(k == i)
         b:SetScript("OnClick", function() onTab(k) end)
         b:Show()
     end
     local rows, cols = 0, 4
     for _, t in ipairs(tree.talents) do rows = math.max(rows, t[4] + 1) end
-    local gridW = math.min(width - 8, 440)
-    local colW, pitch, left, gridTop = gridW / cols, 74, (width - gridW) / 2, 48
-    local function cellXY(t) return left + t[5] * colW + (colW - 36) / 2, -(gridTop + t[4] * pitch) end
+    -- Icon with its name and rank beside it: seven rows fit the window without scrolling.
+    local colW, pitch, gridTop = (width - 16) / cols, 42, 42
+    local function cellXY(t) return 12 + t[5] * colW, -(gridTop + t[4] * pitch) end
     local spentHere = ns.talentSpent(want[i])
     local used = 0
     local function line(x, y, w, h, lit)
@@ -728,10 +718,10 @@ local function drawTalentBoard(view, width, top, onTab)
             local tx, ty = cellXY(t)
             local lit = want[i][t[7]] == p[3]
             if p[4] == t[4] then
-                line(math.min(px, tx) + 36, py - 16, math.abs(tx - px) - 36, 4, lit)
+                -- Under the names, from icon to icon.
+                line(math.min(px, tx) + 32, py - 30, math.abs(tx - px) - 32, 2, lit)
             else
-                -- From below the prerequisite's name down to the talent, so the line never crosses text.
-                line(tx + 16, py - 66, 4, py - 66 - ty, lit)
+                line(tx + 15, py - 32, 2, py - 32 - ty, lit)
             end
         end
     end
@@ -740,7 +730,7 @@ local function drawTalentBoard(view, width, top, onTab)
         board.cells[j] = b
         local x, y = cellXY(t)
         b:ClearAllPoints(); b:SetPoint("TOPLEFT", board, "TOPLEFT", x, y)
-        b.name:SetWidth(colW - 6)
+        b.name:SetWidth(colW - 44)
         local r, h = want[i][j], have and have[i][j]
         local open = r > 0 or ns.talentCanBuy(trees, want, i, j)
         local isNext = (view.next and view.next.tree == i and view.next.index == j) and true or false
@@ -754,11 +744,11 @@ local function drawTalentBoard(view, width, top, onTab)
         local rc = TT[state == "locked" and "open" or state]
         b.rank:SetTextColor(rc[1], rc[2], rc[3])
         local showNow = h ~= nil and h ~= r
-        b.now:SetText(showNow and ("now " .. h) or ""); b.now:SetShown(showNow); b.nowBg:SetShown(showNow)
+        b.now:SetText(showNow and ("now " .. h) or ""); b.now:SetShown(showNow)
         b.name:SetText(t[2])
         if isNext then b.name:SetTextColor(TT.next[1], TT.next[2], TT.next[3])
         elseif state == "locked" then b.name:SetTextColor(0.5, 0.55, 0.62)
-        else b.name:SetTextColor(unpack(THEME.text)) end
+        else b.name:SetTextColor(unpack(C.text)) end
         b.glow:SetShown(isNext)
         if type(b.glowAnim) == "table" then if isNext then b.glowAnim:Play() else b.glowAnim:Stop() end end
         b:SetScript("OnEnter", function(self)
@@ -767,7 +757,7 @@ local function drawTalentBoard(view, width, top, onTab)
             local ok = type(GameTooltip.SetSpellByID) == "function" and pcall(GameTooltip.SetSpellByID, GameTooltip, t[1])
             if not ok then GameTooltip:SetText(t[2], 1, 1, 1) end
             GameTooltip:AddLine((view.planned and "FCC plan " or "Rank ") .. r .. "/" .. t[3] .. (showNow and ("  ·  you have " .. h) or ""),
-                THEME.gold[1], THEME.gold[2], THEME.gold[3])
+                C.gold[1], C.gold[2], C.gold[3])
             if isNext then GameTooltip:AddLine("Next talent to pick", TT.next[1], TT.next[2], TT.next[3]) end
             if state == "locked" then
                 if spentHere < 5 * t[4] then
@@ -781,18 +771,43 @@ local function drawTalentBoard(view, width, top, onTab)
         b:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
         b:Show()
     end
-    local height = gridTop + rows * pitch + 2
-    board:ClearAllPoints(); board:SetPoint("TOPLEFT", content, "TOPLEFT", 2, -top); board:SetSize(width, height)
+    local height = gridTop + rows * pitch
+    board:ClearAllPoints(); board:SetPoint("TOPLEFT", content, "TOPLEFT", 0, -top); board:SetSize(width, height)
     board:Show()
     return height
+end
+
+-- Type how many of a crafting material you have, over its row.
+local function editMaterial(row, p, name)
+    if not materialInput then
+        materialInput = CreateFrame("EditBox", nil, content, "BackdropTemplate")
+        materialInput:SetSize(80, 22)
+        materialInput:SetFontObject("GameFontHighlightSmall"); materialInput:SetJustifyH("CENTER")
+        flat(materialInput, C.field, C.gold)
+        materialInput:SetAutoFocus(false)
+        materialInput:SetMaxLetters(7)
+        materialInput:SetScript("OnEscapePressed", function(box) box:Hide() end)
+    end
+    materialInput:SetFrameLevel((row:GetFrameLevel() or 1) + 5)
+    materialInput:ClearAllPoints()
+    materialInput:SetPoint("RIGHT", row, "RIGHT", -6, 1)
+    materialInput:SetText(tostring(p.materials[name] or ""))
+    materialInput:SetScript("OnEnterPressed", function(box)
+        local text = box:GetText()
+        if text == "" then p.materials[name] = nil
+        elseif text:match("^%d+$") then p.materials[name] = tonumber(text) end
+        box:Hide(); ns.updateSnapshot(snapshot)
+    end)
+    materialInput:Show(); materialInput:SetFocus(); materialInput:HighlightText()
 end
 
 -- The window's tabs, all on one row (no "More" menu): everything is one click away.
 local TABS = {"Overview", "Gear", "Talents", "Legacy", "Crafting"}
 local TAB_LABELS = {Overview="Briefing", Crafting="Professions"}
--- Research views opened from the bottom of the Gear tab; the Gear tab stays lit and Back returns to it.
+local TAB_GLYPHS = {Overview="briefing", Gear="gear", Talents="talents", Legacy="legacy", Crafting="professions"}
+-- Views that share the Gear tab, on the strip under the tabs.
 local GEAR_SECTIONS = {Dungeons="Upgrades by dungeon", Targets="Gear targets", Research="Research findings", Patch="Patch simulations"}
-local GEAR_SECTION_ORDER = {"Dungeons", "Targets", "Research", "Patch"}
+local GEAR_STRIP = {{"Gear", "Worn"}, {"Dungeons", "Dungeons"}, {"Targets", "Targets"}, {"Research", "Research"}, {"Patch", "Patch"}}
 
 -- The window keeps one size on every tab (it used to shrink on the Briefing and jump when switching).
 local WINDOW_WIDTH, WINDOW_HEIGHT = 680, 512
@@ -800,271 +815,416 @@ local function windowSize()
     return math.min(WINDOW_WIDTH, UIParent:GetWidth() - 36), math.min(WINDOW_HEIGHT, UIParent:GetHeight() - 36)
 end
 
-local function refresh()
+-- Lists show one short page at a time. The page of each list is kept until its view is opened again.
+local pages = {}
+local refresh
+local function goTop()
+    if ui.bar then ui.bar.offset = 0 end
+    scroll:SetVerticalScroll(0)
+end
+local function open(change)
+    change(); goTop(); refresh()
+end
+
+-- One pooled row: optional picture or glyph, title, a second line, a value on the right and a progress line.
+local MARKS = {done={"check", C.done}, missing={"open", C.muted}, unknown={"unseen", C.muted}, off={"open", C.muted}}
+local function newRow()
+    local b = CreateFrame("Button", nil, content)
+    b.bg = b:CreateTexture(nil, "BACKGROUND")
+    b.bg:SetPoint("TOPLEFT", 0, 0); b.bg:SetPoint("BOTTOMRIGHT", 0, 2)
+    b.icon = b:CreateTexture(nil, "ARTWORK")
+    b.glyph = b:CreateTexture(nil, "ARTWORK")
+    b.glyph:SetSize(14, 14)
+    b.text = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    b.text:SetJustifyH("LEFT")
+    b.sub = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    b.sub:SetJustifyH("LEFT"); b.sub:SetTextColor(unpack(C.muted))
+    b.right = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    b.right:SetJustifyH("RIGHT")
+    b.arrow = ui.glyph(b, "next", 12, C.muted)
+    b.arrow:SetPoint("RIGHT", -8, 1)
+    b.track = b:CreateTexture(nil, "BORDER")
+    b.track:SetColorTexture(1, 1, 1, 0.08); b.track:SetHeight(3)
+    b.fill = b:CreateTexture(nil, "ARTWORK")
+    b.fill:SetHeight(3)
+    ui.highlight(b)
+    return b
+end
+
+function refresh()
     if not window or not window:IsShown() then return end
-    for _, c in ipairs(controls) do c:Hide() end
+    for _, pool in pairs(pools) do
+        pool.used = 0
+        for _, c in ipairs(pool) do c:Hide() end
+    end
     if materialInput then materialInput:Hide() end
     if doll then doll:Hide() end
     if briefCard then briefCard:Hide() end
     if talentBoard then talentBoard:Hide() end
     local p, pack = personal(), research()
     local index = indexItems(pack)
-    local cursor, used = 0, 0
-    local function row(text, callback, itemID, hyperlink)
-        used = used + 1
-        local button = controls[used]
-        if not button then
-            button = CreateFrame("Button", nil, content)
-            button.text = button:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-            button.text:SetJustifyH("LEFT")
-            button.icon = button:CreateTexture(nil, "ARTWORK")
-            button.icon:SetSize(22, 22)
-            button.icon:SetPoint("TOPLEFT", 6, -3)
-            button.bg = button:CreateTexture(nil, "BACKGROUND")
-            button.bg:SetPoint("TOPLEFT", 0, -1); button.bg:SetPoint("BOTTOMRIGHT", 0, 1)
-            button.accent = button:CreateTexture(nil, "BORDER")
-            button.accent:SetPoint("TOPLEFT", 0, -1); button.accent:SetPoint("BOTTOMLEFT", 0, 1); button.accent:SetWidth(2)
-            button.accent:SetColorTexture(THEME.gold[1], THEME.gold[2], THEME.gold[3], 0.8)
-            button:SetHighlightTexture(WHITE)
-            local hl = button.GetHighlightTexture and button:GetHighlightTexture()
-            if hl and hl.SetVertexColor then hl:SetVertexColor(THEME.gold[1], THEME.gold[2], THEME.gold[3], 0.1) end
-            controls[used] = button
-        end
-        button:ClearAllPoints()
-        button:SetPoint("TOPLEFT", content, "TOPLEFT", 2, -cursor)
-        button:SetPoint("RIGHT", content, "RIGHT", -4, 0)
-        button.text:ClearAllPoints()
-        button.text:SetPoint("TOPLEFT", itemID and 35 or 7, -5)
-        button.text:SetPoint("RIGHT", button, "RIGHT", -8, 0)
-        button.text:SetTextColor(callback and 0.95 or 0.86, callback and 0.88 or 0.88, callback and 0.7 or 0.9)
-        button.text:SetText(text)
-        -- Clickable rows sit on a faint card with a gold edge; plain rows are text.
-        button.bg:SetColorTexture(1, 1, 1, callback and 0.04 or 0)
-        button.accent:SetShown(callback ~= nil and not itemID)
-        if button.EnableMouse then button:EnableMouse(callback ~= nil or itemID ~= nil) end
-        local height = math.max(26, button.text:GetStringHeight() + 12)
-        button:SetHeight(height)
-        button:SetScript("OnClick", callback)
-        button:SetScript("OnEnter", nil)
-        button:SetScript("OnLeave", nil)
-        button.icon:Hide()
-        if itemID then
-            local _, link, quality, icon = itemInfo(itemID)
-            local record = index[itemID]
-            local color = ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality or record and record.quality or 0]
-            if color then button.text:SetTextColor(color.r, color.g, color.b) end
-            button.icon:SetTexture(icon or (record and record.icon and "Interface\\Icons\\" .. record.icon) or "Interface\\Icons\\INV_Misc_QuestionMark")
-            button.icon:Show()
-            button:SetScript("OnEnter", function(self)
-                if GameTooltip then
-                    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-                    GameTooltip:SetHyperlink(hyperlink or link or "item:" .. itemID)
-                    GameTooltip:Show()
-                end
-            end)
-            button:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
-        end
-        button:Show()
-        cursor = cursor + height + 2
-    end
-    local function section(text)
-        if cursor > 0 then cursor = cursor + 5 end
-        row("|cffd6aa5a" .. text:upper() .. "|r")
-    end
-
-    local function itemRow(item, prefix, link)
-        row((prefix or "") .. item.name .. "  ·  " .. itemStatus(item.id), function()
-            selectedItem, selectedEntry = item.id, nil
-            scroll:SetVerticalScroll(0)
-            refresh()
-        end, item.id, link)
-    end
-
-    local detail=selectedItem ~= nil or selectedDungeon ~= nil or selectedLegacyChallenge ~= nil
-    local briefingHome=tab=="Overview" and not detail
-    -- Research views without a tab of their own open from the Gear tab and go back to it.
-    local gearSub=GEAR_SECTIONS[tab] ~= nil
-    -- One size and place for every tab and subview: switching tabs never moves or resizes the window.
+    local cursor = 0
     local width, height = windowSize()
-    if math.abs(window:GetWidth() - width) > 0.5 or math.abs(window:GetHeight() - height) > 0.5 then window:SetSize(width, height) end
-    content:SetSize(width-46,1)
-    local hasSearch=not detail and (tab=="Gear" or tab=="Dungeons" or tab=="Legacy")
-    local hasFilters=not selectedItem and (tab=="Gear" or tab=="Dungeons" or tab=="Research")
-    search:SetShown(hasSearch)
-    searchLabel:SetShown(hasSearch)
-    filter:SetShown(hasFilters and ns.feralResearch())
-    horizon:SetShown(hasFilters and hasSearch)
-    horizon:ClearAllPoints()
-    if ns.feralResearch() then horizon:SetPoint("LEFT", filter, "RIGHT", 3, 0) else horizon:SetPoint("LEFT", search, "RIGHT", 7, 0) end
-    if not hasSearch then search:ClearFocus() end
-    scroll:ClearAllPoints()
-    scroll:SetPoint("TOPLEFT",12,(hasSearch or hasFilters) and -103 or -73)
-    scroll:SetPoint("BOTTOMRIGHT",-31,12)
-    for name, b in pairs(tabButtons) do
-        local active = name == tab or (name == "Gear" and gearSub)
-        b:SetActive(active)
+    local inner = width - 38
+
+    local function take(kind, make)
+        local pool = pools[kind]
+        if not pool then pool = {used=0}; pools[kind] = pool end
+        pool.used = pool.used + 1
+        local w = pool[pool.used] or make()
+        pool[pool.used] = w
+        w:ClearAllPoints(); w:Show()
+        return w
     end
-    heading:SetText(selectedItem and "Acquisition" or tab=="Overview" and "Character Briefing" or GEAR_SECTIONS[tab] or TAB_LABELS[tab] or tab)
-    back:SetShown(detail or gearSub)
-    filter:SetText("Role: " .. (p and p.ui.role or "all"))
-    horizon:SetText("Phase: " .. (p and p.ui.horizon or "all"))
+    -- o: sub (second line), right (value), rightColor, mark (a MARKS key), glyph, bar (0 to 1), color, link (item link).
+    local function row(text, callback, itemID, o)
+        o = o or {}
+        local b = take("rows", newRow)
+        b:SetPoint("TOPLEFT", content, "TOPLEFT", 0, -cursor)
+        b:SetWidth(inner)
+        local card = callback or itemID or o.mark or o.bar or o.glyph or o.card
+        local mark = o.mark and MARKS[o.mark]
+        local pic = itemID and (o.sub and 30 or 20)
+        local left = pic and pic + 12 or (mark or o.glyph) and 30 or card and 10 or 2
+        local edge = callback and 26 or 10
+        b.right:ClearAllPoints(); b.right:SetPoint("TOPRIGHT", -edge, -8)
+        b.right:SetText(o.right or ""); b.right:SetTextColor(unpack(o.rightColor or C.dim))
+        local taken = o.right and math.min(inner * 0.5, (b.right:GetStringWidth() or 0) + 10) or 0
+        for i, f in ipairs({b.text, b.sub}) do
+            f:ClearAllPoints(); f:SetWidth(inner - left - edge - (i == 1 and taken or 0))
+        end
+        b.text:SetPoint("TOPLEFT", left, card and -7 or -4)
+        b.text:SetFontObject(card and "GameFontHighlight" or "GameFontHighlightSmall")
+        b.text:SetTextColor(unpack(o.color or card and C.text or C.dim))
+        b.text:SetText(text)
+        b.sub:SetPoint("TOPLEFT", b.text, "BOTTOMLEFT", 0, -3)
+        b.sub:SetText(o.sub or ""); b.sub:SetShown(o.sub ~= nil)
+        local h = b.text:GetStringHeight() + (card and 16 or 8)
+        if o.sub then h = h + b.sub:GetStringHeight() + 3 end
+        if o.bar then h = h + 6 end
+        if card then h = math.max(h, pic and pic + 10 or 30) end
+        b:SetHeight(h)
+        b.bg:SetColorTexture(1, 1, 1, callback and 0.05 or card and 0.025 or 0)
+        b.arrow:SetShown(callback ~= nil and not o.noArrow)
+        b.glyph:SetShown((mark or o.glyph) and not itemID and true or false)
+        if mark or o.glyph then
+            b.glyph:ClearAllPoints(); b.glyph:SetPoint("TOPLEFT", 8, -7)
+            b.glyph:SetTexture(ui.media(mark and mark[1] or o.glyph)); b.glyph:SetVertexColor(unpack(mark and mark[2] or C.gold))
+        end
+        b.track:SetShown(o.bar ~= nil); b.fill:SetShown(o.bar ~= nil and o.bar > 0)
+        if o.bar then
+            local span = inner - left - 10
+            b.track:ClearAllPoints(); b.track:SetPoint("BOTTOMLEFT", left, 7); b.track:SetWidth(span)
+            b.fill:ClearAllPoints(); b.fill:SetPoint("BOTTOMLEFT", left, 7); b.fill:SetWidth(math.max(1, span * math.min(1, o.bar)))
+            b.fill:SetColorTexture(unpack(o.bar >= 1 and C.done or C.gold))
+        end
+        b.icon:SetShown(itemID ~= nil)
+        b:SetScript("OnClick", callback); b:SetScript("OnEnter", nil); b:SetScript("OnLeave", nil)
+        if b.EnableMouse then b:EnableMouse(callback ~= nil or itemID ~= nil) end
+        if itemID then
+            local _, link, q, icon = itemInfo(itemID)
+            link = o.link or link
+            b.icon:ClearAllPoints(); b.icon:SetPoint("TOPLEFT", 5, -4); b.icon:SetSize(pic, pic)
+            b.icon:SetTexture(icon or "Interface\\Icons\\INV_Misc_QuestionMark"); b.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+            if q then b.text:SetTextColor(quality(q)) end
+            b:SetScript("OnEnter", function(self)
+                if not GameTooltip then return end
+                GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                GameTooltip:SetHyperlink(link or "item:" .. itemID)
+                GameTooltip:Show()
+            end)
+            b:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+        end
+        cursor = cursor + h + 2
+        return b
+    end
+    local function note(text) row(text, nil, nil, {color=C.muted}) end
+    -- A heading with a hairline to the right edge; `side` is a short fact at the end of the line.
+    local function section(text, side)
+        if cursor > 0 then cursor = cursor + 8 end
+        local s = take("sections", function()
+            local f = CreateFrame("Frame", nil, content)
+            f.text = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+            f.text:SetPoint("LEFT", 2, 0); f.text:SetTextColor(unpack(C.gold))
+            f.side = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            f.side:SetPoint("RIGHT", -4, 0); f.side:SetTextColor(unpack(C.muted))
+            f.line = f:CreateTexture(nil, "BORDER")
+            f.line:SetHeight(1); f.line:SetColorTexture(1, 1, 1, 0.08)
+            f.line:SetPoint("LEFT", f.text, "RIGHT", 10, 0); f.line:SetPoint("RIGHT", f.side, "LEFT", -8, 0)
+            return f
+        end)
+        s:SetPoint("TOPLEFT", content, "TOPLEFT", 0, -cursor); s:SetSize(inner, 18)
+        s.text:SetText(text); s.side:SetText(side or "")
+        cursor = cursor + 24
+    end
+    -- Small buttons side by side: {label, callback, active}.
+    local function choices(list)
+        local x, gap = 0, 6
+        for _, c in ipairs(list) do
+            local b = take("choices", function() return ui.button(content, "", 80) end)
+            b:SetText(c[1]); b:SetActive(c[3] and true or false)
+            local w = math.max(64, (b.label:GetStringWidth() or 0) + 24)
+            if x > 0 and x + w > inner then x = 0; cursor = cursor + 28 end
+            b:SetSize(w, 24); b:SetPoint("TOPLEFT", content, "TOPLEFT", x, -cursor)
+            b:SetScript("OnClick", c[2])
+            x = x + w + gap
+        end
+        cursor = cursor + 32
+    end
+    -- Draws one page of `list` and, when there is more, a line with the page and arrows.
+    local function paged(key, list, size, draw)
+        local count = math.max(1, math.ceil(#list / size))
+        local page = math.max(1, math.min(pages[key] or 1, count))
+        pages[key] = page
+        for i = (page - 1) * size + 1, math.min(#list, page * size) do draw(list[i], i) end
+        if count == 1 then return end
+        local bar = take("pagers", function()
+            local f = CreateFrame("Frame", nil, content)
+            f.prev, f.next = ui.button(f, "Previous", 84), ui.button(f, "Next", 84)
+            f.prev:SetPoint("LEFT", 0, 0); f.next:SetPoint("RIGHT", 0, 0)
+            f.text = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            f.text:SetPoint("CENTER", 0, 0); f.text:SetTextColor(unpack(C.muted))
+            return f
+        end)
+        bar:SetPoint("TOPLEFT", content, "TOPLEFT", 0, -cursor - 2); bar:SetSize(inner, 24)
+        bar.text:SetText("Page " .. page .. " of " .. count)
+        local function turn(button, to)
+            local works = to >= 1 and to <= count
+            button:SetAlpha(works and 1 or 0.35)
+            button:SetScript("OnClick", function() if works then pages[key] = to; refresh() end end)
+        end
+        turn(bar.prev, page - 1); turn(bar.next, page + 1)
+        cursor = cursor + 32
+    end
+
+    local function itemRow(item, sub, link)
+        local status = itemStatus(item.id)
+        row(item.name, function()
+            open(function() selectedItem, selectedEntry = item.id, nil end)
+        end, item.id, {sub=sub, link=link, right=status ~= "Unknown" and status or nil,
+            rightColor=status == "Target" and C.gold or status ~= "Skipped" and C.done or C.muted})
+    end
+    local function itemLine(item)
+        return item.routes and item.routes[1] and routeText(item.routes[1]) or item.keeper
+    end
+
+    local detail = selectedItem ~= nil or selectedDungeon ~= nil or selectedLegacyChallenge ~= nil
+    local gearTab = tab == "Gear" or GEAR_SECTIONS[tab] ~= nil
+    local feral = ns.feralResearch()
+    -- One size and place for every tab and subview: switching tabs never moves or resizes the window.
+    if math.abs(window:GetWidth() - width) > 0.5 or math.abs(window:GetHeight() - height) > 0.5 then window:SetSize(width, height) end
+    content:SetSize(inner, 1)
+    local hasSearch = not detail and (tab == "Gear" or tab == "Dungeons" or tab == "Legacy")
+    search:SetShown(hasSearch)
+    if not hasSearch then search:ClearFocus() end
     local term = hasSearch and search:GetText():lower() or ""
+    search.hint:SetShown(search:GetText() == "")
+    search.hint:SetText(tab == "Legacy" and "Find a challenge" or "Find an item")
+
+    -- The strip under the tabs: the views of this tab, or its filter.
+    local strip = {}
+    if not detail and gearTab then
+        for _, view in ipairs(GEAR_STRIP) do
+            if feral or (view[1] ~= "Research" and view[1] ~= "Patch") then
+                strip[#strip + 1] = {view[2], function() ns.showSection(view[1]) end, tab == view[1]}
+            end
+        end
+    elseif not detail and tab == "Legacy" then
+        for _, view in ipairs({{"todo", "To do"}, {"done", "Complete"}, {"all", "All"}}) do
+            strip[#strip + 1] = {view[2], function() open(function() legacyFilter = view[1]; pages.legacy = 1 end) end, legacyFilter == view[1]}
+        end
+    elseif not detail and tab == "Crafting" then
+        for _, view in ipairs({{"mine", "My skills"}, {"account", "Characters"}, {"plan", "Alliance plan"}, {"dream", "Idol of the Dream"}}) do
+            if view[1] ~= "dream" or feral then
+                strip[#strip + 1] = {view[2], function() open(function() craftView = view[1] end) end, craftView == view[1]}
+            end
+        end
+    end
+    local x = 14
+    for i, b in ipairs(stripButtons) do
+        local s = strip[i]
+        b:SetShown(s ~= nil)
+        if s then
+            b:SetText(s[1]); b:SetActive(s[3])
+            local w = math.max(56, (b.label:GetStringWidth() or 0) + 22)
+            b:SetWidth(w); b:ClearAllPoints(); b:SetPoint("TOPLEFT", window, "TOPLEFT", x, -88)
+            b:SetScript("OnClick", s[2])
+            x = x + w + 4
+        end
+    end
+    -- Research filters only where a research list is on screen.
+    local listing = not selectedItem and (tab == "Dungeons" or tab == "Research" or (tab == "Gear" and term ~= ""))
+    filter:SetShown(listing and feral); horizon:SetShown(listing)
+    filter:SetText("Role: " .. (p and p.ui.role or "all")); filter:SetActive(p and p.ui.role and true or false)
+    horizon:SetText("Phase: " .. (p and p.ui.horizon or "all")); horizon:SetActive(p and p.ui.horizon and true or false)
+    horizon:ClearAllPoints()
+    if feral then horizon:SetPoint("LEFT", filter, "RIGHT", 4, 0) else horizon:SetPoint("TOPLEFT", window, "TOPLEFT", 14, detail and -88 or -118) end
+    filter:ClearAllPoints(); filter:SetPoint("TOPLEFT", window, "TOPLEFT", 14, detail and -88 or -118)
+    local top = 88 + (#strip > 0 and 32 or 0) + (listing and 30 or 0)
+    scroll:ClearAllPoints()
+    scroll:SetPoint("TOPLEFT", 14, -top); scroll:SetPoint("BOTTOMRIGHT", -24, 12)
+    for name, b in pairs(tabButtons) do b:SetActive(name == tab or (name == "Gear" and gearTab)) end
+    heading:SetText(selectedItem and "Item details" or tab == "Overview" and "Character Briefing" or GEAR_SECTIONS[tab] or TAB_LABELS[tab] or tab)
+    ui.badge.icon:SetTexture(ns.classIcon(currentClass()))
+    back:SetShown(detail)
+
     if not p then row("Character settings use an unsupported schema.") end
     if not pack then row("Research Pack missing or unsupported.") end
-    if not briefingHome and pack and not compatible(pack) then
-        row("Research build " .. pack.manifest.gameBuild .. " · Observed build " .. (snapshot and snapshot.gameBuild or "unknown"))
+    if gearTab and pack and (listing or selectedItem or tab == "Patch") and not compatible(pack) then
+        note("Research build " .. pack.manifest.gameBuild .. " · Observed build " .. (snapshot and snapshot.gameBuild or "unknown"))
     end
-    if tab=="Patch" and not selectedItem and not ns.feralResearch() then
-        row("Patch findings here are Feral Druid simulations.")
-        row("For this class: Simulation in the FCC desktop app, then Copy for the addon and Talents > Import a build.")
-    elseif tab=="Patch" and not selectedItem then
-        local candidate=pack and pack.mission007Candidate
-        if not candidate then row("Mission 007 candidate is not installed.")
-        else
-            row("Mission 007 simulations · Build "..candidate.gameBuild)
-            row("Simulation evidence with partial live log support. Regional rollout is unknown.")
-            for _,finding in ipairs(candidate.findings) do row(finding) end
-        end
-    elseif selectedItem then
+
+    if selectedItem then
         local item = index[selectedItem]
+        local name, link = itemInfo(selectedItem)
+        local notes = {}
+        local function more(text) notes[#notes + 1] = text end
         if not item then
-            local name, link = itemInfo(selectedItem)
-            row((name or "Item #" .. selectedItem) .. " · UNKNOWN", nil, selectedItem, selectedEntry and selectedEntry.link or link)
+            row(name or "Item #" .. selectedItem, nil, selectedItem, {sub="Not in the research pack", link=selectedEntry and selectedEntry.link or link})
             explainPoints(row, p, link)
-            row("Acquisition and research context unknown.")
         else
-            row(item.name .. " (#" .. item.id .. ")", nil, item.id, selectedEntry and selectedEntry.link)
-            row(item.keeper .. " · " .. itemStatus(item.id) .. " · " .. item.horizon)
-            row(item.slot .. " · Required level " .. (item.reqLvl or "unknown") .. " · Binding " .. (item.binding or "unknown"))
-            local _, itemLink = itemInfo(item.id)
-            explainPoints(row, p, itemLink)
-            local feral = ns.feralResearch()
-            if feral then
-                for _, role in ipairs({"cat", "bear"}) do
-                    row(role:upper() .. " research · " .. (item.uses[role] or "No recorded use"))
-                end
-            end
+            row(item.name, nil, item.id, {sub=item.slot .. " · Required level " .. (item.reqLvl or "unknown") .. " · Binding " .. (item.binding or "unknown"),
+                link=selectedEntry and selectedEntry.link, right=itemStatus(item.id)})
+            explainPoints(row, p, link)
             if item.effect then row("Synergy · " .. item.effect) end
-            if item.finding and feral then
-                local prefix = item.finding.role == "bear" and "Historical Bear · " or ""
-                row(prefix .. item.finding.context .. " · " .. evidence(pack, item.finding.evidence))
-            end
-            local highlights = pack.mission007Candidate and pack.mission007Candidate.bearRelicHighlights
-            if highlights and highlights[item.id] then row("Mission 007 candidate · " .. highlights[item.id]) end
-            if #item.routes == 0 then row("Acquisition source unknown") end
-            for _, r in ipairs(item.routes) do row(routeText(r)) end
+            section("Where to get it", item.horizon)
+            if #item.routes == 0 and not item.recipeSource then row("Acquisition source unknown") end
+            paged("routes", item.routes, 3, function(r) row(routeText(r), nil, nil, {card=true}) end)
             if item.price_real then row("Price · " .. item.price_real .. " Real") end
             if item.recipe then row("Recipe #" .. item.recipe .. " · Required skill " .. (item.skill_to_craft or "unknown")) end
             if item.recipeSource then row(item.recipeSource) end
             if item.skill_to_equip then row(item.skill_to_equip) end
             if item.reagents then
-                local names = {}
-                for name in pairs(item.reagents) do names[#names + 1] = name end
-                table.sort(names)
-                for _, name in ipairs(names) do row(name .. " × " .. item.reagents[name]) end
+                local parts = {}
+                for reagent, count in pairs(item.reagents) do parts[#parts + 1] = reagent .. " × " .. count end
+                table.sort(parts)
+                row("Materials · " .. table.concat(parts, ", "))
             end
-            if item.setName then row("Set · " .. item.setName) end
             if item.unique or item.limitCategory then row("Unique or restricted. Check the native tooltip.") end
+            more("Recommended for · " .. item.keeper)
+            if feral then
+                for _, role in ipairs({"cat", "bear"}) do more(role:upper() .. " · " .. (item.uses[role] or "No recorded use")) end
+            end
+            if item.finding and feral then
+                more((item.finding.role == "bear" and "Historical Bear · " or "") .. item.finding.context .. " · " .. evidence(pack, item.finding.evidence))
+            end
+            local highlights = pack.mission007Candidate and pack.mission007Candidate.bearRelicHighlights
+            if highlights and highlights[item.id] then more("Mission 007 candidate · " .. highlights[item.id]) end
+            if item.setName then more("Set · " .. item.setName) end
             local alternatives = {}
             for _, id in ipairs(item.alternatives) do alternatives[#alternatives + 1] = (index[id] and index[id].name or "Item #" .. id) end
-            if #alternatives > 0 then row("Tested slot alternatives · " .. table.concat(alternatives, ", ")) end
+            if #alternatives > 0 then more("Tested slot alternatives · " .. table.concat(alternatives, ", ")) end
             for _, rank in ipairs(feral and item.ranking or {}) do
                 local role = rank.role == "bear" and "Historical Bear" or rank.role:upper()
-                row(role .. " · " .. rank.context .. " · #" .. rank.rank .. " (" .. rank.metric .. ") · " .. evidence(pack, rank.evidence) .. " · enchant " .. rank.enchantID .. " · suffix " .. rank.suffixID)
+                more(role .. " · " .. rank.context .. " · #" .. rank.rank .. " (" .. rank.metric .. ") · " .. evidence(pack, rank.evidence) .. " · enchant " .. rank.enchantID .. " · suffix " .. rank.suffixID)
             end
             for _, trial in ipairs(feral and item.relicTrials or {}) do
-                row("Mission 006 · " .. trial.context .. " · " .. trial.apl .. " · " .. evidence(pack, trial.evidence))
+                more("Mission 006 · " .. trial.context .. " · " .. trial.apl .. " · " .. evidence(pack, trial.evidence))
             end
-            row("Mission " .. item.mission .. " · " .. item.source)
+            more("Mission " .. item.mission .. " · " .. item.source)
         end
         if p then
+            section("My plan")
+            local marks, tags = {}, {}
             for _, choice in ipairs({"target", "owned", "ignored"}) do
-                row("Mark: " .. statusNames[choice], function() p.items[selectedItem] = choice; refresh(); ns.updateTracker() end)
+                local on = p.items[selectedItem] == choice
+                marks[#marks + 1] = {statusNames[choice], function()
+                    p.items[selectedItem] = not on and choice or nil; refresh(); ns.updateTracker()
+                end, on}
             end
-            row("Clear personal status", function() p.items[selectedItem] = nil; refresh(); ns.updateTracker() end)
-            local tags = ns.feralResearch() and {"Cat target","Bear target","Shared target","Future synergy","Profession material","Wishlist"}
-                or {"Main spec target","Off spec target","Profession material","Wishlist"}
-            for _, tag in ipairs(tags) do
-                row((p.tags[selectedItem]==tag and "* " or "")..tag, function()
-                    p.tags[selectedItem]=p.tags[selectedItem]~=tag and tag or nil
-                    refresh()
-                end)
+            choices(marks)
+            for _, tag in ipairs(feral and {"Cat target","Bear target","Shared target","Future synergy","Profession material","Wishlist"}
+                or {"Main spec target","Off spec target","Profession material","Wishlist"}) do
+                local on = p.tags[selectedItem] == tag
+                tags[#tags + 1] = {tag, function() p.tags[selectedItem] = not on and tag or nil; refresh() end, on}
             end
+            choices(tags)
         end
-    elseif tab=="Gear" or (tab=="Dungeons" and term~="") then
+        if #notes > 0 then
+            section("Research notes", #notes .. (#notes == 1 and " note" or " notes"))
+            paged("notes", notes, 4, function(text) row(text) end)
+        end
+    elseif tab == "Patch" and not feral then
+        row("Patch findings here are Feral Druid simulations.")
+        row("For this class: Simulation in the FCC desktop app, then Copy for the addon and Talents > Import a build.")
+    elseif tab == "Patch" then
+        local candidate = pack and pack.mission007Candidate
+        if not candidate then row("Mission 007 candidate is not installed.")
+        else
+            section("Mission 007 simulations", "Build " .. candidate.gameBuild)
+            note("Simulation evidence with partial live log support. Regional rollout is unknown.")
+            paged("patch", candidate.findings, 5, function(finding) row(finding, nil, nil, {card=true}) end)
+        end
+    elseif tab == "Gear" or (tab == "Dungeons" and term ~= "") then
         if term == "" then
             local gear = snapshot and (snapshot.equipment or snapshot.lastKnownEquipment)
-            if snapshot and not snapshot.equipment and gear then row("Previously observed equipment") end
-            cursor = cursor + drawDoll(gear, activeWeights(p), width - 50, cursor, function(id, entry)
-                selectedItem, selectedEntry = id, entry; scroll:SetVerticalScroll(0); refresh()
-            end) + 6
-            section("Research")
-            local feral = ns.feralResearch()
-            for _, key in ipairs(GEAR_SECTION_ORDER) do
-                if feral or (key ~= "Research" and key ~= "Patch") then
-                    row(GEAR_SECTIONS[key], function() ns.showSection(key) end)
-                end
-            end
-            section("Research targets and alternatives")
+            if snapshot and not snapshot.equipment and gear then note("Previously observed equipment") end
+            cursor = cursor + drawDoll(gear, activeWeights(p), inner, cursor, function(id, entry)
+                open(function() selectedItem, selectedEntry = id, entry; pages.notes, pages.routes = 1, 1 end)
+            end) + 2
+        else
+            local found = {}
+            for _, item in ipairs(pack and pack.items or {}) do if matches(item, p, term) then found[#found + 1] = item end end
+            section("Research items", #found .. " found")
+            if #found == 0 then row("No matching research items.") end
+            paged("items", found, 6, function(item) itemRow(item, itemLine(item)) end)
         end
-        local found = false
-        for _, item in ipairs(pack and pack.items or {}) do
-            if matches(item, p, term) then itemRow(item, item.keeper .. " · "); found = true end
-        end
-        if not found then row("No matching research items.") end
     elseif tab == "Overview" then
-        cursor = cursor + drawBriefCard(width - 50, cursor) + 6
+        cursor = cursor + drawBriefCard(inner, cursor) + 2
         if p and ns.simBuildStale(p.simBuild) then
-            row("|cffff9933Simulated build may be out of date.|r Open Talents.", function() if ns.showSection then ns.showSection("Talents") end end)
+            row("Simulated build may be out of date.", function() ns.showSection("Talents") end, nil, {glyph="sync", right="Open Talents", rightColor=C.warn})
         end
-        if snapshot then
-            local runs = ns.briefingDungeons and ns.briefingDungeons(snapshot, FCCDB and FCCDB.characters) or {}
-            if #runs > 0 then section("Missing Legacy dungeons · suggested levels") end
-            for i = 1, math.min(#runs, showAllRuns and #runs or 3) do
-                local run, d = runs[i], runs[i].dungeon
-                row(d.name.." · "..d.low.."-"..d.high.." · "..table.concat(run.names,", "), function()
-                    ns.showSection("Legacy")
-                    selectedLegacyChallenge = run.challengeId
-                    refresh()
-                end)
+        local runs = snapshot and ns.briefingDungeons and ns.briefingDungeons(snapshot, FCCDB and FCCDB.characters) or {}
+        if #runs > 0 then
+            section("Dungeons for Legacy", #runs .. " in range")
+            paged("runs", runs, 3, function(run)
+                local d = run.dungeon
+                row(d.name, function()
+                    open(function() tab, selectedLegacyChallenge = "Legacy", run.challengeId end)
+                end, nil, {glyph="dungeon", sub=table.concat(run.names, ", "), right="Level " .. d.low .. "-" .. d.high})
+            end)
+        end
+        local todo = {}
+        if p and p.simBuild then
+            local status, state = ns.talentPlanState(p.simBuild, snapshot and snapshot.talents)
+            local busy = status ~= "ok" or state.next or #state.plan.offPlan > 0
+            local plan = p.simBuild.context .. (p.simBuild.metric ~= "" and " · " .. p.simBuild.metric or "")
+            todo[#todo + 1] = function()
+                row(busy and ns.talentPlanSummary(status, state) or "Talent plan", function() ns.showSection("Talents") end, nil,
+                    {glyph="talents", sub=plan, right=not busy and "On plan" or nil, rightColor=C.done})
             end
-            if #runs > 3 then
-                row(showAllRuns and "Show fewer dungeons" or "Show all "..#runs.." dungeons", function()
-                    showAllRuns = not showAllRuns
-                    refresh()
-                end)
-            end
-            for _, pSkill in ipairs(snapshot.professions or {}) do
-                if pSkill.rank == pSkill.maxRank and pSkill.maxRank < 300 then
-                    row(pSkill.name.." "..pSkill.rank.."/"..pSkill.maxRank.." · check trainer")
+        end
+        for _, skill in ipairs(snapshot and snapshot.professions or {}) do
+            if skill.rank == skill.maxRank and skill.maxRank < 300 then
+                todo[#todo + 1] = function()
+                    row(skill.name .. " " .. skill.rank .. "/" .. skill.maxRank, function() ns.showSection("Crafting") end, nil,
+                        {glyph="professions", right="Check trainer", rightColor=C.gold})
                 end
             end
         end
-        if p and p.simBuild then
-            section("Talent plan")
-            row(p.simBuild.context .. (p.simBuild.metric ~= "" and " · " .. p.simBuild.metric or ""), function() ns.showSection("Talents") end)
-            local status, state = ns.talentPlanState(p.simBuild, snapshot and snapshot.talents)
-            if status ~= "ok" or state.next or #state.plan.offPlan > 0 then
-                row(ns.talentPlanSummary(status, state), function() ns.showSection("Talents") end)
+        for _, id in ipairs(targetIds(p, index)) do
+            todo[#todo + 1] = function()
+                local item = index[id] or {id=id, name="Item #" .. id}
+                itemRow(item, "Gear target" .. (item.routes and item.routes[1] and " · " .. routeText(item.routes[1]) or ""))
             end
         end
-        if pack and ns.feralResearch() then row("|cff8a93a0Research Pack " .. (pack.mission007Candidate and pack.mission007Candidate.packVersion or pack.manifest.version) .. "|r") end
-        local shown=0
-        for id, mark in pairs(p and p.items or {}) do
-            if mark == "target" and shown<2 then
-                itemRow(index[id] or {id=id, name="Item #"..id}, "Gear target · ")
-                shown=shown+1
-            end
+        if #todo > 0 then
+            section("Next steps")
+            paged("todo", todo, 2, function(draw) draw() end)
         end
-    elseif tab=="Targets" then
-        row("Personal targets")
-        local found = false
-        for id, mark in pairs(p and p.items or {}) do
-            if mark == "target" then itemRow(index[id] or {id=id, name="Item #" .. id}); found = true end
-        end
-        if not found then row("Choose a target in Gear or Dungeons.") end
-        row("Toggle target tracker", function() if p then p.ui.tracker = not p.ui.tracker; ns.updateTracker() end end)
-        row("Import Personal Plan", importPlan)
+    elseif tab == "Targets" then
+        local ids = targetIds(p, index)
+        section("Gear targets", #ids > 0 and #ids .. " chosen" or nil)
+        if #ids == 0 then row("No targets yet. Open an item in Gear or Dungeons and press Target.") end
+        paged("targets", ids, 6, function(id)
+            local item = index[id] or {id=id, name="Item #" .. id}
+            itemRow(item, itemLine(item))
+        end)
+        cursor = cursor + 6
+        choices({
+            {"Show on screen", function() if p then p.ui.tracker = not p.ui.tracker; ns.updateTracker(); refresh() end end, p and p.ui.tracker == true},
+            {"Import Personal Plan", importPlan},
+        })
     elseif tab == "Talents" then
         local sim = p and type(p.simBuild) == "table" and p.simBuild
         local rowsSeen = snapshot and snapshot.talents
@@ -1083,15 +1243,14 @@ local function refresh()
             if now then view = {trees=trees, want=now, key=class} end
         end
         if sim then
-            row("Talent plan · " .. sim.context .. (sim.metric ~= "" and " · " .. sim.metric or ""))
+            row(ns.talentPlanSummary(status, state), nil, nil, {glyph="talents", color=C.gold,
+                sub="Talent plan · " .. sim.context .. (sim.metric ~= "" and " · " .. sim.metric or "")})
             local stale = ns.simBuildStale(sim)
             if stale and sim.metric ~= "" then
-                row("|cffff9933Recommendation may be out of date.|r " .. stale)
-                row("Run the simulation again in the FCC app, then Import a new build below.", ns.importSimBuild)
+                row("Recommendation may be out of date.", ns.importSimBuild, nil, {glyph="sync", color=C.warn, sub=stale .. " Run it again in the FCC app, then import it here."})
             end
-            row("|cffffd100" .. ns.talentPlanSummary(status, state) .. "|r")
         else
-            row("No talent plan yet. In the FCC app open Talents and pick a build; it comes here by itself after Sync.")
+            row("No talent plan yet", nil, nil, {glyph="talents", sub="In the FCC app open Talents and pick a build; it comes here by itself after Sync."})
         end
         if view then
             if talentTreeKey ~= view.key then
@@ -1104,283 +1263,254 @@ local function refresh()
                 talentTreeIndex = view.next and view.next.tree or best
             end
             view.tree = math.min(talentTreeIndex or 1, #view.trees)
-            cursor = cursor + drawTalentBoard(view, width - 50, cursor, function(k) talentTreeIndex = k; refresh() end) + 4
-            row("|cff8a93a0" .. (view.planned and #state.plan.offPlan > 0 and "Numbers are the plan's ranks; \"now\" is what you have. Red frame: more points than the plan, respec first."
-                or view.planned and "Numbers are the plan's ranks; \"now\" is what you have. Gold frame: pick this next. The game's talent window shows the same frame."
-                or "Your talents now. Hover a talent for its tooltip.") .. "|r")
+            cursor = cursor + 2
+            cursor = cursor + drawTalentBoard(view, inner, cursor, function(k) talentTreeIndex = k; refresh() end) + 2
+            note(view.planned and #state.plan.offPlan > 0 and "Numbers are the plan's ranks; \"now\" is what you have. Red frame: more points than the plan, respec first."
+                or view.planned and "Numbers are the plan's ranks; \"now\" is what you have. Gold frame: pick this next."
+                or "Your talents now. Hover a talent for its tooltip.")
         elseif not rowsSeen then
             row("Talents not observed yet · " .. (snapshot and snapshot.talentStatus or "no snapshot"))
         end
         if status == "ok" then
             local groups = ns.talentPlanGroups(state.trees, state.plan)
-            if #groups > 0 then section("Pick order from your talents now") end
-            for k, g in ipairs(groups) do
-                if k > 12 then row("... " .. (#groups - 12) .. " more steps"); break end
-                local points = g.firstPoint == g.lastPoint and "Point " .. g.firstPoint or "Points " .. g.firstPoint .. "-" .. g.lastPoint
-                row(points .. " (level " .. (g.firstPoint + 9) .. ")  ·  " .. g.name .. " " .. g.from .. " > " .. g.to .. "/" .. g.max)
+            if #groups > 0 then
+                section("Pick order", "from your talents now")
+                paged("picks", groups, 5, function(g)
+                    local points = g.firstPoint == g.lastPoint and "Point " .. g.firstPoint or "Points " .. g.firstPoint .. "-" .. g.lastPoint
+                    row(g.name .. "  " .. g.from .. " > " .. g.to .. "/" .. g.max, nil, nil, {card=true, right=points .. " · level " .. (g.firstPoint + 9)})
+                end)
             end
         end
         if sim then
             if #(sim.thresholds or {}) > 0 then
                 section("Start thresholds for the rotation")
-                for _, th in ipairs(sim.thresholds) do row(th.name .. " · " .. th.value) end
+                paged("thresholds", sim.thresholds, 5, function(th) row(th.name, nil, nil, {card=true, right=th.value, rightColor=C.text}) end)
             end
-            if sim.simulatedOn or sim.engine then
-                row("|cff8a93a0Simulated " .. (sim.simulatedOn or "") .. (sim.engine and " · wowsimcli " .. sim.engine or "") .. "|r")
-            end
-            row("Import a new build", ns.importSimBuild)
-            row("Remove the talent plan", function() p.simBuild = nil; p.appPlanRemovedAt = type(time) == "function" and time() or nil; refresh(); if ns.updateTalentHighlight then ns.updateTalentHighlight() end end)
+            section("Build", sim.simulatedOn and "Simulated " .. sim.simulatedOn .. (sim.engine and " · wowsimcli " .. sim.engine or "") or nil)
+            choices({{"Import a new build", ns.importSimBuild}, {"Remove the talent plan", function()
+                p.simBuild = nil; p.appPlanRemovedAt = type(time) == "function" and time() or nil
+                refresh(); if ns.updateTalentHighlight then ns.updateTalentHighlight() end
+            end}})
         else
-            row("Import a build from the FCC app", ns.importSimBuild)
+            cursor = cursor + 6
+            choices({{"Import a build from the FCC app", ns.importSimBuild}})
         end
     elseif tab == "Dungeons" then
         for _, dungeon in ipairs(pack and pack.dungeons or {}) do
-            if not selectedDungeon then
-                row(dungeon.name, function() selectedDungeon = dungeon.name; refresh() end)
-            elseif dungeon.name == selectedDungeon then
-                row(dungeon.name .. " · researched targets")
-                for _, id in ipairs(dungeon.items) do
-                    local item = index[id]
-                    if matches(item, p, "") then
-                        itemRow(item, item.keeper .. " · ")
-                        for _, r in ipairs(item.routes) do if r.zone == dungeon.name then row(routeText(r)) end end
-                    end
-                end
+            if dungeon.name == selectedDungeon then
+                local found = {}
+                for _, id in ipairs(dungeon.items) do if matches(index[id], p, "") then found[#found + 1] = index[id] end end
+                section(dungeon.name, #found .. (#found == 1 and " upgrade" or " upgrades"))
+                if #found == 0 then row("Nothing here matches the filters.") end
+                paged("dungeon", found, 6, function(item)
+                    local bosses = {}
+                    for _, r in ipairs(item.routes) do if r.zone == dungeon.name then bosses[#bosses + 1] = r.npc or r.npcName or r.name end end
+                    itemRow(item, #bosses > 0 and table.concat(bosses, ", ") or itemLine(item))
+                end)
             end
+        end
+        if not selectedDungeon then
+            paged("dungeons", pack and pack.dungeons or {}, 9, function(dungeon)
+                local count = 0
+                for _, id in ipairs(dungeon.items) do if matches(index[id], p, "") then count = count + 1 end end
+                row(dungeon.name, function() open(function() selectedDungeon = dungeon.name; pages.dungeon = 1 end) end, nil,
+                    {glyph="dungeon", right=count .. (count == 1 and " upgrade" or " upgrades"), rightColor=count > 0 and C.dim or C.muted})
+            end)
         end
     elseif tab == "Legacy" then
         local native = ns.accountLegacy and ns.accountLegacy(snapshot, FCCDB and FCCDB.characters) or (snapshot and snapshot.legacy)
-        local function mark(done)
-            if done==true then return "[Complete] " end
-            if done==false then return "[Missing] " end
-            return "[Not observed] "
-        end
-        local function safeLabel(text)
-            return (tostring(text):gsub("|","||"))
-        end
+        local function safeLabel(text) return (tostring(text):gsub("|", "||")) end
+        local function markOf(done) return done == true and "done" or done == false and "missing" or "unknown" end
+        local words = {done={"Complete", C.done}, missing={"Missing", C.dim}, unknown={"Not observed", C.muted}}
         if not native or not native.challenges or #native.challenges == 0 then
-            row("Legacy challenge progress not observed. Check Y > Legacy Challenges, then /fcc legacy to refresh.")
-        else
-            local imported=native.challengeCapturedAt or native.capturedAt
-            local stamp=type(imported)=="number" and type(date)=="function" and date("%m-%d %H:%M",imported)
-            row("|cff99a3b3Account challenges · "..(stamp or "capture time unavailable").."|r")
-            local points=ns.legacyPointSummary and ns.legacyPointSummary(native)
-            if points then row(points) end
-            if selectedLegacyChallenge then
-                for _,challenge in ipairs(native.challenges) do
-                    if challenge.id==selectedLegacyChallenge then
-                        local done,total=ns.legacyProgress(challenge)
-                        row(mark(challenge.complete)..safeLabel(challenge.name).." · "..done.."/"..total.." · +"..challenge.points.." Legacy")
-                        -- Missing criteria first, then unknown, then complete; dungeons show their planning band.
-                        local ordered={}
-                        for _,criterion in ipairs(challenge.criteria or {}) do ordered[#ordered+1]=criterion end
-                        local function weight(c) return challenge.complete==true and 2 or c.complete==false and 0 or c.complete==true and 2 or 1 end
-                        table.sort(ordered,function(a,b)
-                            if weight(a)~=weight(b) then return weight(a)<weight(b) end
-                            return a.index<b.index
-                        end)
-                        for _,criterion in ipairs(ordered) do
-                            local text=mark(challenge.complete==true or criterion.complete)..safeLabel(criterion.name or ("Criterion "..criterion.index))
-                            local dungeon=challenge.complete~=true and criterion.complete==false and ns.legacyDungeonFor(criterion)
-                            if dungeon then
-                                text=text.." · level "..dungeon.low.."-"..dungeon.high
-                                local level=snapshot.level
-                                if type(level)=="number" and level>=dungeon.low and level<=dungeon.high then text=text.." · |cff8dd3baIn range now|r" end
-                            end
-                            row(text)
+            row("Legacy challenge progress not observed", nil, nil, {glyph="legacy", sub="Open Legacy Challenges in the game (Y), then type /fcc legacy."})
+        elseif selectedLegacyChallenge then
+            for _, challenge in ipairs(native.challenges) do
+                if challenge.id == selectedLegacyChallenge then
+                    local done, total = ns.legacyProgress(challenge)
+                    local state = markOf(challenge.complete)
+                    row(safeLabel(challenge.name), nil, nil, {mark=state, right=words[state][1] .. " · +" .. challenge.points .. " Legacy", rightColor=words[state][2],
+                        sub=done .. " of " .. total .. " done", bar=challenge.complete == true and 1 or total > 0 and done / total or 0})
+                    -- Missing criteria first, then unknown, then complete; dungeons show their planning band.
+                    local ordered = {}
+                    for _, criterion in ipairs(challenge.criteria or {}) do ordered[#ordered + 1] = criterion end
+                    local function weight(c) return challenge.complete == true and 2 or c.complete == false and 0 or c.complete == true and 2 or 1 end
+                    table.sort(ordered, function(a, b)
+                        if weight(a) ~= weight(b) then return weight(a) < weight(b) end
+                        return a.index < b.index
+                    end)
+                    section("Criteria")
+                    paged("criteria", ordered, 9, function(criterion)
+                        local mark = markOf(challenge.complete == true or criterion.complete)
+                        local right, color = words[mark][1], words[mark][2]
+                        local dungeon = mark == "missing" and ns.legacyDungeonFor(criterion)
+                        if dungeon then
+                            right = "Level " .. dungeon.low .. "-" .. dungeon.high
+                            local level = snapshot.level
+                            if type(level) == "number" and level >= dungeon.low and level <= dungeon.high then right, color = right .. " · In range now", C.done end
                         end
-                        break
-                    end
-                end
-            else
-                local function openChallenge(id)
-                    selectedLegacyChallenge = id
-                    scroll:SetVerticalScroll(0)
-                    refresh()
-                end
-                local function changePage(delta)
-                    legacyPage = legacyPage + delta
-                    scroll:SetVerticalScroll(0)
-                    refresh()
-                end
-                local missing, complete = 0, 0
-                local matched = {}
-                for _,challenge in ipairs(native.challenges) do
-                    local match=term=="" or (challenge.name.." "..(challenge.category or "")):lower():find(term,1,true)
-                    for _,criterion in ipairs(challenge.criteria or {}) do
-                        match=match or (criterion.name or ""):lower():find(term,1,true)
-                    end
-                    if match then
-                        matched[#matched+1]=challenge
-                        if challenge.complete == false then missing = missing + 1
-                        elseif challenge.complete == true then complete = complete + 1 end
-                    end
-                end
-                -- Unfinished first, closest to done first; Novice Spelunker stays on top while unfinished.
-                local function share(challenge)
-                    local done,total=ns.legacyProgress(challenge)
-                    return total>0 and done/total or 0
-                end
-                table.sort(matched,function(a,b)
-                    local function order(challenge)
-                        if challenge.complete~=true and (challenge.id==62031 or challenge.id==64016) then return 0 end
-                        return challenge.complete==false and 1 or challenge.complete==true and 3 or 2
-                    end
-                    if order(a)~=order(b) then return order(a)<order(b) end
-                    if share(a)~=share(b) then return share(a)>share(b) end
-                    return a.name<b.name
-                end)
-                local pages = math.ceil(#matched / LEGACY_PAGE_SIZE)
-                legacyPage = math.max(1, math.min(legacyPage, pages))
-                if term == "" and legacyPage == 1 then
-                    local candidates = ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot, native) or {}
-                    if #candidates == 0 then
-                        row("No confirmed missing, level-appropriate criterion in the current planning catalog.")
-                    else
-                        section("In range · level " .. snapshot.level .. " · select a dungeon for criteria")
-                    end
-                    for _, dungeon in ipairs(candidates) do
-                        row(safeLabel(dungeon.name) .. " · suggested level " .. dungeon.low .. "-" .. dungeon.high ..
-                            " · missing from " .. safeLabel(dungeon.challenge), function() openChallenge(dungeon.challengeId) end)
-                    end
-                end
-                if #matched == 0 then
-                    row("No matches. Search by challenge, category or dungeon.")
-                else
-                    local page = pages > 1 and (" · Page " .. legacyPage .. "/" .. pages) or ""
-                    section(missing .. " missing · " .. (#matched - missing - complete) .. " not observed · " .. complete .. " complete" .. page)
-                    if legacyPage > 1 then row("Previous page", function() changePage(-1) end) end
-                    local first = (legacyPage - 1) * LEGACY_PAGE_SIZE + 1
-                    for i = first, math.min(#matched, legacyPage * LEGACY_PAGE_SIZE) do
-                        local challenge = matched[i]
-                        local done, total = ns.legacyProgress(challenge)
-                        local count = total > 0 and (" · " .. done .. "/" .. total) or ""
-                        row(mark(challenge.complete) .. safeLabel(challenge.name) .. count .. " · +" .. challenge.points .. " Legacy",
-                            function() openChallenge(challenge.id) end)
-                    end
-                    if legacyPage < pages then row("Next page", function() changePage(1) end) end
+                        row(safeLabel(criterion.name or ("Criterion " .. criterion.index)), nil, nil, {mark=mark, right=right, rightColor=color})
+                    end)
+                    break
                 end
             end
+        else
+            local function openChallenge(id) open(function() selectedLegacyChallenge = id; pages.criteria = 1 end) end
+            local missing, unseen, complete, matched = 0, 0, 0, {}
+            for _, challenge in ipairs(native.challenges) do
+                local match = term == "" or (challenge.name .. " " .. (challenge.category or "")):lower():find(term, 1, true)
+                for _, criterion in ipairs(challenge.criteria or {}) do
+                    match = match or (criterion.name or ""):lower():find(term, 1, true)
+                end
+                if match then
+                    local done = challenge.complete == true
+                    if done then complete = complete + 1 elseif challenge.complete == false then missing = missing + 1 else unseen = unseen + 1 end
+                    if legacyFilter == "all" or (legacyFilter == "done") == done then matched[#matched + 1] = challenge end
+                end
+            end
+            -- Unfinished first, closest to done first; Novice Spelunker stays on top while unfinished.
+            local function share(challenge)
+                local done, total = ns.legacyProgress(challenge)
+                return total > 0 and done / total or 0
+            end
+            local function order(challenge)
+                if challenge.complete ~= true and (challenge.id == 62031 or challenge.id == 64016) then return 0 end
+                return challenge.complete == false and 1 or challenge.complete == true and 3 or 2
+            end
+            table.sort(matched, function(a, b)
+                if order(a) ~= order(b) then return order(a) < order(b) end
+                if share(a) ~= share(b) then return share(a) > share(b) end
+                return a.name < b.name
+            end)
+            local points = ns.legacyPointSummary and ns.legacyPointSummary(native)
+            if points and term == "" then note(points) end
+            if term == "" and legacyFilter == "todo" then
+                local candidates = ns.legacyDungeonSuggestions and ns.legacyDungeonSuggestions(snapshot, native) or {}
+                if #candidates > 0 then
+                    -- The two best fits; the challenge itself lists every dungeon with its levels.
+                    section("In range now", #candidates .. " at level " .. snapshot.level)
+                    for i = 1, math.min(2, #candidates) do
+                        local dungeon = candidates[i]
+                        row(safeLabel(dungeon.name), function() openChallenge(dungeon.challengeId) end, nil,
+                            {glyph="dungeon", right="Level " .. dungeon.low .. "-" .. dungeon.high})
+                    end
+                end
+            end
+            section("Challenges", missing .. " missing" .. (unseen > 0 and " · " .. unseen .. " not observed" or "") .. " · " .. complete .. " complete")
+            if #matched == 0 then row(term ~= "" and "No matches. Search by challenge, category or dungeon." or "Nothing in this list.") end
+            paged("legacy", matched, 4, function(challenge)
+                local done, total = ns.legacyProgress(challenge)
+                local mark = markOf(challenge.complete)
+                row(safeLabel(challenge.name), function() openChallenge(challenge.id) end, nil, {mark=mark,
+                    bar=mark == "missing" and total > 1 and done / total or nil, rightColor=mark == "missing" and C.dim or words[mark][2],
+                    right=(mark == "missing" and total > 0 and done .. "/" .. total or words[mark][1]) .. " · +" .. challenge.points})
+            end)
+            local imported = native.challengeCapturedAt or native.capturedAt
+            local stamp = type(imported) == "number" and type(date) == "function" and date("%m-%d %H:%M", imported)
+            note("Account challenges · seen " .. (stamp or "at an unknown time"))
         end
     elseif tab == "Crafting" then
-        local professions = snapshot and (snapshot.professions or snapshot.lastKnownProfessions)
-        section("Your skills")
-        if not professions or #professions == 0 then row("Skills not observed yet. Check your professions in game.") end
-        for _, profession in ipairs(professions or {}) do
-            local rank, cap = profession.rank, profession.maxRank
-            local hint = snapshot.professions and "" or " · last known"
-            if snapshot.professions and type(cap) == "number" and cap > 0 and rank == cap then
-                hint = cap < 300 and "  ·  |cff8dd3baCheck trainer|r" or "  ·  Maxed"
-            end
-            row(profession.name .. " · " .. rank .. "/" .. cap .. hint)
+        local characters = {}
+        for _, c in pairs(type(FCCDB) == "table" and type(FCCDB.characters) == "table" and FCCDB.characters or {}) do
+            if type(c) == "table" and type(c.name) == "string" then characters[#characters + 1] = c end
         end
-        for _, plan in ipairs(professionPlan) do
-            if snapshot and plan[1] == snapshot.classFile then
-                section("Personal plan")
-                row(planText(plan))
-            end
-        end
-        local names = {}
-        for key, c in pairs(type(FCCDB) == "table" and type(FCCDB.characters) == "table" and FCCDB.characters or {}) do
-            if type(c) == "table" and type(c.name) == "string" then names[#names + 1] = key end
-        end
-        section("Account professions · " .. #names .. " saved")
-        if #names > 3 then
-            row(showRoster and "Hide characters" or "Show all characters", function()
-                showRoster = not showRoster
-                refresh()
+        if craftView == "dream" and not feral then craftView = "mine" end
+        if craftView == "account" then
+            table.sort(characters, function(a, b)
+                if (a.level or 0) ~= (b.level or 0) then return (a.level or 0) > (b.level or 0) end
+                return a.name < b.name
             end)
-        end
-        if #names <= 3 or showRoster then
-            table.sort(names, function(a, b) return (FCCDB.characters[a].level or 0) > (FCCDB.characters[b].level or 0) end)
-            for _, key in ipairs(names) do
-                local c = FCCDB.characters[key]
+            section("Characters", #characters .. " saved")
+            if #characters == 0 then row("Log in on each character once; the addon records its professions.") end
+            paged("roster", characters, 6, function(c)
                 local list = {}
                 for _, prof in ipairs(c.professions or c.lastKnownProfessions or {}) do
                     if type(prof) == "table" and prof.name then list[#list + 1] = prof.name .. " " .. (prof.rank or "?") .. "/" .. (prof.maxRank or "?") end
                 end
-                local suffix = not c.professions and #list > 0 and " · last known" or ""
-                row(c.name .. " · " .. (c.className or c.classFile or "?") .. " " .. (c.level or "?") .. " · " .. (#list > 0 and table.concat(list, ", ") or "no professions seen yet") .. suffix)
-            end
-        end
-        if #names == 0 then row("Log in on each character once; the addon records its professions.") end
-        if not ns.feralResearch() then
-            row("Idol of the Dream (Druid Leatherworking) is tracked on the Druid.")
-        end
-        if ns.feralResearch() then section("Idol of the Dream · Crafting readiness") end
-        if p and ns.feralResearch() then
-            local checks = {
+                local cc = RAID_CLASS_COLORS and RAID_CLASS_COLORS[c.classFile or ""]
+                row(c.name, nil, nil, {card=true, color=cc and {cc.r, cc.g, cc.b}, right=(c.className or c.classFile or "?") .. " " .. (c.level or "?"),
+                    sub=(#list > 0 and table.concat(list, ", ") or "no professions seen yet") .. (not c.professions and #list > 0 and " · last known" or "")})
+            end)
+        elseif craftView == "plan" then
+            section("Planned professions", "Planned coverage " .. #professionNames .. "/9")
+            paged("plan", professionPlan, 3, function(plan)
+                row(plan[2] .. " · " .. plan[4] .. " + " .. plan[5], nil, nil, {card=true, sub=plan[6], right=plan[3]})
+            end)
+            section("Who supplies what")
+            paged("supply", {
+                {"Leather", "Hunter supplies Druid. Rogue can supplement gathering."},
+                {"Ore and stone", "Hunter and Warrior supply Mage and Paladin Engineering, and Warrior and Paladin Blacksmithing."},
+                {"Herbs", "Shaman, Rogue and Priest supply Shaman Alchemy."},
+                {"Cloth", "All character drops to Mage, Priest and Warlock."},
+                {"Enchanting", "Druid and Warlock. Send tradeable Dream reagents to Druid."},
+                {"Rogue alternative", "Leatherworking ×2 and Skinning ×1. Total coverage stays the same."},
+            }, 2, function(s) row(s[1], nil, nil, {card=true, sub=s[2]}) end)
+        elseif craftView == "dream" then
+            local dream = index[220606]
+            if dream then itemRow(dream, itemLine(dream)) end
+            section("Crafting readiness")
+            for _, check in ipairs(p and {
                 {"Hunterin Skinning varmistettu", "Hunter Skinning verified"},
                 {"Leatherworking-varasto riittää", "Leatherworking materials stocked"},
                 -- Saved key keeps its original en dash (written as bytes) so earlier ticks still match.
                 {"Enchanting 1\226\128\147300 -kustannus arvioitu", "Enchanting 1-300 cost estimated"},
                 {"Resepti, maine ja sitoutuminen varmistettu", "Recipe, reputation and binding verified"},
-            }
-            for _, check in ipairs(checks) do
+            } or {}) do
                 local key, label = check[1], check[2]
-                row((p.readiness[key] and "[x] " or "[ ] ") .. label, function() p.readiness[key] = not p.readiness[key]; refresh() end)
+                local ready = p.readiness[key] and true or false
+                row(label, function() p.readiness[key] = not ready; refresh() end, nil,
+                    {mark=ready and "done" or "off", noArrow=true, right=ready and "Done" or "To do", rightColor=ready and C.done or C.muted})
             end
-        end
-        local dream = ns.feralResearch() and index[220606]
-        if dream then
-            itemRow(dream)
             local names = {}
-            for name in pairs(dream.reagents or {}) do names[#names + 1] = name end
+            for name in pairs(dream and dream.reagents or {}) do names[#names + 1] = name end
             table.sort(names)
-            for _, name in ipairs(names) do
-                row(name .. " · " .. (p and p.materials[name] or "?") .. "/" .. dream.reagents[name], p and function(self)
-                    if not materialInput then
-                        materialInput = CreateFrame("EditBox", nil, content, "InputBoxTemplate")
-                        materialInput:SetSize(80, 24)
-                        materialInput:SetAutoFocus(false)
-                        materialInput:SetMaxLetters(7)
-                        materialInput:SetScript("OnEscapePressed", function(box) box:Hide() end)
-                    end
-                    materialInput:ClearAllPoints()
-                    materialInput:SetPoint("RIGHT", self, "RIGHT", -8, 0)
-                    materialInput:SetText(tostring(p.materials[name] or ""))
-                    materialInput:SetScript("OnEnterPressed", function(box)
-                        local text = box:GetText()
-                        if text == "" then p.materials[name] = nil
-                        elseif text:match("^%d+$") then p.materials[name] = tonumber(text) end
-                        box:Hide(); refresh()
-                    end)
-                    materialInput:Show(); materialInput:SetFocus(); materialInput:HighlightText()
-                end or nil)
+            if #names > 0 then section("Materials", "click to set how many you have") end
+            paged("materials", names, 3, function(name)
+                local have, need = p and p.materials[name], dream.reagents[name]
+                row(name, p and function(self) editMaterial(self, p, name) end or nil, nil,
+                    {noArrow=true, card=true, right=(have or "?") .. "/" .. need, rightColor=have and have >= need and C.done or C.dim})
+            end)
+        else
+            local professions = snapshot and (snapshot.professions or snapshot.lastKnownProfessions)
+            section("Your skills", snapshot and not snapshot.professions and professions and "last known" or nil)
+            if not professions or #professions == 0 then row("Skills not observed yet. Check your professions in game.") end
+            paged("skills", professions or {}, 6, function(profession)
+                local rank, cap = profession.rank, profession.maxRank
+                local right, color = rank .. "/" .. cap, C.dim
+                if not snapshot.professions then right = right .. " · last known"
+                elseif type(cap) == "number" and cap > 0 and rank == cap then
+                    right, color = right .. (cap < 300 and " · Check trainer" or " · Maxed"), cap < 300 and C.gold or C.done
+                end
+                row(profession.name, nil, nil, {bar=type(cap) == "number" and cap > 0 and rank / cap or 0, right=right, rightColor=color})
+            end)
+            for _, plan in ipairs(professionPlan) do
+                if snapshot and plan[1] == snapshot.classFile then
+                    section("Your plan", plan[3])
+                    row(plan[4] .. " + " .. plan[5], nil, nil, {card=true, sub=plan[6]})
+                end
             end
         end
-        section("Alliance profession plan")
-        row("Planned coverage " .. #professionNames .. "/9 · " .. table.concat(coverageLabels, " · "))
-        row(showAlliancePlan and "Hide alliance plan" or "Show alliance plan", function()
-            showAlliancePlan = not showAlliancePlan
-            refresh()
-        end)
-        if showAlliancePlan then
-            for _, plan in ipairs(professionPlan) do row(planText(plan)) end
-            row("Rogue alternative: Leatherworking ×2 and Skinning ×1. Total coverage stays the same.")
-            row("Leather · Hunter supplies Druid. Rogue can supplement gathering.")
-            row("Ore and stone · Hunter and Warrior supply Mage and Paladin Engineering, and Warrior and Paladin Blacksmithing.")
-            row("Herbs · Shaman, Rogue and Priest supply Shaman Alchemy.")
-            row("Cloth · all character drops to Mage, Priest and Warlock.")
-            row("Enchanting · Druid and Warlock. Send tradeable Dream reagents to Druid.")
-        end
-    elseif pack and not ns.feralResearch() then
+    elseif pack and not feral then
         row("Research findings are Feral Druid simulations, so none apply to this character.")
         row("For this class: Simulation in the FCC desktop app gives stat weights and a talent plan. Copy for the addon, then Talents > Import a build: Gear shows points and Talents the next pick.")
-        if activeWeights(p) then row("Stat weights in use · " .. (p.simWeights.context or "simulation"), function() ns.showSection("Gear") end) end
+        if activeWeights(p) then row("Stat weights in use", function() ns.showSection("Gear") end, nil, {sub=p.simWeights.context or "simulation"}) end
     elseif pack then
-        row("Level 60 results apply to the simulated build, gear, APL and encounter.")
-        if pack.mission007Candidate and p and p.ui.role=="bear" then
-            row("Read the Mission 007 Bear simulation findings", function() ns.showSection("Patch") end)
-        end
+        local findings, items = {}, {}
         for _, finding in ipairs(pack.findings) do
-            if not finding.role or not p or not p.ui.role or finding.role == p.ui.role then
-                row("Mission " .. finding.mission .. " · " .. evidence(pack, finding.evidence) .. " · " .. finding.text)
-            end
+            if not finding.role or not p or not p.ui.role or finding.role == p.ui.role then findings[#findings + 1] = finding end
         end
-        for _, item in ipairs(pack.items) do if item.finding and matches(item, p, "") then itemRow(item, item.finding.context .. " · ") end end
+        for _, item in ipairs(pack.items) do if item.finding and matches(item, p, "") then items[#items + 1] = item end end
+        section("Findings", "level 60, for the simulated build and encounter")
+        paged("findings", findings, 3, function(finding)
+            row(finding.text, nil, nil, {card=true, sub="Mission " .. finding.mission .. " · " .. evidence(pack, finding.evidence)})
+        end)
+        if #items > 0 then
+            section("Items with findings", #items .. " items")
+            paged("findingItems", items, 2, function(item) itemRow(item, item.finding.context) end)
+        end
     end
-    content:SetHeight(math.max(cursor + 6, 1))
+    content:SetHeight(math.max(cursor + 4, 1))
+    ui.bar:Fit(cursor + 4, height - top - 12)
 end
 
 function ns.updateTracker()
@@ -1391,13 +1521,14 @@ function ns.updateTracker()
         return
     end
     local names={}
-    local title="FCC · Targets"
+    local title=ui.paint("gold", "Gear targets")
     for id,mark in pairs(p.items) do
         if mark=="target" then names[#names+1]=itemIndex[id] and itemIndex[id].name or "Item #"..id end
     end
     table.sort(names)
-    tracker.text:SetText(p.ui.trackerCollapsed and title or title.."\n"..(#names>0 and table.concat(names,"\n",1,math.min(3,#names)) or "No gear targets"))
-    tracker:SetHeight(p.ui.trackerCollapsed and 24 or 100)
+    tracker.text:SetText(p.ui.trackerCollapsed and title or title.."\n"..(#names>0 and table.concat(names,"\n",1,math.min(3,#names)) or "Nothing chosen yet")
+        ..(#names>3 and "\n"..ui.paint("muted", "and "..(#names-3).." more") or ""))
+    tracker:SetHeight(math.max(26, (tracker.text:GetStringHeight() or 0) + 16))
     tracker:Show()
 end
 
@@ -1417,50 +1548,6 @@ function ns.updateSnapshot(row)
     if window and window:IsShown() then refresh() end
 end
 
-local function highlightButton(b)
-    b:SetHighlightTexture(WHITE)
-    local hl = b.GetHighlightTexture and b:GetHighlightTexture()
-    if hl and hl.SetVertexColor then hl:SetVertexColor(THEME.gold[1], THEME.gold[2], THEME.gold[3], 0.14) end
-end
-
-local function button(parent, label, width, point, relative, relativePoint, x, y, callback)
-    local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
-    b:SetSize(width, 24)
-    b:SetPoint(point, relative, relativePoint, x, y)
-    flat(b, {0.1, 0.13, 0.19, 1}, {0.26, 0.28, 0.33, 1})
-    b.label = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    b.label:SetPoint("CENTER", 0, 0)
-    b.label:SetText(label)
-    b.SetText = function(self, text) self.label:SetText(text) end
-    b:SetScript("OnClick", callback)
-    highlightButton(b)
-    return b
-end
-
--- Flat tab: text with a gold underline when active.
-local function tabButton(parent, label, width, x, callback)
-    local b = CreateFrame("Button", nil, parent)
-    b:SetSize(width, 26)
-    b:SetPoint("TOPLEFT", parent, "TOPLEFT", x, -36)
-    b.label = b:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    b.label:SetPoint("CENTER", 0, 1)
-    b.label:SetText(label)
-    b.line = b:CreateTexture(nil, "ARTWORK")
-    b.line:SetPoint("BOTTOMLEFT", 6, 0); b.line:SetPoint("BOTTOMRIGHT", -6, 0); b.line:SetHeight(2)
-    b.line:SetColorTexture(THEME.gold[1], THEME.gold[2], THEME.gold[3], 1)
-    b.fill = b:CreateTexture(nil, "BACKGROUND")
-    b.fill:SetAllPoints(b)
-    b.fill:SetColorTexture(THEME.gold[1], THEME.gold[2], THEME.gold[3], 0.12)
-    b.SetActive = function(self, on)
-        self.fill:SetShown(on)
-        self.line:SetShown(on)
-        if on then self.label:SetTextColor(1, 0.86, 0.5) else self.label:SetTextColor(0.62, 0.66, 0.72) end
-    end
-    b:SetScript("OnClick", callback)
-    highlightButton(b)
-    return b
-end
-
 local function createWindow()
     if window then return end
     local p = personal()
@@ -1470,20 +1557,25 @@ local function createWindow()
     window:SetClampedToScreen(true)
     window:SetMovable(true)
     window:EnableMouse(true)
-    flat(window, THEME.bg, THEME.edge)
-    local titleBar = window:CreateTexture(nil, "BACKGROUND", nil, 1)
-    titleBar:SetPoint("TOPLEFT", 1, -1); titleBar:SetPoint("TOPRIGHT", -1, -1); titleBar:SetHeight(34)
-    titleBar:SetColorTexture(0.07, 0.09, 0.14, 1)
-    local tabRule = window:CreateTexture(nil, "BORDER")
-    tabRule:SetPoint("TOPLEFT", 8, -62); tabRule:SetPoint("TOPRIGHT", -8, -62); tabRule:SetHeight(1)
-    tabRule:SetColorTexture(1, 1, 1, 0.08)
-    local ui = p and p.ui or {}
-    local savedScale = type(ui.scale) == "number" and ui.scale or 1
+    flat(window, C.bg, C.edge)
+    ui.shadow(window, 22)
+    -- Header band behind the title and tabs, fading into the window.
+    local band = window:CreateTexture(nil, "BACKGROUND", nil, 1)
+    band:SetPoint("TOPLEFT", 1, -1); band:SetPoint("TOPRIGHT", -1, -1); band:SetHeight(78)
+    band:SetColorTexture(unpack(C.header))
+    local rule = window:CreateTexture(nil, "BORDER")
+    rule:SetPoint("TOPLEFT", 1, -78); rule:SetPoint("TOPRIGHT", -1, -78); rule:SetHeight(1)
+    rule:SetColorTexture(unpack(C.edge))
+    local crown = window:CreateTexture(nil, "BORDER")
+    crown:SetPoint("TOPLEFT", 1, -1); crown:SetPoint("TOPRIGHT", -1, -1); crown:SetHeight(2)
+    crown:SetColorTexture(unpack(C.gold))
+    local saved = p and p.ui or {}
+    local savedScale = type(saved.scale) == "number" and saved.scale or 1
     window:SetScale(math.max(0.65, math.min(1.3, savedScale)))
-    local x, y = tonumber(ui.x) or 0, tonumber(ui.y) or 0
+    local x, y = tonumber(saved.x) or 0, tonumber(saved.y) or 0
     window:SetPoint("CENTER", UIParent, "CENTER", x, y)
     local drag = CreateFrame("Frame", nil, window)
-    drag:SetPoint("TOPLEFT", 5, -4); drag:SetPoint("TOPRIGHT", window, "TOPRIGHT", -160, -4); drag:SetHeight(34)
+    drag:SetPoint("TOPLEFT", 1, -3); drag:SetPoint("TOPRIGHT", window, "TOPRIGHT", -170, -3); drag:SetHeight(43)
     drag:EnableMouse(true); drag:RegisterForDrag("LeftButton")
     drag:SetScript("OnDragStart", function() window:StartMoving() end)
     drag:SetScript("OnDragStop", function()
@@ -1496,24 +1588,31 @@ local function createWindow()
         -- StartMoving re-anchors the window to a corner; anchor it back to its centre so it stays put.
         window:ClearAllPoints()
         window:SetPoint("CENTER", UIParent, "CENTER", x, y)
-        if p then ui.x, ui.y = x, y end
+        if p then saved.x, saved.y = x, y end
     end)
+    ui.badge = ui.portrait(drag, 28)
+    ui.badge:SetPoint("LEFT", 13, 0)
     heading = drag:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-    heading:SetPoint("LEFT", 10, 0)
-    close = button(window, "×", 26, "TOPRIGHT", window, "TOPRIGHT", -6, -5, function() window:Hide() end)
+    heading:SetPoint("LEFT", ui.badge, "RIGHT", 10, 0); heading:SetTextColor(unpack(C.text))
+    local close = ui.iconButton(window, "close")
+    close:SetPoint("TOPRIGHT", -10, -12)
     close:SetScript("OnClick", function() window:Hide() end)
     local function changeScale(delta)
         local nextScale = math.max(0.65, math.min(1.3, window:GetScale() + delta))
         window:SetScale(nextScale)
-        if p then ui.scale = nextScale end
+        if p then saved.scale = nextScale end
     end
-    scaleUp = button(window, "+", 26, "RIGHT", close, "LEFT", -4, 0, function() changeScale(0.1) end)
-    scaleDown = button(window, "-", 26, "RIGHT", scaleUp, "LEFT", -4, 0, function() changeScale(-0.1) end)
-    local sync = button(window, "Sync", 60, "RIGHT", scaleDown, "LEFT", -4, 0, function()
-        if ns.syncNow then ns.syncNow() end
-    end)
-    flat(sync, {0.24, 0.18, 0.08, 1}, THEME.gold)
-    sync.label:SetTextColor(THEME.gold[1], THEME.gold[2], THEME.gold[3])
+    local scaleUp, scaleDown = ui.iconButton(window, "plus"), ui.iconButton(window, "minus")
+    scaleUp:SetPoint("RIGHT", close, "LEFT", -2, 0); scaleUp:SetScript("OnClick", function() changeScale(0.1) end)
+    scaleDown:SetPoint("RIGHT", scaleUp, "LEFT", -2, 0); scaleDown:SetScript("OnClick", function() changeScale(-0.1) end)
+    -- The one filled button: saving is the action that matters outside this window.
+    local sync = ui.button(window, "Sync", 72)
+    flat(sync, C.gold, C.gold)
+    sync:SetPoint("RIGHT", scaleDown, "LEFT", -8, 0)
+    sync.label:SetTextColor(unpack(C.onGold)); sync.label:SetPoint("CENTER", 9, 0)
+    if sync.label.SetShadowOffset then sync.label:SetShadowOffset(0, 0) end
+    ui.glyph(sync, "sync", 12, C.onGold):SetPoint("RIGHT", sync.label, "LEFT", -5, 0)
+    sync:SetScript("OnClick", function() if ns.syncNow then ns.syncNow() end end)
     sync:SetScript("OnEnter", function(self)
         if not GameTooltip then return end
         GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
@@ -1526,61 +1625,66 @@ local function createWindow()
         GameTooltip:Show()
     end)
     sync:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+    tip(close, "Close", "Esc closes it too.")
     tip(scaleUp, "Larger window", "Your size is remembered.")
     tip(scaleDown, "Smaller window", "Your size is remembered.")
-    local tabHelp = {Overview="Your character at a glance and what to do next.", Gear="Your equipment, researched upgrades, dungeon targets and research.",
+    local tabHelp = {Overview="Your character at a glance and what to do next.", Gear="Your equipment, upgrades by dungeon, gear targets and research.",
         Talents="Your talents and the plan from the FCC app, with the next pick.",
         Legacy="Legacy challenges and dungeons still missing for this character.", Crafting="Professions on this character and across your characters."}
     -- Widths follow the labels so all five tabs fit on one row with room for Back.
-    local tabWidths = {Overview=74, Gear=58, Talents=70, Legacy=66, Crafting=94}
-    local tabX = 8
+    local tabWidths = {Overview=88, Gear=70, Talents=84, Legacy=80, Crafting=108}
+    local tabX = 12
     for _, section in ipairs(TABS) do
         local label = TAB_LABELS[section] or section
-        local x = tabX
-        tabX = tabX + tabWidths[section] + 2
-        tabButtons[section] = tabButton(window, label, tabWidths[section], x, function()
-            ns.showSection(section)
-        end)
-        tip(tabButtons[section], label, tabHelp[section])
+        local b = ui.tab(window, TAB_GLYPHS[section], label, tabWidths[section])
+        b:SetPoint("TOPLEFT", tabX, -48)
+        b:SetScript("OnClick", function() ns.showSection(section) end)
+        tip(b, label, tabHelp[section])
+        tabX = tabX + tabWidths[section] + 4
+        tabButtons[section] = b
     end
-    search = CreateFrame("EditBox", nil, window, "InputBoxTemplate")
-    search:SetAutoFocus(false); search:SetMaxLetters(72); search:SetSize(150, 26)
-    search:SetPoint("TOPLEFT", 64, -70)
-    searchLabel = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    searchLabel:SetPoint("RIGHT", search, "LEFT", -7, 0); searchLabel:SetText("Search")
+    for i = 1, 5 do stripButtons[i] = ui.button(window, "", 60) end
+    search = ui.searchBox(window, 150, "Find an item")
+    search:SetMaxLetters(72)
+    search:SetPoint("TOPRIGHT", -14, -88)
     search:SetScript("OnTextChanged", function()
         selectedItem, selectedEntry, selectedLegacyChallenge = nil, nil, nil
-        legacyPage = 1
-        scroll:SetVerticalScroll(0)
+        pages.items, pages.legacy = 1, 1
+        goTop()
         refresh()
     end)
-    search:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
-    filter = button(window, "Role", 100, "LEFT", search, "RIGHT", 7, 0, function()
+    filter = ui.button(window, "Role", 100)
+    filter:SetScript("OnClick", function()
         if not p then return end
-        ui.role = ({cat="bear", bear=false})[ui.role or ""]
-        if ui.role == nil then ui.role = "cat" end
+        saved.role = ({cat="bear", bear=false})[saved.role or ""]
+        if saved.role == nil then saved.role = "cat" end
         refresh()
     end)
-    horizon = button(window, "Phase", 118, "LEFT", filter, "RIGHT", 3, 0, function()
+    horizon = ui.button(window, "Phase", 118)
+    horizon:SetScript("OnClick", function()
         if not p then return end
-        ui.horizon = ({leveling="pre-raid", ["pre-raid"]="raid", raid=false})[ui.horizon or ""]
-        if ui.horizon == nil then ui.horizon = "leveling" end
+        saved.horizon = ({leveling="pre-raid", ["pre-raid"]="raid", raid=false})[saved.horizon or ""]
+        if saved.horizon == nil then saved.horizon = "leveling" end
         refresh()
     end)
-    back = button(window, "Back", 64, "TOPRIGHT", window, "TOPRIGHT", -13, -39, function()
-        if selectedItem then selectedItem, selectedEntry = nil, nil
-        elseif selectedDungeon or selectedLegacyChallenge then selectedDungeon,selectedLegacyChallenge = nil,nil
-        elseif GEAR_SECTIONS[tab] then ns.showSection("Gear"); return end
-        scroll:SetVerticalScroll(0); refresh()
+    back = ui.button(window, "Back", 72)
+    back:SetPoint("TOPRIGHT", -14, -50)
+    back.label:SetPoint("CENTER", 6, 0)
+    ui.glyph(back, "back", 12, C.gold):SetPoint("RIGHT", back.label, "LEFT", -4, 0)
+    back:SetScript("OnClick", function()
+        open(function()
+            if selectedItem then selectedItem, selectedEntry = nil, nil
+            else selectedDungeon, selectedLegacyChallenge = nil, nil end
+        end)
     end)
     tip(filter, "Role filter", "Click to switch: all roles, Cat, Bear.")
     tip(horizon, "Phase filter", "Click to switch: all phases, leveling, pre-raid, raid.")
     tip(back, "Back", "Return to the previous list.")
     tip(drag, "Forever Command Center", "Drag the title bar to move the window. Esc closes it.")
-    scroll = CreateFrame("ScrollFrame", nil, window, "UIPanelScrollFrameTemplate")
-    scroll:SetPoint("TOPLEFT", 12, -105); scroll:SetPoint("BOTTOMRIGHT", -31, 12)
+    scroll = CreateFrame("ScrollFrame", nil, window)
     content = CreateFrame("Frame", nil, scroll)
-    content:SetSize(width - 46, 1); scroll:SetScrollChild(content)
+    content:SetSize(width - 38, 1); scroll:SetScrollChild(content)
+    ui.bar = ui.scrollBar(scroll, window)
     if UISpecialFrames then UISpecialFrames[#UISpecialFrames+1] = window:GetName() end
     window:Hide()
 end
@@ -1599,7 +1703,7 @@ end
 
 function ns.showSection(section)
     createWindow()
-    legacyPage = 1
+    pages, legacyFilter, craftView = {}, "todo", "mine"
     tab,selectedItem,selectedEntry,selectedDungeon,selectedLegacyChallenge=section,nil,nil,nil,nil
     if section=="Dungeons" and type(GetInstanceInfo)=="function" then
         local ok,name,instanceType=pcall(GetInstanceInfo)
@@ -1611,7 +1715,7 @@ function ns.showSection(section)
     end
     window:Show()
     search:SetText("")
-    scroll:SetVerticalScroll(0)
+    goTop()
     refresh()
 end
 
@@ -1626,11 +1730,35 @@ init:SetScript("OnEvent", function(self)
     pcall(self.RegisterEvent,self,"PLAYER_REGEN_ENABLED")
     if Minimap then
         minimap = CreateFrame("Button", "FCCResearchMinimapButton", Minimap)
-        minimap:SetSize(27, 27); minimap:SetPoint("BOTTOMLEFT", Minimap, "BOTTOMLEFT", 7, 5)
-        minimap:SetNormalTexture(ns.classIcon(currentClass()))
-        minimap:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+        minimap:SetSize(28, 28)
+        local face = ui.portrait(minimap, 28)
+        face:SetAllPoints(minimap); face.icon:SetTexture(ns.classIcon(currentClass()))
+        minimap:SetHighlightTexture(ui.media("disc"), "ADD")
+        local hl = minimap.GetHighlightTexture and minimap:GetHighlightTexture()
+        if hl and hl.SetVertexColor then hl:SetVertexColor(1, 1, 1, 0.2) end
+        -- On the minimap's rim; drag it to where other addons' buttons leave room.
+        local settings = personal()
+        local function place()
+            local angle = math.rad(settings and tonumber(settings.ui.minimapAngle) or 225)
+            local radius = (Minimap:GetWidth() or 140) / 2 + 5
+            minimap:ClearAllPoints()
+            minimap:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * radius, math.sin(angle) * radius)
+        end
+        place()
+        minimap:RegisterForDrag("LeftButton")
+        minimap:SetScript("OnDragStart", function(self)
+            self:SetScript("OnUpdate", function()
+                local mx, my = Minimap:GetCenter()
+                local cx, cy = GetCursorPosition()
+                local scale = Minimap:GetEffectiveScale()
+                if not mx or not settings then return end
+                settings.ui.minimapAngle = math.deg(math.atan2(cy / scale - my, cx / scale - mx)) % 360
+                place()
+            end)
+        end)
+        minimap:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
         minimap:SetScript("OnClick", ns.toggle)
-        tip(minimap, "Forever Command Center", "Click to open or close. /fcc help lists every command.")
+        tip(minimap, "Forever Command Center", "Click to open or close, drag to move. /fcc help lists every command.")
     end
     tracker = CreateFrame("Frame", "FCCResearchTracker", UIParent, "BackdropTemplate")
     tracker:SetSize(205, 100); tracker:SetPoint("RIGHT", UIParent, "RIGHT", -28, 8)
@@ -1649,9 +1777,13 @@ init:SetScript("OnEvent", function(self)
     tracker:SetScript("OnMouseUp",function(_,button)
         if button=="RightButton" and pos then pos.trackerCollapsed=not pos.trackerCollapsed;ns.updateTracker() end
     end)
-    tracker:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8X8"}); tracker:SetBackdropColor(0.06, 0.08, 0.07, 0.82)
-    tracker.text = tracker:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    tracker.text:SetPoint("TOPLEFT", 8, -8); tracker.text:SetPoint("RIGHT", -8, 0); tracker.text:SetJustifyH("LEFT")
+    flat(tracker, {C.bg[1], C.bg[2], C.bg[3], 0.85}, C.edge)
+    local stripe = tracker:CreateTexture(nil, "ARTWORK")
+    stripe:SetPoint("TOPLEFT", 0, 0); stripe:SetPoint("BOTTOMLEFT", 0, 0); stripe:SetWidth(2)
+    stripe:SetColorTexture(unpack(C.gold))
+    tracker.text = tracker:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    if tracker.text.SetSpacing then tracker.text:SetSpacing(3) end
+    tracker.text:SetPoint("TOPLEFT", 12, -8); tracker.text:SetPoint("RIGHT", -8, 0); tracker.text:SetJustifyH("LEFT")
     indexItems(research()); ns.updateTracker()
 end)
 
