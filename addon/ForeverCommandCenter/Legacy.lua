@@ -271,6 +271,7 @@ function ns.legacyProgress(challenge)
     return done, #criteria
 end
 -- One line: committed points per tree and the observed budget. Nil when nothing is known.
+-- One line on the points, then the points per tree, points spent and the budget.
 function ns.legacyPointSummary(legacy)
     if type(legacy)~="table" then return end
     local trees, spent = {Adventure=0, Professions=0, Resourcefulness=0}, nil
@@ -289,7 +290,7 @@ function ns.legacyPointSummary(legacy)
         or budget and ("Legacy points · "..spent.."/"..budget.." spent"..(budget>spent and (" · "..(budget-spent).." free") or ""))
         or ("Legacy points · "..spent.." spent")
     if spent==nil then return head end
-    return head.." · Adventure "..trees.Adventure.." · Professions "..trees.Professions.." · Resourcefulness "..trees.Resourcefulness
+    return head, "Adventure "..trees.Adventure.." · Professions "..trees.Professions.." · Resourcefulness "..trees.Resourcefulness, spent, budget
 end
 function ns.observeLegacy(at)
     if not number(at,1,9007199254740991) or type(C_Traits) ~= "table" then return end

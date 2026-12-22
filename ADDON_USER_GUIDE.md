@@ -4,7 +4,7 @@ Use `/fcc` or the minimap button to open the character overview. Drag the minima
 
 Briefing shows up to three missing Legacy dungeons first. Use Next for the rest or open a dungeon to inspect its criteria. You can use any listed character. Suggested levels do not guarantee entry. Once FCC observes a completion, the suggestion clears across that ruleset. Hardcore and normal progress stay separate. Characters with an unconfirmed ruleset use only their own observations.
 
-Gear, Legacy and Professions have a row of buttons under the tabs for their views, such as Worn, Dungeons and Targets in Gear. Lists show one page at a time; use Previous and Next. Back appears when you open an item, a dungeon or a challenge.
+Gear, Talents, Legacy and Professions have a row of buttons under the tabs for their views, such as Worn, Dungeons and Targets in Gear. Lists show one page at a time; use Previous and Next or the mouse wheel. Back appears when you open an item, a dungeon or a challenge.
 
 | Command | Opens |
 | --- | --- |

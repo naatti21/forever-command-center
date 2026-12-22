@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.23.0 Everything in one view
+
+- In-game Talents has its own row of buttons: Tree, Pick order and Build. The whole tree, the pick order and the build settings each fit the window without scrolling.
+- The mouse wheel turns the page of a list when the view has nothing to scroll.
+- Legacy points are a card with a progress bar and the time of the last observation.
+- Upgrades by dungeon lists the dungeons with the most upgrades first, following the Role and Phase filters.
+- Briefing suggests choosing gear targets when nothing else is waiting. The minimap button lights up under the mouse.
+
 ## 0.22.0 A clearer in-game window
 
 - The in-game window has a new look: FCC's own icons on the tabs, a class portrait, cards with progress bars, a slim scrollbar and a soft shadow. The minimap button is round and can be dragged around the minimap. The gear-target tracker and the panel beside the talent window share the style.
