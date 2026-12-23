@@ -60,6 +60,17 @@ end
 equal(gain(hammer, {[16]={itemID=9, points=10}, [17]={itemID=8, points=7}}, arms)[16], 50 * arms.w[40] - 17, "two-hander replaces both")
 equal(gain(sword, {[16]={itemID=9, points=10, twoHand=true}}, dps)[17], nil, "no off hand beside a two-hander")
 equal(next(gain(sword, {[16]={itemID=9}, [17]={itemID=8}}, dps)), nil, "an unread worn item is not guessed at")
+-- One Everlook trinket at a time: with one worn, another can only take its place.
+local analyzer, field = gear.find(272438), 272437
+for id = 272437, 272441 do local other = gear.find(id); if other and id ~= 272438 and other.unique == 7071 then field = id end end
+equal(analyzer.unique, 7071, "shared limit")
+local caster = ns.specGuides["mage-frost"]
+local function trinket(worn)
+    local out = {}
+    gear.gains(analyzer, worn, caster.w, caster, {class="MAGE", level=60}, function(slot) out[#out + 1] = slot end)
+    return table.concat(out, ",")
+end
+equal(trinket({[13]={itemID=field, points=0}}), "13", "limited trinket"); equal(trinket({[13]={itemID=9, points=0}}), "13,14", "free trinket")
 -- Other classes' rows stay unsplit strings; the lookup by id still finds them.
 equal(gear.find(7230).name, "Smite's Mighty Hammer", "lookup"); equal(gear.find(123456789), nil, "unknown id")
 print("Gear rules Lua tests passed: " .. cases .. " shared cases")

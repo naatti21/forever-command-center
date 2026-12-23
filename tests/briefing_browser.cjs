@@ -274,7 +274,7 @@ async function until(check,label) {
         assert(await js(`!slotUpgradesAll([{slot:16,itemID:1721},{slot:17,itemID:15931}], {w:{"0":1,"2":1,"3":1}}, {classFile:"DRUID",level:60}).has(18420)`),"A two-hander must also count the off-hand it replaces");
         await js("location.hash='#session';true");await view("Character Briefing");
         assert(await js("document.querySelectorAll('.brief-next .brief-next-card').length>=2"),"Briefing Up next cards missing");
-        await js("location.hash='#patch';true");await view("What the latest research changed");
+        await js("location.hash='#patch';true");await view("What the latest Feral research changed");
         await until(()=>js("!!document.querySelector('.patch-hero .patch-tile') && document.querySelectorAll('.patch-list li .chip').length>3 && document.querySelectorAll('.patch-decision').length>3"),"Patch Intelligence layout missing");
         await js("current().gameBuild='1.59.0.1';location.hash='#patch/older';true");await view("older than the research");
         await js("current().gameBuild='1.99.0.1';location.hash='#patch';true");await view("newer than the research");
@@ -288,16 +288,29 @@ async function until(check,label) {
         await js(`Array.from(document.querySelectorAll('.lib-quick .chip-button')).find(e=>e.textContent==="Trinket").click();true`);
         assert(await js("Array.from(document.querySelectorAll('.lib-card small')).every(e=>e.textContent.startsWith('Trinket'))"));
         await js(`Array.from(document.querySelectorAll('.lib-quick .chip-button')).find(e=>e.textContent==="All slots").click();true`);
-        await js("location.hash='#research';true");await view("Best Cat setup by gear budget");
-        assert(await js("document.querySelectorAll('.budget-row').length>=3 && !!document.querySelector('.research-gear .item-icon') && !/item #\\d/.test(document.querySelector('#view').innerText)"));
-        await js(`Array.from(document.querySelectorAll('#view summary')).find(e=>e.textContent==="Data files and exports").click();true`);
+        // Research covers every class: this Druid's own build first, then any other build with its own numbers.
+        const chip=label=>js(`Array.from(document.querySelectorAll('.research-pick .chip-button')).find(e=>e.textContent.startsWith(${JSON.stringify(label)})).click();true`);
+        await js("location.hash='#research';true");await view("Best gear for Feral");
+        await chip("Feral Cat");await view("Best gear for Feral Cat");
+        assert(await js("document.querySelectorAll('#view > .research-hero .budget-row').length===3 && !!document.querySelector('.research-gear .item-icon') && document.querySelectorAll('.slot-rank').length>=13 && document.querySelectorAll('.research-talents .worth-row').length>3"),"Research page incomplete");
+        assert(await js("!/item #\\d/i.test(document.querySelector('#view').innerText)"),"Research items need names");
+        for(const [cls,label] of [["WARRIOR","Protection"],["MAGE","Fire"],["PRIEST","Discipline"],["HUNTER","Survival"]]) {
+            await js(`(()=>{const s=document.querySelector('.research-pick select');s.value=${JSON.stringify(cls)};s.dispatchEvent(new Event('change'));return true;})()`);
+            await until(()=>js(`document.querySelector('.research-pick select')?.value===${JSON.stringify(cls)}`),cls+" not chosen");
+            await chip(label);await view("Best gear for "+label);
+            assert(!/\b(Cat|Bear|Feral|Mission)\b/.test(await js("document.querySelector('#view').innerText")),cls+" shows Feral research");
+        }
+        await js(`(()=>{const s=document.querySelector('.research-pick select');s.value="DRUID";s.dispatchEvent(new Event('change'));return true;})()`);
+        await until(()=>js("document.querySelector('.research-pick select')?.value==='DRUID'"),"Druid not chosen");
+        await chip("Feral Cat");await view("Best gear for Feral Cat");
+        const summary=text=>js(`Array.from(document.querySelectorAll('#view summary')).find(e=>e.textContent.startsWith(${JSON.stringify(text)})).click();true`);
+        await summary("Earlier Feral studies");await summary("Data files and exports");
         await view("Export Cat research weights for FLB");
-        await js(`Array.from(document.querySelectorAll('#view summary')).find(e=>e.textContent==="Export Cat research weights for FLB").click();true`);
+        await summary("Export Cat research weights for FLB");
         await js(`Array.from(document.querySelectorAll('#view button')).find(e=>e.textContent==="Generate export").click();true`);
         await until(()=>js(`document.querySelector('#view textarea')?.value.includes('ExpertiseRating=0.47342114')`),"FLB export missing");
-        await js(`const role=document.querySelector('#role');role.value='bear';role.dispatchEvent(new Event('change'));true`);
-        await view("Latest Bear simulations");await view("Older Bear setups by gear budget");
-        const bearTalents=await js("document.querySelector('.talent-line code').textContent");
+        await chip("Feral Bear");await view("Best gear for Feral Bear");
+        const bearTalents=await js("workingAssets.get('builds').builds.bear.talentString");
         await js(`Array.from(document.querySelectorAll('#view button')).find(e=>e.textContent==="Simulate with my gear").click();true`);
         await until(()=>js(`location.hash==='#simulation' && document.querySelector('.sim-talents input')?.value===${JSON.stringify(bearTalents)}`),"Research build did not reach Simulation");
         assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);

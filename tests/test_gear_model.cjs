@@ -51,6 +51,12 @@ assert.ok(!model.canWear({type: 5, armorType: 4}, who("WARRIOR", 39)) && model.c
 assert.ok(!model.canWear({type: 5, armorType: 3}, who("ROGUE", 60)) && model.canWear({type: 4, armorType: 1}, who("ROGUE", 60)));
 assert.ok(!model.canWear({type: 5, armorType: 1, faction: 2}, who("MAGE", 60, "Alliance")));
 assert.ok(!model.canWear({type: 5, armorType: 1, classAllowlist: [9]}, who("MAGE", 60)));
+// One Everlook trinket at a time, two of the Grovekeeper kind; a plain unique item only blocks itself.
+assert.ok(model.limitReached({id: 1, unique: 7071}, [{id: 2, unique: 7071}]) && !model.limitReached({id: 1, unique: 7082}, [{id: 2, unique: 7082}]));
+assert.ok(model.limitReached({id: 1, unique: 7082}, [{id: 2, unique: 7082}, {id: 3, unique: 7082}]) && !model.limitReached({id: 1, unique: 1}, [{id: 2, unique: 1}]));
+assert.ok(model.limitReached({id: 1, unique: 1}, [{id: 1, unique: 1}]) && !model.limitReached({id: 1, unique: 0}, [{id: 1, unique: 0}]));
+assert.ok(items.get(17909).raw.faction === 2 && items.get(17904).raw.faction === 1, "Frostwolf and Stormpike rewards belong to one faction");
+assert.equal(items.get(272438).raw.unique, 7071, "Weakness Analyzer shares its limit");
 
 // Every build finds gear it can wear in every slot group at every stage of the game.
 for (const [id, guide] of Object.entries(guides.guides)) for (const level of [20, 40, 60]) {

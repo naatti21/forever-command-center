@@ -1097,13 +1097,13 @@ function refresh()
         cursor = cursor + 32
     end
 
-    local function itemRow(item, sub, link, gain)
+    local function itemRow(item, sub, link, gain, color)
         local status = itemStatus(item.id)
         row(item.name, function()
             open(function() selectedItem, selectedEntry = item.id, nil end)
         end, item.id, {sub=sub, link=link, quality=item.quality,
             right=status ~= "Unknown" and (gain and status .. " · " .. gain or status) or gain,
-            rightColor=status == "Target" and C.gold or status ~= "Skipped" and C.done or C.muted})
+            rightColor=status == "Target" and C.gold or status == "Skipped" and C.muted or color or C.done})
     end
     local function itemLine(item)
         if item.catalogue then return (item.routes[1] and ns.gear.routeText(item.routes[1]) or "No known source") .. " · level " .. item.reqLvl end
@@ -1139,7 +1139,7 @@ function refresh()
     local strip = {}
     if not detail and gearTab then
         for _, view in ipairs(GEAR_STRIP) do
-            if feral or (view[1] ~= "Research" and view[1] ~= "Patch") then
+            if feral or view[1] ~= "Patch" then
                 strip[#strip + 1] = {view[2], function() ns.showSection(view[1]) end, tab == view[1]}
             end
         end
@@ -1163,7 +1163,7 @@ function refresh()
         end
     end
     -- Research filters only where a research list is on screen.
-    local listing = feral and not detail and (tab == "Research" or (tab == "Gear" and term ~= ""))
+    local listing = feral and not detail and (tab == "Research" and ns.researchView.view == "studies" or (tab == "Gear" and term ~= ""))
     filter:SetShown(listing); horizon:SetShown(listing)
     filter:SetText("Role: " .. (p and p.ui.role or "all")); filter:SetActive(p and p.ui.role and true or false)
     horizon:SetText("Phase: " .. (p and p.ui.horizon or "all")); horizon:SetActive(p and p.ui.horizon and true or false)
@@ -1198,6 +1198,7 @@ function refresh()
             explainPoints(row, p, link)
             explainGain(known)
             if known.suffix and not selectedEntry then row("Random enchantment: the stats vary.") end
+            for _, t in ipairs(ns.testedFor(selectedItem, currentClass())) do row("Tested for " .. t.label .. " · " .. t.slot .. ": " .. t.text) end
             section("Where to get it")
             paged("routes", known.routes, 3, function(r) row(ns.gear.routeText(r), nil, nil, {card=true, right=levelBand(r)}) end)
         elseif not item then
@@ -1208,6 +1209,7 @@ function refresh()
                 link=selectedEntry and selectedEntry.link, right=itemStatus(item.id)})
             explainPoints(row, p, link)
             if known then explainGain(known) end
+            for _, t in ipairs(feral and ns.testedFor(selectedItem, "DRUID") or {}) do row("Tested for " .. t.label .. " · " .. t.slot .. ": " .. t.text) end
             if item.effect then row("Synergy · " .. item.effect) end
             section("Where to get it", item.horizon)
             if #item.routes == 0 and not item.recipeSource then row("Acquisition source unknown") end
@@ -1268,7 +1270,7 @@ function refresh()
         end
     elseif tab == "Patch" and not feral then
         row("Patch findings here are Feral Druid simulations.")
-        row("See Upgrades for gear ranked for your build.")
+        row("See Research and Upgrades for your build.")
     elseif tab == "Patch" then
         local candidate = pack and pack.mission007Candidate
         if not candidate then row("Mission 007 candidate is not installed.")
@@ -1316,6 +1318,12 @@ function refresh()
             end)
         end
         local todo = {}
+        if p and not p.simBuild and snapshot and (snapshot.level or 0) >= 10 then
+            todo[1] = function()
+                row("Choose a talent plan", function() open(function() tab, chosen.Talents = "Talents", "build" end) end, nil,
+                    {glyph="talents", sub="FCC has a researched build for your class. The next pick then glows in the talent window.", right="Open Build"})
+            end
+        end
         if p and p.simBuild then
             local status, state = ns.talentPlanState(p.simBuild, snapshot and snapshot.talents)
             local busy = status ~= "ok" or state.next or #state.plan.offPlan > 0
@@ -1392,7 +1400,9 @@ function refresh()
             local groups = status == "ok" and ns.talentPlanGroups(state.trees, state.plan) or {}
             section("Pick order", "from your talents now")
             if #groups == 0 then
-                row(sim and ns.talentPlanSummary(status, state) or "No talent plan yet. Open Build to bring one in.")
+                if sim then row(ns.talentPlanSummary(status, state)) else
+                    row("No talent plan yet", function() open(function() chosen.Talents = "build" end) end, nil, {glyph="talents", sub="FCC has a researched build for your class.", right="Open Build"})
+                end
             end
             paged("picks", groups, 10, function(g)
                 local points = g.firstPoint == g.lastPoint and "Point " .. g.firstPoint or "Points " .. g.firstPoint .. "-" .. g.lastPoint
@@ -1417,8 +1427,13 @@ function refresh()
                 end}})
             else
                 section("Talent plan")
-                row("No talent plan yet", nil, nil, {glyph="talents", sub="In the FCC app open Talents and pick a build; it comes here by itself after Sync."})
+                row("No talent plan yet", nil, nil, {glyph="talents", sub="Take one of FCC's researched builds, or make your own in the FCC app: it comes here by itself after Sync."})
                 cursor = cursor + 6
+                local ready = {}
+                for _, id in ipairs(ns.gear.guides(currentClass())) do
+                    if ns.specGuides[id].talents then ready[#ready + 1] = {ns.specGuides[id].label, function() ns.useResearchTalents(id); refresh() end} end
+                end
+                if #ready > 0 then section("Researched builds", "level 60, 51 points"); choices(ready) end
                 choices({{"Import a build from the FCC app", ns.importSimBuild}})
             end
         else
@@ -1708,10 +1723,8 @@ function refresh()
                 end
             end
         end
-    elseif pack and not feral then
-        row("Research findings are Feral Druid simulations, so none apply to this character.")
-        row("Upgrades for your build", function() ns.showSection("Upgrades") end, nil, {glyph="gear", right="Open"})
-    elseif pack then
+    elseif not ns.drawBuildResearch({class=currentClass(), build=(select(2, ns.gearWeights(p)) or {}).id, feral=feral, level=ns.wearer().level,
+        row=row, section=section, choices=choices, paged=paged, itemRow=itemRow, open=open, refresh=refresh}) and pack then
         local findings, items = {}, {}
         for _, finding in ipairs(pack.findings) do
             if not finding.role or not p or not p.ui.role or finding.role == p.ui.role then findings[#findings + 1] = finding end

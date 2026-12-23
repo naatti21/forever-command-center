@@ -68,7 +68,7 @@ dd { margin:0; overflow-wrap:anywhere; }
 #global-search label { flex:1; }
 #global-search input { width:100%; }
 body[data-view=command] .research-controls { display:none; }
-body:not([data-view=research]):not([data-view=exchange]):not([data-view=equipment]):not([data-view=talents]) #role-control, body.not-druid #role-control { display:none; }
+body:not([data-view=exchange]):not([data-view=equipment]):not([data-view=talents]) #role-control, body.not-druid #role-control { display:none; }
 .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.8rem; }
 .controls { display:flex; flex-wrap:wrap; gap:.55rem; margin:.65rem 0; }
 .brief-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:1rem; align-items:start; }
@@ -269,6 +269,21 @@ button:disabled{opacity:.55;cursor:default}
   .idol-compare>.muted{display:none}
 }
 @media(max-width:420px){.research-gear{grid-template-columns:minmax(0,1fr)}}
+.research-pick{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem 1rem;margin-bottom:1rem}
+.research-now,.research-slots,.research-compare,.research-talents,.research-weights{margin-bottom:1rem}
+.research-pair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 1rem;align-items:start}
+.research-talents:only-child,.research-weights:only-child{grid-column:1/-1}
+.worth-list{display:grid;gap:.3rem;margin:.6rem 0}
+.worth-row{display:grid;grid-template-columns:minmax(6rem,14rem) minmax(3rem,1fr) 3.8rem;align-items:center;gap:.6rem;padding:.12rem .3rem}
+.worth-row.on{border-radius:5px;box-shadow:0 0 0 1px var(--gold) inset;background:rgba(214,170,90,.08)}
+.worth-row .budget-label{grid-area:auto;white-space:normal}.worth-row .budget-track,.worth-row .budget-value{grid-area:auto}
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:.5rem;align-items:start;margin-top:.6rem}
+.slot-rank{border:1px solid var(--border);border-radius:6px;background:rgba(0,0,0,.15);padding:.35rem .6rem;margin:0}
+.slot-rank summary{display:flex;flex-wrap:wrap;gap:.1rem .6rem;align-items:baseline;min-height:2rem}
+.slot-rank summary .slot-name{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;min-width:5.5rem}
+.slot-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.05rem .6rem;align-items:center;padding:.35rem 0;border-top:1px solid var(--border)}
+.slot-line small{grid-column:1/-1}.slot-diff{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:850px){.research-pair{grid-template-columns:minmax(0,1fr)}.worth-row{grid-template-columns:minmax(6rem,9rem) minmax(2rem,1fr) 3.4rem}}
 /* Legacy page: summary tiles, next-up, three trees and the challenge list. */
 .legacy-page { display:grid; gap:1rem; }
 .legacy-tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; }

@@ -428,8 +428,9 @@ const ARMOR_TYPES = {1:"Cloth",2:"Leather",3:"Mail",4:"Plate"};
 const ROUTE_NAMES = {dungeon:"Dungeon",raid:"Raid",quest:"Quest",crafted:"Crafted",drop:"World drop",soldBy:"Vendor",horde:"Horde",
     t0_5:"Tier 0.5 quest",dungeon_currency:"Dungeon currency",reputation:"Reputation",darkmoon:"Darkmoon Faire",pvp:"PvP",boe:"Auction house"};
 const WISH_STATES = [["Target","Want"],["In progress","Working on it"],["Owned","Have it"],["Skip","Skip"]];
+const statName = key => String(catalogue.stats[key] ?? {40:"Main hand DPS",41:"Off hand DPS",42:"Ranged DPS"}[key] ?? key).replace(/([a-z])([A-Z])/g, "$1 $2").replace(" Rating", "");
 function statLine(key, n) {
-    const name = String(catalogue.stats[key] ?? {40:"Main hand DPS",41:"Off hand DPS",42:"Ranged DPS"}[key] ?? key).replace(/([a-z])([A-Z])/g, "$1 $2").replace(" Rating", "");
+    const name = statName(key);
     return key === "27" || name === "Armor" ? `${n} Armor` : `${n > 0 ? "+" : ""}${n} ${name}`;
 }
 function acquisitionRoutes(raw, card) {
@@ -531,10 +532,11 @@ function acquisition(parent,id,{observed}={}) {
         }
         draw();
     }
+    researchItemBox(section,id);
     const db=element(plan,"a","Open in the Forever item database","source-link");db.href="https://www.wowhead.com/forever/item="+id;db.target="_blank";db.rel="noopener";
     if(variant?.link) details(section,"Observed item link",variant.link);
     if(card?.ranking?.length) {
-        const box=element(section,"details");element(box,"summary","Research rankings for this item"+(profile().role==="bear"?" · Bear results from Missions 005–006 are historical":""));
+        const box=element(section,"details");element(box,"summary","Earlier Feral rankings for this item"+(profile().role==="bear"?" · Bear results from Missions 005–006 are historical":""));
         for (const r of card.ranking.slice(0,20)) researchEntry(box,r);
     }
     const latest=mission007?.bearRelicHighlights?.[id];
@@ -576,13 +578,16 @@ function itemLibrary(target) {
         return draw;
     };
     const dungeon=options("Dungeon",pack.dungeons.map(d=>d.name));
-    const route=options("Acquisition",[...new Set(pack.items.flatMap(i=>i.routes.map(r=>r.category)))].sort());
+    const route=options("Acquisition",[...new Set(pack.items.flatMap(i=>sources(i).map(r=>r.category)))].sort());
     const phase=options("Availability",["leveling","pre-raid","raid"]);
     const drawSlots=chipButtons(slotChips,slot,[["","All slots"],...slotValues.map(v=>[v,v])]);
     const drawPhase=chipButtons(phaseChips,phase,[["","Any time"],["leveling","Leveling"],["pre-raid","Pre-raid"],["raid","Raid"]]);
-    const evidence=options("Research evidence",["Confirmed simulation","Screened"]);
+    const evidence=options("Earlier Feral studies",["Confirmed simulation","Screened"]);
+    const guides=researchGuides(), ownGuide=currentGuide()?.id;
+    const tested=select(filters,"Simulated for",[["","Any item"],...Object.entries(guides).filter(([,g])=>!current()||g.class===current().classFile)
+        .map(([key,g])=>[key,(current()?"":altsModel.CLASS_NAMES[g.class]+" ")+g.label+(key===ownGuide?" (your build)":"")])],()=>run());
     const role=options("Feral research",["cat","bear"]);
-    if(current()&&current().classFile!=="DRUID") role.parentElement.hidden=true;
+    if(current()&&current().classFile!=="DRUID") role.parentElement.hidden=evidence.parentElement.hidden=true;
     const mine=select(filters,"Items for",[["mine","My class"],["","Every class"]],()=>run());
     if(!current()) { mine.value=""; mine.parentElement.hidden=true; }
     const profession=element(element(filters,"label","Profession requirement"),"input");
@@ -602,11 +607,12 @@ function itemLibrary(target) {
         const found=pack.items.filter(i=>(!q||i.name.toLowerCase().includes(q)||String(i.id)===q
             ||i.routes.some(r=>[r.zone,r.npc,r.npcName,r.name].some(v=>typeof v==="string"&&v.toLowerCase().includes(q))))
             &&(!slot.value||i.slot===slot.value)&&(!level.value||i.reqLvl!=null&&i.reqLvl<=Number(level.value))
-            &&(!dungeon.value||i.routes.some(r=>r.zone===dungeon.value))
-            &&(!route.value||i.routes.some(r=>r.category===route.value))
+            &&(!dungeon.value||sources(i).some(r=>r.zone===dungeon.value))
+            &&(!route.value||sources(i).some(r=>r.category===route.value))
             &&(!phase.value||i.horizon===phase.value)
             &&(mine.value!=="mine"||canWear(items.get(i.id)?.raw,{...current(),level:60}))
             &&(!role.value||i.uses[role.value])
+            &&(!tested.value||researchedFor(i.id).some(r=>r.guide===tested.value))
             &&(!evidence.value||(evidence.value==="Confirmed simulation"?i.ranking.some(r=>r.evidence==="confirmed_sim"):i.ranking.some(r=>r.evidence==="screen")))
             &&(!craft||String(items.get(i.id)?.source_supplement?.personal_acquisition_profession??i.requiresProfession??"").toLowerCase().includes(craft)));
         const weights=gearWeights(), gear=current()?.equipment??current()?.lastKnownEquipment;
@@ -682,7 +688,6 @@ function slotUpgradesAll(gear, weights, row) {
     for (const card of pack.items) {
         const raw = items.get(card.id)?.raw;
         if (!raw || !canWear(raw, {...row, level: 60})) continue;
-        if (isUnique(card, raw) && gear.some(g => g.itemID === card.id)) continue;
         // Best slot for the item, with the same two-hand and off-hand rules as slotUpgrades.
         const gain = Math.max(-Infinity, ...itemSlotGains(card.id, raw, gear, weights, null, {...row, level: 60}).map(g => g.gain));
         if (gain > 0.05) out.set(card.id, gain);
@@ -911,18 +916,23 @@ function researchLoadouts(role) {
     return [...merged.values()].map(x => ({...x, value: metric(x.row),
         ci: role === "cat" ? x.row.holdout.ci95_halfwidth : x.row.holdout.tps_ci95_half})).sort((a, b) => b.value - a.value);
 }
-function researchSimulate(role, talents) {
-    simState.form = {mode: "single", budget: "standard", iterations: 5000, spec: role, talents, compare: talents};
+function researchSimulate(guide, talents) {
+    // The form starts over when it was made for another character or preset, so name both.
+    simState.form = {mode: "single", budget: "standard", iterations: 5000, character: current()?.id ?? null, preset: researchGuides()[guide]?.preset ?? guide,
+        spec: researchGuides()[guide]?.preset ?? guide, talents, compare: talents};
     location.hash = "#simulation";
 }
-function researchBuildActions(parent, role, row) {
-    const bar = element(parent, "div", "", "action-row");
-    const sim = element(bar, "button", "Simulate with my gear", "primary");
-    sim.type = "button";
-    sim.onclick = () => researchSimulate(role, row.talents);
-    const addon = simCopy(bar, "Copy for the addon", row.talents);
-    addon.title = "In game: /fcc sim, paste with Ctrl+V, Import";
-    if (current()) {
+function researchBuildActions(parent, guide, row) {
+    const bar = element(parent, "div", "", "action-row"), cls = researchGuides()[guide]?.class;
+    if (row.talents) {
+        const sim = element(bar, "button", "Simulate with my gear", "primary");
+        sim.type = "button";
+        sim.onclick = () => researchSimulate(guide, row.talents);
+        const plan = element(bar, "button", "Use as my talent plan", "secondary");
+        plan.type = "button";
+        plan.onclick = () => { ui.talentLoad = {cls, talents: row.talents, label: researchGuides()[guide].label + " research build"}; location.hash = "#talents/" + cls; };
+    }
+    if (current()?.classFile === cls) {
         const wears = wornMatcher();
         const missing = [...new Set(row.gear.items.filter(e => e.id && !wears(e)).map(e => e.id))];
         const wish = action(bar, missing.length ? `Add ${missing.length} missing to wishlist` : "All items worn", async () => {
@@ -934,7 +944,7 @@ function researchBuildActions(parent, role, row) {
         });
         wish.disabled = !missing.length;
     }
-    element(parent, "small", "Copy for the addon: in game type /fcc sim, paste with Ctrl+V and press Import. Wishlist targets reach the addon with Agent Exchange → Addon targets package.", "fine-print");
+    element(parent, "small", "Wishlist items show in the addon under Gear > Targets after you send them with Agent Exchange → Addon targets package. A talent plan goes there by itself.", "fine-print");
 }
 function researchGearGrid(parent, row) {
     const grid = element(parent, "div", "", "research-gear");
@@ -943,14 +953,15 @@ function researchGearGrid(parent, row) {
     row.gear.items.forEach((entry, i) => {
         if (!entry.id) return;
         const raw = items.get(entry.id);
-        const enchant = entry.enchant && catalogue.enchants.find(e => e.effectId === entry.enchant && [e.type, ...(e.extraTypes ?? [])].includes(raw?.raw.type));
+        const enchant = entry.enchant && (catalogue.enchants.find(e => e.effectId === entry.enchant && [e.type, ...(e.extraTypes ?? [])].includes(raw?.raw.type))?.name
+            ?? gearNames?.enchants?.[entry.enchant]);
         const cell = element(grid, "a", "", "research-slot q-" + itemQuality(entry.id));
         cell.href = "#items/" + entry.id;
         if (!iconFor(cell, entry.id)) element(cell, "span", "", "item-icon doll-placeholder").setAttribute("aria-hidden", "true");
         const text = element(cell, "span", "", "doll-text");
         element(text, "small", WOWSIMS_SLOTS[i] ?? "", "slot-name");
         element(text, "span", itemTitle(entry.id) + (entry.randomSuffix ? " " + (gearNames?.suffixes?.[entry.randomSuffix] ?? "") : ""), "doll-name quality-" + itemQuality(entry.id));
-        if (enchant) element(text, "small", enchant.name, "doll-enchant");
+        if (enchant) element(text, "small", enchant, "doll-enchant");
         if (wears(entry)) { have++; element(cell, "span", "✓", "worn-mark").title = "You wear this"; }
     });
     return have;
@@ -1051,9 +1062,8 @@ function researchFindings(parent, role) {
         if (src) { const a = element(li, "a", "Study " + f.mission, "source-link"); a.href = src; a.target = "_blank"; a.rel = "noopener"; }
     }
 }
-async function researchPage() {
-    const p = profile();
-    if (p.role === "bear") {
+async function feralStudies(view, role) {
+    if (role === "bear") {
         const candidate = mission007;
         const latest = element(view, "article", "", "research-latest");
         const head = element(latest, "div", "", "idol-head");
@@ -1076,15 +1086,15 @@ async function researchPage() {
         }
         const a = element(latest, "a", "Sources", "source-link"); a.href = candidate.source; a.target = "_blank"; a.rel = "noopener";
     }
-    researchHero(view, p.role);
-    researchIdols(view, p.role);
-    researchFindings(view, p.role);
+    researchHero(view, role);
+    researchIdols(view, role);
+    researchFindings(view, role);
     const more = element(view, "details", "", "research-more");
     element(more, "summary", "Data files and exports");
     const files = element(more, "p", "", "action-row");
     for (const [label, file] of [["Talent synergies","talent-gear-synergies.json"],["Weapon enchants","weapon-enchant-matrix.csv"],["Cat slot rankings","cat-slot-ranking.csv"],["Bear slot rankings","bear-slot-ranking.csv"]])
         element(files, "a", label).href = base + file;
-    if (p.role === "cat") {
+    if (role === "cat") {
         const exportBox = element(more, "details");
         element(exportBox, "summary", "Export Cat research weights for FLB");
         element(exportBox, "p", "Historical Mission 004 level-60 pre-raid Cat model, rear, 180 seconds. Import as Druid / Feral / two-handed in FLB v1.14.0.");
@@ -1139,10 +1149,20 @@ async function patchPage() {
         const t = element(tiles, "div", "", "patch-tile");
         element(t, "small", label, "muted"); element(t, "strong", value);
     }
-    const findings = mission007.findings ?? [];
-    const box = element(view, "article", "", "patch-findings");
-    element(box, "h3", "What the latest research changed");
-    if (row && row.classFile !== "DRUID") element(box, "p", "These findings are about Feral Druid (Cat and Bear). Other classes are not affected.", "fine-print");
+    const findings = mission007.findings ?? [], druid = !row || row.classFile === "DRUID";
+    if (row) {
+        const mine = element(view, "article", "", "patch-class"), builds = workingAssets.get("builds");
+        element(mine, "h3", altsModel.CLASS_NAMES[row.classFile] ?? "Your class");
+        const hotfix = element(mine, "p", classPatch[row.classFile] ? classPatch[row.classFile] + " " : "No hotfix in the December 3 list changes this class. ");
+        element(hotfix, "a", "Hotfix list", "source-link").href = classPatchSource;
+        if (builds) element(mine, "p", `Gear weights and research for all builds were simulated with ${builds.engine}.`, "fine-print");
+        linkTo(mine, "Open Research", "research").className = "source-link";
+    }
+    // The archived findings are about Cat and Bear, so other classes get them folded away.
+    const findingsHost = druid ? view : element(view, "details", "", "patch-feral");
+    if (!druid) element(findingsHost, "summary", "Feral Druid findings and earlier engine changes");
+    const box = element(findingsHost, "article", "", "patch-findings");
+    element(box, "h3", "What the latest Feral research changed");
     const counts = element(box, "div", "", "chip-row");
     for (const [key, status] of Object.entries(FINDING_STATUS)) {
         const n = findings.filter(f => f.status === key).length;
@@ -1158,7 +1178,7 @@ async function patchPage() {
     const src = element(box, "a", "Mission 007 evidence and archived comparisons", "source-link");
     src.href = mission007.source;
     const plan = await get("/research/mission-004/patch-rerun-plan.json");
-    const decisions = element(view, "article", "", "patch-decisions");
+    const decisions = element(findingsHost, "article", "", "patch-decisions");
     element(decisions, "h3", "Earlier game changes and what FCC did");
     element(decisions, "p", "Each change in the game data or engine, and whether the research had to be re-run.", "fine-print");
     for (const d of plan.decisions ?? []) {
@@ -1255,8 +1275,9 @@ function searchPage() {
         if(matches.length) row.append(" · "+[...new Set(matches)].join(" · "));
     }
     for(const d of pack.dungeons.filter(d=>d.name.toLowerCase().includes(q))) linkTo(element(view,"p"),d.name,"dungeons/"+encodeURIComponent(d.name));
-    for(const t of workingAssets.get("talents").filter(t=>t.name.toLowerCase().includes(q))) linkTo(element(view,"p"),t.name+" · "+t.tree,"talents");
-    if(!view.querySelector("a")) element(view,"p","No research matches.");
+    for(const [cls,c] of Object.entries(workingAssets.get("talentTrees")?.classes??{})) for(const tree of c.trees) for(const t of tree.talents)
+        if(t.name.toLowerCase().includes(q)) linkTo(element(view,"p"),`${t.name} · ${c.name} ${tree.name}`,"talents/"+cls);
+    if(!view.querySelector("a")) element(view,"p","Nothing matches.");
 }
 const legacyStatus = value => value===true?"Complete":value===false?"Missing":"Unknown";
 const perkKey = row => ({1225478:"well_rested",1225472:"thrill_of_adventure",1225474:"talented",1225485:"diplomat",1225435:"bountiful_harvest"})[row.spellID]
@@ -1612,15 +1633,15 @@ function itemSlotGains(id, raw, gear, weights, suffixID, row = current()) {
         if (current?.itemID === id || !gearModel.suitsBuild(raw, slot, weights.guide)) continue;
         // An off-hand item can't join a two-handed weapon; a two-hander also replaces the off-hand.
         if (slot === 17 && items.get(mainHand?.itemID)?.raw.handType === 4) continue;
+        // A unique item already worn can't go in a second slot; a non-unique one (a second ring) can.
+        const stays = gear.filter(e => e.slot !== slot && !(e.slot === 17 && slot === 16 && raw.handType === 4));
+        if (gearModel.limitReached(raw, stays.map(e => items.get(e.itemID)?.raw))) continue;
         const score = statScore(itemStats(id, suffixID, null, slot), weights);
         const alsoReplaced = slot === 16 && raw.handType === 4 && offHand ? wornScore({...offHand, enchantID: 0}, weights) : 0;
         const previous = wornScore(current && {...current, enchantID: 0}, weights);
         if (previous !== null && alsoReplaced !== null) out.push({slot, gain: score - previous - alsoReplaced});
     }
     return out;
-}
-function isUnique(card, raw) {
-    return Boolean(raw?.unique || card.unique || raw?.limitCategory || card.limitCategory);
 }
 // Can this character go and get the item? World drops have no place to go, raids and PvP ranks are for level 60, and a
 // dungeon has to be within reach.
@@ -1635,11 +1656,10 @@ function withinReach(card, level) {
 }
 // Per slot, the item that would add the most points, that this character can wear now and can go and get.
 function slotUpgrades(gear, weights, level, row = current()) {
-    const worn = new Set(gear.map(e => e.itemID)), best = new Map(), skip = state.profiles[identity(row)]?.items ?? {};
+    const best = new Map(), skip = state.profiles[identity(row)]?.items ?? {};
     for (const card of pack.items) {
         const raw = items.get(card.id)?.raw, req = card.reqLvl ?? raw?.reqLvl;
-        // A unique item already worn can't go in a second slot; a non-unique one (a second ring) can.
-        if (!raw || (req == null ? level < 60 : req > level) || !canWear(raw, row) || (isUnique(card, raw) && worn.has(card.id)) ||
+        if (!raw || (req == null ? level < 60 : req > level) || !canWear(raw, row) ||
             skip[card.id] === "Skip" || !withinReach(card, level)) continue;
         for (const {slot, gain} of itemSlotGains(card.id, raw, gear, weights, null, row))
             if (gain > 0.05 && gain > (best.get(slot)?.gain ?? 0)) best.set(slot, {id: card.id, gain});

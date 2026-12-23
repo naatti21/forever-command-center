@@ -97,7 +97,7 @@ function observation(row) {
     return new Date(row.capturedAt*1000).toLocaleString("en") + (age > 86400 ? " · stale" : "");
 }
 const obsolete = row => Boolean(row?.gameBuild && row.gameBuild !== lock.game_build);
-const packLabel = () => `Research Pack ${mission007.packVersion} · Mission 007 Bear evidence`;
+const packLabel = () => `Research Pack ${mission007.packVersion}`;
 function gearing(role, id) { return research[role].profiles.find(r => r.id === id); }
 function itemTitle(id) { return items.get(Number(id))?.name ?? ("Item " + id); }
 function iconFor(parent,id) {
@@ -157,40 +157,31 @@ function bearMetrics(parent,m) {
     element(parent,"p",values.filter(([,v])=>typeof v==="number").map(([k,v])=>k+" "+fmt.format(v)).join(" · "));
     if (m.death_ci95) element(parent,"p","Simulated death probability "+fmt.format(m.death_probability*100)+" % · 95% interval "+m.death_ci95.map(x=>fmt.format(x*100)).join("–")+" %");
 }
-function hybrid() {
-    const key=Object.keys(paths.paths).find(k=>/mixed|hybrid/.test(k));
-    return paths.paths[key] ?? [];
-}
+// What to do next for any class: the next pick of the saved talent plan and the biggest upgrades within reach.
 function recommendations() {
-    const row=current(), prefs=profile();
-    if (!row || row.classFile!=="DRUID" || !row.gameBuild || obsolete(row) || status?.status!=="ready" || !row.capturedAt || Date.now()/1000-row.capturedAt>86400 || row.capturedAt>Date.now()/1000+300) return [];
-    if (row.level<60) {
-        const step=hybrid().find(r=>r.character_level>row.level);
-        return step ? [{id:"level-"+step.order,type:"talent",label:step.name+" "+step.rank+" · level "+step.character_level,reason:"Feral hybrid leveling plan",confidence:"Estimate"}] : [];
+    const row=current(), prefs=profile(), now=Date.now()/1000;
+    if (!row?.gameBuild || obsolete(row) || status?.status!=="ready" || !row.capturedAt || now-row.capturedAt>86400 || row.capturedAt>now+300) return [];
+    const found=[], trees=workingAssets.get("talentTrees")?.classes?.[row.classFile]?.trees, plan=prefs.talentPlans?.[row.classFile]?.talents;
+    if (trees && plan && Array.isArray(row.talents)) {
+        const want=talentPlan.decode(trees,plan), have=talentPlan.fromLearned(trees,row.talents)?.ranks;
+        const order=want&&have&&talentPlan.order(trees,want,have), step=order&&!order.offPlan.length&&order.steps[0];
+        if (step) found.push({id:"talent-"+step.tree+"-"+step.index,type:"talent",label:trees[step.tree].talents[step.index].name+" "+step.rank+" · level "+(order.start+10),
+            reason:"Next in your talent plan",confidence:"Your plan"});
     }
-    if (prefs.role === "bear" || prefs.gearSpec) return [];
-    const selected=gearing(prefs.role,research[prefs.role].restricted.default_pool?.winner) ?? gearing(prefs.role,research[prefs.role].reference_id);
-    if (!Array.isArray(row.equipment)) return [];
-    const equipped=new Set(row.equipment.map(r=>r.itemID));
-    const knownProfessions=new Set((row.professions??[]).map(r=>r.name.toLowerCase()));
-    const found=[];
-    for(const entry of selected?.gear.items??[]) {
-        if(!entry.id||equipped.has(entry.id)) continue;
-        const item=items.get(entry.id), reason=item?.routes.find(r=>["dungeon","quest","dungeon_currency","t0_5"].includes(r.category)&&r.status==="default");
-        const profession=item?.source_supplement?.personal_acquisition_profession;
-        const id="item-"+entry.id;
-        if(!reason || prefs.items[entry.id]==="Skip" || ["dismissed","later"].includes(prefs.decisions[id]) ||
-            (profession && !knownProfessions.has(profession.toLowerCase()))) continue;
-        const owned=prefs.items[entry.id]==="Owned";
-        const dungeon=roadmap.dungeons.find(d=>d.targets.some(t=>t.item_id===entry.id));
-        found.push({id,item:entry.id,type:owned?"equip":"item",role:prefs.role,label:itemTitle(entry.id),
-            reason:[reason.zone_name,dungeon?.dungeon,reason.npc_name,Object.values(reason.source)[0]?.name].filter(Boolean).join(" · "),
-            confidence:"Simulation verified reference",limits:"Personal performance requires a matching simulation.",source:selected.holdout.run});
+    const weights=gearWeights();
+    if (weights && Array.isArray(row.equipment)) for (const [,up] of [...slotUpgrades(row.equipment,weights,row.level,row)].sort((x,y)=>y[1].gain-x[1].gain)) {
+        const id="item-"+up.id;
+        if (prefs.items[up.id]==="Skip" || ["dismissed","later"].includes(prefs.decisions[id])) continue;
+        const owned=prefs.items[up.id]==="Owned", tested=researchedFor(up.id).find(r=>r.guide===weights.guide?.id);
+        found.push({id,item:up.id,type:owned?"equip":"item",role:weights.guide?.id,label:itemTitle(up.id),
+            reason:[weights.name+" "+pointsText(up.gain)+" points",sourceText(packItems().get(up.id))].filter(Boolean).join(" · "),
+            confidence:tested&&tested.points==null?"Simulated at level 60":"Estimate",limits:"Points use weights measured at level 60."});
+        if (found.length>=3) break;
     }
-    return found.slice(0,3);
+    return found;
 }
 async function integration() {
-    const row=current(), prefs=profile();
+    const row=current(), prefs=profile(), guide=currentGuide(), druid=!row||row.classFile==="DRUID";
     const card=(parent,title,intro)=>{const c=element(parent,"article","","settings-card");element(c,"h3",title);if(intro)element(c,"p",intro,"fine-print");return c;};
     // The package box: every button below fills it; copy or download from here.
     const out=card(view,"Package","Pick what to build below. The result appears here to copy, download or edit before importing.");
@@ -209,9 +200,11 @@ async function integration() {
         timestamp:new Date().toISOString(),gameBuild:row?.gameBuild??null,researchVersion:packLabel(),
         engineCommit:pack.manifest.engineCommit,referenceEngineCommit:manifest.engineCommit,source:"FCC Connected",dataFreshness:observation(row),
         snapshot:row?Object.fromEntries(["name","realm","level","classFile","raceFile","gameBuild","equipment","talents","talentStatus","talentConfigID","activeFormID","stats","professions","capturedAt"].map(k=>[k,row[k]??null])):null,
-        goals:{role:prefs.role,items:prefs.items},recommendations:recommendations(),
-        research:{cat:gearing("cat",research.cat.reference_id),bear:gearing("bear",research.bear.reference_id),
-            bearStatus:"historical_missions_005_006",relics:pack.relicComparisons,relicStatus:{cat:"tested_contexts",bear:"historical_mission_006"}},
+        goals:{role:druid?prefs.role:guide?.id??null,build:guide?.id??null,items:prefs.items},recommendations:recommendations(),
+        research:{model:workingAssets.get("builds")?.model??null,engine:workingAssets.get("builds")?.engine??null,
+            build:guide?{id:guide.id,label:guide.label,statWeights:guide.w,...researchBuilds()[guide.id]}:null,
+            ...(druid?{cat:gearing("cat",research.cat.reference_id),bear:gearing("bear",research.bear.reference_id),
+                bearStatus:"historical_missions_005_006",relics:pack.relicComparisons,relicStatus:{cat:"tested_contexts",bear:"historical_mission_006"}}:{})},
         patchStatus:obsolete(row)?"build_mismatch":row?.gameBuild?"matching_build":"unknown",
         researchGaps:["Person-specific simulation pending","Bag and bank observations unavailable"],question:question.value.slice(0,2000)});
     const askButtons=element(ask,"div","","action-row");
@@ -223,7 +216,7 @@ async function integration() {
     action(askButtons,"SimulationRequest",()=>display({schemaVersion:1,kind:"SimulationRequest",status:"input_review_required",
         characterId:row?.id??null,gameBuild:row?.gameBuild??null,engineCommit:manifest.engineCommit,
         source:"player_snapshot",researchVersion:manifest.researchVersion,timestamp:new Date().toISOString(),
-        snapshot:row??null,role:prefs.role,referenceRun:gearing(prefs.role,research[prefs.role].reference_id)?.holdout.run,
+        snapshot:row??null,role:guide?.id??prefs.role,preset:guide?.preset??null,...(druid?{referenceRun:gearing(prefs.role,research[prefs.role].reference_id)?.holdout.run}:{}),
         missingInputs:["verified talents and active spec","variant/enchant normalization","encounter, buffs and APL"]})).className="secondary";
     action(askButtons,"Download Agent Exchange JSON",()=>download("fcc-agent-exchange.json",JSON.stringify(packet(),null,2))).className="secondary";
     action(askButtons,"Import agent analysis",()=>{
@@ -237,7 +230,7 @@ async function integration() {
     if(row) {
         const plan=card(grid,"Wishlist and addon targets","Move this character's wishlist between devices or tools, or send it to the in-game addon (Targets → Import Personal Plan).");
         const role=select(plan,"Role priority",[["cat","Cat"],["bear","Bear"]],v=>{prefs.role=v;delete prefs.gearSpec;save();});
-        role.value=prefs.role;
+        role.value=prefs.role; role.parentElement.hidden=!druid;
         const planButtons=element(plan,"div","","action-row");
         action(planButtons,"Addon targets package",()=>{
             const marks={target:"t",owned:"o",ignored:"i"};
@@ -271,6 +264,8 @@ async function integration() {
         await anywhere.api("migrate-browser",{profiles:restored.profiles,history:[]});
         await anywhere.sync(); await render();
     }).className="secondary";
+    // The samples are Feral Druid files.
+    if(!druid) return;
     const formats=await get("/research/mission-004/export-samples.json");
     const more=element(view,"details","","exchange-formats");
     element(more,"summary","Export formats for other tools");
@@ -381,8 +376,8 @@ async function init() {
         get("/research/mission-002-talent-catalog.json"),get("/research/mission-007/candidate.json"),get("/item-icons.json").catch(()=>({})),get("/gear-names.json").catch(()=>({}))]);
     const [legacyTree,legacyDungeons]=await Promise.all([get("/research/legacy-tree.json").catch(()=>null),get("/research/legacy-dungeons.json").catch(()=>null)]);
     workingAssets.set("legacyTree",legacyTree);workingAssets.set("legacyDungeons",legacyDungeons);
-    const [guides,gearCatalog,talentTrees]=await Promise.all([get("/spec-guides.json").catch(()=>null),get("/gear-catalog.json").catch(()=>null),get("/talent-trees.json").catch(()=>null)]);
-    workingAssets.set("guides",guides);workingAssets.set("gearCatalog",gearCatalog);
+    const [builds,guides,gearCatalog,talentTrees]=await Promise.all([get("/research/builds.json").catch(()=>null),get("/spec-guides.json").catch(()=>null),get("/gear-catalog.json").catch(()=>null),get("/talent-trees.json").catch(()=>null)]);
+    workingAssets.set("builds",builds);workingAssets.set("guides",guides);workingAssets.set("gearCatalog",gearCatalog);
     if(talentTrees) workingAssets.set("talentTrees",talentTrees);
     if(legacyDungeons) briefingModel.useDungeonCatalog(legacyModel.dungeonCatalog(legacyDungeons,ui.legacyBands??{}));
     items=new Map(catalogue.items.map(i=>[i.id,i]));

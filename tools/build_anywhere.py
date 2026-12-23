@@ -27,9 +27,9 @@ def refresh_cache_version():
     shell.write_text(re.sub(r'data-fcc-version="[^"]+"', f'data-fcc-version="{VERSION}"', html, count=1), encoding="utf-8")
     research=ROOT/"research"
     manifest=json.loads((research/"manifest.json").read_text(encoding="utf-8"))
-    paths=[dashboard/name for name in ("connected.html","connected.css","connected.js","drive.js","simulation.js","talent-plan.js","talent-page.js","talent-trees.json","gear-model.js","gear-catalog.json","spec-guides.json","unified.js","anywhere.js","briefing-model.js","legacy-model.js","alts-model.js","briefing.js",
+    paths=[dashboard/name for name in ("connected.html","connected.css","connected.js","drive.js","simulation.js","talent-plan.js","talent-page.js","talent-trees.json","gear-model.js","gear-catalog.json","spec-guides.json","research-page.js","unified.js","anywhere.js","briefing-model.js","legacy-model.js","alts-model.js","briefing.js",
             "manifest.webmanifest","fcc-192.png","fcc-512.png","legacy-planner.html","legacy-planner.css","legacy-planner.js","flb-export.js","item-icons.jpg","item-icons.json","legacy-icons.jpg","legacy-icons.json","gear-names.json")]
-    paths.extend(research/name for name in ("manifest.json","research-pack.json","mission-007/candidate.json","legacy-dungeons.json","legacy-tree.json",*sorted(manifest["files"])))
+    paths.extend(research/name for name in ("manifest.json","research-pack.json","mission-007/candidate.json","builds.json","legacy-dungeons.json","legacy-tree.json",*sorted(manifest["files"])))
     worker=dashboard/"sw.js"
     content=worker.read_text(encoding="utf-8")
     template=re.sub(r'const version="fcc-anywhere-[^"]+";', 'const version="<CACHE_VERSION>";',content,count=1)

@@ -3,7 +3,7 @@ local base, ns = "addon/ForeverCommandCenter/", {}
 local view = os.getenv("FCC_VIEW") or "briefing"
 dofile("addon/FCCResearchPack/ResearchData.lua"); dofile("addon/FCCResearchPack/Mission007Candidate.lua")
 local pack = {}
-dofile("addon/FCCResearchPack/GearCatalog.lua")
+dofile("addon/FCCResearchPack/GearCatalog.lua"); dofile("addon/FCCResearchPack/BuildResearch.lua")
 for _, item in ipairs(FCCResearchPackData.items) do pack[item.id] = item end
 C_Item = {GetItemInfo=function(id)
     local item = pack[id] or ns.gear and ns.gear.find(id)
@@ -89,6 +89,11 @@ local VIEWS = {
     dungeon=function() ns.showSection("Dungeons"); press(ns.gear.places(ns.wearer())[1].name) end,
     targets=function() ns.showSection("Targets") end,
     research=function() ns.showSection("Research") end,
+    slots=function() ns.showSection("Research"); press("By slot") end,
+    slot=function() ns.showSection("Research"); press("By slot"); press("Chest") end,
+    worth=function() ns.showSection("Research"); ns.researchView.view = "talents"; ns.showSection("Research") end,
+    compare=function() ns.showSection("Research"); press("Compare builds") end,
+    studies=function() ns.showSection("Research"); press("Earlier studies") end,
 }
 -- Hooks that find controls by their text, as a player would.
 function ns.previewFind(label)

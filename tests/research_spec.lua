@@ -126,8 +126,10 @@ end
 
 dofile("addon/FCCResearchPack/ResearchData.lua")
 dofile("addon/FCCResearchPack/GearCatalog.lua")
+dofile("addon/FCCResearchPack/BuildResearch.lua")
 assert(loadfile(base .. "SpecGuides.lua"))("ForeverCommandCenter",ns)
 assert(loadfile(base .. "GearRules.lua"))("ForeverCommandCenter",ns)
+assert(loadfile(base .. "BuildResearch.lua"))("ForeverCommandCenter",ns)
 local savedPack = FCCResearchPackData
 local search
 for _,width in ipairs({640, 1440}) do
@@ -165,9 +167,10 @@ for _,width in ipairs({640, 1440}) do
     for _,tab in ipairs({"Talents","Professions","Legacy"}) do click(tab); assert(visible(tab)); sameSize(tab) end
     -- The strip under the tabs moves straight from one Gear view to the next, no Back needed.
     click("Gear"); sameSize("Gear")
-    for link,title in pairs({Upgrades="Next upgrades",Dungeons="Upgrades by dungeon",Targets="Gear targets",Research="Research findings",Patch="Patch simulations"}) do
-        click(link); assert(visible(title)); assert(not visible("Back")); sameSize(link)
+    for link,title in pairs({Upgrades="Next upgrades",Dungeons="Upgrades by dungeon",Targets="Gear targets",Research="Best gear for",Patch="Patch simulations"}) do
+        click(link); assert(visible(title), link); local back=visible("Back"); assert(not back or back.value~="Back", link); sameSize(link)
     end
+    click("Research"); click("Earlier studies"); assert(visible("Findings") and visible("Mission ")); click("Best gear"); assert(not visible("Mission "))
     click("Worn"); assert(visible("Main hand"), "Worn shows the equipment")
     click("Briefing")
     sameSize("Briefing")
@@ -441,10 +444,10 @@ FCCDB.characters={a={name="Synthetic Mage",className="Mage",classFile="MAGE",lev
     b={name="Synthetic Druid",className="Druid",classFile="DRUID",level=52}}
 ns.updateSnapshot({name="Synthetic Mage",level=15,classFile="MAGE",professions={{name="Tailoring",rank=35,maxRank=75}}})
 assert(not ns.feralResearch())
-ns.showSection("Research"); assert(visible("Research findings are Feral Druid simulations")); assert(not visible("Mission "))
+ns.showSection("Research"); assert(visible("Best gear for Frost") and visible("DPS, simulated at level 60")); assert(not visible("Mission ") and not visible("Earlier studies"))
 ns.showSection("Patch"); assert(visible("Patch findings here are Feral Druid simulations"))
 ns.showSection("Gear"); assert(not visible("Role: "), "no Cat/Bear filter for a Mage")
-assert(visible("Dungeons") and not visible("Patch") and not visible("Research"), "Feral-only views stay hidden for a Mage")
+assert(visible("Research") and not visible("Patch"), "only the Feral patch notes stay hidden for a Mage")
 ns.showSection("Crafting"); assert(not visible("Idol of the Dream"), "the Druid's craft stays off a Mage")
 FCCDB.characters.c={name="Old Rogue",className="Rogue",level=26,lastKnownProfessions={{name="Skinning",rank=60,maxRank=75}}}
 FCCDB.characters.d={name="New Hunter",className="Hunter",level=5}
@@ -500,6 +503,28 @@ click("Smite's Mighty Hammer"); assert(visible("Requires level 18") and visible(
 search:SetText(""); search.scripts.OnTextChanged()
 ns.updateSnapshot({name="Alt",level=6,classFile="PRIEST",equipment={{slot=5,itemID=1}}})
 ns.showSection("Upgrades"); assert(visible("Item data starts around level 12"))
+-- Research covers every build of every class, and its talents can become the talent plan.
+FCCPersonalDB.ui.guide=nil
+for class in pairs(ns.specGuideDefaults) do
+    ns.updateSnapshot({name="Alt",level=32,classFile=class,faction="Alliance",equipment={}})
+    ns.showSection("Research")
+    for _, id in ipairs(ns.gear.guides(class)) do
+        local guide, build = ns.specGuides[id], FCCBuildResearch.builds[id]
+        ns.researchView.view, ns.researchView.pool, ns.researchView.build, ns.researchView.slot = "gear", "noraid", id, nil
+        ns.showSection("Research"); assert(visible("Best gear for " .. guide.label), id)
+        assert(visible(build.evidence=="simulated" and "simulated at level 60" or "estimated, no simulator"), id)
+        click("With raids"); equal(ns.researchView.pool,"raid")
+        click("By slot"); assert(visible("Best per slot for " .. guide.label), id)
+        click("Head"); assert(visible("Head for " .. guide.label) and visible(ns.itemName(build.slots[1].items[1].id)), id)
+        assert(#ns.testedFor(build.slots[1].items[1].id,class)>0, id)
+        click("Compare builds"); assert(visible("Builds that do the same job"), id)
+        click("Talents"); FCCPersonalDB.simBuild=nil
+        ns.researchView.view="talents"; ns.showSection("Research"); assert(visible("What the talents are worth"), id)
+        equal(ns.useResearchTalents(id), guide.talents and true or nil)
+        if guide.talents then equal(FCCPersonalDB.simBuild.talents, guide.talents) end
+    end
+end
+FCCPersonalDB.simBuild=nil
 C_Item.GetItemStats=loaded
 ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID"})
 assert(ns.feralResearch())
