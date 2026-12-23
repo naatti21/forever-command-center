@@ -214,10 +214,11 @@ function simEngineCard(parent, status) {
     return status.engine.available;
 }
 
-// The preset a character starts on: their Druid role, else the first build of their class's first simulated
+// The preset a character starts on: the build it plays (Equipment → Build), else their Druid role, else the first build of their class's first simulated
 // damage or tank spec (healers come after them, as in classes.default_spec).
-function simDefaultPreset(status, classFile, role) {
-    const reg = status.registry;
+function simDefaultPreset(status, classFile, role, row) {
+    const reg = status.registry, own = row?.classFile === classFile ? currentGuide(row)?.preset : null;
+    if (own && status.defaults[own]) return own;
     if (!reg) return role || "cat";
     if (!classFile || classFile === "DRUID") return role === "bear" ? "bear" : "cat";
     const order = ["ready", "upstream", "limited", "none"];
@@ -234,7 +235,7 @@ function simForm(parent, status, enabled) {
     const reg = status.registry;
     const f = simState.form ??= {mode: "single", budget: "standard", iterations: 5000};
     if (f.character !== (row?.id ?? null)) { f.character = row?.id ?? null; f.preset = null; f.context = null; }
-    if (!f.preset || !status.defaults[f.preset]) f.preset = simDefaultPreset(status, row?.classFile, role);
+    if (!f.preset || !status.defaults[f.preset]) f.preset = simDefaultPreset(status, row?.classFile, role, row);
     const presetInfo = reg?.presets?.[f.preset] ?? {id: f.preset, classFile: "DRUID", spec: f.preset, label: f.preset};
     const classFile = presetInfo.classFile;
     const fights = status.contexts.filter(c => c.spec === f.preset);
@@ -255,7 +256,7 @@ function simForm(parent, status, enabled) {
     };
     if (reg) {
         const classes = Object.entries(reg.classes).filter(([, c]) => c.specs.some(id => reg.specs[id].presets.length));
-        pick("Class", classes.map(([id, c]) => [id, c.name]), classFile, v => { f.preset = simDefaultPreset(status, v, v === "DRUID" ? role : null); },
+        pick("Class", classes.map(([id, c]) => [id, c.name]), classFile, v => { f.preset = simDefaultPreset(status, v, v === "DRUID" ? role : null, row); },
             row && row.classFile && row.classFile !== classFile ? `${row.name} is a ${reg.classes[row.classFile]?.name ?? row.classFile}.` : "");
         const builds = classes.find(([id]) => id === classFile)[1].specs.flatMap(id => reg.specs[id].presets.map(p => [p, reg.presets[p].label, reg.specs[id]]));
         const sp = reg.specs[presetInfo.spec];
@@ -266,7 +267,7 @@ function simForm(parent, status, enabled) {
             "The tested setup from WoWSims Forever: gear, talents, rotation, buffs.");
         const unsimulated = (reg.classes[classFile]?.specs || []).map(id => reg.specs[id]).filter(sp => sp.simulation === "none");
         if (unsimulated.length) element(grid, "p", unsimulated.map(sp => sp.label).join(", ") + " " + reg.classes[classFile].name +
-            ": WoWSims Forever has no healing model for this spec yet, so there are no simulated weights for it.", "fine-print sim-span");
+            ": WoWSims Forever has no healing model for this spec yet, so it cannot be simulated. Gear points use an estimate from the other healers.", "fine-print sim-span");
     }
     pick("Goal", [["single", "Check one build"], ["compare", "Compare builds side by side"], ["optimize", "Find the best talents and start thresholds"], ["weights", "Stat weights for this gear"]],
         f.mode, v => { f.mode = v; if (v === "weights" && f.iterations < 5000) f.iterations = 20000; },
@@ -392,7 +393,8 @@ function simResultCard(parent, job, heading, status) {
 }
 
 const SIM_STAT_INDEX = {strength: 0, agility: 1, stamina: 2, intellect: 3, healingPower: 4, spellDamage: 5, spellPen: 12, spirit: 13, attackPower: 14,
-    rangedAttackPower: 15, hit: 17, crit: 18, haste: 19, armorPen: 20, expertise: 21, defense: 22, block: 23, blockValue: 24, dodge: 25, parry: 26, armor: 27, bonusArmor: 28, mp5: 31};
+    rangedAttackPower: 15, hit: 17, crit: 18, haste: 19, armorPen: 20, expertise: 21, defense: 22, block: 23, blockValue: 24, dodge: 25, parry: 26, armor: 27, bonusArmor: 28, mp5: 31,
+    mainHandDps: 40, offHandDps: 41, rangedDps: 42};
 
 function simWeightReason(job, row, stale) {
     if (stale) return "Run the simulation again with the current engine.";
@@ -434,6 +436,9 @@ function simUseWeights(card, job, w, stale) {
             const next = {...before, statWeights:{...before.statWeights, [spec]:entry}};
             if (["cat", "bear"].includes(spec)) delete next.gearSpec;
             else next.gearSpec = spec;
+            // Weights just applied decide what Equipment ranks for, unless they are for the build chosen there.
+            const guides = workingAssets.get("guides")?.guides;
+            if (guides?.[next.guide]?.spec !== spec) delete next.guide;
             await anywhere.confirmProfile(key, next, base);
             if (activeWeights(spec)?.scope.job !== job.id) throw new Error("Sync to verify which weights are active.");
             await render();

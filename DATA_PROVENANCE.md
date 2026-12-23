@@ -62,3 +62,8 @@ JPG files, then `python tools/build_anywhere.py` in a private checkout. Do not
 commit or distribute the resulting private sprite or archives. Run both commands
 again without arguments to restore the FCC set. Pillow is only needed to draw or
 pack a sprite. The dashboard contacts no image host.
+
+## Gear catalogue and build weights · 2026-12-23
+
+- `gear-catalog.json` and `GearCatalog.lua`: item facts (stats, level, who can wear it, sources) from `assets/database/db.json` of WoWSims Forever, commit `0c3357a`, MIT. Built by `tools/build_gear_catalog.py`. Items without a level requirement in that data get item level - 5 and are marked as estimated. No icons or other artwork are included.
+- `spec-guides.json` and `SpecGuides.lua`: FCC's own stat-weight runs with `wowsimcli` built from the same commit, on the presets in `simulation/profiles/`. `tools/build_spec_guides.py` states what is measured and what is FCC's choice (Stamina, tank scoring, the two healer estimates).

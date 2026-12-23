@@ -13,6 +13,9 @@ from ..classes import CLASSES, SPECS
 from .race import paired
 
 NUM_STATS = 40  # proto Stat enum size in WoWSims Forever
+# Weapon damage per second is a proto PseudoStat (0 main hand, 1 off hand, 2 ranged). FCC stores it after the
+# Stat enum, so weights, the dashboard and the addon keep one index space.
+WEAPON_DPS = {40: 0, 41: 1, 42: 2}
 
 # (key, label, proto Stat index, bonus added, Pawn token)
 STATS = {
@@ -39,18 +42,32 @@ STATS = {
     "armor": ("Armor", 27, 300, "Armor"),
     "bonusArmor": ("Bonus armor", 28, 300, "BonusArmor"),
     "mp5": ("Mana per 5 s", 31, 10, "Mp5"),
+    "arcaneDamage": ("Arcane damage", 6, 25, "ArcaneSpellDamage"),
+    "fireDamage": ("Fire damage", 7, 25, "FireSpellDamage"),
+    "frostDamage": ("Frost damage", 8, 25, "FrostSpellDamage"),
+    "holyDamage": ("Holy damage", 9, 25, "HolySpellDamage"),
+    "natureDamage": ("Nature damage", 10, 25, "NatureSpellDamage"),
+    "shadowDamage": ("Shadow damage", 11, 25, "ShadowSpellDamage"),
+    "mainHandDps": ("Main hand DPS", 40, 5, "MainHandDps"),
+    "offHandDps": ("Off hand DPS", 41, 5, "OffHandDps"),
+    "rangedDps": ("Ranged weapon DPS", 42, 5, "RangedDps"),
 }
 BY_SPEC = {k: v[6] for k, v in SPECS.items()}
 REFERENCE = {k: v[5] for k, v in SPECS.items()}
 
 
-def bonus_vector(index: int, amount: float) -> list[float]:
+def bonus_vector(index: int, amount: float) -> dict:
+    """The player's bonusStats (proto UnitStats) for one stat or weapon DPS."""
     stats = [0.0] * NUM_STATS
+    if index in WEAPON_DPS:
+        pseudo = [0.0] * len(WEAPON_DPS)
+        pseudo[WEAPON_DPS[index]] = float(amount)
+        return {"stats": stats, "pseudoStats": pseudo}
     stats[index] = float(amount)
-    return stats
+    return {"stats": stats}
 
 
-def stat_weights(engine, context, config, gear, *, iterations=20000, block=5000, base_seed=301, log=None) -> dict:
+def stat_weights(engine, context, config, gear, *, iterations=20000, block=5000, base_seed=301, log=None, keys=None) -> dict:
     """Return {"metric", "base", "rows": [{key,label,perPoint,ci95,weight,weightCi95,pawn}], "pawn"}.
 
     Each row's perPoint is the metric gained per point of the stat; ci95 is the paired 95% half-width.
@@ -58,7 +75,7 @@ def stat_weights(engine, context, config, gear, *, iterations=20000, block=5000,
     """
     metric = context["metric"]
     spec_id = context.get("specId", context["spec"])
-    keys = BY_SPEC[spec_id]
+    keys = keys or BY_SPEC[spec_id]
     blocks = max(1, math.ceil(iterations / block))
 
     def series(extra, label):

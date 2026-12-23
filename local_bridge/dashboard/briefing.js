@@ -190,20 +190,17 @@ function briefingNext(parent,row,runs) {
         else element(c,"p","Rested XP can't be estimated yet. Log in with a leveling character and click Sync in the FCC window.","fine-print");
     }
     // 2. Gear for the selected character: best researched upgrade with their stat weights.
-    const gear=row.equipment??row.lastKnownEquipment, weights=activeWeights();
+    const gear=row.equipment??row.lastKnownEquipment, weights=gearWeights();
     if(weights&&gear) {
         const ups=[...slotUpgrades(gear,weights,row.level,row).values()].sort((a,b)=>b.gain-a.gain);
-        const c=card("Gear · "+row.firstName, ups.length?`${ups.length} slot${ups.length>1?"s":""} can improve`:"No researched upgrade");
+        const c=card("Gear · "+row.firstName, ups.length?`${ups.length} slot${ups.length>1?"s":""} can improve`:"No upgrade within reach");
         if(ups.length) {
             const line=element(c,"p","","brief-next-item");
             itemChip(line,ups[0].id);
             element(line,"strong",pointsText(ups[0].gain),"gain");
+            element(c,"small",[weights.name,sourceText(packItems().get(ups[0].id))].filter(Boolean).join(" · "),"muted");
             linkTo(c,"Open Equipment","equipment").className="source-link";
-        } else element(c,"p","No gain found among scored items for this build.","fine-print");
-    } else if (row.level < 60 && gear) {
-        const c=card("Leveling · "+row.firstName,"Equipment","brief-leveling");
-        element(c,"p","Check stats and sources. Level 60 scores are off.","fine-print");
-        linkTo(c,"Inspect gear","equipment").className="source-link";
+        } else element(c,"p","Nothing better for "+weights.name+" at this level.","fine-print");
     } else {
         const c=card("Gear · "+row.firstName,"Rate your gear");
         element(c,"p",gear?"Apply weights for this character and spec to compare slots.":"Log in with this character so the addon can read its gear.","fine-print");

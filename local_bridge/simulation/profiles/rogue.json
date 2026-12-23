@@ -66,65 +66,65 @@
       "equipment": {
        "items": [
         {
-         "id": 226829,
+         "id": 278488,
          "enchant": 1508
         },
         {
-         "id": 15411,
+         "id": 279498,
          "enchant": 904
         },
         {
-         "id": 15058
+         "id": 280876
         },
         {
-         "id": 272414,
+         "id": 18204,
          "enchant": 7667
         },
         {
-         "id": 15056,
+         "id": 280879,
          "enchant": 1891
         },
         {
-         "id": 226830,
+         "id": 278977,
          "enchant": 7656
         },
         {
-         "id": 21278,
+         "id": 280875,
          "enchant": 8206
         },
         {
-         "id": 272395
+         "id": 278308
         },
         {
-         "id": 226827,
+         "id": 280872,
          "enchant": 1508
         },
         {
-         "id": 226831,
+         "id": 280878,
          "enchant": 8737
         },
         {
-         "id": 19325
+         "id": 280212
         },
         {
-         "id": 272408
-        },
-        {
-         "id": 11815
+         "id": 278945
         },
         {
          "id": 22321
         },
         {
+         "id": 19120
+        },
+        {
+         "id": 278461,
+         "enchant": 1900
+        },
+        {
          "id": 12590,
-         "enchant": 1900
+         "enchant": 2564
         },
         {
-         "id": 18392,
-         "enchant": 1900
-        },
-        {
-         "id": 18323
+         "id": 278260
         }
        ]
       },
@@ -1329,6 +1329,15 @@
                 }
                }
               }
+             },
+             {
+              "not": {
+               "val": {
+                "variableRef": {
+                 "name": "Fight About to End"
+                }
+               }
+              }
              }
             ]
            }
@@ -1501,10 +1510,39 @@
               }
              },
              {
-              "talentIsKnown": {
-               "talentId": {
-                "spellId": 14165
-               }
+              "variableRef": {
+               "name": "Use Slice and Dice"
+              }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "cmp": {
+                  "op": "OpLe",
+                  "lhs": {
+                   "currentComboPoints": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "3"
+                   }
+                  }
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "talentIsKnown": {
+                    "talentId": {
+                     "spellId": 1316709,
+                     "rank": 1
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
               }
              }
             ]
@@ -1746,6 +1784,11 @@
                   "talentId": {
                    "spellId": 1310711
                   }
+                 }
+                },
+                {
+                 "variableRef": {
+                  "name": "Fight About to End"
                  }
                 }
                ]
@@ -2533,6 +2576,14 @@
         }
        ],
        "valueVariables": [
+        {
+         "name": "Use Slice and Dice",
+         "value": {
+          "const": {
+           "val": "false"
+          }
+         }
+        },
         {
          "name": "Use Backstab",
          "value": {

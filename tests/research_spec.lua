@@ -125,7 +125,11 @@ local function click(label)
 end
 
 dofile("addon/FCCResearchPack/ResearchData.lua")
+dofile("addon/FCCResearchPack/GearCatalog.lua")
+assert(loadfile(base .. "SpecGuides.lua"))("ForeverCommandCenter",ns)
+assert(loadfile(base .. "GearRules.lua"))("ForeverCommandCenter",ns)
 local savedPack = FCCResearchPackData
+local search
 for _,width in ipairs({640, 1440}) do
     frames, events, callbacks = {}, {}, {}
     UIParent, Minimap=widget("UIParent"), widget("Minimap")
@@ -141,7 +145,7 @@ for _,width in ipairs({640, 1440}) do
     assert(not ns.parsePersonalPlan("FCCPLAN1:2147483648=t"))
     assert(not ns.parsePersonalPlan("FCCPLAN1:2=t,"))
     events[1][1].scripts.OnEvent(events[1][1], "PLAYER_LOGIN")
-    local open, window, search
+    local open, window
     for _,f in ipairs(frames) do if f.name=="FCCResearchMinimapButton" then open=f end end
     assert(open); open.scripts.OnClick()
     for _,f in ipairs(frames) do
@@ -161,7 +165,7 @@ for _,width in ipairs({640, 1440}) do
     for _,tab in ipairs({"Talents","Professions","Legacy"}) do click(tab); assert(visible(tab)); sameSize(tab) end
     -- The strip under the tabs moves straight from one Gear view to the next, no Back needed.
     click("Gear"); sameSize("Gear")
-    for link,title in pairs({Dungeons="Upgrades by dungeon",Targets="Gear targets",Research="Research findings",Patch="Patch simulations"}) do
+    for link,title in pairs({Upgrades="Next upgrades",Dungeons="Upgrades by dungeon",Targets="Gear targets",Research="Research findings",Patch="Patch simulations"}) do
         click(link); assert(visible(title)); assert(not visible("Back")); sameSize(link)
     end
     click("Worn"); assert(visible("Main hand"), "Worn shows the equipment")
@@ -237,6 +241,7 @@ for _,width in ipairs({640, 1440}) do
     click("Shadowfang Keep")
     assert(visible("Zoned out") and state("Shadowfang Keep")=="Level 20-30 · In range now" and visible("Sync"))
     sameSize("Legacy suggestion")
+    ns.updateSnapshot({name="Synthetic Druid",level=22,classFile="DRUID",equipment={{slot=15,itemID=1}}})
     click("Gear"); click("Dungeons"); click("The Deadmines")
     assert(visible("Smite's Mighty Hammer")); assert(visible("Mr. Smite"))
     click("Smite's Mighty Hammer"); assert(visible("Mr. Smite"))
@@ -254,10 +259,15 @@ for _,width in ipairs({640, 1440}) do
     ns.updateSnapshot({name="Synthetic Mage",level=15,classFile="MAGE",lastKnownProfessions=capped})
     equal(state("Tailoring"),"75/75 · last known"); assert(not visible("Check trainer"))
     ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",gameBuild="1.60.1.71139",talentStatus="ok",talents=rows})
-    click("Gear"); click("Dungeons"); click("Blackrock Depths"); assert(visible("Idol of Ferocity"))
+    click("Gear"); click("Dungeons"); click("Blackrock Depths")
+    -- Researched idols come right after the upgrades, before the other loot.
+    for _=1,4 do if not visible("Idol of Ferocity") then click("Next") end end
+    assert(visible("Idol of Ferocity"))
+    -- The role and phase filters belong to the research lists.
+    click("Gear"); search:SetText("Idol of Ferocity"); search.scripts.OnTextChanged()
     click("Role: all"); assert(visible("Idol of Ferocity"))
-    click("Role: cat"); assert(not visible("Idol of Ferocity"))
-    click("Role: bear")
+    click("Role: cat"); assert(not visible("Blackrock Depths"))
+    click("Role: bear"); search:SetText(""); search.scripts.OnTextChanged()
     click("Gear"); search:SetText("220606"); search.scripts.OnTextChanged(); click("Idol of the Dream")
     click("Target"); equal(FCCPersonalDB.items[220606], "target")
     click("Target"); equal(FCCPersonalDB.items[220606], nil); click("Target")
@@ -345,7 +355,8 @@ local short=assert(ns.parseSimBuild("FCCSIM1;ctx=New plan;c=DRUID;t=-5;r=16934:5
 assert(not ns.parseSimBuild("050021-9-055")); assert(not ns.parseSimBuild("( Pawn: v1: \"x\": Agility=1 )"))
 local weighted=assert(ns.parseSimBuild("FCCSIM1;ctx=Cat raid;m=DPS 900;t=050021-541-055;w=1:1,0:0.887,18:0.791,28:-0.5"))
 equal(weighted.weights[1],1); equal(weighted.weights[18],0.791); equal(weighted.weights[28],-0.5); equal(#weighted.ranks,0)
-assert(not ns.parseSimBuild("FCCSIM1;t=05-5-5;w=99:1"))
+assert(not ns.parseSimBuild("FCCSIM1;t=05-5-5;w=43:1"))
+equal(assert(ns.parseSimBuild("FCCSIM1;t=05-5-5;w=1:1,42:3.1")).weights[42],3.1)
 assert(not ns.parseSimBuild("FCCSIM1;t=05-5-5;w=1:1e9"))
 C_Item={GetItemStats=function(link) if link=="L" then return {ITEM_MOD_AGILITY_SHORT=4,ITEM_MOD_CRIT_RATING_SHORT=10,ITEM_MOD_SPIRIT_SHORT=3} end end,
     GetItemInfo=C_Item and C_Item.GetItemInfo}
@@ -358,14 +369,29 @@ assert(math.abs(ns.itemPoints({link="C"},caster.weights)-(20+5+0.5+1.6))<1e-9)
 equal(ns.enchantName(8481),"Medium Armor Kit"); equal(ns.enchantName(1),"Enchant #1")
 FCCPersonalDB.simWeights={w=weighted.weights}
 ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID",equipment={{slot=15,itemID=220606,link="L",enchantID=247}}})
-ns.showSection("Gear"); assert(not visible("gear points · your stat weights"))
+ns.showSection("Gear"); assert(visible("Level 52 ") and visible("Feral Cat") and visible("gear points"))
 local function owner(id) return (id:gsub(".",function(c) return string.format("%02x",string.byte(c)) end)) end
 local scoped = assert(ns.parseSimBuild("FCCSIM1;c=DRUID;level=60;spec=cat;owner="..owner("name:9:SyntheticDruid")..";t=050021-541-055;w=1:1,18:0.791"))
 FCCPersonalDB.simWeights=scoped.scale
-local function testGear(level, role, first, expected)
+local function pickCloak()
+    for _,f in ipairs(frames) do
+        if rawget(f,"slots") and f.visible and f.slots[15].scripts.OnClick then
+            f.slots[15].scripts.OnClick()
+            return
+        end
+    end
+    error("No equipped cloak")
+end
+-- Personal weights only for the very character, role and level 60 they were simulated for; otherwise the build's own.
+local function testGear(level, role, first, own)
     FCCPersonalDB.ui.role=role
     ns.updateSnapshot({name="Synthetic Druid",firstName=first,surname="Druid",level=level,classFile="DRUID",equipment={{slot=15,itemID=220606,link="L",enchantID=247}}})
-    ns.showSection("Gear"); equal(not not visible("gear points · your stat weights"),expected)
+    ns.showSection("Gear"); assert(visible("gear points"))
+    assert(visible(role=="bear" and "Feral Bear" or "Feral Cat"))
+    pickCloak()
+    equal(not not visible("your own simulated weights"),own)
+    equal(not not visible("built-in "..(role=="bear" and "Feral Bear" or "Feral Cat").." weights"),not own)
+    ns.showSection("Gear")
 end
 testGear(52,"cat","Synthetic",false)
 ns.showSection("Overview"); assert(visible("Rested not reported"))
@@ -381,17 +407,8 @@ local savedStats = C_Item.GetItemStats
 C_Item.GetItemStats=function(link)
     if link=="L" then return {ITEM_MOD_AGILITY_SHORT=4,ITEM_MOD_CRIT_RATING_SHORT=10} end
 end
-local function pickCloak()
-    for _,f in ipairs(frames) do
-        if rawget(f,"slots") and f.visible and f.slots[15].scripts.OnClick then
-            f.slots[15].scripts.OnClick()
-            return
-        end
-    end
-    error("No equipped cloak")
-end
 pickCloak()
-assert(visible("CAT · 14.9 estimated points"))
+assert(visible("Feral Cat · 14.9 estimated points"))
 local oldTooltip, hovered = GameTooltip
 GameTooltip={SetOwner=noop,Show=noop,SetHyperlink=function(_,link) hovered=link end}
 local heading=assert(visible("Idol of the Dream")).parent
@@ -402,24 +419,18 @@ assert(visible("Crit +7.9 · Agility +4.0 · Enchant +3.0"))
 local worn={firstName="Synthetic",surname="Druid",level=60,classFile="DRUID",
     equipment={{slot=15,itemID=220606,link="L"}}}
 ns.updateSnapshot(worn)
-assert(visible("CAT · 11.9 estimated points") and not visible("Enchant +3.0"))
+assert(visible("Feral Cat · 11.9 estimated points") and not visible("Enchant +3.0"))
 worn.lastKnownEquipment={{slot=15,itemID=220606,link="unavailable",enchantID=247}}
 worn.equipment=nil
 ns.updateSnapshot(worn)
 assert(visible("Last known equipment") and visible("only enchant stats available"))
 worn.level=52
 ns.updateSnapshot(worn)
-assert(visible("Last known equipment") and visible("Level 60 weights are off"))
+assert(visible("Last known equipment") and visible("built-in Feral Cat weights"))
 worn.level=60
 worn.equipment={{slot=16,itemID=220606,link="L"}}
 ns.updateSnapshot(worn)
 assert(visible("Main hand") and not visible("estimated points"))
-testGear(52,"cat","Synthetic",false); pickCloak()
-assert(visible("Level 60 weights are off") and not visible("estimated points"))
-testGear(60,"bear","Synthetic",false); pickCloak()
-assert(visible("No matching weights for this role") and not visible("estimated points"))
-testGear(60,"cat","Different",false); pickCloak()
-assert(not visible("estimated points"))
 C_Item.GetItemStats=savedStats
 testGear(60,"cat","Synthetic",true)
 ns.showSection("Overview"); assert(visible("Max level"))
@@ -445,11 +456,51 @@ click("My skills"); assert(not visible("Old Rogue"))
 FCCPersonalDB.simWeights={w=caster.weights,context="Mage Fire raid"}
 local mageTip={lines={},AddLine=function(self,line) self.lines[#self.lines+1]=line end,GetItem=function() return "Staff","C" end,NumLines=function(self) return #self.lines end}
 FCCDB.advisorTooltips=nil; callbacks[1](mageTip,{id=999001})
-equal(mageTip.lines[1],nil)
+-- Weights without an owner are never used: a leveling Mage gets the built-in ones.
+assert(mageTip.lines[1]:find("points · Frost",1,true))
+mageTip.lines={}
 FCCPersonalDB.simWeights={w=caster.weights,context="Mage Fire raid",class="MAGE",level=60,spec="mage",owner=owner("name:9:SyntheticMage")}
 ns.updateSnapshot({name="Synthetic Mage",firstName="Synthetic",surname="Mage",level=60,classFile="MAGE"})
 callbacks[1](mageTip,{id=999001})
 equal(mageTip.lines[1],"FCC · 27.1 points · Mage Fire raid")
+-- Every class gets upgrades for its build from its talents, and can pick another one.
+FCCPersonalDB.simWeights, FCCPersonalDB.simBuild, FCCPersonalDB.items, FCCPersonalDB.ui.role = nil, nil, {}, nil
+local loaded=C_Item.GetItemStats
+C_Item.GetItemStats=nil
+for class, guide in pairs(ns.specGuideDefaults) do
+    FCCPersonalDB.ui.guide=nil
+    ns.updateSnapshot({name="Alt",level=32,classFile=class,faction="Alliance",equipment={{slot=15,itemID=1}}})
+    ns.showSection("Gear"); assert(visible("Level 32 ") and visible(ns.specGuides[guide].label), class)
+    click("Upgrades"); assert(visible("Best for " .. ns.specGuides[guide].label) and visible("no talents spent yet"), class)
+    assert(visible("Main hand · ") and visible("Page 1 of "), class .. " has upgrades")
+    for i, id in ipairs(ns.gear.guides(class)) do
+        click(ns.specGuides[id].label); equal(FCCPersonalDB.ui.guide,id)
+        assert(visible("Best for " .. ns.specGuides[id].label) and visible("your choice"), id)
+    end
+    click("Automatic"); assert(visible("Best for " .. ns.specGuides[guide].label), class)
+    -- Dungeons for this level come first, with this class's loot.
+    click("Dungeons"); assert(visible("Scarlet Monastery") or visible("The Stockade"), class)
+    ns.showSection("Overview"); assert(visible("Best upgrade for "), class)
+end
+local protection=ns.classTrees("WARRIOR")[3].talents[1]
+local tank={name="Alt",firstName="Al",surname="Tank",level=32,classFile="WARRIOR",talents={{spellID=protection[1],rank=2}},equipment={{slot=15,itemID=1}}}
+FCCPersonalDB.ui.guide=nil
+ns.updateSnapshot(tank); ns.showSection("Upgrades"); assert(visible("Best for Protection") and visible("from your talents"))
+-- A build chosen in the app holds until this window has its own choice.
+local identity=ns.characterIdentity
+ns.characterIdentity=function() return {key="name:2:AlTank"} end
+ns.appGuides={["name:2:AlTank"]="warrior-fury"}
+ns.updateSnapshot({name="Alt",level=32,classFile="WARRIOR",talents=tank.talents,equipment=tank.equipment})
+assert(visible("Best for Fury") and visible("your choice"))
+click("Automatic"); assert(visible("Best for Protection"))
+ns.characterIdentity, ns.appGuides = identity, nil
+-- An item of another class opens with its source, and says so.
+search:SetText("Smite's Mighty"); search.scripts.OnTextChanged()
+click("Smite's Mighty Hammer"); assert(visible("Requires level 18") and visible("Dungeon · The Deadmines · Mr. Smite") and visible("Level 17-26"))
+search:SetText(""); search.scripts.OnTextChanged()
+ns.updateSnapshot({name="Alt",level=6,classFile="PRIEST",equipment={{slot=5,itemID=1}}})
+ns.showSection("Upgrades"); assert(visible("Item data starts around level 12"))
+C_Item.GetItemStats=loaded
 ns.updateSnapshot({name="Synthetic Druid",level=52,classFile="DRUID"})
 assert(ns.feralResearch())
 print("FCC Research Lua tests passed")

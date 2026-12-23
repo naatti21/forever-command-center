@@ -10,7 +10,7 @@ from unittest.mock import patch
 from pathlib import Path
 
 from local_bridge.anywhere_db import Database
-from local_bridge.game_plans import GamePlans, addon_folder, character_keys, plans_from_profiles, render, write
+from local_bridge.game_plans import GamePlans, addon_folder, character_keys, guides_from_profiles, plans_from_profiles, render, write
 from local_bridge.saved_variables import parse_saved_variables
 from local_bridge.server import make_server
 from local_bridge.snapshot import SnapshotStore, normalize_snapshot
@@ -50,6 +50,13 @@ class GamePlanTests(unittest.TestCase):
             self.assertRegex(line, entry)
         self.assertNotIn('");', body)
         self.assertIn(r'\034', body)  # the quote in the realm is escaped, not written
+
+    def test_builds_chosen_in_the_app_reach_the_game(self):
+        guides = guides_from_profiles({KEY: {"guide": "warrior-arms"}, json.dumps([None, "Al", "Tank"]): {"guide": "shadow"},
+                                       json.dumps(["R", "No", "Choice"]): {}, json.dumps(["R", "Bad", "One"]): {"guide": '"] os.exit()'}})
+        self.assertEqual(guides, [("name:2:AlTank", "shadow"), ("realm:5:Realmname:4:AnnaBear", "warrior-arms")])
+        self.assertTrue(render([], guides).endswith(
+            'ns.appGuides = {\n    ["name:2:AlTank"] = "shadow",\n    ["realm:5:Realmname:4:AnnaBear"] = "warrior-arms",\n}\n'))
 
     def test_writes_only_when_the_plans_change_and_ships_an_empty_file(self):
         shipped = (ROOT / "addon" / "ForeverCommandCenter" / "AppPlans.lua").read_text(encoding="ascii")

@@ -17,6 +17,7 @@ jobs:
       - run: lua5.1 tests/research_spec.lua
       - run: lua5.1 tests/talent_plan_spec.lua
       - run: lua5.1 tests/inventory_spec.lua
+      - run: lua5.1 tests/gear_rules_spec.lua
   bridge:
     strategy:
       matrix:
@@ -33,3 +34,4 @@ jobs:
       - run: node tests/test_legacy_model.cjs
       - run: node tests/test_alts_model.cjs
       - run: node tests/test_talent_plan.cjs
+      - run: node tests/test_gear_model.cjs

@@ -10,7 +10,7 @@ import sqlite3
 import time
 from uuid import uuid4
 
-from .classes import SPECS
+from .classes import GUIDES, SPECS
 
 MAX_BODY = 262144
 ID = re.compile(r"[a-zA-Z0-9._-]{1,80}\Z")
@@ -90,7 +90,7 @@ def equipment(value):
 
 
 def valid_profile(value):
-    return (shape(value, ("role","items","prices","decisions"), ("materials","savedEquipment","agentAnalysis","equipmentSets","comparison","statWeights","gearSpec","talentPlans"))
+    return (shape(value, ("role","items","prices","decisions"), ("materials","savedEquipment","agentAnalysis","equipmentSets","comparison","statWeights","gearSpec","talentPlans","guide"))
             and value["role"] in ("cat","bear")  # Druid research role; other specs use statWeights keys
             and mapping(value["items"], lambda k,v: item_id(k) and v in ("Unknown","Owned","Equipped","Target","In progress","Skip"))
             and mapping(value["prices"], lambda k,v: integer(v))
@@ -102,6 +102,7 @@ def valid_profile(value):
             and valid_stat_weights(value.get("statWeights",{}))
             and ("gearSpec" not in value or (isinstance(value["gearSpec"], str)
                  and value["gearSpec"] in value.get("statWeights", {})))
+            and ("guide" not in value or (isinstance(value["guide"], str) and value["guide"] in GUIDES))
             and valid_talent_plans(value.get("talentPlans",{}))
             and ("agentAnalysis" not in value or (shape(value["agentAnalysis"], ("analysis",), ("confidence","receivedAt"))
                  and all(text(v, 20000 if k == "analysis" else 80, True) for k,v in value["agentAnalysis"].items()))))
@@ -121,7 +122,7 @@ def valid_talent_plans(value):
 def valid_stat_weights(value):
     """{"<spec id>": {"w": {"<stat index>": weight}, "label": text, "at": unix time}}"""
     def weight(k, v):
-        return (isinstance(k, str) and k.isdigit() and int(k) < 40 and type(v) in (int, float)
+        return (isinstance(k, str) and k.isdigit() and int(k) < 43 and type(v) in (int, float)
                 and math.isfinite(v) and -100 <= v <= 100)
 
     def scale(spec, entry):

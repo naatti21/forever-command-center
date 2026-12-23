@@ -114,8 +114,17 @@ local b=assert(ns.parseSimBuild(${JSON.stringify(weightsPacket)})) assert(b.weig
         }
         await page.evaluate(()=>{location.hash="#equipment";});
         await page.locator(".doll-score").waitFor();
-        assert.match(await page.locator(".doll-score").innerText(),/^\d+ gear points · Cat weights/);
+        assert.match(await page.locator(".doll-score").innerText(),/^\d+ gear points · Feral Cat/);
         assert(await page.locator(".doll-points").count()>=1);
+        // Another build by hand: its built-in weights rank the gear, the choice is stored, Automatic brings Cat back.
+        const build=page.locator(".guide-picker select");
+        await build.selectOption("balance");
+        await page.locator(".doll-score",{hasText:"gear points · Balance"}).waitFor();
+        assert.match(await page.locator(".doll-character").innerText(),/Built-in Balance weights, your choice/);
+        assert(await page.locator(".next-upgrades .lib-card").count()>=6);
+        await page.waitForFunction(async()=>JSON.stringify(await (await fetch("/api/v1/sync")).json()).includes('"guide":"balance"'),null,{timeout:8000});
+        await build.selectOption("");
+        await page.locator(".doll-score",{hasText:"gear points · Feral Cat"}).waitFor();
         assert(await page.evaluate(()=>{
             const weights=activeWeights(), unknown={itemID:18420,slot:16,suffixID:999999};
             return wornScore(unknown,weights)===null && wornScore({itemID:9999999},weights)===null &&
@@ -135,9 +144,10 @@ local b=assert(ns.parseSimBuild(${JSON.stringify(weightsPacket)})) assert(b.weig
             p.role="cat"; row.level=24;
             checks.push(!activeWeights() && !!simWeightReason(job,row,false));
             view.replaceChildren(); equipmentPage();
-            checks.push(!document.querySelector(".doll-score"));
+            // Below 60 the build's built-in weights rank the gear, never the ones simulated at 60.
+            checks.push(gearWeights().personal!==true && document.querySelector("#view").innerText.includes("Built-in Feral Cat weights"));
             view.replaceChildren(); itemLibrary();
-            checks.push(!document.querySelector(".upgrade-chip") && !!document.querySelector('option[value="upgrade-now"]').parentElement.disabled);
+            checks.push(!document.querySelector('option[value="upgrade-now"]').parentElement.disabled && document.querySelector("#view").innerText.includes("points for Feral Cat"));
             row.level=60;
             return checks;
         }),[true,true,true,true,true,true,true]);
@@ -202,7 +212,7 @@ local b=assert(ns.parseSimBuild(${JSON.stringify(packet)})) assert(#b.ranks>10) 
         assert.match(await page.locator("article:has(h3:text-is('Latest result'))").innerText(),/compared with one point of Spell damage/);
         await page.evaluate(()=>{location.hash="#equipment";});
         await page.locator(".doll-score").waitFor();
-        assert.match(await page.locator(".doll-score").innerText(),/gear points · Balance weights/);
+        assert.match(await page.locator(".doll-score").innerText(),/gear points · Balance/);
         assert.deepEqual(await page.evaluate(()=>recommendations()),[],"no Cat research targets while comparing Balance");
         await page.evaluate(()=>{location.hash="#simulation";});
         await page.getByRole("combobox",{name:/^Class/}).waitFor();

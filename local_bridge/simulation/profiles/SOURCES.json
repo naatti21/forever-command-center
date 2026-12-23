@@ -1,5 +1,5 @@
 {
- "wowsims": "d52dd5a",
+ "wowsims": "0c3357a",
  "presets": {
   "balance": "sim/druid/balance TestBalance",
   "hunter": "sim/hunter TestHunter",
@@ -15,16 +15,23 @@
   "rogue": "sim/rogue TestRogue",
   "elemental": "sim/shaman/elemental TestElemental",
   "enhancement": "sim/shaman/enhancement TestEnhancement",
-  "warlock-affliction": "sim/warlock TestAffliction",
   "warlock-wrack": "sim/warlock TestAfflictionWrack",
   "warlock-destruction": "sim/warlock TestDestruction",
   "warlock-demo-fire": "sim/warlock TestDemonologyFireBrand",
   "warlock-demo-shadow": "sim/warlock TestDemonologyShadowBrand",
-  "dps-warrior": "sim/warrior/dps TestDpsWarrior",
   "protection-warrior": "sim/warrior/protection TestProtectionWarrior",
   "holy-paladin": "sim/paladin/holy raidHealingRequest(holy_testing)",
   "priest-holy": "sim/priest/healer raidHealingRequest(holy_testing)",
-  "priest-disc": "sim/priest/healer raidHealingRequest(disc_testing)"
- },
- "healers": "037681a"
+  "priest-disc": "sim/priest/healer raidHealingRequest(disc_testing)",
+  "dps-warrior": "dps-warrior with ui/specs warrior/dps/gear_sets/prebis_fury.gear.json",
+  "hunter-mm": "hunter-turret with ui/specs hunter/dps/builds/mm.siml",
+  "hunter-sv": "hunter-turret with ui/specs hunter/dps/builds/sv.siml",
+  "rogue-assassination": "rogue with ui/specs rogue/dps/gear_sets/muti/muti_preraid.gear.json",
+  "rogue-combat": "rogue with ui/specs rogue/dps/gear_sets/sinister/sinister_preraid.gear.json",
+  "rogue-subtlety": "rogue with ui/specs rogue/dps/gear_sets/hemo/hemo_preraid.gear.json",
+  "warrior-arms": "dps-warrior with ui/specs warrior/dps/gear_sets/prebis_arms.gear.json",
+  "warrior-fury-2h": "dps-warrior with ui/specs warrior/dps/gear_sets/prebis_fury_2h.gear.json",
+  "restoration-shaman": "priest-holy with ui/specs shaman/restoration/rotations/chain_heal.apl.json",
+  "warlock-affliction": "kept from wowsims 037681a; the suite is gone upstream"
+ }
 }
