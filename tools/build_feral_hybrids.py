@@ -2,7 +2,7 @@
 
     python tools/build_feral_hybrids.py path/to/wowsimcli --engine v1.0.134
 
-Writes research/mission-008/feral-hybrids.json. Takes about 3 minutes on 4 cores. The file is research data: neither
+Writes research/mission-008/feral-hybrids.json. Takes about 90 seconds on 4 cores. The file is research data: neither
 the app nor the addon reads it. Simulation only, level 60, FCC's Cat and Bear profiles and rotations. The builds are the
 best found in a broad search on v1.0.134, not proven best: after a talent change the search itself has to be redone.
 
