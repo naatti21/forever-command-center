@@ -108,7 +108,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         if(process.env.LUA) {
             const check=join(scratch,"check-w.lua");
             await writeFile(check,`local f=setmetatable({},{__index=function() return function() end end}) function CreateFrame() return f end
-local ns={} for _,file in ipairs({"TalentTrees","TalentPlan","ResearchUI"}) do assert(loadfile("addon/ForeverCommandCenter/"..file..".lua"))("FCC",ns) end
+local ns={} for _,file in ipairs({"Style","TalentTrees","TalentPlan","ResearchUI"}) do assert(loadfile("addon/ForeverCommandCenter/"..file..".lua"))("FCC",ns) end
 local b=assert(ns.parseSimBuild(${JSON.stringify(weightsPacket)})) assert(b.weights[18]==1.6) print("lua ok")`);
             assert.match(require("node:child_process").execFileSync(process.env.LUA,[check],{encoding:"utf8"}),/lua ok/);
         }
@@ -167,7 +167,7 @@ local b=assert(ns.parseSimBuild(${JSON.stringify(weightsPacket)})) assert(b.weig
         if(process.env.LUA) {
             const check=join(scratch,"check.lua");
             await writeFile(check,`local f=setmetatable({},{__index=function() return function() end end}) function CreateFrame() return f end
-local ns={} for _,file in ipairs({"TalentTrees","TalentPlan","ResearchUI"}) do assert(loadfile("addon/ForeverCommandCenter/"..file..".lua"))("FCC",ns) end
+local ns={} for _,file in ipairs({"Style","TalentTrees","TalentPlan","ResearchUI"}) do assert(loadfile("addon/ForeverCommandCenter/"..file..".lua"))("FCC",ns) end
 local b=assert(ns.parseSimBuild(${JSON.stringify(packet)})) assert(#b.ranks>10) print("lua ok")`);
             const out=require("node:child_process").execFileSync(process.env.LUA,[check],{encoding:"utf8"});
             assert.match(out,/lua ok/);
@@ -213,7 +213,7 @@ local b=assert(ns.parseSimBuild(${JSON.stringify(packet)})) assert(#b.ranks>10) 
         await page.evaluate(()=>{location.hash="#equipment";});
         await page.locator(".doll-score").waitFor();
         assert.match(await page.locator(".doll-score").innerText(),/gear points · Balance/);
-        assert.deepEqual(await page.evaluate(()=>recommendations()),[],"no Cat research targets while comparing Balance");
+        assert(await page.evaluate(()=>recommendations().filter(r=>r.role).every(r=>r.role==="balance")),"no Cat research targets while comparing Balance");
         await page.evaluate(()=>{location.hash="#simulation";});
         await page.getByRole("combobox",{name:/^Class/}).waitFor();
         await page.getByLabel("Goal").selectOption("single");

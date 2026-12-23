@@ -161,6 +161,15 @@ async function talentPage(target) {
         else if (v) { const parsed = talentPlan.decode(trees, v); if (parsed) setPlan(parsed, loader.selectedOptions[0].textContent); }
         loader.value = "";
     };
+    const researched = Object.entries(workingAssets.get("guides")?.guides ?? {}).filter(([, g]) => g.class === cls && g.talents && talentPlan.decode(trees, g.talents))
+        .sort((a, b) => a[1].tree - b[1].tree);
+    for (const [, g] of researched) element(loader, "option", g.label + " research build").value = g.talents;
+    // "Use as my talent plan" on the Research page lands here.
+    if (ui.talentLoad?.cls === cls) {
+        const ranks = talentPlan.decode(trees, ui.talentLoad.talents);
+        if (ranks) { plan = ranks; label = ui.talentLoad.label; persist(); }
+        delete ui.talentLoad; persistUI();
+    }
     talentSimBuilds(cls).then(list => { for (const [name, talents] of list) element(loader, "option", name).value = talents; });
     input.onchange = () => {
         const parsed = talentPlan.decode(trees, input.value);
@@ -408,8 +417,17 @@ async function talentPage(target) {
             pollNow();
         }
     }, 1000);
+    for (const [id, g] of researched) {
+        const box = element(view, "details"), want = talentPlan.decode(trees, g.talents);
+        element(box, "summary", `Research: ${g.label}, level by level`);
+        for (const s of talentPlan.groups(trees, talentPlan.order(trees, want))) element(box, "p", `Level ${s.firstPoint + 9}${s.lastPoint > s.firstPoint ? "–" + (s.lastPoint + 9) : ""} · ${s.name} ${s.to}/${s.max}`);
+        element(box, "p", "The level 60 build in the order FCC would pick it. Leveling speed was not measured.", "fine-print");
+        const use = element(box, "button", "Use as my plan", "secondary"); use.type = "button";
+        use.onclick = () => { setPlan(want.map(t => t.slice()), g.label + " research build"); view.scrollIntoView?.({block: "start"}); };
+        if (workingAssets.get("builds")?.builds?.[id]) linkTo(box, "Research for this build", "research").onclick = () => { ui.researchBuild = id; ui.researchFor = row ? identity(row) : ""; persistUI(); };
+    }
     if (cls === "DRUID" && paths?.paths) {
-        for (const [key, title] of [["mixed", "Research: Feral hybrid leveling"], ["cat-endgame", "Research: Cat endgame"], ["bear-endgame", "Research: Bear endgame"]]) {
+        for (const [key, title] of [["mixed", "Research: Feral hybrid leveling"]]) {
             const box = element(view, "details"); element(box, "summary", title);
             for (const t of paths.paths[key] ?? []) element(box, "p", `Level ${t.character_level} · ${t.name} · rank ${t.rank}`);
         }

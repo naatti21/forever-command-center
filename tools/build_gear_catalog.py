@@ -18,6 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SIDES = {"Stormpike ": 1, "Insignia of the Alliance": 1, "Sentinel's Medallion": 1, "Frostwolf ": 2, "Insignia of the Horde": 2}
 OUT = ROOT / "local_bridge" / "dashboard" / "gear-catalog.json"
 LUA = ROOT / "addon" / "FCCResearchPack" / "GearCatalog.lua"
 FIELDS = ("id", "name", "icon", "type", "armor", "weapon", "hand", "ranged", "quality", "level", "estimated", "ilvl",
@@ -87,6 +88,8 @@ def build(db: dict, commit: str) -> dict:
         # An item only one faction's quests or vendors give is that faction's item.
         sides = {next(iter(s.values())).get("faction", 0) for s in item["sources"]}
         faction = item.get("factionRestriction") or (sides.pop() if len(sides) == 1 else 0)
+        # Battleground rewards whose faction the database leaves out.
+        faction = faction or next((side for name, side in SIDES.items() if item["name"].startswith(name)), 0)
         if level > 60:
             dropped["above level 60"] += 1
             continue
@@ -98,11 +101,18 @@ def build(db: dict, commit: str) -> dict:
         rows.append([item["id"], item["name"], item.get("icon", ""), item["type"], item.get("armorType", 0), item.get("weaponType", 0),
                      item.get("handType", 0), item.get("rangedWeaponType", 0), item["quality"], level, int(estimated),
                      ilvl, dps, item.get("classAllowlist", []), faction,
-                     1 if item.get("unique") or item.get("limitCategory") else 0, budget, item["phase"], stats,
+                     limit(item), budget, item["phase"], stats,
                      [[KINDS[k], text(p), text(d)] for k, p, d in found]])
     print(f"{len(rows)} items, dropped {dict(dropped)}")
     return {"source": "wowsims/forever assets/database/db.json", "commit": commit, "fields": list(FIELDS),
             "kinds": {str(v): k for k, v in KINDS.items()}, "strings": strings, "rows": rows}
+
+
+def limit(item: dict) -> int:
+    """How many can be worn: 0 any, 1 one of this item, else limit category * 10 + how many of that category."""
+    if item.get("limitCategory"):
+        return item["limitCategory"] * 10 + item.get("limitQuantity", 1)
+    return 1 if item.get("unique") else 0
 
 
 def lua_string(value: str) -> str:

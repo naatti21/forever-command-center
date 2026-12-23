@@ -11,7 +11,7 @@ Gear, Talents, Legacy and Professions have a row of buttons under the tabs for t
 | /fcc legacy | Native Legacy observations and in-range criteria |
 | /fcc gear and /fcc dungeons | Gear and dungeon targets |
 | /fcc talents and /fcc crafting | Observed talents, hybrid path and material targets |
-| /fcc research and /fcc patch | Current research and Mission 007 candidate |
+| /fcc research and /fcc patch | Simulated gear, slots and talents for your class's builds; Feral patch notes (Druid) |
 | /fcc tooltip detail | Toggle compact or full addon detail |
 
 Game observations are collected automatically and written by WoW on `/reload` or logout. To send them to the desktop and phone apps now, click Sync in the window's title bar or type `/fcc sync` (the UI reloads). Auto-sync does the same when you are AFK in a rest area and the apps' data is 30+ minutes old; `/fcc autosync off` turns it off. Advisor and personal wishlist imports remain optional. FCC leaves talent allocation, quest actions, purchases and trainer interactions to the player. Dungeon level bands are advice; verify actual entry requirements separately.
@@ -23,3 +23,7 @@ Select a worn item to see its largest weighted contributions. Enchant points are
 Points follow your build. FCC reads it from your talents; the buttons at the top of Gear > Upgrades pick another one, and Automatic goes back. Without your own simulated weights FCC uses built-in ones for the build. They were measured at level 60, so treat them as a rough guide while leveling. Your own weights are used only by the level 60 character they were simulated for.
 
 Upgrades lists the best item per slot that you can wear now and go and get. World drops without a place are left out, and raid and PvP rewards wait for level 60. Item data starts around level 12.
+
+## Research
+
+Gear > Research shows FCC's level 60 simulations for every build of your class, starting with the one you play. Best gear lists a full set from dungeons and quests, from everything but raids, or with raids. By slot ranks the alternatives in one slot; "equal" means the difference is inside the error margin. Talents shows what each talent is worth, and Use as my talent plan makes the build your plan: the next pick then glows in the talent window. Compare builds puts builds with the same job side by side. Restoration Druid and Discipline Priest are estimates, because the simulator cannot heal with them.

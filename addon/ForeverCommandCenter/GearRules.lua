@@ -136,7 +136,7 @@ function gear.parse(row, strings)
     if not id then return end
     local item = {id=tonumber(id), name=name, type=tonumber(kind), armor=tonumber(armor), weapon=tonumber(weapon), hand=tonumber(hand),
         ranged=tonumber(ranged), quality=tonumber(quality), reqLvl=tonumber(level), estimated=estimated == "1", dps=tonumber(dps), classes=classes,
-        faction=tonumber(faction), unique=unique == "1", suffix=suffix == "1", stats={}, routes={}, catalogue=true}
+        faction=tonumber(faction), unique=tonumber(unique), suffix=suffix == "1", stats={}, routes={}, catalogue=true}
     item.slot = SLOT_NAMES[item.type]
     for key, value in stats:gmatch("(%d+):(%-?[%d%.]+)") do item.stats[tonumber(key)] = tonumber(value) end
     for source, place, detail in sources:gmatch("(%d+):(%d+):(%d+)") do
@@ -210,13 +210,30 @@ function gear.withinReach(item, level)
     return false
 end
 
+-- Can the item not join what stays on? unique: 0 any number, 1 one of this item, else category * 10 + how many of that
+-- category (the four Everlook trinkets count as one, for example).
+local function limitReached(item, worn, slot)
+    local limit = item.unique or 0
+    if limit == 0 then return false end
+    local same = 0
+    for at, e in pairs(worn) do
+        if at ~= slot and not (at == 17 and slot == 16 and item.hand == TWO_HAND) then
+            if e.itemID == item.id then return true end
+            if limit > 1 then
+                if e.limit == nil then e.limit = (gear.find(e.itemID) or {}).unique or 0 end
+                if e.limit == limit then same = same + 1 end
+            end
+        end
+    end
+    return limit > 1 and same >= limit % 10
+end
 -- Points the item adds in each slot it can go in: calls visit(slot, gain).
 -- worn = {[slot]={itemID=, points=, twoHand=}}, points nil when the worn item cannot be scored.
 function gear.gains(item, worn, w, guide, who, visit)
     for _, slot in ipairs(gear.slotsFor(item, who)) do
         local now = worn[slot]
         local twoHander = slot == 17 and worn[16] and worn[16].twoHand
-        if not (now and now.itemID == item.id) and not twoHander and gear.suitsBuild(item, slot, guide) and (not now or now.points) then
+        if not (now and now.itemID == item.id) and not twoHander and not limitReached(item, worn, slot) and gear.suitsBuild(item, slot, guide) and (not now or now.points) then
             local gain = gear.score(item, slot, w) - (now and now.points or 0)
             -- A two-hander also replaces the off hand.
             local off = slot == 16 and item.hand == TWO_HAND and worn[17]
@@ -224,18 +241,13 @@ function gear.gains(item, worn, w, guide, who, visit)
         end
     end
 end
-local function wearsCopy(item, worn)
-    if not item.unique then return false end
-    for _, e in pairs(worn) do if e.itemID == item.id then return true end end
-    return false
-end
 -- The `count` best items per slot that this character can wear now and can go and get:
 -- {[slot]={{item=, gain=}, ...}}, best first.
 function gear.upgrades(worn, w, guide, who, skip, count)
     local best = {}
     for _, item in ipairs((gear.items(who))) do
         if item.reqLvl <= who.level and not (skip and skip[item.id] == "ignored") and gear.canWear(item, who)
-            and not wearsCopy(item, worn) and gear.withinReach(item, who.level) then
+            and gear.withinReach(item, who.level) then
             gear.gains(item, worn, w, guide, who, function(slot, gain)
                 if gain <= 0.05 then return end
                 local list = best[slot] or {}
@@ -250,7 +262,6 @@ function gear.upgrades(worn, w, guide, who, skip, count)
 end
 -- What an item would add in its best slot, wearable now or later. nil when it adds nothing.
 function gear.bestGain(item, worn, w, guide, who)
-    if wearsCopy(item, worn) then return end
     local best
     gear.gains(item, worn, w, guide, {class=who.class, level=60, faction=who.faction}, function(_, gain)
         if gain > 0.05 and (not best or gain > best) then best = gain end

@@ -6,3 +6,4 @@
 ResearchData.lua
 Mission007Candidate.lua
 GearCatalog.lua
+BuildResearch.lua

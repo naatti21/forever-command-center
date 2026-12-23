@@ -99,7 +99,7 @@ lua5.1 tests/addon_spec.lua && lua5.1 tests/legacy_tracker_spec.lua && lua5.1 te
 node tests/test_gear_model.cjs && lua5.1 tests/gear_rules_spec.lua
 ```
 
-These are the same checks as `.github/workflows/quality.yml` (Ubuntu and Windows). Browser tests (`tests/*_browser.cjs`, Playwright) cover UI; `tests/briefing_browser.cjs` checks the 390 px phone layout. `tests/connected_browser.cjs` is known to fail and is not in CI.
+These are the same checks as `.github/workflows/quality.yml` (Ubuntu and Windows). Browser tests (`tests/*_browser.cjs`, Playwright) cover UI; `tests/briefing_browser.cjs` checks the 390 px phone layout. `tests/connected_browser.cjs` needs `LUA=lua5.1` and is not in CI.
 
 ## UI rule: every surface
 

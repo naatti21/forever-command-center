@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.25.0 Research for every class
+
+- Research now covers all 9 classes and 28 builds on the desktop, the phone and in the game, not only Feral. For each build FCC simulated the best gear from three sources (dungeons and quests, everything but raids, with raids), ranked the alternatives in every slot, measured what each talent is worth and compared the class's builds with each other.
+- Research opens on the build you play; pick any other class and build at the top. A character below 60 also gets links to what helps now.
+- Every class has a researched level 60 talent build. "Use as my talent plan" on Research takes it into use, also in the game under Talents > Build, and the next pick then glows in the talent window.
+- Item pages show which builds tested the item and how it did. The Item Library can list only items simulated for your build.
+- Gear suggestions no longer pair items the game does not let you wear together (two rings of the Watchers, two Everlook trinkets), and Frostwolf and Stormpike rewards show only for their own faction.
+- Suggestions in Agent Exchange, the talent search and the evidence filters work for every class. Cat and Bear choices, Feral exports and Feral patch notes no longer show up for other classes.
+- Restoration Druid and Discipline Priest are still estimates without simulated numbers: the simulator cannot heal with them. All results are for level 60.
+- The earlier Feral studies are kept at the end of the Cat and Bear pages.
+- This update adds files to the addon, so it installs the next time WoW is closed.
+
 ## 0.24.0 Gear help for every class and build
 
 - FCC now ranks gear for all 9 classes and 28 builds, at every level. It reads your build from your talents; pick another one on Equipment or in the new in-game Upgrades view. A choice made in the app also reaches the game.

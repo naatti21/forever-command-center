@@ -122,6 +122,15 @@
         return total;
     }
 
+    // Can the item not join these? unique: 0 any number, 1 one of this item, else category * 10 + how many of that category
+    // (the four Everlook trinkets count as one, for example). others = raw items in the slots that stay.
+    const limitOf = raw => raw?.limitCategory ? raw.limitCategory * 10 + (raw.limitQuantity ?? 1) : Number(raw?.unique ?? 0);
+    function limitReached(raw, others) {
+        const limit = limitOf(raw);
+        if (!limit) return false;
+        return others.some(o => o?.id === raw.id) || limit > 1 && others.filter(o => limitOf(o) === limit).length >= limit % 10;
+    }
+
     // ---- Catalogue -----------------------------------------------------------
     // Rows of gear-catalog.json as the pages' item records: {raw, card}.
     const SLOT_NAMES = {1:"Head",2:"Neck",3:"Shoulder",4:"Back",5:"Chest",6:"Wrist",7:"Hands",8:"Waist",9:"Legs",10:"Feet",11:"Finger",12:"Trinket",13:"Weapon",14:"Ranged"};
@@ -144,15 +153,15 @@
             const raw = {id: get("id"), name: get("name"), icon: get("icon"), type: get("type"), armorType: get("armor"),
                 weaponType: get("weapon"), handType: get("hand"), rangedWeaponType: get("ranged"), quality: get("quality"),
                 reqLvl: level, estimatedLevel: Boolean(get("estimated")), classAllowlist: get("classes"), faction: get("faction"),
-                unique: Boolean(get("unique")), phase: get("phase"), dps: get("dps"), randomSuffix: get("budget") > 0,
+                unique: get("unique"), phase: get("phase"), dps: get("dps"), randomSuffix: get("budget") > 0,
                 scalingOptions: {"0": {stats: get("stats"), randPropPoints: get("budget"), ilvl: get("ilvl")}}};
             out.set(raw.id, {raw, card: {id: raw.id, name: raw.name, icon: raw.icon, quality: raw.quality, reqLvl: level,
-                estimatedLevel: raw.estimatedLevel, slot: SLOT_NAMES[raw.type], unique: raw.unique, routes, uses: {}, ranking: [],
+                estimatedLevel: raw.estimatedLevel, slot: SLOT_NAMES[raw.type], unique: raw.unique > 0, routes, uses: {}, ranking: [],
                 alternatives: [], catalog: true, phase: raw.phase, horizon: raidOnly ? "raid" : level >= 55 ? "pre-raid" : "leveling",
                 source: "https://www.wowhead.com/forever/item=" + raw.id}});
         }
         return out;
     }
     return {CLASS_IDS, WEAPON_DPS, WEAPONS, RANGED, MAIN_HAND, maxArmorType, sameFaction, canWear, slotsFor, suitsBuild, treePoints, guideFor,
-        statsOf, score, unpack};
+        statsOf, score, limitReached, unpack};
 });

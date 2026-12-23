@@ -1,8 +1,8 @@
 "use strict";
-const version="fcc-anywhere-0.24.0-ce80cd0035cc145f";
-const paths=["/","/connected","/connected.js","/drive.js","/connected.css","/simulation.js","/talent-plan.js","/talent-page.js","/talent-trees.json","/gear-model.js","/gear-catalog.json","/spec-guides.json","/unified.js","/anywhere.js","/briefing-model.js","/legacy-model.js","/alts-model.js","/briefing.js",
+const version="fcc-anywhere-0.25.0-21dc2c914fe5bb24";
+const paths=["/","/connected","/connected.js","/drive.js","/connected.css","/simulation.js","/talent-plan.js","/talent-page.js","/talent-trees.json","/gear-model.js","/gear-catalog.json","/spec-guides.json","/research-page.js","/unified.js","/anywhere.js","/briefing-model.js","/legacy-model.js","/alts-model.js","/briefing.js",
     "/legacy-planner","/legacy-planner.css","/legacy-planner.js","/flb-export.js","/manifest.webmanifest","/fcc-192.png","/fcc-512.png","/research/manifest.json","/research/research-pack.json",
-    "/research/mission-007/candidate.json","/research/legacy-dungeons.json","/research/legacy-tree.json","/item-icons.jpg","/item-icons.json","/legacy-icons.jpg","/legacy-icons.json","/gear-names.json"];
+    "/research/mission-007/candidate.json","/research/builds.json","/research/legacy-dungeons.json","/research/legacy-tree.json","/item-icons.jpg","/item-icons.json","/legacy-icons.jpg","/legacy-icons.json","/gear-names.json"];
 let allowed=new Set(paths);
 self.addEventListener("install",event=>event.waitUntil((async()=>{
     const cache=await caches.open(version);
