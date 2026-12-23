@@ -8,6 +8,9 @@ checkout, runs each suite once with the hook (which writes the suite's default R
 as JSON and exits before any test runs), restores the checkout and writes
 local_bridge/simulation/profiles/<preset>.json. Cat and Bear keep FCC's research profiles.
 
+DERIVED presets reuse one of those exported requests (race, buffs, encounter) with another WoWSims
+preset's talents, gear and rotation from ui/specs, for builds upstream ships without a test suite.
+
 Healer suites build their raid-healing request in the package's own raidHealingRequest helper
 (nine raid members to heal), so for them a temporary test in that package writes the request.
 
@@ -31,6 +34,8 @@ from local_bridge.classes import PRESETS  # noqa: E402
 PROFILES = ROOT / "local_bridge" / "simulation" / "profiles"
 SOURCES = PROFILES / "SOURCES.json"
 FCC_OWN = {"cat", "bear"}
+# Upstream dropped the SM/Ruin suite; the committed profile still runs on the current engine.
+FROZEN = {"warlock-affliction"}
 
 # preset -> (Go package under sim/, test function, export file the hook writes)
 SUITES = {
@@ -48,7 +53,6 @@ SUITES = {
     "rogue": ("rogue", "TestRogue", "Rogue__Rogue__muti__default.json"),
     "elemental": ("shaman/elemental", "TestElemental", "Shaman__Standard__default__default.json"),
     "enhancement": ("shaman/enhancement", "TestEnhancement", "Shaman__Windfury__default__default.json"),
-    "warlock-affliction": ("warlock", "TestAffliction", "Warlock__Affliction__sm_ruin__sm_ruin.json"),
     "warlock-wrack": ("warlock", "TestAfflictionWrack", "Warlock__Wrack__aff_wrack__aff_wrack.json"),
     "warlock-destruction": ("warlock", "TestDestruction", "Warlock__Destruction__destro__destro.json"),
     "warlock-demo-fire": ("warlock", "TestDemonologyFireBrand", "Warlock__Fire_Brand__demo_fire_brand__demo_fire_brand.json"),
@@ -63,6 +67,34 @@ HEALER_SUITES = {
     "holy-paladin": ("paladin/holy", "holy_testing", "StandardTalents"),
     "priest-holy": ("priest/healer", "holy_testing", "HolyTalents"),
     "priest-disc": ("priest/healer", "disc_testing", "DiscTalents"),
+}
+
+# preset -> (exported preset to start from, what replaces its player's settings). Paths are under ui/specs.
+# "siml" is a whole upstream build (talents, gear, rotation, consumables); "vars" sets rotation variables.
+DERIVED = {
+    # The suite's own P1 set is unenchanted and behind the pre-raid set every other build here uses.
+    "dps-warrior": ("dps-warrior", {"gear": "warrior/dps/gear_sets/prebis_fury.gear.json"}),
+    "hunter-mm": ("hunter-turret", {"siml": "hunter/dps/builds/mm.siml"}),
+    "hunter-sv": ("hunter-turret", {"siml": "hunter/dps/builds/sv.siml"}),
+    "rogue-assassination": ("rogue", {"talents": "00530311231251031-32030302020103-001",
+                                      "gear": "rogue/dps/gear_sets/muti/muti_preraid.gear.json",
+                                      "vars": {"Use Slice and Dice": "true"}}),
+    "rogue-combat": ("rogue", {"talents": "00530320201-3200132202012321551",
+                               "gear": "rogue/dps/gear_sets/sinister/sinister_preraid.gear.json",
+                               "vars": {"Use Slice and Dice": "true"}}),
+    "rogue-subtlety": ("rogue", {"talents": "005320012-320002-025210231321101151",
+                                 "gear": "rogue/dps/gear_sets/hemo/hemo_preraid.gear.json",
+                                 "vars": {"Use Slice and Dice": "false"}}),
+    "warrior-arms": ("dps-warrior", {"talents": "30303213132215201-05050005012-1",
+                                     "gear": "warrior/dps/gear_sets/prebis_arms.gear.json",
+                                     "apl": "warrior/dps/apls/arms.apl.json"}),
+    "warrior-fury-2h": ("dps-warrior", {"talents": "30303213032-050500350122110231",
+                                        "gear": "warrior/dps/gear_sets/prebis_fury_2h.gear.json",
+                                        "apl": "warrior/dps/apls/fury_2h.apl.json"}),
+    # Upstream has the rotation and talents but no gear set: FCC's own pre-raid pick stands in, in the raid-healing
+    # setup of the Holy Priest.
+    "restoration-shaman": ("priest-holy", {"talents": "--5533523315513151", "apl": "shaman/restoration/rotations/chain_heal.apl.json",
+                                           "player": "restoration-shaman-player.json"}),
 }
 
 HEALER_HOOK = '''package {name}
@@ -182,6 +214,38 @@ def export_healers(wowsims: Path, out: Path) -> None:
             hook.unlink(missing_ok=True)
 
 
+def derive(preset: str, request: dict, wowsims: Path, cli: str | None) -> dict:
+    """The base request with another upstream preset's player settings."""
+    change, specs = DERIVED[preset][1], wowsims / "ui" / "specs"
+    request = json.loads(json.dumps(request))
+    player = request["raid"]["parties"][0]["players"][0]
+
+    def read(name):
+        return json.loads((specs / name).read_text(encoding="utf-8"))
+    if "player" in change:
+        own = json.loads((Path(__file__).resolve().parent / "sim_presets" / change["player"]).read_text(encoding="utf-8"))
+        keep = {k: player[k] for k in ("buffs", "reactionTimeMs", "reactionTimeMaxMs", "distanceFromTarget", "healingModel") if k in player}
+        player.clear()
+        player.update({**own, **keep})
+    if "siml" in change:
+        if not cli:
+            raise SystemExit(f"{preset}: pass --wowsimcli, it reads {change['siml']}")
+        parsed = json.loads(subprocess.run([cli, "siml", "parse", "-json", str(specs / change["siml"])], check=True,
+                                           capture_output=True, text=True, encoding="utf-8").stdout)["player"]
+        parsed.pop("class", None)
+        player.update(parsed)
+    if "talents" in change:
+        player["talentsString"] = change["talents"]
+    if "gear" in change:
+        player["equipment"] = read(change["gear"])
+    if "apl" in change:
+        player["rotation"] = read(change["apl"])
+    variables = {v["name"]: v for v in player["rotation"].get("valueVariables", [])}
+    for name, value in change.get("vars", {}).items():
+        variables[name]["value"] = {"const": {"val": value}}  # KeyError: the rotation changed upstream
+    return request
+
+
 def profile(raw: dict) -> dict:
     request = {"encounter": raw["encounter"], "raid": raw["raid"], "simOptions": raw.get("simOptions", {})}
     request["simOptions"] = {"iterations": 1000, "randomSeed": "101"}
@@ -207,7 +271,7 @@ def main() -> int:
     parser.add_argument("--wowsimcli", help="sim each profile once with this wowsimcli")
     parser.add_argument("--check", action="store_true", help="fail if a committed profile differs")
     args = parser.parse_args()
-    missing = set(PRESETS) - FCC_OWN - set(SUITES) - set(HEALER_SUITES)
+    missing = set(PRESETS) - FCC_OWN - set(SUITES) - set(HEALER_SUITES) - set(DERIVED) - FROZEN
     if missing:
         raise SystemExit(f"No WoWSims suite mapped for: {', '.join(sorted(missing))}")
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=args.wowsims, capture_output=True,
@@ -217,20 +281,31 @@ def main() -> int:
         changed, sources = [], {"wowsims": commit, "presets": {}}
         suites = {**{k: (p, t, n) for k, (p, t, n) in SUITES.items()},
                   **{k: (p, f"raidHealingRequest({b})", f"healer__{k}.json") for k, (p, b, _) in HEALER_SUITES.items()}}
-        for preset, (package, test, name) in suites.items():
-            path = Path(tmp) / name
-            if not path.exists():
-                raise SystemExit(f"{preset}: {package} {test} wrote no {name}")
-            request = profile(json.loads(path.read_text(encoding="utf-8")))
-            sources["presets"][preset] = f"sim/{package} {test}"
+        exported = {}
+
+        def save(preset, request, source):
+            sources["presets"][preset] = source
             if args.wowsimcli:
-                print(f"{preset:22} {sim_once(args.wowsimcli, request):8.1f} DPS/HPS")
+                print(f"{preset:22} {sim_once(args.wowsimcli, request):8.1f} DPS/HPS", flush=True)
             text = json.dumps(request, indent=1, ensure_ascii=False) + "\n"
             target = PROFILES / f"{preset}.json"
             if not target.exists() or target.read_text(encoding="utf-8") != text:
                 changed.append(preset)
                 if not args.check:
                     target.write_text(text, encoding="utf-8")
+        for preset, (package, test, name) in suites.items():
+            path = Path(tmp) / name
+            if not path.exists():
+                raise SystemExit(f"{preset}: {package} {test} wrote no {name}")
+            request = profile(json.loads(path.read_text(encoding="utf-8")))
+            exported[preset] = request
+            if preset not in DERIVED:
+                save(preset, request, f"sim/{package} {test}")
+        for preset, (base, change) in DERIVED.items():
+            save(preset, derive(preset, exported[base], args.wowsims.resolve(), args.wowsimcli),
+                 f"{base} with ui/specs " + (change.get("siml") or change.get("gear") or change["apl"]))
+        for preset in sorted(FROZEN):
+            sources["presets"][preset] = "kept from wowsims 037681a; the suite is gone upstream"
     if args.check:
         if changed:
             print("Profiles differ from WoWSims " + commit + ": " + ", ".join(changed))

@@ -66,57 +66,57 @@
       "equipment": {
        "items": [
         {
-         "id": 252605,
+         "id": 280957,
          "enchant": 2543
         },
         {
-         "id": 22403,
+         "id": 279498,
          "enchant": 856
         },
         {
-         "id": 227019
+         "id": 280956
         },
         {
-         "id": 272411,
+         "id": 278539,
          "enchant": 7667
         },
         {
-         "id": 227024,
+         "id": 280955,
          "enchant": 1891
         },
         {
-         "id": 227017,
+         "id": 278499,
          "enchant": 7665
         },
         {
-         "id": 227006,
+         "id": 278941,
          "enchant": 2563
         },
         {
-         "id": 227018
+         "id": 278308
         },
         {
-         "id": 252486,
+         "id": 280954,
          "enchant": 2543
         },
         {
-         "id": 227023,
+         "id": 280953,
          "enchant": 8737
         },
         {
-         "id": 272406
+         "id": 278921
         },
         {
-         "id": 19325
+         "id": 278311
         },
         {
          "id": 22321
         },
         {
-         "id": 13965
+         "id": 278304
         },
         {
-         "id": 19323,
+         "id": 278217,
          "enchant": 7662
         },
         {},
@@ -203,7 +203,6 @@
         250329,
         6373
        ],
-       "swapMhImbueId": 3829,
        "resourcePotId": 13444
       },
       "buffs": {
@@ -359,16 +358,64 @@
         {
          "action": {
           "condition": {
-           "cmp": {
-            "op": "OpLt",
-            "lhs": {
-             "currentManaPercent": {}
-            },
-            "rhs": {
-             "const": {
-              "val": "70%"
+           "and": {
+            "vals": [
+             {
+              "selectedConjured": {
+               "conjuredId": {
+                "itemId": 20520
+               }
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpLt",
+               "lhs": {
+                "currentManaPercent": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "70%"
+                }
+               }
+              }
              }
-            }
+            ]
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "itemId": 20520
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "and": {
+            "vals": [
+             {
+              "selectedConjured": {
+               "conjuredId": {
+                "itemId": 12662
+               }
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpLt",
+               "lhs": {
+                "currentManaPercent": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "70%"
+                }
+               }
+              }
+             }
+            ]
            }
           },
           "castSpell": {

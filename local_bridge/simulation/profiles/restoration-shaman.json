@@ -1,0 +1,306 @@
+{
+ "encounter": {
+  "apiVersion": 2,
+  "duration": 180,
+  "durationVariation": 5,
+  "executeProportion20": 0.2,
+  "executeProportion35": 0.35,
+  "targets": [
+   {
+    "id": 31146,
+    "name": "Raid Target",
+    "level": 63,
+    "mobType": "MobTypeMechanical",
+    "stats": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     320,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     54,
+     0,
+     0,
+     3731,
+     0,
+     1299000,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "minBaseDamage": 2601,
+    "damageSpread": 0.5,
+    "swingSpeed": 2,
+    "parryHaste": true,
+    "canCrush": true
+   }
+  ]
+ },
+ "raid": {
+  "parties": [
+   {
+    "players": [
+     {
+      "race": "RaceDwarf",
+      "class": "ClassShaman",
+      "equipment": {
+       "items": [
+        {
+         "id": 252561
+        },
+        {
+         "id": 18723
+        },
+        {
+         "id": 22234
+        },
+        {
+         "id": 18510
+        },
+        {
+         "id": 10020
+        },
+        {
+         "id": 13969
+        },
+        {
+         "id": 18409
+        },
+        {
+         "id": 14553
+        },
+        {
+         "id": 18386
+        },
+        {
+         "id": 13954
+        },
+        {
+         "id": 16058
+        },
+        {
+         "id": 13178
+        },
+        {
+         "id": 272439
+        },
+        {
+         "id": 18471
+        },
+        {
+         "id": 13360
+        },
+        {
+         "id": 22319
+        },
+        {
+         "id": 23200
+        }
+       ]
+      },
+      "consumables": {
+       "flaskId": 13511,
+       "foodId": 249869,
+       "conjuredId": 12662,
+       "mhImbueId": 20747,
+       "elixirIds": [
+        250351,
+        250328,
+        250337,
+        250338
+       ],
+       "resourcePotId": 13444
+      },
+      "restorationShaman": {
+       "options": {
+        "classOptions": {}
+       }
+      },
+      "profession1": "Leatherworking",
+      "profession2": "Enchanting",
+      "buffs": {
+       "greaterBlessingOfKings": true,
+       "greaterBlessingOfWisdom": 1,
+       "greaterBlessingOfLight": true
+      },
+      "reactionTimeMs": 150,
+      "reactionTimeMaxMs": 350,
+      "distanceFromTarget": 20,
+      "healingModel": {
+       "hps": 325.125,
+       "cadenceSeconds": 0.4,
+       "cadenceVariation": 2.6
+      },
+      "talentsString": "--5533523315513151",
+      "rotation": {
+       "type": "TypeAPL",
+       "priorityList": [
+        {
+         "action": {
+          "castSpell": {
+           "spellId": {
+            "otherId": "OtherActionResourcePotion"
+           }
+          },
+          "condition": {
+           "cmp": {
+            "op": "OpLt",
+            "lhs": {
+             "currentManaPercent": {}
+            },
+            "rhs": {
+             "const": {
+              "val": "60%"
+             }
+            }
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "castSpell": {
+           "spellId": {
+            "itemId": 12662
+           }
+          },
+          "condition": {
+           "cmp": {
+            "op": "OpLt",
+            "lhs": {
+             "currentManaPercent": {}
+            },
+            "rhs": {
+             "const": {
+              "val": "70%"
+             }
+            }
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "castSpell": {
+           "spellId": {
+            "spellId": 1325256
+           }
+          },
+          "condition": {
+           "cmp": {
+            "op": "OpLe",
+            "lhs": {
+             "currentManaPercent": {}
+            },
+            "rhs": {
+             "const": {
+              "val": "55%"
+             }
+            }
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "resetSequence": {
+           "sequenceName": "ranks"
+          },
+          "condition": {
+           "sequenceIsComplete": {
+            "sequenceName": "ranks"
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "sequence": {
+           "name": "ranks",
+           "actions": [
+            {
+             "castFriendlySpell": {
+              "spellId": {
+               "spellId": 1239243
+              },
+              "target": {
+               "type": "Player",
+               "index": 1
+              }
+             }
+            },
+            {
+             "castFriendlySpell": {
+              "spellId": {
+               "spellId": 1239242
+              },
+              "target": {
+               "type": "Player",
+               "index": 1
+              }
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "action": {
+          "castFriendlySpell": {
+           "spellId": {
+            "spellId": 10622
+           },
+           "target": {
+            "type": "Player",
+            "index": 1
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "buffs": {
+     "manaSpringTotem": "TristateEffectRegular"
+    }
+   },
+   {}
+  ],
+  "buffs": {
+   "arcaneIntellect": true,
+   "prayerOfSpirit": true,
+   "markOfTheWild": true,
+   "powerWordFortitude": true
+  },
+  "debuffs": {},
+  "targetDummies": 9
+ },
+ "simOptions": {
+  "iterations": 1000,
+  "randomSeed": "101"
+ }
+}

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.24.0 Gear help for every class and build
+
+- FCC now ranks gear for all 9 classes and 28 builds, at every level. It reads your build from your talents; pick another one on Equipment or in the new in-game Upgrades view. A choice made in the app also reaches the game.
+- New in game: Gear > Upgrades lists the best item for each slot that you can wear now and go and get, with its source. Dungeons shows the loot your class can use, dungeons for your level first. Tooltips, item details and Briefing show points for your build.
+- Equipment, Item Library and Dungeons on the desktop and phone cover about 7,700 items for every class instead of the 127 Feral ones. The library starts with what your class can wear.
+- Weapons count: weapon damage is part of the points, and suggestions follow how the build fights (a two-hander for Arms, daggers for Assassination, a shield for tanks).
+- Simulation has 8 more builds: Marksmanship and Survival Hunter, Assassination, Combat and Subtlety Rogue, Arms and two-handed Fury Warrior, and Restoration Shaman.
+- The built-in points come from level 60 simulations, so they are a rough guide while leveling. Restoration Druid and Discipline Priest are estimates. Your own level 60 stat weights still come first. Item data starts around level 12.
+- This update adds files to the addon, so it installs the next time WoW is closed.
+
 ## 0.23.0 Everything in one view
 
 - In-game Talents has its own row of buttons: Tree, Pick order and Build. The whole tree, the pick order and the build settings each fit the window without scrolling.

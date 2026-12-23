@@ -1,0 +1,2682 @@
+# Written by tests/test_gear_model.cjs --write; read by it and by tests/gear_rules_spec.lua.
+# guide <class> <role> <chosen> <points per tree> <plan> <guide> <source>
+# item <id> <class> <level> <faction> <slots>
+# suits <id> <slot> <guides>
+# score <id> <slot> <points with weight (index*7%13+1)/10>
+guide WARRIOR - - 0,0,0 - warrior-arms default
+guide WARRIOR bear - 0,0,0 - warrior-arms default
+guide WARRIOR - - 3,0,0 - warrior-arms talents
+guide WARRIOR bear - 5,6,0 05 warrior-fury talents
+guide WARRIOR - - 5,5,2 - warrior-arms talents
+guide WARRIOR - - 0,0,1 5-5 protection-warrior talents
+guide WARRIOR - - 0,0,0 -05-55 protection-warrior plan
+guide WARRIOR - protection-warrior 9,0,0 - protection-warrior chosen
+guide WARRIOR - nope 0,4,0 - warrior-fury talents
+guide PALADIN - - 0,0,0 - retribution default
+guide PALADIN bear - 0,0,0 - retribution default
+guide PALADIN - - 3,0,0 - holy-paladin talents
+guide PALADIN bear - 5,6,0 05 protection-paladin talents
+guide PALADIN - - 5,5,2 - holy-paladin talents
+guide PALADIN - - 0,0,1 5-5 retribution talents
+guide PALADIN - - 0,0,0 -05-55 retribution plan
+guide PALADIN - retribution 9,0,0 - retribution chosen
+guide PALADIN - nope 0,4,0 - protection-paladin talents
+guide HUNTER - - 0,0,0 - hunter-bm default
+guide HUNTER bear - 0,0,0 - hunter-bm default
+guide HUNTER - - 3,0,0 - hunter-bm talents
+guide HUNTER bear - 5,6,0 05 hunter-mm talents
+guide HUNTER - - 5,5,2 - hunter-bm talents
+guide HUNTER - - 0,0,1 5-5 hunter-sv talents
+guide HUNTER - - 0,0,0 -05-55 hunter-sv plan
+guide HUNTER - hunter-sv 9,0,0 - hunter-sv chosen
+guide HUNTER - nope 0,4,0 - hunter-mm talents
+guide ROGUE - - 0,0,0 - rogue-combat default
+guide ROGUE bear - 0,0,0 - rogue-combat default
+guide ROGUE - - 3,0,0 - rogue-assassination talents
+guide ROGUE bear - 5,6,0 05 rogue-combat talents
+guide ROGUE - - 5,5,2 - rogue-assassination talents
+guide ROGUE - - 0,0,1 5-5 rogue-subtlety talents
+guide ROGUE - - 0,0,0 -05-55 rogue-subtlety plan
+guide ROGUE - rogue-subtlety 9,0,0 - rogue-subtlety chosen
+guide ROGUE - nope 0,4,0 - rogue-combat talents
+guide PRIEST - - 0,0,0 - shadow default
+guide PRIEST bear - 0,0,0 - shadow default
+guide PRIEST - - 3,0,0 - priest-disc talents
+guide PRIEST bear - 5,6,0 05 priest-holy talents
+guide PRIEST - - 5,5,2 - priest-disc talents
+guide PRIEST - - 0,0,1 5-5 shadow talents
+guide PRIEST - - 0,0,0 -05-55 shadow plan
+guide PRIEST - shadow 9,0,0 - shadow chosen
+guide PRIEST - nope 0,4,0 - priest-holy talents
+guide SHAMAN - - 0,0,0 - enhancement default
+guide SHAMAN bear - 0,0,0 - enhancement default
+guide SHAMAN - - 3,0,0 - elemental talents
+guide SHAMAN bear - 5,6,0 05 enhancement talents
+guide SHAMAN - - 5,5,2 - elemental talents
+guide SHAMAN - - 0,0,1 5-5 restoration-shaman talents
+guide SHAMAN - - 0,0,0 -05-55 restoration-shaman plan
+guide SHAMAN - restoration-shaman 9,0,0 - restoration-shaman chosen
+guide SHAMAN - nope 0,4,0 - enhancement talents
+guide MAGE - - 0,0,0 - mage-frost default
+guide MAGE bear - 0,0,0 - mage-frost default
+guide MAGE - - 3,0,0 - mage-arcane talents
+guide MAGE bear - 5,6,0 05 mage-fire talents
+guide MAGE - - 5,5,2 - mage-arcane talents
+guide MAGE - - 0,0,1 5-5 mage-frost talents
+guide MAGE - - 0,0,0 -05-55 mage-frost plan
+guide MAGE - mage-frost 9,0,0 - mage-frost chosen
+guide MAGE - nope 0,4,0 - mage-fire talents
+guide WARLOCK - - 0,0,0 - warlock-affliction default
+guide WARLOCK bear - 0,0,0 - warlock-affliction default
+guide WARLOCK - - 3,0,0 - warlock-affliction talents
+guide WARLOCK bear - 5,6,0 05 warlock-demonology talents
+guide WARLOCK - - 5,5,2 - warlock-affliction talents
+guide WARLOCK - - 0,0,1 5-5 warlock-destruction talents
+guide WARLOCK - - 0,0,0 -05-55 warlock-destruction plan
+guide WARLOCK - warlock-destruction 9,0,0 - warlock-destruction chosen
+guide WARLOCK - nope 0,4,0 - warlock-demonology talents
+guide DRUID - - 0,0,0 - cat default
+guide DRUID bear - 0,0,0 - bear default
+guide DRUID - - 3,0,0 - balance talents
+guide DRUID bear - 5,6,0 05 bear talents
+guide DRUID - - 5,5,2 - balance talents
+guide DRUID - - 0,0,1 5-5 restoration-druid talents
+guide DRUID - - 0,0,0 -05-55 restoration-druid plan
+guide DRUID - bear 9,0,0 - bear chosen
+guide DRUID - nope 0,4,0 - cat talents
+item 647 WARRIOR 10 - 16
+item 647 WARRIOR 25 Horde 16
+item 647 WARRIOR 45 Alliance 16
+item 647 WARRIOR 60 - 16
+item 647 PALADIN 10 - 16
+item 647 PALADIN 25 Horde 16
+item 647 PALADIN 45 Alliance 16
+item 647 PALADIN 60 - 16
+item 647 HUNTER 10 - 16
+item 647 HUNTER 25 Horde 16
+item 647 HUNTER 45 Alliance 16
+item 647 HUNTER 60 - 16
+item 647 ROGUE 60 - no
+item 647 PRIEST 60 - no
+item 647 SHAMAN 60 - no
+item 647 MAGE 60 - no
+item 647 WARLOCK 60 - no
+item 647 DRUID 60 - no
+suits 647 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 647 16 44.120
+item 1265 WARRIOR 10 - 16
+item 1265 WARRIOR 25 Horde 16,17
+item 1265 WARRIOR 45 Alliance 16,17
+item 1265 WARRIOR 60 - 16,17
+item 1265 PALADIN 10 - 16
+item 1265 PALADIN 25 Horde 16
+item 1265 PALADIN 45 Alliance 16
+item 1265 PALADIN 60 - 16
+item 1265 HUNTER 10 - 16
+item 1265 HUNTER 25 Horde 16,17
+item 1265 HUNTER 45 Alliance 16,17
+item 1265 HUNTER 60 - 16,17
+item 1265 ROGUE 10 - 16,17
+item 1265 ROGUE 25 Horde 16,17
+item 1265 ROGUE 45 Alliance 16,17
+item 1265 ROGUE 60 - 16,17
+item 1265 PRIEST 60 - no
+item 1265 SHAMAN 60 - no
+item 1265 MAGE 10 - 16
+item 1265 MAGE 25 Horde 16
+item 1265 MAGE 45 Alliance 16
+item 1265 MAGE 60 - 16
+item 1265 WARLOCK 10 - 16
+item 1265 WARLOCK 25 Horde 16
+item 1265 WARLOCK 45 Alliance 16
+item 1265 WARLOCK 60 - 16
+item 1265 DRUID 60 - no
+suits 1265 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 1265 16 21.200
+suits 1265 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 1265 17 5.300
+item 1722 WARRIOR 10 - 16
+item 1722 WARRIOR 25 Horde 16
+item 1722 WARRIOR 45 Alliance 16
+item 1722 WARRIOR 60 - 16
+item 1722 PALADIN 10 - 16
+item 1722 PALADIN 25 Horde 16
+item 1722 PALADIN 45 Alliance 16
+item 1722 PALADIN 60 - 16
+item 1722 HUNTER 60 - no
+item 1722 ROGUE 60 - no
+item 1722 PRIEST 60 - no
+item 1722 SHAMAN 10 - 16
+item 1722 SHAMAN 25 Horde 16
+item 1722 SHAMAN 45 Alliance 16
+item 1722 SHAMAN 60 - 16
+item 1722 MAGE 60 - no
+item 1722 WARLOCK 60 - no
+item 1722 DRUID 10 - 16
+item 1722 DRUID 25 Horde 16
+item 1722 DRUID 45 Alliance 16
+item 1722 DRUID 60 - 16
+suits 1722 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 1722 16 43.760
+item 2824 WARRIOR 10 - 18
+item 2824 WARRIOR 25 Horde 18
+item 2824 WARRIOR 45 Alliance 18
+item 2824 WARRIOR 60 - 18
+item 2824 PALADIN 60 - no
+item 2824 HUNTER 10 - 18
+item 2824 HUNTER 25 Horde 18
+item 2824 HUNTER 45 Alliance 18
+item 2824 HUNTER 60 - 18
+item 2824 ROGUE 10 - 18
+item 2824 ROGUE 25 Horde 18
+item 2824 ROGUE 45 Alliance 18
+item 2824 ROGUE 60 - 18
+item 2824 PRIEST 60 - no
+item 2824 SHAMAN 60 - no
+item 2824 MAGE 60 - no
+item 2824 WARLOCK 60 - no
+item 2824 DRUID 60 - no
+score 2824 18 27.360
+item 5215 WARRIOR 60 - no
+item 5215 PALADIN 60 - no
+item 5215 HUNTER 60 - no
+item 5215 ROGUE 60 - no
+item 5215 PRIEST 10 - 18
+item 5215 PRIEST 25 Horde 18
+item 5215 PRIEST 45 Alliance 18
+item 5215 PRIEST 60 - 18
+item 5215 SHAMAN 60 - no
+item 5215 MAGE 10 - 18
+item 5215 MAGE 25 Horde 18
+item 5215 MAGE 45 Alliance 18
+item 5215 MAGE 60 - 18
+item 5215 WARLOCK 10 - 18
+item 5215 WARLOCK 25 Horde 18
+item 5215 WARLOCK 45 Alliance 18
+item 5215 WARLOCK 60 - 18
+item 5215 DRUID 60 - no
+score 5215 18 30.330
+item 6318 WARRIOR 10 - 16
+item 6318 WARRIOR 25 Horde 16
+item 6318 WARRIOR 45 Alliance 16
+item 6318 WARRIOR 60 - 16
+item 6318 PALADIN 60 - no
+item 6318 HUNTER 10 - 16
+item 6318 HUNTER 25 Horde 16
+item 6318 HUNTER 45 Alliance 16
+item 6318 HUNTER 60 - 16
+item 6318 ROGUE 60 - no
+item 6318 PRIEST 10 - 16
+item 6318 PRIEST 25 Horde 16
+item 6318 PRIEST 45 Alliance 16
+item 6318 PRIEST 60 - 16
+item 6318 SHAMAN 10 - 16
+item 6318 SHAMAN 25 Horde 16
+item 6318 SHAMAN 45 Alliance 16
+item 6318 SHAMAN 60 - 16
+item 6318 MAGE 10 - 16
+item 6318 MAGE 25 Horde 16
+item 6318 MAGE 45 Alliance 16
+item 6318 MAGE 60 - 16
+item 6318 WARLOCK 10 - 16
+item 6318 WARLOCK 25 Horde 16
+item 6318 WARLOCK 45 Alliance 16
+item 6318 WARLOCK 60 - 16
+item 6318 DRUID 10 - 16
+item 6318 DRUID 25 Horde 16
+item 6318 DRUID 45 Alliance 16
+item 6318 DRUID 60 - 16
+suits 6318 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 6318 16 47.600
+item 6622 WARRIOR 10 - 16
+item 6622 WARRIOR 25 Horde 16
+item 6622 WARRIOR 45 Alliance 16
+item 6622 WARRIOR 60 - 16
+item 6622 PALADIN 10 - 16
+item 6622 PALADIN 25 Horde 16
+item 6622 PALADIN 45 Alliance 16
+item 6622 PALADIN 60 - 16
+item 6622 HUNTER 10 - 16
+item 6622 HUNTER 25 Horde 16
+item 6622 HUNTER 45 Alliance 16
+item 6622 HUNTER 60 - 16
+item 6622 ROGUE 10 - 16
+item 6622 ROGUE 25 Horde 16
+item 6622 ROGUE 45 Alliance 16
+item 6622 ROGUE 60 - 16
+item 6622 PRIEST 60 - no
+item 6622 SHAMAN 60 - no
+item 6622 MAGE 10 - 16
+item 6622 MAGE 25 Horde 16
+item 6622 MAGE 45 Alliance 16
+item 6622 MAGE 60 - 16
+item 6622 WARLOCK 10 - 16
+item 6622 WARLOCK 25 Horde 16
+item 6622 WARLOCK 45 Alliance 16
+item 6622 WARLOCK 60 - 16
+item 6622 DRUID 60 - no
+suits 6622 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 6622 16 33.120
+item 6802 WARRIOR 10 - 16
+item 6802 WARRIOR 25 Horde 16,17
+item 6802 WARRIOR 60 - 16,17
+item 6802 PALADIN 10 - 16
+item 6802 PALADIN 25 Horde 16
+item 6802 PALADIN 60 - 16
+item 6802 HUNTER 10 - 16
+item 6802 HUNTER 25 Horde 16,17
+item 6802 HUNTER 60 - 16,17
+item 6802 ROGUE 10 - 16,17
+item 6802 ROGUE 25 Horde 16,17
+item 6802 ROGUE 60 - 16,17
+item 6802 PRIEST 60 - no
+item 6802 SHAMAN 60 - no
+item 6802 MAGE 10 - 16
+item 6802 MAGE 25 Horde 16
+item 6802 MAGE 60 - 16
+item 6802 WARLOCK 10 - 16
+item 6802 WARLOCK 25 Horde 16
+item 6802 WARLOCK 60 - 16
+item 6802 DRUID 60 - no
+suits 6802 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 6802 16 27.860
+suits 6802 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 6802 17 10.040
+item 7470 WARRIOR 10 - 1
+item 7470 WARRIOR 25 Horde 1
+item 7470 WARRIOR 45 Alliance 1
+item 7470 WARRIOR 60 - 1
+item 7470 PALADIN 10 - 1
+item 7470 PALADIN 25 Horde 1
+item 7470 PALADIN 45 Alliance 1
+item 7470 PALADIN 60 - 1
+item 7470 HUNTER 10 - 1
+item 7470 HUNTER 25 Horde 1
+item 7470 HUNTER 45 Alliance 1
+item 7470 HUNTER 60 - 1
+item 7470 ROGUE 10 - 1
+item 7470 ROGUE 25 Horde 1
+item 7470 ROGUE 45 Alliance 1
+item 7470 ROGUE 60 - 1
+item 7470 PRIEST 10 - 1
+item 7470 PRIEST 25 Horde 1
+item 7470 PRIEST 45 Alliance 1
+item 7470 PRIEST 60 - 1
+item 7470 SHAMAN 10 - 1
+item 7470 SHAMAN 25 Horde 1
+item 7470 SHAMAN 45 Alliance 1
+item 7470 SHAMAN 60 - 1
+item 7470 MAGE 10 - 1
+item 7470 MAGE 25 Horde 1
+item 7470 MAGE 45 Alliance 1
+item 7470 MAGE 60 - 1
+item 7470 WARLOCK 10 - 1
+item 7470 WARLOCK 25 Horde 1
+item 7470 WARLOCK 45 Alliance 1
+item 7470 WARLOCK 60 - 1
+item 7470 DRUID 10 - 1
+item 7470 DRUID 25 Horde 1
+item 7470 DRUID 45 Alliance 1
+item 7470 DRUID 60 - 1
+score 7470 1 36.000
+item 7713 WARRIOR 10 - 16
+item 7713 WARRIOR 25 Horde 16
+item 7713 WARRIOR 45 Alliance 16
+item 7713 WARRIOR 60 - 16
+item 7713 PALADIN 60 - no
+item 7713 HUNTER 10 - 16
+item 7713 HUNTER 25 Horde 16
+item 7713 HUNTER 45 Alliance 16
+item 7713 HUNTER 60 - 16
+item 7713 ROGUE 60 - no
+item 7713 PRIEST 10 - 16
+item 7713 PRIEST 25 Horde 16
+item 7713 PRIEST 45 Alliance 16
+item 7713 PRIEST 60 - 16
+item 7713 SHAMAN 10 - 16
+item 7713 SHAMAN 25 Horde 16
+item 7713 SHAMAN 45 Alliance 16
+item 7713 SHAMAN 60 - 16
+item 7713 MAGE 10 - 16
+item 7713 MAGE 25 Horde 16
+item 7713 MAGE 45 Alliance 16
+item 7713 MAGE 60 - 16
+item 7713 WARLOCK 10 - 16
+item 7713 WARLOCK 25 Horde 16
+item 7713 WARLOCK 45 Alliance 16
+item 7713 WARLOCK 60 - 16
+item 7713 DRUID 10 - 16
+item 7713 DRUID 25 Horde 16
+item 7713 DRUID 45 Alliance 16
+item 7713 DRUID 60 - 16
+suits 7713 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 7713 16 99.860
+item 8109 WARRIOR 10 - 15
+item 8109 WARRIOR 25 Horde 15
+item 8109 WARRIOR 45 Alliance 15
+item 8109 WARRIOR 60 - 15
+item 8109 PALADIN 10 - 15
+item 8109 PALADIN 25 Horde 15
+item 8109 PALADIN 45 Alliance 15
+item 8109 PALADIN 60 - 15
+item 8109 HUNTER 10 - 15
+item 8109 HUNTER 25 Horde 15
+item 8109 HUNTER 45 Alliance 15
+item 8109 HUNTER 60 - 15
+item 8109 ROGUE 10 - 15
+item 8109 ROGUE 25 Horde 15
+item 8109 ROGUE 45 Alliance 15
+item 8109 ROGUE 60 - 15
+item 8109 PRIEST 10 - 15
+item 8109 PRIEST 25 Horde 15
+item 8109 PRIEST 45 Alliance 15
+item 8109 PRIEST 60 - 15
+item 8109 SHAMAN 10 - 15
+item 8109 SHAMAN 25 Horde 15
+item 8109 SHAMAN 45 Alliance 15
+item 8109 SHAMAN 60 - 15
+item 8109 MAGE 10 - 15
+item 8109 MAGE 25 Horde 15
+item 8109 MAGE 45 Alliance 15
+item 8109 MAGE 60 - 15
+item 8109 WARLOCK 10 - 15
+item 8109 WARLOCK 25 Horde 15
+item 8109 WARLOCK 45 Alliance 15
+item 8109 WARLOCK 60 - 15
+item 8109 DRUID 10 - 15
+item 8109 DRUID 25 Horde 15
+item 8109 DRUID 45 Alliance 15
+item 8109 DRUID 60 - 15
+score 8109 15 25.700
+item 8317 WARRIOR 45 Alliance 1
+item 8317 WARRIOR 60 - 1
+item 8317 PALADIN 45 Alliance 1
+item 8317 PALADIN 60 - 1
+item 8317 HUNTER 60 - no
+item 8317 ROGUE 60 - no
+item 8317 PRIEST 60 - no
+item 8317 SHAMAN 60 - no
+item 8317 MAGE 60 - no
+item 8317 WARLOCK 60 - no
+item 8317 DRUID 60 - no
+score 8317 1 339.900
+item 8345 WARRIOR 60 - no
+item 8345 PALADIN 60 - no
+item 8345 HUNTER 60 - no
+item 8345 ROGUE 60 - no
+item 8345 PRIEST 60 - no
+item 8345 SHAMAN 60 - no
+item 8345 MAGE 60 - no
+item 8345 WARLOCK 60 - no
+item 8345 DRUID 10 - 1
+item 8345 DRUID 25 Horde 1
+item 8345 DRUID 45 Alliance 1
+item 8345 DRUID 60 - 1
+score 8345 1 88.200
+item 9379 WARRIOR 10 - 16
+item 9379 WARRIOR 25 Horde 16,17
+item 9379 WARRIOR 45 Alliance 16,17
+item 9379 WARRIOR 60 - 16,17
+item 9379 PALADIN 10 - 16
+item 9379 PALADIN 25 Horde 16
+item 9379 PALADIN 45 Alliance 16
+item 9379 PALADIN 60 - 16
+item 9379 HUNTER 10 - 16
+item 9379 HUNTER 25 Horde 16,17
+item 9379 HUNTER 45 Alliance 16,17
+item 9379 HUNTER 60 - 16,17
+item 9379 ROGUE 10 - 16,17
+item 9379 ROGUE 25 Horde 16,17
+item 9379 ROGUE 45 Alliance 16,17
+item 9379 ROGUE 60 - 16,17
+item 9379 PRIEST 60 - no
+item 9379 SHAMAN 60 - no
+item 9379 MAGE 10 - 16
+item 9379 MAGE 25 Horde 16
+item 9379 MAGE 45 Alliance 16
+item 9379 MAGE 60 - 16
+item 9379 WARLOCK 10 - 16
+item 9379 WARLOCK 25 Horde 16
+item 9379 WARLOCK 45 Alliance 16
+item 9379 WARLOCK 60 - 16
+item 9379 DRUID 60 - no
+suits 9379 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 9379 16 26.560
+suits 9379 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 9379 17 6.640
+item 9424 WARRIOR 10 - 16
+item 9424 WARRIOR 25 Horde 16,17
+item 9424 WARRIOR 45 Alliance 16,17
+item 9424 WARRIOR 60 - 16,17
+item 9424 PALADIN 10 - 16
+item 9424 PALADIN 25 Horde 16
+item 9424 PALADIN 45 Alliance 16
+item 9424 PALADIN 60 - 16
+item 9424 HUNTER 10 - 16
+item 9424 HUNTER 25 Horde 16,17
+item 9424 HUNTER 45 Alliance 16,17
+item 9424 HUNTER 60 - 16,17
+item 9424 ROGUE 10 - 16,17
+item 9424 ROGUE 25 Horde 16,17
+item 9424 ROGUE 45 Alliance 16,17
+item 9424 ROGUE 60 - 16,17
+item 9424 PRIEST 60 - no
+item 9424 SHAMAN 60 - no
+item 9424 MAGE 10 - 16
+item 9424 MAGE 25 Horde 16
+item 9424 MAGE 45 Alliance 16
+item 9424 MAGE 60 - 16
+item 9424 WARLOCK 10 - 16
+item 9424 WARLOCK 25 Horde 16
+item 9424 WARLOCK 45 Alliance 16
+item 9424 WARLOCK 60 - 16
+item 9424 DRUID 60 - no
+suits 9424 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 9424 16 29.120
+suits 9424 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 9424 17 12.380
+item 9646 WARRIOR 45 Alliance 8
+item 9646 WARRIOR 60 - 8
+item 9646 PALADIN 45 Alliance 8
+item 9646 PALADIN 60 - 8
+item 9646 HUNTER 60 - no
+item 9646 ROGUE 60 - no
+item 9646 PRIEST 60 - no
+item 9646 SHAMAN 60 - no
+item 9646 MAGE 60 - no
+item 9646 WARLOCK 60 - no
+item 9646 DRUID 60 - no
+score 9646 8 258.400
+item 10041 WARRIOR 10 - 1
+item 10041 WARRIOR 25 Horde 1
+item 10041 WARRIOR 45 Alliance 1
+item 10041 WARRIOR 60 - 1
+item 10041 PALADIN 10 - 1
+item 10041 PALADIN 25 Horde 1
+item 10041 PALADIN 45 Alliance 1
+item 10041 PALADIN 60 - 1
+item 10041 HUNTER 10 - 1
+item 10041 HUNTER 25 Horde 1
+item 10041 HUNTER 45 Alliance 1
+item 10041 HUNTER 60 - 1
+item 10041 ROGUE 10 - 1
+item 10041 ROGUE 25 Horde 1
+item 10041 ROGUE 45 Alliance 1
+item 10041 ROGUE 60 - 1
+item 10041 PRIEST 10 - 1
+item 10041 PRIEST 25 Horde 1
+item 10041 PRIEST 45 Alliance 1
+item 10041 PRIEST 60 - 1
+item 10041 SHAMAN 10 - 1
+item 10041 SHAMAN 25 Horde 1
+item 10041 SHAMAN 45 Alliance 1
+item 10041 SHAMAN 60 - 1
+item 10041 MAGE 10 - 1
+item 10041 MAGE 25 Horde 1
+item 10041 MAGE 45 Alliance 1
+item 10041 MAGE 60 - 1
+item 10041 WARLOCK 10 - 1
+item 10041 WARLOCK 25 Horde 1
+item 10041 WARLOCK 45 Alliance 1
+item 10041 WARLOCK 60 - 1
+item 10041 DRUID 10 - 1
+item 10041 DRUID 25 Horde 1
+item 10041 DRUID 45 Alliance 1
+item 10041 DRUID 60 - 1
+score 10041 1 83.900
+item 10209 WARRIOR 45 Alliance 3
+item 10209 WARRIOR 60 - 3
+item 10209 PALADIN 45 Alliance 3
+item 10209 PALADIN 60 - 3
+item 10209 HUNTER 60 - no
+item 10209 ROGUE 60 - no
+item 10209 PRIEST 60 - no
+item 10209 SHAMAN 60 - no
+item 10209 MAGE 60 - no
+item 10209 WARLOCK 60 - no
+item 10209 DRUID 60 - no
+score 10209 3 288.000
+item 10627 WARRIOR 10 - 16
+item 10627 WARRIOR 25 Horde 16
+item 10627 WARRIOR 45 Alliance 16
+item 10627 WARRIOR 60 - 16
+item 10627 PALADIN 60 - no
+item 10627 HUNTER 10 - 16
+item 10627 HUNTER 25 Horde 16
+item 10627 HUNTER 45 Alliance 16
+item 10627 HUNTER 60 - 16
+item 10627 ROGUE 60 - no
+item 10627 PRIEST 10 - 16
+item 10627 PRIEST 25 Horde 16
+item 10627 PRIEST 45 Alliance 16
+item 10627 PRIEST 60 - 16
+item 10627 SHAMAN 10 - 16
+item 10627 SHAMAN 25 Horde 16
+item 10627 SHAMAN 45 Alliance 16
+item 10627 SHAMAN 60 - 16
+item 10627 MAGE 10 - 16
+item 10627 MAGE 25 Horde 16
+item 10627 MAGE 45 Alliance 16
+item 10627 MAGE 60 - 16
+item 10627 WARLOCK 10 - 16
+item 10627 WARLOCK 25 Horde 16
+item 10627 WARLOCK 45 Alliance 16
+item 10627 WARLOCK 60 - 16
+item 10627 DRUID 10 - 16
+item 10627 DRUID 25 Horde 16
+item 10627 DRUID 45 Alliance 16
+item 10627 DRUID 60 - 16
+suits 10627 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 10627 16 32.960
+item 11702 WARRIOR 10 - 16
+item 11702 WARRIOR 25 Horde 16
+item 11702 WARRIOR 45 Alliance 16
+item 11702 WARRIOR 60 - 16
+item 11702 PALADIN 10 - 16
+item 11702 PALADIN 25 Horde 16
+item 11702 PALADIN 45 Alliance 16
+item 11702 PALADIN 60 - 16
+item 11702 HUNTER 10 - 16
+item 11702 HUNTER 25 Horde 16
+item 11702 HUNTER 45 Alliance 16
+item 11702 HUNTER 60 - 16
+item 11702 ROGUE 10 - 16
+item 11702 ROGUE 25 Horde 16
+item 11702 ROGUE 45 Alliance 16
+item 11702 ROGUE 60 - 16
+item 11702 PRIEST 60 - no
+item 11702 SHAMAN 10 - 16
+item 11702 SHAMAN 25 Horde 16
+item 11702 SHAMAN 45 Alliance 16
+item 11702 SHAMAN 60 - 16
+item 11702 MAGE 60 - no
+item 11702 WARLOCK 60 - no
+item 11702 DRUID 60 - no
+suits 11702 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 11702 16 36.000
+item 11920 WARRIOR 10 - 16
+item 11920 WARRIOR 25 Horde 16
+item 11920 WARRIOR 45 Alliance 16
+item 11920 WARRIOR 60 - 16
+item 11920 PALADIN 10 - 16
+item 11920 PALADIN 25 Horde 16
+item 11920 PALADIN 45 Alliance 16
+item 11920 PALADIN 60 - 16
+item 11920 HUNTER 10 - 16
+item 11920 HUNTER 25 Horde 16
+item 11920 HUNTER 45 Alliance 16
+item 11920 HUNTER 60 - 16
+item 11920 ROGUE 10 - 16
+item 11920 ROGUE 25 Horde 16
+item 11920 ROGUE 45 Alliance 16
+item 11920 ROGUE 60 - 16
+item 11920 PRIEST 60 - no
+item 11920 SHAMAN 10 - 16
+item 11920 SHAMAN 25 Horde 16
+item 11920 SHAMAN 45 Alliance 16
+item 11920 SHAMAN 60 - 16
+item 11920 MAGE 60 - no
+item 11920 WARLOCK 60 - no
+item 11920 DRUID 60 - no
+suits 11920 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 11920 16 29.600
+item 12038 WARRIOR 10 - 11,12
+item 12038 WARRIOR 25 Horde 11,12
+item 12038 WARRIOR 60 - 11,12
+item 12038 PALADIN 10 - 11,12
+item 12038 PALADIN 25 Horde 11,12
+item 12038 PALADIN 60 - 11,12
+item 12038 HUNTER 10 - 11,12
+item 12038 HUNTER 25 Horde 11,12
+item 12038 HUNTER 60 - 11,12
+item 12038 ROGUE 10 - 11,12
+item 12038 ROGUE 25 Horde 11,12
+item 12038 ROGUE 60 - 11,12
+item 12038 PRIEST 10 - 11,12
+item 12038 PRIEST 25 Horde 11,12
+item 12038 PRIEST 60 - 11,12
+item 12038 SHAMAN 10 - 11,12
+item 12038 SHAMAN 25 Horde 11,12
+item 12038 SHAMAN 60 - 11,12
+item 12038 MAGE 10 - 11,12
+item 12038 MAGE 25 Horde 11,12
+item 12038 MAGE 60 - 11,12
+item 12038 WARLOCK 10 - 11,12
+item 12038 WARLOCK 25 Horde 11,12
+item 12038 WARLOCK 60 - 11,12
+item 12038 DRUID 10 - 11,12
+item 12038 DRUID 25 Horde 11,12
+item 12038 DRUID 60 - 11,12
+score 12038 11 17.400
+score 12038 12 17.400
+item 12791 WARRIOR 10 - 16
+item 12791 WARRIOR 25 Horde 16
+item 12791 WARRIOR 45 Alliance 16
+item 12791 WARRIOR 60 - 16
+item 12791 PALADIN 60 - no
+item 12791 HUNTER 10 - 16
+item 12791 HUNTER 25 Horde 16
+item 12791 HUNTER 45 Alliance 16
+item 12791 HUNTER 60 - 16
+item 12791 ROGUE 10 - 16
+item 12791 ROGUE 25 Horde 16
+item 12791 ROGUE 45 Alliance 16
+item 12791 ROGUE 60 - 16
+item 12791 PRIEST 10 - 16
+item 12791 PRIEST 25 Horde 16
+item 12791 PRIEST 45 Alliance 16
+item 12791 PRIEST 60 - 16
+item 12791 SHAMAN 10 - 16
+item 12791 SHAMAN 25 Horde 16
+item 12791 SHAMAN 45 Alliance 16
+item 12791 SHAMAN 60 - 16
+item 12791 MAGE 10 - 16
+item 12791 MAGE 25 Horde 16
+item 12791 MAGE 45 Alliance 16
+item 12791 MAGE 60 - 16
+item 12791 WARLOCK 10 - 16
+item 12791 WARLOCK 25 Horde 16
+item 12791 WARLOCK 45 Alliance 16
+item 12791 WARLOCK 60 - 16
+item 12791 DRUID 10 - 16
+item 12791 DRUID 25 Horde 16
+item 12791 DRUID 45 Alliance 16
+item 12791 DRUID 60 - 16
+suits 12791 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-assassination,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 12791 16 29.200
+item 12802 WARRIOR 10 - 16
+item 12802 WARRIOR 25 Horde 16
+item 12802 WARRIOR 45 Alliance 16
+item 12802 WARRIOR 60 - 16
+item 12802 PALADIN 10 - 16
+item 12802 PALADIN 25 Horde 16
+item 12802 PALADIN 45 Alliance 16
+item 12802 PALADIN 60 - 16
+item 12802 HUNTER 10 - 16
+item 12802 HUNTER 25 Horde 16
+item 12802 HUNTER 45 Alliance 16
+item 12802 HUNTER 60 - 16
+item 12802 ROGUE 60 - no
+item 12802 PRIEST 60 - no
+item 12802 SHAMAN 60 - no
+item 12802 MAGE 60 - no
+item 12802 WARLOCK 60 - no
+item 12802 DRUID 10 - 16
+item 12802 DRUID 25 Horde 16
+item 12802 DRUID 45 Alliance 16
+item 12802 DRUID 60 - 16
+suits 12802 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 12802 16 40.960
+item 13031 WARRIOR 10 - 17
+item 13031 WARRIOR 25 Horde 17
+item 13031 WARRIOR 45 Alliance 17
+item 13031 WARRIOR 60 - 17
+item 13031 PALADIN 10 - 17
+item 13031 PALADIN 25 Horde 17
+item 13031 PALADIN 45 Alliance 17
+item 13031 PALADIN 60 - 17
+item 13031 HUNTER 60 - no
+item 13031 ROGUE 10 - 17
+item 13031 ROGUE 25 Horde 17
+item 13031 ROGUE 45 Alliance 17
+item 13031 ROGUE 60 - 17
+item 13031 PRIEST 10 - 17
+item 13031 PRIEST 25 Horde 17
+item 13031 PRIEST 45 Alliance 17
+item 13031 PRIEST 60 - 17
+item 13031 SHAMAN 10 - 17
+item 13031 SHAMAN 25 Horde 17
+item 13031 SHAMAN 45 Alliance 17
+item 13031 SHAMAN 60 - 17
+item 13031 MAGE 10 - 17
+item 13031 MAGE 25 Horde 17
+item 13031 MAGE 45 Alliance 17
+item 13031 MAGE 60 - 17
+item 13031 WARLOCK 10 - 17
+item 13031 WARLOCK 25 Horde 17
+item 13031 WARLOCK 45 Alliance 17
+item 13031 WARLOCK 60 - 17
+item 13031 DRUID 10 - 17
+item 13031 DRUID 25 Horde 17
+item 13031 DRUID 45 Alliance 17
+item 13031 DRUID 60 - 17
+suits 13031 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,shadow,warlock-affliction,warlock-demonology,warlock-destruction
+score 13031 17 10.900
+item 13117 WARRIOR 10 - 6
+item 13117 WARRIOR 25 Horde 6
+item 13117 WARRIOR 45 Alliance 6
+item 13117 WARRIOR 60 - 6
+item 13117 PALADIN 10 - 6
+item 13117 PALADIN 25 Horde 6
+item 13117 PALADIN 45 Alliance 6
+item 13117 PALADIN 60 - 6
+item 13117 HUNTER 10 - 6
+item 13117 HUNTER 25 Horde 6
+item 13117 HUNTER 45 Alliance 6
+item 13117 HUNTER 60 - 6
+item 13117 ROGUE 10 - 6
+item 13117 ROGUE 25 Horde 6
+item 13117 ROGUE 45 Alliance 6
+item 13117 ROGUE 60 - 6
+item 13117 PRIEST 60 - no
+item 13117 SHAMAN 10 - 6
+item 13117 SHAMAN 25 Horde 6
+item 13117 SHAMAN 45 Alliance 6
+item 13117 SHAMAN 60 - 6
+item 13117 MAGE 60 - no
+item 13117 WARLOCK 60 - no
+item 13117 DRUID 10 - 6
+item 13117 DRUID 25 Horde 6
+item 13117 DRUID 45 Alliance 6
+item 13117 DRUID 60 - 6
+score 13117 6 66.700
+item 13349 WARRIOR 10 - 16
+item 13349 WARRIOR 25 Horde 16
+item 13349 WARRIOR 45 Alliance 16
+item 13349 WARRIOR 60 - 16
+item 13349 PALADIN 10 - 16
+item 13349 PALADIN 25 Horde 16
+item 13349 PALADIN 45 Alliance 16
+item 13349 PALADIN 60 - 16
+item 13349 HUNTER 60 - no
+item 13349 ROGUE 10 - 16
+item 13349 ROGUE 25 Horde 16
+item 13349 ROGUE 45 Alliance 16
+item 13349 ROGUE 60 - 16
+item 13349 PRIEST 10 - 16
+item 13349 PRIEST 25 Horde 16
+item 13349 PRIEST 45 Alliance 16
+item 13349 PRIEST 60 - 16
+item 13349 SHAMAN 10 - 16
+item 13349 SHAMAN 25 Horde 16
+item 13349 SHAMAN 45 Alliance 16
+item 13349 SHAMAN 60 - 16
+item 13349 MAGE 60 - no
+item 13349 WARLOCK 60 - no
+item 13349 DRUID 10 - 16
+item 13349 DRUID 25 Horde 16
+item 13349 DRUID 45 Alliance 16
+item 13349 DRUID 60 - 16
+suits 13349 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 13349 16 145.200
+item 13408 WARRIOR 10 - 16
+item 13408 WARRIOR 25 Horde 16
+item 13408 WARRIOR 45 Alliance 16
+item 13408 WARRIOR 60 - 16
+item 13408 PALADIN 10 - 16
+item 13408 PALADIN 25 Horde 16
+item 13408 PALADIN 45 Alliance 16
+item 13408 PALADIN 60 - 16
+item 13408 HUNTER 10 - 16
+item 13408 HUNTER 25 Horde 16
+item 13408 HUNTER 45 Alliance 16
+item 13408 HUNTER 60 - 16
+item 13408 ROGUE 10 - 16
+item 13408 ROGUE 25 Horde 16
+item 13408 ROGUE 45 Alliance 16
+item 13408 ROGUE 60 - 16
+item 13408 PRIEST 60 - no
+item 13408 SHAMAN 10 - 16
+item 13408 SHAMAN 25 Horde 16
+item 13408 SHAMAN 45 Alliance 16
+item 13408 SHAMAN 60 - 16
+item 13408 MAGE 60 - no
+item 13408 WARLOCK 60 - no
+item 13408 DRUID 60 - no
+suits 13408 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 13408 16 30.000
+item 13538 WARRIOR 10 - 3
+item 13538 WARRIOR 25 Horde 3
+item 13538 WARRIOR 45 Alliance 3
+item 13538 WARRIOR 60 - 3
+item 13538 PALADIN 10 - 3
+item 13538 PALADIN 25 Horde 3
+item 13538 PALADIN 45 Alliance 3
+item 13538 PALADIN 60 - 3
+item 13538 HUNTER 45 Alliance 3
+item 13538 HUNTER 60 - 3
+item 13538 ROGUE 60 - no
+item 13538 PRIEST 60 - no
+item 13538 SHAMAN 45 Alliance 3
+item 13538 SHAMAN 60 - 3
+item 13538 MAGE 60 - no
+item 13538 WARLOCK 60 - no
+item 13538 DRUID 60 - no
+score 13538 3 249.100
+item 14301 WARRIOR 10 - 9
+item 14301 WARRIOR 25 Horde 9
+item 14301 WARRIOR 45 Alliance 9
+item 14301 WARRIOR 60 - 9
+item 14301 PALADIN 10 - 9
+item 14301 PALADIN 25 Horde 9
+item 14301 PALADIN 45 Alliance 9
+item 14301 PALADIN 60 - 9
+item 14301 HUNTER 10 - 9
+item 14301 HUNTER 25 Horde 9
+item 14301 HUNTER 45 Alliance 9
+item 14301 HUNTER 60 - 9
+item 14301 ROGUE 10 - 9
+item 14301 ROGUE 25 Horde 9
+item 14301 ROGUE 45 Alliance 9
+item 14301 ROGUE 60 - 9
+item 14301 PRIEST 10 - 9
+item 14301 PRIEST 25 Horde 9
+item 14301 PRIEST 45 Alliance 9
+item 14301 PRIEST 60 - 9
+item 14301 SHAMAN 10 - 9
+item 14301 SHAMAN 25 Horde 9
+item 14301 SHAMAN 45 Alliance 9
+item 14301 SHAMAN 60 - 9
+item 14301 MAGE 10 - 9
+item 14301 MAGE 25 Horde 9
+item 14301 MAGE 45 Alliance 9
+item 14301 MAGE 60 - 9
+item 14301 WARLOCK 10 - 9
+item 14301 WARLOCK 25 Horde 9
+item 14301 WARLOCK 45 Alliance 9
+item 14301 WARLOCK 60 - 9
+item 14301 DRUID 10 - 9
+item 14301 DRUID 25 Horde 9
+item 14301 DRUID 45 Alliance 9
+item 14301 DRUID 60 - 9
+score 14301 9 24.000
+item 14666 WARRIOR 10 - 10
+item 14666 WARRIOR 25 Horde 10
+item 14666 WARRIOR 45 Alliance 10
+item 14666 WARRIOR 60 - 10
+item 14666 PALADIN 10 - 10
+item 14666 PALADIN 25 Horde 10
+item 14666 PALADIN 45 Alliance 10
+item 14666 PALADIN 60 - 10
+item 14666 HUNTER 10 - 10
+item 14666 HUNTER 25 Horde 10
+item 14666 HUNTER 45 Alliance 10
+item 14666 HUNTER 60 - 10
+item 14666 ROGUE 10 - 10
+item 14666 ROGUE 25 Horde 10
+item 14666 ROGUE 45 Alliance 10
+item 14666 ROGUE 60 - 10
+item 14666 PRIEST 60 - no
+item 14666 SHAMAN 10 - 10
+item 14666 SHAMAN 25 Horde 10
+item 14666 SHAMAN 45 Alliance 10
+item 14666 SHAMAN 60 - 10
+item 14666 MAGE 60 - no
+item 14666 WARLOCK 60 - no
+item 14666 DRUID 10 - 10
+item 14666 DRUID 25 Horde 10
+item 14666 DRUID 45 Alliance 10
+item 14666 DRUID 60 - 10
+score 14666 10 78.100
+item 14933 WARRIOR 45 Alliance 10
+item 14933 WARRIOR 60 - 10
+item 14933 PALADIN 45 Alliance 10
+item 14933 PALADIN 60 - 10
+item 14933 HUNTER 60 - no
+item 14933 ROGUE 60 - no
+item 14933 PRIEST 60 - no
+item 14933 SHAMAN 60 - no
+item 14933 MAGE 60 - no
+item 14933 WARLOCK 60 - no
+item 14933 DRUID 60 - no
+score 14933 10 276.000
+item 15214 WARRIOR 10 - 16
+item 15214 WARRIOR 25 Horde 16,17
+item 15214 WARRIOR 45 Alliance 16,17
+item 15214 WARRIOR 60 - 16,17
+item 15214 PALADIN 10 - 16
+item 15214 PALADIN 25 Horde 16
+item 15214 PALADIN 45 Alliance 16
+item 15214 PALADIN 60 - 16
+item 15214 HUNTER 10 - 16
+item 15214 HUNTER 25 Horde 16,17
+item 15214 HUNTER 45 Alliance 16,17
+item 15214 HUNTER 60 - 16,17
+item 15214 ROGUE 10 - 16,17
+item 15214 ROGUE 25 Horde 16,17
+item 15214 ROGUE 45 Alliance 16,17
+item 15214 ROGUE 60 - 16,17
+item 15214 PRIEST 60 - no
+item 15214 SHAMAN 60 - no
+item 15214 MAGE 10 - 16
+item 15214 MAGE 25 Horde 16
+item 15214 MAGE 45 Alliance 16
+item 15214 MAGE 60 - 16
+item 15214 WARLOCK 10 - 16
+item 15214 WARLOCK 25 Horde 16
+item 15214 WARLOCK 45 Alliance 16
+item 15214 WARLOCK 60 - 16
+item 15214 DRUID 60 - no
+suits 15214 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 15214 16 17.680
+suits 15214 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 15214 17 4.420
+item 15258 WARRIOR 10 - 16
+item 15258 WARRIOR 25 Horde 16
+item 15258 WARRIOR 45 Alliance 16
+item 15258 WARRIOR 60 - 16
+item 15258 PALADIN 10 - 16
+item 15258 PALADIN 25 Horde 16
+item 15258 PALADIN 45 Alliance 16
+item 15258 PALADIN 60 - 16
+item 15258 HUNTER 10 - 16
+item 15258 HUNTER 25 Horde 16
+item 15258 HUNTER 45 Alliance 16
+item 15258 HUNTER 60 - 16
+item 15258 ROGUE 60 - no
+item 15258 PRIEST 60 - no
+item 15258 SHAMAN 60 - no
+item 15258 MAGE 60 - no
+item 15258 WARLOCK 60 - no
+item 15258 DRUID 60 - no
+suits 15258 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 15258 16 40.480
+item 15620 WARRIOR 10 - 9
+item 15620 WARRIOR 25 Horde 9
+item 15620 WARRIOR 45 Alliance 9
+item 15620 WARRIOR 60 - 9
+item 15620 PALADIN 10 - 9
+item 15620 PALADIN 25 Horde 9
+item 15620 PALADIN 45 Alliance 9
+item 15620 PALADIN 60 - 9
+item 15620 HUNTER 45 Alliance 9
+item 15620 HUNTER 60 - 9
+item 15620 ROGUE 60 - no
+item 15620 PRIEST 60 - no
+item 15620 SHAMAN 45 Alliance 9
+item 15620 SHAMAN 60 - 9
+item 15620 MAGE 60 - no
+item 15620 WARLOCK 60 - no
+item 15620 DRUID 60 - no
+score 15620 9 90.400
+item 15621 WARRIOR 10 - 17
+item 15621 WARRIOR 25 Horde 17
+item 15621 WARRIOR 45 Alliance 17
+item 15621 WARRIOR 60 - 17
+item 15621 PALADIN 10 - 17
+item 15621 PALADIN 25 Horde 17
+item 15621 PALADIN 45 Alliance 17
+item 15621 PALADIN 60 - 17
+item 15621 HUNTER 60 - no
+item 15621 ROGUE 60 - no
+item 15621 PRIEST 60 - no
+item 15621 SHAMAN 10 - 17
+item 15621 SHAMAN 25 Horde 17
+item 15621 SHAMAN 45 Alliance 17
+item 15621 SHAMAN 60 - 17
+item 15621 MAGE 60 - no
+item 15621 WARLOCK 60 - no
+item 15621 DRUID 60 - no
+suits 15621 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,shadow,warlock-affliction,warlock-demonology,warlock-destruction
+score 15621 17 1294.900
+item 15937 WARRIOR 10 - 17
+item 15937 WARRIOR 25 Horde 17
+item 15937 WARRIOR 45 Alliance 17
+item 15937 WARRIOR 60 - 17
+item 15937 PALADIN 10 - 17
+item 15937 PALADIN 25 Horde 17
+item 15937 PALADIN 45 Alliance 17
+item 15937 PALADIN 60 - 17
+item 15937 HUNTER 60 - no
+item 15937 ROGUE 10 - 17
+item 15937 ROGUE 25 Horde 17
+item 15937 ROGUE 45 Alliance 17
+item 15937 ROGUE 60 - 17
+item 15937 PRIEST 10 - 17
+item 15937 PRIEST 25 Horde 17
+item 15937 PRIEST 45 Alliance 17
+item 15937 PRIEST 60 - 17
+item 15937 SHAMAN 10 - 17
+item 15937 SHAMAN 25 Horde 17
+item 15937 SHAMAN 45 Alliance 17
+item 15937 SHAMAN 60 - 17
+item 15937 MAGE 10 - 17
+item 15937 MAGE 25 Horde 17
+item 15937 MAGE 45 Alliance 17
+item 15937 MAGE 60 - 17
+item 15937 WARLOCK 10 - 17
+item 15937 WARLOCK 25 Horde 17
+item 15937 WARLOCK 45 Alliance 17
+item 15937 WARLOCK 60 - 17
+item 15937 DRUID 10 - 17
+item 15937 DRUID 25 Horde 17
+item 15937 DRUID 45 Alliance 17
+item 15937 DRUID 60 - 17
+suits 15937 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,shadow,warlock-affliction,warlock-demonology,warlock-destruction
+score 15937 17 1.200
+item 16004 WARRIOR 10 - 18
+item 16004 WARRIOR 25 Horde 18
+item 16004 WARRIOR 45 Alliance 18
+item 16004 WARRIOR 60 - 18
+item 16004 PALADIN 60 - no
+item 16004 HUNTER 10 - 18
+item 16004 HUNTER 25 Horde 18
+item 16004 HUNTER 45 Alliance 18
+item 16004 HUNTER 60 - 18
+item 16004 ROGUE 10 - 18
+item 16004 ROGUE 25 Horde 18
+item 16004 ROGUE 45 Alliance 18
+item 16004 ROGUE 60 - 18
+item 16004 PRIEST 60 - no
+item 16004 SHAMAN 60 - no
+item 16004 MAGE 60 - no
+item 16004 WARLOCK 60 - no
+item 16004 DRUID 60 - no
+score 16004 18 25.470
+item 16369 WARRIOR 60 - no
+item 16369 PALADIN 60 - no
+item 16369 HUNTER 60 - no
+item 16369 ROGUE 60 - no
+item 16369 PRIEST 60 - no
+item 16369 SHAMAN 60 - no
+item 16369 MAGE 10 - 8
+item 16369 MAGE 25 Horde 8
+item 16369 MAGE 45 Alliance 8
+item 16369 MAGE 60 - 8
+item 16369 WARLOCK 60 - no
+item 16369 DRUID 60 - no
+score 16369 8 81.100
+item 16415 WARRIOR 60 - no
+item 16415 PALADIN 60 - no
+item 16415 HUNTER 60 - no
+item 16415 ROGUE 60 - no
+item 16415 PRIEST 60 - no
+item 16415 SHAMAN 60 - no
+item 16415 MAGE 10 - 3
+item 16415 MAGE 25 Horde 3
+item 16415 MAGE 45 Alliance 3
+item 16415 MAGE 60 - 3
+item 16415 WARLOCK 60 - no
+item 16415 DRUID 60 - no
+score 16415 3 85.900
+item 16438 WARRIOR 60 - no
+item 16438 PALADIN 60 - no
+item 16438 HUNTER 60 - no
+item 16438 ROGUE 60 - no
+item 16438 PRIEST 60 - no
+item 16438 SHAMAN 60 - no
+item 16438 MAGE 10 - 9
+item 16438 MAGE 25 Horde 9
+item 16438 MAGE 45 Alliance 9
+item 16438 MAGE 60 - 9
+item 16438 WARLOCK 60 - no
+item 16438 DRUID 60 - no
+score 16438 9 55.300
+item 16461 WARRIOR 60 - no
+item 16461 PALADIN 60 - no
+item 16461 HUNTER 45 Alliance 9
+item 16461 HUNTER 60 - 9
+item 16461 ROGUE 60 - no
+item 16461 PRIEST 60 - no
+item 16461 SHAMAN 60 - no
+item 16461 MAGE 60 - no
+item 16461 WARLOCK 60 - no
+item 16461 DRUID 60 - no
+score 16461 9 169.900
+item 16522 WARRIOR 60 - no
+item 16522 PALADIN 60 - no
+item 16522 HUNTER 60 - no
+item 16522 ROGUE 60 - no
+item 16522 PRIEST 60 - no
+item 16522 SHAMAN 45 Alliance 5
+item 16522 SHAMAN 60 - 5
+item 16522 MAGE 60 - no
+item 16522 WARLOCK 60 - no
+item 16522 DRUID 60 - no
+score 16522 5 332.000
+item 16546 WARRIOR 45 Alliance 9
+item 16546 WARRIOR 60 - 9
+item 16546 PALADIN 60 - no
+item 16546 HUNTER 60 - no
+item 16546 ROGUE 60 - no
+item 16546 PRIEST 60 - no
+item 16546 SHAMAN 60 - no
+item 16546 MAGE 60 - no
+item 16546 WARLOCK 60 - no
+item 16546 DRUID 60 - no
+score 16546 9 269.100
+item 17067 WARRIOR 10 - 17
+item 17067 WARRIOR 25 Horde 17
+item 17067 WARRIOR 45 Alliance 17
+item 17067 WARRIOR 60 - 17
+item 17067 PALADIN 10 - 17
+item 17067 PALADIN 25 Horde 17
+item 17067 PALADIN 45 Alliance 17
+item 17067 PALADIN 60 - 17
+item 17067 HUNTER 60 - no
+item 17067 ROGUE 10 - 17
+item 17067 ROGUE 25 Horde 17
+item 17067 ROGUE 45 Alliance 17
+item 17067 ROGUE 60 - 17
+item 17067 PRIEST 10 - 17
+item 17067 PRIEST 25 Horde 17
+item 17067 PRIEST 45 Alliance 17
+item 17067 PRIEST 60 - 17
+item 17067 SHAMAN 10 - 17
+item 17067 SHAMAN 25 Horde 17
+item 17067 SHAMAN 45 Alliance 17
+item 17067 SHAMAN 60 - 17
+item 17067 MAGE 10 - 17
+item 17067 MAGE 25 Horde 17
+item 17067 MAGE 45 Alliance 17
+item 17067 MAGE 60 - 17
+item 17067 WARLOCK 10 - 17
+item 17067 WARLOCK 25 Horde 17
+item 17067 WARLOCK 45 Alliance 17
+item 17067 WARLOCK 60 - 17
+item 17067 DRUID 10 - 17
+item 17067 DRUID 25 Horde 17
+item 17067 DRUID 45 Alliance 17
+item 17067 DRUID 60 - 17
+suits 17067 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,shadow,warlock-affliction,warlock-demonology,warlock-destruction
+score 17067 17 42.200
+item 17068 WARRIOR 10 - 16
+item 17068 WARRIOR 25 Horde 16,17
+item 17068 WARRIOR 45 Alliance 16,17
+item 17068 WARRIOR 60 - 16,17
+item 17068 PALADIN 10 - 16
+item 17068 PALADIN 25 Horde 16
+item 17068 PALADIN 45 Alliance 16
+item 17068 PALADIN 60 - 16
+item 17068 HUNTER 10 - 16
+item 17068 HUNTER 25 Horde 16,17
+item 17068 HUNTER 45 Alliance 16,17
+item 17068 HUNTER 60 - 16,17
+item 17068 ROGUE 10 - 16,17
+item 17068 ROGUE 25 Horde 16,17
+item 17068 ROGUE 45 Alliance 16,17
+item 17068 ROGUE 60 - 16,17
+item 17068 PRIEST 60 - no
+item 17068 SHAMAN 10 - 16
+item 17068 SHAMAN 25 Horde 16
+item 17068 SHAMAN 45 Alliance 16
+item 17068 SHAMAN 60 - 16
+item 17068 MAGE 60 - no
+item 17068 WARLOCK 60 - no
+item 17068 DRUID 60 - no
+suits 17068 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 17068 16 41.280
+suits 17068 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 17068 17 10.320
+item 17569 WARRIOR 60 - no
+item 17569 PALADIN 60 - no
+item 17569 HUNTER 60 - no
+item 17569 ROGUE 60 - no
+item 17569 PRIEST 60 - no
+item 17569 SHAMAN 60 - no
+item 17569 MAGE 60 - no
+item 17569 WARLOCK 10 - 3
+item 17569 WARLOCK 25 Horde 3
+item 17569 WARLOCK 45 Alliance 3
+item 17569 WARLOCK 60 - 3
+item 17569 DRUID 60 - no
+score 17569 3 85.900
+item 17621 WARRIOR 60 - no
+item 17621 PALADIN 60 - no
+item 17621 HUNTER 60 - no
+item 17621 ROGUE 60 - no
+item 17621 PRIEST 10 - 6
+item 17621 PRIEST 25 Horde 6
+item 17621 PRIEST 45 Alliance 6
+item 17621 PRIEST 60 - 6
+item 17621 SHAMAN 60 - no
+item 17621 MAGE 60 - no
+item 17621 WARLOCK 60 - no
+item 17621 DRUID 60 - no
+score 17621 6 70.000
+item 17730 WARRIOR 10 - 16
+item 17730 WARRIOR 25 Horde 16
+item 17730 WARRIOR 45 Alliance 16
+item 17730 WARRIOR 60 - 16
+item 17730 PALADIN 10 - 16
+item 17730 PALADIN 25 Horde 16
+item 17730 PALADIN 45 Alliance 16
+item 17730 PALADIN 60 - 16
+item 17730 HUNTER 10 - 16
+item 17730 HUNTER 25 Horde 16
+item 17730 HUNTER 45 Alliance 16
+item 17730 HUNTER 60 - 16
+item 17730 ROGUE 60 - no
+item 17730 PRIEST 60 - no
+item 17730 SHAMAN 10 - 16
+item 17730 SHAMAN 25 Horde 16
+item 17730 SHAMAN 45 Alliance 16
+item 17730 SHAMAN 60 - 16
+item 17730 MAGE 60 - no
+item 17730 WARLOCK 60 - no
+item 17730 DRUID 60 - no
+suits 17730 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 17730 16 36.640
+item 18302 WARRIOR 10 - 11,12
+item 18302 WARRIOR 25 Horde 11,12
+item 18302 WARRIOR 45 Alliance 11,12
+item 18302 WARRIOR 60 - 11,12
+item 18302 PALADIN 10 - 11,12
+item 18302 PALADIN 25 Horde 11,12
+item 18302 PALADIN 45 Alliance 11,12
+item 18302 PALADIN 60 - 11,12
+item 18302 HUNTER 10 - 11,12
+item 18302 HUNTER 25 Horde 11,12
+item 18302 HUNTER 45 Alliance 11,12
+item 18302 HUNTER 60 - 11,12
+item 18302 ROGUE 10 - 11,12
+item 18302 ROGUE 25 Horde 11,12
+item 18302 ROGUE 45 Alliance 11,12
+item 18302 ROGUE 60 - 11,12
+item 18302 PRIEST 10 - 11,12
+item 18302 PRIEST 25 Horde 11,12
+item 18302 PRIEST 45 Alliance 11,12
+item 18302 PRIEST 60 - 11,12
+item 18302 SHAMAN 10 - 11,12
+item 18302 SHAMAN 25 Horde 11,12
+item 18302 SHAMAN 45 Alliance 11,12
+item 18302 SHAMAN 60 - 11,12
+item 18302 MAGE 10 - 11,12
+item 18302 MAGE 25 Horde 11,12
+item 18302 MAGE 45 Alliance 11,12
+item 18302 MAGE 60 - 11,12
+item 18302 WARLOCK 10 - 11,12
+item 18302 WARLOCK 25 Horde 11,12
+item 18302 WARLOCK 45 Alliance 11,12
+item 18302 WARLOCK 60 - 11,12
+item 18302 DRUID 10 - 11,12
+item 18302 DRUID 25 Horde 11,12
+item 18302 DRUID 45 Alliance 11,12
+item 18302 DRUID 60 - 11,12
+score 18302 11 8.800
+score 18302 12 8.800
+item 18376 WARRIOR 10 - 16
+item 18376 WARRIOR 25 Horde 16,17
+item 18376 WARRIOR 45 Alliance 16,17
+item 18376 WARRIOR 60 - 16,17
+item 18376 PALADIN 10 - 16
+item 18376 PALADIN 25 Horde 16
+item 18376 PALADIN 45 Alliance 16
+item 18376 PALADIN 60 - 16
+item 18376 HUNTER 60 - no
+item 18376 ROGUE 10 - 16,17
+item 18376 ROGUE 25 Horde 16,17
+item 18376 ROGUE 45 Alliance 16,17
+item 18376 ROGUE 60 - 16,17
+item 18376 PRIEST 10 - 16
+item 18376 PRIEST 25 Horde 16
+item 18376 PRIEST 45 Alliance 16
+item 18376 PRIEST 60 - 16
+item 18376 SHAMAN 10 - 16
+item 18376 SHAMAN 25 Horde 16
+item 18376 SHAMAN 45 Alliance 16
+item 18376 SHAMAN 60 - 16
+item 18376 MAGE 60 - no
+item 18376 WARLOCK 60 - no
+item 18376 DRUID 10 - 16
+item 18376 DRUID 25 Horde 16
+item 18376 DRUID 45 Alliance 16
+item 18376 DRUID 60 - 16
+suits 18376 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 18376 16 45.460
+suits 18376 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 18376 17 21.040
+item 18454 WARRIOR 60 - no
+item 18454 PALADIN 60 - no
+item 18454 HUNTER 60 - no
+item 18454 ROGUE 60 - no
+item 18454 PRIEST 60 - no
+item 18454 SHAMAN 60 - no
+item 18454 MAGE 60 - no
+item 18454 WARLOCK 60 - no
+item 18454 DRUID 10 - 9
+item 18454 DRUID 25 Horde 9
+item 18454 DRUID 45 Alliance 9
+item 18454 DRUID 60 - 9
+score 18454 9 71.300
+item 18495 WARRIOR 10 - 15
+item 18495 WARRIOR 25 Horde 15
+item 18495 WARRIOR 45 Alliance 15
+item 18495 WARRIOR 60 - 15
+item 18495 PALADIN 10 - 15
+item 18495 PALADIN 25 Horde 15
+item 18495 PALADIN 45 Alliance 15
+item 18495 PALADIN 60 - 15
+item 18495 HUNTER 10 - 15
+item 18495 HUNTER 25 Horde 15
+item 18495 HUNTER 45 Alliance 15
+item 18495 HUNTER 60 - 15
+item 18495 ROGUE 10 - 15
+item 18495 ROGUE 25 Horde 15
+item 18495 ROGUE 45 Alliance 15
+item 18495 ROGUE 60 - 15
+item 18495 PRIEST 10 - 15
+item 18495 PRIEST 25 Horde 15
+item 18495 PRIEST 45 Alliance 15
+item 18495 PRIEST 60 - 15
+item 18495 SHAMAN 10 - 15
+item 18495 SHAMAN 25 Horde 15
+item 18495 SHAMAN 45 Alliance 15
+item 18495 SHAMAN 60 - 15
+item 18495 MAGE 10 - 15
+item 18495 MAGE 25 Horde 15
+item 18495 MAGE 45 Alliance 15
+item 18495 MAGE 60 - 15
+item 18495 WARLOCK 10 - 15
+item 18495 WARLOCK 25 Horde 15
+item 18495 WARLOCK 45 Alliance 15
+item 18495 WARLOCK 60 - 15
+item 18495 DRUID 10 - 15
+item 18495 DRUID 25 Horde 15
+item 18495 DRUID 45 Alliance 15
+item 18495 DRUID 60 - 15
+score 18495 15 47.400
+item 18696 WARRIOR 10 - 17
+item 18696 WARRIOR 25 Horde 17
+item 18696 WARRIOR 45 Alliance 17
+item 18696 WARRIOR 60 - 17
+item 18696 PALADIN 10 - 17
+item 18696 PALADIN 25 Horde 17
+item 18696 PALADIN 45 Alliance 17
+item 18696 PALADIN 60 - 17
+item 18696 HUNTER 60 - no
+item 18696 ROGUE 60 - no
+item 18696 PRIEST 60 - no
+item 18696 SHAMAN 10 - 17
+item 18696 SHAMAN 25 Horde 17
+item 18696 SHAMAN 45 Alliance 17
+item 18696 SHAMAN 60 - 17
+item 18696 MAGE 60 - no
+item 18696 WARLOCK 60 - no
+item 18696 DRUID 60 - no
+suits 18696 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,shadow,warlock-affliction,warlock-demonology,warlock-destruction
+score 18696 17 1786.800
+item 18758 WARRIOR 10 - 16
+item 18758 WARRIOR 25 Horde 16,17
+item 18758 WARRIOR 45 Alliance 16,17
+item 18758 WARRIOR 60 - 16,17
+item 18758 PALADIN 60 - no
+item 18758 HUNTER 10 - 16
+item 18758 HUNTER 25 Horde 16,17
+item 18758 HUNTER 45 Alliance 16,17
+item 18758 HUNTER 60 - 16,17
+item 18758 ROGUE 10 - 16,17
+item 18758 ROGUE 25 Horde 16,17
+item 18758 ROGUE 45 Alliance 16,17
+item 18758 ROGUE 60 - 16,17
+item 18758 PRIEST 10 - 16
+item 18758 PRIEST 25 Horde 16
+item 18758 PRIEST 45 Alliance 16
+item 18758 PRIEST 60 - 16
+item 18758 SHAMAN 10 - 16
+item 18758 SHAMAN 25 Horde 16
+item 18758 SHAMAN 45 Alliance 16
+item 18758 SHAMAN 60 - 16
+item 18758 MAGE 10 - 16
+item 18758 MAGE 25 Horde 16
+item 18758 MAGE 45 Alliance 16
+item 18758 MAGE 60 - 16
+item 18758 WARLOCK 10 - 16
+item 18758 WARLOCK 25 Horde 16
+item 18758 WARLOCK 45 Alliance 16
+item 18758 WARLOCK 60 - 16
+item 18758 DRUID 10 - 16
+item 18758 DRUID 25 Horde 16
+item 18758 DRUID 45 Alliance 16
+item 18758 DRUID 60 - 16
+suits 18758 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-assassination,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 18758 16 56.640
+suits 18758 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,rogue-assassination,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 18758 17 32.160
+item 19531 WARRIOR 10 - 15
+item 19531 WARRIOR 45 Alliance 15
+item 19531 WARRIOR 60 - 15
+item 19531 PALADIN 10 - 15
+item 19531 PALADIN 45 Alliance 15
+item 19531 PALADIN 60 - 15
+item 19531 HUNTER 10 - 15
+item 19531 HUNTER 45 Alliance 15
+item 19531 HUNTER 60 - 15
+item 19531 ROGUE 10 - 15
+item 19531 ROGUE 45 Alliance 15
+item 19531 ROGUE 60 - 15
+item 19531 PRIEST 10 - 15
+item 19531 PRIEST 45 Alliance 15
+item 19531 PRIEST 60 - 15
+item 19531 SHAMAN 10 - 15
+item 19531 SHAMAN 45 Alliance 15
+item 19531 SHAMAN 60 - 15
+item 19531 MAGE 10 - 15
+item 19531 MAGE 45 Alliance 15
+item 19531 MAGE 60 - 15
+item 19531 WARLOCK 10 - 15
+item 19531 WARLOCK 45 Alliance 15
+item 19531 WARLOCK 60 - 15
+item 19531 DRUID 10 - 15
+item 19531 DRUID 45 Alliance 15
+item 19531 DRUID 60 - 15
+score 19531 15 46.400
+item 20037 WARRIOR 60 - no
+item 20037 PALADIN 60 - no
+item 20037 HUNTER 60 - no
+item 20037 ROGUE 60 - no
+item 20037 PRIEST 60 - no
+item 20037 SHAMAN 60 - no
+item 20037 MAGE 10 - 2
+item 20037 MAGE 25 Horde 2
+item 20037 MAGE 45 Alliance 2
+item 20037 MAGE 60 - 2
+item 20037 WARLOCK 60 - no
+item 20037 DRUID 60 - no
+score 20037 2 26.200
+item 20369 WARRIOR 60 - no
+item 20369 PALADIN 60 - no
+item 20369 HUNTER 60 - no
+item 20369 ROGUE 60 - no
+item 20369 PRIEST 60 - no
+item 20369 SHAMAN 60 - 10
+item 20369 MAGE 60 - no
+item 20369 WARLOCK 60 - no
+item 20369 DRUID 60 - no
+score 20369 10 183.100
+item 20503 WARRIOR 60 - no
+item 20503 PALADIN 60 - no
+item 20503 HUNTER 60 - no
+item 20503 ROGUE 60 - no
+item 20503 PRIEST 60 - no
+item 20503 SHAMAN 10 - 13,14
+item 20503 SHAMAN 25 Horde 13,14
+item 20503 SHAMAN 60 - 13,14
+item 20503 MAGE 60 - no
+item 20503 WARLOCK 60 - no
+item 20503 DRUID 60 - no
+score 20503 13 11.500
+score 20503 14 11.500
+item 22234 WARRIOR 10 - 3
+item 22234 WARRIOR 25 Horde 3
+item 22234 WARRIOR 45 Alliance 3
+item 22234 WARRIOR 60 - 3
+item 22234 PALADIN 10 - 3
+item 22234 PALADIN 25 Horde 3
+item 22234 PALADIN 45 Alliance 3
+item 22234 PALADIN 60 - 3
+item 22234 HUNTER 10 - 3
+item 22234 HUNTER 25 Horde 3
+item 22234 HUNTER 45 Alliance 3
+item 22234 HUNTER 60 - 3
+item 22234 ROGUE 10 - 3
+item 22234 ROGUE 25 Horde 3
+item 22234 ROGUE 45 Alliance 3
+item 22234 ROGUE 60 - 3
+item 22234 PRIEST 10 - 3
+item 22234 PRIEST 25 Horde 3
+item 22234 PRIEST 45 Alliance 3
+item 22234 PRIEST 60 - 3
+item 22234 SHAMAN 10 - 3
+item 22234 SHAMAN 25 Horde 3
+item 22234 SHAMAN 45 Alliance 3
+item 22234 SHAMAN 60 - 3
+item 22234 MAGE 10 - 3
+item 22234 MAGE 25 Horde 3
+item 22234 MAGE 45 Alliance 3
+item 22234 MAGE 60 - 3
+item 22234 WARLOCK 10 - 3
+item 22234 WARLOCK 25 Horde 3
+item 22234 WARLOCK 45 Alliance 3
+item 22234 WARLOCK 60 - 3
+item 22234 DRUID 10 - 3
+item 22234 DRUID 25 Horde 3
+item 22234 DRUID 45 Alliance 3
+item 22234 DRUID 60 - 3
+score 22234 3 77.300
+item 22305 WARRIOR 60 - no
+item 22305 PALADIN 60 - no
+item 22305 HUNTER 60 - no
+item 22305 ROGUE 60 - no
+item 22305 PRIEST 10 - 3
+item 22305 PRIEST 25 Horde 3
+item 22305 PRIEST 45 Alliance 3
+item 22305 PRIEST 60 - 3
+item 22305 SHAMAN 60 - no
+item 22305 MAGE 10 - 3
+item 22305 MAGE 25 Horde 3
+item 22305 MAGE 45 Alliance 3
+item 22305 MAGE 60 - 3
+item 22305 WARLOCK 10 - 3
+item 22305 WARLOCK 25 Horde 3
+item 22305 WARLOCK 45 Alliance 3
+item 22305 WARLOCK 60 - 3
+item 22305 DRUID 60 - no
+score 22305 3 95.000
+item 22394 WARRIOR 10 - 16
+item 22394 WARRIOR 25 Horde 16
+item 22394 WARRIOR 45 Alliance 16
+item 22394 WARRIOR 60 - 16
+item 22394 PALADIN 60 - no
+item 22394 HUNTER 10 - 16
+item 22394 HUNTER 25 Horde 16
+item 22394 HUNTER 45 Alliance 16
+item 22394 HUNTER 60 - 16
+item 22394 ROGUE 60 - no
+item 22394 PRIEST 10 - 16
+item 22394 PRIEST 25 Horde 16
+item 22394 PRIEST 45 Alliance 16
+item 22394 PRIEST 60 - 16
+item 22394 SHAMAN 10 - 16
+item 22394 SHAMAN 25 Horde 16
+item 22394 SHAMAN 45 Alliance 16
+item 22394 SHAMAN 60 - 16
+item 22394 MAGE 10 - 16
+item 22394 MAGE 25 Horde 16
+item 22394 MAGE 45 Alliance 16
+item 22394 MAGE 60 - 16
+item 22394 WARLOCK 10 - 16
+item 22394 WARLOCK 25 Horde 16
+item 22394 WARLOCK 45 Alliance 16
+item 22394 WARLOCK 60 - 16
+item 22394 DRUID 10 - 16
+item 22394 DRUID 25 Horde 16
+item 22394 DRUID 45 Alliance 16
+item 22394 DRUID 60 - 16
+suits 22394 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 22394 16 135.640
+item 226790 WARRIOR 60 - no
+item 226790 PALADIN 60 - no
+item 226790 HUNTER 60 - no
+item 226790 ROGUE 60 - no
+item 226790 PRIEST 60 - no
+item 226790 SHAMAN 60 - no
+item 226790 MAGE 60 - no
+item 226790 WARLOCK 60 - no
+item 226790 DRUID 10 - 3
+item 226790 DRUID 25 Horde 3
+item 226790 DRUID 45 Alliance 3
+item 226790 DRUID 60 - 3
+score 226790 3 136.900
+item 226858 WARRIOR 45 Alliance 3
+item 226858 WARRIOR 60 - 3
+item 226858 PALADIN 60 - no
+item 226858 HUNTER 60 - no
+item 226858 ROGUE 60 - no
+item 226858 PRIEST 60 - no
+item 226858 SHAMAN 60 - no
+item 226858 MAGE 60 - no
+item 226858 WARLOCK 60 - no
+item 226858 DRUID 60 - no
+score 226858 3 420.200
+item 226881 WARRIOR 60 - no
+item 226881 PALADIN 60 - no
+item 226881 HUNTER 45 Alliance 8
+item 226881 HUNTER 60 - 8
+item 226881 ROGUE 60 - no
+item 226881 PRIEST 60 - no
+item 226881 SHAMAN 60 - no
+item 226881 MAGE 60 - no
+item 226881 WARLOCK 60 - no
+item 226881 DRUID 60 - no
+score 226881 8 240.900
+item 226905 WARRIOR 60 - no
+item 226905 PALADIN 60 - no
+item 226905 HUNTER 60 - no
+item 226905 ROGUE 60 - no
+item 226905 PRIEST 60 - no
+item 226905 SHAMAN 60 - no
+item 226905 MAGE 60 - no
+item 226905 WARLOCK 10 - 6
+item 226905 WARLOCK 25 Horde 6
+item 226905 WARLOCK 45 Alliance 6
+item 226905 WARLOCK 60 - 6
+item 226905 DRUID 60 - no
+score 226905 6 73.700
+item 226952 WARRIOR 60 - no
+item 226952 PALADIN 60 - no
+item 226952 HUNTER 60 - no
+item 226952 ROGUE 60 - no
+item 226952 PRIEST 10 - 8
+item 226952 PRIEST 25 Horde 8
+item 226952 PRIEST 45 Alliance 8
+item 226952 PRIEST 60 - 8
+item 226952 SHAMAN 60 - no
+item 226952 MAGE 60 - no
+item 226952 WARLOCK 60 - no
+item 226952 DRUID 60 - no
+score 226952 8 82.100
+item 226983 WARRIOR 60 - no
+item 226983 PALADIN 45 Alliance 8
+item 226983 PALADIN 60 - 8
+item 226983 HUNTER 60 - no
+item 226983 ROGUE 60 - no
+item 226983 PRIEST 60 - no
+item 226983 SHAMAN 60 - no
+item 226983 MAGE 60 - no
+item 226983 WARLOCK 60 - no
+item 226983 DRUID 60 - no
+score 226983 8 406.900
+item 227014 WARRIOR 60 - no
+item 227014 PALADIN 60 - no
+item 227014 HUNTER 60 - no
+item 227014 ROGUE 60 - no
+item 227014 PRIEST 60 - no
+item 227014 SHAMAN 45 Alliance 10
+item 227014 SHAMAN 60 - 10
+item 227014 MAGE 60 - no
+item 227014 WARLOCK 60 - no
+item 227014 DRUID 60 - no
+score 227014 10 207.300
+item 249395 WARRIOR 10 - 17
+item 249395 WARRIOR 25 Horde 17
+item 249395 WARRIOR 45 Alliance 17
+item 249395 WARRIOR 60 - 17
+item 249395 PALADIN 10 - 17
+item 249395 PALADIN 25 Horde 17
+item 249395 PALADIN 45 Alliance 17
+item 249395 PALADIN 60 - 17
+item 249395 HUNTER 60 - no
+item 249395 ROGUE 10 - 17
+item 249395 ROGUE 25 Horde 17
+item 249395 ROGUE 45 Alliance 17
+item 249395 ROGUE 60 - 17
+item 249395 PRIEST 10 - 17
+item 249395 PRIEST 25 Horde 17
+item 249395 PRIEST 45 Alliance 17
+item 249395 PRIEST 60 - 17
+item 249395 SHAMAN 10 - 17
+item 249395 SHAMAN 25 Horde 17
+item 249395 SHAMAN 45 Alliance 17
+item 249395 SHAMAN 60 - 17
+item 249395 MAGE 10 - 17
+item 249395 MAGE 25 Horde 17
+item 249395 MAGE 45 Alliance 17
+item 249395 MAGE 60 - 17
+item 249395 WARLOCK 10 - 17
+item 249395 WARLOCK 25 Horde 17
+item 249395 WARLOCK 45 Alliance 17
+item 249395 WARLOCK 60 - 17
+item 249395 DRUID 10 - 17
+item 249395 DRUID 25 Horde 17
+item 249395 DRUID 45 Alliance 17
+item 249395 DRUID 60 - 17
+suits 249395 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,shadow,warlock-affliction,warlock-demonology,warlock-destruction
+score 249395 17 8.500
+item 250523 WARRIOR 10 - 7
+item 250523 WARRIOR 25 Horde 7
+item 250523 WARRIOR 45 Alliance 7
+item 250523 WARRIOR 60 - 7
+item 250523 PALADIN 10 - 7
+item 250523 PALADIN 25 Horde 7
+item 250523 PALADIN 45 Alliance 7
+item 250523 PALADIN 60 - 7
+item 250523 HUNTER 45 Alliance 7
+item 250523 HUNTER 60 - 7
+item 250523 ROGUE 60 - no
+item 250523 PRIEST 60 - no
+item 250523 SHAMAN 45 Alliance 7
+item 250523 SHAMAN 60 - 7
+item 250523 MAGE 60 - no
+item 250523 WARLOCK 60 - no
+item 250523 DRUID 60 - no
+score 250523 7 161.100
+item 252496 WARRIOR 10 - 10
+item 252496 WARRIOR 25 Horde 10
+item 252496 WARRIOR 45 Alliance 10
+item 252496 WARRIOR 60 - 10
+item 252496 PALADIN 10 - 10
+item 252496 PALADIN 25 Horde 10
+item 252496 PALADIN 45 Alliance 10
+item 252496 PALADIN 60 - 10
+item 252496 HUNTER 10 - 10
+item 252496 HUNTER 25 Horde 10
+item 252496 HUNTER 45 Alliance 10
+item 252496 HUNTER 60 - 10
+item 252496 ROGUE 10 - 10
+item 252496 ROGUE 25 Horde 10
+item 252496 ROGUE 45 Alliance 10
+item 252496 ROGUE 60 - 10
+item 252496 PRIEST 60 - no
+item 252496 SHAMAN 10 - 10
+item 252496 SHAMAN 25 Horde 10
+item 252496 SHAMAN 45 Alliance 10
+item 252496 SHAMAN 60 - 10
+item 252496 MAGE 60 - no
+item 252496 WARLOCK 60 - no
+item 252496 DRUID 10 - 10
+item 252496 DRUID 25 Horde 10
+item 252496 DRUID 45 Alliance 10
+item 252496 DRUID 60 - 10
+score 252496 10 50.400
+item 253965 WARRIOR 10 - 5
+item 253965 WARRIOR 25 Horde 5
+item 253965 WARRIOR 45 Alliance 5
+item 253965 WARRIOR 60 - 5
+item 253965 PALADIN 10 - 5
+item 253965 PALADIN 25 Horde 5
+item 253965 PALADIN 45 Alliance 5
+item 253965 PALADIN 60 - 5
+item 253965 HUNTER 10 - 5
+item 253965 HUNTER 25 Horde 5
+item 253965 HUNTER 45 Alliance 5
+item 253965 HUNTER 60 - 5
+item 253965 ROGUE 10 - 5
+item 253965 ROGUE 25 Horde 5
+item 253965 ROGUE 45 Alliance 5
+item 253965 ROGUE 60 - 5
+item 253965 PRIEST 10 - 5
+item 253965 PRIEST 25 Horde 5
+item 253965 PRIEST 45 Alliance 5
+item 253965 PRIEST 60 - 5
+item 253965 SHAMAN 10 - 5
+item 253965 SHAMAN 25 Horde 5
+item 253965 SHAMAN 45 Alliance 5
+item 253965 SHAMAN 60 - 5
+item 253965 MAGE 10 - 5
+item 253965 MAGE 25 Horde 5
+item 253965 MAGE 45 Alliance 5
+item 253965 MAGE 60 - 5
+item 253965 WARLOCK 10 - 5
+item 253965 WARLOCK 25 Horde 5
+item 253965 WARLOCK 45 Alliance 5
+item 253965 WARLOCK 60 - 5
+item 253965 DRUID 10 - 5
+item 253965 DRUID 25 Horde 5
+item 253965 DRUID 45 Alliance 5
+item 253965 DRUID 60 - 5
+score 253965 5 58.200
+item 270086 WARRIOR 10 - 10
+item 270086 WARRIOR 25 Horde 10
+item 270086 WARRIOR 60 - 10
+item 270086 PALADIN 10 - 10
+item 270086 PALADIN 25 Horde 10
+item 270086 PALADIN 60 - 10
+item 270086 HUNTER 10 - 10
+item 270086 HUNTER 25 Horde 10
+item 270086 HUNTER 60 - 10
+item 270086 ROGUE 10 - 10
+item 270086 ROGUE 25 Horde 10
+item 270086 ROGUE 60 - 10
+item 270086 PRIEST 10 - 10
+item 270086 PRIEST 25 Horde 10
+item 270086 PRIEST 60 - 10
+item 270086 SHAMAN 10 - 10
+item 270086 SHAMAN 25 Horde 10
+item 270086 SHAMAN 60 - 10
+item 270086 MAGE 10 - 10
+item 270086 MAGE 25 Horde 10
+item 270086 MAGE 60 - 10
+item 270086 WARLOCK 10 - 10
+item 270086 WARLOCK 25 Horde 10
+item 270086 WARLOCK 60 - 10
+item 270086 DRUID 10 - 10
+item 270086 DRUID 25 Horde 10
+item 270086 DRUID 60 - 10
+score 270086 10 43.100
+item 271215 WARRIOR 10 - 16
+item 271215 WARRIOR 25 Horde 16
+item 271215 WARRIOR 45 Alliance 16
+item 271215 WARRIOR 60 - 16
+item 271215 PALADIN 60 - no
+item 271215 HUNTER 10 - 16
+item 271215 HUNTER 25 Horde 16
+item 271215 HUNTER 45 Alliance 16
+item 271215 HUNTER 60 - 16
+item 271215 ROGUE 60 - no
+item 271215 PRIEST 10 - 16
+item 271215 PRIEST 25 Horde 16
+item 271215 PRIEST 45 Alliance 16
+item 271215 PRIEST 60 - 16
+item 271215 SHAMAN 10 - 16
+item 271215 SHAMAN 25 Horde 16
+item 271215 SHAMAN 45 Alliance 16
+item 271215 SHAMAN 60 - 16
+item 271215 MAGE 10 - 16
+item 271215 MAGE 25 Horde 16
+item 271215 MAGE 45 Alliance 16
+item 271215 MAGE 60 - 16
+item 271215 WARLOCK 10 - 16
+item 271215 WARLOCK 25 Horde 16
+item 271215 WARLOCK 45 Alliance 16
+item 271215 WARLOCK 60 - 16
+item 271215 DRUID 10 - 16
+item 271215 DRUID 25 Horde 16
+item 271215 DRUID 45 Alliance 16
+item 271215 DRUID 60 - 16
+suits 271215 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 271215 16 34.580
+item 271929 WARRIOR 10 - 16
+item 271929 WARRIOR 45 Alliance 16
+item 271929 WARRIOR 60 - 16
+item 271929 PALADIN 60 - no
+item 271929 HUNTER 10 - 16
+item 271929 HUNTER 45 Alliance 16
+item 271929 HUNTER 60 - 16
+item 271929 ROGUE 10 - 16
+item 271929 ROGUE 45 Alliance 16
+item 271929 ROGUE 60 - 16
+item 271929 PRIEST 10 - 16
+item 271929 PRIEST 45 Alliance 16
+item 271929 PRIEST 60 - 16
+item 271929 SHAMAN 10 - 16
+item 271929 SHAMAN 45 Alliance 16
+item 271929 SHAMAN 60 - 16
+item 271929 MAGE 10 - 16
+item 271929 MAGE 45 Alliance 16
+item 271929 MAGE 60 - 16
+item 271929 WARLOCK 10 - 16
+item 271929 WARLOCK 45 Alliance 16
+item 271929 WARLOCK 60 - 16
+item 271929 DRUID 10 - 16
+item 271929 DRUID 45 Alliance 16
+item 271929 DRUID 60 - 16
+suits 271929 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-assassination,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 271929 16 107.680
+item 272076 WARRIOR 10 - 15
+item 272076 WARRIOR 25 Horde 15
+item 272076 WARRIOR 60 - 15
+item 272076 PALADIN 10 - 15
+item 272076 PALADIN 25 Horde 15
+item 272076 PALADIN 60 - 15
+item 272076 HUNTER 10 - 15
+item 272076 HUNTER 25 Horde 15
+item 272076 HUNTER 60 - 15
+item 272076 ROGUE 10 - 15
+item 272076 ROGUE 25 Horde 15
+item 272076 ROGUE 60 - 15
+item 272076 PRIEST 10 - 15
+item 272076 PRIEST 25 Horde 15
+item 272076 PRIEST 60 - 15
+item 272076 SHAMAN 10 - 15
+item 272076 SHAMAN 25 Horde 15
+item 272076 SHAMAN 60 - 15
+item 272076 MAGE 10 - 15
+item 272076 MAGE 25 Horde 15
+item 272076 MAGE 60 - 15
+item 272076 WARLOCK 10 - 15
+item 272076 WARLOCK 25 Horde 15
+item 272076 WARLOCK 60 - 15
+item 272076 DRUID 10 - 15
+item 272076 DRUID 25 Horde 15
+item 272076 DRUID 60 - 15
+score 272076 15 44.900
+item 272079 WARRIOR 10 - 16
+item 272079 WARRIOR 25 Horde 16
+item 272079 WARRIOR 60 - 16
+item 272079 PALADIN 10 - 16
+item 272079 PALADIN 25 Horde 16
+item 272079 PALADIN 60 - 16
+item 272079 HUNTER 10 - 16
+item 272079 HUNTER 25 Horde 16
+item 272079 HUNTER 60 - 16
+item 272079 ROGUE 60 - no
+item 272079 PRIEST 60 - no
+item 272079 SHAMAN 10 - 16
+item 272079 SHAMAN 25 Horde 16
+item 272079 SHAMAN 60 - 16
+item 272079 MAGE 60 - no
+item 272079 WARLOCK 60 - no
+item 272079 DRUID 60 - no
+suits 272079 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 272079 16 48.020
+item 272393 WARRIOR 60 - no
+item 272393 PALADIN 60 - no
+item 272393 HUNTER 60 - no
+item 272393 ROGUE 60 - no
+item 272393 PRIEST 10 - 6
+item 272393 PRIEST 25 Horde 6
+item 272393 PRIEST 45 Alliance 6
+item 272393 PRIEST 60 - 6
+item 272393 SHAMAN 60 - no
+item 272393 MAGE 10 - 6
+item 272393 MAGE 25 Horde 6
+item 272393 MAGE 45 Alliance 6
+item 272393 MAGE 60 - 6
+item 272393 WARLOCK 10 - 6
+item 272393 WARLOCK 25 Horde 6
+item 272393 WARLOCK 45 Alliance 6
+item 272393 WARLOCK 60 - 6
+item 272393 DRUID 60 - no
+score 272393 6 90.300
+item 272463 WARRIOR 60 - no
+item 272463 PALADIN 60 - no
+item 272463 HUNTER 60 - no
+item 272463 ROGUE 60 - no
+item 272463 PRIEST 60 - no
+item 272463 SHAMAN 60 - no
+item 272463 MAGE 60 - no
+item 272463 WARLOCK 60 - no
+item 272463 DRUID 10 - 6
+item 272463 DRUID 25 Horde 6
+item 272463 DRUID 60 - 6
+score 272463 6 90.200
+item 272488 WARRIOR 60 - no
+item 272488 PALADIN 60 - no
+item 272488 HUNTER 60 - no
+item 272488 ROGUE 60 - no
+item 272488 PRIEST 60 - no
+item 272488 SHAMAN 60 - 7
+item 272488 MAGE 60 - no
+item 272488 WARLOCK 60 - no
+item 272488 DRUID 60 - no
+score 272488 7 265.800
+item 272512 WARRIOR 60 - 6
+item 272512 PALADIN 60 - no
+item 272512 HUNTER 60 - no
+item 272512 ROGUE 60 - no
+item 272512 PRIEST 60 - no
+item 272512 SHAMAN 60 - no
+item 272512 MAGE 60 - no
+item 272512 WARLOCK 60 - no
+item 272512 DRUID 60 - no
+score 272512 6 361.500
+item 272535 WARRIOR 60 - no
+item 272535 PALADIN 60 - no
+item 272535 HUNTER 60 - 9
+item 272535 ROGUE 60 - no
+item 272535 PRIEST 60 - no
+item 272535 SHAMAN 60 - no
+item 272535 MAGE 60 - no
+item 272535 WARLOCK 60 - no
+item 272535 DRUID 60 - no
+score 272535 9 177.400
+item 272536 WARRIOR 60 - no
+item 272536 PALADIN 60 - no
+item 272536 HUNTER 60 - 10
+item 272536 ROGUE 60 - no
+item 272536 PRIEST 60 - no
+item 272536 SHAMAN 60 - no
+item 272536 MAGE 60 - no
+item 272536 WARLOCK 60 - no
+item 272536 DRUID 60 - no
+score 272536 10 258.400
+item 272560 WARRIOR 60 - no
+item 272560 PALADIN 60 - no
+item 272560 HUNTER 60 - no
+item 272560 ROGUE 60 - no
+item 272560 PRIEST 60 - no
+item 272560 SHAMAN 60 - no
+item 272560 MAGE 60 - no
+item 272560 WARLOCK 10 - 5
+item 272560 WARLOCK 25 Horde 5
+item 272560 WARLOCK 60 - 5
+item 272560 DRUID 60 - no
+score 272560 5 142.500
+item 272601 WARRIOR 10 - 16
+item 272601 WARRIOR 25 Horde 16
+item 272601 WARRIOR 60 - 16
+item 272601 PALADIN 10 - 16
+item 272601 PALADIN 25 Horde 16
+item 272601 PALADIN 60 - 16
+item 272601 HUNTER 60 - no
+item 272601 ROGUE 60 - no
+item 272601 PRIEST 60 - no
+item 272601 SHAMAN 10 - 16
+item 272601 SHAMAN 25 Horde 16
+item 272601 SHAMAN 60 - 16
+item 272601 MAGE 60 - no
+item 272601 WARLOCK 60 - no
+item 272601 DRUID 10 - 16
+item 272601 DRUID 25 Horde 16
+item 272601 DRUID 60 - 16
+suits 272601 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 272601 16 74.780
+item 272626 WARRIOR 60 - no
+item 272626 PALADIN 60 - no
+item 272626 HUNTER 60 - no
+item 272626 ROGUE 60 - no
+item 272626 PRIEST 60 - no
+item 272626 SHAMAN 60 - no
+item 272626 MAGE 60 - no
+item 272626 WARLOCK 60 - no
+item 272626 DRUID 10 - 5
+item 272626 DRUID 25 Horde 5
+item 272626 DRUID 60 - 5
+score 272626 5 170.100
+item 272693 WARRIOR 10 - 16
+item 272693 WARRIOR 45 Alliance 16,17
+item 272693 WARRIOR 60 - 16,17
+item 272693 PALADIN 10 - 16
+item 272693 PALADIN 45 Alliance 16
+item 272693 PALADIN 60 - 16
+item 272693 HUNTER 10 - 16
+item 272693 HUNTER 45 Alliance 16,17
+item 272693 HUNTER 60 - 16,17
+item 272693 ROGUE 10 - 16,17
+item 272693 ROGUE 45 Alliance 16,17
+item 272693 ROGUE 60 - 16,17
+item 272693 PRIEST 60 - no
+item 272693 SHAMAN 60 - no
+item 272693 MAGE 10 - 16
+item 272693 MAGE 45 Alliance 16
+item 272693 MAGE 60 - 16
+item 272693 WARLOCK 10 - 16
+item 272693 WARLOCK 45 Alliance 16
+item 272693 WARLOCK 60 - 16
+item 272693 DRUID 60 - no
+suits 272693 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 272693 16 70.560
+suits 272693 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 272693 17 40.740
+item 272715 WARRIOR 60 - no
+item 272715 PALADIN 60 - no
+item 272715 HUNTER 45 Alliance 10
+item 272715 HUNTER 60 - 10
+item 272715 ROGUE 60 - no
+item 272715 PRIEST 60 - no
+item 272715 SHAMAN 60 - no
+item 272715 MAGE 60 - no
+item 272715 WARLOCK 60 - no
+item 272715 DRUID 60 - no
+score 272715 10 204.600
+item 272738 WARRIOR 45 Alliance 1
+item 272738 WARRIOR 60 - 1
+item 272738 PALADIN 60 - no
+item 272738 HUNTER 60 - no
+item 272738 ROGUE 60 - no
+item 272738 PRIEST 60 - no
+item 272738 SHAMAN 60 - no
+item 272738 MAGE 60 - no
+item 272738 WARLOCK 60 - no
+item 272738 DRUID 60 - no
+score 272738 1 420.800
+item 272752 WARRIOR 60 - no
+item 272752 PALADIN 60 - no
+item 272752 HUNTER 60 - no
+item 272752 ROGUE 60 - no
+item 272752 PRIEST 60 - no
+item 272752 SHAMAN 60 - no
+item 272752 MAGE 10 - 5
+item 272752 MAGE 45 Alliance 5
+item 272752 MAGE 60 - 5
+item 272752 WARLOCK 60 - no
+item 272752 DRUID 60 - no
+score 272752 5 144.000
+item 272761 WARRIOR 60 - no
+item 272761 PALADIN 60 - no
+item 272761 HUNTER 60 - no
+item 272761 ROGUE 60 - no
+item 272761 PRIEST 60 - no
+item 272761 SHAMAN 60 - no
+item 272761 MAGE 60 - no
+item 272761 WARLOCK 60 - no
+item 272761 DRUID 10 - 5
+item 272761 DRUID 45 Alliance 5
+item 272761 DRUID 60 - 5
+score 272761 5 199.300
+item 272784 WARRIOR 60 - no
+item 272784 PALADIN 45 Alliance 7
+item 272784 PALADIN 60 - 7
+item 272784 HUNTER 60 - no
+item 272784 ROGUE 60 - no
+item 272784 PRIEST 60 - no
+item 272784 SHAMAN 60 - no
+item 272784 MAGE 60 - no
+item 272784 WARLOCK 60 - no
+item 272784 DRUID 60 - no
+score 272784 7 597.500
+item 272809 WARRIOR 60 - no
+item 272809 PALADIN 60 - no
+item 272809 HUNTER 60 - no
+item 272809 ROGUE 60 - no
+item 272809 PRIEST 60 - no
+item 272809 SHAMAN 60 - no
+item 272809 MAGE 60 - no
+item 272809 WARLOCK 10 - 6
+item 272809 WARLOCK 45 Alliance 6
+item 272809 WARLOCK 60 - 6
+item 272809 DRUID 60 - no
+score 272809 6 83.500
+item 273324 WARRIOR 60 - 6
+item 273324 PALADIN 60 - no
+item 273324 HUNTER 60 - no
+item 273324 ROGUE 60 - no
+item 273324 PRIEST 60 - no
+item 273324 SHAMAN 60 - no
+item 273324 MAGE 60 - no
+item 273324 WARLOCK 60 - no
+item 273324 DRUID 60 - no
+score 273324 6 293.000
+item 273329 WARRIOR 60 - no
+item 273329 PALADIN 45 Alliance 10
+item 273329 PALADIN 60 - 10
+item 273329 HUNTER 60 - no
+item 273329 ROGUE 60 - no
+item 273329 PRIEST 60 - no
+item 273329 SHAMAN 60 - no
+item 273329 MAGE 60 - no
+item 273329 WARLOCK 60 - no
+item 273329 DRUID 60 - no
+score 273329 10 418.300
+item 273349 WARRIOR 60 - no
+item 273349 PALADIN 60 - no
+item 273349 HUNTER 60 - no
+item 273349 ROGUE 60 - no
+item 273349 PRIEST 60 - no
+item 273349 SHAMAN 60 - 1
+item 273349 MAGE 60 - no
+item 273349 WARLOCK 60 - no
+item 273349 DRUID 60 - no
+score 273349 1 322.100
+item 273373 WARRIOR 60 - no
+item 273373 PALADIN 60 - no
+item 273373 HUNTER 60 - no
+item 273373 ROGUE 60 - no
+item 273373 PRIEST 60 - no
+item 273373 SHAMAN 60 - no
+item 273373 MAGE 60 - no
+item 273373 WARLOCK 60 - no
+item 273373 DRUID 10 - 7
+item 273373 DRUID 45 Alliance 7
+item 273373 DRUID 60 - 7
+score 273373 7 147.800
+item 273397 WARRIOR 60 - no
+item 273397 PALADIN 60 - no
+item 273397 HUNTER 60 - no
+item 273397 ROGUE 60 - no
+item 273397 PRIEST 60 - no
+item 273397 SHAMAN 60 - no
+item 273397 MAGE 60 - no
+item 273397 WARLOCK 60 - no
+item 273397 DRUID 10 - 9
+item 273397 DRUID 45 Alliance 9
+item 273397 DRUID 60 - 9
+score 273397 9 98.700
+item 273420 WARRIOR 60 - no
+item 273420 PALADIN 60 - no
+item 273420 HUNTER 60 - no
+item 273420 ROGUE 60 - no
+item 273420 PRIEST 60 - no
+item 273420 SHAMAN 60 - no
+item 273420 MAGE 60 - no
+item 273420 WARLOCK 60 - no
+item 273420 DRUID 10 - 6
+item 273420 DRUID 25 Horde 6
+item 273420 DRUID 60 - 6
+score 273420 6 121.100
+item 273450 WARRIOR 60 - no
+item 273450 PALADIN 60 - no
+item 273450 HUNTER 60 - no
+item 273450 ROGUE 60 - no
+item 273450 PRIEST 10 - 9
+item 273450 PRIEST 25 Horde 9
+item 273450 PRIEST 60 - 9
+item 273450 SHAMAN 60 - no
+item 273450 MAGE 60 - no
+item 273450 WARLOCK 60 - no
+item 273450 DRUID 60 - no
+score 273450 9 47.800
+item 273894 WARRIOR 60 - no
+item 273894 PALADIN 60 - no
+item 273894 HUNTER 60 - no
+item 273894 ROGUE 60 - no
+item 273894 PRIEST 60 - no
+item 273894 SHAMAN 60 - no
+item 273894 MAGE 60 - no
+item 273894 WARLOCK 60 - no
+item 273894 DRUID 10 - 3
+item 273894 DRUID 25 Horde 3
+item 273894 DRUID 45 Alliance 3
+item 273894 DRUID 60 - 3
+score 273894 3 152.700
+item 273900 WARRIOR 60 - no
+item 273900 PALADIN 60 - no
+item 273900 HUNTER 45 Alliance 7
+item 273900 HUNTER 60 - 7
+item 273900 ROGUE 60 - no
+item 273900 PRIEST 60 - no
+item 273900 SHAMAN 60 - no
+item 273900 MAGE 60 - no
+item 273900 WARLOCK 60 - no
+item 273900 DRUID 60 - no
+score 273900 7 331.000
+item 273923 WARRIOR 60 - no
+item 273923 PALADIN 60 - no
+item 273923 HUNTER 60 - no
+item 273923 ROGUE 60 - no
+item 273923 PRIEST 10 - 8
+item 273923 PRIEST 25 Horde 8
+item 273923 PRIEST 45 Alliance 8
+item 273923 PRIEST 60 - 8
+item 273923 SHAMAN 60 - no
+item 273923 MAGE 60 - no
+item 273923 WARLOCK 60 - no
+item 273923 DRUID 60 - no
+score 273923 8 93.900
+item 273946 WARRIOR 45 Alliance 3
+item 273946 WARRIOR 60 - 3
+item 273946 PALADIN 60 - no
+item 273946 HUNTER 60 - no
+item 273946 ROGUE 60 - no
+item 273946 PRIEST 60 - no
+item 273946 SHAMAN 60 - no
+item 273946 MAGE 60 - no
+item 273946 WARLOCK 60 - no
+item 273946 DRUID 60 - no
+score 273946 3 437.200
+item 274176 WARRIOR 60 - no
+item 274176 PALADIN 60 - no
+item 274176 HUNTER 60 - no
+item 274176 ROGUE 60 - no
+item 274176 PRIEST 60 - no
+item 274176 SHAMAN 45 Alliance 8
+item 274176 SHAMAN 60 - 8
+item 274176 MAGE 60 - no
+item 274176 WARLOCK 60 - no
+item 274176 DRUID 60 - no
+score 274176 8 220.800
+item 274200 WARRIOR 60 - no
+item 274200 PALADIN 60 - no
+item 274200 HUNTER 60 - no
+item 274200 ROGUE 60 - no
+item 274200 PRIEST 60 - no
+item 274200 SHAMAN 45 Alliance 6
+item 274200 SHAMAN 60 - 6
+item 274200 MAGE 60 - no
+item 274200 WARLOCK 60 - no
+item 274200 DRUID 60 - no
+score 274200 6 236.300
+item 274224 WARRIOR 60 - no
+item 274224 PALADIN 60 - no
+item 274224 HUNTER 60 - no
+item 274224 ROGUE 60 - no
+item 274224 PRIEST 60 - no
+item 274224 SHAMAN 45 Alliance 6
+item 274224 SHAMAN 60 - 6
+item 274224 MAGE 60 - no
+item 274224 WARLOCK 60 - no
+item 274224 DRUID 60 - no
+score 274224 6 180.500
+item 274249 WARRIOR 60 - no
+item 274249 PALADIN 60 - 6
+item 274249 HUNTER 60 - no
+item 274249 ROGUE 60 - no
+item 274249 PRIEST 60 - no
+item 274249 SHAMAN 60 - no
+item 274249 MAGE 60 - no
+item 274249 WARLOCK 60 - no
+item 274249 DRUID 60 - no
+score 274249 6 381.200
+item 274256 WARRIOR 60 - no
+item 274256 PALADIN 60 - 10
+item 274256 HUNTER 60 - no
+item 274256 ROGUE 60 - no
+item 274256 PRIEST 60 - no
+item 274256 SHAMAN 60 - no
+item 274256 MAGE 60 - no
+item 274256 WARLOCK 60 - no
+item 274256 DRUID 60 - no
+score 274256 10 337.100
+item 274432 WARRIOR 10 - 16
+item 274432 WARRIOR 25 Horde 16
+item 274432 WARRIOR 45 Alliance 16
+item 274432 WARRIOR 60 - 16
+item 274432 PALADIN 60 - no
+item 274432 HUNTER 10 - 16
+item 274432 HUNTER 25 Horde 16
+item 274432 HUNTER 45 Alliance 16
+item 274432 HUNTER 60 - 16
+item 274432 ROGUE 60 - no
+item 274432 PRIEST 10 - 16
+item 274432 PRIEST 25 Horde 16
+item 274432 PRIEST 45 Alliance 16
+item 274432 PRIEST 60 - 16
+item 274432 SHAMAN 10 - 16
+item 274432 SHAMAN 25 Horde 16
+item 274432 SHAMAN 45 Alliance 16
+item 274432 SHAMAN 60 - 16
+item 274432 MAGE 10 - 16
+item 274432 MAGE 25 Horde 16
+item 274432 MAGE 45 Alliance 16
+item 274432 MAGE 60 - 16
+item 274432 WARLOCK 10 - 16
+item 274432 WARLOCK 25 Horde 16
+item 274432 WARLOCK 45 Alliance 16
+item 274432 WARLOCK 60 - 16
+item 274432 DRUID 10 - 16
+item 274432 DRUID 25 Horde 16
+item 274432 DRUID 45 Alliance 16
+item 274432 DRUID 60 - 16
+suits 274432 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 274432 16 131.660
+item 274658 WARRIOR 10 - 16
+item 274658 WARRIOR 25 Horde 16
+item 274658 WARRIOR 45 Alliance 16
+item 274658 WARRIOR 60 - 16
+item 274658 PALADIN 10 - 16
+item 274658 PALADIN 25 Horde 16
+item 274658 PALADIN 45 Alliance 16
+item 274658 PALADIN 60 - 16
+item 274658 HUNTER 10 - 16
+item 274658 HUNTER 25 Horde 16
+item 274658 HUNTER 45 Alliance 16
+item 274658 HUNTER 60 - 16
+item 274658 ROGUE 10 - 16
+item 274658 ROGUE 25 Horde 16
+item 274658 ROGUE 45 Alliance 16
+item 274658 ROGUE 60 - 16
+item 274658 PRIEST 60 - no
+item 274658 SHAMAN 10 - 16
+item 274658 SHAMAN 25 Horde 16
+item 274658 SHAMAN 45 Alliance 16
+item 274658 SHAMAN 60 - 16
+item 274658 MAGE 60 - no
+item 274658 WARLOCK 60 - no
+item 274658 DRUID 60 - no
+suits 274658 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 274658 16 101.080
+item 275607 WARRIOR 10 - 10
+item 275607 WARRIOR 25 Horde 10
+item 275607 WARRIOR 45 Alliance 10
+item 275607 WARRIOR 60 - 10
+item 275607 PALADIN 10 - 10
+item 275607 PALADIN 25 Horde 10
+item 275607 PALADIN 45 Alliance 10
+item 275607 PALADIN 60 - 10
+item 275607 HUNTER 10 - 10
+item 275607 HUNTER 25 Horde 10
+item 275607 HUNTER 45 Alliance 10
+item 275607 HUNTER 60 - 10
+item 275607 ROGUE 10 - 10
+item 275607 ROGUE 25 Horde 10
+item 275607 ROGUE 45 Alliance 10
+item 275607 ROGUE 60 - 10
+item 275607 PRIEST 10 - 10
+item 275607 PRIEST 25 Horde 10
+item 275607 PRIEST 45 Alliance 10
+item 275607 PRIEST 60 - 10
+item 275607 SHAMAN 10 - 10
+item 275607 SHAMAN 25 Horde 10
+item 275607 SHAMAN 45 Alliance 10
+item 275607 SHAMAN 60 - 10
+item 275607 MAGE 10 - 10
+item 275607 MAGE 25 Horde 10
+item 275607 MAGE 45 Alliance 10
+item 275607 MAGE 60 - 10
+item 275607 WARLOCK 10 - 10
+item 275607 WARLOCK 25 Horde 10
+item 275607 WARLOCK 45 Alliance 10
+item 275607 WARLOCK 60 - 10
+item 275607 DRUID 10 - 10
+item 275607 DRUID 25 Horde 10
+item 275607 DRUID 45 Alliance 10
+item 275607 DRUID 60 - 10
+score 275607 10 61.800
+item 276203 WARRIOR 10 - 16
+item 276203 WARRIOR 25 Horde 16
+item 276203 WARRIOR 45 Alliance 16
+item 276203 WARRIOR 60 - 16
+item 276203 PALADIN 10 - 16
+item 276203 PALADIN 25 Horde 16
+item 276203 PALADIN 45 Alliance 16
+item 276203 PALADIN 60 - 16
+item 276203 HUNTER 10 - 16
+item 276203 HUNTER 25 Horde 16
+item 276203 HUNTER 45 Alliance 16
+item 276203 HUNTER 60 - 16
+item 276203 ROGUE 60 - no
+item 276203 PRIEST 60 - no
+item 276203 SHAMAN 60 - no
+item 276203 MAGE 60 - no
+item 276203 WARLOCK 60 - no
+item 276203 DRUID 10 - 16
+item 276203 DRUID 25 Horde 16
+item 276203 DRUID 45 Alliance 16
+item 276203 DRUID 60 - 16
+suits 276203 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 276203 16 44.300
+item 277223 WARRIOR 10 - 10
+item 277223 WARRIOR 25 Horde 10
+item 277223 WARRIOR 45 Alliance 10
+item 277223 WARRIOR 60 - 10
+item 277223 PALADIN 10 - 10
+item 277223 PALADIN 25 Horde 10
+item 277223 PALADIN 45 Alliance 10
+item 277223 PALADIN 60 - 10
+item 277223 HUNTER 10 - 10
+item 277223 HUNTER 25 Horde 10
+item 277223 HUNTER 45 Alliance 10
+item 277223 HUNTER 60 - 10
+item 277223 ROGUE 10 - 10
+item 277223 ROGUE 25 Horde 10
+item 277223 ROGUE 45 Alliance 10
+item 277223 ROGUE 60 - 10
+item 277223 PRIEST 60 - no
+item 277223 SHAMAN 10 - 10
+item 277223 SHAMAN 25 Horde 10
+item 277223 SHAMAN 45 Alliance 10
+item 277223 SHAMAN 60 - 10
+item 277223 MAGE 60 - no
+item 277223 WARLOCK 60 - no
+item 277223 DRUID 10 - 10
+item 277223 DRUID 25 Horde 10
+item 277223 DRUID 45 Alliance 10
+item 277223 DRUID 60 - 10
+score 277223 10 76.000
+item 278449 WARRIOR 10 - 5
+item 278449 WARRIOR 25 Horde 5
+item 278449 WARRIOR 45 Alliance 5
+item 278449 WARRIOR 60 - 5
+item 278449 PALADIN 10 - 5
+item 278449 PALADIN 25 Horde 5
+item 278449 PALADIN 45 Alliance 5
+item 278449 PALADIN 60 - 5
+item 278449 HUNTER 10 - 5
+item 278449 HUNTER 25 Horde 5
+item 278449 HUNTER 45 Alliance 5
+item 278449 HUNTER 60 - 5
+item 278449 ROGUE 10 - 5
+item 278449 ROGUE 25 Horde 5
+item 278449 ROGUE 45 Alliance 5
+item 278449 ROGUE 60 - 5
+item 278449 PRIEST 60 - no
+item 278449 SHAMAN 10 - 5
+item 278449 SHAMAN 25 Horde 5
+item 278449 SHAMAN 45 Alliance 5
+item 278449 SHAMAN 60 - 5
+item 278449 MAGE 60 - no
+item 278449 WARLOCK 60 - no
+item 278449 DRUID 10 - 5
+item 278449 DRUID 25 Horde 5
+item 278449 DRUID 45 Alliance 5
+item 278449 DRUID 60 - 5
+score 278449 5 206.700
+item 278991 WARRIOR 10 - 16
+item 278991 WARRIOR 25 Horde 16
+item 278991 WARRIOR 45 Alliance 16
+item 278991 WARRIOR 60 - 16
+item 278991 PALADIN 10 - 16
+item 278991 PALADIN 25 Horde 16
+item 278991 PALADIN 45 Alliance 16
+item 278991 PALADIN 60 - 16
+item 278991 HUNTER 60 - no
+item 278991 ROGUE 60 - no
+item 278991 PRIEST 60 - no
+item 278991 SHAMAN 10 - 16
+item 278991 SHAMAN 25 Horde 16
+item 278991 SHAMAN 45 Alliance 16
+item 278991 SHAMAN 60 - 16
+item 278991 MAGE 60 - no
+item 278991 WARLOCK 60 - no
+item 278991 DRUID 10 - 16
+item 278991 DRUID 25 Horde 16
+item 278991 DRUID 45 Alliance 16
+item 278991 DRUID 60 - 16
+suits 278991 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 278991 16 81.200
+item 280075 WARRIOR 45 Alliance 3
+item 280075 WARRIOR 60 - 3
+item 280075 PALADIN 45 Alliance 3
+item 280075 PALADIN 60 - 3
+item 280075 HUNTER 60 - no
+item 280075 ROGUE 60 - no
+item 280075 PRIEST 60 - no
+item 280075 SHAMAN 60 - no
+item 280075 MAGE 60 - no
+item 280075 WARLOCK 60 - no
+item 280075 DRUID 60 - no
+score 280075 3 412.800
+item 280886 WARRIOR 60 - no
+item 280886 PALADIN 60 - no
+item 280886 HUNTER 60 - no
+item 280886 ROGUE 60 - no
+item 280886 PRIEST 60 - no
+item 280886 SHAMAN 60 - no
+item 280886 MAGE 60 - no
+item 280886 WARLOCK 10 - 7
+item 280886 WARLOCK 25 Horde 7
+item 280886 WARLOCK 45 Alliance 7
+item 280886 WARLOCK 60 - 7
+item 280886 DRUID 60 - no
+score 280886 7 145.800
+item 280913 WARRIOR 60 - no
+item 280913 PALADIN 60 - no
+item 280913 HUNTER 60 - no
+item 280913 ROGUE 60 - no
+item 280913 PRIEST 10 - 10
+item 280913 PRIEST 25 Horde 10
+item 280913 PRIEST 45 Alliance 10
+item 280913 PRIEST 60 - 10
+item 280913 SHAMAN 60 - no
+item 280913 MAGE 60 - no
+item 280913 WARLOCK 60 - no
+item 280913 DRUID 60 - no
+score 280913 10 102.100
+item 280937 WARRIOR 60 - no
+item 280937 PALADIN 45 Alliance 1
+item 280937 PALADIN 60 - 1
+item 280937 HUNTER 60 - no
+item 280937 ROGUE 60 - no
+item 280937 PRIEST 60 - no
+item 280937 SHAMAN 60 - no
+item 280937 MAGE 60 - no
+item 280937 WARLOCK 60 - no
+item 280937 DRUID 60 - no
+score 280937 1 592.600
+item 280963 WARRIOR 60 - no
+item 280963 PALADIN 60 - no
+item 280963 HUNTER 60 - no
+item 280963 ROGUE 60 - no
+item 280963 PRIEST 60 - no
+item 280963 SHAMAN 45 Alliance 1
+item 280963 SHAMAN 60 - 1
+item 280963 MAGE 60 - no
+item 280963 WARLOCK 60 - no
+item 280963 DRUID 60 - no
+score 280963 1 355.400
+item 281002 WARRIOR 60 - no
+item 281002 PALADIN 60 - no
+item 281002 HUNTER 60 - no
+item 281002 ROGUE 60 - no
+item 281002 PRIEST 60 - no
+item 281002 SHAMAN 60 - no
+item 281002 MAGE 60 - no
+item 281002 WARLOCK 60 - no
+item 281002 DRUID 10 - 8
+item 281002 DRUID 25 Horde 8
+item 281002 DRUID 45 Alliance 8
+item 281002 DRUID 60 - 8
+score 281002 8 164.400
+item 281291 WARRIOR 10 - 17
+item 281291 WARRIOR 45 Alliance 17
+item 281291 WARRIOR 60 - 17
+item 281291 PALADIN 10 - 17
+item 281291 PALADIN 45 Alliance 17
+item 281291 PALADIN 60 - 17
+item 281291 HUNTER 60 - no
+item 281291 ROGUE 10 - 17
+item 281291 ROGUE 45 Alliance 17
+item 281291 ROGUE 60 - 17
+item 281291 PRIEST 10 - 17
+item 281291 PRIEST 45 Alliance 17
+item 281291 PRIEST 60 - 17
+item 281291 SHAMAN 10 - 17
+item 281291 SHAMAN 45 Alliance 17
+item 281291 SHAMAN 60 - 17
+item 281291 MAGE 10 - 17
+item 281291 MAGE 45 Alliance 17
+item 281291 MAGE 60 - 17
+item 281291 WARLOCK 10 - 17
+item 281291 WARLOCK 45 Alliance 17
+item 281291 WARLOCK 60 - 17
+item 281291 DRUID 10 - 17
+item 281291 DRUID 45 Alliance 17
+item 281291 DRUID 60 - 17
+suits 281291 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,shadow,warlock-affliction,warlock-demonology,warlock-destruction
+score 281291 17 5.100
+item 285277 WARRIOR 10 - 18
+item 285277 WARRIOR 25 Horde 18
+item 285277 WARRIOR 45 Alliance 18
+item 285277 WARRIOR 60 - 18
+item 285277 PALADIN 60 - no
+item 285277 HUNTER 60 - no
+item 285277 ROGUE 10 - 18
+item 285277 ROGUE 25 Horde 18
+item 285277 ROGUE 45 Alliance 18
+item 285277 ROGUE 60 - 18
+item 285277 PRIEST 60 - no
+item 285277 SHAMAN 60 - no
+item 285277 MAGE 60 - no
+item 285277 WARLOCK 60 - no
+item 285277 DRUID 60 - no
+score 285277 18 8.580
+item 286613 WARRIOR 10 - 16
+item 286613 WARRIOR 25 Horde 16,17
+item 286613 WARRIOR 45 Alliance 16,17
+item 286613 WARRIOR 60 - 16,17
+item 286613 PALADIN 60 - no
+item 286613 HUNTER 10 - 16
+item 286613 HUNTER 25 Horde 16,17
+item 286613 HUNTER 45 Alliance 16,17
+item 286613 HUNTER 60 - 16,17
+item 286613 ROGUE 10 - 16,17
+item 286613 ROGUE 25 Horde 16,17
+item 286613 ROGUE 45 Alliance 16,17
+item 286613 ROGUE 60 - 16,17
+item 286613 PRIEST 10 - 16
+item 286613 PRIEST 25 Horde 16
+item 286613 PRIEST 45 Alliance 16
+item 286613 PRIEST 60 - 16
+item 286613 SHAMAN 10 - 16
+item 286613 SHAMAN 25 Horde 16
+item 286613 SHAMAN 45 Alliance 16
+item 286613 SHAMAN 60 - 16
+item 286613 MAGE 10 - 16
+item 286613 MAGE 25 Horde 16
+item 286613 MAGE 45 Alliance 16
+item 286613 MAGE 60 - 16
+item 286613 WARLOCK 10 - 16
+item 286613 WARLOCK 25 Horde 16
+item 286613 WARLOCK 45 Alliance 16
+item 286613 WARLOCK 60 - 16
+item 286613 DRUID 10 - 16
+item 286613 DRUID 25 Horde 16
+item 286613 DRUID 45 Alliance 16
+item 286613 DRUID 60 - 16
+suits 286613 16 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,protection-paladin,protection-warrior,restoration-druid,restoration-shaman,rogue-assassination,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 286613 16 54.280
+suits 286613 17 balance,bear,cat,elemental,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,rogue-assassination,rogue-combat,rogue-subtlety,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-fury
+score 286613 17 29.920
+item 287046 WARRIOR 10 - 16
+item 287046 WARRIOR 25 Horde 16
+item 287046 WARRIOR 45 Alliance 16
+item 287046 WARRIOR 60 - 16
+item 287046 PALADIN 60 - no
+item 287046 HUNTER 10 - 16
+item 287046 HUNTER 25 Horde 16
+item 287046 HUNTER 45 Alliance 16
+item 287046 HUNTER 60 - 16
+item 287046 ROGUE 60 - no
+item 287046 PRIEST 10 - 16
+item 287046 PRIEST 25 Horde 16
+item 287046 PRIEST 45 Alliance 16
+item 287046 PRIEST 60 - 16
+item 287046 SHAMAN 10 - 16
+item 287046 SHAMAN 25 Horde 16
+item 287046 SHAMAN 45 Alliance 16
+item 287046 SHAMAN 60 - 16
+item 287046 MAGE 10 - 16
+item 287046 MAGE 25 Horde 16
+item 287046 MAGE 45 Alliance 16
+item 287046 MAGE 60 - 16
+item 287046 WARLOCK 10 - 16
+item 287046 WARLOCK 25 Horde 16
+item 287046 WARLOCK 45 Alliance 16
+item 287046 WARLOCK 60 - 16
+item 287046 DRUID 10 - 16
+item 287046 DRUID 25 Horde 16
+item 287046 DRUID 45 Alliance 16
+item 287046 DRUID 60 - 16
+suits 287046 16 balance,bear,cat,elemental,enhancement,holy-paladin,hunter-bm,hunter-mm,hunter-sv,mage-arcane,mage-fire,mage-frost,priest-disc,priest-holy,restoration-druid,restoration-shaman,retribution,shadow,warlock-affliction,warlock-demonology,warlock-destruction,warrior-arms
+score 287046 16 48.860

@@ -4,7 +4,7 @@ Use `/fcc` or the minimap button to open the character overview. Drag the minima
 
 Briefing shows up to three missing Legacy dungeons first. Use Next for the rest or open a dungeon to inspect its criteria. You can use any listed character. Suggested levels do not guarantee entry. Once FCC observes a completion, the suggestion clears across that ruleset. Hardcore and normal progress stay separate. Characters with an unconfirmed ruleset use only their own observations.
 
-Gear, Talents, Legacy and Professions have a row of buttons under the tabs for their views, such as Worn, Dungeons and Targets in Gear. Lists show one page at a time; use Previous and Next or the mouse wheel. Back appears when you open an item, a dungeon or a challenge.
+Gear, Talents, Legacy and Professions have a row of buttons under the tabs for their views, such as Worn, Upgrades, Dungeons and Targets in Gear. Lists show one page at a time; use Previous and Next or the mouse wheel. Back appears when you open an item, a dungeon or a challenge.
 
 | Command | Opens |
 | --- | --- |
@@ -18,4 +18,8 @@ Game observations are collected automatically and written by WoW on `/reload` or
 
 ## Reading Gear points
 
-Select a worn item to see its largest weighted contributions. Enchant points are grouped. Other combines remaining contributions. These are estimated item points, not a DPS gain or a comparison against your current set. The Cat and Bear research notes describe separate tests. Leveling characters do not use level 60 weights.
+Select a worn item to see its largest weighted contributions. Enchant points are grouped. Other combines remaining contributions. These are estimated item points, not a DPS gain or a comparison against your current set. The Cat and Bear research notes describe separate tests.
+
+Points follow your build. FCC reads it from your talents; the buttons at the top of Gear > Upgrades pick another one, and Automatic goes back. Without your own simulated weights FCC uses built-in ones for the build. They were measured at level 60, so treat them as a rough guide while leveling. Your own weights are used only by the level 60 character they were simulated for.
+
+Upgrades lists the best item per slot that you can wear now and go and get. World drops without a place are left out, and raid and PvP rewards wait for level 60. Item data starts around level 12.

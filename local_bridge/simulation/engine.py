@@ -91,7 +91,7 @@ class WowsimsEngine:
         if context.get("duration"):
             req["encounter"]["duration"] = context["duration"]
         if context.get("bonusStats"):
-            player["bonusStats"] = {"stats": list(context["bonusStats"])}
+            player["bonusStats"] = deepcopy(context["bonusStats"])
         if "front" in context:
             player["inFrontOfTarget"] = bool(context["front"])
         if context.get("targets", 1) > 1:

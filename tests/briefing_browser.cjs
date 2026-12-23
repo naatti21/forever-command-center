@@ -213,7 +213,7 @@ async function until(check,label) {
         await send("Emulation.setDeviceMetricsOverride",{width:1280,height:800,deviceScaleFactor:1,mobile:false});
         assert(await js("document.querySelectorAll('.equipment-grid .doll-slot').length===19 && !!document.querySelector('.equipment-grid .item-icon')"));
         assert(await js("!!document.querySelector('.doll-inspector .item-tooltip') && document.querySelectorAll('.doll-inspector .segmented button').length===4"));
-        assert(await js(`[...slotUpgrades([], {w:{"3":1,"2":0.5}}, 60, {classFile:"MAGE",level:60}).values()].every(b=>{const r=items.get(b.id).raw;return !(r.armorType>1)&&!r.classAllowlist?.length;})`),"A Mage must not get leather or Druid-only upgrades");
+        assert(await js(`[...slotUpgrades([], {w:{"3":1,"2":0.5}}, 60, {classFile:"MAGE",level:60}).values()].every(b=>{const r=items.get(b.id).raw;return !(r.armorType>1)&&(!r.classAllowlist?.length||r.classAllowlist.includes(8));})`),"A Mage must not get leather or Druid-only upgrades");
         assert(await js(`slotUpgrades([], {w:{"3":1}}, 56, {classFile:"DRUID",level:56}).get(16)?.id!==13385`),"An off-hand item must not be suggested for the main hand");
         assert(await js(`!slotUpgrades([{slot:16,itemID:18717}], {w:{"3":1}}, 60, {classFile:"DRUID",level:60}).has(17)`),"No off-hand suggestion next to a two-handed weapon");
         await js("location.hash='#talents';true");await view("Feral Combat");
@@ -264,7 +264,7 @@ async function until(check,label) {
         await js("Array.from(document.querySelectorAll('.tt-detail button')).find(b=>b.textContent.startsWith('Editing')).click();true");
         await js("Array.from(document.querySelectorAll('.tt-cell')).find(e=>e.textContent.includes('Natural Reaction')).click();true");
         await view("Needs 25 points in Feral Combat");
-        await js("location.hash='#dungeons';true");await view("researched item");
+        await js("location.hash='#dungeons';true");await view("Loot by dungeon");
         assert(await js("document.querySelectorAll('.dungeon-grid .dungeon-card').length>=5 && !!document.querySelector('.dungeon-icons .item-icon')"),"Dungeon card grid missing");
         await js("location.hash='#dungeons/Stratholme';true");await view("Baron Rivendare");
         assert(await js("!!document.querySelector('.dungeon-boss .lib-card') && document.querySelector('.dungeon-head').innerText.includes('Levels')"),"Dungeon detail missing");

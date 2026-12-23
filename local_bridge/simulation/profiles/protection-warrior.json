@@ -132,7 +132,7 @@
        "foodId": 20452,
        "conjuredId": 9421,
        "explosiveId": 260814,
-       "mhImbueId": 3241,
+       "mhImbueId": 12643,
        "extraIds": [
         10646,
         17048,
@@ -166,7 +166,7 @@
         }
        }
       },
-      "talentsString": "05-05050005-150531120300001351",
+      "talentsString": "04-05050005-050530120301021351",
       "profession1": "Engineering",
       "profession2": "Blacksmithing",
       "rotation": {
@@ -1277,7 +1277,6 @@
          }
         },
         {
-         "hide": true,
          "action": {
           "autocastOtherCooldowns": {}
          }

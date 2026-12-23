@@ -68,7 +68,7 @@ dd { margin:0; overflow-wrap:anywhere; }
 #global-search label { flex:1; }
 #global-search input { width:100%; }
 body[data-view=command] .research-controls { display:none; }
-body:not([data-view=research]):not([data-view=exchange]):not([data-view=equipment]):not([data-view=talents]) #role-control { display:none; }
+body:not([data-view=research]):not([data-view=exchange]):not([data-view=equipment]):not([data-view=talents]) #role-control, body.not-druid #role-control { display:none; }
 .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.8rem; }
 .controls { display:flex; flex-wrap:wrap; gap:.55rem; margin:.65rem 0; }
 .brief-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:1rem; align-items:start; }

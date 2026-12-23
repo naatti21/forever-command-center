@@ -341,6 +341,7 @@ async function render() {
             document.body.append(settings);
             view.replaceChildren();
             document.body.dataset.view=id;
+            document.body.classList.toggle("not-druid",Boolean(current())&&current().classFile!=="DRUID");
             document.body.classList.toggle("phone-plan",id==="command" && target!=="pc" && Boolean(driveBackup.briefing()));
             anywhere.displayStatus();
             element(view,"h2",title);
@@ -380,6 +381,9 @@ async function init() {
         get("/research/mission-002-talent-catalog.json"),get("/research/mission-007/candidate.json"),get("/item-icons.json").catch(()=>({})),get("/gear-names.json").catch(()=>({}))]);
     const [legacyTree,legacyDungeons]=await Promise.all([get("/research/legacy-tree.json").catch(()=>null),get("/research/legacy-dungeons.json").catch(()=>null)]);
     workingAssets.set("legacyTree",legacyTree);workingAssets.set("legacyDungeons",legacyDungeons);
+    const [guides,gearCatalog,talentTrees]=await Promise.all([get("/spec-guides.json").catch(()=>null),get("/gear-catalog.json").catch(()=>null),get("/talent-trees.json").catch(()=>null)]);
+    workingAssets.set("guides",guides);workingAssets.set("gearCatalog",gearCatalog);
+    if(talentTrees) workingAssets.set("talentTrees",talentTrees);
     if(legacyDungeons) briefingModel.useDungeonCatalog(legacyModel.dungeonCatalog(legacyDungeons,ui.legacyBands??{}));
     items=new Map(catalogue.items.map(i=>[i.id,i]));
     roadmap=await get(base+"dungeon-roadmap.json");

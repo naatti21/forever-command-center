@@ -3,10 +3,11 @@ local base, ns = "addon/ForeverCommandCenter/", {}
 local view = os.getenv("FCC_VIEW") or "briefing"
 dofile("addon/FCCResearchPack/ResearchData.lua"); dofile("addon/FCCResearchPack/Mission007Candidate.lua")
 local pack = {}
+dofile("addon/FCCResearchPack/GearCatalog.lua")
 for _, item in ipairs(FCCResearchPackData.items) do pack[item.id] = item end
 C_Item = {GetItemInfo=function(id)
-    local item = pack[id]
-    return item and item.name or "Item #" .. id, "item:" .. id, 3, nil, nil, nil, nil, nil, nil, "Interface\\Icons\\item" .. id
+    local item = pack[id] or ns.gear and ns.gear.find(id)
+    return item and item.name or "Item #" .. id, "item:" .. id, item and item.quality or 3, nil, nil, nil, nil, nil, nil, "Interface\\Icons\\item" .. id
 end, GetItemStats=function() return {ITEM_MOD_AGILITY_SHORT=12, ITEM_MOD_STAMINA_SHORT=9} end}
 C_Spell = {GetSpellTexture=function(id) return "Interface\\Icons\\spell" .. id end}
 time, date = os.time, os.date
@@ -46,6 +47,24 @@ end
 ns.playerClass = function() return "DRUID" end
 FCCPersonalDB.simBuild = ns.parseSimBuild("FCCSIM1;ctx=Cat raid boss from behind 3 min;m=DPS 491.6;c=DRUID;t=050021-53200032123012125001-055;th=Bite energy target=35,Barkskin health threshold=60%")
 FCCPersonalDB.items[ids[40]], FCCPersonalDB.items[ids[41]] = "target", "target"
+-- FCC_CLASS shows the same window for another class, wearing plain gear for its level: FCC_CLASS=WARRIOR:34:2 is a
+-- level 34 Warrior with points in the second talent tree.
+local class, level, tree = (os.getenv("FCC_CLASS") or ""):match("^(%u+):(%d+):(%d)$")
+if class then
+    level = tonumber(level)
+    local who, worn = {class=class, level=level, faction="Alliance"}, {}
+    for _, item in ipairs((ns.gear.items(who))) do
+        local slot = ns.gear.slotsFor(item, who)[1]
+        if slot and item.reqLvl <= level - 4 and item.quality <= 3 and ns.gear.canWear(item, who) and next(item.stats)
+            and not (item.type == 13 and item.hand == 4) then worn[slot] = item end
+    end
+    me.classFile, me.className, me.level, me.equipment = class, class:sub(1, 1) .. class:sub(2):lower(), level, {}
+    for slot = 1, 18 do if worn[slot] then me.equipment[#me.equipment + 1] = {slot=slot, itemID=worn[slot].id, link="item:" .. worn[slot].id} end end
+    local first = ns.talentTrees[class] and ns.classTrees(class)[tonumber(tree)].talents[1]
+    me.talents = {{spellID=first[1], rank=first[3], name=first[2]}}
+    ns.playerClass = function() return class end
+    C_Item.GetItemStats, FCCPersonalDB.simBuild, FCCPersonalDB.items = nil, nil, {}
+end
 ns.toggle(); ns.updateSnapshot(me)
 local function press(label)
     local hit = assert(ns.previewFind(label), label)
@@ -66,6 +85,8 @@ local VIEWS = {
     plan=function() ns.showSection("Crafting"); press("Alliance plan") end,
     dream=function() ns.showSection("Crafting"); press("Idol of the Dream") end,
     dungeons=function() ns.showSection("Dungeons") end,
+    upgrades=function() ns.showSection("Upgrades") end,
+    dungeon=function() ns.showSection("Dungeons"); press(ns.gear.places(ns.wearer())[1].name) end,
     targets=function() ns.showSection("Targets") end,
     research=function() ns.showSection("Research") end,
 }

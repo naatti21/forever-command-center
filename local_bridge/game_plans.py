@@ -13,6 +13,7 @@ from pathlib import Path
 
 from .updater import addon_version
 from .anywhere_db import TALENT_CLASSES, TALENT_STRING
+from .classes import GUIDES
 
 FILE_NAME = "AppPlans.lua"
 ADDON_FOLDER = "ForeverCommandCenter"
@@ -76,12 +77,23 @@ def plans_from_profiles(profiles):
     return out[:MAX_PLANS]
 
 
-def render(plans):
+def guides_from_profiles(profiles):
+    """[(key, guide)] for every character whose gear build was chosen by hand on the Equipment page."""
+    return sorted((key, profile["guide"]) for profile_key, profile in profiles.items()
+                  if isinstance(profile, dict) and isinstance(profile.get("guide"), str) and profile["guide"] in GUIDES
+                  for key in character_keys(profile_key))[:MAX_PLANS]
+
+
+def render(plans, guides=()):
     lines = [HEADER, "ns.appPlans = {\n"]
     for key, cls, talents, label, saved in plans:
         lines.append(f"    {{k={_lua_string(key)}, c={_lua_string(cls)}, t={_lua_string(talents)}, "
                      f"l={_lua_string(label)}, s={saved}}},\n")
     lines.append("}\n")
+    if guides:
+        lines.append("ns.appGuides = {\n")
+        lines += [f"    [{_lua_string(key)}] = {_lua_string(guide)},\n" for key, guide in guides]
+        lines.append("}\n")
     return "".join(lines)
 
 
@@ -141,8 +153,9 @@ class GamePlans:
             self.state = {"plans": 0, "writtenAt": None, "status": "addon-update"}
             return self.state
         try:
-            plans = plans_from_profiles(self.profiles())
-            changed = write(folder, render(plans))
+            profiles = self.profiles()
+            plans = plans_from_profiles(profiles)
+            changed = write(folder, render(plans, guides_from_profiles(profiles)))
         except (OSError, ValueError):
             self.state = {"plans": 0, "writtenAt": None, "status": "error"}
             return self.state

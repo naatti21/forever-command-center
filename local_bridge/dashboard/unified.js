@@ -255,6 +255,7 @@ function equipmentPage() {
     } else {
         element(view,"p","No equipment captured. Log in"+(row?" as "+row.name:"")+" and click Sync in the FCC window in WoW.");
     }
+    if(row&&gear) upgradeList(row,gear);
     if(row) savedEquipmentPanel(row,gear);
 }
 function equipmentGrid(row,gear) {
@@ -276,14 +277,15 @@ function equipmentGrid(row,gear) {
             const dl=element(head,"dl","","doll-stats");
             for(const [k,v] of shown) { element(dl,"dt",k);element(dl,"dd",String(v)); }
         }
-        const weights=activeWeights();
+        const weights=gearWeights();
+        guidePicker(head);
         if(weights&&gear) {
             const scores=gear.map(worn=>wornScore(worn,weights)).filter(Number.isFinite);
             const total=scores.reduce((sum,n)=>sum+n,0);
             const score=element(head,"p","","doll-score");
             if (scores.length) {
                 element(score,"strong",total.toFixed(0));
-                score.append(` gear points · ${weightsName()} weights`);
+                score.append(` gear points · ${weights.name}`);
                 if (scores.length < gear.length) score.append(` · partial (${scores.length}/${gear.length} items)`);
             } else score.append("No scorable items");
             element(head,"small",weightsLabel(weights),"muted");
@@ -295,15 +297,14 @@ function equipmentGrid(row,gear) {
                     await render();
                 });
             }
-        } else if(gear && row.level !== 60) {
-            element(head,"small","Leveling equipment","muted");
-        } else if(gear) {
-            const hint=element(head,"p","Rate this gear with your own stat weights: ","fine-print");
-            linkTo(hint,"Simulation → Stat weights","simulation");
+            if(!weights.personal && row.level === 60) {
+                const hint=element(head,"p","For your own numbers: ","fine-print");
+                linkTo(hint,"Simulation → Stat weights","simulation");
+            }
         }
     }
     const inspector=element(center,"div","","doll-inspector");
-    const weightsNow=activeWeights();
+    const weightsNow=gearWeights();
     const upgrades=weightsNow&&gear?slotUpgrades(gear,weightsNow,row?.level??60,row):new Map();
     let chosen;
     function inspect(worn,button,picked=true) {
@@ -314,7 +315,7 @@ function equipmentGrid(row,gear) {
         const best=upgrades.get(worn.slot);
         if(best) {
             const box=element(inspector,"div","","upgrade-callout");
-            element(box,"span","Best researched upgrade","slot-name");
+            element(box,"span","Best upgrade within reach","slot-name");
             itemChip(box,best.id);
             element(box,"strong",pointsText(best.gain)+" points","gain");
         }
@@ -339,7 +340,7 @@ function equipmentGrid(row,gear) {
             const text=element(c,"div","","doll-text");
             element(text,"h3",slot);element(text,"p","Empty");
             const best=upgrades.get(slotID);
-            if(best) { const up=linkTo(text,"↑ "+pointsText(best.gain)+" · "+itemTitle(best.id),"items/"+best.id); up.className="doll-upgrade"; up.title="Best researched item you can wear now in this empty slot"; c.classList.add("doll-has-upgrade"); }
+            if(best) { const up=linkTo(text,"↑ "+pointsText(best.gain)+" · "+itemTitle(best.id),"items/"+best.id); up.className="doll-upgrade"; up.title="Best item you can wear and get now in this empty slot"; c.classList.add("doll-has-upgrade"); }
             continue;
         }
         const suffix=worn.suffixID?gearNames?.suffixes?.[worn.suffixID]:null;
@@ -354,18 +355,47 @@ function equipmentGrid(row,gear) {
         element(text,"h3",slot);
         element(text,"span",label,"doll-name quality-"+quality);
         if(worn.enchantID) element(text,"small",gearNames?.enchants?.[worn.enchantID]??catalogue.enchants.find(e=>e.effectId===worn.enchantID)?.name??"Enchanted","doll-enchant").title="Enchant "+worn.enchantID;
-        const weights=activeWeights();
+        const weights=weightsNow;
         const points=weights && wornScore(worn,weights);
         if(Number.isFinite(points)) element(button,"span",points.toFixed(1),"doll-points").title="Estimated points with the selected spec’s reference stat";
         const best=upgrades.get(slotID);
-        if(best) { const up=element(text,"small","↑ "+pointsText(best.gain)+" · "+itemTitle(best.id),"doll-upgrade"); up.title="Best researched upgrade you can wear now"; }
+        if(best) { const up=element(text,"small","↑ "+pointsText(best.gain)+" · "+itemTitle(best.id),"doll-upgrade"); up.title="Best upgrade you can wear and get now"; }
         if(!chosen) inspect(worn,button,false);
     }
     return weapons;
 }
+// The biggest gains across all slots with where to go for each: a shopping list for the character's build.
+function upgradeList(row,gear) {
+    const weights=gearWeights();
+    if(!weights) return;
+    const ups=[...slotUpgrades(gear,weights,row.level??60,row)].map(([slot,up])=>({slot,...up})).sort((a,b)=>b.gain-a.gain);
+    const box=element(view,"section","","next-upgrades");
+    element(box,"h3","Next upgrades for "+weights.name);
+    if(!ups.length) { element(box,"p",row.level<12?"Item data starts around level 12. Until then, wear what quests give you.":"Nothing better within reach at this level.","muted");return; }
+    const grid=element(box,"div","","lib-grid");
+    for(const up of ups.slice(0,9)) {
+        const card=packItems().get(up.id), el=element(grid,"a","","lib-card q-"+(card.quality??""));
+        el.href="#items/"+up.id;
+        if(!iconFor(el,up.id)) element(el,"span","","item-icon doll-placeholder").setAttribute("aria-hidden","true");
+        const body=element(el,"span","","doll-text");
+        element(body,"span",card.name,"doll-name quality-"+(card.quality??""));
+        element(body,"small",[gearSlots[up.slot-1],sourceText(card)].filter(Boolean).join(" · "),"muted");
+        element(element(el,"span","","lib-marks"),"span",pointsText(up.gain),"upgrade-chip gain");
+    }
+    element(box,"p",weightsLabel(weights)+". World drops are left out: open Item Library to see them.","fine-print");
+}
+// The catalogue's sources where it has them: a researched card may name only the route FCC tested.
+const sources=card=>card.sources?.length?card.sources:card.routes;
+const routeName=r=>r.category==="drop"&&(r.zone||r.npc)?"Drop":ROUTE_NAMES[r.category]??r.category;
+function sourceText(card) {
+    const list=sources(card), r=list.find(r=>r.zone)??list[0];
+    if(!r) return "";
+    const what=r.professionName??(typeof r.faction==="string"?r.faction:null)??r.zone, who=r.category==="quest"?r.name:r.npc??r.npcName;
+    return [routeName(r),what,who].filter(Boolean).join(" · ");
+}
 function savedEquipmentPanel(row,gear) {
     const p=profile();
-    const target=row.level===60 && row.classFile==="DRUID" && !p.gearSpec && gearing(p.role,research[p.role].reference_id);
+    const target=row.level===60 && row.classFile==="DRUID" && !p.gearSpec && ["cat","bear"].includes(currentGuide(row)?.id) && gearing(p.role,research[p.role].reference_id);
     if(!gear&&!target&&!p.savedEquipment&&!Object.keys(p.equipmentSets??{}).length) return;
     const saved=element(view,"details");
     element(saved,"summary","Saved equipment and reference");
@@ -399,7 +429,7 @@ const ROUTE_NAMES = {dungeon:"Dungeon",raid:"Raid",quest:"Quest",crafted:"Crafte
     t0_5:"Tier 0.5 quest",dungeon_currency:"Dungeon currency",reputation:"Reputation",darkmoon:"Darkmoon Faire",pvp:"PvP",boe:"Auction house"};
 const WISH_STATES = [["Target","Want"],["In progress","Working on it"],["Owned","Have it"],["Skip","Skip"]];
 function statLine(key, n) {
-    const name = String(catalogue.stats[key] ?? key).replace(/([a-z])([A-Z])/g, "$1 $2").replace(" Rating", "");
+    const name = String(catalogue.stats[key] ?? {40:"Main hand DPS",41:"Off hand DPS",42:"Ranged DPS"}[key] ?? key).replace(/([a-z])([A-Z])/g, "$1 $2").replace(" Rating", "");
     return key === "27" || name === "Armor" ? `${n} Armor` : `${n > 0 ? "+" : ""}${n} ${name}`;
 }
 function acquisitionRoutes(raw, card) {
@@ -407,7 +437,7 @@ function acquisitionRoutes(raw, card) {
     const add = (kind, text, extra) => { const key = kind + "|" + text; if (!lines.has(key)) lines.set(key, {kind, text, extra}); };
     for (const r of card?.routes ?? []) {
         const profession = r.profession != null ? catalogue.profession?.[r.profession] : null;
-        add(r.category, [r.zone, r.npc || r.npcName, r.name, profession, r.currencyCount && `${r.currencyCount} currency`].filter(Boolean).join(" · "));
+        add(r.category, [r.zone, r.npc || r.npcName, r.name, profession ?? r.professionName, typeof r.faction === "string" ? r.faction : null, r.currencyCount && `${r.currencyCount} currency`].filter(Boolean).join(" · "));
     }
     for (const route of raw?.routes ?? []) {
         const source = Object.values(route.source ?? {})[0];
@@ -437,6 +467,7 @@ function acquisition(parent,id,{observed}={}) {
     const v=raw?.raw.scalingOptions?.["0"];
     const variant=observed?.suffixID?observed:(current()?.equipment??[]).find(e=>e.itemID===id&&e.suffixID);
     const suffixKnown=variant&&gearNames?.suffixStats?.[variant.suffixID]&&v?.randPropPoints;
+    if(v?.weaponDamageMin==null&&raw?.raw.dps) element(tip,"p",`${raw.raw.dps} damage per second`,"tip-line");
     if(v?.weaponDamageMin!=null) {
         const w=element(tip,"p","","tip-line tip-split");
         element(w,"span",`${v.weaponDamageMin} – ${v.weaponDamageMax} Damage`);element(w,"span",`Speed ${raw.raw.weaponSpeed??"?"}`);
@@ -449,15 +480,17 @@ function acquisition(parent,id,{observed}={}) {
         const name=String(effect.buffName??"").replace(/\s*\(\d+\)$/,"");
         element(tip,"p",`${effect.onUse?"Use":effect.proc?"Chance on hit":"Equip"}: ${name&&name!==title?name:"special effect (see the item database)"}`,"tip-line tip-green");
     }
+    if(raw?.raw.randomSuffix&&!variant) element(tip,"p","Random enchantment: the stats vary","tip-line tip-green");
     if(card?.effect) element(tip,"p",card.effect,"tip-line tip-green");
     if (raw?.raw.setName) element(tip,"p",raw.raw.setName,"tip-line tip-set");
     const req=raw?.raw.reqLvl??card?.reqLvl;
-    if(req) element(tip,"p","Requires Level "+req,"tip-line"+(current()&&current().level<req?" loss":""));
+    if(req) element(tip,"p",(raw?.raw.estimatedLevel?"About level ":"Requires Level ")+req,"tip-line"+(current()&&current().level<req?" loss":""));
     if(v?.ilvl) element(tip,"p","Item Level "+v.ilvl,"tip-line tip-ilvl");
-    const weights=activeWeights(), gear=current()?.equipment??current()?.lastKnownEquipment;
+    const weights=gearWeights(), gear=current()?.equipment??current()?.lastKnownEquipment;
     if(weights && canScore(id,variant?.suffixID)) {
         const worn=observed??variant;
-        const own=statScore(itemStats(id,worn?.suffixID,worn?.enchantID),weights);
+        const slot=observed?.slot??gearModel.slotsFor(raw.raw,current())[0];
+        const own=statScore(itemStats(id,worn?.suffixID,worn?.enchantID,slot),weights);
         const box=element(section,"p","","item-worth");
         element(box,"strong",own.toFixed(1)+" points");
         const up=observed?null:upgradeFor(id,weights,gear,variant?.suffixID);
@@ -465,9 +498,8 @@ function acquisition(parent,id,{observed}={}) {
             box.append(" · ");
             element(box,"span",`${pointsText(up.gain)} vs ${up.replaced?itemTitle(up.replaced.itemID):"an empty slot"}`,up.gain>0.05?"gain":up.gain<-0.05?"loss":"muted");
         } else if(up?.same) box.append(" · equipped");
-        element(section,"small","Stats × "+weightsName()+" weights · "+weightsLabel(weights)+(v?.weaponDamageMin!=null?" · weapon damage is not scored":""),"muted");
+        element(section,"small",weightsLabel(weights),"muted");
     } else if (weights) element(section,"p","Score unavailable · incomplete item stats.","fine-print");
-    else if (observed && current()?.level < 60) element(section,"p","Leveling · compare stats and requirements. No level 60 score.","fine-print");
     const routes=acquisitionRoutes(raw,card);
     const reagents=card?.reagents??raw?.source_supplement?.reagents??raw?.routes?.find(r=>r.reagents)?.reagents;
     if(!routes.length&&!reagents&&raw?.pool!=="unresolved") element(section,"p","Acquisition source not recorded.","fine-print");
@@ -478,7 +510,7 @@ function acquisition(parent,id,{observed}={}) {
         const ul=element(how,"ul","","route-list");
         for(const r of routes) {
             const li=element(ul,"li");
-            element(li,"span",ROUTE_NAMES[r.kind]??r.kind,"chip");
+            element(li,"span",routeName({category:r.kind,zone:r.text}),"chip");
             element(li,"span",r.text||"");
         }
         const personal=raw?.source_supplement?.personal_acquisition_profession;
@@ -549,13 +581,16 @@ function itemLibrary(target) {
     const drawSlots=chipButtons(slotChips,slot,[["","All slots"],...slotValues.map(v=>[v,v])]);
     const drawPhase=chipButtons(phaseChips,phase,[["","Any time"],["leveling","Leveling"],["pre-raid","Pre-raid"],["raid","Raid"]]);
     const evidence=options("Research evidence",["Confirmed simulation","Screened"]);
-    const role=options("Role",["cat","bear"]);
+    const role=options("Feral research",["cat","bear"]);
+    if(current()&&current().classFile!=="DRUID") role.parentElement.hidden=true;
+    const mine=select(filters,"Items for",[["mine","My class"],["","Every class"]],()=>run());
+    if(!current()) { mine.value=""; mine.parentElement.hidden=true; }
     const profession=element(element(filters,"label","Profession requirement"),"input");
     const sort=select(filters,"Sort",[["","Default"],["upgrade-now","Biggest upgrade I can wear now"],["upgrade","Biggest upgrade at any level"]],run);
-    if(activeWeights()&&(current()?.equipment??current()?.lastKnownEquipment)) sort.value="upgrade-now";
+    if(gearWeights()&&(current()?.equipment??current()?.lastKnownEquipment)) sort.value="upgrade-now";
     else {
         sort.disabled=true;
-        element(filters,"small",current()?.level<60?"Leveling · compare item stats and sources.":"Upgrade sorting needs observed gear and approved weights.","fine-print");
+        element(filters,"small","Upgrade sorting needs this character's gear: log in and click Sync in the FCC window.","fine-print");
     }
     text.value=ui.itemFilter??"";
     let shown=60;
@@ -570,18 +605,19 @@ function itemLibrary(target) {
             &&(!dungeon.value||i.routes.some(r=>r.zone===dungeon.value))
             &&(!route.value||i.routes.some(r=>r.category===route.value))
             &&(!phase.value||i.horizon===phase.value)
+            &&(mine.value!=="mine"||canWear(items.get(i.id)?.raw,{...current(),level:60}))
             &&(!role.value||i.uses[role.value])
             &&(!evidence.value||(evidence.value==="Confirmed simulation"?i.ranking.some(r=>r.evidence==="confirmed_sim"):i.ranking.some(r=>r.evidence==="screen")))
             &&(!craft||String(items.get(i.id)?.source_supplement?.personal_acquisition_profession??i.requiresProfession??"").toLowerCase().includes(craft)));
-        const weights=activeWeights(), gear=current()?.equipment??current()?.lastKnownEquipment;
+        const weights=gearWeights(), gear=current()?.equipment??current()?.lastKnownEquipment;
         const upgrades=new Map();
-        if(weights&&gear) for(const i of found) { const up=upgradeFor(i.id,weights,gear); if(up) upgrades.set(i.id,up); }
+        if(weights&&gear) for(const i of found) { if(i.phase>1) continue; const up=upgradeFor(i.id,weights,gear); if(up) upgrades.set(i.id,up); }
         const myLevel=current()?.level??60;
         if(sort.value==="upgrade-now") found.splice(0,found.length,...found.filter(i=>(i.reqLvl??items.get(i.id)?.raw.reqLvl??1)<=myLevel));
         if(sort.value.startsWith("upgrade")) found.sort((a,b)=>(upgrades.get(b.id)?.gain??-1e9)-(upgrades.get(a.id)?.gain??-1e9));
         results.replaceChildren();
         drawSlots();drawPhase();
-        element(results,"p",`${found.length} researched items`+(found.length>shown?` · showing ${shown}`:"")+(weights&&gear?" · points from your stat weights":""),"fine-print");
+        element(results,"p",`${found.length} items`+(found.length>shown?` · showing ${shown}`:"")+(weights&&gear?" · points for "+weights.name:""),"fine-print");
         const grid=element(results,"div","","lib-grid");
         for(const i of found.slice(0,shown)) {
             const cardEl=element(grid,"a","","lib-card q-"+(i.quality??""));
@@ -590,8 +626,8 @@ function itemLibrary(target) {
             const body=element(cardEl,"span","","doll-text");
             element(body,"span",i.name,"doll-name quality-"+(i.quality??""));
             const req=i.reqLvl??items.get(i.id)?.raw.reqLvl;
-            const where=i.routes[0];
-            element(body,"small",[i.slot,req?"Level "+req:null,where?(ROUTE_NAMES[where.category]??where.category)+(where.zone?" · "+where.zone:""):null].filter(Boolean).join(" · "),"muted");
+            const where=sources(i).find(r=>r.zone)??sources(i)[0];
+            element(body,"small",[i.slot,req?"Level "+req:null,i.phase>1?"Not out yet":null,where?routeName(where)+(where.zone?" · "+where.zone:""):null].filter(Boolean).join(" · "),"muted");
             const marks=element(cardEl,"span","","lib-marks");
             const wish=profile().items?.[i.id];
             if(current()&&["Target","In progress","Owned"].includes(wish)) element(marks,"span",{Target:"★ Want","In progress":"★ Working",Owned:"✓ Have"}[wish],"chip "+(wish==="Owned"?"evidence-confirmed_sim":"evidence-stale"));
@@ -612,6 +648,11 @@ function itemLibrary(target) {
 // Detail: loot grouped by boss as item cards, upgrades and wishlist marks first.
 function dungeonBand(name) {
     const rows = workingAssets.get("legacyDungeons")?.dungeons ?? [];
+    if (name === "Scarlet Monastery") {
+        const wings = rows.filter(d => d.name.startsWith("Scarlet Monastery"));
+        if (wings.length) return [Math.min(...wings.map(d => d.low)), Math.max(...wings.map(d => d.high))];
+    }
+    name = {"The Temple of Atal'Hakkar":"Sunken Temple", "The Hall of Thanes":"Hall of Thanes"}[name] ?? name;
     const hit = rows.find(d => d.name === name || d.aliases?.includes(name)) ??
         rows.find(d => d.name.startsWith(name) || name.startsWith(d.name.split(":")[0]));
     if (!hit && name === "Blackrock Spire") {
@@ -621,22 +662,29 @@ function dungeonBand(name) {
     return hit ? [hit.low, hit.high] : null;
 }
 function dungeonLoot(d) {
-    const row = current(), gear = row?.equipment ?? row?.lastKnownEquipment, weights = activeWeights();
+    const row = current(), gear = row?.equipment ?? row?.lastKnownEquipment, weights = gearWeights();
     const ups = weights && gear ? slotUpgradesAll(gear, weights, row) : new Map();
-    return d.items.map(id => packItems().get(id)).filter(Boolean).map(card => {
+    // Another class's armour says nothing to this character; without a character everything is listed.
+    const useful = card => !row || !items.get(card.id)?.raw || canWear(items.get(card.id).raw, {...row, level: 60});
+    return d.items.map(id => packItems().get(id)).filter(card => card && useful(card)).map(card => {
         const wish = profile().items?.[card.id];
         return {card, wish, gain: ups.get(card.id) ?? null};
     });
 }
 // Points each researched item would add for this character (wearable now or later), keyed by item id.
+let allUpgrades = {};
 function slotUpgradesAll(gear, weights, row) {
+    // Every dungeon card asks for the same answer, over thousands of items.
+    const key = JSON.stringify([row?.id, row?.level, gear, weights.w, weights.guide?.id]);
+    if (allUpgrades.key === key) return allUpgrades.out;
     const out = new Map();
+    allUpgrades = {key, out};
     for (const card of pack.items) {
         const raw = items.get(card.id)?.raw;
         if (!raw || !canWear(raw, {...row, level: 60})) continue;
         if (isUnique(card, raw) && gear.some(g => g.itemID === card.id)) continue;
         // Best slot for the item, with the same two-hand and off-hand rules as slotUpgrades.
-        const gain = Math.max(-Infinity, ...itemSlotGains(card.id, raw, gear, weights).map(g => g.gain));
+        const gain = Math.max(-Infinity, ...itemSlotGains(card.id, raw, gear, weights, null, {...row, level: 60}).map(g => g.gain));
         if (gain > 0.05) out.set(card.id, gain);
     }
     return out;
@@ -686,24 +734,25 @@ function dungeonPage(target) {
             const grid = element(box, "div", "", "lib-grid");
             for (const e of entries.sort((a, b) => score(b) - score(a))) lootCard(grid, e, d.name);
         }
-        if (!activeWeights()) element(view, "p", current()?.level === 60
-            ? "Apply matching weights in Simulation to compare items."
-            : "Leveling · compare requirements and sources. Level 60 scores are off.", "fine-print");
+        const weights = gearWeights();
+        if (weights) element(view, "p", `Points for ${weights.name}. ${weightsLabel(weights)}.`, "fine-print");
         return;
     }
-    element(view, "p", "Researched loot by dungeon. Dungeons with items on your wishlist or upgrades for you come first.", "fine-print");
-    const grid = element(view, "div", "", "dungeon-grid");
+    element(view, "p", "Loot by dungeon" + (current() ? " that " + (altsModel.CLASS_NAMES[current().classFile] ?? "your class") + " can wear" : "") + ". Dungeons with items on your wishlist or upgrades for you come first.", "fine-print");
+    const grid = element(view, "div", "", "dungeon-grid"), myLevel = current()?.level ?? 60;
+    // While leveling, the dungeons you can enter now come before the ones that only have better loot.
+    const reach = x => myLevel >= 60 ? 0 : x.d.raid ? 0 : x.band && x.band[0] <= myLevel + 2 && x.band[1] >= myLevel - 3 ? 2 : 1;
     const rows = pack.dungeons.map(d => {
         const loot = dungeonLoot(d);
         return {d, loot, band: dungeonBand(d.name), wants: loot.filter(e => e.wish === "Target" || e.wish === "In progress").length,
             ups: loot.filter(e => e.gain != null).length};
-    }).sort((a, b) => b.wants - a.wants || b.ups - a.ups || (a.band?.[0] ?? 99) - (b.band?.[0] ?? 99));
+    }).sort((a, b) => b.wants - a.wants || reach(b) - reach(a) || b.ups - a.ups || (a.band?.[0] ?? 99) - (b.band?.[0] ?? 99));
     for (const {d, loot, band, wants, ups} of rows) {
         const card = element(grid, "a", "", "dungeon-card");
         card.href = "#dungeons/" + encodeURIComponent(d.name);
         const top = element(card, "span", "", "dungeon-card-top");
         element(top, "strong", d.name);
-        if (band) element(top, "span", `${band[0]}–${band[1]}`, "chip");
+        if (band || d.raid) element(top, "span", d.raid ? "Raid" : `${band[0]}–${band[1]}`, "chip");
         const icons = element(card, "span", "", "dungeon-icons");
         for (const e of loot.sort((a, b) => (b.card.quality ?? 0) - (a.card.quality ?? 0)).slice(0, 7)) {
             const holder = element(icons, "span", "", "q-" + (e.card.quality ?? ""));
@@ -711,7 +760,7 @@ function dungeonPage(target) {
             if (!iconFor(holder, e.card.id)) element(holder, "span", "", "item-icon doll-placeholder");
         }
         const foot = element(card, "span", "", "dungeon-card-foot");
-        element(foot, "span", `${loot.length} researched item${loot.length === 1 ? "" : "s"}`, "muted");
+        element(foot, "span", `${loot.length} item${loot.length === 1 ? "" : "s"}`, "muted");
         if (wants) element(foot, "span", `★ ${wants} on wishlist`, "chip evidence-stale");
         if (ups) element(foot, "span", `↑ ${ups} upgrade${ups === 1 ? "" : "s"}`, "chip evidence-confirmed_sim");
     }
@@ -1448,7 +1497,25 @@ function chooseCharacter() {
     document.querySelector("#role").value=profile().role;
     return render();
 }
+// The research pack holds FCC's own Feral findings. The catalogue adds every other item with a known source, so all
+// classes get a library, dungeon loot and upgrades. A researched item keeps its card and gets the current stats.
+function addCatalogue() {
+    const known=new Map(pack.items.map(i=>[i.id,i])), zones=new Map(pack.dungeons.map(d=>[d.name,d]));
+    for(const [id,{raw,card}] of gearModel.unpack(workingAssets.get("gearCatalog"))) {
+        const old=items.get(id);
+        if(old) old.raw={...old.raw,...raw,itemEffects:old.raw.itemEffects,scalingOptions:{"0":{...old.raw.scalingOptions?.["0"],...raw.scalingOptions["0"]}}};
+        else items.set(id,{id,name:raw.name,raw,routes:[]});
+        if(known.has(id)) known.get(id).sources=card.routes; else pack.items.push(card);
+        if(card.phase<2) for(const r of card.routes) if(["dungeon","raid"].includes(r.category)&&r.zone) {
+            if(!zones.has(r.zone)) zones.set(r.zone,{name:r.zone,items:[],raid:r.category==="raid"});
+            const list=zones.get(r.zone).items;
+            if(!list.includes(id)) list.push(id);
+        }
+    }
+    pack.dungeons=[...zones.values()].sort((a,b)=>a.name.localeCompare(b.name));
+}
 function startUnified() {
+    addCatalogue();
     workingAssets.set("packItems",new Map(pack.items.map(i=>[i.id,i])));
     initializeBriefing();
     const core=document.querySelector("#primary-links"), extra=document.querySelector("#secondary-links");
@@ -1475,16 +1542,17 @@ function startUnified() {
 // Weights come from the Simulation page (per character and spec, reference stat = 1).
 // A spec is selected explicitly. Recency never changes a character's comparison role.
 // An item's worth is the sum of weight × stat over its base stats, random suffix and enchant.
-const ITEM_TYPE_SLOTS = {1:[1],2:[2],3:[3],4:[15],5:[5],6:[9],7:[10],8:[6],9:[7],10:[8],11:[11,12],12:[13,14],13:[16],14:[18]};
 function weightsKey() {
     const p = profile();
     if (p.gearSpec && !["cat","bear"].includes(p.gearSpec)) return p.gearSpec;
     return current()?.classFile === "DRUID" ? p.role : undefined;
 }
-function weightsName() {
-    const key = weightsKey();
-    return key ? key.split("-").map(w => w[0].toUpperCase() + w.slice(1)).join(" ") : "Simulated";
+// The build a character plays: chosen on Equipment, else read from its talents. See gear-model.js.
+function currentGuide(row = current(), p = row === current() ? profile() : state.profiles[identity(row)]) {
+    return row ? gearModel.guideFor(row, p, workingAssets.get("guides"), workingAssets.get("talentTrees")) : null;
 }
+const GUIDE_SOURCE = {chosen:"your choice", talents:"from your talents", plan:"from your saved talent plan", default:"no talents spent yet"};
+// The weights the player measured on the Simulation page for this very character, at level 60.
 function activeWeights(spec = weightsKey()) {
     const row = current(), entry = profile().statWeights?.[spec], scope = entry?.scope;
     if (!scope || !row || !scope.job || spec !== weightsKey() || scope.spec !== spec ||
@@ -1492,31 +1560,37 @@ function activeWeights(spec = weightsKey()) {
         scope.level !== 60 || row.level !== scope.level || !Object.keys(entry.w ?? {}).length) return null;
     return entry;
 }
-function itemStats(id, suffixID, enchantID) {
-    const v = items.get(Number(id))?.raw.scalingOptions?.["0"];
-    const out = {};
-    const add = (stats, scale = 1) => { for (const [k, n] of Object.entries(stats ?? {})) out[k] = (out[k] ?? 0) + n * scale; };
-    add(v?.stats);
-    const suffix = suffixID ? gearNames?.suffixStats?.[suffixID] : null;
-    if (suffix && v?.randPropPoints) for (const [k, n] of Object.entries(suffix)) out[k] = (out[k] ?? 0) + Math.round(n * v.randPropPoints / 10000);
-    if (enchantID) add(gearNames?.enchantStats?.[enchantID]);
-    return out;
+// What gear is ranked with: the player's own weights, or the build's built-in ones. A build picked by hand wins over
+// weights measured for another spec.
+function gearWeights() {
+    const guide = currentGuide(), own = activeWeights();
+    if (own && (!guide || guide.source !== "chosen" || guide.spec === own.scope.spec)) {
+        const base = guide?.spec === own.scope.spec ? guide : null, w = {...own.w};
+        // Weights measured before weapon damage was weighed: borrow it from the same spec's guide.
+        for (const k of [40, 41, 42]) if (w[k] == null && base?.w[k] != null) w[k] = base.w[k];
+        return {...own, w, name:guideName(base) ?? weightsName(), personal:true, guide:base};
+    }
+    return guide && {w:guide.w, name:guideName(guide), guide};
 }
-function statScore(stats, weights) {
-    let total = 0;
-    for (const [k, n] of Object.entries(stats)) total += (weights.w[k] ?? 0) * n;
-    return total;
+function guideName(guide) {
+    return guide ? guide.label + (guide.evidence === "estimate" ? " (estimate)" : "") : null;
 }
+function weightsName() {
+    const key = weightsKey();
+    return key ? key.split("-").map(w => w[0].toUpperCase() + w.slice(1)).join(" ") : "Simulated";
+}
+function itemStats(id, suffixID, enchantID, slot) {
+    return gearModel.statsOf(items.get(Number(id))?.raw, slot, {suffix:suffixID ? gearNames?.suffixStats?.[suffixID] : null,
+        enchant:enchantID ? gearNames?.enchantStats?.[enchantID] : null});
+}
+const statScore = (stats, weights) => gearModel.score(stats, weights);
 function canScore(id, suffixID) {
-    const stats = items.get(Number(id))?.raw.scalingOptions?.["0"];
-    return !!stats && (Object.keys(stats.stats??{}).length>0 || !!suffixID) && (!suffixID || !!(gearNames?.suffixStats?.[suffixID] && stats.randPropPoints));
+    const raw = items.get(Number(id))?.raw, stats = raw?.scalingOptions?.["0"];
+    return !!stats && (Object.keys(stats.stats??{}).length>0 || !!suffixID || !!raw.dps) && (!suffixID || !!(gearNames?.suffixStats?.[suffixID] && stats.randPropPoints));
 }
 function wornScore(worn, weights) {
     if (worn && !canScore(worn.itemID, worn.suffixID)) return null;
-    return worn ? statScore(itemStats(worn.itemID, worn.suffixID, worn.enchantID), weights) : 0;
-}
-function slotsFor(id) {
-    return ITEM_TYPE_SLOTS[items.get(Number(id))?.raw.type] ?? [];
+    return worn ? statScore(itemStats(worn.itemID, worn.suffixID, worn.enchantID, worn.slot), weights) : 0;
 }
 // Gain of putting this item on, against the weakest equipped item it would replace (enchant kept off the new item).
 function upgradeFor(id, weights, gear, suffixID) {
@@ -1528,39 +1602,17 @@ function upgradeFor(id, weights, gear, suffixID) {
     const best = itemSlotGains(id, raw, gear, weights, suffixID).sort((a,b)=>b.gain-a.gain)[0];
     return best && {...best, replaced:gear.find(e=>e.slot===best.slot)};
 }
-// Per slot, the researched item that would add the most points and that this character can wear now.
-// What a class may wear: game class ids (as in raw.classAllowlist) and the best armour type at a level.
-const CLASS_IDS = {WARRIOR:1,PALADIN:2,HUNTER:3,ROGUE:4,PRIEST:5,SHAMAN:7,MAGE:8,WARLOCK:9,DRUID:11};
-function maxArmorType(classFile, level) {
-    if (["MAGE","PRIEST","WARLOCK"].includes(classFile)) return 1;
-    if (["ROGUE","DRUID"].includes(classFile)) return 2;
-    if (["HUNTER","SHAMAN"].includes(classFile)) return level >= 40 ? 3 : 2;
-    if (["WARRIOR","PALADIN"].includes(classFile)) return level >= 40 ? 4 : 3;
-    return null;
-}
-function canWear(raw, row) {
-    const classId = CLASS_IDS[row?.classFile];
-    if (raw.classAllowlist?.length && (!classId || !raw.classAllowlist.includes(classId))) return false;
-    if (raw.armorType && [1,3,5,6,7,8,9,10].includes(raw.type)) {
-        const max = maxArmorType(row?.classFile, row?.level ?? 60);
-        if (max == null || raw.armorType > max) return false;
-    }
-    // Weapon proficiencies differ per class and are not modelled yet: only Druids get weapon suggestions.
-    if ([13,14].includes(raw.type) && row?.classFile !== "DRUID") return false;
-    return true;
-}
+const canWear = (raw, row) => gearModel.canWear(raw, row);
 // Points an item adds in each slot it can go in, against what is worn there now.
-function itemSlotGains(id, raw, gear, weights, suffixID) {
+function itemSlotGains(id, raw, gear, weights, suffixID, row = current()) {
     if (!canScore(id,suffixID)) return [];
-    const score = statScore(itemStats(id,suffixID), weights), out = [];
-    // Held-in-off-hand items (handType 3, e.g. Tome of Knowledge) belong in slot 17, not the main hand.
-    const slots = raw.type === 13 && raw.handType === 3 ? [17] : slotsFor(id);
-    const mainHand = gear.find(e => e.slot === 16), offHand = gear.find(e => e.slot === 17);
-    for (const slot of slots) {
+    const out = [], mainHand = gear.find(e => e.slot === 16), offHand = gear.find(e => e.slot === 17);
+    for (const slot of gearModel.slotsFor(raw, row)) {
         const current = gear.find(e => e.slot === slot);
-        if (current?.itemID === id) continue;
+        if (current?.itemID === id || !gearModel.suitsBuild(raw, slot, weights.guide)) continue;
         // An off-hand item can't join a two-handed weapon; a two-hander also replaces the off-hand.
         if (slot === 17 && items.get(mainHand?.itemID)?.raw.handType === 4) continue;
+        const score = statScore(itemStats(id, suffixID, null, slot), weights);
         const alsoReplaced = slot === 16 && raw.handType === 4 && offHand ? wornScore({...offHand, enchantID: 0}, weights) : 0;
         const previous = wornScore(current && {...current, enchantID: 0}, weights);
         if (previous !== null && alsoReplaced !== null) out.push({slot, gain: score - previous - alsoReplaced});
@@ -1570,23 +1622,53 @@ function itemSlotGains(id, raw, gear, weights, suffixID) {
 function isUnique(card, raw) {
     return Boolean(raw?.unique || card.unique || raw?.limitCategory || card.limitCategory);
 }
+// Can this character go and get the item? World drops have no place to go, raids and PvP ranks are for level 60, and a
+// dungeon has to be within reach.
+function withinReach(card, level) {
+    if (card.phase > 1) return false;
+    return !sources(card).length || sources(card).some(r => {
+        if (["raid","pvp"].includes(r.category)) return level >= 60;
+        if (r.category === "drop") return Boolean(r.zone);
+        const band = r.category === "dungeon" ? dungeonBand(r.zone) : null;
+        return !band || band[0] <= level + 3;
+    });
+}
+// Per slot, the item that would add the most points, that this character can wear now and can go and get.
 function slotUpgrades(gear, weights, level, row = current()) {
-    const worn = new Set(gear.map(e => e.itemID)), best = new Map();
+    const worn = new Set(gear.map(e => e.itemID)), best = new Map(), skip = state.profiles[identity(row)]?.items ?? {};
     for (const card of pack.items) {
-        const req = card.reqLvl ?? items.get(card.id)?.raw.reqLvl;
-        // Unknown requirement: only safe to call "wearable now" at the level cap.
-        const raw = items.get(card.id)?.raw;
-        const unique = isUnique(card, raw);
+        const raw = items.get(card.id)?.raw, req = card.reqLvl ?? raw?.reqLvl;
         // A unique item already worn can't go in a second slot; a non-unique one (a second ring) can.
-        if (!raw || !canWear(raw, row) || (unique && worn.has(card.id)) || (req == null ? level < 60 : req > level)) continue;
-        for (const {slot, gain} of itemSlotGains(card.id, raw, gear, weights))
+        if (!raw || (req == null ? level < 60 : req > level) || !canWear(raw, row) || (isUnique(card, raw) && worn.has(card.id)) ||
+            skip[card.id] === "Skip" || !withinReach(card, level)) continue;
+        for (const {slot, gain} of itemSlotGains(card.id, raw, gear, weights, null, row))
             if (gain > 0.05 && gain > (best.get(slot)?.gain ?? 0)) best.set(slot, {id: card.id, gain});
     }
     return best;
 }
 function weightsLabel(weights) {
-    return `${weights.label ?? "Simulated stat weights"} · ${new Date(weights.at * 1000).toLocaleDateString("en")}`;
+    if (weights.personal) return `${weights.label ?? "Simulated stat weights"} · ${new Date(weights.at * 1000).toLocaleDateString("en")}`;
+    const guide = weights.guide;
+    return `Built-in ${guideName(guide)} weights, ${GUIDE_SOURCE[guide.source]}` + (current()?.level < 60 ? " · measured at level 60, so a rough guide while leveling" : "");
 }
 function pointsText(n) {
     return (n > 0 ? "+" : "") + n.toFixed(1);
+}
+// The build the pages rank gear for, with a choice for characters that play something else than their talents say.
+function guidePicker(parent, after) {
+    const row = current(), data = workingAssets.get("guides"), guide = currentGuide();
+    if (!guide) return;
+    const box = element(parent, "label", "Build", "guide-picker"), input = element(box, "select");
+    const auto = gearModel.guideFor(row, {...profile(), guide:undefined}, data, workingAssets.get("talentTrees"));
+    element(input, "option", `Automatic · ${auto.label}`).value = "";
+    for (const [id, g] of Object.entries(data.guides)) if (g.class === row.classFile) element(input, "option", g.label).value = id;
+    input.value = guide.source === "chosen" ? guide.id : "";
+    input.onchange = async () => {
+        const p = profile();
+        if (input.value) p.guide = input.value; else delete p.guide;
+        // Cat and Bear are also the Druid's research role.
+        if (["cat","bear"].includes(input.value)) { p.role = input.value; delete p.gearSpec; document.querySelector("#role").value = p.role; }
+        await save();
+        await (after ?? render)();
+    };
 }
