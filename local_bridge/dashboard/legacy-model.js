@@ -188,7 +188,7 @@ const legacyModel = (() => {
             });
         }
         const spelunker = named.get("novice spelunker");
-        add({name:"Novice Spelunker", kind:"dungeons", who:main, phase:2, cost:0,
+        add({name:"Novice Spelunker", kind:"dungeons", who:null, phase:2, cost:0,
             done:spelunker ? progress(spelunker).done : 0, total:spelunker ? progress(spelunker).total : 0}, false);
         for (const {file, name} of classes) {
             const who = people.find(row => row.classFile === file) ?? null;
@@ -200,7 +200,7 @@ const legacyModel = (() => {
                     phase:!first ? 8 : who && who === main && hours <= data.mainHours ? 4 : hours <= data.shortHours ? 4.5 : 6, cost:hours}, who && who.level >= level);
             }
         }
-        add({name:"Rank 3", kind:"pvp", who:main, hours:data.pvpHours, phase:4.5, cost:data.pvpHours}, false);
+        add({name:"Rank 3", kind:"pvp", who:null, hours:data.pvpHours, phase:4.5, cost:data.pvpHours}, false);
         for (const row of rows) if (row.complete === true && !claimed.has(plainName(row.name))) extra += count(row.points) ? row.points : 0;
         const budget = Math.max(0,...people.map(row => count(row.legacy?.pointBudget) ? row.legacy.pointBudget : 0));
         const earned = Math.max(extra,budget), need = Math.max(0,data.target-earned);
@@ -217,7 +217,7 @@ const legacyModel = (() => {
             cost:[step.gold ? `about ${step.gold} g` : null, step.needLevel ? `needs level ${step.needLevel}, now ${step.who.level}`
                 : step.who ? null : `needs level ${step.minLevel}`].filter(Boolean).join(" · ")};
         if (step.kind === "level") return {what:who ? `${who}: level ${step.who.level} to ${step.level}` : `New ${step.className}: level 1 to ${step.level}`, cost:about(step.hours)+" of play"};
-        if (step.kind === "dungeons") return {what:`${who ?? "One character"}: every level 15-25 dungeon on the same character`, cost:step.total ? `${step.done} of ${step.total} done` : ""};
+        if (step.kind === "dungeons") return {what:"Every level 15-25 dungeon, your characters together", cost:step.total ? `${step.done} of ${step.total} done` : ""};
         return {what:"PvP rank 3, any character from level 10", cost:"about 30 Warsong Gulch games, half of them won"};
     }
 

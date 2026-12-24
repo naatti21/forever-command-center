@@ -17,7 +17,7 @@ step Journeyman Engineer | Vesi: Engineering 20 to 150 | about 10 g
 step Journeyman Leatherworker | Vanu: Leatherworking 120 to 150 | about 14 g
 step Journeyman Tailor | Vesi: Tailoring 40 to 150 | about 20 g
 step Journeyman Blacksmith | Rauta: Blacksmithing to 150 | about 20 g · needs level 10, now 6
-step Novice Spelunker | Vanu: every level 15-25 dungeon on the same character | 
+step Novice Spelunker | Every level 15-25 dungeon, your characters together | 
 step Expert Alchemist | Myrsky: Alchemy 150 to 225 | about 5 g · needs level 20, now 8
 step Expert Enchanter | Vanu: Enchanting 150 to 225 | about 8 g
 step Expert Engineer | Vesi: Engineering 150 to 225 | about 16 g · needs level 20, now 12
@@ -40,7 +40,7 @@ done Rank 3
 done Explorer
 earned 12 need 4
 step Journeyman Blacksmith | Nobody has it yet: Blacksmithing to 150 | about 20 g · needs level 10
-step Novice Spelunker | Vanu: every level 15-25 dungeon on the same character | 
+step Novice Spelunker | Every level 15-25 dungeon, your characters together | 
 step Expert Enchanter | Vanu: Enchanting 150 to 225 | about 8 g
 step Expert Engineer | Vesi: Engineering 151 to 225 | about 16 g
 later Novice Shaman | Myrsky: level 20 to 25 | about 6 h of play
@@ -58,7 +58,7 @@ step Journeyman Engineer | Nobody has it yet: Engineering to 150 | about 10 g ·
 step Journeyman Leatherworker | Nobody has it yet: Leatherworking to 150 | about 14 g · needs level 10
 step Journeyman Tailor | Nobody has it yet: Tailoring to 150 | about 20 g · needs level 10
 step Journeyman Blacksmith | Nobody has it yet: Blacksmithing to 150 | about 20 g · needs level 10
-step Novice Spelunker | Uusi: every level 15-25 dungeon on the same character | 
+step Novice Spelunker | Every level 15-25 dungeon, your characters together | 
 step Expert Alchemist | Nobody has it yet: Alchemy 150 to 225 | about 5 g · needs level 20
 step Expert Enchanter | Nobody has it yet: Enchanting 150 to 225 | about 8 g · needs level 20
 step Expert Engineer | Nobody has it yet: Engineering 150 to 225 | about 16 g · needs level 20

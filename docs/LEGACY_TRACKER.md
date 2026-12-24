@@ -28,6 +28,8 @@ file); `tools/build_anywhere.py` copies them into `addon/ForeverCommandCenter/Le
 `route` of `legacy-model.js` and in `ns.legacyRoute`, and `tests/fixtures/legacy-route.txt` keeps the two equal
 (rewrite with `node tests/test_legacy_model.cjs --write`).
 
+Novice Spelunker adds up across the characters (Teemu 2026-12-24: one dungeon on the Mage finished it).
+
 Order: crafting 150, Novice Spelunker, crafting 225 up to 50 g, the highest character's next level point when it is
 within 45 h, then level 25s and PvP rank 3 by hours, the dear 225s and the long level points. A challenge counts as done when the game says so or a saved character
 already meets it. Challenges are matched by name ("Journeyman Alchemist", "Novice Druid", "Rank 3"), so a localized

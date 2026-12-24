@@ -100,7 +100,7 @@ function ns.legacyRoute(challenges, roster)
     local spelunker = named["novice spelunker"]
     local done, total = 0, 0
     if spelunker then done, total = ns.legacyProgress(spelunker) end
-    add({name="Novice Spelunker", kind="dungeons", who=main, phase=2, cost=0, done=done, total=total}, false)
+    add({name="Novice Spelunker", kind="dungeons", phase=2, cost=0, done=done, total=total}, false)
     for _, file in ipairs(CLASS_ORDER) do
         local class, who, first = CLASS_NAMES[file], nil, true
         for _, c in ipairs(people) do if c.classFile == file then who = c; break end end
@@ -115,7 +115,7 @@ function ns.legacyRoute(challenges, roster)
             add({name=name, kind="level", className=class, level=level, who=who, hours=hours, phase=phase, cost=hours}, seen)
         end
     end
-    add({name="Rank 3", kind="pvp", who=main, hours=data.pvpHours, phase=4.5, cost=data.pvpHours}, false)
+    add({name="Rank 3", kind="pvp", hours=data.pvpHours, phase=4.5, cost=data.pvpHours}, false)
     for _, row in ipairs(challenges or {}) do
         if row.complete == true and not claimed[plainName(row.name)] then extra = extra + (tonumber(row.points) or 0) end
     end
@@ -151,7 +151,7 @@ function ns.legacyStepText(step)
         return who and who .. ": level " .. step.who.level .. " to " .. step.level or "New " .. step.className .. ": level 1 to " .. step.level,
             "about " .. math.max(1, math.floor(step.hours + 0.5)) .. " h of play"
     elseif step.kind == "dungeons" then
-        return (who or "One character") .. ": every level 15-25 dungeon on the same character",
+        return "Every level 15-25 dungeon, your characters together",
             step.total > 0 and step.done .. " of " .. step.total .. " done" or ""
     end
     return "PvP rank 3, any character from level 10", "about 30 Warsong Gulch games, half of them won"

@@ -52,7 +52,8 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
             // The route follows the roster of the same ruleset: Vanu's own steps are marked, Hardcore is left out.
             const route=page.locator(".legacy-route");
             assert.match(await route.textContent(),/Route: next 13 points, cheapest first.*3 of 16 earned/);
-            assert.match(await route.locator("li.mine").filter({hasText:"Novice Spelunker"}).textContent(),/same character.*1 of 3 done/);
+            assert.match(await route.locator("li").filter({hasText:"Novice Spelunker"}).textContent(),/characters together.*1 of 3 done/);
+            assert.equal(await route.locator("li.mine").filter({hasText:"Vanu Naatti"}).count()>0,true);
             assert.match(await route.locator("li").filter({hasText:"Novice Mage"}).textContent(),/Vesi Kirnu: level 22 to 25/);
             assert.doesNotMatch(await route.textContent(),/Hard Only|Unse En/);
             const art=page.locator(".legacy-icon.has-art");
