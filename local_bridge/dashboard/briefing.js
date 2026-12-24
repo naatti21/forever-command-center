@@ -121,7 +121,7 @@ function briefingFacts(header,row,rested) {
     if(valid(measured)) element(header,"p",`Measured rested XP: ${number(measured)} · ${shownTime(row.restedXP==null?row.lastKnownRestedXPAt:row.capturedAt)}`);
     if(!rested.reason) {
         const where=rested.resting===true?"Last seen in a rest area":rested.resting===false?"Last seen outside a rest area":"Rest area not observed";
-        const growth=rested.capRaised?"above the modeled cap, so the game's real cap is higher":rested.growing?`growing, ${rested.hours.toFixed(1)} h to full`:rested.hours===0||rested.fullness>=1?"full":
+        const growth=rested.capRaised?"above the modeled cap, so the game's real cap is higher":rested.growing?`growing, full in ${altsModel.durationText(rested.hours)} (${fullTime(rested)})`:rested.hours===0||rested.fullness>=1?"full":
             rested.resting===false?"not growing; log out in an inn, a city or a sleeping bag to earn more":"not counted as growing";
         element(header,"p",`Estimate · ${restLabel(rested)} · ${capText(rested)} · ${where} · ${growth}`+(rested.rankAssumed?" · Well Rested rank not yet observed":""));
         if (rested.fromEmpty) element(header,"small","Starting pool not reported. Only modeled gains since the last observation are counted.");
@@ -180,7 +180,7 @@ function briefingNext(parent,row,runs) {
         const c=card("Play next","");
         const h=element(c,"h3",play.e.name,"class-"+String(play.e.classFile??"").toLowerCase());
         element(c,"p",`Level ${play.e.level} ${play.e.className??altsModel.CLASS_NAMES[play.e.classFile]??play.e.classFile??""} · ${restLabel(play.r)}`);
-        element(c,"small","Highest estimated rested percentage.","fine-print");
+        element(c,"small",play.r.growing?`Highest rested of your characters · full in ${altsModel.durationText(play.r.hours)}`:"Highest rested of your characters.","fine-print");
         if(identity(play.e)!==identity(row)) action(c,"Select "+play.e.firstName,()=>pick(identity(play.e))).className="secondary";
         h.title="Rested pool estimate";
     } else {
@@ -449,9 +449,7 @@ function phoneBriefing(drive) {
         if (t.capRaised) return "Above estimated cap";
         if (t.fullness>=1) return t.rankAssumed?"Estimated cap reached":"Pool full";
         if (!t.growing) return t.resting===false?"Outside rest area":"Rest area unconfirmed";
-        const hours=Math.ceil(t.hours);
-        const duration=hours>=24?Math.floor(hours/24)+"d "+hours%24+"h":hours+"h";
-        return "~"+duration+" to full"+(t.rankAssumed?" · base cap":"");
+        return "Full in ~"+altsModel.durationText(t.hours)+(t.rankAssumed?" · base cap":"");
     }
     const ranked=[...rows].sort((a,b)=>(pool(b).fraction??-1)-(pool(a).fraction??-1) || a.name.localeCompare(b.name));
     const best=ranked.find(r=>pool(r).fraction>0);

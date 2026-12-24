@@ -90,6 +90,10 @@ function restLabel(r) {
     const full = r.fullness >= 0.999 && !r.rankAssumed && !r.capRaised;
     return (r.assumed && percent >= 1 ? "≥ " : "") + value + "% rested" + (full ? " · full" : r.growing ? " ↑" : "");
 }
+// The local time when a growing pool is full.
+function fullTime(r) {
+    return new Date(Date.now()+r.hours*3600000).toLocaleString("en",{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+}
 // Where the pool is full, as a share of the level. Only certain when the Well Rested rank is known
 // and the game's measurement stayed under the model; otherwise the real cap is at least this.
 function capText(r) {
@@ -123,7 +127,7 @@ function characterCard(parent,row) {
     element(c,"p",row.isResting===true?"Rest area at observation":row.isResting===false?"Outside rest area at observation":"Resting status unknown");
     if (rest.reason) element(c,"p","Estimate unavailable. "+rest.reason+".");
     else {
-        element(c,"p",`Conditional estimate: ${rest.assumed?"at least ":""}${number(Math.round(rest.xp))} XP · ${fmt.format(rest.fraction*100)}% of level · ${capText(rest)} · ${rest.capRaised?"time to full unknown, above the modeled cap":rest.hours==null?"not growing outside a rest area":fmt.format(rest.hours)+" h to cap"}`);
+        element(c,"p",`Conditional estimate: ${rest.assumed?"at least ":""}${number(Math.round(rest.xp))} XP · ${fmt.format(rest.fraction*100)}% of level · ${capText(rest)} · ${rest.capRaised?"time to full unknown, above the modeled cap":rest.hours==null?"not growing outside a rest area":"full in "+altsModel.durationText(rest.hours)+(rest.growing?" ("+fullTime(rest)+")":"")}`);
         progress(c,"Estimated rested pool fullness",rest.fullness,1);
     }
     showProfessions(c,row);
@@ -223,13 +227,14 @@ function rosterPage() {
         if(r.reason) element(rest,"small",row.level>=60?"–":"Not reported","muted");
         else {
             progress(rest,"Estimated rested pool fullness",r.fullness,1);
-            element(rest,"small",restLabel(r),"muted");
+            element(rest,"small",r.growing?restLabel(r).replace(" ↑",""):restLabel(r),"muted");
+            if(r.growing) element(rest,"small","Full in "+altsModel.durationText(r.hours),"muted alt-full").title="About "+fullTime(r);
         }
         const profs=element(tr,"td"); profs.dataset.label="Professions"; professionChips(profs,row);
         const gold=element(tr,"td",altsModel.gold(row.goldCopper),"alt-gold"); gold.dataset.label="Gold";
         const seen=element(tr,"td",altsModel.ago(row.capturedAt,now),"alt-seen"); seen.dataset.label="Seen"; seen.title=shownTime(row.capturedAt);
     }
-    element(view,"p","Rested shows the estimated rested XP as a share of the level: a full pool is 150% (more with Legacy Well Rested); ↑ means it is still growing. Train means the skill has reached the cap of the current trainer rank.","fine-print");
+    element(view,"p","Rested shows the estimated rested XP as a share of the level: a full pool is 150% (more with Legacy Well Rested). Full in tells when a character that rests in an inn or city reaches it. Train means the skill has reached the cap of the current trainer rank.","fine-print");
     const more=element(view,"details","","alt-details");
     element(more,"summary","Detailed cards: XP, rested estimate and observation history");
     const grid=element(more,"div","","cards");
@@ -340,7 +345,7 @@ function equipmentGrid(row,gear) {
             const text=element(c,"div","","doll-text");
             element(text,"h3",slot);element(text,"p","Empty");
             const best=upgrades.get(slotID);
-            if(best) { const up=linkTo(text,"↑ "+pointsText(best.gain)+" · "+itemTitle(best.id),"items/"+best.id); up.className="doll-upgrade"; up.title="Best item you can wear and get now in this empty slot"; c.classList.add("doll-has-upgrade"); }
+            if(best) { const up=linkTo(text,"↑ "+pointsText(best.gain)+" · "+itemTitle(best.id),"items/"+best.id); up.className="doll-upgrade"; c.classList.add("doll-has-upgrade"); }
             continue;
         }
         const suffix=worn.suffixID?gearNames?.suffixes?.[worn.suffixID]:null;
@@ -349,7 +354,7 @@ function equipmentGrid(row,gear) {
         const button=action(c,"",()=>inspect(worn,button));
         button.className="doll-button q-"+quality;
         button.setAttribute("aria-pressed","false");
-        button.title=slot+": "+label;
+        button.dataset.itemId=worn.itemID;button.dataset.slot=slotID;
         if(!iconFor(button,worn.itemID)) element(button,"span","","item-icon doll-placeholder").setAttribute("aria-hidden","true");
         const text=element(button,"span","","doll-text");
         element(text,"h3",slot);
@@ -359,7 +364,7 @@ function equipmentGrid(row,gear) {
         const points=weights && wornScore(worn,weights);
         if(Number.isFinite(points)) element(button,"span",points.toFixed(1),"doll-points").title="Estimated points with the selected spec’s reference stat";
         const best=upgrades.get(slotID);
-        if(best) { const up=element(text,"small","↑ "+pointsText(best.gain)+" · "+itemTitle(best.id),"doll-upgrade"); up.title="Best upgrade you can wear and get now"; }
+        if(best) { const up=element(text,"small","↑ "+pointsText(best.gain)+" · "+itemTitle(best.id),"doll-upgrade"); up.dataset.itemId=best.id; }
         if(!chosen) inspect(worn,button,false);
     }
     return weapons;
@@ -450,11 +455,11 @@ function acquisitionRoutes(raw, card) {
     }
     return [...lines.values()];
 }
-function acquisition(parent,id,{observed}={}) {
+// The part that reads like the game's tooltip. The item card and the hover card (item-hover.js) share it.
+function itemTooltip(section,id,{observed}={}) {
     const raw=items.get(id), card=packItems().get(id);
     const quality=raw?.raw.quality??card?.quality??"";
     const title=observed?.link?.match(/\|h\[([^\]]+)\]\|h/)?.[1]??raw?.name??card?.name??"Item #"+id;
-    const section=element(parent,"article","","item-card");
     const tip=element(section,"div","","item-tooltip q-"+quality);
     const heading=element(tip,"div","","item-label");
     iconFor(heading,id);
@@ -487,6 +492,11 @@ function acquisition(parent,id,{observed}={}) {
     const req=raw?.raw.reqLvl??card?.reqLvl;
     if(req) element(tip,"p",(raw?.raw.estimatedLevel?"About level ":"Requires Level ")+req,"tip-line"+(current()&&current().level<req?" loss":""));
     if(v?.ilvl) element(tip,"p","Item Level "+v.ilvl,"tip-line tip-ilvl");
+    return {raw,card,variant};
+}
+function acquisition(parent,id,{observed}={}) {
+    const section=element(parent,"article","","item-card");
+    const {raw,card,variant}=itemTooltip(section,id,{observed});
     const weights=gearWeights(), gear=current()?.equipment??current()?.lastKnownEquipment;
     if(weights && canScore(id,variant?.suffixID)) {
         const worn=observed??variant;
@@ -957,6 +967,7 @@ function researchGearGrid(parent, row) {
             ?? gearNames?.enchants?.[entry.enchant]);
         const cell = element(grid, "a", "", "research-slot q-" + itemQuality(entry.id));
         cell.href = "#items/" + entry.id;
+        if (entry.randomSuffix) cell.dataset.suffix = entry.randomSuffix;
         if (!iconFor(cell, entry.id)) element(cell, "span", "", "item-icon doll-placeholder").setAttribute("aria-hidden", "true");
         const text = element(cell, "span", "", "doll-text");
         element(text, "small", WOWSIMS_SLOTS[i] ?? "", "slot-name");

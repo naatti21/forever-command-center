@@ -401,6 +401,20 @@ ns.showSection("Overview"); assert(visible("Rested not reported"))
 -- Rested is a share of the level, as in game: 1.5 levels of rested XP is 150%, not 100%.
 ns.updateSnapshot({name="Synthetic Druid",level=20,classFile="DRUID",xp=100,xpMax=1000,restedXP=1500})
 ns.showSection("Overview"); assert(visible("Rested 150%"))
+-- The time to a full pool reads in days and hours, as in the app.
+equal(ns.durationText(0.4),"under an hour"); equal(ns.durationText(5),"5 h"); equal(ns.durationText(48),"2 d"); equal(ns.durationText(52.2),"2 d 5 h")
+local pool={level=20,xpMax=1000,restedXP=1000,isResting=true,capturedAt=1000,legacy={allocations={}}}
+equal(ns.restedText(pool,1000),"100% · full in 3 d 8 h")
+equal(ns.restedText(pool,1000+8*3600),"105% · full in 3 d")
+equal(ns.restedText(pool,1000+30*86400),"150% · full")
+pool.legacy.allocations={{tree="Adventure",rank=5,name="Well Rested"}}
+equal(ns.restedText(pool,1000),"100% · full in 4 d 11 h")
+pool.legacy=nil; equal(ns.restedText(pool,1000),"at least 100% · full in 3 d 8 h")
+pool.isResting=false; equal(ns.restedText(pool,1000+30*86400),"100%")
+pool.restedXP=1600; equal(ns.restedText(pool,1000),"at least 160%")
+pool.restedXP=nil; equal(ns.restedText(pool,1000),nil)
+pool.isResting=true; equal(ns.restedText(pool,1000+8*3600),"at least 5% · full in 9 d 16 h")
+pool.level=60; equal(ns.restedText(pool,1000),nil)
 ns.showSection("Talents"); click("Build"); assert(visible("Import a "), "importing a build stays on the Talents tab")
 testGear(60,"bear","Synthetic",false)
 testGear(60,"cat","Different",false)
@@ -413,7 +427,7 @@ end
 pickCloak()
 assert(visible("Feral Cat · 14.9 estimated points"))
 local oldTooltip, hovered = GameTooltip
-GameTooltip={SetOwner=noop,Show=noop,SetHyperlink=function(_,link) hovered=link end}
+GameTooltip={SetOwner=noop,Show=noop,Hide=noop,AddLine=noop,SetHyperlink=function(_,link) hovered=link end}
 local heading=assert(visible("Idol of the Dream")).parent
 heading.scripts.OnEnter(heading)
 GameTooltip=oldTooltip
@@ -444,6 +458,36 @@ FCCDB.characters={a={name="Synthetic Mage",className="Mage",classFile="MAGE",lev
     b={name="Synthetic Druid",className="Druid",classFile="DRUID",level=52}}
 ns.updateSnapshot({name="Synthetic Mage",level=15,classFile="MAGE",professions={{name="Tailoring",rank=35,maxRank=75}}})
 assert(not ns.feralResearch())
+do  -- Hover and right-click: stats, worn comparison and gear targets without opening the item.
+    local savedTip, lines, compared, hidden = GameTooltip, {}, 0, 0
+    GameTooltip=setmetatable({AddLine=function(_,t) lines[#lines+1]=t end,SetText=function(_,t) lines[#lines+1]=t end,
+        AddDoubleLine=function(_,a,b) lines[#lines+1]=a.." = "..b end,Hide=function() hidden=hidden+1 end},{__index=function() return noop end})
+    GameTooltip_ShowCompareItem=function() compared=compared+1 end
+    local function said(text) for _,l in ipairs(lines) do if l:find(text,1,true) then return true end end end
+    ns.updateSnapshot({name="Synthetic Mage",level=30,classFile="MAGE",equipment={}})
+    ns.showSection("Upgrades")
+    local best=assert(visible("Best for "),"upgrades are listed"); local item
+    for _,f in ipairs(frames) do if shown(f) and f.scripts.OnEnter and rawget(f,"arrow") then item=f; break end end
+    item.scripts.OnEnter(item)
+    assert(said("points over what you wear now") and said("right-click to mark as target")); equal(compared,1)
+    item.scripts.OnLeave(item); equal(hidden,1)
+    local id; item.scripts.OnClick(item,"RightButton")
+    for k,v in pairs(FCCPersonalDB.items) do if v=="target" then id=k end end
+    assert(id and visible("Target"),"right-click marks the target and stays on the list"); assert(visible("Best for "))
+    item.scripts.OnClick(item,"RightButton"); equal(FCCPersonalDB.items[id],nil)
+    -- An empty slot on the paperdoll names its upgrade.
+    lines={}; ns.showSection("Gear")
+    assert(visible("Empty|cff")); local slot
+    for _,f in ipairs(frames) do if rawget(f,"detail") and f.scripts.OnEnter and shown(f) then slot=f; break end end
+    slot.scripts.OnEnter(slot); assert(said("Upgrade: "))
+    -- The Briefing card lists every character's rested pool.
+    FCCDB.characters.r={name="Resting Rogue",classFile="ROGUE",level=20,xpMax=1000,restedXP=1000,isResting=true,capturedAt=time(),legacy={allocations={}}}
+    lines={}; ns.showSection("Overview")
+    for _,f in ipairs(frames) do if rawget(f,"restedText") then f.scripts.OnEnter(f) end end
+    assert(said("Resting Rogue 20 = 100% · full in 3 d 8 h"))
+    FCCDB.characters.r=nil; GameTooltip=savedTip; GameTooltip_ShowCompareItem=nil
+    ns.updateSnapshot({name="Synthetic Mage",level=15,classFile="MAGE",professions={{name="Tailoring",rank=35,maxRank=75}}})
+end
 ns.showSection("Research"); assert(visible("Best gear for Frost") and visible("DPS, simulated at level 60")); assert(not visible("Mission ") and not visible("Earlier studies"))
 ns.showSection("Patch"); assert(visible("Patch findings here are Feral Druid simulations"))
 ns.showSection("Gear"); assert(not visible("Role: "), "no Cat/Bear filter for a Mage")
