@@ -1,0 +1,85 @@
+# Scenarios for the Legacy route, read by tests/test_legacy_model.cjs and tests/legacy_tracker_spec.lua.
+# char Name CLASS level [budget=n] [Profession=rank ...] | done/open <challenge> | expect lines: "steps" and "later".
+# Rewrite the expectations with: node tests/test_legacy_model.cjs --write
+case roster of seven
+char Vanu DRUID 35 Leatherworking=120 Enchanting=60
+char Vasama HUNTER 13 Skinning=80
+char Vesi MAGE 12 Tailoring=40 Engineering=20
+char Repo ROGUE 10
+char Myrsky SHAMAN 8 Herbalism=30
+char Rauta WARRIOR 6
+done Novice Druid
+open Novice Spelunker
+earned 1 need 15
+step Journeyman Alchemist | Myrsky: Alchemy to 150 | about 5 g · needs level 10, now 8
+step Journeyman Enchanter | Vanu: Enchanting 60 to 150 | about 6 g
+step Journeyman Engineer | Vesi: Engineering 20 to 150 | about 10 g
+step Journeyman Leatherworker | Vanu: Leatherworking 120 to 150 | about 14 g
+step Journeyman Tailor | Vesi: Tailoring 40 to 150 | about 20 g
+step Journeyman Blacksmith | Rauta: Blacksmithing to 150 | about 20 g · needs level 10, now 6
+step Novice Spelunker | Every level 15-25 dungeon, your characters together | 
+step Expert Alchemist | Myrsky: Alchemy 150 to 225 | about 5 g · needs level 20, now 8
+step Expert Enchanter | Vanu: Enchanting 150 to 225 | about 8 g
+step Expert Engineer | Vesi: Engineering 150 to 225 | about 16 g · needs level 20, now 12
+step Expert Leatherworker | Vanu: Leatherworking 150 to 225 | about 45 g
+step Experienced Druid | Vanu: level 35 to 45 | about 40 h of play
+step Rank 3 | PvP rank 3, any character from level 10 | about 30 Warsong Gulch games, half of them won
+step Novice Hunter | Vasama: level 13 to 25 | about 15 h of play
+step Novice Mage | Vesi: level 12 to 25 | about 16 h of play
+later Novice Rogue | Repo: level 10 to 25 | about 18 h of play
+later Novice Shaman | Myrsky: level 8 to 25 | about 21 h of play
+later Novice Warrior | Rauta: level 6 to 25 | about 23 h of play
+later Novice Paladin | New Paladin: level 1 to 25 | about 29 h of play
+later Novice Priest | New Priest: level 1 to 25 | about 29 h of play
+later Novice Warlock | New Warlock: level 1 to 25 | about 29 h of play
+case main at 45 with points
+char Vanu DRUID 45 budget=9 Leatherworking=230 Enchanting=150
+char Vesi MAGE 25 Tailoring=150 Engineering=151
+char Myrsky SHAMAN 20 Alchemy=225
+done Rank 3
+done Explorer
+earned 12 need 4
+step Journeyman Blacksmith | Nobody has it yet: Blacksmithing to 150 | about 20 g · needs level 10
+step Novice Spelunker | Every level 15-25 dungeon, your characters together | 
+step Expert Enchanter | Vanu: Enchanting 150 to 225 | about 8 g
+step Expert Engineer | Vesi: Engineering 151 to 225 | about 16 g
+later Novice Shaman | Myrsky: level 20 to 25 | about 6 h of play
+later Novice Hunter | New Hunter: level 1 to 25 | about 29 h of play
+later Novice Paladin | New Paladin: level 1 to 25 | about 29 h of play
+later Novice Priest | New Priest: level 1 to 25 | about 29 h of play
+later Novice Rogue | New Rogue: level 1 to 25 | about 29 h of play
+later Novice Warlock | New Warlock: level 1 to 25 | about 29 h of play
+case nothing observed
+char Uusi PRIEST 1
+earned 0 need 16
+step Journeyman Alchemist | Nobody has it yet: Alchemy to 150 | about 5 g · needs level 10
+step Journeyman Enchanter | Nobody has it yet: Enchanting to 150 | about 6 g · needs level 10
+step Journeyman Engineer | Nobody has it yet: Engineering to 150 | about 10 g · needs level 10
+step Journeyman Leatherworker | Nobody has it yet: Leatherworking to 150 | about 14 g · needs level 10
+step Journeyman Tailor | Nobody has it yet: Tailoring to 150 | about 20 g · needs level 10
+step Journeyman Blacksmith | Nobody has it yet: Blacksmithing to 150 | about 20 g · needs level 10
+step Novice Spelunker | Every level 15-25 dungeon, your characters together | 
+step Expert Alchemist | Nobody has it yet: Alchemy 150 to 225 | about 5 g · needs level 20
+step Expert Enchanter | Nobody has it yet: Enchanting 150 to 225 | about 8 g · needs level 20
+step Expert Engineer | Nobody has it yet: Engineering 150 to 225 | about 16 g · needs level 20
+step Expert Leatherworker | Nobody has it yet: Leatherworking 150 to 225 | about 45 g · needs level 20
+step Novice Priest | Uusi: level 1 to 25 | about 29 h of play
+step Rank 3 | PvP rank 3, any character from level 10 | about 30 Warsong Gulch games, half of them won
+step Novice Druid | New Druid: level 1 to 25 | about 29 h of play
+step Novice Hunter | New Hunter: level 1 to 25 | about 29 h of play
+step Novice Mage | New Mage: level 1 to 25 | about 29 h of play
+later Novice Paladin | New Paladin: level 1 to 25 | about 29 h of play
+later Novice Rogue | New Rogue: level 1 to 25 | about 29 h of play
+later Novice Shaman | New Shaman: level 1 to 25 | about 29 h of play
+later Novice Warlock | New Warlock: level 1 to 25 | about 29 h of play
+later Novice Warrior | New Warrior: level 1 to 25 | about 29 h of play
+later Expert Tailor | Nobody has it yet: Tailoring 150 to 225 | about 68 g · needs level 20
+case target reached
+char Vanu DRUID 60 budget=16
+earned 16 need 0
+later Journeyman Alchemist | Nobody has it yet: Alchemy to 150 | about 5 g · needs level 10
+later Journeyman Enchanter | Vanu: Enchanting to 150 | about 6 g
+later Journeyman Engineer | Nobody has it yet: Engineering to 150 | about 10 g · needs level 10
+later Journeyman Leatherworker | Vanu: Leatherworking to 150 | about 14 g
+later Journeyman Tailor | Nobody has it yet: Tailoring to 150 | about 20 g · needs level 10
+later Journeyman Blacksmith | Nobody has it yet: Blacksmithing to 150 | about 20 g · needs level 10

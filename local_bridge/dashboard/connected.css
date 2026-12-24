@@ -294,6 +294,13 @@ button:disabled{opacity:.55;cursor:default}
 .legacy-next h4,.legacy-category { margin:.9rem 0 .4rem; font-size:.95rem; }
 .legacy-run { padding-left:1.1rem; margin:.3rem 0 .6rem; }
 .legacy-run li { margin:.25rem 0; }
+.legacy-route progress { width:100%; }
+.legacy-steps { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)); gap:.35rem 1.6rem; padding-left:1.5rem; margin:.6rem 0; }
+.legacy-steps li { padding:.3rem 0; }
+.legacy-steps li::marker { color:var(--gold); }
+.legacy-steps li.mine strong { color:var(--gold); }
+.legacy-steps small { display:block; color:var(--muted); }
+.legacy-steps small.legacy-suggest { color:var(--rest); }
 .legacy-close { display:grid; gap:.2rem; padding:.4rem 0; border-top:1px solid var(--border); }
 .legacy-close small { color:var(--missing); }
 .fine-print { font-size:.8rem; }

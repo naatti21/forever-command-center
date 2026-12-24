@@ -1,6 +1,6 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON, ns = ...
-local VERSION, SCHEMA = "0.26.0", 2
+local VERSION, SCHEMA = "0.27.0", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
@@ -417,6 +417,18 @@ local function snapshotSoon()
     local after=type(C_Timer)=="table" and C_Timer.After
     if type(after)~="function" or not pcall(after,2,run) then run() end
 end
+local function legacySoon()
+    if not ready or not loggedIn or legacyPending then return end
+    local generation=loginGeneration
+    legacyPending=true
+    local function refreshLegacy()
+        if generation~=loginGeneration then return end
+        legacyPending=nil
+        if ready and loggedIn then captureLegacy(); snapshot(characterIdentity()) end
+    end
+    local after=type(C_Timer)=="table" and C_Timer.After
+    if type(after)~="function" or not pcall(after,1,refreshLegacy) then refreshLegacy() end
+end
 frame:SetScript("OnEvent",function(_,event,arg)
     if windowEvents[event] then
         local opened = not event:find("CLOSE", 1, true)
@@ -476,21 +488,12 @@ frame:SetScript("OnEvent",function(_,event,arg)
     elseif event=="QUEST_LOG_UPDATE" then
         questRows=nil
         if ready and loggedIn then snapshot(characterIdentity()) end
-    elseif legacyEvents[event] then
-        if ready and loggedIn and not legacyPending then
-            local generation=loginGeneration
-            legacyPending=true
-            local function refreshLegacy()
-                if generation~=loginGeneration then return end
-                legacyPending=nil
-                if ready and loggedIn then captureLegacy(); snapshot(characterIdentity()) end
-            end
-            local after=type(C_Timer)=="table" and C_Timer.After
-            if type(after)~="function" or not pcall(after,1,refreshLegacy) then refreshLegacy() end
-        end
+    elseif legacyEvents[event] then legacySoon()
     elseif talentEvents[event] then
         talentStatus=nil
         if ready and loggedIn then snapshot(characterIdentity()) end
+        -- Legacy points are spent through the same trait system as talents.
+        if event=="TRAIT_CONFIG_UPDATED" then legacySoon() end
     elseif event=="PLAYER_REGEN_ENABLED" then
         if ready and loggedIn and talentStatus=="deferred" then snapshot(characterIdentity()) end
     elseif ready and loggedIn and (event~="PLAYER_XP_UPDATE" or plain(arg)=="player") then
@@ -504,6 +507,7 @@ SlashCmdList.FCC=function(msg)
     if ns and ns.toggle and (msg == nil or (type(msg)=="string" and msg:match("^%s*$"))) then ns.toggle(); return end
     if type(msg)=="string" and msg:match("^%s*sim%s*$") and ns and ns.importSimBuild then ns.importSimBuild(); return end
     if type(msg)=="string" and msg:match("^%s*sync%s*$") then syncApi.syncNow(); return end
+    if type(msg)=="string" and msg:match("^%s*route%s*$") and ns and ns.toggleLegacyPopup then ns.toggleLegacyPopup(); return end
     local autoArg = type(msg)=="string" and msg:match("^%s*autosync%s*(%a*)%s*$")
     if autoArg then
         if autoArg=="off" then FCCDB.autoSync=false elseif autoArg=="on" then FCCDB.autoSync=nil end
@@ -514,7 +518,7 @@ SlashCmdList.FCC=function(msg)
     if type(msg)=="string" and msg:match("^%s*help%s*$") then
         for _,line in ipairs({"FCC commands:",
             "/fcc · open or close the window (also the minimap button)",
-            "/fcc legacy · missing Legacy challenges · /fcc import · paste a package from the app",
+            "/fcc legacy · Legacy route and challenges · /fcc route · the small route window · /fcc import · paste a package from the app",
             "/fcc sim · paste a talent plan from the app's Talents or Simulation page (the talent window then marks the next talent)",
             "/fcc sync · save game data for the desktop and phone apps now (reloads the UI)",
             "/fcc autosync on|off · reload to save data when AFK in a rest area (default on)",

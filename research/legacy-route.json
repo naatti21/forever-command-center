@@ -1,0 +1,29 @@
+{
+ "schemaVersion": 1,
+ "purpose": "What each Legacy point costs, for the suggested route to the points one character can spend. Hours and gold are estimates and only decide the order.",
+ "target": 16,
+ "sources": {
+  "points": "https://worldofwarcraft.blizzard.com/en-gb/news/24307383/get-to-know-the-world-of-warcraft-forever-legacy-system",
+  "names": "https://warcraft.wiki.gg/wiki/Legacy_Challenges",
+  "hours": "https://www.icy-veins.com/wow-forever/news/level-30-in-wow-forever-youre-not-even-a-quarter-of-the-way-to-60/",
+  "gold": "https://rankedboost.com/world-of-warcraft/forever/professions/cost-to-level/",
+  "craftLevels": "https://wowforevertierlist.com/professions/leveling-guide",
+  "pvp": "https://www.wowhead.com/forever/guide/pvp-overview-ranking-rewards"
+ },
+ "note": "hoursLeft: median hours from a level to 60 (levels between are interpolated), not split by rested. Gold is per step, read 2026-12-24; prices move. PvP hours are FCC's estimate for about 30 Warsong Gulch games with half of them won. Not verified in the game.",
+ "hoursLeft": [[1, 177], [25, 148], [30, 135], [40, 98], [45, 77], [50, 53], [59, 5], [60, 0]],
+ "shortHours": 30,
+ "mainHours": 45,
+ "cheapGold": 50,
+ "pvpHours": 10,
+ "levels": [[25, "Novice"], [45, "Experienced"], [60, "Master"]],
+ "skills": [[150, "Journeyman", 10], [225, "Expert", 20], [300, "Artisan", 35]],
+ "crafts": [
+  {"name": "Alchemy", "title": "Alchemist", "gold": [5, 5]},
+  {"name": "Enchanting", "title": "Enchanter", "gold": [6, 8]},
+  {"name": "Engineering", "title": "Engineer", "gold": [10, 16]},
+  {"name": "Leatherworking", "title": "Leatherworker", "gold": [14, 45]},
+  {"name": "Tailoring", "title": "Tailor", "gold": [20, 68]},
+  {"name": "Blacksmithing", "title": "Blacksmith", "gold": [20, 68]}
+ ]
+}

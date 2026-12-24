@@ -106,3 +106,42 @@ console.log("Legacy model passed: tree gates and prerequisites, unknown nodes, c
     const odd = model.characters(tree, [{name:"Y", level:20, legacy:{pointBudget:5, allocations:[{tree:"Adventure", nodeID:999, rank:5, name:"Brand New Perk"}]}}])[0];
     assert.deepEqual(odd.perks, [{key:null, rank:5, name:"Brand New Perk"}]);
 }
+
+// The suggested route, equal to the addon's (tests/legacy_tracker_spec.lua reads the same scenarios).
+const routeData = JSON.parse(readFileSync(__dirname+"/../research/legacy-route.json","utf8"));
+const alts = require("../local_bridge/dashboard/alts-model.js");
+const classes = alts.CLASSES.map(file => ({file, name:alts.CLASS_NAMES[file]}));
+const plans = {DRUID:["Leatherworking","Enchanting"], SHAMAN:["Herbalism","Alchemy"], MAGE:["Tailoring","Engineering"], WARRIOR:["Mining","Blacksmithing"]};
+const planned = file => plans[file] ?? [];
+const fixture = __dirname+"/fixtures/legacy-route.txt";
+const cases = [], kept = [];
+for (const line of readFileSync(fixture,"utf8").split(/\r?\n/)) {
+    const [word,...rest] = line.split(" "), last = cases.at(-1);
+    if (word === "earned" || word === "step" || word === "later") { last.expect.push(line); continue; }
+    if (line) kept.push(line);
+    if (word === "case") cases.push({line, rows:[], people:[], expect:[]});
+    else if (word === "char") {
+        const [name,classFile,level,...more] = rest, person = {name, classFile, level:Number(level), professions:[], legacy:{}};
+        for (const [key,value] of more.map(x => x.split("="))) {
+            if (key === "budget") person.legacy.pointBudget = Number(value);
+            else person.professions.push({name:key, rank:Number(value), maxRank:300});
+        }
+        last.people.push(person);
+    } else if (word === "done" || word === "open") last.rows.push({name:rest.join(" "), points:1, complete:word === "done", criteria:[]});
+}
+const routeLines = c => {
+    const r = model.route(routeData,c.rows,c.people,{classes,planned});
+    const show = (word,step) => { const t = model.stepText(step); return `${word} ${step.name} | ${t.what} | ${t.cost}`; };
+    return [`earned ${r.earned} need ${r.need}`, ...r.steps.map(s => show("step",s)), ...r.later.slice(0,6).map(s => show("later",s))];
+};
+if (process.argv.includes("--write")) {
+    require("node:fs").writeFileSync(fixture, kept.map(line => {
+        const next = kept[kept.indexOf(line)+1], c = cases.filter(x => kept.indexOf(x.line) <= kept.indexOf(line)).at(-1);
+        return line + (c && (!next || next.startsWith("case ")) ? "\n"+routeLines(c).join("\n") : "");
+    }).join("\n")+"\n");
+} else for (const c of cases) assert.deepEqual(c.expect, routeLines(c), c.line);
+assert.equal(cases.length, 4);
+assert.equal(model.craftTitle(routeData,"Alchemy",225), "Expert Alchemist");
+assert.equal(model.craftTitle(routeData,"Mining",150), null);
+assert.equal(model.route(null,[],[]), null);
+assert.equal(Math.round(model.levelHours(routeData,40,45)), 21);

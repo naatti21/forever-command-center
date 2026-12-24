@@ -1,6 +1,6 @@
 # PROJECT_STATE: Forever Command Center
 
-Updated: 2026-12-24 · Version: 0.26.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+Updated: 2026-12-24 · Version: 0.27.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
 
 ## What it is
 
@@ -30,6 +30,8 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 - Early-December audits and plans live in `docs/history/` (history, not current state). Root keeps the agent rules, `CHANGELOG.md`, user guides (`README.md`, `MOBILE_SETUP.md`, `ADDON_USER_GUIDE.md`) and the living references `DATA_CONTRACT.md`, `SYNC_PROTOCOL.md`, `DATA_PROVENANCE.md`, `DESIGN_SYSTEM.md`.
 
 ## Done (main)
+
+0.27.0: Legacy route (Teemu 2026-12-24: bring the point research into FCC, with a movable pop-up when points are unspent or the view opens). Data `research/legacy-route.json`; rules in `legacy-model.js` `route` and addon `LegacyRoute.lua`, kept equal by `tests/fixtures/legacy-route.txt`; details in `docs/LEGACY_TRACKER.md`. The addon Legacy tab opens on Route. The pop-up state is in `FCCPersonalDB.ui` (`legacyPopup` false = no auto-open, `legacyPopClosedAt` = points when closed, `legacyPopX/Y`). TRAIT_CONFIG_UPDATED now rereads Legacy ranks. The TOC changed. Not seen in the real client: challenge names (from the wiki), the hook on `LegacySystemFrame`, dragging.
 
 0.26.0: Item stats on hover (Teemu 2026-12-24: no clicking back and forth). `dashboard/item-hover.js` serves every `#items/<id>` link and `data-item-id` element: card for mouse and keyboard, bottom sheet for touch; `itemTooltip` in `unified.js` draws the stats for it and the item card. Rested time is written by `altsModel.durationText` and addon `ns.durationText`; addon `ns.restedEstimate` repeats the app's rested model. Addon hover goes through `ns.itemTip`. TOC file list unchanged. Not seen in the real client: worn item beside the tooltip (`GameTooltip_ShowCompareItem`), right-click on rows, one points line per tooltip.
 

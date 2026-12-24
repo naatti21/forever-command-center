@@ -468,6 +468,11 @@ do
     assert(third.challenges[1].complete and third.allocations[1].rank==2 and third.allocationCapturedAt==2)
     assert(not login({hardcore=true,capturedAt=4,allocations={}}).challenges)
     assert(not login({capturedAt=5,challenges={}}).allocations)
+    -- Spending a Legacy point changes a trait config; the new ranks are read without another achievement.
+    login({hardcore=false, capturedAt=6, challenges={}, allocations={}})
+    observed = {hardcore=false, capturedAt=7, challenges={}, allocations={{rank=1}}}
+    event("TRAIT_CONFIG_UPDATED")
+    assert(FCCDB.characters[characterKey("Sync", "Tester")].legacy.allocations[1].rank==1)
 end
 -- Bags, bank and recipes: kept when the game does not answer; bank read only while its window is open.
 do

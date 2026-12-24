@@ -49,6 +49,13 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
             assert.doesNotMatch(await wc.textContent(),/In range|Suggested level/);
             await page.getByRole("button",{name:/^Well Rested, rank 1 of 5/}).waitFor();
             assert.equal(await page.locator(".legacy-tree").count(),3);
+            // The route follows the roster of the same ruleset: Vanu's own steps are marked, Hardcore is left out.
+            const route=page.locator(".legacy-route");
+            assert.match(await route.textContent(),/Route: next 13 points, cheapest first.*3 of 16 earned/);
+            assert.match(await route.locator("li").filter({hasText:"Novice Spelunker"}).textContent(),/characters together.*1 of 3 done/);
+            assert.equal(await route.locator("li.mine").filter({hasText:"Vanu Naatti"}).count()>0,true);
+            assert.match(await route.locator("li").filter({hasText:"Novice Mage"}).textContent(),/Vesi Kirnu: level 22 to 25/);
+            assert.doesNotMatch(await route.textContent(),/Hard Only|Unse En/);
             const art=page.locator(".legacy-icon.has-art");
             if(width!==1200) {
                 await art.nth(20).waitFor();
@@ -81,6 +88,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
             assert.match(optimizer,/level=27&points=3.*rank_well_rested=1/);
             assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
             await page.locator("#character").selectOption({label:"Hard Only"});
+            await route.waitFor({state:"detached"});
             await page.getByText(/Challenge import unknown/).waitFor();
             assert.equal(await sfk.count(),0);
             assert(await page.locator(".legacy-node.open").count()>0);

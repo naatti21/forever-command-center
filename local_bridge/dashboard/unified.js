@@ -1351,6 +1351,35 @@ function legacyPage() {
     if(typeof selected?.legacy?.hardcore!=="boolean") intro.append(" · Ruleset unknown. The ledger uses this character’s own import.");
     if(status?.status!=="ready") intro.append(" · Saved data may not include recent game changes.");
 
+    // The suggested route to the points one character can spend, from research/legacy-route.json.
+    const routeRows=typeof selected?.legacy?.hardcore==="boolean"?snapshots.filter(row=>row.legacy?.hardcore===selected.legacy.hardcore):selected?[selected]:[];
+    const route=selected&&selected.legacy?.hardcore!==true?legacyModel.route(workingAssets.get("legacyRoute"),ledger.rows,routeRows,
+        {classes:altsModel.CLASSES.map(file=>({file,name:altsModel.CLASS_NAMES[file]})),planned:file=>altsModel.planNames(classPlan(file))}):null;
+    if(route) {
+        const box=element(page,"article","","legacy-route");
+        const top=element(box,"div","","legacy-section-head");
+        element(top,"h3",route.need?`Route: next ${route.need} point${route.need===1?"":"s"}, cheapest first`:"Every point a character can spend is earned");
+        element(top,"span",`${route.earned} of ${route.target} earned`,"muted");
+        const bar=element(box,"progress");bar.max=route.target;bar.value=Math.min(route.target,route.earned);bar.setAttribute("aria-label","Legacy points earned toward the route");
+        const draw=(host,step)=>{
+            const text=legacyModel.stepText(step), item=element(host,"li","",step.who&&step.who.id===selected.id?"mine":"");
+            element(item,"strong",text.what);
+            element(item,"small",["+1 "+step.name,text.cost].filter(Boolean).join(" · "));
+            if(step.kind==="level"&&step.who) element(item,"small",restLabel(briefRest(step.who,Date.now()/1000)),"legacy-suggest");
+        };
+        if(route.steps.length) { const list=element(box,"ol","","legacy-steps");for(const step of route.steps.slice(0,6)) draw(list,step); }
+        if(route.steps.length>6) {
+            // The rest is folded on a phone, where the whole list would push everything else far down.
+            const rest=element(box,"details");rest.open=window.innerWidth>700;element(rest,"summary",`Then ${route.steps.length-6} more to reach ${route.target}`);
+            const list=element(rest,"ol","","legacy-steps");list.start=7;for(const step of route.steps.slice(6)) draw(list,step);
+        }
+        if(route.later.length) {
+            const more=element(box,"details");element(more,"summary",route.need?"If you skip one, or want more":"More points, for cosmetics");
+            const list=element(more,"ul","","legacy-steps");for(const step of route.later.slice(0,6)) draw(list,step);
+        }
+        element(box,"p",`A character can spend ${route.target} points; points above that only bring cosmetics. Level whoever has the most rested. Gold and hours are estimates: prices move, and the hours are what a typical player needed.`,"fine-print");
+    }
+
     // Next up: missing dungeons someone on the roster can run now, and the challenges closest to done.
     const sameRules=row=>typeof selected?.legacy?.hardcore==="boolean"?row.legacy?.hardcore===selected.legacy.hardcore:row.id===selected?.id;
     const inBand=d=>snapshots.filter(row=>sameRules(row)&&Number.isInteger(row.level)&&row.level>=d.low&&row.level<=d.high);

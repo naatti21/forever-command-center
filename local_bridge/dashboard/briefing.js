@@ -63,6 +63,9 @@ function knownCraftingMilestone(row) {
 }
 // True when the shared Legacy ledger reports this profession's skill milestone as not yet done.
 function craftingMilestoneOpen(row, profession, skill, ledger=briefingModel.challenges(snapshots,row).rows) {
+    // The game names them "Journeyman Alchemist"; the skill itself may stand in a criterion instead.
+    const title=legacyModel.craftTitle(workingAssets.get("legacyRoute"),profession,skill)?.toLowerCase();
+    if (title && ledger.some(group=>group.complete===false && group.name?.trim().toLowerCase()===title)) return true;
     return ledger.flatMap(group=>group.complete===true?[]:[{...group},...group.criteria])
         .some(c=>c.complete===false && c.name?.toLowerCase().includes(profession.toLowerCase()) && new RegExp(`\\b${skill}\\b`).test(c.name));
 }

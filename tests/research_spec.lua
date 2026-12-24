@@ -175,6 +175,7 @@ for _,width in ipairs({640, 1440}) do
     click("Briefing")
     sameSize("Briefing")
     assert(loadfile(base .. "Legacy.lua"))("ForeverCommandCenter",ns)
+    assert(loadfile(base .. "LegacyRoute.lua"))("ForeverCommandCenter",ns)
     local challenge={name="Novice Spelunker",id=62031,complete=false, points=1, criteria={
         {index=1,name="Shadowfang Keep",assetID=4275,complete=false},
         {index=2,name="Wailing Caverns"},
@@ -200,13 +201,13 @@ for _,width in ipairs({640, 1440}) do
     local finished={id=64016,name="Novice Spelunker",points=1,complete=true}
     alt.legacy.challenges={finished}
     ns.updateSnapshot(main)
-    click("Legacy"); assert(not visible("Novice Spelunker"), "To do hides finished challenges")
+    click("Legacy"); click("To do"); assert(not visible("Novice Spelunker"), "To do hides finished challenges")
     click("Complete"); click("Novice Spelunker"); equal(state("Shadowfang Keep"),"Complete")
     FCCDB.characters={}
     main.legacy.challenges={challenge,finished}
     assert(#ns.briefingDungeons(main,{})==0, "challenge aliases also merge without alts")
     ns.updateSnapshot({name="Synthetic Mage",level=22,legacy={capturedAt=1700000000,challenges={challenge}}})
-    click("Legacy")
+    click("Legacy"); click("To do")
     assert(visible("In range now")); equal(state("Shadowfang Keep"),"Level 20-30")
     assert(not visible("Wailing Caverns"))
     equal(state("Novice Spelunker"),"1/3 · +1")
@@ -216,11 +217,11 @@ for _,width in ipairs({640, 1440}) do
     equal(state("Wailing Caverns"),"Not observed"); equal(state("The Deadmines"),"Complete")
     ns.updateSnapshot({name="Vanu Naatti",level=27,legacy={capturedAt=1700000000,pointBudget=4,challenges={challenge},
         allocations={{tree="Adventure",nodeID=1,rank=2,name="Well Rested"},{tree="Professions",nodeID=2,rank=1}}}})
-    ns.showSection("Legacy")
+    ns.showSection("Legacy"); click("To do")
     assert(visible("Legacy points · 3/4 spent · 1 free") and visible("Adventure 2 · Professions 1 · Resourcefulness 0"))
     assert(visible("In range now") and visible("Shadowfang Keep"))
     ns.updateSnapshot({name="Vanu Naatti",level=52,legacy={capturedAt=1700000000,challenges={challenge}}})
-    ns.showSection("Legacy")
+    ns.showSection("Legacy"); click("To do")
     assert(not visible("In range now") and not visible("Shadowfang Keep"))
     -- The only in-range dungeon is on the last page of the list.
     local many = {}
@@ -230,7 +231,7 @@ for _,width in ipairs({640, 1440}) do
     end
     many[19]={id=70019,name="Zoned out",complete=false,points=1,criteria=challenge.criteria}
     ns.updateSnapshot({name="Synthetic Mage",level=22,legacy={capturedAt=1700000000,challenges=many}})
-    ns.showSection("Legacy")
+    ns.showSection("Legacy"); click("To do")
     assert(visible("Challenge 01") and visible("Page 1 of 5") and not visible("Zoned out"))
     for _=1,4 do click("Next") end
     assert(visible("Page 5 of 5") and visible("Zoned out"))
@@ -244,6 +245,44 @@ for _,width in ipairs({640, 1440}) do
     click("Shadowfang Keep")
     assert(visible("Zoned out") and state("Shadowfang Keep")=="Level 20-30 · In range now" and visible("Sync"))
     sameSize("Legacy suggestion")
+    -- The route opens first and follows the characters; the small window opens for free points only.
+    do
+        FCCDB.characters={}
+        FCCPersonalDB.ui.legacyPopup, FCCPersonalDB.ui.legacyPopClosedAt=nil,nil
+        local pop
+        local function popped() for _,f in ipairs(frames) do if f.name=="FCCLegacyRoutePopup" then pop=f end end; return pop~=nil and pop.visible end
+        local function druid(budget, rank)
+            return {name="Vanu Naatti",classFile="DRUID",level=35,professions={{name="Leatherworking",rank=120,maxRank=150}},
+                legacy={capturedAt=1,pointBudget=budget,challenges={challenge},allocations={{tree="Adventure",nodeID=1,rank=rank,name="Well Rested"}}}}
+        end
+        ns.closeLegacyPopup()
+        ns.updateSnapshot(druid(3,3)); assert(not popped(), "nothing to spend, no window")
+        ns.showSection("Legacy")
+        assert(visible("Next 13 points, cheapest first") and visible("3 of 16 earned"))
+        assert(visible("Vanu Naatti: Leatherworking 120 to 150"))
+        for _=1,2 do click("Next") end; assert(visible("Vanu Naatti: level 35 to 45"))
+        ns.updateSnapshot(druid(4,3)); assert(popped() and visible("1 Legacy point to spend") and visible("Suggested: Well Rested 4/5"))
+        assert(visible("Next for you") and visible("On your account"))
+        ns.closeLegacyPopup(); ns.updateSnapshot(druid(4,3)); assert(not popped(), "closed stays closed for the same points")
+        ns.updateSnapshot(druid(5,3)); assert(popped(), "a new point opens it again")
+        ns.updateSnapshot(druid(5,5)); assert(not popped(), "spent points close it")
+        FCCPersonalDB.ui.legacyPopup=false
+        ns.updateSnapshot(druid(6,5)); assert(not popped(), "off means off")
+        ns.toggleLegacyPopup(); assert(popped() and visible("Auto-open: off")); click("Auto-open: off"); assert(visible("Auto-open: on"))
+        ns.toggleLegacyPopup(); assert(not popped())
+        local fight=InCombatLockdown
+        InCombatLockdown=function() return true end
+        ns.updateSnapshot(druid(7,5)); assert(not popped(), "never opens in combat")
+        InCombatLockdown=fight
+        ns.updateSnapshot(druid(5,5))
+        -- Beside the game's own Legacy window.
+        local hooks={}
+        LegacySystemFrame={HookScript=function(_,k,v) hooks[k]=v end,IsShown=function() return false end}
+        ns.hookLegacyWindow(); hooks.OnShow(); assert(popped()); hooks.OnHide(); assert(not popped())
+        LegacySystemFrame=nil
+        ns.updateSnapshot({name="Hc",level=20,legacy={hardcore=true,capturedAt=1,challenges={challenge}}})
+        ns.showSection("Legacy"); assert(visible("not Hardcore"))
+    end
     ns.updateSnapshot({name="Synthetic Druid",level=22,classFile="DRUID",equipment={{slot=15,itemID=1}}})
     click("Gear"); click("Dungeons"); click("The Deadmines")
     assert(visible("Smite's Mighty Hammer")); assert(visible("Mr. Smite"))

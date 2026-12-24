@@ -135,7 +135,93 @@ const legacyModel = (() => {
             (b.row.level ?? 0) - (a.row.level ?? 0) || a.row.name.localeCompare(b.row.name));
     }
 
-    return {slug, dungeonKey, matchAllocations, trees, dungeonCatalog, progress, overview, openDungeons, characters};
+    // ---- Route: which points to earn next ----------------------------------
+    // Costs come from research/legacy-route.json. The addon's LegacyRoute.lua holds the same rules and
+    // tests/fixtures/legacy-route.txt keeps the two equal.
+    const plainName = text => typeof text === "string" ? text.trim().toLowerCase() : "";
+    const craftTitle = (data, craft, skill) => {
+        const row = data?.crafts.find(c => c.name === craft), tier = data?.skills.find(([n]) => n === skill);
+        return row && tier ? `${tier[1]} ${row.title}` : null;
+    };
+    // Median hours of play from one level to another.
+    function levelHours(data, from, to) {
+        const left = level => {
+            const next = data.hoursLeft.findIndex(([l]) => l >= level);
+            const [high, after] = data.hoursLeft[next], [low, before] = data.hoursLeft[Math.max(0,next-1)];
+            return high === low ? after : before + (after-before)*(level-low)/(high-low);
+        };
+        return Math.max(0,left(from)-left(to));
+    }
+    const skillOf = (row, craft) => {
+        const live = Array.isArray(row.professions) && row.professions.length ? row.professions : row.lastKnownProfessions;
+        const found = (Array.isArray(live) ? live : []).find(p => p?.name === craft);
+        return count(found?.rank) ? found.rank : 0;
+    };
+
+    // rows: the merged challenge ledger. roster: characters of one ruleset. planned(classFile): its professions.
+    // Steps come cheapest first until the target is reached; `later` holds what follows.
+    function route(data, rows, roster, {classes = [], planned = () => []} = {}) {
+        if (!data) return null;
+        const people = roster.filter(row => row && typeof row.name === "string" && Number.isInteger(row.level))
+            .sort((a,b) => b.level-a.level || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+        const main = people[0] ?? null, named = new Map();
+        for (const row of rows) named.set(plainName(row.name),row);
+        const claimed = new Set();
+        let extra = 0;
+        const steps = [];
+        // A challenge is done when the game says so or a saved character already meets it.
+        const add = (step, seen) => {
+            const row = named.get(plainName(step.name));
+            claimed.add(plainName(step.name));
+            if (row?.complete === true || seen) { extra += 1; return; }
+            steps.push({...step, challenge:row ?? null, order:steps.length});
+        };
+        for (const craft of data.crafts) {
+            const holders = people.map(row => ({row, rank:skillOf(row,craft.name)}));
+            const best = holders.reduce((a,b) => b.rank > (a?.rank ?? 0) ? b : a, null);
+            const who = best?.row ?? people.find(row => planned(row.classFile).includes(craft.name)) ?? null;
+            data.skills.forEach(([skill,,level],i) => {
+                const gold = craft.gold[i] ?? null;
+                add({name:craftTitle(data,craft.name,skill), kind:"craft", craft:craft.name, skill, from:Math.max(best?.rank ?? 0,data.skills[i-1]?.[0] ?? 0), who, gold,
+                    needLevel:who && who.level < level ? level : null, minLevel:level,
+                    phase:i === 0 ? 1 : gold == null ? 7 : gold <= data.cheapGold ? 3 : 5, cost:gold ?? 0}, (best?.rank ?? 0) >= skill);
+            });
+        }
+        const spelunker = named.get("novice spelunker");
+        add({name:"Novice Spelunker", kind:"dungeons", who:null, phase:2, cost:0,
+            done:spelunker ? progress(spelunker).done : 0, total:spelunker ? progress(spelunker).total : 0}, false);
+        for (const {file, name} of classes) {
+            const who = people.find(row => row.classFile === file) ?? null;
+            const next = data.levels.filter(([level,title]) => !(who && who.level >= level) && named.get(plainName(`${title} ${name}`))?.complete !== true);
+            for (const [level,title] of data.levels) {
+                const hours = levelHours(data,who?.level ?? 1,level), first = next[0]?.[0] === level;
+                add({name:`${title} ${name}`, kind:"level", className:name, level, who, hours,
+                    // The main is played anyway, so its next level point comes first unless it is far away.
+                    phase:!first ? 8 : who && who === main && hours <= data.mainHours ? 4 : hours <= data.shortHours ? 4.5 : 6, cost:hours}, who && who.level >= level);
+            }
+        }
+        add({name:"Rank 3", kind:"pvp", who:null, hours:data.pvpHours, phase:4.5, cost:data.pvpHours}, false);
+        for (const row of rows) if (row.complete === true && !claimed.has(plainName(row.name))) extra += count(row.points) ? row.points : 0;
+        const budget = Math.max(0,...people.map(row => count(row.legacy?.pointBudget) ? row.legacy.pointBudget : 0));
+        const earned = Math.max(extra,budget), need = Math.max(0,data.target-earned);
+        steps.sort((a,b) => a.phase-b.phase || a.cost-b.cost || a.order-b.order);
+        return {earned, target:data.target, need, main, steps:steps.slice(0,need), later:steps.slice(need)};
+    }
+
+    // The two lines of a step: who does what, and what it costs.
+    function stepText(step) {
+        const who = step.who ? step.who.name : null;
+        const about = hours => `about ${Math.max(1,Math.round(hours))} h`;
+        if (step.kind === "craft") return {
+            what:`${who ?? "Nobody has it yet"}: ${step.craft} ${step.from ? step.from+" to " : "to "}${step.skill}`,
+            cost:[step.gold ? `about ${step.gold} g` : null, step.needLevel ? `needs level ${step.needLevel}, now ${step.who.level}`
+                : step.who ? null : `needs level ${step.minLevel}`].filter(Boolean).join(" · ")};
+        if (step.kind === "level") return {what:who ? `${who}: level ${step.who.level} to ${step.level}` : `New ${step.className}: level 1 to ${step.level}`, cost:about(step.hours)+" of play"};
+        if (step.kind === "dungeons") return {what:"Every level 15-25 dungeon, your characters together", cost:step.total ? `${step.done} of ${step.total} done` : ""};
+        return {what:"PvP rank 3, any character from level 10", cost:"about 30 Warsong Gulch games, half of them won"};
+    }
+
+    return {craftTitle, levelHours, route, stepText, slug, dungeonKey, matchAllocations, trees, dungeonCatalog, progress, overview, openDungeons, characters};
 })();
 
 if (typeof module !== "undefined") module.exports = legacyModel;

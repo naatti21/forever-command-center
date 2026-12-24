@@ -374,8 +374,8 @@ async function init() {
         get(base+"smart-bis.json"),get(base+"gear-universe.json"),get(base+"ENGINE_LOCK.json"),
         get("/research/manifest.json"),get("/research/research-pack.json"),get("/research/mission-003/leveling-paths.json"),
         get("/research/mission-002-talent-catalog.json"),get("/research/mission-007/candidate.json"),get("/item-icons.json").catch(()=>({})),get("/gear-names.json").catch(()=>({}))]);
-    const [legacyTree,legacyDungeons]=await Promise.all([get("/research/legacy-tree.json").catch(()=>null),get("/research/legacy-dungeons.json").catch(()=>null)]);
-    workingAssets.set("legacyTree",legacyTree);workingAssets.set("legacyDungeons",legacyDungeons);
+    const [legacyTree,legacyDungeons,legacyRoute]=await Promise.all([get("/research/legacy-tree.json").catch(()=>null),get("/research/legacy-dungeons.json").catch(()=>null),get("/research/legacy-route.json").catch(()=>null)]);
+    workingAssets.set("legacyRoute",legacyRoute);workingAssets.set("legacyTree",legacyTree);workingAssets.set("legacyDungeons",legacyDungeons);
     const [builds,guides,gearCatalog,talentTrees]=await Promise.all([get("/research/builds.json").catch(()=>null),get("/spec-guides.json").catch(()=>null),get("/gear-catalog.json").catch(()=>null),get("/talent-trees.json").catch(()=>null)]);
     workingAssets.set("builds",builds);workingAssets.set("guides",guides);workingAssets.set("gearCatalog",gearCatalog);
     if(talentTrees) workingAssets.set("talentTrees",talentTrees);

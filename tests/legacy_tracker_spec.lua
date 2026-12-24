@@ -71,3 +71,48 @@ assert(#ns.legacyDungeonSuggestions({level=30,legacy={challenges={adept}}})==0, 
 assert(ns.legacyDungeonFor({name="The Deadmines"}).low==17 and ns.legacyDungeonFor({name="deadmines"}).low==17)
 assert(ns.legacyDungeonFor({name="Somewhere",assetID=4275}).name=="Shadowfang Keep")
 print("Legacy capture: game API criteria, missing vs unknown, allocation and staged changes passed.")
+
+-- The suggested route gives the same steps as the app for the shared scenarios.
+do
+    assert(loadfile("addon/ForeverCommandCenter/LegacyRoute.lua"))("FCC", ns)
+    local plans = {DRUID={"Leatherworking","Enchanting"}, SHAMAN={"Herbalism","Alchemy"}, MAGE={"Tailoring","Engineering"}, WARRIOR={"Mining","Blacksmithing"}}
+    ns.plannedProfessions = function(class) return plans[class] end
+    local cases = {}
+    for line in io.lines("tests/fixtures/legacy-route.txt") do
+        line = line:gsub("\r$", "")
+        local word, rest = line:match("^(%S+) (.*)$")
+        local last = cases[#cases]
+        if word == "case" then cases[#cases+1] = {name=rest, rows={}, people={}, expect={}}
+        elseif word == "earned" or word == "step" or word == "later" then last.expect[#last.expect+1] = line
+        elseif word == "done" or word == "open" then last.rows[#last.rows+1] = {name=rest, points=1, complete=word=="done", criteria={}}
+        elseif word == "char" then
+            local name, class, level, more = rest:match("^(%S+) (%S+) (%d+)(.*)$")
+            local c = {name=name, classFile=class, level=tonumber(level), professions={}, legacy={}}
+            for key, value in more:gmatch("(%a+)=(%d+)") do
+                if key == "budget" then c.legacy.pointBudget = tonumber(value)
+                else c.professions[#c.professions+1] = {name=key, rank=tonumber(value), maxRank=300} end
+            end
+            last.people[#last.people+1] = c
+        end
+    end
+    assert(#cases == 4)
+    for _, c in ipairs(cases) do
+        local r = ns.legacyRoute(c.rows, c.people)
+        local got = {"earned "..r.earned.." need "..r.need}
+        local function show(word, step)
+            local what, cost = ns.legacyStepText(step)
+            got[#got+1] = word.." "..step.name.." | "..what.." | "..cost
+        end
+        for _, s in ipairs(r.steps) do show("step", s) end
+        for i = 1, math.min(6, #r.later) do show("later", r.later[i]) end
+        assert(#got == #c.expect, c.name)
+        for i, line in ipairs(got) do assert(line == c.expect[i], c.name..": "..line.." / "..tostring(c.expect[i])) end
+    end
+    assert(ns.currentLegacyRoute({name="Hc", level=20, legacy={hardcore=true}}) == nil, "Hardcore has its own challenges")
+    local function perk(rows, level) return ns.legacyPerkSuggestion({allocations=rows}, level or 30) end
+    assert(perk({}) == "Well Rested 1/5" and perk({}, 60) == nil)
+    local rested = {tree="Adventure", spellID=1225478, rank=5}
+    assert(perk({rested}) == "Thrill of Adventure 1/5")
+    assert(perk({rested, {tree="Adventure", spellID=1225472, rank=5}}) == "Talented 1/5")
+    print("Legacy route: same steps as the app.")
+end

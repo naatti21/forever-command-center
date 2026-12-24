@@ -1,5 +1,9 @@
 # Tutkimusaineisto
 
+## Legacy route estimates
+
+`research/legacy-route.json` lists the sources of the point rules, challenge names, median leveling hours, profession costs and level limits. They were read on 2026-12-24 from community pages and are estimates, except the point rules, which are Blizzard's. PvP hours are FCC's own guess. Nothing was measured in the game.
+
 ## Research Pack 2026.12.05.1
 
 `RESEARCH_PACK_MANIFEST.json` lukitsee skeeman, pelin buildin, tutkimuscommitin, moottorit, lähdemissiot ja generoituun Lua-tiedostoon sidotun SHA-256:n. `tools/build_research_pack.py` yhdistää repoissa julkaistut yhteenvedot yhdeksi malliksi ja tuottaa JSON- ja Lua-näkymät. Vuoden 2026 joulukuun 5. päivän versio käyttää Forever-buildia `1.60.1.71139`. Tarkempi build vaihtelee moottorin sisäisissä aineistoissa, kuten Mission 006:n ENGINE_LOCK osoittaa.

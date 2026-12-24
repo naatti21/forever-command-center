@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.27.0 The route to your Legacy points
+
+- Legacy now opens with a route: which points to earn next, cheapest first, until you have the 16 a character can spend. It follows your own characters: their levels, professions and finished challenges.
+- Each step says who does it, what it costs in gold or hours and, for leveling, how much rested that character has. What follows is listed too, in case you skip a step.
+- New in game: a small window you can drag anywhere. It opens by itself when your character has Legacy points to spend, with a suggested perk, and beside the game's own Legacy window. It stays away in combat, and closing it keeps it closed until you earn another point.
+- "Auto-open: off" in that window stops it from opening on its own. Open it any time with Pop out on Legacy > Route or with /fcc route.
+- Spent Legacy points now update in FCC right away.
+- Briefing recognises the profession challenges by their names in the game, such as Journeyman Alchemist.
+- Gold and hours are estimates from other players, not measured on your characters.
+- This update adds a file to the addon, so it installs the next time WoW is closed.
+
 ## 0.26.0 Item stats at a glance, rested time in days
 
 - The time to a full rested pool reads in days and hours everywhere, for example "full in 2 d 5 h". Briefing also names the day and time.

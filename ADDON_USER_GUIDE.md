@@ -8,7 +8,8 @@ Gear, Talents, Legacy and Professions have a row of buttons under the tabs for t
 
 | Command | Opens |
 | --- | --- |
-| /fcc legacy | Native Legacy observations and in-range criteria |
+| /fcc legacy | Legacy route, observed challenges and in-range criteria |
+| /fcc route | The small movable route window. It also opens by itself with unspent Legacy points; Auto-open turns that off |
 | /fcc gear and /fcc dungeons | Gear and dungeon targets |
 | /fcc talents and /fcc crafting | Observed talents, hybrid path and material targets |
 | /fcc research and /fcc patch | Simulated gear, slots and talents for your class's builds; Feral patch notes (Druid) |
