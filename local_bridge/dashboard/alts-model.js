@@ -103,10 +103,11 @@ const altsModel = (() => {
     // "Play next": which characters are worth logging in now, with the reasons in plain words.
     // rest(row) is the rested estimate ({fullness, growing, hours, resting} or {reason}),
     // dungeons(row) the Legacy dungeons that row can finish now (names). Higher score first.
-    function hoursText(h) {
+    // Whole hours, rounded up, split into days: "5 h", "2 d", "2 d 5 h".
+    function durationText(h) {
         if (h < 1) return "under an hour";
-        if (h < 36) return `${Math.round(h)} h`;
-        return `${Math.round(h / 24)} days`;
+        const hours = Math.ceil(h - 1e-6), days = Math.floor(hours / 24), rest = hours % 24;
+        return [days ? `${days} d` : "", rest ? `${rest} h` : ""].filter(Boolean).join(" ");
     }
     function rotation(rows, {rest = () => ({reason:"unknown"}), dungeons = () => [], legacyFree = () => null, legacySuggest = () => null,
             milestoneOpen = () => false} = {}) {
@@ -128,7 +129,7 @@ const altsModel = (() => {
                 else if (r.fullness >= 0.5) {
                     score += Math.round(60 * r.fullness);
                     reasons.push({kind:"rested", text:`${r.assumed ? "≥ " : ""}${pct}% rested` +
-                        (r.growing && Number.isFinite(r.hours) ? ` · full in ${hoursText(r.hours)}` : "")});
+                        (r.growing && Number.isFinite(r.hours) ? ` · full in ${durationText(r.hours)}` : "")});
                 }
                 // Well Rested (Legacy Adventure tree) raises the rest rate and cap by 4% per rank.
                 if (reasons.length && Number.isInteger(r.wellRested) && r.wellRested > 0)
@@ -195,7 +196,7 @@ const altsModel = (() => {
             .sort((a, b) => b.total - a.total || (a.name ?? "").localeCompare(b.name ?? ""));
     }
 
-    return {rotation, skillUps, materials, CLASSES, CLASS_NAMES, CRAFTING, GATHERING, PRIMARY, professions, nextStep, planNames, planStatus, coverage, byClass, summary, gold, ago};
+    return {rotation, durationText, skillUps, materials, CLASSES, CLASS_NAMES, CRAFTING, GATHERING, PRIMARY, professions, nextStep, planNames, planStatus, coverage, byClass, summary, gold, ago};
 })();
 
 if (typeof module !== "undefined") module.exports = altsModel;

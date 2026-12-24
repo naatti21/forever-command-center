@@ -36,5 +36,6 @@ Direct links use a view hash and optional item/dungeon identifier. Role, charact
 - One window size on every view. Lists are paged to fit it.
 - A tab's views sit on one strip under the tabs. Gold marks the open view and the chosen filter.
 - A row reads left to right: glyph or icon, name, one muted line below, status on the right. An arrow means that it opens something.
+- Hovering an item answers what it is and what it changes; a click is only for details. Use `ns.itemTip` in the addon; on the dashboard link to `#items/<id>` or set `data-item-id`.
 - State is told in words and by a glyph: check for done, open ring for missing, dash for not observed.
 - Render views without the game: `FCC_VIEW=legacy python tools/preview_addon.py tests/fixtures/addon-preview.lua out.png`. Game icons show as placeholders. Before and after pictures are in `docs/design/addon-style/`.

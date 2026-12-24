@@ -31,12 +31,12 @@ for id in pairs(pack) do ids[#ids + 1] = id end
 table.sort(ids)
 local gear = {}
 for i, slot in ipairs({1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 18}) do gear[i] = {slot=slot, itemID=ids[i * 3], link="item:" .. ids[i * 3]} end
-local me = {name="Sora Vale", firstName="Sora", surname="Vale", level=22, classFile="DRUID", className="Druid", xp=14300, xpMax=23200, restedXP=9100,
+local me = {name="Sora Vale", firstName="Sora", surname="Vale", level=22, classFile="DRUID", className="Druid", xp=14300, xpMax=23200, restedXP=9100, isResting=true, capturedAt=os.time(),
     gameBuild=FCCResearchPackData.manifest.gameBuild, equipment=gear, talentStatus="ok", talents={{spellID=16934, rank=5, name="Ferocity"}},
     professions={{name="Leatherworking", rank=150, maxRank=150}, {name="Enchanting", rank=88, maxRank=150}, {name="Cooking", rank=41, maxRank=75}, {name="Fishing", rank=12, maxRank=75}},
     legacy={hardcore=false, capturedAt=os.time(), pointBudget=4, challenges=challenges, allocations={{tree="Adventure", nodeID=1, rank=2, name="Well Rested"}}}}
 local function alt(name, class, file, level, a, b)
-    return {name=name, className=class, classFile=file, level=level, professions={{name=a, rank=level * 4, maxRank=150}, {name=b, rank=level * 3, maxRank=150}}, legacy={hardcore=false}}
+    return {name=name, xpMax=20000, restedXP=level * 500, isResting=level ~= 19, capturedAt=os.time() - level * 3600, className=class, classFile=file, level=level, professions={{name=a, rank=level * 4, maxRank=150}, {name=b, rank=level * 3, maxRank=150}}, legacy={hardcore=false, allocations={}}}
 end
 FCCDB = {schemaVersion=2, characters={a=me, b=alt("Aino", "Mage", "MAGE", 24, "Tailoring", "Engineering"), c=alt("Otso", "Hunter", "HUNTER", 19, "Skinning", "Mining"),
     d=alt("Repo", "Rogue", "ROGUE", 17, "Herbalism", "Skinning"), e=alt("Valo", "Priest", "PRIEST", 12, "Tailoring", "Herbalism")}}
@@ -86,7 +86,7 @@ local VIEWS = {
     dream=function() ns.showSection("Crafting"); press("Idol of the Dream") end,
     dungeons=function() ns.showSection("Dungeons") end,
     upgrades=function() ns.showSection("Upgrades") end,
-    dungeon=function() ns.showSection("Dungeons"); press(ns.gear.places(ns.wearer())[1].name) end,
+    dungeon=function() ns.showSection("Dungeons"); press("Shadowfang Keep") end,
     targets=function() ns.showSection("Targets") end,
     research=function() ns.showSection("Research") end,
     slots=function() ns.showSection("Research"); press("By slot") end,

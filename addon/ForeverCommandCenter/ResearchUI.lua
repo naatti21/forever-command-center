@@ -92,6 +92,51 @@ end
 -- Produced by the app's Simulation and Talents pages. Parsed strictly; nothing is executed.
 -- c= is the game class file (DRUID, MAGE, ...); without it the build is Druid (older app versions).
 -- A bare talent string (Copy talent string in the app) becomes a build for the player's own class.
+-- Hours as a player reads them, the same way as in the app: "5 h", "2 d", "2 d 5 h".
+function ns.durationText(hours)
+    if hours < 1 then return "under an hour" end
+    hours = math.ceil(hours - 1e-6)
+    local days, rest = math.floor(hours / 24), hours % 24
+    if days == 0 then return rest .. " h" end
+    return days .. " d" .. (rest > 0 and " " .. rest .. " h" or "")
+end
+-- The rested pool now, from a saved observation: 5% of a level per 8 hours in a rest area up to 150%, both +4% per
+-- rank of Well Rested. Same model as restedEstimate in the app. nil when there is nothing to estimate from.
+-- fraction (of the level), full, growing, hours (to full while resting), atLeast (a lower bound).
+function ns.restedEstimate(c, now)
+    if type(c) ~= "table" or (c.level or 60) >= 60 then return end
+    local max, xp = c.xpMax, c.restedXP
+    if type(max) ~= "number" or max <= 0 or (type(xp) ~= "number" and c.isResting ~= true) then return end
+    local rank, allocations = nil, type(c.legacy) == "table" and c.legacy.allocations
+    if type(allocations) == "table" then
+        rank = 0
+        for _, a in ipairs(allocations) do
+            if type(a) == "table" then
+                if a.spellID == 1225478 or a.name == "Well Rested" then rank = tonumber(a.rank) or 0; break end
+                -- An Adventure pick without a name might be Well Rested.
+                if a.tree == "Adventure" and type(a.name) ~= "string" then rank = nil; break end
+            end
+        end
+    end
+    local boost = 1 + 0.04 * (rank or 0)
+    local cap, rate, fraction = 1.5 * boost, 0.05 / 8 * boost, (tonumber(xp) or 0) / max
+    local atLeast = type(xp) ~= "number" or fraction > cap
+    if fraction > cap then return {fraction=fraction, atLeast=true} end
+    local growing = c.isResting == true
+    if growing and type(now) == "number" and type(c.capturedAt) == "number" and now > c.capturedAt then
+        fraction = math.min(cap, fraction + (now - c.capturedAt) / 3600 * rate)
+    end
+    local full = fraction >= cap - 0.001
+    return {fraction=fraction, full=full, growing=growing and not full, hours=(cap - fraction) / rate, atLeast=atLeast or (growing and rank == nil)}
+end
+function ns.restedText(c, now)
+    local e = ns.restedEstimate(c, now)
+    if not e then return end
+    local text = (e.atLeast and "at least " or "") .. math.floor(100 * e.fraction + 1e-6) .. "%"
+    if e.full then return text .. " · full" end
+    return e.growing and text .. " · full in " .. ns.durationText(e.hours) or text, e
+end
+
 local function talentRanks(class, talents)
     local trees = ns.classTrees and ns.classTrees(class)
     local ranks = trees and ns.talentPlanDecode(trees, talents)
@@ -454,7 +499,7 @@ function ns.wornPoints(weights)
     end
     return worn
 end
-local function explainPoints(row, p, link)
+local function explainPoints(row, p, link, gain)
     if selectedEntry and not snapshot.equipment then row("Last known equipment") end
     local weights, scale = ns.gearWeights(p)
     if not weights then return end
@@ -474,7 +519,6 @@ local function explainPoints(row, p, link)
         row("No weighted stats available for this item.")
         return
     end
-    row(ui.paint("gold", string.format("%s · %.1f estimated points", scale.name, score)))
     for index, value in pairs(parts) do
         if value ~= 0 then
             ranked[#ranked+1] = {label=STAT_LABEL[index] or "Enchant", value=value}
@@ -490,11 +534,47 @@ local function explainPoints(row, p, link)
         else rest = rest + part.value end
     end
     if #ranked > 3 then labels[4] = string.format("Other %+.1f", rest) end
-    if #labels > 0 then row(table.concat(labels, " · ")) end
+    row(string.format("%s · %.1f estimated points", scale.name, score), nil, nil, {card=true, color=C.gold,
+        sub=#labels > 0 and table.concat(labels, " · ") or nil, right=gain and string.format("%+.1f over worn", gain) or nil, rightColor=C.done})
     if not hasStats then row("Partial estimate · only enchant stats available.") end
     local context = scale.personal and p.simWeights.context
-    if type(context) == "string" and context ~= "" then row("Weights · " .. (context:gsub("|","||")))
-    else row("Weights · " .. scale.note) end
+    if type(context) == "string" and context ~= "" then row("Weights · " .. (context:gsub("|","||")), nil, nil, {color=C.muted})
+    else row("Weights · " .. scale.note, nil, nil, {color=C.muted}) end
+end
+
+-- Points an item adds over what is worn now; nil when it adds none or is worn already.
+function ns.gainOver(item, p)
+    local weights, info = ns.gearWeights(p)
+    if not weights or not item or isEquipped(item.id) then return end
+    return ns.gear.bestGain(item, ns.wornPoints(weights), weights, info.guide, ns.wearer())
+end
+-- Hover card for an item anywhere in the window: the game's own tooltip, the worn item beside it, FCC's points and
+-- what a click does. `points` is shown only when the shared tooltip line below did not already add it.
+function ns.itemTip(owner, anchor, link, itemID, o)
+    if not GameTooltip then return end
+    o = o or {}
+    GameTooltip:SetOwner(owner, anchor)
+    ns.tipPoints = nil
+    GameTooltip:SetHyperlink(link or "item:" .. itemID)
+    if o.points and ns.tipPoints ~= itemID then
+        GameTooltip:AddLine(string.format("FCC · %.1f points%s", o.points, o.name and " · " .. o.name or ""), C.gold[1], C.gold[2], C.gold[3])
+    end
+    local worn = isEquipped(itemID)
+    local gain = not worn and ns.gainOver(ns.gear.find(itemID), personal())
+    if gain then GameTooltip:AddLine(string.format("%+.1f points over what you wear now", gain), C.done[1], C.done[2], C.done[3]) end
+    if o.upgrade then ns.upgradeLine(o.upgrade) end
+    if o.hint then GameTooltip:AddLine(o.hint, C.muted[1], C.muted[2], C.muted[3]) end
+    GameTooltip:Show()
+    if not worn and type(GameTooltip_ShowCompareItem) == "function" then pcall(GameTooltip_ShowCompareItem, GameTooltip) end
+end
+function ns.upgradeLine(up)
+    GameTooltip:AddLine(string.format("Upgrade: %s %+.1f", up.item.name, up.gain), C.done[1], C.done[2], C.done[3])
+    if up.item.routes[1] then GameTooltip:AddLine(ns.gear.routeText(up.item.routes[1]), C.dim[1], C.dim[2], C.dim[3], true) end
+end
+function ns.hideTip()
+    if not GameTooltip then return end
+    GameTooltip:Hide()
+    for _, t in ipairs({ShoppingTooltip1 or false, ShoppingTooltip2 or false}) do if t then t:Hide() end end
 end
 
 function ns.enchantName(id)
@@ -554,7 +634,7 @@ local function layoutSlot(b, slot, x, y, side)
     b.points:ClearAllPoints(); b.points:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -2, 2)
 end
 -- Draws the paperdoll at the top of the scroll area and returns its height.
-local function drawDoll(gear, weights, guideName, width, top, onPick)
+local function drawDoll(gear, weights, guideName, width, top, onPick, best)
     if not doll then buildDoll() end
     local rowH, cols = 41, width >= 560
     local height = (cols and 9 or 10) * rowH + 4
@@ -563,6 +643,8 @@ local function drawDoll(gear, weights, guideName, width, top, onPick)
     for _, e in ipairs(gear or {}) do bySlot[e.slot] = e end
     local function place(slot, x, y, side)
         local b, e = doll.slots[slot], bySlot[slot]
+        local up = best and best[slot] and best[slot][1]
+        local more = up and ui.paint("done", string.format("  %+.1f", up.gain)) or ""
         layoutSlot(b, slot, x, y, side)
         if e then
             local name, link, q, icon = itemInfo(e.itemID)
@@ -571,29 +653,34 @@ local function drawDoll(gear, weights, guideName, width, top, onPick)
             local r, g, bl = quality(q)
             if b.SetBackdropBorderColor then b:SetBackdropBorderColor(r, g, bl, 1) end
             b.name:SetText(name); b.name:SetTextColor(r, g, bl)
-            b.detail:SetText(e.enchantID and ns.enchantName(e.enchantID) or slotNames[slot]); b.detail:SetTextColor(e.enchantID and 0.3 or 0.6, e.enchantID and 0.9 or 0.64, e.enchantID and 0.3 or 0.7)
+            b.detail:SetText((e.enchantID and ns.enchantName(e.enchantID) or slotNames[slot]) .. more); b.detail:SetTextColor(e.enchantID and 0.3 or 0.6, e.enchantID and 0.9 or 0.64, e.enchantID and 0.3 or 0.7)
             -- A link the game has not loaded yet has no stats: the catalogue knows the fixed ones.
             local points, known = ns.itemPoints(e, weights), weights and ns.gear.find(e.itemID)
             if not points and known and not (known.suffix and e.suffixID) then points = ns.gear.score(known, slot, weights) end
             if points then total = total + points; scored = true else missing = true end
             b.points:SetText(points and string.format("%.0f", points) or "")
             b:SetScript("OnEnter", function(self)
-                if not GameTooltip then return end
-                GameTooltip:SetOwner(self, side == "right" and "ANCHOR_LEFT" or "ANCHOR_RIGHT")
-                GameTooltip:SetHyperlink(e.link or link or ("item:" .. e.itemID))
-                if points then GameTooltip:AddLine("FCC · " .. string.format("%.1f", points) .. " points" .. (guideName and " · " .. guideName or ""), C.gold[1], C.gold[2], C.gold[3]) end
-                GameTooltip:Show()
+                ns.itemTip(self, side == "right" and "ANCHOR_LEFT" or "ANCHOR_RIGHT", e.link or link, e.itemID,
+                    {points=points, name=guideName, upgrade=up, hint="Click for details"})
             end)
             b:SetScript("OnClick", function() onPick(e.itemID, e) end)
         else
             b.icon:SetTexture("Interface\\PaperDoll\\UI-Backpack-EmptySlot"); b.icon:SetAlpha(0.35)
             if b.SetBackdropBorderColor then b:SetBackdropBorderColor(0.22, 0.22, 0.25, 1) end
             b.name:SetText(slotNames[slot]); b.name:SetTextColor(unpack(C.muted))
-            b.detail:SetText(gear and "Empty" or "Unknown"); b.detail:SetTextColor(0.45, 0.47, 0.5)
+            b.detail:SetText((gear and "Empty" or "Unknown") .. more); b.detail:SetTextColor(0.45, 0.47, 0.5)
             b.points:SetText("")
-            b:SetScript("OnEnter", nil); b:SetScript("OnClick", nil)
+            b:SetScript("OnEnter", up and function(self)
+                if not GameTooltip then return end
+                GameTooltip:SetOwner(self, side == "right" and "ANCHOR_LEFT" or "ANCHOR_RIGHT")
+                GameTooltip:SetText(slotNames[slot], 1, 0.82, 0)
+                ns.upgradeLine(up)
+                GameTooltip:AddLine("Click for details", C.muted[1], C.muted[2], C.muted[3])
+                GameTooltip:Show()
+            end or nil)
+            b:SetScript("OnClick", up and function() onPick(up.item.id) end or nil)
         end
-        b:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+        b:SetScript("OnLeave", ns.hideTip)
         b:Show()
     end
     if cols then
@@ -666,7 +753,32 @@ local function drawBriefCard(width, top)
     -- Rested as a share of the level, as players count it: a full pool is 150% (more with Well Rested).
     local restedPct = s.restedXP and s.xpMax and s.xpMax > 0 and math.floor(100 * s.restedXP / s.xpMax) or nil
     briefCard.info:SetText(s.level == 60 and "Max level" or pct and (pct .. "% of level " .. (s.level or "?")) or "XP not reported")
-    briefCard.restedText:SetText(s.level == 60 and "" or s.restedXP and ("Rested " .. (restedPct and (restedPct .. "%") or (s.restedXP .. " XP"))) or "Rested not reported")
+    local now = type(time) == "function" and time() or nil
+    local e = s.restedXP and ns.restedEstimate(s, now)
+    briefCard.restedText:SetText(s.level == 60 and "" or not s.restedXP and "Rested not reported" or "Rested " .. (restedPct and (restedPct .. "%") or (s.restedXP .. " XP"))
+        .. (e and (e.full and " · full" or e.hours and " · full in " .. ns.durationText(e.hours) .. (e.growing and "" or " of rest")) or ""))
+    -- Every character's rested pool at a glance: which one to play next.
+    if briefCard.EnableMouse then briefCard:EnableMouse(true) end
+    briefCard:SetScript("OnEnter", function(self)
+        if not GameTooltip then return end
+        local list = {}
+        for _, c in pairs(type(FCCDB) == "table" and type(FCCDB.characters) == "table" and FCCDB.characters or {}) do
+            local text, pool = ns.restedText(c, now)
+            if text and type(c.name) == "string" then list[#list + 1] = {c=c, text=text, fraction=pool and pool.fraction or 9} end
+        end
+        table.sort(list, function(a, b) if a.fraction ~= b.fraction then return a.fraction > b.fraction end return a.c.name < b.c.name end)
+        GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+        GameTooltip:SetText("Rested on your characters", 1, 0.82, 0)
+        if #list == 0 then GameTooltip:AddLine("Log in on a character below level 60 once to see it here.", 0.9, 0.9, 0.9, true) end
+        for i = 1, math.min(#list, 12) do
+            local c = list[i].c
+            local cc = RAID_CLASS_COLORS and RAID_CLASS_COLORS[c.classFile or ""] or {r=1, g=1, b=1}
+            GameTooltip:AddDoubleLine(c.name .. " " .. (c.level or "?"), list[i].text, cc.r, cc.g, cc.b, C.rested[1], C.rested[2], C.rested[3])
+        end
+        GameTooltip:AddLine("Estimate. A full pool is 150% of a level, more with Well Rested. It grows only in an inn, a city or a sleeping bag.", 0.6, 0.6, 0.6, true)
+        GameTooltip:Show()
+    end)
+    briefCard:SetScript("OnLeave", ns.hideTip)
     briefCard:Show()
     return 72
 end
@@ -1017,6 +1129,9 @@ function refresh()
         b.icon:SetShown(itemID ~= nil)
         b:SetScript("OnClick", callback); b:SetScript("OnEnter", nil); b:SetScript("OnLeave", nil)
         if b.EnableMouse then b:EnableMouse(callback ~= nil or itemID ~= nil) end
+        if b.RegisterForClicks then
+            if o.rightClick then b:RegisterForClicks("LeftButtonUp", "RightButtonUp") else b:RegisterForClicks("LeftButtonUp") end
+        end
         if itemID then
             local _, link, q, icon = itemInfo(itemID)
             link = o.link or link
@@ -1024,13 +1139,8 @@ function refresh()
             b.icon:SetTexture(icon or "Interface\\Icons\\INV_Misc_QuestionMark"); b.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
             q = q or o.quality
             if q then b.text:SetTextColor(quality(q)) end
-            b:SetScript("OnEnter", function(self)
-                if not GameTooltip then return end
-                GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-                GameTooltip:SetHyperlink(link or "item:" .. itemID)
-                GameTooltip:Show()
-            end)
-            b:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+            b:SetScript("OnEnter", function(self) ns.itemTip(self, "ANCHOR_RIGHT", link, itemID, {hint=o.hint}) end)
+            b:SetScript("OnLeave", ns.hideTip)
         end
         cursor = cursor + h + 2
         return b
@@ -1099,9 +1209,16 @@ function refresh()
 
     local function itemRow(item, sub, link, gain, color)
         local status = itemStatus(item.id)
-        row(item.name, function()
+        row(item.name, function(_, button)
+            ns.hideTip()
+            if button == "RightButton" and p then
+                p.items[item.id] = p.items[item.id] ~= "target" and "target" or nil
+                refresh(); ns.updateTracker()
+                return
+            end
             open(function() selectedItem, selectedEntry = item.id, nil end)
-        end, item.id, {sub=sub, link=link, quality=item.quality,
+        end, item.id, {sub=sub, link=link, quality=item.quality, rightClick=true,
+            hint="Click for details, right-click to " .. (status == "Target" and "clear the target" or "mark as target"),
             right=status ~= "Unknown" and (gain and status .. " · " .. gain or status) or gain,
             rightColor=status == "Target" and C.gold or status == "Skipped" and C.muted or color or C.done})
     end
@@ -1110,12 +1227,6 @@ function refresh()
         return item.routes and item.routes[1] and routeText(item.routes[1]) or item.keeper
     end
 
-    local function explainGain(item)
-        local weights, info = ns.gearWeights(p)
-        if not weights or isEquipped(item.id) then return end
-        local gain = ns.gear.bestGain(item, ns.wornPoints(weights), weights, info.guide, ns.wearer())
-        if gain then row(ui.paint("gold", string.format("%+.1f points", gain)) .. " over what you wear now") end
-    end
     local function levelBand(route)
         local band = route.kind == "dungeon" and ns.gear.dungeonBand(route.place)
         return band and "Level " .. band.low .. "-" .. band.high or nil
@@ -1195,8 +1306,7 @@ function refresh()
             row(known.name, nil, selectedItem, {sub=known.slot .. (known.estimated and " · About level " or " · Requires level ") .. known.reqLvl,
                 link=selectedEntry and selectedEntry.link, right=itemStatus(selectedItem) ~= "Unknown" and itemStatus(selectedItem) or nil, quality=known.quality})
             if not ns.gear.canWear(known, {class=ns.wearer().class, level=60, faction=ns.wearer().faction}) then note("Your class cannot use this item.") end
-            explainPoints(row, p, link)
-            explainGain(known)
+            explainPoints(row, p, link, ns.gainOver(known, p))
             if known.suffix and not selectedEntry then row("Random enchantment: the stats vary.") end
             for _, t in ipairs(ns.testedFor(selectedItem, currentClass())) do row("Tested for " .. t.label .. " · " .. t.slot .. ": " .. t.text) end
             section("Where to get it")
@@ -1205,10 +1315,9 @@ function refresh()
             row(name or "Item #" .. selectedItem, nil, selectedItem, {sub="No known source", link=selectedEntry and selectedEntry.link or link})
             explainPoints(row, p, link)
         else
-            row(item.name, nil, item.id, {sub=item.slot .. " · Required level " .. (item.reqLvl or "unknown") .. " · Binding " .. (item.binding or "unknown"),
+            row(item.name, nil, item.id, {sub=item.slot .. (item.reqLvl and " · Requires level " .. item.reqLvl or "") .. (item.binding and " · " .. item.binding or ""),
                 link=selectedEntry and selectedEntry.link, right=itemStatus(item.id)})
-            explainPoints(row, p, link)
-            if known then explainGain(known) end
+            explainPoints(row, p, link, known and ns.gainOver(known, p))
             for _, t in ipairs(feral and ns.testedFor(selectedItem, "DRUID") or {}) do row("Tested for " .. t.label .. " · " .. t.slot .. ": " .. t.text) end
             if item.effect then row("Synergy · " .. item.effect) end
             section("Where to get it", item.horizon)
@@ -1286,7 +1395,7 @@ function refresh()
             local weights, info = ns.gearWeights(p)
             cursor = cursor + drawDoll(gear, weights, info and info.name, inner, cursor, function(id, entry)
                 open(function() selectedItem, selectedEntry = id, entry; pages.notes, pages.routes = 1, 1 end)
-            end) + 2
+            end, weights and gear and ns.gear.upgrades(ns.wornPoints(weights), weights, info.guide, ns.wearer(), p and p.items, 1)) + 2
         else
             local found, seen = {}, {}
             for _, item in ipairs(feral and pack and pack.items or {}) do
@@ -1544,7 +1653,7 @@ function refresh()
                 local where = place.raid and "Raid" or band and "Level " .. band.low .. "-" .. band.high or nil
                 row(place.name, function() open(function() selectedDungeon = place.name; pages.dungeon = 1 end) end, nil,
                     {glyph="dungeon", right=(where and where .. " · " or "") .. count .. (count == 1 and " upgrade" or " upgrades"),
-                        rightColor=near[place] == 2 and C.done or count > 0 and C.dim or C.muted})
+                        rightColor=count == 0 and C.muted or near[place] == 2 and C.done or C.dim})
             end)
         end
     elseif tab == "Legacy" then
@@ -1661,8 +1770,9 @@ function refresh()
                     if type(prof) == "table" and prof.name then list[#list + 1] = prof.name .. " " .. (prof.rank or "?") .. "/" .. (prof.maxRank or "?") end
                 end
                 local cc = RAID_CLASS_COLORS and RAID_CLASS_COLORS[c.classFile or ""]
+                local rested = ns.restedText(c, type(time) == "function" and time() or nil)
                 row(c.name, nil, nil, {card=true, color=cc and {cc.r, cc.g, cc.b}, right=(c.className or c.classFile or "?") .. " " .. (c.level or "?"),
-                    sub=(#list > 0 and table.concat(list, ", ") or "no professions seen yet") .. (not c.professions and #list > 0 and " · last known" or "")})
+                    sub=(rested and ui.paint("rested", "Rested " .. rested) .. " · " or "") .. (#list > 0 and table.concat(list, ", ") or "no professions seen yet") .. (not c.professions and #list > 0 and " · last known" or "")})
             end)
         elseif shownView == "plan" then
             section("Planned professions", "Planned coverage " .. #professionNames .. "/9")
@@ -2052,6 +2162,7 @@ if TooltipDataProcessor and Enum and Enum.TooltipDataType and TooltipDataProcess
             tooltip:AddLine(top..(mark and " · "..mark or "")..(tag and " · "..tag or ""),0.76,0.87,0.60,true)
         end
         if points then
+            ns.tipPoints=id
             tooltip:AddLine(string.format("FCC · %.1f points · %s", points, info.personal and p.simWeights.context or info.name),0.84,0.67,0.35,true)
         end
         local detailed=type(p)=="table" and type(p.ui)=="table" and p.ui.tooltipDetail=="full"

@@ -35,6 +35,7 @@ _ASSETS = {
     "/gear-catalog.json": ("gear-catalog.json", "application/json; charset=utf-8"),
     "/spec-guides.json": ("spec-guides.json", "application/json; charset=utf-8"),
     "/unified.js": ("unified.js", "text/javascript; charset=utf-8"),
+    "/item-hover.js": ("item-hover.js", "text/javascript; charset=utf-8"),
     "/research-page.js": ("research-page.js", "text/javascript; charset=utf-8"),
     "/simulation.js": ("simulation.js", "text/javascript; charset=utf-8"),
     "/talent-plan.js": ("talent-plan.js", "text/javascript; charset=utf-8"),

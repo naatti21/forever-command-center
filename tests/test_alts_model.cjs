@@ -48,6 +48,7 @@ assert.equal(m.summary([{level:3}]).gold, null);
 assert.equal(m.gold(41498), "4g 14s"); assert.equal(m.gold(754), "7s 54c"); assert.equal(m.gold(5), "5c"); assert.equal(m.gold(null), "Unknown");
 assert.equal(m.gold(123456789), "12,345g 67s");
 assert.equal(m.ago(1000, 1030), "Just now"); assert.equal(m.ago(0, 5), "Unknown");
+assert.deepEqual([0.4, 5, 24, 48, 52.2, 23.5].map(m.durationText), ["under an hour", "5 h", "1 d", "2 d", "2 d 5 h", "1 d"]);
 assert.equal(m.ago(1000, 1000 + 3 * 3600), "3 h ago"); assert.equal(m.ago(1000, 1000 + 3 * 86400), "3 days ago");
 console.log("Alts model passed: next step, plan status, coverage, summary, gold and time.");
 
@@ -63,7 +64,7 @@ console.log("Alts model passed: next step, plan status, coverage, summary, gold 
         dungeons: row => row === half ? ["Shadowfang Keep", "Shadowfang Keep"] : []});
     assert.deepEqual(list.map(x => x.row.name), ["Full", "Half"]);
     assert.equal(list[1].score, 36 + 40 + 15);
-    assert.deepEqual(list[1].reasons.map(r => r.text), ["60% rested · full in 30 h", "Legacy: Shadowfang Keep fits your level", "Mining: Train Journeyman"]);
+    assert.deepEqual(list[1].reasons.map(r => r.text), ["60% rested · full in 1 d 6 h", "Legacy: Shadowfang Keep fits your level", "Mining: Train Journeyman"]);
     assert.equal(list[0].reasons[0].text, "Rested pool full · more rest is wasted");
     const outside = m.rotation([{name:"Out", level:10}], {rest: () => ({fullness:0.7, resting:false})});
     assert.match(outside[0].reasons[1].text, /log out in an inn/);

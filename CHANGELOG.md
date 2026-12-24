@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.26.0 Item stats at a glance, rested time in days
+
+- The time to a full rested pool reads in days and hours everywhere, for example "full in 2 d 5 h". Briefing also names the day and time.
+- On the desktop, point at any item to see its stats, its points for your build, what changes against the item you wear and where it comes from. You no longer need to open the item and come back. Keyboard focus shows the same card.
+- On the phone, a tap opens the same card over the page. Close it to continue where you were, or choose All details.
+- In game, pointing at an item in the FCC window shows the worn item beside it and how many points it adds.
+- In game, Gear > Worn marks each slot that has an upgrade with the points it would add. Point at the slot to see the item and where it comes from. Empty slots show theirs too.
+- In game, right-click an item in a list to mark it as a gear target or to clear the mark.
+- In game, Briefing and Professions > Characters show when each character's rested pool is full. Point at the Briefing card to compare all your characters.
+- Item details in game are shorter: points, the stats behind them and the gain are on one card.
+
 ## 0.25.0 Research for every class
 
 - Research now covers all 9 classes and 28 builds on the desktop, the phone and in the game, not only Feral. For each build FCC simulated the best gear from three sources (dungeons and quests, everything but raids, with raids), ranked the alternatives in every slot, measured what each talent is worth and compared the class's builds with each other.

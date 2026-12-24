@@ -1,6 +1,6 @@
 # PROJECT_STATE: Forever Command Center
 
-Updated: 2026-12-23 · Version: 0.25.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+Updated: 2026-12-24 · Version: 0.26.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
 
 ## What it is
 
@@ -30,6 +30,8 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 - Early-December audits and plans live in `docs/history/` (history, not current state). Root keeps the agent rules, `CHANGELOG.md`, user guides (`README.md`, `MOBILE_SETUP.md`, `ADDON_USER_GUIDE.md`) and the living references `DATA_CONTRACT.md`, `SYNC_PROTOCOL.md`, `DATA_PROVENANCE.md`, `DESIGN_SYSTEM.md`.
 
 ## Done (main)
+
+0.26.0: Item stats on hover (Teemu 2026-12-24: no clicking back and forth). `dashboard/item-hover.js` serves every `#items/<id>` link and `data-item-id` element: card for mouse and keyboard, bottom sheet for touch; `itemTooltip` in `unified.js` draws the stats for it and the item card. Rested time is written by `altsModel.durationText` and addon `ns.durationText`; addon `ns.restedEstimate` repeats the app's rested model. Addon hover goes through `ns.itemTip`. TOC file list unchanged. Not seen in the real client: worn item beside the tooltip (`GameTooltip_ShowCompareItem`), right-click on rows, one points line per tooltip.
 
 0.25.0: Research, researched talent plans, tested-for notes and recommendations for every class and build on all surfaces (Teemu 2026-12-23: Research was still Druid only). A page by page audit with a synthetic account of nine classes found the other Feral leftovers. The TOCs of both addon folders changed. Not seen in the real client.
 
