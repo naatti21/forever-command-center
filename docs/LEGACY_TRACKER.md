@@ -20,6 +20,19 @@ listed under the trees and still counts toward its tree's gate. States: can take
 free point), partly ranked, maxed, locked (with the reasons), and requirements met when no point is free or the
 budget is unknown. The pure rules are in `local_bridge/dashboard/legacy-model.js` (`tests/test_legacy_model.cjs`).
 
+## Route to 16 points
+
+The page, the addon's Legacy > Route and the movable window (`/fcc route`) list which points to earn next until the
+account has the 16 a character can spend. Costs are in `research/legacy-route.json` (sources and limits are in the
+file); `tools/build_anywhere.py` copies them into `addon/ForeverCommandCenter/LegacyRoute.lua`. The rules are in
+`route` of `legacy-model.js` and in `ns.legacyRoute`, and `tests/fixtures/legacy-route.txt` keeps the two equal
+(rewrite with `node tests/test_legacy_model.cjs --write`).
+
+Order: crafting 150, Novice Spelunker, crafting 225 up to 50 g, the highest character's next level point when it is
+within 45 h, then level 25s and PvP rank 3 by hours, the dear 225s and the long level points. A challenge counts as done when the game says so or a saved character
+already meets it. Challenges are matched by name ("Journeyman Alchemist", "Novice Druid", "Rank 3"), so a localized
+client shows finished ones as open unless a character meets them. Hardcore has other challenges and gets no route.
+
 ## Dungeon suggestions
 
 Suggestions cover every unfinished challenge, not only Novice Spelunker. A criterion is suggested

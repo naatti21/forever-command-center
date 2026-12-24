@@ -23,6 +23,9 @@ local professionPlan = {
     {"WARLOCK", "Warlock", "Planned", "Tailoring", "Enchanting", "Cloth gear and disenchanting materials."},
     {"PALADIN", "Paladin", "Planned", "Blacksmithing", "Engineering", "Personal craft and gadget options."},
 }
+function ns.plannedProfessions(class)
+    for _, plan in ipairs(professionPlan) do if plan[1] == class then return {plan[4], plan[5]} end end
+end
 -- The Research Pack (Cat/Bear findings, Mission 007) is Feral Druid data; other classes get their own
 -- numbers from Simulation in the desktop app (/fcc sim brings weights and the talent plan).
 local function currentClass()
@@ -1008,7 +1011,7 @@ local GEAR_SECTIONS = {Upgrades="Next upgrades", Dungeons="Upgrades by dungeon",
 -- The strip of the other tabs. `chosen` is the open view of each; opening a tab starts from its first.
 local STRIPS = {
     Talents={{"tree", "Tree"}, {"order", "Pick order"}, {"build", "Build"}},
-    Legacy={{"todo", "To do"}, {"done", "Complete"}, {"all", "All"}},
+    Legacy={{"route", "Route"}, {"todo", "To do"}, {"done", "Complete"}, {"all", "All"}},
     Crafting={{"mine", "My skills"}, {"account", "Characters"}, {"plan", "Alliance plan"}, {"dream", "Idol of the Dream"}},
 }
 local chosen = {}
@@ -1661,7 +1664,37 @@ function refresh()
         local function safeLabel(text) return (tostring(text):gsub("|", "||")) end
         local function markOf(done) return done == true and "done" or done == false and "missing" or "unknown" end
         local words = {done={"Complete", C.done}, missing={"Missing", C.dim}, unknown={"Not observed", C.muted}}
-        if not native or not native.challenges or #native.challenges == 0 then
+        local observed = native and native.challenges and #native.challenges > 0
+        if not ns.currentLegacyRoute and shownView == "route" then shownView = "todo" end
+        if shownView == "route" and term == "" and not selectedLegacyChallenge then
+            local points, trees, spent, budget
+            if native and ns.legacyPointSummary then points, trees, spent, budget = ns.legacyPointSummary(native) end
+            if points then
+                local perk = budget and spent and budget > spent and ns.legacyPerkSuggestion(native, snapshot.level)
+                row(points, nil, nil, {glyph="legacy", sub=perk and "Suggested: " .. perk or trees, bar=spent and budget and budget > 0 and spent / budget or nil})
+            end
+            local route = ns.currentLegacyRoute(snapshot)
+            if not route then
+                row(snapshot and "The route covers the normal challenges, not Hardcore." or "Log in on a character to see the route.")
+            else
+                -- Numbered in the order to do them, so a page tells where it is on the way.
+                local list, now = {}, type(time) == "function" and time() or nil
+                for i, step in ipairs(route.steps) do list[i] = step end
+                for i = 1, math.min(6, #route.later) do list[#list + 1] = route.later[i] end
+                section(route.need > 0 and "Next " .. route.need .. " points, cheapest first" or "Every point a character can spend is earned",
+                    route.earned .. " of " .. route.target .. " earned")
+                paged("route", list, 4, function(step, i)
+                    local what, cost = ns.legacyStepText(step)
+                    local rested = step.kind == "level" and step.who and ns.restedText(step.who, now)
+                    row((i <= route.need and i .. ". " or "Later: ") .. safeLabel(what), step.challenge and function()
+                        open(function() selectedLegacyChallenge = step.challenge.id; pages.criteria = 1 end)
+                    end or nil, nil, {card=true, color=step.mine and C.gold or nil,
+                        sub="+1 " .. step.name .. (cost ~= "" and " · " .. cost or "") .. (rested and " · " .. ui.paint("rested", "Rested " .. rested) or "")})
+                end)
+                choices({{"Pop out", ns.toggleLegacyPopup}})
+                note("Gold and hours are estimates. Level whoever has the most rested." .. (observed and "" or " Challenge progress is not seen yet: open Legacy Challenges in the game (Y)."))
+            end
+        elseif not observed then
             row("Legacy challenge progress not observed", nil, nil, {glyph="legacy", sub="Open Legacy Challenges in the game (Y), then type /fcc legacy."})
         elseif selectedLegacyChallenge then
             for _, challenge in ipairs(native.challenges) do
@@ -1704,7 +1737,8 @@ function refresh()
                 if match then
                     local done = challenge.complete == true
                     if done then complete = complete + 1 elseif challenge.complete == false then missing = missing + 1 else unseen = unseen + 1 end
-                    if shownView == "all" or (shownView == "done") == done then matched[#matched + 1] = challenge end
+                    -- A search from the route looks through every challenge.
+                    if shownView == "all" or shownView == "route" or (shownView == "done") == done then matched[#matched + 1] = challenge end
                 end
             end
             -- Unfinished first, closest to done first; Novice Spelunker stays on top while unfinished.
@@ -1885,6 +1919,7 @@ function ns.updateSnapshot(row)
     end
     snapshot = row
     ns.updateTracker()
+    if ns.updateLegacyPopup then ns.updateLegacyPopup(row) end
     if window and window:IsShown() then refresh() end
 end
 
@@ -1970,7 +2005,7 @@ local function createWindow()
     tip(scaleDown, "Smaller window", "Your size is remembered.")
     local tabHelp = {Overview="Your character at a glance and what to do next.", Gear="Your equipment, upgrades by dungeon, gear targets and research.",
         Talents="Your talents and the plan from the FCC app, with the next pick.",
-        Legacy="Legacy challenges and dungeons still missing for this character.", Crafting="Professions on this character and across your characters."}
+        Legacy="Which Legacy points to earn next, and every challenge.", Crafting="Professions on this character and across your characters."}
     -- Widths follow the labels so all five tabs fit on one row with room for Back.
     local tabWidths = {Overview=88, Gear=70, Talents=84, Legacy=80, Crafting=108}
     local tabX = 12

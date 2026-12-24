@@ -27,6 +27,14 @@ class LegacyDungeonCatalogTests(unittest.TestCase):
         self.assertEqual(source, build_anywhere.with_legacy_dungeons(source),
                          "Run python tools/build_anywhere.py after editing research/legacy-dungeons.json")
 
+    def test_addon_route_copy_matches_research(self):
+        source = (ROOT / "addon/ForeverCommandCenter/LegacyRoute.lua").read_text(encoding="utf-8")
+        self.assertEqual(source, build_anywhere.with_legacy_route(source),
+                         "Run python tools/build_anywhere.py after editing research/legacy-route.json")
+        self.assertIn('"/research/legacy-route.json"', (ROOT / "local_bridge/dashboard/sw.js").read_text())
+        from local_bridge import server
+        self.assertIn("legacy-route.json", server._RESEARCH_FILES)
+
     def test_catalog_is_served_and_cached(self):
         self.assertIn('"/research/legacy-dungeons.json"', (ROOT / "local_bridge/dashboard/sw.js").read_text())
         from local_bridge import server

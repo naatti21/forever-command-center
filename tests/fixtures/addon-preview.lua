@@ -11,7 +11,7 @@ C_Item = {GetItemInfo=function(id)
 end, GetItemStats=function() return {ITEM_MOD_AGILITY_SHORT=12, ITEM_MOD_STAMINA_SHORT=9} end}
 C_Spell = {GetSpellTexture=function(id) return "Interface\\Icons\\spell" .. id end}
 time, date = os.time, os.date
-FCCPersonalDB = {schemaVersion=1, items={}, materials={}, readiness={}, ui={}, tags={}}
+FCCPersonalDB = {schemaVersion=1, items={}, materials={}, readiness={}, ui={legacyPopup=false}, tags={}}
 local function dungeon(name, done) return {name=name, complete=done} end
 local challenges = {
     {id=62031, name="Novice Spelunker", category="Dungeons", complete=false, points=1, criteria={
@@ -79,7 +79,9 @@ local VIEWS = {
     order=function() ns.showSection("Talents"); press("Pick order") end,
     build=function() ns.showSection("Talents"); press("Build") end,
     legacy=function() ns.showSection("Legacy") end,
-    challenge=function() ns.showSection("Legacy"); press("Novice Spelunker") end,
+    todo=function() ns.showSection("Legacy"); press("To do") end,
+    popup=function() ns.toggle(); FCCPersonalDB.ui.legacyPopup = nil; ns.updateLegacyPopup() end,
+    challenge=function() ns.showSection("Legacy"); press("To do"); press("Novice Spelunker") end,
     professions=function() ns.showSection("Crafting") end,
     characters=function() ns.showSection("Crafting"); press("Characters") end,
     plan=function() ns.showSection("Crafting"); press("Alliance plan") end,
