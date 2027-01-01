@@ -5,7 +5,7 @@ if not ns then return end
 -- BEGIN GENERATED legacy-route (tools/build_anywhere.py from research/legacy-route.json)
 ns.legacyRouteData = {
     target=16,
-    hoursLeft={{1, 177}, {25, 148}, {30, 135}, {40, 98}, {45, 77}, {50, 53}, {59, 5}, {60, 0}},
+    hoursLeft={{1, 177}, {10, 173.5}, {12, 172.6}, {16, 167.5}, {19, 165}, {25, 148}, {30, 135}, {40, 98}, {45, 77}, {50, 53}, {59, 5}, {60, 0}},
     shortHours=30,
     mainHours=45,
     cheapGold=50,
@@ -44,6 +44,11 @@ local function levelHours(from, to)
         return 0
     end
     return math.max(0, left(from) - left(to))
+end
+-- Gold left of a step when some of its skill points are already learned. Later points cost more than the first
+-- ones, so the cost so far is taken to grow with the square of the skill.
+local function goldLeft(gold, start, from, to)
+    return gold * (to * to - from * from) / (to * to - start * start)
 end
 local function skillOf(c, craft)
     local list = type(c.professions) == "table" and #c.professions > 0 and c.professions or c.lastKnownProfessions
@@ -91,8 +96,10 @@ function ns.legacyRoute(challenges, roster)
             for _, c in ipairs(people) do if planned(c.classFile, craft.name) then who = c; break end end
         end
         for i, tier in ipairs(data.skills) do
-            local gold = craft.gold[i]
-            add({name=tier[2] .. " " .. craft.title, kind="craft", craft=craft.name, skill=tier[1], from=math.max(rank, i > 1 and data.skills[i - 1][1] or 0), who=who, gold=gold,
+            local start = i > 1 and data.skills[i - 1][1] or 0
+            local from = math.max(rank, start)
+            local gold = craft.gold[i] and goldLeft(craft.gold[i], start, math.min(from, tier[1]), tier[1])
+            add({name=tier[2] .. " " .. craft.title, kind="craft", craft=craft.name, skill=tier[1], from=from, who=who, gold=gold,
                 needLevel=who and who.level < tier[3] and tier[3] or nil, minLevel=tier[3],
                 phase=i == 1 and 1 or not gold and 7 or gold <= data.cheapGold and 3 or 5, cost=gold or 0}, rank >= tier[1])
         end
@@ -142,7 +149,7 @@ function ns.legacyStepText(step)
     local who = step.who and step.who.name
     if step.kind == "craft" then
         local cost = {}
-        if step.gold then cost[1] = "about " .. step.gold .. " g" end
+        if step.gold then cost[1] = step.gold < 1 and "under 1 g" or "about " .. math.floor(step.gold + 0.5) .. " g" end
         if step.needLevel then cost[#cost + 1] = "needs level " .. step.needLevel .. ", now " .. step.who.level
         elseif not who then cost[#cost + 1] = "needs level " .. step.minLevel end
         return (who or "Nobody has it yet") .. ": " .. step.craft .. " " .. (step.from > 0 and step.from .. " to " or "to ") .. step.skill,

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.27.1 Saving that works, better Legacy estimates
+
+- The game blocks addons from saving by themselves, so the automatic save while you were AFK never worked. Instead, a small window in rest areas offers to save for the desktop and phone with one click. It asks at most once an hour and stays away in combat. `/fcc autosync off` turns it off.
+- Legacy route: hours to level 25 follow how long each level takes, measured on nine characters. The last levels before 25 are the slow ones, so level 19 to 25 now shows about 17 hours instead of 7.
+- Legacy route: a profession that is partly done shows only the cost that is left. Leatherworking 141 to 150 is about 2 gold, not the 14 of the whole way. The cheapest step comes first.
+
 ## 0.27.0 The route to your Legacy points
 
 - Legacy now opens with a route: which points to earn next, cheapest first, until you have the 16 a character can spend. It follows your own characters: their levels, professions and finished challenges.

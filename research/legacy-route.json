@@ -10,8 +10,8 @@
   "craftLevels": "https://wowforevertierlist.com/professions/leveling-guide",
   "pvp": "https://www.wowhead.com/forever/guide/pvp-overview-ranking-rewards"
  },
- "note": "hoursLeft: median hours from a level to 60 (levels between are interpolated), not split by rested. Gold is per step, read 2026-12-24; prices move. PvP hours are FCC's estimate for about 30 Warsong Gulch games with half of them won. Not verified in the game.",
- "hoursLeft": [[1, 177], [25, 148], [30, 135], [40, 98], [45, 77], [50, 53], [59, 5], [60, 0]],
+ "note": "hoursLeft: median hours from a level to 60 (levels between are interpolated), not split by rested. The source has no levels between 1 and 25: those points come from level times measured on nine characters of one account (2026-12-31), scaled to the source's 29 hours, because the last levels before 25 take most of that time. Gold is for a whole step, read 2026-12-24; prices move. A started step counts only the missing skill points, and later points cost more: the cost so far is taken to grow with the square of the skill (an assumption; the sources' own steps grow at least about that fast). PvP hours are FCC's estimate for about 30 Warsong Gulch games with half of them won. Not verified in the game.",
+ "hoursLeft": [[1, 177], [10, 173.5], [12, 172.6], [16, 167.5], [19, 165], [25, 148], [30, 135], [40, 98], [45, 77], [50, 53], [59, 5], [60, 0]],
  "shortHours": 30,
  "mainHours": 45,
  "cheapGold": 50,

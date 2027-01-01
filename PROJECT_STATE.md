@@ -1,6 +1,6 @@
 # PROJECT_STATE: Forever Command Center
 
-Updated: 2026-12-24 · Version: 0.27.0 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
+Updated: 2027-01-01 · Version: 0.27.1 · Rules: `AGENTS.md` · Player-facing history: `CHANGELOG.md`
 
 ## What it is
 
@@ -8,7 +8,7 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 
 ## Architecture
 
-- Addon (`addon/ForeverCommandCenter/`, Lua 5.1) writes SavedVariables. WoW writes them only on /reload or logout, so data freshness depends on the addon Sync button (`/fcc sync` = ReloadUI) and AFK+resting auto-sync.
+- Addon (`addon/ForeverCommandCenter/`, Lua 5.1) writes SavedVariables. WoW writes them only on /reload or logout, so data freshness depends on the addon Sync button (`/fcc sync` = ReloadUI). The client blocks ReloadUI from a timer, so in rest areas a small window asks for the click (`ns.showSyncPrompt`, 0.27.1).
 - Desktop app `python -m local_bridge` (stdlib only) reads SavedVariables every 1 s, serves the dashboard on 127.0.0.1:8765 and runs simulations. The page polls every 20 s.
 - Dashboard (`local_bridge/dashboard/`, plain JS) is both the desktop UI and the phone PWA. Pure rules live in `*-model.js` files with node tests; shared UI helpers (itemChip, statusChip, slotUpgrades, canWear) in `unified.js`.
 - Simulation (`local_bridge/simulation/`) drives `wowsimcli` (WoWSims Forever) from `%LOCALAPPDATA%\FCC\simulation\engine`. Presets in `local_bridge/classes.py`, profiles in `profiles/<preset>.json` built by `tools/build_sim_profiles.py`. FCC computes stat weights itself (`player.bonusStats`) and sends them to the addon as `FCCSIM1` packets.
@@ -30,6 +30,8 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 - Early-December audits and plans live in `docs/history/` (history, not current state). Root keeps the agent rules, `CHANGELOG.md`, user guides (`README.md`, `MOBILE_SETUP.md`, `ADDON_USER_GUIDE.md`) and the living references `DATA_CONTRACT.md`, `SYNC_PROTOCOL.md`, `DATA_PROVENANCE.md`, `DESIGN_SYSTEM.md`.
 
 ## Done (main)
+
+0.27.1: Save reminder window instead of the blocked AFK auto-sync. Legacy route hours between 1 and 25 come from measured level times (`hoursLeft`), and a started profession step counts only the missing points (`goldLeft`, cost grows with the square of the skill, an assumption). Seen in Teemu's saved data on 0.27.0 (client 1.60.1.71619): challenge names, recipes, bank, and talent window marks on Druid, Hunter, Mage, Warlock and Warrior all work.
 
 0.27.0: Legacy route (Teemu 2026-12-24: bring the point research into FCC, with a movable pop-up when points are unspent or the view opens). Data `research/legacy-route.json`; rules in `legacy-model.js` `route` and addon `LegacyRoute.lua`, kept equal by `tests/fixtures/legacy-route.txt`; details in `docs/LEGACY_TRACKER.md`. The addon Legacy tab opens on Route. The pop-up state is in `FCCPersonalDB.ui` (`legacyPopup` false = no auto-open, `legacyPopClosedAt` = points when closed, `legacyPopX/Y`). TRAIT_CONFIG_UPDATED now rereads Legacy ranks. The TOC changed. Not seen in the real client: challenge names (from the wiki), the hook on `LegacySystemFrame`, dragging.
 
@@ -59,7 +61,7 @@ Character Briefing with "Up next" cards, Equipment paperdoll + Item Library + up
 
 - Legacy trees (#25) use a 56 px atlas of original FCC symbols. All 21 spell IDs and game icon filenames are sourced in DATA_PROVENANCE.md. Verify filenames in the live client. The private sprite builder accepts authorised game images, which must stay out of git.
 
-- Not verified in the real game client: the 0.15.0 talent window marks and panel (check `talentWindow` in his SavedVariables or the Talents page "Game check" after he opens the window once), talent highlight on non-Druids, class-neutral addon (minimap icon, tooltip points), Legacy dungeon detection and dungeon level ranges (Classic and preview values, including six from 9d071f3), whether ReloadUI from a timer (AFK auto-sync) is allowed.
+- Not verified in the real game client: how the windows look (talent panel, Legacy pop-up, save reminder), tooltip points, Legacy dungeon detection and dungeon level ranges (Classic and preview values, including six from 9d071f3).
 - `tests/connected_browser.cjs` passed with Chromium and Lua 5.1 on 0.17.0 (previous Level 60 heading timeout). It is outside CI.
 - 0.12.3 (PR #22) merged without a game test (Teemu 2026-12-18: he is levelling, checks happen in normal play). PR #2 is stale.
 

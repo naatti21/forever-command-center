@@ -1,6 +1,6 @@
 -- FCC: read-only character snapshots, no network or gameplay actions.
 local ADDON, ns = ...
-local VERSION, SCHEMA = "0.27.0", 2
+local VERSION, SCHEMA = "0.27.1", 2
 local frame = CreateFrame("Frame")
 local ready, loggedIn = false, false
 local talentRows, talentStatus, talentConfigID
@@ -290,13 +290,14 @@ local function init()
     ready=true
 end
 -- WoW writes SavedVariables only on /reload, logout or exit, so the desktop and phone apps see game data
--- from the last of those. Sync reloads the UI to write it now; auto-sync does so only while the player is
--- away (AFK) in a rest area, out of combat and outside instances, at most once per AUTO_SYNC_AGE.
+-- from the last of those. Sync reloads the UI to write it now. The client refuses ReloadUI from a timer
+-- (ADDON_ACTION_BLOCKED, seen 2026-12-31), so a save always needs the player's click: in a rest area a small
+-- window offers it when the data is old.
 -- Without the addon namespace (specs), these helpers still work through syncApi.
 local syncApi = ns or {}
-local AUTO_SYNC_AGE, SYNC_REMINDER_GAP = 30*60, 60*60
+local AFK_SYNC_AGE, SYNC_REMINDER_GAP = 30*60, 60*60
 local loadedAt = (type(GetTime)=="function" and GetTime()) or 0
-local lastReminder, autoSyncTried
+local lastReminder
 local function unsavedSeconds()
     local now = value(GetTime)
     return now and math.max(0, now-loadedAt) or 0
@@ -327,38 +328,23 @@ function syncApi.syncStatus()
     local auto = not (type(FCCDB)=="table" and FCCDB.autoSync==false)
     return age, auto, ("UI loaded "..minutesText(age).." ago. Check the last sync in the app.")
 end
-function syncApi.autoSyncDue()
+-- AFK in town: half an hour is enough, because the player has time. Otherwise an hour. Never in combat.
+function syncApi.syncReminderDue()
     if not ready or not loggedIn or (type(FCCDB)=="table" and FCCDB.autoSync==false) then return false end
-    if unsavedSeconds() < AUTO_SYNC_AGE or syncBlocked() then return false end
-    if not value(UnitIsAFK, "player") or not value(IsResting) then return false end
-    if value(UnitIsDeadOrGhost, "player") then return false end
-    if value(IsInInstance) then return false end
-    -- The focus is a frame, which value() filters out, so test for it directly: typing blocks a reload.
-    if type(GetCurrentKeyBoardFocus)=="function" then
-        local ok, focus = pcall(GetCurrentKeyBoardFocus)
-        if not ok or focus ~= nil then return false end
-    end
-    return true
-end
-local function autoSyncTick()
-    -- A reload that worked restarts this file, so a second try in one session means the client refused it.
-    if not autoSyncTried and syncApi.autoSyncDue() then
-        autoSyncTried = true
-        say("Auto-sync: saving game data for the desktop and phone apps (/fcc autosync off to stop).")
-        syncApi.syncNow()
-        return
-    end
-    -- Entering town with old data: remind once an hour, never in combat.
     local age = unsavedSeconds()
-    if ready and loggedIn and age >= SYNC_REMINDER_GAP and value(IsResting) and not syncBlocked()
-            and (not lastReminder or unsavedSeconds()-lastReminder >= SYNC_REMINDER_GAP) then
-        lastReminder = unsavedSeconds()
-        say("UI loaded "..minutesText(age).." ago. Click Sync in the FCC window (minimap button) to save it now; the UI reloads.")
-    end
+    if age < (value(UnitIsAFK, "player") and AFK_SYNC_AGE or SYNC_REMINDER_GAP) or syncBlocked() then return false end
+    if lastReminder and age-lastReminder < SYNC_REMINDER_GAP then return false end
+    return value(IsResting) and not value(UnitIsDeadOrGhost, "player") and not value(IsInInstance) and true or false
+end
+local function syncReminderTick()
+    if not syncApi.syncReminderDue() then return end
+    lastReminder = unsavedSeconds()
+    if syncApi.showSyncPrompt and syncApi.showSyncPrompt() then return end
+    say("UI loaded "..minutesText(lastReminder).." ago. Click Sync in the FCC window (minimap button) to save it now; the UI reloads.")
 end
 do
     local ticker = type(C_Timer)=="table" and C_Timer.NewTicker
-    if type(ticker)=="function" then pcall(ticker, 60, autoSyncTick) end
+    if type(ticker)=="function" then pcall(ticker, 60, syncReminderTick) end
 end
 frame:RegisterEvent("ADDON_LOADED")
 frame:RegisterEvent("PLAYER_LOGIN")
@@ -512,7 +498,7 @@ SlashCmdList.FCC=function(msg)
     if autoArg then
         if autoArg=="off" then FCCDB.autoSync=false elseif autoArg=="on" then FCCDB.autoSync=nil end
         local _, auto = syncApi.syncStatus()
-        say("Auto-sync is "..(auto and "on: the UI reloads to save data when you are AFK in a rest area and data is 30+ min old." or "off. The Sync button in the FCC window saves data by hand."))
+        say("Save reminder is "..(auto and "on: in a rest area a small window offers to save old data with one click." or "off. The Sync button in the FCC window saves data by hand."))
         return
     end
     if type(msg)=="string" and msg:match("^%s*help%s*$") then
@@ -521,7 +507,7 @@ SlashCmdList.FCC=function(msg)
             "/fcc legacy · Legacy route and challenges · /fcc route · the small route window · /fcc import · paste a package from the app",
             "/fcc sim · paste a talent plan from the app's Talents or Simulation page (the talent window then marks the next talent)",
             "/fcc sync · save game data for the desktop and phone apps now (reloads the UI)",
-            "/fcc autosync on|off · reload to save data when AFK in a rest area (default on)",
+            "/fcc autosync on|off · offer to save old data in a rest area (default on)",
             "/fcc tooltips · item tooltip lines on or off · /fcc debug · capture details"}) do say(line) end
         return
     end

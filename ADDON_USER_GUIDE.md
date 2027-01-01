@@ -15,7 +15,7 @@ Gear, Talents, Legacy and Professions have a row of buttons under the tabs for t
 | /fcc research and /fcc patch | Simulated gear, slots and talents for your class's builds; Feral patch notes (Druid) |
 | /fcc tooltip detail | Toggle compact or full addon detail |
 
-Game observations are collected automatically and written by WoW on `/reload` or logout. To send them to the desktop and phone apps now, click Sync in the window's title bar or type `/fcc sync` (the UI reloads). Auto-sync does the same when you are AFK in a rest area and the apps' data is 30+ minutes old; `/fcc autosync off` turns it off. Advisor and personal wishlist imports remain optional. FCC leaves talent allocation, quest actions, purchases and trainer interactions to the player. Dungeon level bands are advice; verify actual entry requirements separately.
+Game observations are collected automatically and written by WoW on `/reload` or logout. To send them to the desktop and phone apps now, click Sync in the window's title bar or type `/fcc sync` (the UI reloads). In a rest area a small window offers the same with one click when the data is an hour old, or 30 minutes if you are AFK; `/fcc autosync off` turns it off. WoW does not let an addon save without a click. Advisor and personal wishlist imports remain optional. FCC leaves talent allocation, quest actions, purchases and trainer interactions to the player. Dungeon level bands are advice; verify actual entry requirements separately.
 
 ## Reading Gear points
 

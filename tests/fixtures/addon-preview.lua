@@ -81,6 +81,7 @@ local VIEWS = {
     legacy=function() ns.showSection("Legacy") end,
     todo=function() ns.showSection("Legacy"); press("To do") end,
     popup=function() ns.toggle(); FCCPersonalDB.ui.legacyPopup = nil; ns.updateLegacyPopup() end,
+    save=function() ns.toggle(); assert(ns.showSyncPrompt()) end,
     challenge=function() ns.showSection("Legacy"); press("To do"); press("Novice Spelunker") end,
     professions=function() ns.showSection("Crafting") end,
     characters=function() ns.showSection("Crafting"); press("Characters") end,

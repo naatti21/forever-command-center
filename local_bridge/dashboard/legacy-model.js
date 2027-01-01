@@ -152,6 +152,9 @@ const legacyModel = (() => {
         };
         return Math.max(0,left(from)-left(to));
     }
+    // Gold left of a step when some of its skill points are already learned. Later points cost more than the first
+    // ones, so the cost so far is taken to grow with the square of the skill.
+    const goldLeft = (gold, start, from, to) => gold * (to*to-from*from) / (to*to-start*start);
     const skillOf = (row, craft) => {
         const live = Array.isArray(row.professions) && row.professions.length ? row.professions : row.lastKnownProfessions;
         const found = (Array.isArray(live) ? live : []).find(p => p?.name === craft);
@@ -181,8 +184,9 @@ const legacyModel = (() => {
             const best = holders.reduce((a,b) => b.rank > (a?.rank ?? 0) ? b : a, null);
             const who = best?.row ?? people.find(row => planned(row.classFile).includes(craft.name)) ?? null;
             data.skills.forEach(([skill,,level],i) => {
-                const gold = craft.gold[i] ?? null;
-                add({name:craftTitle(data,craft.name,skill), kind:"craft", craft:craft.name, skill, from:Math.max(best?.rank ?? 0,data.skills[i-1]?.[0] ?? 0), who, gold,
+                const start = data.skills[i-1]?.[0] ?? 0, from = Math.max(best?.rank ?? 0,start);
+                const gold = craft.gold[i] == null ? null : goldLeft(craft.gold[i],start,Math.min(from,skill),skill);
+                add({name:craftTitle(data,craft.name,skill), kind:"craft", craft:craft.name, skill, from, who, gold,
                     needLevel:who && who.level < level ? level : null, minLevel:level,
                     phase:i === 0 ? 1 : gold == null ? 7 : gold <= data.cheapGold ? 3 : 5, cost:gold ?? 0}, (best?.rank ?? 0) >= skill);
             });
@@ -214,7 +218,7 @@ const legacyModel = (() => {
         const about = hours => `about ${Math.max(1,Math.round(hours))} h`;
         if (step.kind === "craft") return {
             what:`${who ?? "Nobody has it yet"}: ${step.craft} ${step.from ? step.from+" to " : "to "}${step.skill}`,
-            cost:[step.gold ? `about ${step.gold} g` : null, step.needLevel ? `needs level ${step.needLevel}, now ${step.who.level}`
+            cost:[step.gold ? (step.gold < 1 ? "under 1 g" : `about ${Math.round(step.gold)} g`) : null, step.needLevel ? `needs level ${step.needLevel}, now ${step.who.level}`
                 : step.who ? null : `needs level ${step.minLevel}`].filter(Boolean).join(" · ")};
         if (step.kind === "level") return {what:who ? `${who}: level ${step.who.level} to ${step.level}` : `New ${step.className}: level 1 to ${step.level}`, cost:about(step.hours)+" of play"};
         if (step.kind === "dungeons") return {what:"Every level 15-25 dungeon, your characters together", cost:step.total ? `${step.done} of ${step.total} done` : ""};

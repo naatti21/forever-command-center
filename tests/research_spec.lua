@@ -245,6 +245,18 @@ for _,width in ipairs({640, 1440}) do
     click("Shadowfang Keep")
     assert(visible("Zoned out") and state("Shadowfang Keep")=="Level 20-30 · In range now" and visible("Sync"))
     sameSize("Legacy suggestion")
+    -- The save reminder: only a click saves, and a fight hides it.
+    do
+        local saves, real, prompt = 0, ns.syncNow, nil
+        ns.syncNow=function() saves=saves+1 end
+        assert(ns.showSyncPrompt())
+        for _,f in ipairs(frames) do if f.name=="FCCSyncPrompt" then prompt=f end end
+        assert(prompt and prompt.visible and visible("Save for your apps?") and saves==0)
+        click("Later"); assert(not prompt.visible and saves==0)
+        ns.showSyncPrompt(); click("Save now"); assert(not prompt.visible and saves==1)
+        ns.showSyncPrompt(); prompt.scripts.OnEvent(prompt,"PLAYER_REGEN_DISABLED"); assert(not prompt.visible and saves==1)
+        ns.syncNow=real
+    end
     -- The route opens first and follows the characters; the small window opens for free points only.
     do
         FCCDB.characters={}

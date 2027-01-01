@@ -12,10 +12,10 @@ done Novice Druid
 open Novice Spelunker
 earned 1 need 15
 step Journeyman Alchemist | Myrsky: Alchemy to 150 | about 5 g · needs level 10, now 8
-step Journeyman Enchanter | Vanu: Enchanting 60 to 150 | about 6 g
+step Journeyman Enchanter | Vanu: Enchanting 60 to 150 | about 5 g
+step Journeyman Leatherworker | Vanu: Leatherworking 120 to 150 | about 5 g
 step Journeyman Engineer | Vesi: Engineering 20 to 150 | about 10 g
-step Journeyman Leatherworker | Vanu: Leatherworking 120 to 150 | about 14 g
-step Journeyman Tailor | Vesi: Tailoring 40 to 150 | about 20 g
+step Journeyman Tailor | Vesi: Tailoring 40 to 150 | about 19 g
 step Journeyman Blacksmith | Rauta: Blacksmithing to 150 | about 20 g · needs level 10, now 6
 step Novice Spelunker | Every level 15-25 dungeon, your characters together | 
 step Expert Alchemist | Myrsky: Alchemy 150 to 225 | about 5 g · needs level 20, now 8
@@ -24,11 +24,11 @@ step Expert Engineer | Vesi: Engineering 150 to 225 | about 16 g · needs level 
 step Expert Leatherworker | Vanu: Leatherworking 150 to 225 | about 45 g
 step Experienced Druid | Vanu: level 35 to 45 | about 40 h of play
 step Rank 3 | PvP rank 3, any character from level 10 | about 30 Warsong Gulch games, half of them won
-step Novice Hunter | Vasama: level 13 to 25 | about 15 h of play
-step Novice Mage | Vesi: level 12 to 25 | about 16 h of play
-later Novice Rogue | Repo: level 10 to 25 | about 18 h of play
-later Novice Shaman | Myrsky: level 8 to 25 | about 21 h of play
-later Novice Warrior | Rauta: level 6 to 25 | about 23 h of play
+step Novice Hunter | Vasama: level 13 to 25 | about 23 h of play
+step Novice Mage | Vesi: level 12 to 25 | about 25 h of play
+later Novice Rogue | Repo: level 10 to 25 | about 26 h of play
+later Novice Shaman | Myrsky: level 8 to 25 | about 26 h of play
+later Novice Warrior | Rauta: level 6 to 25 | about 27 h of play
 later Novice Paladin | New Paladin: level 1 to 25 | about 29 h of play
 later Novice Priest | New Priest: level 1 to 25 | about 29 h of play
 later Novice Warlock | New Warlock: level 1 to 25 | about 29 h of play
@@ -43,7 +43,7 @@ step Journeyman Blacksmith | Nobody has it yet: Blacksmithing to 150 | about 20 
 step Novice Spelunker | Every level 15-25 dungeon, your characters together | 
 step Expert Enchanter | Vanu: Enchanting 150 to 225 | about 8 g
 step Expert Engineer | Vesi: Engineering 151 to 225 | about 16 g
-later Novice Shaman | Myrsky: level 20 to 25 | about 6 h of play
+later Novice Shaman | Myrsky: level 20 to 25 | about 14 h of play
 later Novice Hunter | New Hunter: level 1 to 25 | about 29 h of play
 later Novice Paladin | New Paladin: level 1 to 25 | about 29 h of play
 later Novice Priest | New Priest: level 1 to 25 | about 29 h of play
