@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 STAMP = (2026, 1, 1, 0, 0, 0)
 # Old release archives and research history stay in the repository, not in the app download.
-APP_EXCLUDE = ("dist/", ".github/", "tests/")
+# Design pictures too: they were 10 of 13 MB, and every automatic update downloads the whole archive.
+APP_EXCLUDE = ("dist/", ".github/", "tests/", "docs/design/", "docs/screenshots/")
 
 
 def tracked() -> list[str]:

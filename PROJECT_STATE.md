@@ -12,7 +12,7 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 - Desktop app `python -m local_bridge` (stdlib only) reads SavedVariables every 1 s, serves the dashboard on 127.0.0.1:8765 and runs simulations. The page polls every 20 s.
 - Dashboard (`local_bridge/dashboard/`, plain JS) is both the desktop UI and the phone PWA. Pure rules live in `*-model.js` files with node tests; shared UI helpers (itemChip, statusChip, slotUpgrades, canWear) in `unified.js`.
 - Simulation (`local_bridge/simulation/`) drives `wowsimcli` (WoWSims Forever) from `%LOCALAPPDATA%\FCC\simulation\engine`. Presets in `local_bridge/classes.py`, profiles in `profiles/<preset>.json` built by `tools/build_sim_profiles.py`. FCC computes stat weights itself (`player.bonusStats`) and sends them to the addon as `FCCSIM1` packets.
-- Auto-update (`local_bridge/updater.py`, `tools/windows/FCC-Launcher.py`): the launcher opens the installed version first and then installs new GitHub releases in a separate `update` process with its own `runtime\update.lock` (0.27.2); the bridge checks every 3 h. `runtime\python.txt` holds the interpreter path for `FCC-Launch.cmd`. `tests/test_windows_launcher.py` runs the real launcher on Windows CI only. A `VERSION` change merged to `main` creates the release (`.github/workflows/release.yml`).
+- Auto-update (`local_bridge/updater.py`, `tools/windows/FCC-Launcher.py`): the launcher opens the installed version first and then installs new GitHub releases in a separate `update` process with its own `runtime\update.lock` (0.27.2); the bridge checks every 3 h. `runtime\python.txt` holds the interpreter path for `FCC-Launch.cmd`. `tests/test_windows_launcher.py` runs the real launcher on Windows CI only. The release zip leaves out `docs/design/` and `docs/screenshots/`; `tests/test_release_archive.py` starts the app from the packed files. A `VERSION` change merged to `main` creates the release (`.github/workflows/release.yml`).
 
 ## Important files
 
@@ -31,7 +31,7 @@ A companion for Teemu's characters on WoW Forever (all 9 classes, one alt per cl
 
 ## Done (main)
 
-0.27.2: Fast desktop start (Teemu 2027-01-02: black window for a long time). That start ran 4.5 min after a Windows boot while WoW loaded, and installed 0.27.1 before opening. Measured later on the idle PC: Python search 0.9 s, update check 1 s, so the waiting was the download and a busy PC; the split between them is not known.
+0.27.2: Fast desktop start (Teemu 2027-01-02: black window for a long time). That start ran 4.5 min after a Windows boot while WoW loaded, and installed 0.27.1 before opening. Measured later on the idle PC: Python search 0.9 s, update check 1 s, so the waiting was the download: installing 0.27.2 took 149 s because GitHub gave about 90 KB/s. With the new launcher, two starts took 1.2 s and 0.2 s (bridge already running).
 
 0.27.1: Save reminder window instead of the blocked AFK auto-sync. Legacy route hours between 1 and 25 come from measured level times (`hoursLeft`), and a started profession step counts only the missing points (`goldLeft`, cost grows with the square of the skill, an assumption). Seen in Teemu's saved data on 0.27.0 (client 1.60.1.71619): challenge names, recipes, bank, and talent window marks on Druid, Hunter, Mage, Warlock and Warrior all work.
 
