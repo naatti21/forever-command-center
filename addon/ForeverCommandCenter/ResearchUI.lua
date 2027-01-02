@@ -1996,7 +1996,7 @@ local function createWindow()
         if ns.syncStatus then _, auto, text = ns.syncStatus() end
         GameTooltip:AddLine(text, 0.85, 0.85, 0.85, true)
         GameTooltip:AddLine("Click to save now; the UI reloads.", 0.85, 0.85, 0.85, true)
-        GameTooltip:AddLine(auto and "Auto-sync: on when AFK in a rest area." or "Auto-sync: off (/fcc autosync on).", 0.6, 0.6, 0.6, true)
+        GameTooltip:AddLine(auto and "Save reminder: on in rest areas." or "Save reminder: off (/fcc autosync on).", 0.6, 0.6, 0.6, true)
         GameTooltip:Show()
     end)
     sync:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
@@ -2218,4 +2218,44 @@ if TooltipDataProcessor and Enum and Enum.TooltipDataType and TooltipDataProcess
         end
         seenTooltips[tooltip]={id=id,lines=tooltip.NumLines and tooltip:NumLines()}
     end)
+end
+
+-- "Save for your apps": a click is the only way the client lets an addon save, see syncReminderTick.
+do
+    local prompt
+    local function build()
+        local ui = ns.ui
+        local C = ui.color
+        prompt = CreateFrame("Frame", "FCCSyncPrompt", UIParent, "BackdropTemplate")
+        prompt:SetSize(290, 84)
+        prompt:SetPoint("TOP", UIParent, "TOP", 0, -120)
+        prompt:SetFrameStrata("HIGH"); prompt:SetClampedToScreen(true); prompt:EnableMouse(true)
+        ui.flat(prompt, C.bg, C.edge); ui.shadow(prompt, 14)
+        ui.glyph(prompt, "sync", 14, C.gold):SetPoint("TOPLEFT", 10, -11)
+        local title = prompt:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+        title:SetPoint("TOPLEFT", 30, -11); title:SetTextColor(unpack(C.gold)); title:SetText("Save for your apps?")
+        local text = prompt:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        text:SetPoint("TOPLEFT", 12, -32); text:SetWidth(266); text:SetJustifyH("LEFT")
+        text:SetTextColor(unpack(C.muted)); text:SetText("The latest play is not saved yet. The UI reloads.")
+        local later = ui.button(prompt, "Later", 80)
+        later:SetPoint("BOTTOMRIGHT", -10, 8)
+        later:SetScript("OnClick", function() prompt:Hide() end)
+        ui.tip(later, "Later", "Asks again in an hour. /fcc autosync off stops it.")
+        local save = ui.button(prompt, "Save now", 100)
+        ui.flat(save, C.gold, C.gold)
+        save.label:SetTextColor(unpack(C.onGold))
+        if save.label.SetShadowOffset then save.label:SetShadowOffset(0, 0) end
+        save:SetPoint("RIGHT", later, "LEFT", -8, 0)
+        save:SetScript("OnClick", function() prompt:Hide(); if ns.syncNow then ns.syncNow() end end)
+        prompt.save, prompt.later = save, later
+        -- Out of the way in a fight, and a reload is refused there anyway.
+        prompt:RegisterEvent("PLAYER_REGEN_DISABLED")
+        prompt:SetScript("OnEvent", function(self) self:Hide() end)
+    end
+    function ns.showSyncPrompt()
+        if not ns.ui or type(CreateFrame) ~= "function" then return false end
+        if not prompt then build() end
+        prompt:Show()
+        return true
+    end
 end

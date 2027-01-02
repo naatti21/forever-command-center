@@ -1,6 +1,6 @@
 "use strict";
 
-// Game data older than this gets a hint: click Sync in the FCC window in WoW (or go AFK in town) to save it.
+// Game data older than this gets a hint: click Sync in the FCC window in WoW to save it.
 const GAME_DATA_STALE=30*60;
 function agoText(epoch, now=Date.now()/1000) {
     const s=Math.max(0,now-epoch);
@@ -78,7 +78,7 @@ const anywhere = (() => {
         }));
         node.title=(captured!=null?"Game data saved "+new Date(captured*1000).toLocaleString("en")+". ":"")
             +(Number.isFinite(synced)?"Last synchronized with the PC "+new Date(synced*1000).toLocaleString("en")+". ":"")
-            +"WoW saves game data on /reload, logout, or the Sync button in the FCC window; the addon also saves it when you are AFK in town.";
+            +"WoW saves game data on /reload, logout, or the Sync button in the FCC window; the addon offers to save it when you are in town.";
         // Offline only counts after a sync was tried, so the first paint does not flash a warning.
         const unreachable=tried&&!online&&!syncIssue;
         node.closest(".sync-banner")?.classList.toggle("stale",Boolean(stale||unreachable||syncIssue||mismatch));

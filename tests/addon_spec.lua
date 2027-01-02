@@ -388,7 +388,7 @@ for _, unsupported in ipairs({
     assert(FCCDB == unsupported and FCCDB.characters == unchanged)
 end
 
--- Sync to apps: /fcc sync reloads the UI so WoW writes SavedVariables; auto-sync only when AFK in a rest area.
+-- Sync to apps: /fcc sync reloads the UI so WoW writes SavedVariables; a timer never reloads (the client blocks it), it only reminds.
 do
     local clock, afk, combat, resting, reloads, tick = 1000, false, false, true, 0, nil
     FCCDB = nil
@@ -401,7 +401,7 @@ do
     function ReloadUI() reloads = reloads + 1 end
     C_Timer = { After = function() end, NewTicker = function(_, callback) tick = callback end }
     startAddon()
-    assert(type(tick) == "function", "auto-sync ticker registered")
+    assert(type(tick) == "function", "save reminder ticker registered")
     contains(slash("help"), "/fcc sync")
     combat = true
     contains(slash("sync"), "waits until combat ends")
@@ -414,37 +414,34 @@ do
     UnitLevel = levelFn
     slash("sync")
     assert(reloads == 1)
-    clock = 1000 + 29 * 60; afk = true
-    tick()
-    assert(reloads == 1, "no auto-sync before 30 minutes")
-    clock = 1000 + 31 * 60; afk = false
-    tick()
-    assert(reloads == 1, "no auto-sync while the player is active")
-    clock = 1000 + 61 * 60
     local originalPrint, lines = print, {}
-    print = function(line) lines[#lines + 1] = line end
-    tick(); tick()
-    print = originalPrint
-    assert(#lines == 1 and lines[1]:find("61 min ago", 1, true), "one reminder in town: " .. table.concat(lines, "|"))
-    contains(slash("autosync off"), "Auto-sync is off")
-    afk = true
-    tick()
-    assert(reloads == 1, "auto-sync off is respected")
-    contains(slash("autosync on"), "Auto-sync is on")
-    resting = false
-    tick()
-    assert(reloads == 1, "no auto-sync outside a rest area")
-    resting = true
-    local focus = {}
-    function GetCurrentKeyBoardFocus() return focus end
-    tick()
-    assert(reloads == 1, "no auto-sync while a text box has focus")
-    focus = nil
-    tick()
-    assert(reloads == 2, "auto-sync when AFK in a rest area with old data")
-    tick()
-    assert(reloads == 2, "a refused reload is not retried every minute")
-    GetTime, UnitIsAFK, InCombatLockdown, IsInInstance, ReloadUI, C_Timer, GetCurrentKeyBoardFocus = nil, nil, nil, nil, nil, nil, nil
+    local function reminders(count, why)
+        lines = {}
+        print = function(line) lines[#lines + 1] = line end
+        tick(); tick()
+        print = originalPrint
+        assert(#lines == count, why .. ": " .. table.concat(lines, "|"))
+        assert(reloads == 1, "the timer never reloads: the client blocks it")
+    end
+    clock = 1000 + 29 * 60; afk = true
+    reminders(0, "no reminder before 30 minutes")
+    clock = 1000 + 31 * 60; afk = false
+    reminders(0, "an active player waits for an hour")
+    afk, resting = true, false
+    reminders(0, "no reminder outside a rest area")
+    resting, combat = true, true
+    reminders(0, "no reminder in combat")
+    combat = false
+    contains(slash("autosync off"), "Save reminder is off")
+    reminders(0, "off is respected")
+    contains(slash("autosync on"), "Save reminder is on")
+    reminders(1, "one reminder when AFK in town")
+    assert(lines[1]:find("31 min ago", 1, true), lines[1])
+    clock = 1000 + 90 * 60
+    reminders(0, "at most one reminder an hour")
+    clock = 1000 + 92 * 60; afk = false
+    reminders(1, "again after an hour, also when not AFK")
+    GetTime, UnitIsAFK, InCombatLockdown, IsInInstance, ReloadUI, C_Timer = nil, nil, nil, nil, nil, nil
 end
 
 -- SavedVariables survive reload even if only one Legacy API is ready.

@@ -2,7 +2,7 @@
 
 ## Legacy route estimates
 
-`research/legacy-route.json` lists the sources of the point rules, challenge names, median leveling hours, profession costs and level limits. They were read on 2026-12-24 from community pages and are estimates, except the point rules, which are Blizzard's. PvP hours are FCC's own guess. Nothing was measured in the game.
+`research/legacy-route.json` lists the sources of the point rules, challenge names, median leveling hours, profession costs and level limits. They were read on 2026-12-24 from community pages and are estimates, except the point rules, which are Blizzard's. PvP hours are FCC's own guess. The hours between level 1 and 25 (2026-12-31) are FCC's: level times that the Polestar addon measured on nine characters of one account, scaled to the source's 29 hours. Nothing else was measured in the game.
 
 ## Research Pack 2026.12.05.1
 
