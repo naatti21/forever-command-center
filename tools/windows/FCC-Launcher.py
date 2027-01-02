@@ -1,14 +1,16 @@
 """Windows desktop launcher for the installed FCC app, with automatic updates.
 
-    FCC-Launcher.py alt|connected [--no-browser]   update, then start (or reuse) the bridge and open the app
-    FCC-Launcher.py update [--no-browser]           install a newer release and restart the bridge on it
+    FCC-Launcher.py alt|connected [--no-browser]   start (or reuse) the bridge, open the app, then update in the background
+    FCC-Launcher.py update [--no-browser]           install a newer release and restart a running bridge on it
     FCC-Launcher.py stop                            stop the bridge this launcher started
 
 Settings live in %LOCALAPPDATA%\\FCC: Apps\\current.json (written by local_bridge.updater), launcher.json
 ({"wowRoot": "<the _forever_ folder>", "autoUpdate": true}) and private-access.json (phone access).
-Each run installs the newest GitHub release and brings the addon to the same version when compatible with the loaded file list.
-the running bridge also asks for this every few hours, so the PC and the phone (which loads the app from
-the PC) stay on the same release. A newer copy of this launcher inside the release replaces this file.
+Each start opens the installed app at once and leaves the update to a separate background process, so a slow
+download never delays the app. The update installs the newest GitHub release and brings the addon to the same version
+when compatible with the loaded file list. The running bridge also asks for this every few hours, so the PC and the
+phone (which loads the app from the PC) stay on the same release. Newer copies of this launcher and FCC-Launch.cmd
+inside the release replace the installed ones. runtime\\python.txt remembers the interpreter for FCC-Launch.cmd.
 """
 
 import argparse
@@ -22,6 +24,7 @@ import shutil
 import subprocess
 import sys
 import time
+from contextlib import contextmanager
 from ctypes import wintypes
 from pathlib import Path
 
@@ -172,18 +175,78 @@ def update(app, wow):
     return app_folder()
 
 
-def replace_launcher(app):
-    """Take the launcher shipped with the app, keeping a backup; it is used from the next run."""
-    shipped = app / "tools" / "windows" / "FCC-Launcher.py"
-    mine = Path(__file__).resolve()
-    if shipped.is_file() and shipped.read_bytes() != mine.read_bytes():
-        shutil.copy2(mine, mine.with_name(mine.name + time.strftime(".bak-%Y%m%d-%H%M%S")))
-        shutil.copy2(shipped, mine)
+def replace_launcher(app, names=("FCC-Launcher.py",)):
+    """Take the launcher files shipped with the app, keeping backups; they are used from the next run."""
+    for name in names:
+        shipped, mine = app / "tools" / "windows" / name, ROOT / name
+        if shipped.is_file() and mine.is_file() and shipped.read_bytes() != mine.read_bytes():
+            shutil.copy2(mine, mine.with_name(name + time.strftime(".bak-%Y%m%d-%H%M%S")))
+            fresh = mine.with_name(name + ".new")
+            shutil.copy2(shipped, fresh)
+            fresh.replace(mine)
+
+
+def remember_python():
+    """Save this interpreter for FCC-Launch.cmd, whose own search can take many seconds. cmd reads the OEM code page."""
+    path = RUNTIME / "python.txt"
+    try:
+        line = (sys.executable + "\n").encode("oem")
+        if not path.is_file() or path.read_bytes() != line:
+            path.write_bytes(line)
+    except (OSError, UnicodeError):
+        path.unlink(missing_ok=True)
+
+
+@contextmanager
+def locked(name, wait=True):
+    """Hold runtime\\<name>. Yields False when another launcher has it and wait is False."""
+    with (RUNTIME / name).open("a+b") as lock:
+        if lock.tell() == 0:
+            lock.write(b"\0")
+            lock.flush()
+        lock.seek(0)
+        try:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK if wait else msvcrt.LK_NBLCK, 1)
+        except OSError:
+            if wait:
+                raise RuntimeError("FCC is already starting. Wait a moment and try again.") from None
+            yield False
+            return
+        try:
+            yield True
+        finally:
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+
+
+def start_background_update():
+    """Update in a process of its own, so this window can close at once."""
+    if settings().get("autoUpdate") is False:
+        return
+    subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "update", "--no-browser"],
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True,
+                     creationflags=subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP)
+
+
+def background_update():
+    # The download runs under its own lock: starting or stopping FCC meanwhile never waits for it.
+    with locked("update.lock", wait=False) as mine:
+        if not mine:
+            return
+        wow = wow_root()
+        app = update(app_folder(), wow)
+        with locked("launcher.lock"):
+            ensure_bridge(app, wow, background=True)
+            # Only here, not at start: cmd reads a running batch file from disk line by line.
+            replace_launcher(app, ("FCC-Launcher.py", "FCC-Launch.cmd"))
 
 
 def ensure_bridge(app, wow, background=False):
     expected = (app / "VERSION").read_text(encoding="utf-8").strip()
     running = served_version()
+    if running is None and background:
+        # FCC was stopped while the update was downloading; the next start uses the new version.
+        return False
     if running is not None and running != expected and background and simulation_running():
         # A background update never cuts a simulation short; the bridge asks again later.
         return False
@@ -223,25 +286,32 @@ def main():
     args = parser.parse_args()
     try:
         RUNTIME.mkdir(exist_ok=True)
-        with (RUNTIME / "launcher.lock").open("a+b") as lock:
-            if lock.tell() == 0:
-                lock.write(b"\0")
-                lock.flush()
-            lock.seek(0)
-            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        remember_python()
+        if args.mode == "update":
+            background_update()
+            return 0
+        if args.mode == "stop":
+            with locked("launcher.lock"):
+                stop_owned_bridge()
+            return 0
+        print("Starting Forever Command Center...", flush=True)
+        with locked("launcher.lock"):
+            app, wow = app_folder(), wow_root()
             try:
-                if args.mode == "stop":
-                    stop_owned_bridge()
-                    return 0
-                wow = wow_root()
-                app = update(app_folder(), wow)
-                ensure_bridge(app, wow, background=args.mode == "update")
-                replace_launcher(app)
-            finally:
-                lock.seek(0)
-                msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
-        if not args.no_browser and args.mode != "update":
+                ensure_bridge(app, wow)
+            except RuntimeError:
+                # A release that cannot start must not block the one that repairs it.
+                print("FCC did not start. Checking for a newer version, this can take a few minutes...", flush=True)
+                newer = update(app, wow)
+                if newer == app:
+                    raise
+                app = newer
+                ensure_bridge(app, wow)
+            replace_launcher(app)
+        if not args.no_browser:
+            print("Opening FCC in your browser. Updates install in the background.", flush=True)
             os.startfile(URL + ("/connected" if args.mode == "connected" else "/#roster"))
+        start_background_update()
         return 0
     except (OSError, ValueError, RuntimeError) as error:
         print(f"FCC: {error}", file=sys.stderr)

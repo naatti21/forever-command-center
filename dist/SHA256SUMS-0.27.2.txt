@@ -1,0 +1,2 @@
+debef1ceeb6dfbcba07940e6de73bcf6640307b3179574261b4dd0f09500add4  FCC-Addon-0.27.2.zip
+3fd82b267b696cdd93d54e81d1615bd49842d6de608c925eb2c3905c1c8ff1dd  FCC-Research-Pack-2026.12.08.1.zip
