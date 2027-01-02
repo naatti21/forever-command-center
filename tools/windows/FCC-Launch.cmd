@@ -32,8 +32,9 @@ echo FCC: Python 3.10+ not found. Set FCC_PYTHON to the full executable path.
 pause
 exit /b 1
 
+rem One line each: an update may replace this file while it runs, and cmd reads it line by line.
 :use_py
-"%FCC_PY%" -3 "%~dp0FCC-Launcher.py" %* & exit /b
+"%FCC_PY%" -3 "%~dp0FCC-Launcher.py" %* && exit /b 0 || exit /b 1
 
 :use_python
-"%FCC_PYTHON%" "%~dp0FCC-Launcher.py" %* & exit /b
+"%FCC_PYTHON%" "%~dp0FCC-Launcher.py" %* && exit /b 0 || exit /b 1
