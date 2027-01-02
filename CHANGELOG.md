@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.27.2 FCC opens right away
+
+- The desktop shortcut opens the version you have at once. New versions download in the background, and FCC moves to them by itself a moment later. Before, the window stayed black until the whole update was in place.
+- The start window says what it is doing.
+- FCC remembers where Python is, so it no longer searches for it on every start.
+- Starting or stopping FCC while an update downloads works, and a version that does not start is replaced by a newer one when there is one.
+- The first start after this update still works the old way. The change shows from the second start on.
+
 ## 0.27.1 Saving that works, better Legacy estimates
 
 - The game blocks addons from saving by themselves, so the automatic save while you were AFK never worked. Instead, a small window in rest areas offers to save for the desktop and phone with one click. It asks at most once an hour and stays away in combat. `/fcc autosync off` turns it off.
